@@ -3522,23 +3522,23 @@ static inline SizeType RangeLength(Iterator first, Iterator last)
 - 参数 `first`：其类型与用途由方法签名决定。
 - 参数 `last`：其类型与用途由方法签名决定。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
-#### `ArenaFast`（类型）
+#### `Arena`（类型）
 
 ```cpp
-class ArenaFast final {
+class Arena final {
 ```
 
 绑定外部缓冲的线性（bump）竞技场分配器。
 
-#### `ArenaFast::ArenaFast`（方法）
+#### `Arena::Arena`（方法）
 
 ```cpp
-ArenaFast() noexcept
+Arena() noexcept
 ```
 
 构造未绑定存储的分配器。
 
-#### `ArenaFast::Bind`（方法）
+#### `Arena::Bind`（方法）
 
 ```cpp
 bool Bind(void* buffer, SizeType size) noexcept
@@ -3549,7 +3549,7 @@ bool Bind(void* buffer, SizeType size) noexcept
 - 参数 `buffer`：可写连续内存起始地址。
 - 参数 `size`：缓冲字节数。
 - 返回：参数合法并绑定成功返回 true；空指针或零大小返回 false。
-#### `ArenaFast::Reset`（方法）
+#### `Arena::Reset`（方法）
 
 ```cpp
 void Reset() noexcept
@@ -3557,7 +3557,7 @@ void Reset() noexcept
 
 重置分配偏移到缓冲区起点（不释放或清零内存）。
 
-#### `ArenaFast::Mark`（方法）
+#### `Arena::Mark`（方法）
 
 ```cpp
 SizeType Mark() const noexcept
@@ -3566,7 +3566,7 @@ SizeType Mark() const noexcept
 返回当前分配标记，供 Rewind 回退。
 
 - 返回：已使用的字节数。
-#### `ArenaFast::Rewind`（方法）
+#### `Arena::Rewind`（方法）
 
 ```cpp
 void Rewind(SizeType mark) noexcept
@@ -3575,7 +3575,7 @@ void Rewind(SizeType mark) noexcept
 回退到先前保存的标记。
 
 - 参数 `mark`：Mark 返回值；大于当前偏移时忽略。
-#### `ArenaFast::Used`（方法）
+#### `Arena::Used`（方法）
 
 ```cpp
 SizeType Used() const noexcept
@@ -3584,7 +3584,7 @@ SizeType Used() const noexcept
 已分配字节数（含对齐填充）。
 
 - 返回：当前偏移。
-#### `ArenaFast::Capacity`（方法）
+#### `Arena::Capacity`（方法）
 
 ```cpp
 SizeType Capacity() const noexcept
@@ -3593,7 +3593,7 @@ SizeType Capacity() const noexcept
 绑定缓冲的总容量。
 
 - 返回：容量字节数；未绑定为 0。
-#### `ArenaFast::Remaining`（方法）
+#### `Arena::Remaining`（方法）
 
 ```cpp
 SizeType Remaining() const noexcept
@@ -3602,7 +3602,7 @@ SizeType Remaining() const noexcept
 剩余可用字节数。
 
 - 返回：Capacity() - Used()。
-#### `ArenaFast::Allocate`（方法）
+#### `Arena::Allocate`（方法）
 
 ```cpp
 void* Allocate(SizeType bytes, SizeType alignment = alignof(std::max_align_t)) noexcept
@@ -3613,7 +3613,7 @@ void* Allocate(SizeType bytes, SizeType alignment = alignof(std::max_align_t)) n
 - 参数 `bytes`：请求字节数。
 - 参数 `alignment`：对齐字节数，必须为 2 的幂。
 - 返回：对齐后的可写指针；未绑定、对齐非法或空间不足返回 nullptr（偏移不变）。
-#### `ArenaFast::AllocateArray`（方法）
+#### `Arena::AllocateArray`（方法）
 
 ```cpp
 T* AllocateArray(SizeType count) noexcept
@@ -3624,23 +3624,23 @@ T* AllocateArray(SizeType count) noexcept
 - 参数 `count`：元素个数。
 - 类型参数 `T`：元素类型。
 - 返回：数组首指针；空间不足或溢出返回 nullptr。
-#### `BlockPoolFast`（类型）
+#### `BlockPool`（类型）
 
 ```cpp
-class BlockPoolFast final {
+class BlockPool final {
 ```
 
 固定块大小的零分配对象块池。
 
-#### `BlockPoolFast::BlockPoolFast`（方法）
+#### `BlockPool::BlockPool`（方法）
 
 ```cpp
-BlockPoolFast() noexcept
+BlockPool() noexcept
 ```
 
 构造未绑定的空块池。
 
-#### `BlockPoolFast::Bind`（方法）
+#### `BlockPool::Bind`（方法）
 
 ```cpp
 bool Bind(UInt8* storage, SizeType blockSize, SizeType blockCount) noexcept
@@ -3652,7 +3652,7 @@ bool Bind(UInt8* storage, SizeType blockSize, SizeType blockCount) noexcept
 - 参数 `blockSize`：每块字节数，须不小于索引类型宽度（4 字节）。
 - 参数 `blockCount`：块个数。
 - 返回：参数合法并初始化成功返回 true；否则保持原状态返回 false。
-#### `BlockPoolFast::Reset`（方法）
+#### `BlockPool::Reset`（方法）
 
 ```cpp
 void Reset() noexcept
@@ -3660,7 +3660,7 @@ void Reset() noexcept
 
 重置池：所有块重新进入空闲链表（不要求先归还）。
 
-#### `BlockPoolFast::Acquire`（方法）
+#### `BlockPool::Acquire`（方法）
 
 ```cpp
 void* Acquire() noexcept
@@ -3669,7 +3669,7 @@ void* Acquire() noexcept
 获取一个空闲块。
 
 - 返回：块起始地址；池已耗尽或未绑定返回 nullptr。
-#### `BlockPoolFast::Release`（方法）
+#### `BlockPool::Release`（方法）
 
 ```cpp
 bool Release(void* block) noexcept
@@ -3679,7 +3679,7 @@ bool Release(void* block) noexcept
 
 - 参数 `block`：块起始地址。
 - 返回：指针属于本池且按块对齐返回 true；否则返回 false 且池状态不变。
-#### `BlockPoolFast::Capacity`（方法）
+#### `BlockPool::Capacity`（方法）
 
 ```cpp
 SizeType Capacity() const noexcept
@@ -3688,7 +3688,7 @@ SizeType Capacity() const noexcept
 块容量（总块数）。
 
 - 返回：Bind 提供的块个数；未绑定为 0。
-#### `BlockPoolFast::Available`（方法）
+#### `BlockPool::Available`（方法）
 
 ```cpp
 SizeType Available() const noexcept
@@ -3697,7 +3697,7 @@ SizeType Available() const noexcept
 当前空闲块个数。
 
 - 返回：可再次获取的块数。
-#### `BlockPoolFast::BlockSize`（方法）
+#### `BlockPool::BlockSize`（方法）
 
 ```cpp
 SizeType BlockSize() const noexcept
@@ -3706,7 +3706,7 @@ SizeType BlockSize() const noexcept
 每块字节数。
 
 - 返回：块大小；未绑定为 0。
-#### `BlockPoolFast::IsExhausted`（方法）
+#### `BlockPool::IsExhausted`（方法）
 
 ```cpp
 bool IsExhausted() const noexcept
@@ -3715,23 +3715,23 @@ bool IsExhausted() const noexcept
 是否已耗尽全部块。
 
 - 返回：无空闲块返回 true。
-#### `FreeListFast`（类型）
+#### `FreeList`（类型）
 
 ```cpp
-class FreeListFast final {
+class FreeList final {
 ```
 
 定长块空闲链表分配器（状态保存于对象内，不动态分配）。
 
-#### `FreeListFast::FreeListFast`（方法）
+#### `FreeList::FreeList`（方法）
 
 ```cpp
-FreeListFast() noexcept
+FreeList() noexcept
 ```
 
 构造未初始化的分配器。
 
-#### `FreeListFast::Initialize`（方法）
+#### `FreeList::Initialize`（方法）
 
 ```cpp
 bool Initialize(void* buffer, SizeType blockCount, SizeType blockSize) noexcept
@@ -3743,7 +3743,7 @@ bool Initialize(void* buffer, SizeType blockCount, SizeType blockSize) noexcept
 - 参数 `blockCount`：块数量。
 - 参数 `blockSize`：每块字节数，至少为 4。
 - 返回：参数合法且初始化成功返回 true。
-#### `FreeListFast::Allocate`（方法）
+#### `FreeList::Allocate`（方法）
 
 ```cpp
 void* Allocate() noexcept
@@ -3752,7 +3752,7 @@ void* Allocate() noexcept
 分配一个块。
 
 - 返回：块首地址；未初始化或已满返回 nullptr。
-#### `FreeListFast::Release`（方法）
+#### `FreeList::Release`（方法）
 
 ```cpp
 bool Release(void* block) noexcept
@@ -3762,7 +3762,7 @@ bool Release(void* block) noexcept
 
 - 参数 `block`：Allocate 返回的指针。
 - 返回：指针属于本池且按块对齐时返回 true。
-#### `FreeListFast::Clear`（方法）
+#### `FreeList::Clear`（方法）
 
 ```cpp
 void Clear() noexcept
@@ -3770,7 +3770,7 @@ void Clear() noexcept
 
 重置为空闲状态（不写块内容，仅重建空闲链表）。
 
-#### `FreeListFast::IsInitialized`（方法）
+#### `FreeList::IsInitialized`（方法）
 
 ```cpp
 bool IsInitialized() const noexcept
@@ -3779,7 +3779,7 @@ bool IsInitialized() const noexcept
 是否已初始化。
 
 - 返回：已初始化返回 true。
-#### `FreeListFast::BlockCount`（方法）
+#### `FreeList::BlockCount`（方法）
 
 ```cpp
 SizeType BlockCount() const noexcept
@@ -3788,7 +3788,7 @@ SizeType BlockCount() const noexcept
 总块数。
 
 - 返回：块数量。
-#### `FreeListFast::UsedCount`（方法）
+#### `FreeList::UsedCount`（方法）
 
 ```cpp
 SizeType UsedCount() const noexcept
@@ -3797,7 +3797,7 @@ SizeType UsedCount() const noexcept
 已使用块数。
 
 - 返回：已分配块数量。
-#### `FreeListFast::FreeCount`（方法）
+#### `FreeList::FreeCount`（方法）
 
 ```cpp
 SizeType FreeCount() const noexcept
@@ -3806,7 +3806,7 @@ SizeType FreeCount() const noexcept
 空闲块数。
 
 - 返回：可分配块数量。
-#### `FreeListFast::BlockSize`（方法）
+#### `FreeList::BlockSize`（方法）
 
 ```cpp
 SizeType BlockSize() const noexcept

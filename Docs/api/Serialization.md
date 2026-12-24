@@ -5,12 +5,12 @@
 | 指标 | 数量 |
 |---|---:|
 | 头文件 | 57 |
-| 类型 / 别名 | 104 |
-| 方法 / 函数 | 626 |
+| 类型 / 别名 | 106 |
+| 方法 / 函数 | 635 |
 | 字段 | 56 |
 | 枚举值 | 32 |
-| 符号总数 | 818 |
-| 已文档化 | 818 |
+| 符号总数 | 829 |
+| 已文档化 | 829 |
 
 ## 头文件
 
@@ -19,6 +19,7 @@
 - `ASL/Serialization/Base64DecodeTable.h`
 - `ASL/Serialization/Base64Kernels.h`
 - `ASL/Serialization/Base64LineWrap.h`
+- `ASL/Serialization/BinaryPacking.h`
 - `ASL/Serialization/BitFlagText.h`
 - `ASL/Serialization/BitWriterLite.h`
 - `ASL/Serialization/BoolTextParse.h`
@@ -30,7 +31,6 @@
 - `ASL/Serialization/HexDecodeBytes.h`
 - `ASL/Serialization/HexDumpLine.h`
 - `ASL/Serialization/HexInt.h`
-- `ASL/Serialization/HexParseFast.h`
 - `ASL/Serialization/HexStreamKernels.h`
 - `ASL/Serialization/IntArrayCodec.h`
 - `ASL/Serialization/Json.h`
@@ -39,6 +39,7 @@
 - `ASL/Serialization/JsonEscapeKernels.h`
 - `ASL/Serialization/JsonPatch.h`
 - `ASL/Serialization/JsonPathLite.h`
+- `ASL/Serialization/JsonPathTok.h`
 - `ASL/Serialization/JsonPointerEscape.h`
 - `ASL/Serialization/JsonScan.h`
 - `ASL/Serialization/JsonSchema.h`
@@ -66,7 +67,6 @@
 - `ASL/Serialization/VarintKernels.h`
 - `ASL/Serialization/VarintSizeTable.h`
 - `ASL/Serialization/VarintStreamKernels.h`
-- `ASL/Serialization/VarintZigZagFast.h`
 - `ASL/Serialization/XmlEscapeCodec.h`
 - `ASL/Serialization/ZigZagCodec.h`
 - `ASL/Serialization/Json/JsonCanonical.h`
@@ -364,6 +364,68 @@ static bool Decode(StringView text, Collections::List<UInt8>& output)
 - 参数 `text`：文本。
 - 参数 `output`：输出字节列表（失败时清空）。
 - 返回：成功返回 true。
+## ASL/Serialization/BinaryPacking.h
+
+#### `BinaryPacking`（类型）
+
+```cpp
+class BinaryPacking final {
+```
+
+位打包与 ZigZag 变长整数工具。
+
+#### `BinaryPacking::BinaryPacking`（方法）
+
+```cpp
+BinaryPacking()
+```
+
+静态类，禁止实例化。
+
+#### `BinaryPacking::ZigZagEncode`（方法）
+
+```cpp
+static UInt32 ZigZagEncode(Int32 value) noexcept
+```
+
+有符号整数 ZigZag 编码。
+
+- 参数 `value`：输入整数。
+- 返回：无符号编码值。
+#### `BinaryPacking::ZigZagDecode`（方法）
+
+```cpp
+static Int32 ZigZagDecode(UInt32 value) noexcept
+```
+
+ZigZag 解码。
+
+- 参数 `value`：编码值。
+- 返回：原始有符号整数。
+#### `BinaryPacking::WriteVarint`（方法）
+
+```cpp
+static SizeType WriteVarint(UInt64 value, UInt8* output, SizeType capacity) noexcept
+```
+
+写 LEB128 变长整数。
+
+- 参数 `value`：无符号值。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：容量。
+- 返回：写入字节数，容量不足返回 0。
+#### `BinaryPacking::ReadVarint`（方法）
+
+```cpp
+static SizeType ReadVarint(const UInt8* data, SizeType length, UInt64& value) noexcept
+```
+
+读 LEB128 变长整数。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `value`：输出值。
+- 返回：消耗字节数，非法返回 0。
 ## ASL/Serialization/BitFlagText.h
 
 #### `BitFlagText`（类型）
@@ -871,68 +933,6 @@ static SizeType Format(UInt64 value, String& output, bool upper = false, bool pr
 - 参数 `upper`：是否大写字母。
 - 参数 `prefix`：是否包含 0x 前缀。
 - 返回：输出字节数。
-## ASL/Serialization/HexParseFast.h
-
-#### `HexParseFast`（类型）
-
-```cpp
-class HexParseFast final {
-```
-
-十六进制文本解析。
-
-- 说明：半字节用区间比较直接换算（数字 / 大写 / 小写三段），不需要 256 项表； 解析前先校验长度与字符集，失败时不写输出。
-#### `HexParseFast::HexParseFast`（方法）
-
-```cpp
-HexParseFast()
-```
-
-静态类，禁止实例化。
-
-#### `HexParseFast::Nibble`（方法）
-
-```cpp
-static Int32 Nibble(char ch) noexcept
-```
-
-单个十六进制字符转半字节。
-
-- 参数 `ch`：字符。
-- 返回：0-15；非法返回 -1。
-#### `HexParseFast::IsHex`（方法）
-
-```cpp
-static bool IsHex(StringView text) noexcept
-```
-
-判断是否全为十六进制字符。
-
-- 参数 `text`：文本。
-- 返回：合法返回 true（空串视为合法）。
-#### `HexParseFast::Parse`（方法）
-
-```cpp
-static SizeType Parse(StringView text, Byte* output, SizeType capacity) noexcept
-```
-
-解析为字节数组。
-
-- 参数 `text`：十六进制文本。
-- 参数 `output`：输出缓冲。
-- 参数 `capacity`：容量（字节）。
-- 返回：写入字节数；奇数长度或容量不足返回 0。
-#### `HexParseFast::ParseUInt32`（方法）
-
-```cpp
-static bool ParseUInt32(StringView text, UInt32& value) noexcept
-```
-
-解析 32 位无符号整数。
-
-- 参数 `text`：十六进制文本。
-- 参数 `value`：输出值。
-- 返回：成功返回 true。
 ## ASL/Serialization/HexStreamKernels.h
 
 #### `HexStreamKernels`（类型）
@@ -3593,6 +3593,57 @@ static bool TryGetInteger(StringView document, StringView path, Int64& output)
 - 参数 `path`：路径（如 $.a.b[0]）。
 - 参数 `output`：输出整数。
 - 返回：路径存在且为整数返回 true。
+## ASL/Serialization/JsonPathTok.h
+
+#### `JsonPathTok`（类型）
+
+```cpp
+class JsonPathTok final {
+```
+
+JSONPath 简化路径分段工具。
+
+#### `JsonPathTok::JsonPathTok`（方法）
+
+```cpp
+JsonPathTok()
+```
+
+静态类，禁止实例化。
+
+#### `JsonPathTok::Split`（方法）
+
+```cpp
+static SizeType Split(StringView path, StringView* output, SizeType capacity)
+```
+
+拆分以 $ 开头的简化 JSONPath 为段。
+
+- 参数 `path`：输入路径。
+- 参数 `output`：输出段数组。
+- 参数 `capacity`：容量。
+- 返回：段数，非法或容量不足返回 0。
+#### `JsonPathTok::QuoteKey`（方法）
+
+```cpp
+static SizeType QuoteKey(StringView key, String& output)
+```
+
+把键名加单引号（简化首选点表示）。
+
+- 参数 `key`：键名。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `JsonPathTok::IsSimpleKey`（方法）
+
+```cpp
+static bool IsSimpleKey(StringView key) noexcept
+```
+
+键是否只含字母数字下划线。
+
+- 参数 `key`：键名。
+- 返回：合法返回 true。
 ## ASL/Serialization/JsonPointerEscape.h
 
 #### `JsonPointerEscape`（类型）
@@ -4974,23 +5025,23 @@ static bool Split(StringView text, Collections::List<String>& output, char delim
 - 返回：格式合法返回 true。
 ## ASL/Serialization/Serialization.h
 
-#### `BinaryRecordFast`（类型）
+#### `BinaryRecord`（类型）
 
 ```cpp
-class BinaryRecordFast final {
+class BinaryRecord final {
 ```
 
 长度前缀二进制记录与字段解析工具。
 
-#### `BinaryRecordFast::BinaryRecordFast`（方法）
+#### `BinaryRecord::BinaryRecord`（方法）
 
 ```cpp
-BinaryRecordFast()
+BinaryRecord()
 ```
 
 静态类，禁止实例化。
 
-#### `BinaryRecordFast::BuildFrame`（方法）
+#### `BinaryRecord::BuildFrame`（方法）
 
 ```cpp
 static SizeType BuildFrame(StringView payload, String& output)
@@ -5001,7 +5052,7 @@ static SizeType BuildFrame(StringView payload, String& output)
 - 参数 `payload`：负载视图。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：输出字节数（4 + 负载长度）。
-#### `BinaryRecordFast::SkipRecord`（方法）
+#### `BinaryRecord::SkipRecord`（方法）
 
 ```cpp
 static bool SkipRecord(const UInt8* data, SizeType length, SizeType& offset, SizeType& payloadLength) noexcept
@@ -5014,7 +5065,7 @@ static bool SkipRecord(const UInt8* data, SizeType length, SizeType& offset, Siz
 - 参数 `offset`：读写偏移，成功时推进到下一帧。
 - 参数 `payloadLength`：成功时写入负载长度。
 - 返回：头部与负载均完整返回 true；否则返回 false 且不改输出。
-#### `BinaryRecordFast::CountRecords`（方法）
+#### `BinaryRecord::CountRecords`（方法）
 
 ```cpp
 static SizeType CountRecords(const UInt8* data, SizeType length) noexcept
@@ -5025,7 +5076,7 @@ static SizeType CountRecords(const UInt8* data, SizeType length) noexcept
 - 参数 `data`：字节流。
 - 参数 `length`：可用字节数。
 - 返回：完整帧数量。
-#### `BinaryRecordFast::ReadField`（方法）
+#### `BinaryRecord::ReadField`（方法）
 
 ```cpp
 static bool ReadField(const UInt8* payload, SizeType payloadLength, SizeType& offset, StringView& field) noexcept
@@ -5038,23 +5089,23 @@ static bool ReadField(const UInt8* payload, SizeType payloadLength, SizeType& of
 - 参数 `offset`：读写偏移，成功时推进到下一字段。
 - 参数 `field`：成功时写入字段视图。
 - 返回：头部与字段完整返回 true；否则返回 false 且不改输出。
-#### `HexDumpFast`（类型）
+#### `HexDumpOps`（类型）
 
 ```cpp
-class HexDumpFast final {
+class HexDumpOps final {
 ```
 
 缓冲区十六进制转储格式化工具。
 
-#### `HexDumpFast::HexDumpFast`（方法）
+#### `HexDumpOps::HexDumpOps`（方法）
 
 ```cpp
-HexDumpFast()
+HexDumpOps()
 ```
 
 静态类，禁止实例化。
 
-#### `HexDumpFast::Format`（方法）
+#### `HexDumpOps::Format`（方法）
 
 ```cpp
 static String Format(StringView data, SizeType width = 16, UInt32 baseOffset = 0)
@@ -5066,7 +5117,7 @@ static String Format(StringView data, SizeType width = 16, UInt32 baseOffset = 0
 - 参数 `width`：每行字节数，有效范围 1..32；0 按 16 处理。
 - 参数 `baseOffset`：首行偏移地址（按 8 位十六进制输出）。
 - 返回：转储文本；空输入返回空串。
-#### `HexDumpFast::AppendFormatted`（方法）
+#### `HexDumpOps::AppendFormatted`（方法）
 
 ```cpp
 static void AppendFormatted(StringView data, String& output, SizeType width = 16, UInt32 baseOffset = 0)
@@ -5078,23 +5129,23 @@ static void AppendFormatted(StringView data, String& output, SizeType width = 16
 - 参数 `output`：追加目标。
 - 参数 `width`：每行字节数，0 按 16 处理。
 - 参数 `baseOffset`：首行偏移。
-#### `JsonNumberFast`（类型）
+#### `JsonNumber`（类型）
 
 ```cpp
-class JsonNumberFast final {
+class JsonNumber final {
 ```
 
 JSON 数字解析与整数格式化快速路径。
 
-#### `JsonNumberFast::JsonNumberFast`（方法）
+#### `JsonNumber::JsonNumber`（方法）
 
 ```cpp
-JsonNumberFast()
+JsonNumber()
 ```
 
 静态类，禁止实例化。
 
-#### `JsonNumberFast::Parse`（方法）
+#### `JsonNumber::Parse`（方法）
 
 ```cpp
 static bool Parse(StringView text, double& value) noexcept
@@ -5105,7 +5156,7 @@ static bool Parse(StringView text, double& value) noexcept
 - 参数 `text`：候选数字文本（整串必须完全匹配）。
 - 参数 `value`：成功时写入结果；失败保持不变。
 - 返回：文法合法且未上溢返回 true；非法、空白、前导零或上溢返回 false。
-#### `JsonNumberFast::ParseInt64`（方法）
+#### `JsonNumber::ParseInt64`（方法）
 
 ```cpp
 static bool ParseInt64(StringView text, Int64& value) noexcept
@@ -5116,7 +5167,7 @@ static bool ParseInt64(StringView text, Int64& value) noexcept
 - 参数 `text`：候选整数文本。
 - 参数 `value`：成功时写入结果；失败保持不变。
 - 返回：合法且未溢出返回 true。
-#### `JsonNumberFast::AppendInt64`（方法）
+#### `JsonNumber::AppendInt64`（方法）
 
 ```cpp
 static void AppendInt64(Int64 value, String& output)
@@ -5126,7 +5177,7 @@ static void AppendInt64(Int64 value, String& output)
 
 - 参数 `value`：有符号整数。
 - 参数 `output`：追加目标。
-#### `JsonNumberFast::FormatInt64`（方法）
+#### `JsonNumber::FormatInt64`（方法）
 
 ```cpp
 static String FormatInt64(Int64 value)
@@ -5136,23 +5187,23 @@ static String FormatInt64(Int64 value)
 
 - 参数 `value`：有符号整数。
 - 返回：十进制文本。
-#### `JsonPointerFast`（类型）
+#### `JsonPointerOps`（类型）
 
 ```cpp
-class JsonPointerFast final {
+class JsonPointerOps final {
 ```
 
 JSON Pointer 转义、分段与数组下标解析工具。
 
-#### `JsonPointerFast::JsonPointerFast`（方法）
+#### `JsonPointerOps::JsonPointerOps`（方法）
 
 ```cpp
-JsonPointerFast()
+JsonPointerOps()
 ```
 
 静态类，禁止实例化。
 
-#### `JsonPointerFast::EscapeToken`（方法）
+#### `JsonPointerOps::EscapeToken`（方法）
 
 ```cpp
 static SizeType EscapeToken(StringView token, String& output)
@@ -5163,7 +5214,7 @@ static SizeType EscapeToken(StringView token, String& output)
 - 参数 `token`：原始键名。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：转义后长度。
-#### `JsonPointerFast::UnescapeToken`（方法）
+#### `JsonPointerOps::UnescapeToken`（方法）
 
 ```cpp
 static bool UnescapeToken(StringView token, String& output)
@@ -5174,7 +5225,7 @@ static bool UnescapeToken(StringView token, String& output)
 - 参数 `token`：已转义令牌。
 - 参数 `output`：输出字符串，先清空后写入；非法输入保持不变。
 - 返回：成功返回 true；~ 后不是 0 或 1 返回 false。
-#### `JsonPointerFast::IsValid`（方法）
+#### `JsonPointerOps::IsValid`（方法）
 
 ```cpp
 static bool IsValid(StringView pointer) noexcept
@@ -5184,7 +5235,7 @@ static bool IsValid(StringView pointer) noexcept
 
 - 参数 `pointer`：指针文本；空串表示整个文档。
 - 返回：空串或以 / 开头且转义合法返回 true。
-#### `JsonPointerFast::CountTokens`（方法）
+#### `JsonPointerOps::CountTokens`（方法）
 
 ```cpp
 static SizeType CountTokens(StringView pointer) noexcept
@@ -5194,7 +5245,7 @@ static SizeType CountTokens(StringView pointer) noexcept
 
 - 参数 `pointer`：指针文本。
 - 返回：令牌个数；空指针返回 0，非法指针也返回 0。
-#### `JsonPointerFast::GetToken`（方法）
+#### `JsonPointerOps::GetToken`（方法）
 
 ```cpp
 static bool GetToken(StringView pointer, SizeType index, StringView& rawToken) noexcept
@@ -5206,7 +5257,7 @@ static bool GetToken(StringView pointer, SizeType index, StringView& rawToken) n
 - 参数 `index`：令牌序号，从 0 开始。
 - 参数 `rawToken`：成功时写入原始令牌视图。
 - 返回：存在该令牌返回 true；空指针或越界返回 false。
-#### `JsonPointerFast::ArrayIndex`（方法）
+#### `JsonPointerOps::ArrayIndex`（方法）
 
 ```cpp
 static bool ArrayIndex(StringView rawToken, SizeType& index) noexcept
@@ -5217,23 +5268,23 @@ static bool ArrayIndex(StringView rawToken, SizeType& index) noexcept
 - 参数 `rawToken`：未反转义的令牌，如 "0" 或 "12"。
 - 参数 `index`：成功时写入下标。
 - 返回：合法返回 true；空串、负号、前导零、非数字或溢出返回 false。
-#### `JsonValidateFast`（类型）
+#### `JsonValidate`（类型）
 
 ```cpp
-class JsonValidateFast final {
+class JsonValidate final {
 ```
 
 严格 JSON 语法校验工具。
 
-#### `JsonValidateFast::JsonValidateFast`（方法）
+#### `JsonValidate::JsonValidate`（方法）
 
 ```cpp
-JsonValidateFast()
+JsonValidate()
 ```
 
 静态类，禁止实例化。
 
-#### `JsonValidateFast::Validate`（方法）
+#### `JsonValidate::Validate`（方法）
 
 ```cpp
 static bool Validate(StringView text) noexcept
@@ -5243,7 +5294,7 @@ static bool Validate(StringView text) noexcept
 
 - 参数 `text`：待校验文本。
 - 返回：合法返回 true；空文本或存在尾随内容返回 false。
-#### `JsonValidateFast::ValidateNumber`（方法）
+#### `JsonValidate::ValidateNumber`（方法）
 
 ```cpp
 static bool ValidateNumber(StringView text) noexcept
@@ -5253,23 +5304,23 @@ static bool ValidateNumber(StringView text) noexcept
 
 - 参数 `text`：数字文本。
 - 返回：符合 JSON number 文法返回 true。
-#### `Leb128Fast`（类型）
+#### `Leb128Ops`（类型）
 
 ```cpp
-class Leb128Fast final {
+class Leb128Ops final {
 ```
 
 LEB128 变长整数编码与解码工具。
 
-#### `Leb128Fast::Leb128Fast`（方法）
+#### `Leb128Ops::Leb128Ops`（方法）
 
 ```cpp
-Leb128Fast()
+Leb128Ops()
 ```
 
 静态类，禁止实例化。
 
-#### `Leb128Fast::EncodedLengthUInt`（方法）
+#### `Leb128Ops::EncodedLengthUInt`（方法）
 
 ```cpp
 static SizeType EncodedLengthUInt(UInt64 value) noexcept
@@ -5279,7 +5330,7 @@ static SizeType EncodedLengthUInt(UInt64 value) noexcept
 
 - 参数 `value`：无符号值。
 - 返回：1..10 字节。
-#### `Leb128Fast::EncodedLengthInt`（方法）
+#### `Leb128Ops::EncodedLengthInt`（方法）
 
 ```cpp
 static SizeType EncodedLengthInt(Int64 value) noexcept
@@ -5289,7 +5340,7 @@ static SizeType EncodedLengthInt(Int64 value) noexcept
 
 - 参数 `value`：有符号值。
 - 返回：1..10 字节。
-#### `Leb128Fast::EncodeUInt`（方法）
+#### `Leb128Ops::EncodeUInt`（方法）
 
 ```cpp
 static SizeType EncodeUInt(UInt64 value, UInt8* output, SizeType capacity) noexcept
@@ -5301,7 +5352,7 @@ static SizeType EncodeUInt(UInt64 value, UInt8* output, SizeType capacity) noexc
 - 参数 `output`：输出字节缓冲。
 - 参数 `capacity`：输出缓冲容量。
 - 返回：写入字节数；空指针或容量不足返回 0 且不写缓冲。
-#### `Leb128Fast::DecodeUInt`（方法）
+#### `Leb128Ops::DecodeUInt`（方法）
 
 ```cpp
 static bool DecodeUInt(const UInt8* data, SizeType length, UInt64& value, SizeType& consumed) noexcept
@@ -5314,7 +5365,7 @@ static bool DecodeUInt(const UInt8* data, SizeType length, UInt64& value, SizeTy
 - 参数 `value`：成功时写入解码值。
 - 参数 `consumed`：成功时写入消耗字节数。
 - 返回：成功返回 true；截断或溢出返回 false 且不改输出。
-#### `Leb128Fast::EncodeInt`（方法）
+#### `Leb128Ops::EncodeInt`（方法）
 
 ```cpp
 static SizeType EncodeInt(Int64 value, UInt8* output, SizeType capacity) noexcept
@@ -5326,7 +5377,7 @@ static SizeType EncodeInt(Int64 value, UInt8* output, SizeType capacity) noexcep
 - 参数 `output`：输出字节缓冲。
 - 参数 `capacity`：输出缓冲容量。
 - 返回：写入字节数；空指针或容量不足返回 0 且不写缓冲。
-#### `Leb128Fast::DecodeInt`（方法）
+#### `Leb128Ops::DecodeInt`（方法）
 
 ```cpp
 static bool DecodeInt(const UInt8* data, SizeType length, Int64& value, SizeType& consumed) noexcept
@@ -5339,23 +5390,23 @@ static bool DecodeInt(const UInt8* data, SizeType length, Int64& value, SizeType
 - 参数 `value`：成功时写入解码值。
 - 参数 `consumed`：成功时写入消耗字节数。
 - 返回：成功返回 true；截断或格式非法返回 false 且不改输出。
-#### `VarintFast`（类型）
+#### `Varint`（类型）
 
 ```cpp
-class VarintFast final {
+class Varint final {
 ```
 
 无符号 LEB128（proto2/proto3 varint）快速路径。
 
-#### `VarintFast::VarintFast`（方法）
+#### `Varint::Varint`（方法）
 
 ```cpp
-VarintFast()
+Varint()
 ```
 
 静态类，禁止实例化。
 
-#### `VarintFast::EncodedLength`（方法）
+#### `Varint::EncodedLength`（方法）
 
 ```cpp
 static SizeType EncodedLength(UInt64 value) noexcept
@@ -5365,7 +5416,7 @@ static SizeType EncodedLength(UInt64 value) noexcept
 
 - 参数 `value`：64 位无符号值。
 - 返回：字节数，范围 1..10。
-#### `VarintFast::Append`（方法）
+#### `Varint::Append`（方法）
 
 ```cpp
 static SizeType Append(UInt64 value, String& output)
@@ -5376,7 +5427,7 @@ static SizeType Append(UInt64 value, String& output)
 - 参数 `value`：待编码值。
 - 参数 `output`：字节输出（可已有前缀）。
 - 返回：追加的字节数。
-#### `VarintFast::Encode`（方法）
+#### `Varint::Encode`（方法）
 
 ```cpp
 static String Encode(UInt64 value)
@@ -5386,7 +5437,7 @@ static String Encode(UInt64 value)
 
 - 参数 `value`：待编码值。
 - 返回：varint 字节串。
-#### `VarintFast::TryDecode`（方法）
+#### `Varint::TryDecode`（方法）
 
 ```cpp
 static bool TryDecode(StringView input, SizeType& offset, UInt64& output) noexcept
@@ -5398,7 +5449,7 @@ static bool TryDecode(StringView input, SizeType& offset, UInt64& output) noexce
 - 参数 `offset`：起始偏移；成功时推进到下一个字节。
 - 参数 `output`：成功时写入解码值，失败保持不变。
 - 返回：成功返回 true；截断、超过 10 字节或第 10 字节溢出返回 false。
-#### `VarintFast::TryDecodeAll`（方法）
+#### `Varint::TryDecodeAll`（方法）
 
 ```cpp
 static bool TryDecodeAll(StringView input, UInt64& output) noexcept
@@ -5409,7 +5460,7 @@ static bool TryDecodeAll(StringView input, UInt64& output) noexcept
 - 参数 `input`：字节输入。
 - 参数 `output`：成功时写入解码值，失败保持不变。
 - 返回：整串合法返回 true。
-#### `VarintFast::ZigZagEncode`（方法）
+#### `Varint::ZigZagEncode`（方法）
 
 ```cpp
 static UInt64 ZigZagEncode(Int64 value) noexcept
@@ -5419,7 +5470,7 @@ ZigZag 有符号编码（将小负数映射为小无符号数）。
 
 - 参数 `value`：有符号值。
 - 返回：无符号 ZigZag 值。
-#### `VarintFast::ZigZagDecode`（方法）
+#### `Varint::ZigZagDecode`（方法）
 
 ```cpp
 static Int64 ZigZagDecode(UInt64 value) noexcept
@@ -5429,6 +5480,137 @@ ZigZag 解码。
 
 - 参数 `value`：无符号 ZigZag 值。
 - 返回：原始有符号值。
+#### `HexParse`（类型）
+
+```cpp
+class HexParse final {
+```
+
+十六进制文本解析。
+
+- 说明：半字节用区间比较直接换算（数字 / 大写 / 小写三段），不需要 256 项表； 解析前先校验长度与字符集，失败时不写输出。
+#### `HexParse::HexParse`（方法）
+
+```cpp
+HexParse()
+```
+
+静态类，禁止实例化。
+
+#### `HexParse::Nibble`（方法）
+
+```cpp
+static Int32 Nibble(char ch) noexcept
+```
+
+单个十六进制字符转半字节。
+
+- 参数 `ch`：字符。
+- 返回：0-15；非法返回 -1。
+#### `HexParse::IsHex`（方法）
+
+```cpp
+static bool IsHex(StringView text) noexcept
+```
+
+判断是否全为十六进制字符。
+
+- 参数 `text`：文本。
+- 返回：合法返回 true（空串视为合法）。
+#### `HexParse::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, Byte* output, SizeType capacity) noexcept
+```
+
+解析为字节数组。
+
+- 参数 `text`：十六进制文本。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：容量（字节）。
+- 返回：写入字节数；奇数长度或容量不足返回 0。
+#### `HexParse::ParseUInt32`（方法）
+
+```cpp
+static bool ParseUInt32(StringView text, UInt32& value) noexcept
+```
+
+解析 32 位无符号整数。
+
+- 参数 `text`：十六进制文本。
+- 参数 `value`：输出值。
+- 返回：成功返回 true。
+#### `VarintZigZag`（类型）
+
+```cpp
+class VarintZigZag final {
+```
+
+有符号整数的 zigzag + LEB128 编解码。
+
+- 说明：zigzag 把小的负数映射到小的无符号数（-1→1、1→2）， 之后接 LEB128 即可让"接近零"的有符号值只占一个字节。
+#### `VarintZigZag::VarintZigZag`（方法）
+
+```cpp
+VarintZigZag()
+```
+
+静态类，禁止实例化。
+
+#### `VarintZigZag::ZigZagEncode`（方法）
+
+```cpp
+static UInt64 ZigZagEncode(Int64 value) noexcept
+```
+
+zigzag 编码。
+
+- 参数 `value`：有符号值。
+- 返回：无符号编码。
+#### `VarintZigZag::ZigZagDecode`（方法）
+
+```cpp
+static Int64 ZigZagDecode(UInt64 value) noexcept
+```
+
+zigzag 解码。
+
+- 参数 `value`：无符号编码。
+- 返回：有符号值。
+#### `VarintZigZag::Write`（方法）
+
+```cpp
+static SizeType Write(Int64 value, Byte* output, SizeType capacity) noexcept
+```
+
+编码有符号值到缓冲。
+
+- 参数 `value`：有符号值。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：容量。
+- 返回：写入字节数；容量不足返回 0。
+#### `VarintZigZag::Read`（方法）
+
+```cpp
+static SizeType Read(const Byte* input, SizeType count, Int64& value) noexcept
+```
+
+从缓冲解码有符号值。
+
+- 参数 `input`：输入缓冲。
+- 参数 `count`：可用字节数。
+- 参数 `value`：输出有符号值。
+- 返回：消耗字节数；非法返回 0。
+#### `VarintZigZag::SizeOf`（方法）
+
+```cpp
+static SizeType SizeOf(Int64 value) noexcept
+```
+
+编码后的字节数。
+
+- 参数 `value`：有符号值。
+- 返回：1-10。
 ## ASL/Serialization/TlvEncode.h
 
 #### `TlvEncode`（类型）
@@ -7036,79 +7218,6 @@ static SizeType Decode(const UInt8* data, SizeType length, UInt64& value) noexce
 - 参数 `length`：字节数。
 - 参数 `value`：输出值。
 - 返回：消耗字节数，非法或截断返回 0。
-## ASL/Serialization/VarintZigZagFast.h
-
-#### `VarintZigZagFast`（类型）
-
-```cpp
-class VarintZigZagFast final {
-```
-
-有符号整数的 zigzag + LEB128 编解码。
-
-- 说明：zigzag 把小的负数映射到小的无符号数（-1→1、1→2）， 之后接 LEB128 即可让"接近零"的有符号值只占一个字节。
-#### `VarintZigZagFast::VarintZigZagFast`（方法）
-
-```cpp
-VarintZigZagFast()
-```
-
-静态类，禁止实例化。
-
-#### `VarintZigZagFast::ZigZagEncode`（方法）
-
-```cpp
-static UInt64 ZigZagEncode(Int64 value) noexcept
-```
-
-zigzag 编码。
-
-- 参数 `value`：有符号值。
-- 返回：无符号编码。
-#### `VarintZigZagFast::ZigZagDecode`（方法）
-
-```cpp
-static Int64 ZigZagDecode(UInt64 value) noexcept
-```
-
-zigzag 解码。
-
-- 参数 `value`：无符号编码。
-- 返回：有符号值。
-#### `VarintZigZagFast::Write`（方法）
-
-```cpp
-static SizeType Write(Int64 value, Byte* output, SizeType capacity) noexcept
-```
-
-编码有符号值到缓冲。
-
-- 参数 `value`：有符号值。
-- 参数 `output`：输出缓冲。
-- 参数 `capacity`：容量。
-- 返回：写入字节数；容量不足返回 0。
-#### `VarintZigZagFast::Read`（方法）
-
-```cpp
-static SizeType Read(const Byte* input, SizeType count, Int64& value) noexcept
-```
-
-从缓冲解码有符号值。
-
-- 参数 `input`：输入缓冲。
-- 参数 `count`：可用字节数。
-- 参数 `value`：输出有符号值。
-- 返回：消耗字节数；非法返回 0。
-#### `VarintZigZagFast::SizeOf`（方法）
-
-```cpp
-static SizeType SizeOf(Int64 value) noexcept
-```
-
-编码后的字节数。
-
-- 参数 `value`：有符号值。
-- 返回：1-10。
 ## ASL/Serialization/XmlEscapeCodec.h
 
 #### `XmlEscapeCodec`（类型）

@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 156 |
-| 类型 / 别名 | 298 |
-| 方法 / 函数 | 1223 |
+| 头文件 | 147 |
+| 类型 / 别名 | 299 |
+| 方法 / 函数 | 1230 |
 | 字段 | 221 |
 | 枚举值 | 123 |
-| 符号总数 | 1865 |
-| 已文档化 | 1865 |
+| 符号总数 | 1873 |
+| 已文档化 | 1873 |
 
 ## 头文件
 
@@ -36,9 +36,9 @@
 - `ASL/Text/CaesarCipher.h`
 - `ASL/Text/CaesarRot13.h`
 - `ASL/Text/CamelCaseSplit.h`
-- `ASL/Text/CaseFoldHashFast.h`
 - `ASL/Text/CharClassKernels.h`
 - `ASL/Text/CharFrequencyScan.h`
+- `ASL/Text/CodePointOps.h`
 - `ASL/Text/CollapseWhitespace.h`
 - `ASL/Text/ColumnLayoutKernels.h`
 - `ASL/Text/CommonPrefixScan.h`
@@ -53,12 +53,10 @@
 - `ASL/Text/Encoding.h`
 - `ASL/Text/EncodingDetection.h`
 - `ASL/Text/EscapeBackslash.h`
-- `ASL/Text/EscapeCountFast.h`
 - `ASL/Text/EscapeScanKernels.h`
 - `ASL/Text/GlobMatcher.h`
 - `ASL/Text/GraphemeClusters.h`
 - `ASL/Text/HexColor.h`
-- `ASL/Text/HexDumpTextFast.h`
 - `ASL/Text/HexEncodeTable.h`
 - `ASL/Text/HexKernels.h`
 - `ASL/Text/HtmlEntities.h`
@@ -91,21 +89,19 @@
 - `ASL/Text/PrattParser.h`
 - `ASL/Text/PunctuationStrip.h`
 - `ASL/Text/QuoteAwareSplit.h`
-- `ASL/Text/QuoteScanFast.h`
 - `ASL/Text/QuoteScanKernels.h`
 - `ASL/Text/ReadableDuration.h`
 - `ASL/Text/ReadingTime.h`
 - `ASL/Text/RegularExpressions.h`
 - `ASL/Text/ReverseWords.h`
-- `ASL/Text/ReverseWordsFast.h`
 - `ASL/Text/RollingHash.h`
 - `ASL/Text/RomanNumeral.h`
 - `ASL/Text/RopeText.h`
 - `ASL/Text/RunLengthEncode.h`
 - `ASL/Text/SecretMasking.h`
 - `ASL/Text/SentenceCase.h`
-- `ASL/Text/SentenceSplitFast.h`
 - `ASL/Text/Slugify.h`
+- `ASL/Text/SlugifySuite.h`
 - `ASL/Text/SnakeToCamel.h`
 - `ASL/Text/SpaceCollapseScan.h`
 - `ASL/Text/Sparkline.h`
@@ -120,7 +116,6 @@
 - `ASL/Text/SuffixMatchScan.h`
 - `ASL/Text/SwapCase.h`
 - `ASL/Text/TabExpand.h`
-- `ASL/Text/TabExpandFast.h`
 - `ASL/Text/TemplateRenderer.h`
 - `ASL/Text/Text.h`
 - `ASL/Text/TextFormatting.h`
@@ -133,7 +128,6 @@
 - `ASL/Text/TomlLite.h`
 - `ASL/Text/Transliteration.h`
 - `ASL/Text/TrimQuotes.h`
-- `ASL/Text/TrimWhitespaceFast.h`
 - `ASL/Text/Unicode.h`
 - `ASL/Text/UnicodeEscapeDecode.h`
 - `ASL/Text/UnicodeString.h`
@@ -142,16 +136,13 @@
 - `ASL/Text/Utf16Codec.h`
 - `ASL/Text/Utf16Surrogate.h`
 - `ASL/Text/Utf8Boundary.h`
-- `ASL/Text/Utf8LengthFast.h`
 - `ASL/Text/Utf8Scan.h`
 - `ASL/Text/Utf8ScanKernels.h`
-- `ASL/Text/Utf8ValidateFast.h`
 - `ASL/Text/Utf8ValidateKernels.h`
 - `ASL/Text/WhitespaceKernels.h`
 - `ASL/Text/WhitespaceMaskScan.h`
 - `ASL/Text/WordBoundaryScan.h`
 - `ASL/Text/WordCensor.h`
-- `ASL/Text/WordCountFast.h`
 - `ASL/Text/WordFrequency.h`
 - `ASL/Text/WordScanKernels.h`
 - `ASL/Text/Encodings/WebEncoders.h`
@@ -1295,61 +1286,6 @@ static SizeType JoinLower(StringView text, char separator, String& output)
 - 参数 `separator`：分隔符。
 - 参数 `output`：输出字符串（先清空）。
 - 返回：输出字节数。
-## ASL/Text/CaseFoldHashFast.h
-
-#### `CaseFoldHashFast`（类型）
-
-```cpp
-class CaseFoldHashFast final {
-```
-
-忽略 ASCII 大小写的文本哈希。
-
-- 说明：逐字节折叠到小写后做 FNV-1a 乘法混合，末尾再用 splitmix64 的收尾函数打散， 因此 "Header" 与 "header" 得到同一个哈希，可直接用于不区分大小写的字典键。 非 ASCII 字节（UTF-8 续字节 ≥ 0x80）不参与折叠，折叠前后长度不变。
-#### `CaseFoldHashFast::CaseFoldHashFast`（方法）
-
-```cpp
-CaseFoldHashFast()
-```
-
-静态类，禁止实例化。
-
-#### `CaseFoldHashFast::Hash`（方法）
-
-```cpp
-static UInt64 Hash(const char* text, SizeType length, UInt64 seed = 0) noexcept
-```
-
-求忽略大小写的哈希。
-
-- 参数 `text`：字符缓冲。
-- 参数 `length`：字符数。
-- 参数 `seed`：初始种子。
-- 返回：64 位哈希值。
-#### `CaseFoldHashFast::Equals`（方法）
-
-```cpp
-static bool Equals(const char* left, SizeType leftLength, const char* right, SizeType rightLength) noexcept
-```
-
-判断两段文本折叠后是否相等。
-
-- 参数 `left`：左串。
-- 参数 `leftLength`：左串长度。
-- 参数 `right`：右串。
-- 参数 `rightLength`：右串长度。
-- 返回：忽略大小写相等返回 true。
-#### `CaseFoldHashFast::FoldedCount`（方法）
-
-```cpp
-static SizeType FoldedCount(const char* text, SizeType length) noexcept
-```
-
-统计折叠后发生变化的字符个数。
-
-- 参数 `text`：字符缓冲。
-- 参数 `length`：字符数。
-- 返回：大写字母个数。
 ## ASL/Text/CharClassKernels.h
 
 #### `CharClassKernels`（类型）
@@ -1482,6 +1418,58 @@ static SizeType Total(const SizeType* buckets) noexcept
 
 - 参数 `buckets`：桶数组。
 - 返回：总样本数。
+## ASL/Text/CodePointOps.h
+
+#### `CodePointOps`（类型）
+
+```cpp
+class CodePointOps final {
+```
+
+UTF-8 码点扫描与边界工具。
+
+#### `CodePointOps::CodePointOps`（方法）
+
+```cpp
+CodePointOps()
+```
+
+静态类，禁止实例化。
+
+#### `CodePointOps::Count`（方法）
+
+```cpp
+static SizeType Count(StringView text) noexcept
+```
+
+统计 UTF-8 码点数量。
+
+- 参数 `text`：输入文本。
+- 返回：码点数量（按首字节非续字节计）。
+#### `CodePointOps::Encode`（方法）
+
+```cpp
+static SizeType Encode(UInt32 code, char* output, SizeType capacity) noexcept
+```
+
+把码点编码为 UTF-8。
+
+- 参数 `code`：Unicode 码点。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：容量。
+- 返回：写入字节数，非法或容量不足返回 0。
+#### `CodePointOps::NextBoundary`（方法）
+
+```cpp
+static bool NextBoundary(StringView text, SizeType from, SizeType& next) noexcept
+```
+
+求 from 之后下一个码点边界的字节下标。
+
+- 参数 `text`：输入文本。
+- 参数 `from`：当前下标。
+- 参数 `next`：输出下一个边界。
+- 返回：from 小于长度返回 true。
 ## ASL/Text/CollapseWhitespace.h
 
 #### `CollapseWhitespace`（类型）
@@ -3356,71 +3344,6 @@ static SizeType Apply(StringView text, String& output)
 - 参数 `text`：输入文本。
 - 参数 `output`：输出字符串（先清空）。
 - 返回：输出字节数。
-## ASL/Text/EscapeCountFast.h
-
-#### `EscapeCountFast`（类型）
-
-```cpp
-class EscapeCountFast final {
-```
-
-统计需要转义的字符并预估转义后长度。
-
-- 说明：转义通常会把 1 个字符变成 2 个（反斜杠 + 原字符），因此"先数再写" 可以一次性分配准确容量。判定把控制字符、反斜杠、引号与调用方给出的 额外字符统一覆盖，避免不同调用点各写一份逻辑而产生不一致。
-#### `EscapeCountFast::EscapeCountFast`（方法）
-
-```cpp
-EscapeCountFast()
-```
-
-静态类，禁止实例化。
-
-#### `EscapeCountFast::NeedsEscape`（方法）
-
-```cpp
-static bool NeedsEscape(char value, const char* extra) noexcept
-```
-
-判断字符是否需要转义。
-
-- 参数 `value`：字符。
-- 参数 `extra`：额外需要转义的字符集合，可为 nullptr。
-- 返回：需要转义返回 true。
-#### `EscapeCountFast::CountEscapes`（方法）
-
-```cpp
-static SizeType CountEscapes(const char* text, SizeType length, const char* extra = nullptr) noexcept
-```
-
-统计需要转义的字符个数。
-
-- 参数 `text`：字符缓冲。
-- 参数 `length`：字符数。
-- 参数 `extra`：额外需要转义的字符集合，可为 nullptr。
-- 返回：需要转义的字符个数。
-#### `EscapeCountFast::EscapedLength`（方法）
-
-```cpp
-static SizeType EscapedLength(const char* text, SizeType length, const char* extra = nullptr) noexcept
-```
-
-预估转义后的长度。
-
-- 参数 `text`：字符缓冲。
-- 参数 `length`：字符数。
-- 参数 `extra`：额外需要转义的字符集合，可为 nullptr。
-- 返回：转义后的字符数（每个待转义字符记两个）。
-#### `EscapeCountFast::CountControls`（方法）
-
-```cpp
-static SizeType CountControls(const char* text, SizeType length) noexcept
-```
-
-统计控制字符个数。
-
-- 参数 `text`：字符缓冲。
-- 参数 `length`：字符数。
-- 返回：控制字符个数。
 ## ASL/Text/EscapeScanKernels.h
 
 #### `EscapeScanKernels`（类型）
@@ -3735,59 +3658,6 @@ static SizeType FormatRgba(const UInt8 rgba[4], String& output, bool upper = fal
 - 参数 `withHash`：是否包含前导 #。
 - 参数 `withAlpha`：是否写出 alpha 字节。
 - 返回：输出字节数。
-## ASL/Text/HexDumpTextFast.h
-
-#### `HexDumpTextFast`（类型）
-
-```cpp
-class HexDumpTextFast final {
-```
-
-把字节缓冲格式化成经典十六进制转储文本。
-
-- 说明：每行形如 "00000010 DE AD BE EF\n"：先是 8 位大写偏移， 两个空格后是每字节两位大写十六进制、以单个空格分隔，行尾换行。 输出不写结尾零，容量不够时直接截断在当前行之前。 与 Serialization 域的同名工具区分：这里只做纯文本排版，不参与序列化。
-#### `HexDumpTextFast::HexDumpTextFast`（方法）
-
-```cpp
-HexDumpTextFast()
-```
-
-静态类，禁止实例化。
-
-#### `HexDumpTextFast::Dump`（方法）
-
-```cpp
-static SizeType Dump(const Byte* data, SizeType length, char* destination, SizeType capacity, SizeType bytesPerLine) noexcept
-```
-
-把数据格式化成十六进制转储。
-
-- 参数 `data`：待转储的字节。
-- 参数 `length`：字节数。
-- 参数 `destination`：输出字符缓冲。
-- 参数 `capacity`：输出缓冲容量（字符数）。
-- 参数 `bytesPerLine`：每行字节数，0 视为 1。
-- 返回：实际写入的字符数，不含结尾零。
-#### `HexDumpTextFast::BytesPerLine`（方法）
-
-```cpp
-static SizeType BytesPerLine(SizeType columns) noexcept
-```
-
-根据一行可用的字符列数推算每行字节数。
-
-- 参数 `columns`：一行可用的字符列数。
-- 返回：每行可容纳的字节数，至少为 1（每字节占 3 列）。
-#### `HexDumpTextFast::NibbleToHex`（方法）
-
-```cpp
-static char NibbleToHex(Byte value) noexcept
-```
-
-把半字节转换成大写十六进制字符。
-
-- 参数 `value`：低 4 位有效的半字节。
-- 返回：'0'..'9' 或 'A'..'F'。
 ## ASL/Text/HexEncodeTable.h
 
 #### `HexEncodeTable`（类型）
@@ -6645,74 +6515,6 @@ static bool Split(StringView text, char delimiter, String& left, String& right)
 - 参数 `left`：输出左段（先清空）。
 - 参数 `right`：输出右段（先清空）。
 - 返回：找到分隔符返回 true，引号内或不存在时返回 false。
-## ASL/Text/QuoteScanFast.h
-
-#### `QuoteScanFast`（类型）
-
-```cpp
-class QuoteScanFast final {
-```
-
-带反斜杠转义的引号扫描。
-
-- 说明：只维护"是否处于转义中"一个状态位，遇到反斜杠直接跳过下一个字符， 因此对 JSON/配置类文本可以一次扫描找到闭合引号。
-#### `QuoteScanFast::QuoteScanFast`（方法）
-
-```cpp
-QuoteScanFast()
-```
-
-静态类，禁止实例化。
-
-#### `QuoteScanFast::FindUnescaped`（方法）
-
-```cpp
-static SizeType FindUnescaped(const char* text, SizeType length, char quote, SizeType from = 0) noexcept
-```
-
-从 from 起找未转义的引号。
-
-- 参数 `text`：文本。
-- 参数 `length`：字节数。
-- 参数 `quote`：引号字符。
-- 参数 `from`：起始偏移。
-- 返回：引号位置；未找到返回 length。
-#### `QuoteScanFast::CountUnescaped`（方法）
-
-```cpp
-static SizeType CountUnescaped(const char* text, SizeType length, char quote) noexcept
-```
-
-统计未转义引号个数。
-
-- 参数 `text`：文本。
-- 参数 `length`：字节数。
-- 参数 `quote`：引号字符。
-- 返回：引号个数。
-#### `QuoteScanFast::IsQuoted`（方法）
-
-```cpp
-static bool IsQuoted(const char* text, SizeType length, char quote) noexcept
-```
-
-判断整段是否被同一对引号完整包裹。
-
-- 参数 `text`：文本。
-- 参数 `length`：字节数。
-- 参数 `quote`：引号字符。
-- 返回：完整包裹返回 true。
-#### `QuoteScanFast::InnerLength`（方法）
-
-```cpp
-static SizeType InnerLength(const char* text, SizeType length, char quote) noexcept
-```
-
-取引号内文本长度（不含引号）。
-
-- 参数 `text`：文本。
-- 参数 `length`：字节数。
-- 参数 `quote`：引号字符。
-- 返回：内部长度；未闭合返回 0。
 ## ASL/Text/QuoteScanKernels.h
 
 #### `QuoteScanKernels`（类型）
@@ -7678,58 +7480,6 @@ static SizeType Reverse(StringView text, String& output)
 - 参数 `text`：输入文本。
 - 参数 `output`：输出字符串（先清空）。
 - 返回：输出字节数。
-## ASL/Text/ReverseWordsFast.h
-
-#### `ReverseWordsFast`（类型）
-
-```cpp
-class ReverseWordsFast final {
-```
-
-原地翻转字符序列与单词顺序。
-
-- 说明：先整体翻转、再逐个单词翻转，两步都是双指针向中间靠拢， 每个字符被交换一次，额外空间为零。"单词"以空格、制表、换行分隔， 连续分隔符之间的空段会被跳过而不产生空单词。
-#### `ReverseWordsFast::ReverseWordsFast`（方法）
-
-```cpp
-ReverseWordsFast()
-```
-
-静态类，禁止实例化。
-
-#### `ReverseWordsFast::ReverseChars`（方法）
-
-```cpp
-static SizeType ReverseChars(char* text, SizeType length) noexcept
-```
-
-原地翻转整段字符。
-
-- 参数 `text`：字符缓冲。
-- 参数 `length`：字符数。
-- 返回：处理的字符数。
-#### `ReverseWordsFast::ReverseWords`（方法）
-
-```cpp
-static SizeType ReverseWords(char* text, SizeType length) noexcept
-```
-
-原地翻转单词顺序（单词内部字符保持原序）。
-
-- 参数 `text`：字符缓冲。
-- 参数 `length`：字符数。
-- 返回：单词个数。
-#### `ReverseWordsFast::CountWords`（方法）
-
-```cpp
-static SizeType CountWords(const char* text, SizeType length) noexcept
-```
-
-统计单词个数。
-
-- 参数 `text`：字符缓冲。
-- 参数 `length`：字符数。
-- 返回：单词个数。
 ## ASL/Text/RunLengthEncode.h
 
 #### `RunLengthEncode`（类型）
@@ -7880,83 +7630,6 @@ static SizeType Apply(StringView text, String& output)
 - 参数 `text`：输入文本。
 - 参数 `output`：输出字符串（先清空）。
 - 返回：输出字节数。
-## ASL/Text/SentenceSplitFast.h
-
-#### `SentenceSplitFast`（类型）
-
-```cpp
-class SentenceSplitFast final {
-```
-
-按终止符把文本切分成句子区间。
-
-- 说明：终止符为 '.'、'!'、'?' 三种；区间包含终止符本身， 但会去掉终止符前后的空白，句首空白不进入区间。 不追求语言学意义上的正确（不识别缩写与省略号），只保证确定性。
-#### `SentenceSplitFast::SentenceSplitFast`（方法）
-
-```cpp
-SentenceSplitFast()
-```
-
-静态类，禁止实例化。
-
-#### `SentenceSplitFast::Range`（类型）
-
-```cpp
-struct Range {
-```
-
-一个句子的字节区间，End 不含。
-
-#### `SentenceSplitFast::Range::Begin`（字段）
-
-```cpp
-SizeType Begin
-```
-
-起始偏移（含）。
-
-#### `SentenceSplitFast::Range::End`（字段）
-
-```cpp
-SizeType End
-```
-
-结束偏移（不含）。
-
-#### `SentenceSplitFast::Split`（方法）
-
-```cpp
-static SizeType Split(const Byte* data, SizeType length, Range* ranges, SizeType capacity) noexcept
-```
-
-把文本切分成句子区间。
-
-- 参数 `data`：文本字节。
-- 参数 `length`：字节数。
-- 参数 `ranges`：输出区间数组，长度不小于 capacity。
-- 参数 `capacity`：输出数组可容纳的区间数。
-- 返回：写入的句子数，不超过 capacity。
-#### `SentenceSplitFast::CountSentences`（方法）
-
-```cpp
-static SizeType CountSentences(const Byte* data, SizeType length) noexcept
-```
-
-统计句子数。
-
-- 参数 `data`：文本字节。
-- 参数 `length`：字节数。
-- 返回：句子数；空指针返回 0。
-#### `SentenceSplitFast::IsTerminator`（方法）
-
-```cpp
-static bool IsTerminator(Byte value) noexcept
-```
-
-判断字节是否为句子终止符。
-
-- 参数 `value`：待判断的字节。
-- 返回：是 '.'、'!' 或 '?' 时返回 true。
 ## ASL/Text/Slugify.h
 
 #### `SlugifyOptions`（类型）
@@ -8016,6 +7689,56 @@ class Slugify final {
 
 ASCII slug 生成器；全部为静态函数，无状态且线程安全。
 
+## ASL/Text/SlugifySuite.h
+
+#### `SlugifySuite`（类型）
+
+```cpp
+class SlugifySuite final {
+```
+
+URL 短横线标识与反转工具。
+
+#### `SlugifySuite::SlugifySuite`（方法）
+
+```cpp
+SlugifySuite()
+```
+
+静态类，禁止实例化。
+
+#### `SlugifySuite::Slugify`（方法）
+
+```cpp
+static SizeType Slugify(StringView text, String& output)
+```
+
+生成小写字母数字短横线 slug。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `SlugifySuite::IsSlug`（方法）
+
+```cpp
+static bool IsSlug(StringView text) noexcept
+```
+
+判断是否为合法 slug。
+
+- 参数 `text`：输入文本。
+- 返回：合法返回 true。
+#### `SlugifySuite::TitleFromSlug`（方法）
+
+```cpp
+static SizeType TitleFromSlug(StringView slug, String& output)
+```
+
+把 slug 转为首字母大写标题。
+
+- 参数 `slug`：输入 slug。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/Text/SnakeToCamel.h
 
 #### `SnakeToCamel`（类型）
@@ -9371,26 +9094,7 @@ static SizeType VisualColumn(StringView text, SizeType tabStop) noexcept
 - 参数 `text`：输入文本。
 - 参数 `tabStop`：制表宽度。
 - 返回：末尾列号。
-## ASL/Text/TabExpandFast.h
-
-#### `TabExpandFast`（类型）
-
-```cpp
-class TabExpandFast final {
-```
-
-把制表符展开成空格。
-
-- 说明：制表位按"当前列对齐到 tabWidth 的整数倍"计算，因此需要边写边维护列号； 换行符会把列号归零。先算展开后长度再写入，可以让调用方一次分配到位， 避免边写边扩容。
-#### `TabExpandFast::TabExpandFast`（方法）
-
-```cpp
-TabExpandFast()
-```
-
-静态类，禁止实例化。
-
-#### `TabExpandFast::ExpandedLength`（方法）
+#### `TabExpand::ExpandedLength`（方法）
 
 ```cpp
 static SizeType ExpandedLength(const char* text, SizeType length, SizeType tabWidth) noexcept
@@ -9402,7 +9106,7 @@ static SizeType ExpandedLength(const char* text, SizeType length, SizeType tabWi
 - 参数 `length`：字符数。
 - 参数 `tabWidth`：制表宽度，至少为 1。
 - 返回：展开后的字符数。
-#### `TabExpandFast::Expand`（方法）
+#### `TabExpand::Expand`（方法）
 
 ```cpp
 static SizeType Expand(const char* text, SizeType length, char* output, SizeType capacity, SizeType tabWidth) noexcept
@@ -9416,7 +9120,7 @@ static SizeType Expand(const char* text, SizeType length, char* output, SizeType
 - 参数 `capacity`：输出容量。
 - 参数 `tabWidth`：制表宽度，至少为 1。
 - 返回：实际写入的字符数；容量不足时返回 0。
-#### `TabExpandFast::CountTabs`（方法）
+#### `TabExpand::CountTabs`（方法）
 
 ```cpp
 static SizeType CountTabs(const char* text, SizeType length) noexcept
@@ -9429,23 +9133,23 @@ static SizeType CountTabs(const char* text, SizeType length) noexcept
 - 返回：制表符个数。
 ## ASL/Text/Text.h
 
-#### `AffixFast`（类型）
+#### `Affix`（类型）
 
 ```cpp
-class AffixFast final {
+class Affix final {
 ```
 
 字符串前后缀判定与剥离工具。
 
-#### `AffixFast::AffixFast`（方法）
+#### `Affix::Affix`（方法）
 
 ```cpp
-AffixFast()
+Affix()
 ```
 
 静态类，禁止实例化。
 
-#### `AffixFast::StartsWith`（方法）
+#### `Affix::StartsWith`（方法）
 
 ```cpp
 static bool StartsWith(StringView text, StringView prefix) noexcept
@@ -9456,7 +9160,7 @@ static bool StartsWith(StringView text, StringView prefix) noexcept
 - 参数 `text`：输入文本。
 - 参数 `prefix`：前缀。
 - 返回：以 prefix 开头返回 true；空前缀恒为 true。
-#### `AffixFast::EndsWith`（方法）
+#### `Affix::EndsWith`（方法）
 
 ```cpp
 static bool EndsWith(StringView text, StringView suffix) noexcept
@@ -9467,7 +9171,7 @@ static bool EndsWith(StringView text, StringView suffix) noexcept
 - 参数 `text`：输入文本。
 - 参数 `suffix`：后缀。
 - 返回：以 suffix 结尾返回 true；空后缀恒为 true。
-#### `AffixFast::StartsWithIgnoreCase`（方法）
+#### `Affix::StartsWithIgnoreCase`（方法）
 
 ```cpp
 static bool StartsWithIgnoreCase(StringView text, StringView prefix) noexcept
@@ -9478,7 +9182,7 @@ static bool StartsWithIgnoreCase(StringView text, StringView prefix) noexcept
 - 参数 `text`：输入文本。
 - 参数 `prefix`：前缀。
 - 返回：忽略 ASCII 大小写后匹配返回 true。
-#### `AffixFast::EndsWithIgnoreCase`（方法）
+#### `Affix::EndsWithIgnoreCase`（方法）
 
 ```cpp
 static bool EndsWithIgnoreCase(StringView text, StringView suffix) noexcept
@@ -9489,7 +9193,7 @@ static bool EndsWithIgnoreCase(StringView text, StringView suffix) noexcept
 - 参数 `text`：输入文本。
 - 参数 `suffix`：后缀。
 - 返回：忽略 ASCII 大小写后匹配返回 true。
-#### `AffixFast::CommonPrefixLength`（方法）
+#### `Affix::CommonPrefixLength`（方法）
 
 ```cpp
 static SizeType CommonPrefixLength(StringView left, StringView right) noexcept
@@ -9500,7 +9204,7 @@ static SizeType CommonPrefixLength(StringView left, StringView right) noexcept
 - 参数 `left`：第一个视图。
 - 参数 `right`：第二个视图。
 - 返回：公共前缀长度。
-#### `AffixFast::CommonSuffixLength`（方法）
+#### `Affix::CommonSuffixLength`（方法）
 
 ```cpp
 static SizeType CommonSuffixLength(StringView left, StringView right) noexcept
@@ -9511,7 +9215,7 @@ static SizeType CommonSuffixLength(StringView left, StringView right) noexcept
 - 参数 `left`：第一个视图。
 - 参数 `right`：第二个视图。
 - 返回：公共后缀长度。
-#### `AffixFast::StripPrefix`（方法）
+#### `Affix::StripPrefix`（方法）
 
 ```cpp
 static StringView StripPrefix(StringView text, StringView prefix) noexcept
@@ -9522,7 +9226,7 @@ static StringView StripPrefix(StringView text, StringView prefix) noexcept
 - 参数 `text`：输入文本。
 - 参数 `prefix`：待剥离前缀。
 - 返回：剥离后的视图；不匹配时原样返回。
-#### `AffixFast::StripSuffix`（方法）
+#### `Affix::StripSuffix`（方法）
 
 ```cpp
 static StringView StripSuffix(StringView text, StringView suffix) noexcept
@@ -9533,23 +9237,23 @@ static StringView StripSuffix(StringView text, StringView suffix) noexcept
 - 参数 `text`：输入文本。
 - 参数 `suffix`：待剥离后缀。
 - 返回：剥离后的视图；不匹配时原样返回。
-#### `AnsiStripFast`（类型）
+#### `AnsiStrip`（类型）
 
 ```cpp
-class AnsiStripFast final {
+class AnsiStrip final {
 ```
 
 ANSI 终端转义序列剥离与可见长度工具。
 
-#### `AnsiStripFast::AnsiStripFast`（方法）
+#### `AnsiStrip::AnsiStrip`（方法）
 
 ```cpp
-AnsiStripFast()
+AnsiStrip()
 ```
 
 静态类，禁止实例化。
 
-#### `AnsiStripFast::Strip`（方法）
+#### `AnsiStrip::Strip`（方法）
 
 ```cpp
 static SizeType Strip(StringView text, String& output)
@@ -9560,7 +9264,7 @@ static SizeType Strip(StringView text, String& output)
 - 参数 `text`：含终端控制序列的文本。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：可见字节数。
-#### `AnsiStripFast::HasAnsi`（方法）
+#### `AnsiStrip::HasAnsi`（方法）
 
 ```cpp
 static bool HasAnsi(StringView text) noexcept
@@ -9570,7 +9274,7 @@ static bool HasAnsi(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：存在至少一个转义序列返回 true。
-#### `AnsiStripFast::VisibleLength`（方法）
+#### `AnsiStrip::VisibleLength`（方法）
 
 ```cpp
 static SizeType VisibleLength(StringView text) noexcept
@@ -9580,23 +9284,23 @@ static SizeType VisibleLength(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：可见字节数。
-#### `AsciiTransformFast`（类型）
+#### `AsciiTransform`（类型）
 
 ```cpp
-class AsciiTransformFast final {
+class AsciiTransform final {
 ```
 
 ASCII 大小写与大小写互换工具。
 
-#### `AsciiTransformFast::AsciiTransformFast`（方法）
+#### `AsciiTransform::AsciiTransform`（方法）
 
 ```cpp
-AsciiTransformFast()
+AsciiTransform()
 ```
 
 静态类，禁止实例化。
 
-#### `AsciiTransformFast::ToUpperInPlace`（方法）
+#### `AsciiTransform::ToUpperInPlace`（方法）
 
 ```cpp
 static SizeType ToUpperInPlace(char* data, SizeType length) noexcept
@@ -9607,7 +9311,7 @@ static SizeType ToUpperInPlace(char* data, SizeType length) noexcept
 - 参数 `data`：可写字节缓冲。
 - 参数 `length`：字节数。
 - 返回：发生改变的字节个数；空指针返回 0。
-#### `AsciiTransformFast::ToLowerInPlace`（方法）
+#### `AsciiTransform::ToLowerInPlace`（方法）
 
 ```cpp
 static SizeType ToLowerInPlace(char* data, SizeType length) noexcept
@@ -9618,7 +9322,7 @@ static SizeType ToLowerInPlace(char* data, SizeType length) noexcept
 - 参数 `data`：可写字节缓冲。
 - 参数 `length`：字节数。
 - 返回：发生改变的字节个数；空指针返回 0。
-#### `AsciiTransformFast::SwapCaseInPlace`（方法）
+#### `AsciiTransform::SwapCaseInPlace`（方法）
 
 ```cpp
 static SizeType SwapCaseInPlace(char* data, SizeType length) noexcept
@@ -9629,7 +9333,7 @@ static SizeType SwapCaseInPlace(char* data, SizeType length) noexcept
 - 参数 `data`：可写字节缓冲。
 - 参数 `length`：字节数。
 - 返回：发生改变的字节个数；空指针返回 0。
-#### `AsciiTransformFast::ToUpper`（方法）
+#### `AsciiTransform::ToUpper`（方法）
 
 ```cpp
 static SizeType ToUpper(StringView text, String& output)
@@ -9640,7 +9344,7 @@ static SizeType ToUpper(StringView text, String& output)
 - 参数 `text`：输入文本。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：输出字节数。
-#### `AsciiTransformFast::ToLower`（方法）
+#### `AsciiTransform::ToLower`（方法）
 
 ```cpp
 static SizeType ToLower(StringView text, String& output)
@@ -9651,23 +9355,23 @@ static SizeType ToLower(StringView text, String& output)
 - 参数 `text`：输入文本。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：输出字节数。
-#### `Base36Fast`（类型）
+#### `Base36`（类型）
 
 ```cpp
-class Base36Fast final {
+class Base36 final {
 ```
 
 Base36 编解码器（大端字节串按无符号大整数解释）。
 
-#### `Base36Fast::Base36Fast`（方法）
+#### `Base36::Base36`（方法）
 
 ```cpp
-Base36Fast()
+Base36()
 ```
 
 静态类，禁止实例化。
 
-#### `Base36Fast::Alphabet`（方法）
+#### `Base36::Alphabet`（方法）
 
 ```cpp
 static const char* Alphabet() noexcept
@@ -9676,7 +9380,7 @@ static const char* Alphabet() noexcept
 Base36 字符表（小写）。
 
 - 返回：36 字符字母表指针。
-#### `Base36Fast::Encode`（方法）
+#### `Base36::Encode`（方法）
 
 ```cpp
 static String Encode(const UInt8* data, SizeType length)
@@ -9687,7 +9391,7 @@ static String Encode(const UInt8* data, SizeType length)
 - 参数 `data`：大端字节串；空或空指针返回空串。
 - 参数 `length`：字节数。
 - 返回：规范 Base36 文本（最小长度，零字节串为 "0"）。
-#### `Base36Fast::Decode`（方法）
+#### `Base36::Decode`（方法）
 
 ```cpp
 static bool Decode(StringView text, Collections::List<UInt8>& output)
@@ -9698,7 +9402,7 @@ static bool Decode(StringView text, Collections::List<UInt8>& output)
 - 参数 `text`：Base36 文本，大小写均可。
 - 参数 `output`：输出字节列表；失败时被清空。
 - 返回：字符合法返回 true；空文本成功且输出为空。
-#### `Base36Fast::IsValid`（方法）
+#### `Base36::IsValid`（方法）
 
 ```cpp
 static bool IsValid(StringView text) noexcept
@@ -9708,7 +9412,7 @@ static bool IsValid(StringView text) noexcept
 
 - 参数 `text`：待判定文本。
 - 返回：非空且全部字符合法返回 true。
-#### `Base36Fast::ValueOf`（方法）
+#### `Base36::ValueOf`（方法）
 
 ```cpp
 static int ValueOf(char ch) noexcept
@@ -9774,23 +9478,23 @@ Utf32BE = 5
 
 UTF-32 大端（00 00 FE FF）。
 
-#### `BomFast`（类型）
+#### `Bom`（类型）
 
 ```cpp
-class BomFast final {
+class Bom final {
 ```
 
 Unicode BOM 识别、剥离与写出工具。
 
-#### `BomFast::BomFast`（方法）
+#### `Bom::Bom`（方法）
 
 ```cpp
-BomFast()
+Bom()
 ```
 
 静态类，禁止实例化。
 
-#### `BomFast::Detect`（方法）
+#### `Bom::Detect`（方法）
 
 ```cpp
 static TextBomKind Detect(StringView text) noexcept
@@ -9800,7 +9504,7 @@ static TextBomKind Detect(StringView text) noexcept
 
 - 参数 `text`：输入字节视图。
 - 返回：识别出的 BOM 类型；无匹配返回 None。
-#### `BomFast::PrefixLength`（方法）
+#### `Bom::PrefixLength`（方法）
 
 ```cpp
 static SizeType PrefixLength(TextBomKind kind) noexcept
@@ -9810,7 +9514,7 @@ static SizeType PrefixLength(TextBomKind kind) noexcept
 
 - 参数 `kind`：BOM 类型。
 - 返回：字节数；None 返回 0。
-#### `BomFast::Strip`（方法）
+#### `Bom::Strip`（方法）
 
 ```cpp
 static StringView Strip(StringView text, TextBomKind& kind) noexcept
@@ -9821,7 +9525,7 @@ static StringView Strip(StringView text, TextBomKind& kind) noexcept
 - 参数 `text`：输入字节视图。
 - 参数 `kind`：输出识别到的 BOM 类型。
 - 返回：去掉 BOM 后的视图；无 BOM 时原样返回。
-#### `BomFast::Strip`（方法）
+#### `Bom::Strip`（方法）
 
 ```cpp
 static StringView Strip(StringView text) noexcept
@@ -9831,7 +9535,7 @@ static StringView Strip(StringView text) noexcept
 
 - 参数 `text`：输入字节视图。
 - 返回：去掉 BOM 后的视图；无 BOM 时原样返回。
-#### `BomFast::Prepend`（方法）
+#### `Bom::Prepend`（方法）
 
 ```cpp
 static SizeType Prepend(TextBomKind kind, String& output)
@@ -9842,23 +9546,23 @@ static SizeType Prepend(TextBomKind kind, String& output)
 - 参数 `kind`：要写入的 BOM 类型。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：写出的字节数；None 输出空串并返回 0。
-#### `CaseFoldFast`（类型）
+#### `CaseFold`（类型）
 
 ```cpp
-class CaseFoldFast final {
+class CaseFold final {
 ```
 
 ASCII 大小写折叠工具。
 
-#### `CaseFoldFast::CaseFoldFast`（方法）
+#### `CaseFold::CaseFold`（方法）
 
 ```cpp
-CaseFoldFast()
+CaseFold()
 ```
 
 静态类，禁止实例化。
 
-#### `CaseFoldFast::LowerTable`（方法）
+#### `CaseFold::LowerTable`（方法）
 
 ```cpp
 static const UInt8* LowerTable() noexcept
@@ -9867,7 +9571,7 @@ static const UInt8* LowerTable() noexcept
 小写查表（256 项，非字母项映射到自身）。
 
 - 返回：表指针。
-#### `CaseFoldFast::UpperTable`（方法）
+#### `CaseFold::UpperTable`（方法）
 
 ```cpp
 static const UInt8* UpperTable() noexcept
@@ -9876,7 +9580,7 @@ static const UInt8* UpperTable() noexcept
 大写查表（256 项）。
 
 - 返回：表指针。
-#### `CaseFoldFast::ToLower`（方法）
+#### `CaseFold::ToLower`（方法）
 
 ```cpp
 static String ToLower(StringView text)
@@ -9886,7 +9590,7 @@ static String ToLower(StringView text)
 
 - 参数 `text`：输入。
 - 返回：折叠结果。
-#### `CaseFoldFast::ToUpper`（方法）
+#### `CaseFold::ToUpper`（方法）
 
 ```cpp
 static String ToUpper(StringView text)
@@ -9896,7 +9600,7 @@ static String ToUpper(StringView text)
 
 - 参数 `text`：输入。
 - 返回：折叠结果。
-#### `CaseFoldFast::ToLowerInPlace`（方法）
+#### `CaseFold::ToLowerInPlace`（方法）
 
 ```cpp
 static void ToLowerInPlace(char* data, SizeType length) noexcept
@@ -9906,7 +9610,7 @@ static void ToLowerInPlace(char* data, SizeType length) noexcept
 
 - 参数 `data`：可写缓冲区。
 - 参数 `length`：字节数。
-#### `CaseFoldFast::ToUpperInPlace`（方法）
+#### `CaseFold::ToUpperInPlace`（方法）
 
 ```cpp
 static void ToUpperInPlace(char* data, SizeType length) noexcept
@@ -9916,7 +9620,7 @@ static void ToUpperInPlace(char* data, SizeType length) noexcept
 
 - 参数 `data`：可写缓冲区。
 - 参数 `length`：字节数。
-#### `CaseFoldFast::EqualsIgnoreCase`（方法）
+#### `CaseFold::EqualsIgnoreCase`（方法）
 
 ```cpp
 static bool EqualsIgnoreCase(StringView left, StringView right) noexcept
@@ -9927,7 +9631,7 @@ ASCII 不敏感相等比较（零分配）。
 - 参数 `left`：左值。
 - 参数 `right`：右值。
 - 返回：相等返回 true。
-#### `CaseFoldFast::IndexOfIgnoreCase`（方法）
+#### `CaseFold::IndexOfIgnoreCase`（方法）
 
 ```cpp
 static SizeType IndexOfIgnoreCase(StringView text, StringView pattern, SizeType start = 0) noexcept
@@ -9939,7 +9643,7 @@ ASCII 不敏感子串查找。
 - 参数 `pattern`：模式。
 - 参数 `start`：起始下标。
 - 返回：下标；未找到返回 InvalidIndex。
-#### `CaseFoldFast::IsUpper`（方法）
+#### `CaseFold::IsUpper`（方法）
 
 ```cpp
 static bool IsUpper(StringView text) noexcept
@@ -9949,15 +9653,15 @@ static bool IsUpper(StringView text) noexcept
 
 - 参数 `text`：文本。
 - 返回：全是大写返回 true（空串返回 false）。
-#### `CharClassFast`（类型）
+#### `CharClass`（类型）
 
 ```cpp
-class CharClassFast final {
+class CharClass final {
 ```
 
 ASCII 字符类别位掩码快速判定。
 
-#### `CharClassFast::Flags`（类型）
+#### `CharClass::Flags`（类型）
 
 ```cpp
 enum class Flags : UInt16 {
@@ -9965,7 +9669,7 @@ enum class Flags : UInt16 {
 
 字符属性位（可按位或组合）。
 
-#### `CharClassFast::Space`（枚举值）
+#### `CharClass::Space`（枚举值）
 
 ```cpp
 Space = 1u << 0
@@ -9973,7 +9677,7 @@ Space = 1u << 0
 
 ASCII 空白（0x09–0x0D 与空格）。
 
-#### `CharClassFast::Digit`（枚举值）
+#### `CharClass::Digit`（枚举值）
 
 ```cpp
 Digit = 1u << 1
@@ -9981,7 +9685,7 @@ Digit = 1u << 1
 
 十进制数字 0–9。
 
-#### `CharClassFast::Lower`（枚举值）
+#### `CharClass::Lower`（枚举值）
 
 ```cpp
 Lower = 1u << 2
@@ -9989,7 +9693,7 @@ Lower = 1u << 2
 
 小写字母 a–z。
 
-#### `CharClassFast::Upper`（枚举值）
+#### `CharClass::Upper`（枚举值）
 
 ```cpp
 Upper = 1u << 3
@@ -9997,7 +9701,7 @@ Upper = 1u << 3
 
 大写字母 A–Z。
 
-#### `CharClassFast::Alpha`（枚举值）
+#### `CharClass::Alpha`（枚举值）
 
 ```cpp
 Alpha = 1u << 4
@@ -10005,7 +9709,7 @@ Alpha = 1u << 4
 
 ASCII 字母。
 
-#### `CharClassFast::Alnum`（枚举值）
+#### `CharClass::Alnum`（枚举值）
 
 ```cpp
 Alnum = 1u << 5
@@ -10013,7 +9717,7 @@ Alnum = 1u << 5
 
 字母或数字。
 
-#### `CharClassFast::Hex`（枚举值）
+#### `CharClass::Hex`（枚举值）
 
 ```cpp
 Hex = 1u << 6
@@ -10021,7 +9725,7 @@ Hex = 1u << 6
 
 十六进制数字。
 
-#### `CharClassFast::IdentStart`（枚举值）
+#### `CharClass::IdentStart`（枚举值）
 
 ```cpp
 IdentStart = 1u << 7
@@ -10029,7 +9733,7 @@ IdentStart = 1u << 7
 
 标识符起始字符（字母或下划线）。
 
-#### `CharClassFast::IdentContinue`（枚举值）
+#### `CharClass::IdentContinue`（枚举值）
 
 ```cpp
 IdentContinue = 1u << 8
@@ -10037,15 +9741,15 @@ IdentContinue = 1u << 8
 
 标识符后续字符（字母、数字或下划线）。
 
-#### `CharClassFast::CharClassFast`（方法）
+#### `CharClass::CharClass`（方法）
 
 ```cpp
-CharClassFast()
+CharClass()
 ```
 
 静态类，禁止实例化。
 
-#### `CharClassFast::FlagTable`（方法）
+#### `CharClass::FlagTable`（方法）
 
 ```cpp
 static const UInt16* FlagTable() noexcept
@@ -10054,7 +9758,7 @@ static const UInt16* FlagTable() noexcept
 返回 256 项字符类别位图表。
 
 - 返回：只读 UInt16 表指针，按字节值索引。
-#### `CharClassFast::FlagsOf`（方法）
+#### `CharClass::FlagsOf`（方法）
 
 ```cpp
 static UInt16 FlagsOf(char value) noexcept
@@ -10064,7 +9768,7 @@ static UInt16 FlagsOf(char value) noexcept
 
 - 参数 `value`：字符字节。
 - 返回：属性位掩码。
-#### `CharClassFast::Is`（方法）
+#### `CharClass::Is`（方法）
 
 ```cpp
 static bool Is(char value, Flags required) noexcept
@@ -10075,7 +9779,7 @@ static bool Is(char value, Flags required) noexcept
 - 参数 `value`：字符字节。
 - 参数 `required`：所需类别位组合。
 - 返回：全部类别位均置位返回 true。
-#### `CharClassFast::HasAll`（方法）
+#### `CharClass::HasAll`（方法）
 
 ```cpp
 static bool HasAll(StringView text, Flags required) noexcept
@@ -10086,7 +9790,7 @@ static bool HasAll(StringView text, Flags required) noexcept
 - 参数 `text`：输入文本。
 - 参数 `required`：所需类别位组合。
 - 返回：全部满足返回 true；空输入返回 false。
-#### `CharClassFast::CountWith`（方法）
+#### `CharClass::CountWith`（方法）
 
 ```cpp
 static SizeType CountWith(StringView text, Flags required) noexcept
@@ -10097,7 +9801,7 @@ static SizeType CountWith(StringView text, Flags required) noexcept
 - 参数 `text`：输入文本。
 - 参数 `required`：所需类别位组合。
 - 返回：命中字节数。
-#### `CharClassFast::FindFirstWith`（方法）
+#### `CharClass::FindFirstWith`（方法）
 
 ```cpp
 static SizeType FindFirstWith(StringView text, Flags required, SizeType start = 0) noexcept
@@ -10109,7 +9813,7 @@ static SizeType FindFirstWith(StringView text, Flags required, SizeType start = 
 - 参数 `required`：所需类别位组合。
 - 参数 `start`：起始下标。
 - 返回：命中下标；未找到返回 InvalidIndex。
-#### `CharClassFast::FindFirstWithout`（方法）
+#### `CharClass::FindFirstWithout`（方法）
 
 ```cpp
 static SizeType FindFirstWithout(StringView text, Flags required, SizeType start = 0) noexcept
@@ -10121,23 +9825,23 @@ static SizeType FindFirstWithout(StringView text, Flags required, SizeType start
 - 参数 `required`：所需类别位组合。
 - 参数 `start`：起始下标。
 - 返回：首个不匹配下标；全部匹配返回 InvalidIndex。
-#### `CharFrequencyFast`（类型）
+#### `CharFrequency`（类型）
 
 ```cpp
-class CharFrequencyFast final {
+class CharFrequency final {
 ```
 
 ASCII 字节频率与字符分类统计工具。
 
-#### `CharFrequencyFast::CharFrequencyFast`（方法）
+#### `CharFrequency::CharFrequency`（方法）
 
 ```cpp
-CharFrequencyFast()
+CharFrequency()
 ```
 
 静态类，禁止实例化。
 
-#### `CharFrequencyFast::Count`（方法）
+#### `CharFrequency::Count`（方法）
 
 ```cpp
 static SizeType Count(StringView text, SizeType* counts) noexcept
@@ -10148,7 +9852,7 @@ static SizeType Count(StringView text, SizeType* counts) noexcept
 - 参数 `text`：输入文本。
 - 参数 `counts`：调用方提供的 256 项数组，调用前清零后累加。
 - 返回：非零计数项数；counts 为空指针时返回 0。
-#### `CharFrequencyFast::Distinct`（方法）
+#### `CharFrequency::Distinct`（方法）
 
 ```cpp
 static SizeType Distinct(StringView text) noexcept
@@ -10158,7 +9862,7 @@ static SizeType Distinct(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：不同字节数；空文本返回 0。
-#### `CharFrequencyFast::MaxByte`（方法）
+#### `CharFrequency::MaxByte`（方法）
 
 ```cpp
 static SizeType MaxByte(StringView text, UInt32& byteValue) noexcept
@@ -10169,7 +9873,7 @@ static SizeType MaxByte(StringView text, UInt32& byteValue) noexcept
 - 参数 `text`：输入文本。
 - 参数 `byteValue`：成功时写入最高频字节值，失败保持不变。
 - 返回：最高频字节出现次数；空文本返回 0。
-#### `CharFrequencyFast::LetterCount`（方法）
+#### `CharFrequency::LetterCount`（方法）
 
 ```cpp
 static SizeType LetterCount(StringView text) noexcept
@@ -10179,7 +9883,7 @@ static SizeType LetterCount(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：字母字节数。
-#### `CharFrequencyFast::DigitCount`（方法）
+#### `CharFrequency::DigitCount`（方法）
 
 ```cpp
 static SizeType DigitCount(StringView text) noexcept
@@ -10189,7 +9893,7 @@ static SizeType DigitCount(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：数字字节数。
-#### `CharFrequencyFast::WhitespaceCount`（方法）
+#### `CharFrequency::WhitespaceCount`（方法）
 
 ```cpp
 static SizeType WhitespaceCount(StringView text) noexcept
@@ -10199,7 +9903,7 @@ static SizeType WhitespaceCount(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：空白字节数。
-#### `CharFrequencyFast::CountChar`（方法）
+#### `CharFrequency::CountChar`（方法）
 
 ```cpp
 static SizeType CountChar(StringView text, char value) noexcept
@@ -10210,23 +9914,23 @@ static SizeType CountChar(StringView text, char value) noexcept
 - 参数 `text`：输入文本。
 - 参数 `value`：待统计字节。
 - 返回：出现次数。
-#### `CharsetNameFast`（类型）
+#### `CharsetName`（类型）
 
 ```cpp
-class CharsetNameFast final {
+class CharsetName final {
 ```
 
 字符集别名规范化工具。
 
-#### `CharsetNameFast::CharsetNameFast`（方法）
+#### `CharsetName::CharsetName`（方法）
 
 ```cpp
-CharsetNameFast()
+CharsetName()
 ```
 
 静态类，禁止实例化。
 
-#### `CharsetNameFast::Canonical`（方法）
+#### `CharsetName::Canonical`（方法）
 
 ```cpp
 static bool Canonical(StringView name, String& canonical)
@@ -10237,23 +9941,23 @@ static bool Canonical(StringView name, String& canonical)
 - 参数 `name`：输入名称（大小写、连字符、下划线、空格不限）。
 - 参数 `canonical`：输出标准名；未知时为空。
 - 返回：已识别返回 true。
-#### `EscapeHtmlFast`（类型）
+#### `EscapeHtml`（类型）
 
 ```cpp
-class EscapeHtmlFast final {
+class EscapeHtml final {
 ```
 
 HTML 特殊字符转义快速路径。
 
-#### `EscapeHtmlFast::EscapeHtmlFast`（方法）
+#### `EscapeHtml::EscapeHtml`（方法）
 
 ```cpp
-EscapeHtmlFast()
+EscapeHtml()
 ```
 
 静态类，禁止实例化。
 
-#### `EscapeHtmlFast::EscapeWidthTable`（方法）
+#### `EscapeHtml::EscapeWidthTable`（方法）
 
 ```cpp
 static const UInt8* EscapeWidthTable() noexcept
@@ -10262,7 +9966,7 @@ static const UInt8* EscapeWidthTable() noexcept
 返回 256 项转义宽度表（普通字节为 1，特殊字符为实体长度）。
 
 - 返回：只读表指针。
-#### `EscapeHtmlFast::EscapedLength`（方法）
+#### `EscapeHtml::EscapedLength`（方法）
 
 ```cpp
 static SizeType EscapedLength(StringView text) noexcept
@@ -10272,7 +9976,7 @@ static SizeType EscapedLength(StringView text) noexcept
 
 - 参数 `text`：原始文本。
 - 返回：转义输出长度。
-#### `EscapeHtmlFast::IsSafe`（方法）
+#### `EscapeHtml::IsSafe`（方法）
 
 ```cpp
 static bool IsSafe(StringView text) noexcept
@@ -10282,7 +9986,7 @@ static bool IsSafe(StringView text) noexcept
 
 - 参数 `text`：原始文本。
 - 返回：无需转义返回 true（空文本返回 true）。
-#### `EscapeHtmlFast::AppendEscaped`（方法）
+#### `EscapeHtml::AppendEscaped`（方法）
 
 ```cpp
 static void AppendEscaped(StringView text, String& output)
@@ -10292,7 +9996,7 @@ static void AppendEscaped(StringView text, String& output)
 
 - 参数 `text`：原始文本。
 - 参数 `output`：追加目标。
-#### `EscapeHtmlFast::Escape`（方法）
+#### `EscapeHtml::Escape`（方法）
 
 ```cpp
 static String Escape(StringView text)
@@ -10302,23 +10006,23 @@ static String Escape(StringView text)
 
 - 参数 `text`：原始文本。
 - 返回：转义结果。
-#### `GlobMatchFast`（类型）
+#### `GlobMatch`（类型）
 
 ```cpp
-class GlobMatchFast final {
+class GlobMatch final {
 ```
 
 shell 风格通配符匹配工具。
 
-#### `GlobMatchFast::GlobMatchFast`（方法）
+#### `GlobMatch::GlobMatch`（方法）
 
 ```cpp
-GlobMatchFast()
+GlobMatch()
 ```
 
 静态类，禁止实例化。
 
-#### `GlobMatchFast::Match`（方法）
+#### `GlobMatch::Match`（方法）
 
 ```cpp
 static bool Match(StringView pattern, StringView text) noexcept
@@ -10329,7 +10033,7 @@ static bool Match(StringView pattern, StringView text) noexcept
 - 参数 `pattern`：模式，支持 *、?、[abc]、[a-z]、[!abc] 与反斜杠转义。
 - 参数 `text`：待匹配文本。
 - 返回：完全匹配返回 true。
-#### `GlobMatchFast::HasWildcard`（方法）
+#### `GlobMatch::HasWildcard`（方法）
 
 ```cpp
 static bool HasWildcard(StringView pattern) noexcept
@@ -10339,7 +10043,7 @@ static bool HasWildcard(StringView pattern) noexcept
 
 - 参数 `pattern`：模式文本。
 - 返回：含有 *、? 或字符类返回 true。
-#### `GlobMatchFast::CountMatches`（方法）
+#### `GlobMatch::CountMatches`（方法）
 
 ```cpp
 static SizeType CountMatches(StringView pattern, const StringView* texts, SizeType count) noexcept
@@ -10351,23 +10055,23 @@ static SizeType CountMatches(StringView pattern, const StringView* texts, SizeTy
 - 参数 `texts`：待匹配文本数组。
 - 参数 `count`：文本个数。
 - 返回：匹配成功的文本个数；texts 为空指针时返回 0。
-#### `HtmlTagStripFast`（类型）
+#### `HtmlTagStrip`（类型）
 
 ```cpp
-class HtmlTagStripFast final {
+class HtmlTagStrip final {
 ```
 
 HTML 标签剥离工具（不做实体解码）。
 
-#### `HtmlTagStripFast::HtmlTagStripFast`（方法）
+#### `HtmlTagStrip::HtmlTagStrip`（方法）
 
 ```cpp
-HtmlTagStripFast()
+HtmlTagStrip()
 ```
 
 静态类，禁止实例化。
 
-#### `HtmlTagStripFast::Strip`（方法）
+#### `HtmlTagStrip::Strip`（方法）
 
 ```cpp
 static SizeType Strip(StringView html, String& output)
@@ -10378,7 +10082,7 @@ static SizeType Strip(StringView html, String& output)
 - 参数 `html`：输入 HTML 文本。
 - 参数 `output`：输出文本（先清空）。
 - 返回：输出字节数。
-#### `HtmlTagStripFast::CountTags`（方法）
+#### `HtmlTagStrip::CountTags`（方法）
 
 ```cpp
 static SizeType CountTags(StringView html) noexcept
@@ -10388,23 +10092,23 @@ static SizeType CountTags(StringView html) noexcept
 
 - 参数 `html`：输入 HTML 文本。
 - 返回：标签数量（不含注释与未闭合的 '<'）。
-#### `JoinFast`（类型）
+#### `JoinOps`（类型）
 
 ```cpp
-class JoinFast final {
+class JoinOps final {
 ```
 
 多个字符串视图的分隔连接工具。
 
-#### `JoinFast::JoinFast`（方法）
+#### `JoinOps::JoinOps`（方法）
 
 ```cpp
-JoinFast()
+JoinOps()
 ```
 
 静态类，禁止实例化。
 
-#### `JoinFast::TotalLength`（方法）
+#### `JoinOps::TotalLength`（方法）
 
 ```cpp
 static SizeType TotalLength(const StringView* items, SizeType count, StringView separator) noexcept
@@ -10416,7 +10120,7 @@ static SizeType TotalLength(const StringView* items, SizeType count, StringView 
 - 参数 `count`：元素个数。
 - 参数 `separator`：元素间分隔符。
 - 返回：连接结果字节数；元素为空或 items 为空指针时返回 0。
-#### `JoinFast::Join`（方法）
+#### `JoinOps::Join`（方法）
 
 ```cpp
 static SizeType Join(const StringView* items, SizeType count, StringView separator, String& output)
@@ -10429,7 +10133,7 @@ static SizeType Join(const StringView* items, SizeType count, StringView separat
 - 参数 `separator`：元素间分隔符。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：输出字节数。
-#### `JoinFast::JoinQuoted`（方法）
+#### `JoinOps::JoinQuoted`（方法）
 
 ```cpp
 static SizeType JoinQuoted(const StringView* items, SizeType count, StringView separator, char quote, String& output)
@@ -10443,23 +10147,23 @@ static SizeType JoinQuoted(const StringView* items, SizeType count, StringView s
 - 参数 `quote`：引用字符。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：输出字节数。
-#### `LineDiffFast`（类型）
+#### `LineDiff`（类型）
 
 ```cpp
-class LineDiffFast final {
+class LineDiff final {
 ```
 
 按行 LCS 差异计算工具。
 
-#### `LineDiffFast::LineDiffFast`（方法）
+#### `LineDiff::LineDiff`（方法）
 
 ```cpp
-LineDiffFast()
+LineDiff()
 ```
 
 静态类，禁止实例化。
 
-#### `LineDiffFast::RequiredCells`（方法）
+#### `LineDiff::RequiredCells`（方法）
 
 ```cpp
 static SizeType RequiredCells(SizeType leftCount, SizeType rightCount) noexcept
@@ -10470,7 +10174,7 @@ static SizeType RequiredCells(SizeType leftCount, SizeType rightCount) noexcept
 - 参数 `leftCount`：左行数。
 - 参数 `rightCount`：右行数。
 - 返回：(m+1)*(n+1)；溢出时返回 0。
-#### `LineDiffFast::LcsLength`（方法）
+#### `LineDiff::LcsLength`（方法）
 
 ```cpp
 static SizeType LcsLength(const StringView* left, SizeType leftCount, const StringView* right, SizeType rightCount, UInt32* dp, SizeType dpCapacity) noexcept
@@ -10485,7 +10189,7 @@ static SizeType LcsLength(const StringView* left, SizeType leftCount, const Stri
 - 参数 `dp`：长度至少 RequiredCells 的 DP 数组。
 - 参数 `dpCapacity`：DP 数组容量。
 - 返回：公共行数；参数非法返回 0。
-#### `LineDiffFast::Diff`（方法）
+#### `LineDiff::Diff`（方法）
 
 ```cpp
 static bool Diff(const StringView* left, SizeType leftCount, const StringView* right, SizeType rightCount, UInt32* dp, SizeType dpCapacity, UInt8* ops, SizeType opCapacity, SizeType& opCount) noexcept
@@ -10503,23 +10207,23 @@ static bool Diff(const StringView* left, SizeType leftCount, const StringView* r
 - 参数 `opCapacity`：至少 leftCount+rightCount。
 - 参数 `opCount`：成功时写入操作条数。
 - 返回：容量足够返回 true；否则返回 false 且不改输出。
-#### `LineEndingNormalizeFast`（类型）
+#### `LineEndingNormalizeOps`（类型）
 
 ```cpp
-class LineEndingNormalizeFast final {
+class LineEndingNormalizeOps final {
 ```
 
 行尾归一化（CRLF / CR → LF）工具。
 
-#### `LineEndingNormalizeFast::LineEndingNormalizeFast`（方法）
+#### `LineEndingNormalizeOps::LineEndingNormalizeOps`（方法）
 
 ```cpp
-LineEndingNormalizeFast()
+LineEndingNormalizeOps()
 ```
 
 静态类，禁止实例化。
 
-#### `LineEndingNormalizeFast::Counts`（类型）
+#### `LineEndingNormalizeOps::Counts`（类型）
 
 ```cpp
 struct Counts {
@@ -10527,7 +10231,7 @@ struct Counts {
 
 统计三类行尾出现次数。
 
-#### `LineEndingNormalizeFast::Counts::CrLf`（字段）
+#### `LineEndingNormalizeOps::Counts::CrLf`（字段）
 
 ```cpp
 SizeType CrLf
@@ -10535,7 +10239,7 @@ SizeType CrLf
 
 CRLF 双字节行尾个数。
 
-#### `LineEndingNormalizeFast::Counts::Lf`（字段）
+#### `LineEndingNormalizeOps::Counts::Lf`（字段）
 
 ```cpp
 SizeType Lf
@@ -10543,7 +10247,7 @@ SizeType Lf
 
 独立的 LF（非 CRLF）个数。
 
-#### `LineEndingNormalizeFast::Counts::Cr`（字段）
+#### `LineEndingNormalizeOps::Counts::Cr`（字段）
 
 ```cpp
 SizeType Cr
@@ -10551,7 +10255,7 @@ SizeType Cr
 
 独立的 CR（非 CRLF）个数。
 
-#### `LineEndingNormalizeFast::Counts::Total`（方法）
+#### `LineEndingNormalizeOps::Counts::Total`（方法）
 
 ```cpp
 SizeType Total() const noexcept
@@ -10560,7 +10264,7 @@ SizeType Total() const noexcept
 总行数（行尾总数）。
 
 - 返回：CrLf + Lf + Cr。
-#### `LineEndingNormalizeFast::Count`（方法）
+#### `LineEndingNormalizeOps::Count`（方法）
 
 ```cpp
 static Counts Count(StringView text) noexcept
@@ -10570,7 +10274,7 @@ static Counts Count(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：分类计数。
-#### `LineEndingNormalizeFast::NormalizedLength`（方法）
+#### `LineEndingNormalizeOps::NormalizedLength`（方法）
 
 ```cpp
 static SizeType NormalizedLength(StringView text) noexcept
@@ -10580,7 +10284,7 @@ static SizeType NormalizedLength(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：Normalize 返回的字符串长度。
-#### `LineEndingNormalizeFast::IsNormalized`（方法）
+#### `LineEndingNormalizeOps::IsNormalized`（方法）
 
 ```cpp
 static bool IsNormalized(StringView text) noexcept
@@ -10590,7 +10294,7 @@ static bool IsNormalized(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：无 CR 返回 true。
-#### `LineEndingNormalizeFast::NormalizeInto`（方法）
+#### `LineEndingNormalizeOps::NormalizeInto`（方法）
 
 ```cpp
 static void NormalizeInto(StringView text, String& output)
@@ -10600,7 +10304,7 @@ static void NormalizeInto(StringView text, String& output)
 
 - 参数 `text`：输入文本。
 - 参数 `output`：追加目标。
-#### `LineEndingNormalizeFast::Normalize`（方法）
+#### `LineEndingNormalizeOps::Normalize`（方法）
 
 ```cpp
 static String Normalize(StringView text)
@@ -10610,7 +10314,7 @@ static String Normalize(StringView text)
 
 - 参数 `text`：输入文本。
 - 返回：归一化结果。
-#### `LineEndingNormalizeFast::NormalizeInPlace`（方法）
+#### `LineEndingNormalizeOps::NormalizeInPlace`（方法）
 
 ```cpp
 static SizeType NormalizeInPlace(char* data, SizeType length) noexcept
@@ -10621,15 +10325,15 @@ static SizeType NormalizeInPlace(char* data, SizeType length) noexcept
 - 参数 `data`：可写字符缓冲区。
 - 参数 `length`：原始有效长度。
 - 返回：归一化后的有效长度；data 为空时返回 0。
-#### `LineScanFast`（类型）
+#### `LineScan`（类型）
 
 ```cpp
-class LineScanFast final {
+class LineScan final {
 ```
 
 零拷贝逐行扫描游标工具。
 
-#### `LineScanFast::Cursor`（类型）
+#### `LineScan::Cursor`（类型）
 
 ```cpp
 struct Cursor {
@@ -10637,7 +10341,7 @@ struct Cursor {
 
 扫描状态：源文本、当前偏移与已读行号。
 
-#### `LineScanFast::Cursor::Source`（字段）
+#### `LineScan::Cursor::Source`（字段）
 
 ```cpp
 StringView Source
@@ -10645,7 +10349,7 @@ StringView Source
 
 源文本视图。
 
-#### `LineScanFast::Cursor::Offset`（字段）
+#### `LineScan::Cursor::Offset`（字段）
 
 ```cpp
 SizeType Offset
@@ -10653,7 +10357,7 @@ SizeType Offset
 
 下一行起始字节偏移。
 
-#### `LineScanFast::Cursor::LineIndex`（字段）
+#### `LineScan::Cursor::LineIndex`（字段）
 
 ```cpp
 SizeType LineIndex
@@ -10661,15 +10365,15 @@ SizeType LineIndex
 
 已返回行数（从 0 开始计数）。
 
-#### `LineScanFast::LineScanFast`（方法）
+#### `LineScan::LineScan`（方法）
 
 ```cpp
-LineScanFast()
+LineScan()
 ```
 
 静态类，禁止实例化。
 
-#### `LineScanFast::Begin`（方法）
+#### `LineScan::Begin`（方法）
 
 ```cpp
 static Cursor Begin(StringView text) noexcept
@@ -10679,7 +10383,7 @@ static Cursor Begin(StringView text) noexcept
 
 - 参数 `text`：源文本。
 - 返回：初始游标。
-#### `LineScanFast::Next`（方法）
+#### `LineScan::Next`（方法）
 
 ```cpp
 static bool Next(Cursor& cursor, StringView& line) noexcept
@@ -10690,7 +10394,7 @@ static bool Next(Cursor& cursor, StringView& line) noexcept
 - 参数 `cursor`：读写游标，成功后推进到下一行。
 - 参数 `line`：输出行视图；结束后清空。
 - 返回：读到一行返回 true；到达末尾返回 false。
-#### `LineScanFast::Count`（方法）
+#### `LineScan::Count`（方法）
 
 ```cpp
 static SizeType Count(StringView text) noexcept
@@ -10700,7 +10404,7 @@ static SizeType Count(StringView text) noexcept
 
 - 参数 `text`：源文本。
 - 返回：行数。
-#### `LineScanFast::Collect`（方法）
+#### `LineScan::Collect`（方法）
 
 ```cpp
 static Collections::List<StringView> Collect(StringView text)
@@ -10710,7 +10414,7 @@ static Collections::List<StringView> Collect(StringView text)
 
 - 参数 `text`：源文本。
 - 返回：行视图列表，生命周期与 text 一致。
-#### `LineScanFast::LineAt`（方法）
+#### `LineScan::LineAt`（方法）
 
 ```cpp
 static bool LineAt(StringView text, SizeType lineIndex, StringView& line) noexcept
@@ -10722,23 +10426,23 @@ static bool LineAt(StringView text, SizeType lineIndex, StringView& line) noexce
 - 参数 `lineIndex`：目标行号（从 0 开始）。
 - 参数 `line`：命中行视图。
 - 返回：行号存在返回 true，否则 false 且不修改 line。
-#### `NumberParseFast`（类型）
+#### `NumberParse`（类型）
 
 ```cpp
-class NumberParseFast final {
+class NumberParse final {
 ```
 
 严格整数文本解析快速路径。
 
-#### `NumberParseFast::NumberParseFast`（方法）
+#### `NumberParse::NumberParse`（方法）
 
 ```cpp
-NumberParseFast()
+NumberParse()
 ```
 
 静态类，禁止实例化。
 
-#### `NumberParseFast::DecimalDigitTable`（方法）
+#### `NumberParse::DecimalDigitTable`（方法）
 
 ```cpp
 static const UInt8* DecimalDigitTable() noexcept
@@ -10747,7 +10451,7 @@ static const UInt8* DecimalDigitTable() noexcept
 返回 256 项十进制数字值表（非数字为 0xFF）。
 
 - 返回：只读表指针。
-#### `NumberParseFast::HexDigitTable`（方法）
+#### `NumberParse::HexDigitTable`（方法）
 
 ```cpp
 static const UInt8* HexDigitTable() noexcept
@@ -10756,7 +10460,7 @@ static const UInt8* HexDigitTable() noexcept
 返回 256 项十六进制数字值表（非十六进制数字为 0xFF）。
 
 - 返回：只读表指针。
-#### `NumberParseFast::TryParseUInt64`（方法）
+#### `NumberParse::TryParseUInt64`（方法）
 
 ```cpp
 static bool TryParseUInt64(StringView text, UInt64& output) noexcept
@@ -10767,7 +10471,7 @@ static bool TryParseUInt64(StringView text, UInt64& output) noexcept
 - 参数 `text`：输入文本。
 - 参数 `output`：成功时写入结果，失败保持不变。
 - 返回：整串合法且未溢出返回 true。
-#### `NumberParseFast::TryParseInt64`（方法）
+#### `NumberParse::TryParseInt64`（方法）
 
 ```cpp
 static bool TryParseInt64(StringView text, Int64& output) noexcept
@@ -10778,7 +10482,7 @@ static bool TryParseInt64(StringView text, Int64& output) noexcept
 - 参数 `text`：输入文本。
 - 参数 `output`：成功时写入结果，失败保持不变。
 - 返回：整串合法且在 Int64 范围内返回 true。
-#### `NumberParseFast::TryParseInt32`（方法）
+#### `NumberParse::TryParseInt32`（方法）
 
 ```cpp
 static bool TryParseInt32(StringView text, Int32& output) noexcept
@@ -10789,7 +10493,7 @@ static bool TryParseInt32(StringView text, Int32& output) noexcept
 - 参数 `text`：输入文本。
 - 参数 `output`：成功时写入结果，失败保持不变。
 - 返回：整串合法且在 Int32 范围内返回 true。
-#### `NumberParseFast::TryParseHex64`（方法）
+#### `NumberParse::TryParseHex64`（方法）
 
 ```cpp
 static bool TryParseHex64(StringView text, UInt64& output) noexcept
@@ -10800,7 +10504,7 @@ static bool TryParseHex64(StringView text, UInt64& output) noexcept
 - 参数 `text`：输入文本。
 - 参数 `output`：成功时写入结果，失败保持不变。
 - 返回：整串合法且未溢出返回 true。
-#### `NumberParseFast::ParseInt64Or`（方法）
+#### `NumberParse::ParseInt64Or`（方法）
 
 ```cpp
 static Int64 ParseInt64Or(StringView text, Int64 fallback) noexcept
@@ -10811,23 +10515,23 @@ static Int64 ParseInt64Or(StringView text, Int64 fallback) noexcept
 - 参数 `text`：输入文本。
 - 参数 `fallback`：解析失败时返回的值。
 - 返回：解析结果或 fallback。
-#### `PaddingFast`（类型）
+#### `Padding`（类型）
 
 ```cpp
-class PaddingFast final {
+class Padding final {
 ```
 
 字符串与数字填充格式化工具。
 
-#### `PaddingFast::PaddingFast`（方法）
+#### `Padding::Padding`（方法）
 
 ```cpp
-PaddingFast()
+Padding()
 ```
 
 静态类，禁止实例化。
 
-#### `PaddingFast::AppendLeft`（方法）
+#### `Padding::AppendLeft`（方法）
 
 ```cpp
 static void AppendLeft(StringView text, SizeType width, String& output, char fill = ' ')
@@ -10839,7 +10543,7 @@ static void AppendLeft(StringView text, SizeType width, String& output, char fil
 - 参数 `width`：目标字节宽度。
 - 参数 `output`：追加目标。
 - 参数 `fill`：填充字节，默认空格。
-#### `PaddingFast::AppendRight`（方法）
+#### `Padding::AppendRight`（方法）
 
 ```cpp
 static void AppendRight(StringView text, SizeType width, String& output, char fill = ' ')
@@ -10851,7 +10555,7 @@ static void AppendRight(StringView text, SizeType width, String& output, char fi
 - 参数 `width`：目标字节宽度。
 - 参数 `output`：追加目标。
 - 参数 `fill`：填充字节。
-#### `PaddingFast::AppendCenter`（方法）
+#### `Padding::AppendCenter`（方法）
 
 ```cpp
 static void AppendCenter(StringView text, SizeType width, String& output, char fill = ' ')
@@ -10863,7 +10567,7 @@ static void AppendCenter(StringView text, SizeType width, String& output, char f
 - 参数 `width`：目标字节宽度。
 - 参数 `output`：追加目标。
 - 参数 `fill`：填充字节。
-#### `PaddingFast::Left`（方法）
+#### `Padding::Left`（方法）
 
 ```cpp
 static String Left(StringView text, SizeType width, char fill = ' ')
@@ -10875,7 +10579,7 @@ static String Left(StringView text, SizeType width, char fill = ' ')
 - 参数 `width`：目标宽度。
 - 参数 `fill`：填充字节。
 - 返回：填充结果。
-#### `PaddingFast::Right`（方法）
+#### `Padding::Right`（方法）
 
 ```cpp
 static String Right(StringView text, SizeType width, char fill = ' ')
@@ -10887,7 +10591,7 @@ static String Right(StringView text, SizeType width, char fill = ' ')
 - 参数 `width`：目标宽度。
 - 参数 `fill`：填充字节。
 - 返回：填充结果。
-#### `PaddingFast::Center`（方法）
+#### `Padding::Center`（方法）
 
 ```cpp
 static String Center(StringView text, SizeType width, char fill = ' ')
@@ -10899,7 +10603,7 @@ static String Center(StringView text, SizeType width, char fill = ' ')
 - 参数 `width`：目标宽度。
 - 参数 `fill`：填充字节。
 - 返回：填充结果。
-#### `PaddingFast::AppendZeroPadded`（方法）
+#### `Padding::AppendZeroPadded`（方法）
 
 ```cpp
 static void AppendZeroPadded(Int64 value, SizeType width, String& output)
@@ -10910,15 +10614,15 @@ static void AppendZeroPadded(Int64 value, SizeType width, String& output)
 - 参数 `value`：有符号整数。
 - 参数 `width`：最小总字符数（负号计入宽度）。
 - 参数 `output`：追加目标。
-#### `PorterStemmerFast`（类型）
+#### `PorterStemmerMemo`（类型）
 
 ```cpp
-class PorterStemmerFast final {
+class PorterStemmerMemo final {
 ```
 
 带缓存的 Porter 词干提取器。
 
-#### `PorterStemmerFast::MaxCacheEntries`（字段）
+#### `PorterStemmerMemo::MaxCacheEntries`（字段）
 
 ```cpp
 static constexpr SizeType MaxCacheEntries = 4096
@@ -10926,7 +10630,7 @@ static constexpr SizeType MaxCacheEntries = 4096
 
 缓存容量上限。
 
-#### `PorterStemmerFast::Clear`（方法）
+#### `PorterStemmerMemo::Clear`（方法）
 
 ```cpp
 void Clear() noexcept
@@ -10934,7 +10638,7 @@ void Clear() noexcept
 
 清空缓存与计数。
 
-#### `PorterStemmerFast::CacheHits`（方法）
+#### `PorterStemmerMemo::CacheHits`（方法）
 
 ```cpp
 SizeType CacheHits() const noexcept
@@ -10943,7 +10647,7 @@ SizeType CacheHits() const noexcept
 命中次数。
 
 - 返回：缓存命中数。
-#### `PorterStemmerFast::CacheMisses`（方法）
+#### `PorterStemmerMemo::CacheMisses`（方法）
 
 ```cpp
 SizeType CacheMisses() const noexcept
@@ -10952,7 +10656,7 @@ SizeType CacheMisses() const noexcept
 未命中次数。
 
 - 返回：缓存未命中数。
-#### `PorterStemmerFast::CacheSize`（方法）
+#### `PorterStemmerMemo::CacheSize`（方法）
 
 ```cpp
 SizeType CacheSize() const noexcept
@@ -10961,7 +10665,7 @@ SizeType CacheSize() const noexcept
 当前缓存条目数。
 
 - 返回：条目数。
-#### `PorterStemmerFast::Stem`（方法）
+#### `PorterStemmerMemo::Stem`（方法）
 
 ```cpp
 String Stem(StringView word)
@@ -10971,7 +10675,7 @@ String Stem(StringView word)
 
 - 参数 `word`：单词。
 - 返回：词干；非 ASCII 词原样返回。
-#### `PorterStemmerFast::StemUncached`（方法）
+#### `PorterStemmerMemo::StemUncached`（方法）
 
 ```cpp
 static String StemUncached(StringView word)
@@ -10981,7 +10685,7 @@ static String StemUncached(StringView word)
 
 - 参数 `word`：单词。
 - 返回：词干；非 ASCII 词原样返回。
-#### `PorterStemmerFast::IsAsciiWord`（方法）
+#### `PorterStemmerMemo::IsAsciiWord`（方法）
 
 ```cpp
 static bool IsAsciiWord(StringView word) noexcept
@@ -10991,23 +10695,23 @@ static bool IsAsciiWord(StringView word) noexcept
 
 - 参数 `word`：单词。
 - 返回：全是 ASCII 字符返回 true（空词返回 false）。
-#### `ReplaceAllFast`（类型）
+#### `ReplaceAll`（类型）
 
 ```cpp
-class ReplaceAllFast final {
+class ReplaceAll final {
 ```
 
 子串非重叠替换、删除与计数工具。
 
-#### `ReplaceAllFast::ReplaceAllFast`（方法）
+#### `ReplaceAll::ReplaceAll`（方法）
 
 ```cpp
-ReplaceAllFast()
+ReplaceAll()
 ```
 
 静态类，禁止实例化。
 
-#### `ReplaceAllFast::Count`（方法）
+#### `ReplaceAll::Count`（方法）
 
 ```cpp
 static SizeType Count(StringView text, StringView from) noexcept
@@ -11018,7 +10722,7 @@ static SizeType Count(StringView text, StringView from) noexcept
 - 参数 `text`：输入文本。
 - 参数 `from`：待查找子串；空串返回 0。
 - 返回：非重叠出现次数。
-#### `ReplaceAllFast::Replace`（方法）
+#### `ReplaceAll::Replace`（方法）
 
 ```cpp
 static SizeType Replace(StringView text, StringView from, StringView to, String& output)
@@ -11031,7 +10735,7 @@ static SizeType Replace(StringView text, StringView from, StringView to, String&
 - 参数 `to`：替换目标串。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：实际替换次数。
-#### `ReplaceAllFast::Erase`（方法）
+#### `ReplaceAll::Erase`（方法）
 
 ```cpp
 static SizeType Erase(StringView text, StringView pattern, String& output)
@@ -11043,23 +10747,23 @@ static SizeType Erase(StringView text, StringView pattern, String& output)
 - 参数 `pattern`：待删除子串；空串时原样输出并返回 0。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：删除次数。
-#### `ShellQuoteFast`（类型）
+#### `ShellQuote`（类型）
 
 ```cpp
-class ShellQuoteFast final {
+class ShellQuote final {
 ```
 
 POSIX shell 参数引用工具。
 
-#### `ShellQuoteFast::ShellQuoteFast`（方法）
+#### `ShellQuote::ShellQuote`（方法）
 
 ```cpp
-ShellQuoteFast()
+ShellQuote()
 ```
 
 静态类，禁止实例化。
 
-#### `ShellQuoteFast::NeedsQuote`（方法）
+#### `ShellQuote::NeedsQuote`（方法）
 
 ```cpp
 static bool NeedsQuote(StringView text) noexcept
@@ -11069,7 +10773,7 @@ static bool NeedsQuote(StringView text) noexcept
 
 - 参数 `text`：待判定文本。
 - 返回：空串或含不安全字符返回 true。
-#### `ShellQuoteFast::Quote`（方法）
+#### `ShellQuote::Quote`（方法）
 
 ```cpp
 static SizeType Quote(StringView text, String& output)
@@ -11080,7 +10784,7 @@ static SizeType Quote(StringView text, String& output)
 - 参数 `text`：原始文本。
 - 参数 `output`：输出字符串（先清空）。
 - 返回：输出字节数。
-#### `ShellQuoteFast::QuoteAll`（方法）
+#### `ShellQuote::QuoteAll`（方法）
 
 ```cpp
 static SizeType QuoteAll(const StringView* arguments, SizeType count, String& output)
@@ -11092,15 +10796,15 @@ static SizeType QuoteAll(const StringView* arguments, SizeType count, String& ou
 - 参数 `count`：参数个数。
 - 参数 `output`：输出字符串（先清空）。
 - 返回：输出字节数。
-#### `SplitAnyFast`（类型）
+#### `SplitAny`（类型）
 
 ```cpp
-class SplitAnyFast final {
+class SplitAny final {
 ```
 
 按任意 ASCII 分隔符集合切分的零拷贝游标。
 
-#### `SplitAnyFast::Cursor`（类型）
+#### `SplitAny::Cursor`（类型）
 
 ```cpp
 struct Cursor {
@@ -11108,7 +10812,7 @@ struct Cursor {
 
 分词游标：源视图、当前位置与分隔符位图。
 
-#### `SplitAnyFast::Cursor::Source`（字段）
+#### `SplitAny::Cursor::Source`（字段）
 
 ```cpp
 StringView Source
@@ -11116,7 +10820,7 @@ StringView Source
 
 待扫描源文本。
 
-#### `SplitAnyFast::Cursor::Offset`（字段）
+#### `SplitAny::Cursor::Offset`（字段）
 
 ```cpp
 SizeType Offset
@@ -11124,7 +10828,7 @@ SizeType Offset
 
 当前读取偏移。
 
-#### `SplitAnyFast::Cursor::Separators`（字段）
+#### `SplitAny::Cursor::Separators`（字段）
 
 ```cpp
 UInt8 Separators[256] = {}
@@ -11132,7 +10836,7 @@ UInt8 Separators[256] = {}
 
 256 项分隔符位图（1 表示该字节为分隔符）。
 
-#### `SplitAnyFast::Cursor::Done`（字段）
+#### `SplitAny::Cursor::Done`（字段）
 
 ```cpp
 bool Done = false
@@ -11140,15 +10844,15 @@ bool Done = false
 
 是否已产出最后一个片段（用于无分隔符与末尾空段）。
 
-#### `SplitAnyFast::SplitAnyFast`（方法）
+#### `SplitAny::SplitAny`（方法）
 
 ```cpp
-SplitAnyFast()
+SplitAny()
 ```
 
 静态类，禁止实例化。
 
-#### `SplitAnyFast::Begin`（方法）
+#### `SplitAny::Begin`（方法）
 
 ```cpp
 static Cursor Begin(StringView text, StringView separators) noexcept
@@ -11159,7 +10863,7 @@ static Cursor Begin(StringView text, StringView separators) noexcept
 - 参数 `text`：源文本。
 - 参数 `separators`：任意字符分隔符集合；空集合视为无分隔符。
 - 返回：已布置位图的游标。
-#### `SplitAnyFast::Next`（方法）
+#### `SplitAny::Next`（方法）
 
 ```cpp
 static bool Next(Cursor& cursor, StringView& piece) noexcept
@@ -11170,7 +10874,7 @@ static bool Next(Cursor& cursor, StringView& piece) noexcept
 - 参数 `cursor`：读写游标。
 - 参数 `piece`：成功时写入片段视图，结束后为空；片段可为空串。
 - 返回：仍有片段返回 true，读完返回 false。
-#### `SplitAnyFast::Count`（方法）
+#### `SplitAny::Count`（方法）
 
 ```cpp
 static SizeType Count(StringView text, StringView separators) noexcept
@@ -11181,7 +10885,7 @@ static SizeType Count(StringView text, StringView separators) noexcept
 - 参数 `text`：源文本。
 - 参数 `separators`：分隔符集合。
 - 返回：片段个数；空文本返回 1。
-#### `SplitAnyFast::Collect`（方法）
+#### `SplitAny::Collect`（方法）
 
 ```cpp
 static Collections::List<StringView> Collect( StringView text, StringView separators, bool removeEmpty = false, SizeType limit = 0)
@@ -11194,23 +10898,23 @@ static Collections::List<StringView> Collect( StringView text, StringView separa
 - 参数 `removeEmpty`：true 时丢弃空片段。
 - 参数 `limit`：最多收集片段数；0 表示不限制。
 - 返回：片段视图列表，生命周期与 text 一致。
-#### `SqueezeSpacesFast`（类型）
+#### `SqueezeSpaces`（类型）
 
 ```cpp
-class SqueezeSpacesFast final {
+class SqueezeSpaces final {
 ```
 
 ASCII 空白折叠、词数统计与空文本判断。
 
-#### `SqueezeSpacesFast::SqueezeSpacesFast`（方法）
+#### `SqueezeSpaces::SqueezeSpaces`（方法）
 
 ```cpp
-SqueezeSpacesFast()
+SqueezeSpaces()
 ```
 
 静态类，禁止实例化。
 
-#### `SqueezeSpacesFast::IsSpace`（方法）
+#### `SqueezeSpaces::IsSpace`（方法）
 
 ```cpp
 static bool IsSpace(char ch) noexcept
@@ -11220,7 +10924,7 @@ static bool IsSpace(char ch) noexcept
 
 - 参数 `ch`：输入字节。
 - 返回：是空白返回 true。
-#### `SqueezeSpacesFast::Squeeze`（方法）
+#### `SqueezeSpaces::Squeeze`（方法）
 
 ```cpp
 static SizeType Squeeze(StringView text, String& output, bool trim = true)
@@ -11232,7 +10936,7 @@ static SizeType Squeeze(StringView text, String& output, bool trim = true)
 - 参数 `output`：输出字符串（先清空）。
 - 参数 `trim`：是否去除首尾空白。
 - 返回：输出字节数。
-#### `SqueezeSpacesFast::CountWords`（方法）
+#### `SqueezeSpaces::CountWords`（方法）
 
 ```cpp
 static SizeType CountWords(StringView text) noexcept
@@ -11242,7 +10946,7 @@ static SizeType CountWords(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：词数（连续空白不重复计数）。
-#### `SqueezeSpacesFast::IsBlank`（方法）
+#### `SqueezeSpaces::IsBlank`（方法）
 
 ```cpp
 static bool IsBlank(StringView text) noexcept
@@ -11332,23 +11036,23 @@ TokenScanKind Kind = TokenScanKind::End
 
 token 类别；输入结束时为 End。
 
-#### `TokenScanFast`（类型）
+#### `TokenScan`（类型）
 
 ```cpp
-class TokenScanFast final {
+class TokenScan final {
 ```
 
 零拷贝词法扫描工具。
 
-#### `TokenScanFast::TokenScanFast`（方法）
+#### `TokenScan::TokenScan`（方法）
 
 ```cpp
-TokenScanFast()
+TokenScan()
 ```
 
 静态类，禁止实例化。
 
-#### `TokenScanFast::Next`（方法）
+#### `TokenScan::Next`（方法）
 
 ```cpp
 static bool Next(StringView text, SizeType& offset, TokenScanToken& token) noexcept
@@ -11360,23 +11064,23 @@ static bool Next(StringView text, SizeType& offset, TokenScanToken& token) noexc
 - 参数 `offset`：读写字节偏移，成功后推进到 token 末尾。
 - 参数 `token`：输出 token 视图与类别。
 - 返回：读到 token 返回 true；输入空白或结束时返回 false（token.Kind 为 End）。
-#### `TrimFast`（类型）
+#### `TrimOps`（类型）
 
 ```cpp
-class TrimFast final {
+class TrimOps final {
 ```
 
 ASCII 空白裁剪快速路径。
 
-#### `TrimFast::TrimFast`（方法）
+#### `TrimOps::TrimOps`（方法）
 
 ```cpp
-TrimFast()
+TrimOps()
 ```
 
 静态类，禁止实例化。
 
-#### `TrimFast::WhitespaceTable`（方法）
+#### `TrimOps::WhitespaceTable`（方法）
 
 ```cpp
 static const UInt8* WhitespaceTable() noexcept
@@ -11385,7 +11089,7 @@ static const UInt8* WhitespaceTable() noexcept
 返回 256 项空白标记表（空格、制表、换行、回车、垂直制表、换页、NUL）。
 
 - 返回：只读表指针，下标为字节值。
-#### `TrimFast::IsWhite`（方法）
+#### `TrimOps::IsWhite`（方法）
 
 ```cpp
 static bool IsWhite(char value) noexcept
@@ -11395,7 +11099,7 @@ static bool IsWhite(char value) noexcept
 
 - 参数 `value`：字节值。
 - 返回：是空白返回 true。
-#### `TrimFast::Trim`（方法）
+#### `TrimOps::Trim`（方法）
 
 ```cpp
 static StringView Trim(StringView text) noexcept
@@ -11405,7 +11109,7 @@ static StringView Trim(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：裁剪后的视图；全空白时为空视图。
-#### `TrimFast::TrimStart`（方法）
+#### `TrimOps::TrimStart`（方法）
 
 ```cpp
 static StringView TrimStart(StringView text) noexcept
@@ -11415,7 +11119,7 @@ static StringView TrimStart(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：首部非空白起始的视图。
-#### `TrimFast::TrimEnd`（方法）
+#### `TrimOps::TrimEnd`（方法）
 
 ```cpp
 static StringView TrimEnd(StringView text) noexcept
@@ -11425,7 +11129,7 @@ static StringView TrimEnd(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：尾部非空白结束的视图。
-#### `TrimFast::TrimInPlace`（方法）
+#### `TrimOps::TrimInPlace`（方法）
 
 ```cpp
 static StringView TrimInPlace(char* data, SizeType length) noexcept
@@ -11436,7 +11140,7 @@ static StringView TrimInPlace(char* data, SizeType length) noexcept
 - 参数 `data`：可写字符缓冲区。
 - 参数 `length`：有效字节数。
 - 返回：指向原缓冲区内部、收缩后的视图；调用方仍负责原缓冲区释放。
-#### `TrimFast::IsBlank`（方法）
+#### `TrimOps::IsBlank`（方法）
 
 ```cpp
 static bool IsBlank(StringView text) noexcept
@@ -11446,23 +11150,23 @@ static bool IsBlank(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：全空白或无字符返回 true。
-#### `TrimSetFast`（类型）
+#### `TrimSet`（类型）
 
 ```cpp
-class TrimSetFast final {
+class TrimSet final {
 ```
 
 按任意 ASCII 字符集合裁剪首尾的工具。
 
-#### `TrimSetFast::TrimSetFast`（方法）
+#### `TrimSet::TrimSet`（方法）
 
 ```cpp
-TrimSetFast()
+TrimSet()
 ```
 
 静态类，禁止实例化。
 
-#### `TrimSetFast::BuildTable`（方法）
+#### `TrimSet::BuildTable`（方法）
 
 ```cpp
 static void BuildTable(StringView chars, UInt8* table) noexcept
@@ -11472,7 +11176,7 @@ static void BuildTable(StringView chars, UInt8* table) noexcept
 
 - 参数 `chars`：集合字符；重复字符只置位一次。
 - 参数 `table`：调用方提供的 256 字节可写位图，调用前覆盖写入。
-#### `TrimSetFast::Trim`（方法）
+#### `TrimSet::Trim`（方法）
 
 ```cpp
 static StringView Trim(StringView text, StringView chars) noexcept
@@ -11483,7 +11187,7 @@ static StringView Trim(StringView text, StringView chars) noexcept
 - 参数 `text`：输入文本。
 - 参数 `chars`：要裁剪的字符集合。
 - 返回：裁剪后的视图；全部命中时为空视图。
-#### `TrimSetFast::TrimStart`（方法）
+#### `TrimSet::TrimStart`（方法）
 
 ```cpp
 static StringView TrimStart(StringView text, StringView chars) noexcept
@@ -11494,7 +11198,7 @@ static StringView TrimStart(StringView text, StringView chars) noexcept
 - 参数 `text`：输入文本。
 - 参数 `chars`：要裁剪的字符集合。
 - 返回：首部不在集合内的起始视图。
-#### `TrimSetFast::TrimEnd`（方法）
+#### `TrimSet::TrimEnd`（方法）
 
 ```cpp
 static StringView TrimEnd(StringView text, StringView chars) noexcept
@@ -11505,7 +11209,7 @@ static StringView TrimEnd(StringView text, StringView chars) noexcept
 - 参数 `text`：输入文本。
 - 参数 `chars`：要裁剪的字符集合。
 - 返回：尾部不在集合内的结束视图。
-#### `TrimSetFast::TrimInPlace`（方法）
+#### `TrimSet::TrimInPlace`（方法）
 
 ```cpp
 static StringView TrimInPlace(char* data, SizeType length, StringView chars) noexcept
@@ -11517,7 +11221,7 @@ static StringView TrimInPlace(char* data, SizeType length, StringView chars) noe
 - 参数 `length`：有效字节数。
 - 参数 `chars`：要裁剪的字符集合。
 - 返回：指向原缓冲内部的收缩视图；不移动任何字节。
-#### `TrimSetFast::IsAllInSet`（方法）
+#### `TrimSet::IsAllInSet`（方法）
 
 ```cpp
 static bool IsAllInSet(StringView text, StringView chars) noexcept
@@ -11528,7 +11232,7 @@ static bool IsAllInSet(StringView text, StringView chars) noexcept
 - 参数 `text`：输入文本。
 - 参数 `chars`：字符集合。
 - 返回：全部命中或文本为空返回 true。
-#### `TrimSetFast::CountOutside`（方法）
+#### `TrimSet::CountOutside`（方法）
 
 ```cpp
 static SizeType CountOutside(StringView text, StringView chars) noexcept
@@ -11539,23 +11243,23 @@ static SizeType CountOutside(StringView text, StringView chars) noexcept
 - 参数 `text`：输入文本。
 - 参数 `chars`：字符集合。
 - 返回：不在集合内的字节个数。
-#### `Utf16AsciiFast`（类型）
+#### `Utf16Ascii`（类型）
 
 ```cpp
-class Utf16AsciiFast final {
+class Utf16Ascii final {
 ```
 
 UTF-16 与 UTF-8 的 ASCII 快速转换器。
 
-#### `Utf16AsciiFast::Utf16AsciiFast`（方法）
+#### `Utf16Ascii::Utf16Ascii`（方法）
 
 ```cpp
-Utf16AsciiFast()
+Utf16Ascii()
 ```
 
 静态类，禁止实例化。
 
-#### `Utf16AsciiFast::IsAscii`（方法）
+#### `Utf16Ascii::IsAscii`（方法）
 
 ```cpp
 static bool IsAscii(const UInt16* data, SizeType units) noexcept
@@ -11566,7 +11270,7 @@ static bool IsAscii(const UInt16* data, SizeType units) noexcept
 - 参数 `data`：UTF-16 单元指针（可为空，此时 units 必须为 0）。
 - 参数 `units`：单元个数。
 - 返回：全部 ≤ U+007F 返回 true；空序列返回 true。
-#### `Utf16AsciiFast::AsciiPrefixLength`（方法）
+#### `Utf16Ascii::AsciiPrefixLength`（方法）
 
 ```cpp
 static SizeType AsciiPrefixLength(const UInt16* data, SizeType units) noexcept
@@ -11577,7 +11281,7 @@ static SizeType AsciiPrefixLength(const UInt16* data, SizeType units) noexcept
 - 参数 `data`：UTF-16 单元指针。
 - 参数 `units`：单元个数。
 - 返回：首个非 ASCII 单元下标；全 ASCII 返回 units。
-#### `Utf16AsciiFast::CountNonAscii`（方法）
+#### `Utf16Ascii::CountNonAscii`（方法）
 
 ```cpp
 static SizeType CountNonAscii(const UInt16* data, SizeType units) noexcept
@@ -11588,7 +11292,7 @@ static SizeType CountNonAscii(const UInt16* data, SizeType units) noexcept
 - 参数 `data`：UTF-16 单元指针。
 - 参数 `units`：单元个数。
 - 返回：高位非零单元个数。
-#### `Utf16AsciiFast::AppendAsUtf8`（方法）
+#### `Utf16Ascii::AppendAsUtf8`（方法）
 
 ```cpp
 static bool AppendAsUtf8(const UInt16* data, SizeType units, String& output)
@@ -11600,7 +11304,7 @@ static bool AppendAsUtf8(const UInt16* data, SizeType units, String& output)
 - 参数 `units`：单元个数。
 - 参数 `output`：字节追加目标；遇到非 ASCII 时保持不变。
 - 返回：全部为 ASCII 并完成追加返回 true。
-#### `Utf16AsciiFast::AppendUtf16`（方法）
+#### `Utf16Ascii::AppendUtf16`（方法）
 
 ```cpp
 static bool AppendUtf16(StringView text, Collections::List<UInt16>& output)
@@ -11611,7 +11315,7 @@ static bool AppendUtf16(StringView text, Collections::List<UInt16>& output)
 - 参数 `text`：UTF-8 文本；必须全部为 ASCII。
 - 参数 `output`：单元追加目标；遇到非 ASCII 时保持不变。
 - 返回：全部为 ASCII 并完成追加返回 true。
-#### `Utf16AsciiFast::ToUtf8OrEmpty`（方法）
+#### `Utf16Ascii::ToUtf8OrEmpty`（方法）
 
 ```cpp
 static String ToUtf8OrEmpty(const UInt16* data, SizeType units)
@@ -11622,23 +11326,23 @@ static String ToUtf8OrEmpty(const UInt16* data, SizeType units)
 - 参数 `data`：UTF-16 单元指针。
 - 参数 `units`：单元个数。
 - 返回：UTF-8 字符串；含非 ASCII 时返回空串。
-#### `Utf8PositionFast`（类型）
+#### `Utf8Position`（类型）
 
 ```cpp
-class Utf8PositionFast final {
+class Utf8Position final {
 ```
 
 UTF-8 码位计数、偏移换算与切片工具。
 
-#### `Utf8PositionFast::Utf8PositionFast`（方法）
+#### `Utf8Position::Utf8Position`（方法）
 
 ```cpp
-Utf8PositionFast()
+Utf8Position()
 ```
 
 静态类，禁止实例化。
 
-#### `Utf8PositionFast::CountCodePoints`（方法）
+#### `Utf8Position::CountCodePoints`（方法）
 
 ```cpp
 static SizeType CountCodePoints(StringView text) noexcept
@@ -11648,7 +11352,7 @@ static SizeType CountCodePoints(StringView text) noexcept
 
 - 参数 `text`：输入文本（预期为合法 UTF-8）。
 - 返回：码位数；空文本返回 0。
-#### `Utf8PositionFast::ByteOffsetOfCodePoint`（方法）
+#### `Utf8Position::ByteOffsetOfCodePoint`（方法）
 
 ```cpp
 static SizeType ByteOffsetOfCodePoint(StringView text, SizeType index) noexcept
@@ -11659,7 +11363,7 @@ static SizeType ByteOffsetOfCodePoint(StringView text, SizeType index) noexcept
 - 参数 `text`：输入文本。
 - 参数 `index`：码位下标，从 0 开始。
 - 返回：字节偏移；index 大于等于码位数时返回 text.Length()。
-#### `Utf8PositionFast::SliceByCodePoint`（方法）
+#### `Utf8Position::SliceByCodePoint`（方法）
 
 ```cpp
 static StringView SliceByCodePoint(StringView text, SizeType start, SizeType count) noexcept
@@ -11671,7 +11375,7 @@ static StringView SliceByCodePoint(StringView text, SizeType start, SizeType cou
 - 参数 `start`：起始码位下标，超出时返回空视图。
 - 参数 `count`：最多包含的码位数。
 - 返回：对应字节区间视图。
-#### `Utf8PositionFast::NextCodePoint`（方法）
+#### `Utf8Position::NextCodePoint`（方法）
 
 ```cpp
 static bool NextCodePoint(StringView text, SizeType& offset, UInt32& codePoint) noexcept
@@ -11683,23 +11387,23 @@ static bool NextCodePoint(StringView text, SizeType& offset, UInt32& codePoint) 
 - 参数 `offset`：读写字节偏移，成功时推进到下一码位。
 - 参数 `codePoint`：成功时写入解码出的码位值。
 - 返回：存在下一码位返回 true；到达末尾返回 false 且 offset 不变。
-#### `Utf8TruncateFast`（类型）
+#### `Utf8Truncate`（类型）
 
 ```cpp
-class Utf8TruncateFast final {
+class Utf8Truncate final {
 ```
 
 UTF-8 码点边界截断与计数工具。
 
-#### `Utf8TruncateFast::Utf8TruncateFast`（方法）
+#### `Utf8Truncate::Utf8Truncate`（方法）
 
 ```cpp
-Utf8TruncateFast()
+Utf8Truncate()
 ```
 
 静态类，禁止实例化。
 
-#### `Utf8TruncateFast::SequenceLength`（方法）
+#### `Utf8Truncate::SequenceLength`（方法）
 
 ```cpp
 static SizeType SequenceLength(UInt8 lead) noexcept
@@ -11709,7 +11413,7 @@ static SizeType SequenceLength(UInt8 lead) noexcept
 
 - 参数 `lead`：首字节。
 - 返回：1..4；非法前导字节返回 1。
-#### `Utf8TruncateFast::PrefixBytes`（方法）
+#### `Utf8Truncate::PrefixBytes`（方法）
 
 ```cpp
 static SizeType PrefixBytes(StringView text, SizeType maxBytes) noexcept
@@ -11720,7 +11424,7 @@ static SizeType PrefixBytes(StringView text, SizeType maxBytes) noexcept
 - 参数 `text`：输入文本。
 - 参数 `maxBytes`：最大字节数。
 - 返回：前缀字节数（0..text.Length()）。
-#### `Utf8TruncateFast::CodePointCount`（方法）
+#### `Utf8Truncate::CodePointCount`（方法）
 
 ```cpp
 static SizeType CodePointCount(StringView text) noexcept
@@ -11730,7 +11434,7 @@ static SizeType CodePointCount(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：码点数。
-#### `Utf8TruncateFast::Truncate`（方法）
+#### `Utf8Truncate::Truncate`（方法）
 
 ```cpp
 static SizeType Truncate(StringView text, SizeType maxBytes, String& output, StringView suffix = StringView())
@@ -11743,23 +11447,23 @@ static SizeType Truncate(StringView text, SizeType maxBytes, String& output, Str
 - 参数 `output`：输出字符串（先清空）。
 - 参数 `suffix`：省略后缀；长度超过 maxBytes 时不追加。
 - 返回：输出字节数。
-#### `Utf8ValidateFast`（类型）
+#### `Utf8Validate`（类型）
 
 ```cpp
-class Utf8ValidateFast final {
+class Utf8Validate final {
 ```
 
 UTF-8 严格校验与码点迭代快速路径。
 
-#### `Utf8ValidateFast::Utf8ValidateFast`（方法）
+#### `Utf8Validate::Utf8Validate`（方法）
 
 ```cpp
-Utf8ValidateFast()
+Utf8Validate()
 ```
 
 静态类，禁止实例化。
 
-#### `Utf8ValidateFast::AsciiPrefixLength`（方法）
+#### `Utf8Validate::AsciiPrefixLength`（方法）
 
 ```cpp
 static SizeType AsciiPrefixLength(StringView text) noexcept
@@ -11769,7 +11473,7 @@ static SizeType AsciiPrefixLength(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：首个高位为 1 的字节下标；全 ASCII 时返回文本长度。
-#### `Utf8ValidateFast::Validate`（方法）
+#### `Utf8Validate::Validate`（方法）
 
 ```cpp
 static bool Validate(StringView text, SizeType* codePointCount = nullptr) noexcept
@@ -11780,7 +11484,7 @@ static bool Validate(StringView text, SizeType* codePointCount = nullptr) noexce
 - 参数 `text`：输入文本。
 - 参数 `codePointCount`：可选：合法时写入码点数。
 - 返回：全部序列合法返回 true。
-#### `Utf8ValidateFast::FindInvalid`（方法）
+#### `Utf8Validate::FindInvalid`（方法）
 
 ```cpp
 static SizeType FindInvalid(StringView text) noexcept
@@ -11790,7 +11494,7 @@ static SizeType FindInvalid(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：首个非法序列起始下标；完全合法返回 InvalidIndex。
-#### `Utf8ValidateFast::NextCodepoint`（方法）
+#### `Utf8Validate::NextCodepoint`（方法）
 
 ```cpp
 static bool NextCodepoint(StringView text, SizeType& offset, UInt32& codePoint) noexcept
@@ -11802,15 +11506,15 @@ static bool NextCodepoint(StringView text, SizeType& offset, UInt32& codePoint) 
 - 参数 `offset`：字节偏移；成功时推进，失败保持不变。
 - 参数 `codePoint`：成功时写入解码码点。
 - 返回：成功返回 true；非法或截断返回 false。
-#### `WhitespaceSplitFast`（类型）
+#### `WhitespaceSplit`（类型）
 
 ```cpp
-class WhitespaceSplitFast final {
+class WhitespaceSplit final {
 ```
 
 ASCII 空白分词的零拷贝扫描器。
 
-#### `WhitespaceSplitFast::Cursor`（类型）
+#### `WhitespaceSplit::Cursor`（类型）
 
 ```cpp
 struct Cursor {
@@ -11818,7 +11522,7 @@ struct Cursor {
 
 分词游标：保存源视图与当前读取位置。
 
-#### `WhitespaceSplitFast::Cursor::Source`（字段）
+#### `WhitespaceSplit::Cursor::Source`（字段）
 
 ```cpp
 StringView Source
@@ -11826,7 +11530,7 @@ StringView Source
 
 待扫描的源文本视图。
 
-#### `WhitespaceSplitFast::Cursor::Offset`（字段）
+#### `WhitespaceSplit::Cursor::Offset`（字段）
 
 ```cpp
 SizeType Offset
@@ -11834,15 +11538,15 @@ SizeType Offset
 
 当前字节偏移。
 
-#### `WhitespaceSplitFast::WhitespaceSplitFast`（方法）
+#### `WhitespaceSplit::WhitespaceSplit`（方法）
 
 ```cpp
-WhitespaceSplitFast()
+WhitespaceSplit()
 ```
 
 静态类，禁止实例化。
 
-#### `WhitespaceSplitFast::WhitespaceTable`（方法）
+#### `WhitespaceSplit::WhitespaceTable`（方法）
 
 ```cpp
 static const UInt8* WhitespaceTable() noexcept
@@ -11851,7 +11555,7 @@ static const UInt8* WhitespaceTable() noexcept
 返回 256 项 ASCII 空白标记表。
 
 - 返回：只读表指针。
-#### `WhitespaceSplitFast::Begin`（方法）
+#### `WhitespaceSplit::Begin`（方法）
 
 ```cpp
 static Cursor Begin(StringView text) noexcept
@@ -11861,7 +11565,7 @@ static Cursor Begin(StringView text) noexcept
 
 - 参数 `text`：待扫描文本。
 - 返回：初始游标。
-#### `WhitespaceSplitFast::Next`（方法）
+#### `WhitespaceSplit::Next`（方法）
 
 ```cpp
 static bool Next(Cursor& cursor, StringView& token) noexcept
@@ -11872,7 +11576,7 @@ static bool Next(Cursor& cursor, StringView& token) noexcept
 - 参数 `cursor`：读写游标，成功后推进到 token 末尾。
 - 参数 `token`：输出的 token 视图；无更多 token 时清空。
 - 返回：读到 token 返回 true，否则 false。
-#### `WhitespaceSplitFast::SkipWhitespace`（方法）
+#### `WhitespaceSplit::SkipWhitespace`（方法）
 
 ```cpp
 static SizeType SkipWhitespace(StringView text, SizeType start = 0) noexcept
@@ -11883,7 +11587,7 @@ static SizeType SkipWhitespace(StringView text, SizeType start = 0) noexcept
 - 参数 `text`：输入文本。
 - 参数 `start`：起始偏移（越界时按末尾处理）。
 - 返回：下一个非空白偏移；若已到末尾则返回 text.Length()。
-#### `WhitespaceSplitFast::Count`（方法）
+#### `WhitespaceSplit::Count`（方法）
 
 ```cpp
 static SizeType Count(StringView text) noexcept
@@ -11893,7 +11597,7 @@ static SizeType Count(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：token 数量。
-#### `WhitespaceSplitFast::Collect`（方法）
+#### `WhitespaceSplit::Collect`（方法）
 
 ```cpp
 static Collections::List<StringView> Collect(StringView text, SizeType limit = 0)
@@ -11904,7 +11608,7 @@ static Collections::List<StringView> Collect(StringView text, SizeType limit = 0
 - 参数 `text`：输入文本。
 - 参数 `limit`：最大 token 个数。
 - 返回：token 视图列表，生命周期与 text 一致。
-#### `WhitespaceSplitFast::EqualsTokens`（方法）
+#### `WhitespaceSplit::EqualsTokens`（方法）
 
 ```cpp
 static bool EqualsTokens(StringView left, StringView right) noexcept
@@ -11915,23 +11619,23 @@ static bool EqualsTokens(StringView left, StringView right) noexcept
 - 参数 `left`：左文本。
 - 参数 `right`：右文本。
 - 返回：token 数量与内容逐项一致返回 true。
-#### `WordMetricsFast`（类型）
+#### `WordMetrics`（类型）
 
 ```cpp
-class WordMetricsFast final {
+class WordMetrics final {
 ```
 
 文本词、行与模式出现次数度量工具。
 
-#### `WordMetricsFast::WordMetricsFast`（方法）
+#### `WordMetrics::WordMetrics`（方法）
 
 ```cpp
-WordMetricsFast()
+WordMetrics()
 ```
 
 静态类，禁止实例化。
 
-#### `WordMetricsFast::CountWords`（方法）
+#### `WordMetrics::CountWords`（方法）
 
 ```cpp
 static SizeType CountWords(StringView text) noexcept
@@ -11941,7 +11645,7 @@ static SizeType CountWords(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：词个数；空文本返回 0。
-#### `WordMetricsFast::CountLines`（方法）
+#### `WordMetrics::CountLines`（方法）
 
 ```cpp
 static SizeType CountLines(StringView text) noexcept
@@ -11951,7 +11655,7 @@ static SizeType CountLines(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：行数；空文本返回 0，结尾换行会多计一个空行。
-#### `WordMetricsFast::MaxLineLength`（方法）
+#### `WordMetrics::MaxLineLength`（方法）
 
 ```cpp
 static SizeType MaxLineLength(StringView text) noexcept
@@ -11961,7 +11665,7 @@ static SizeType MaxLineLength(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：最长行字节数；空文本返回 0。
-#### `WordMetricsFast::LongestWordLength`（方法）
+#### `WordMetrics::LongestWordLength`（方法）
 
 ```cpp
 static SizeType LongestWordLength(StringView text) noexcept
@@ -11971,7 +11675,7 @@ static SizeType LongestWordLength(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：最长词字节数；无词返回 0。
-#### `WordMetricsFast::CountOccurrences`（方法）
+#### `WordMetrics::CountOccurrences`（方法）
 
 ```cpp
 static SizeType CountOccurrences(StringView text, StringView pattern) noexcept
@@ -11982,23 +11686,23 @@ static SizeType CountOccurrences(StringView text, StringView pattern) noexcept
 - 参数 `text`：输入文本。
 - 参数 `pattern`：待查找模式；空模式返回 0。
 - 返回：非重叠出现次数。
-#### `WordWrapFast`（类型）
+#### `WordWrap`（类型）
 
 ```cpp
-class WordWrapFast final {
+class WordWrap final {
 ```
 
 按目标列宽的贪心单词换行工具。
 
-#### `WordWrapFast::WordWrapFast`（方法）
+#### `WordWrap::WordWrap`（方法）
 
 ```cpp
-WordWrapFast()
+WordWrap()
 ```
 
 静态类，禁止实例化。
 
-#### `WordWrapFast::WrapInto`（方法）
+#### `WordWrap::WrapInto`（方法）
 
 ```cpp
 static void WrapInto(StringView text, SizeType width, String& output, bool breakLongWords = false)
@@ -12010,7 +11714,7 @@ static void WrapInto(StringView text, SizeType width, String& output, bool break
 - 参数 `width`：每行最大列数；0 表示只保留硬断行。
 - 参数 `output`：追加目标。
 - 参数 `breakLongWords`：为 true 时超长单词在列宽处直接切断。
-#### `WordWrapFast::Wrap`（方法）
+#### `WordWrap::Wrap`（方法）
 
 ```cpp
 static String Wrap(StringView text, SizeType width, bool breakLongWords = false)
@@ -12022,7 +11726,7 @@ static String Wrap(StringView text, SizeType width, bool breakLongWords = false)
 - 参数 `width`：每行最大列数；0 表示只保留硬断行。
 - 参数 `breakLongWords`：是否硬切超长单词。
 - 返回：折行结果。
-#### `WordWrapFast::LineCount`（方法）
+#### `WordWrap::LineCount`（方法）
 
 ```cpp
 static SizeType LineCount(StringView text, SizeType width, bool breakLongWords = false)
@@ -12034,23 +11738,23 @@ static SizeType LineCount(StringView text, SizeType width, bool breakLongWords =
 - 参数 `width`：每行最大列数；0 表示只按硬断行计。
 - 参数 `breakLongWords`：是否硬切超长单词。
 - 返回：行数；空文本返回 1。
-#### `XmlEscapeFast`（类型）
+#### `XmlEscape`（类型）
 
 ```cpp
-class XmlEscapeFast final {
+class XmlEscape final {
 ```
 
 XML 转义与实体还原工具。
 
-#### `XmlEscapeFast::XmlEscapeFast`（方法）
+#### `XmlEscape::XmlEscape`（方法）
 
 ```cpp
-XmlEscapeFast()
+XmlEscape()
 ```
 
 静态类，禁止实例化。
 
-#### `XmlEscapeFast::EscapeText`（方法）
+#### `XmlEscape::EscapeText`（方法）
 
 ```cpp
 static SizeType EscapeText(StringView text, String& output)
@@ -12061,7 +11765,7 @@ static SizeType EscapeText(StringView text, String& output)
 - 参数 `text`：原始文本。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：输出字节数。
-#### `XmlEscapeFast::EscapeAttribute`（方法）
+#### `XmlEscape::EscapeAttribute`（方法）
 
 ```cpp
 static SizeType EscapeAttribute(StringView text, String& output)
@@ -12072,7 +11776,7 @@ static SizeType EscapeAttribute(StringView text, String& output)
 - 参数 `text`：原始文本。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：输出字节数。
-#### `XmlEscapeFast::EscapedLength`（方法）
+#### `XmlEscape::EscapedLength`（方法）
 
 ```cpp
 static SizeType EscapedLength(StringView text, bool attribute) noexcept
@@ -12083,7 +11787,7 @@ static SizeType EscapedLength(StringView text, bool attribute) noexcept
 - 参数 `text`：原始文本。
 - 参数 `attribute`：true 时额外转义单双引号。
 - 返回：输出字节数。
-#### `XmlEscapeFast::Unescape`（方法）
+#### `XmlEscape::Unescape`（方法）
 
 ```cpp
 static SizeType Unescape(StringView text, String& output)
@@ -12094,6 +11798,589 @@ static SizeType Unescape(StringView text, String& output)
 - 参数 `text`：含实体的输入文本。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：输出字节数；无法识别的实体原样保留。
+#### `CaseFoldHash`（类型）
+
+```cpp
+class CaseFoldHash final {
+```
+
+忽略 ASCII 大小写的文本哈希。
+
+- 说明：逐字节折叠到小写后做 FNV-1a 乘法混合，末尾再用 splitmix64 的收尾函数打散， 因此 "Header" 与 "header" 得到同一个哈希，可直接用于不区分大小写的字典键。 非 ASCII 字节（UTF-8 续字节 ≥ 0x80）不参与折叠，折叠前后长度不变。
+#### `CaseFoldHash::CaseFoldHash`（方法）
+
+```cpp
+CaseFoldHash()
+```
+
+静态类，禁止实例化。
+
+#### `CaseFoldHash::Hash`（方法）
+
+```cpp
+static UInt64 Hash(const char* text, SizeType length, UInt64 seed = 0) noexcept
+```
+
+求忽略大小写的哈希。
+
+- 参数 `text`：字符缓冲。
+- 参数 `length`：字符数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
+#### `CaseFoldHash::Equals`（方法）
+
+```cpp
+static bool Equals(const char* left, SizeType leftLength, const char* right, SizeType rightLength) noexcept
+```
+
+判断两段文本折叠后是否相等。
+
+- 参数 `left`：左串。
+- 参数 `leftLength`：左串长度。
+- 参数 `right`：右串。
+- 参数 `rightLength`：右串长度。
+- 返回：忽略大小写相等返回 true。
+#### `CaseFoldHash::FoldedCount`（方法）
+
+```cpp
+static SizeType FoldedCount(const char* text, SizeType length) noexcept
+```
+
+统计折叠后发生变化的字符个数。
+
+- 参数 `text`：字符缓冲。
+- 参数 `length`：字符数。
+- 返回：大写字母个数。
+#### `EscapeCount`（类型）
+
+```cpp
+class EscapeCount final {
+```
+
+统计需要转义的字符并预估转义后长度。
+
+- 说明：转义通常会把 1 个字符变成 2 个（反斜杠 + 原字符），因此"先数再写" 可以一次性分配准确容量。判定把控制字符、反斜杠、引号与调用方给出的 额外字符统一覆盖，避免不同调用点各写一份逻辑而产生不一致。
+#### `EscapeCount::EscapeCount`（方法）
+
+```cpp
+EscapeCount()
+```
+
+静态类，禁止实例化。
+
+#### `EscapeCount::NeedsEscape`（方法）
+
+```cpp
+static bool NeedsEscape(char value, const char* extra) noexcept
+```
+
+判断字符是否需要转义。
+
+- 参数 `value`：字符。
+- 参数 `extra`：额外需要转义的字符集合，可为 nullptr。
+- 返回：需要转义返回 true。
+#### `EscapeCount::CountEscapes`（方法）
+
+```cpp
+static SizeType CountEscapes(const char* text, SizeType length, const char* extra = nullptr) noexcept
+```
+
+统计需要转义的字符个数。
+
+- 参数 `text`：字符缓冲。
+- 参数 `length`：字符数。
+- 参数 `extra`：额外需要转义的字符集合，可为 nullptr。
+- 返回：需要转义的字符个数。
+#### `EscapeCount::EscapedLength`（方法）
+
+```cpp
+static SizeType EscapedLength(const char* text, SizeType length, const char* extra = nullptr) noexcept
+```
+
+预估转义后的长度。
+
+- 参数 `text`：字符缓冲。
+- 参数 `length`：字符数。
+- 参数 `extra`：额外需要转义的字符集合，可为 nullptr。
+- 返回：转义后的字符数（每个待转义字符记两个）。
+#### `EscapeCount::CountControls`（方法）
+
+```cpp
+static SizeType CountControls(const char* text, SizeType length) noexcept
+```
+
+统计控制字符个数。
+
+- 参数 `text`：字符缓冲。
+- 参数 `length`：字符数。
+- 返回：控制字符个数。
+#### `HexDumpText`（类型）
+
+```cpp
+class HexDumpText final {
+```
+
+把字节缓冲格式化成经典十六进制转储文本。
+
+- 说明：每行形如 "00000010 DE AD BE EF\n"：先是 8 位大写偏移， 两个空格后是每字节两位大写十六进制、以单个空格分隔，行尾换行。 输出不写结尾零，容量不够时直接截断在当前行之前。 与 Serialization 域的同名工具区分：这里只做纯文本排版，不参与序列化。
+#### `HexDumpText::HexDumpText`（方法）
+
+```cpp
+HexDumpText()
+```
+
+静态类，禁止实例化。
+
+#### `HexDumpText::Dump`（方法）
+
+```cpp
+static SizeType Dump(const Byte* data, SizeType length, char* destination, SizeType capacity, SizeType bytesPerLine) noexcept
+```
+
+把数据格式化成十六进制转储。
+
+- 参数 `data`：待转储的字节。
+- 参数 `length`：字节数。
+- 参数 `destination`：输出字符缓冲。
+- 参数 `capacity`：输出缓冲容量（字符数）。
+- 参数 `bytesPerLine`：每行字节数，0 视为 1。
+- 返回：实际写入的字符数，不含结尾零。
+#### `HexDumpText::BytesPerLine`（方法）
+
+```cpp
+static SizeType BytesPerLine(SizeType columns) noexcept
+```
+
+根据一行可用的字符列数推算每行字节数。
+
+- 参数 `columns`：一行可用的字符列数。
+- 返回：每行可容纳的字节数，至少为 1（每字节占 3 列）。
+#### `HexDumpText::NibbleToHex`（方法）
+
+```cpp
+static char NibbleToHex(Byte value) noexcept
+```
+
+把半字节转换成大写十六进制字符。
+
+- 参数 `value`：低 4 位有效的半字节。
+- 返回：'0'..'9' 或 'A'..'F'。
+#### `QuoteScan`（类型）
+
+```cpp
+class QuoteScan final {
+```
+
+带反斜杠转义的引号扫描。
+
+- 说明：只维护"是否处于转义中"一个状态位，遇到反斜杠直接跳过下一个字符， 因此对 JSON/配置类文本可以一次扫描找到闭合引号。
+#### `QuoteScan::QuoteScan`（方法）
+
+```cpp
+QuoteScan()
+```
+
+静态类，禁止实例化。
+
+#### `QuoteScan::FindUnescaped`（方法）
+
+```cpp
+static SizeType FindUnescaped(const char* text, SizeType length, char quote, SizeType from = 0) noexcept
+```
+
+从 from 起找未转义的引号。
+
+- 参数 `text`：文本。
+- 参数 `length`：字节数。
+- 参数 `quote`：引号字符。
+- 参数 `from`：起始偏移。
+- 返回：引号位置；未找到返回 length。
+#### `QuoteScan::CountUnescaped`（方法）
+
+```cpp
+static SizeType CountUnescaped(const char* text, SizeType length, char quote) noexcept
+```
+
+统计未转义引号个数。
+
+- 参数 `text`：文本。
+- 参数 `length`：字节数。
+- 参数 `quote`：引号字符。
+- 返回：引号个数。
+#### `QuoteScan::IsQuoted`（方法）
+
+```cpp
+static bool IsQuoted(const char* text, SizeType length, char quote) noexcept
+```
+
+判断整段是否被同一对引号完整包裹。
+
+- 参数 `text`：文本。
+- 参数 `length`：字节数。
+- 参数 `quote`：引号字符。
+- 返回：完整包裹返回 true。
+#### `QuoteScan::InnerLength`（方法）
+
+```cpp
+static SizeType InnerLength(const char* text, SizeType length, char quote) noexcept
+```
+
+取引号内文本长度（不含引号）。
+
+- 参数 `text`：文本。
+- 参数 `length`：字节数。
+- 参数 `quote`：引号字符。
+- 返回：内部长度；未闭合返回 0。
+#### `ReverseWordsOps`（类型）
+
+```cpp
+class ReverseWordsOps final {
+```
+
+原地翻转字符序列与单词顺序。
+
+- 说明：先整体翻转、再逐个单词翻转，两步都是双指针向中间靠拢， 每个字符被交换一次，额外空间为零。"单词"以空格、制表、换行分隔， 连续分隔符之间的空段会被跳过而不产生空单词。
+#### `ReverseWordsOps::ReverseWordsOps`（方法）
+
+```cpp
+ReverseWordsOps()
+```
+
+静态类，禁止实例化。
+
+#### `ReverseWordsOps::ReverseChars`（方法）
+
+```cpp
+static SizeType ReverseChars(char* text, SizeType length) noexcept
+```
+
+原地翻转整段字符。
+
+- 参数 `text`：字符缓冲。
+- 参数 `length`：字符数。
+- 返回：处理的字符数。
+#### `ReverseWordsOps::ReverseWords`（方法）
+
+```cpp
+static SizeType ReverseWords(char* text, SizeType length) noexcept
+```
+
+原地翻转单词顺序（单词内部字符保持原序）。
+
+- 参数 `text`：字符缓冲。
+- 参数 `length`：字符数。
+- 返回：单词个数。
+#### `ReverseWordsOps::CountWords`（方法）
+
+```cpp
+static SizeType CountWords(const char* text, SizeType length) noexcept
+```
+
+统计单词个数。
+
+- 参数 `text`：字符缓冲。
+- 参数 `length`：字符数。
+- 返回：单词个数。
+#### `SentenceSplit`（类型）
+
+```cpp
+class SentenceSplit final {
+```
+
+按终止符把文本切分成句子区间。
+
+- 说明：终止符为 '.'、'!'、'?' 三种；区间包含终止符本身， 但会去掉终止符前后的空白，句首空白不进入区间。 不追求语言学意义上的正确（不识别缩写与省略号），只保证确定性。
+#### `SentenceSplit::SentenceSplit`（方法）
+
+```cpp
+SentenceSplit()
+```
+
+静态类，禁止实例化。
+
+#### `SentenceSplit::Range`（类型）
+
+```cpp
+struct Range {
+```
+
+一个句子的字节区间，End 不含。
+
+#### `SentenceSplit::Range::Begin`（字段）
+
+```cpp
+SizeType Begin
+```
+
+起始偏移（含）。
+
+#### `SentenceSplit::Range::End`（字段）
+
+```cpp
+SizeType End
+```
+
+结束偏移（不含）。
+
+#### `SentenceSplit::Split`（方法）
+
+```cpp
+static SizeType Split(const Byte* data, SizeType length, Range* ranges, SizeType capacity) noexcept
+```
+
+把文本切分成句子区间。
+
+- 参数 `data`：文本字节。
+- 参数 `length`：字节数。
+- 参数 `ranges`：输出区间数组，长度不小于 capacity。
+- 参数 `capacity`：输出数组可容纳的区间数。
+- 返回：写入的句子数，不超过 capacity。
+#### `SentenceSplit::CountSentences`（方法）
+
+```cpp
+static SizeType CountSentences(const Byte* data, SizeType length) noexcept
+```
+
+统计句子数。
+
+- 参数 `data`：文本字节。
+- 参数 `length`：字节数。
+- 返回：句子数；空指针返回 0。
+#### `SentenceSplit::IsTerminator`（方法）
+
+```cpp
+static bool IsTerminator(Byte value) noexcept
+```
+
+判断字节是否为句子终止符。
+
+- 参数 `value`：待判断的字节。
+- 返回：是 '.'、'!' 或 '?' 时返回 true。
+#### `TrimWhitespace`（类型）
+
+```cpp
+class TrimWhitespace final {
+```
+
+计算空白裁剪后的区间边界。
+
+- 说明：裁剪本质上是"返回两个下标"而不是"改写字符串"：找到首个非空白与末个非空白， 调用方据此切片即可，不复制任何字节。两端的扫描彼此独立， 因此对"前导短、尾部长"或相反的输入都只做必要的工作。
+#### `TrimWhitespace::TrimWhitespace`（方法）
+
+```cpp
+TrimWhitespace()
+```
+
+静态类，禁止实例化。
+
+#### `TrimWhitespace::TrimStart`（方法）
+
+```cpp
+static SizeType TrimStart(const char* text, SizeType length) noexcept
+```
+
+求首个非空白字符的下标。
+
+- 参数 `text`：字符缓冲。
+- 参数 `length`：字符数。
+- 返回：下标；全为空白时返回 length。
+#### `TrimWhitespace::TrimEnd`（方法）
+
+```cpp
+static SizeType TrimEnd(const char* text, SizeType length) noexcept
+```
+
+求裁剪后的长度（保留前缀部分）。
+
+- 参数 `text`：字符缓冲。
+- 参数 `length`：字符数。
+- 返回：去掉首尾空白后的长度。
+#### `TrimWhitespace::Bounds`（方法）
+
+```cpp
+static void Bounds(const char* text, SizeType length, SizeType& begin, SizeType& end) noexcept
+```
+
+同时给出裁剪区间的起点与终点。
+
+- 参数 `text`：字符缓冲。
+- 参数 `length`：字符数。
+- 参数 `begin`：输出起点。
+- 参数 `end`：输出终点（不含）。
+#### `TrimWhitespace::IsWhitespace`（方法）
+
+```cpp
+static bool IsWhitespace(char value) noexcept
+```
+
+判断字符是否为空白。
+
+- 参数 `value`：字符。
+- 返回：是空白返回 true。
+#### `Utf8Length`（类型）
+
+```cpp
+class Utf8Length final {
+```
+
+UTF-8 码点计数、编码长度与安全截断。
+
+- 说明：计数只看首字节的高位模式：0xxxxxxx 记 1 字节、110 记 2、1110 记 3、11110 记 4， 续字节 10xxxxxx 直接跳过，因此不用解码码点就能得到码点数。 截断必须停在字符边界上，否则会把多字节序列切成两半，产生非法 UTF-8。
+#### `Utf8Length::Utf8Length`（方法）
+
+```cpp
+Utf8Length()
+```
+
+静态类，禁止实例化。
+
+#### `Utf8Length::CodePointCount`（方法）
+
+```cpp
+static SizeType CodePointCount(const Byte* data, SizeType length) noexcept
+```
+
+统计码点个数。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：码点个数。
+#### `Utf8Length::EncodedLength`（方法）
+
+```cpp
+static SizeType EncodedLength(UInt32 codePoint) noexcept
+```
+
+求一个码点编码成 UTF-8 后的字节数。
+
+- 参数 `codePoint`：码点。
+- 返回：1..4；超过 0x10FFFF 返回 0。
+#### `Utf8Length::TruncateBoundary`（方法）
+
+```cpp
+static SizeType TruncateBoundary(const Byte* data, SizeType length, SizeType limit) noexcept
+```
+
+把上限回退到最近的字符边界。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `limit`：期望的字节上限。
+- 返回：不超过 limit 的合法边界。
+#### `Utf8Length::CodePointIndexOf`（方法）
+
+```cpp
+static SizeType CodePointIndexOf(const Byte* data, SizeType length, SizeType offset) noexcept
+```
+
+求字节偏移对应的码点序号。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `offset`：字节偏移。
+- 返回：码点序号（从 0 开始）。
+#### `Utf8Validator`（类型）
+
+```cpp
+class Utf8Validator final {
+```
+
+UTF-8 字节序列的合法性校验。
+
+- 说明：除了检查每个续字节的高两位是 10，还必须拒绝三类"过长编码"： 两字节序列小于 0x80、三字节小于 0x800、四字节小于 0x10000， 以及代理区 0xD800..0xDFFF 和超过 0x10FFFF 的码点。 先算出所需续字节数，再把码点从高位往低位拼起来，最后一次判定。
+#### `Utf8Validator::Utf8Validator`（方法）
+
+```cpp
+Utf8Validator()
+```
+
+静态类，禁止实例化。
+
+#### `Utf8Validator::Validate`（方法）
+
+```cpp
+static bool Validate(const Byte* data, SizeType length) noexcept
+```
+
+校验整段字节是否是合法 UTF-8。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：合法返回 true。
+#### `Utf8Validator::InvalidOffset`（方法）
+
+```cpp
+static SizeType InvalidOffset(const Byte* data, SizeType length) noexcept
+```
+
+定位首个非法序列的起始偏移。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 返回：非法起点；全部合法返回 InvalidIndex。
+#### `Utf8Validator::DecodeAt`（方法）
+
+```cpp
+static bool DecodeAt(const Byte* data, SizeType length, SizeType index, SizeType& consumed) noexcept
+```
+
+校验并解出 index 处的码点与占用字节数。
+
+- 参数 `data`：字节缓冲。
+- 参数 `length`：字节数。
+- 参数 `index`：起始偏移。
+- 参数 `consumed`：输出占用字节数（1..4）。
+- 返回：合法返回 true。
+#### `WordCount`（类型）
+
+```cpp
+class WordCount final {
+```
+
+ASCII 文本的词数、行数与最长词长度统计。
+
+- 说明：空白只认空格、制表、换行、回车、垂直制表与换页六种字节， 词数按"从空白进入词"计次，所以连续多个空白不会被重复计数； 行数把末尾换行视为上一行的结束，不额外产生空行。
+#### `WordCount::WordCount`（方法）
+
+```cpp
+WordCount()
+```
+
+静态类，禁止实例化。
+
+#### `WordCount::Count`（方法）
+
+```cpp
+static SizeType Count(const Byte* data, SizeType length) noexcept
+```
+
+统计空白分隔的词数。
+
+- 参数 `data`：文本字节。
+- 参数 `length`：字节数。
+- 返回：词数；空指针返回 0。
+#### `WordCount::CountLines`（方法）
+
+```cpp
+static SizeType CountLines(const Byte* data, SizeType length) noexcept
+```
+
+统计行数。
+
+- 参数 `data`：文本字节。
+- 参数 `length`：字节数。
+- 返回：行数；空指针或零长度返回 0。
+#### `WordCount::LongestWordLength`（方法）
+
+```cpp
+static SizeType LongestWordLength(const Byte* data, SizeType length) noexcept
+```
+
+求最长单词的字节长度。
+
+- 参数 `data`：文本字节。
+- 参数 `length`：字节数。
+- 返回：最长词长度；全是空白或空指针返回 0。
 ## ASL/Text/TextFormatting.h
 
 #### `SprintfFormat`（类型）
@@ -13972,69 +14259,6 @@ static StringView DeepUnwrap(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：最内层文本视图。
-## ASL/Text/TrimWhitespaceFast.h
-
-#### `TrimWhitespaceFast`（类型）
-
-```cpp
-class TrimWhitespaceFast final {
-```
-
-计算空白裁剪后的区间边界。
-
-- 说明：裁剪本质上是"返回两个下标"而不是"改写字符串"：找到首个非空白与末个非空白， 调用方据此切片即可，不复制任何字节。两端的扫描彼此独立， 因此对"前导短、尾部长"或相反的输入都只做必要的工作。
-#### `TrimWhitespaceFast::TrimWhitespaceFast`（方法）
-
-```cpp
-TrimWhitespaceFast()
-```
-
-静态类，禁止实例化。
-
-#### `TrimWhitespaceFast::TrimStart`（方法）
-
-```cpp
-static SizeType TrimStart(const char* text, SizeType length) noexcept
-```
-
-求首个非空白字符的下标。
-
-- 参数 `text`：字符缓冲。
-- 参数 `length`：字符数。
-- 返回：下标；全为空白时返回 length。
-#### `TrimWhitespaceFast::TrimEnd`（方法）
-
-```cpp
-static SizeType TrimEnd(const char* text, SizeType length) noexcept
-```
-
-求裁剪后的长度（保留前缀部分）。
-
-- 参数 `text`：字符缓冲。
-- 参数 `length`：字符数。
-- 返回：去掉首尾空白后的长度。
-#### `TrimWhitespaceFast::Bounds`（方法）
-
-```cpp
-static void Bounds(const char* text, SizeType length, SizeType& begin, SizeType& end) noexcept
-```
-
-同时给出裁剪区间的起点与终点。
-
-- 参数 `text`：字符缓冲。
-- 参数 `length`：字符数。
-- 参数 `begin`：输出起点。
-- 参数 `end`：输出终点（不含）。
-#### `TrimWhitespaceFast::IsWhitespace`（方法）
-
-```cpp
-static bool IsWhitespace(char value) noexcept
-```
-
-判断字符是否为空白。
-
-- 参数 `value`：字符。
-- 返回：是空白返回 true。
 ## ASL/Text/Unicode.h
 
 #### `UnicodeRange`（类型）
@@ -14908,70 +15132,6 @@ static bool IsBoundary(StringView text, SizeType offset) noexcept
 - 参数 `text`：UTF-8 字节文本。
 - 参数 `offset`：字节偏移。
 - 返回：位于边界返回 true。
-## ASL/Text/Utf8LengthFast.h
-
-#### `Utf8LengthFast`（类型）
-
-```cpp
-class Utf8LengthFast final {
-```
-
-UTF-8 码点计数、编码长度与安全截断。
-
-- 说明：计数只看首字节的高位模式：0xxxxxxx 记 1 字节、110 记 2、1110 记 3、11110 记 4， 续字节 10xxxxxx 直接跳过，因此不用解码码点就能得到码点数。 截断必须停在字符边界上，否则会把多字节序列切成两半，产生非法 UTF-8。
-#### `Utf8LengthFast::Utf8LengthFast`（方法）
-
-```cpp
-Utf8LengthFast()
-```
-
-静态类，禁止实例化。
-
-#### `Utf8LengthFast::CodePointCount`（方法）
-
-```cpp
-static SizeType CodePointCount(const Byte* data, SizeType length) noexcept
-```
-
-统计码点个数。
-
-- 参数 `data`：字节缓冲。
-- 参数 `length`：字节数。
-- 返回：码点个数。
-#### `Utf8LengthFast::EncodedLength`（方法）
-
-```cpp
-static SizeType EncodedLength(UInt32 codePoint) noexcept
-```
-
-求一个码点编码成 UTF-8 后的字节数。
-
-- 参数 `codePoint`：码点。
-- 返回：1..4；超过 0x10FFFF 返回 0。
-#### `Utf8LengthFast::TruncateBoundary`（方法）
-
-```cpp
-static SizeType TruncateBoundary(const Byte* data, SizeType length, SizeType limit) noexcept
-```
-
-把上限回退到最近的字符边界。
-
-- 参数 `data`：字节缓冲。
-- 参数 `length`：字节数。
-- 参数 `limit`：期望的字节上限。
-- 返回：不超过 limit 的合法边界。
-#### `Utf8LengthFast::CodePointIndexOf`（方法）
-
-```cpp
-static SizeType CodePointIndexOf(const Byte* data, SizeType length, SizeType offset) noexcept
-```
-
-求字节偏移对应的码点序号。
-
-- 参数 `data`：字节缓冲。
-- 参数 `length`：字节数。
-- 参数 `offset`：字节偏移。
-- 返回：码点序号（从 0 开始）。
 ## ASL/Text/Utf8Scan.h
 
 #### `Utf8ScanStats`（类型）
@@ -15191,60 +15351,6 @@ static bool HasBom(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：含 BOM 返回 true。
-## ASL/Text/Utf8ValidateFast.h
-
-#### `Utf8ValidatorFast`（类型）
-
-```cpp
-class Utf8ValidatorFast final {
-```
-
-UTF-8 字节序列的合法性校验。
-
-- 说明：除了检查每个续字节的高两位是 10，还必须拒绝三类"过长编码"： 两字节序列小于 0x80、三字节小于 0x800、四字节小于 0x10000， 以及代理区 0xD800..0xDFFF 和超过 0x10FFFF 的码点。 先算出所需续字节数，再把码点从高位往低位拼起来，最后一次判定。
-#### `Utf8ValidatorFast::Utf8ValidatorFast`（方法）
-
-```cpp
-Utf8ValidatorFast()
-```
-
-静态类，禁止实例化。
-
-#### `Utf8ValidatorFast::Validate`（方法）
-
-```cpp
-static bool Validate(const Byte* data, SizeType length) noexcept
-```
-
-校验整段字节是否是合法 UTF-8。
-
-- 参数 `data`：字节缓冲。
-- 参数 `length`：字节数。
-- 返回：合法返回 true。
-#### `Utf8ValidatorFast::InvalidOffset`（方法）
-
-```cpp
-static SizeType InvalidOffset(const Byte* data, SizeType length) noexcept
-```
-
-定位首个非法序列的起始偏移。
-
-- 参数 `data`：字节缓冲。
-- 参数 `length`：字节数。
-- 返回：非法起点；全部合法返回 InvalidIndex。
-#### `Utf8ValidatorFast::DecodeAt`（方法）
-
-```cpp
-static bool DecodeAt(const Byte* data, SizeType length, SizeType index, SizeType& consumed) noexcept
-```
-
-校验并解出 index 处的码点与占用字节数。
-
-- 参数 `data`：字节缓冲。
-- 参数 `length`：字节数。
-- 参数 `index`：起始偏移。
-- 参数 `consumed`：输出占用字节数（1..4）。
-- 返回：合法返回 true。
 ## ASL/Text/Utf8ValidateKernels.h
 
 #### `Utf8ValidateKernels`（类型）
@@ -15574,58 +15680,6 @@ static bool ContainsBanned(StringView text, StringView banned) noexcept
 - 参数 `text`：输入文本。
 - 参数 `banned`：禁用词列表。
 - 返回：存在返回 true。
-## ASL/Text/WordCountFast.h
-
-#### `WordCountFast`（类型）
-
-```cpp
-class WordCountFast final {
-```
-
-ASCII 文本的词数、行数与最长词长度统计。
-
-- 说明：空白只认空格、制表、换行、回车、垂直制表与换页六种字节， 词数按"从空白进入词"计次，所以连续多个空白不会被重复计数； 行数把末尾换行视为上一行的结束，不额外产生空行。
-#### `WordCountFast::WordCountFast`（方法）
-
-```cpp
-WordCountFast()
-```
-
-静态类，禁止实例化。
-
-#### `WordCountFast::Count`（方法）
-
-```cpp
-static SizeType Count(const Byte* data, SizeType length) noexcept
-```
-
-统计空白分隔的词数。
-
-- 参数 `data`：文本字节。
-- 参数 `length`：字节数。
-- 返回：词数；空指针返回 0。
-#### `WordCountFast::CountLines`（方法）
-
-```cpp
-static SizeType CountLines(const Byte* data, SizeType length) noexcept
-```
-
-统计行数。
-
-- 参数 `data`：文本字节。
-- 参数 `length`：字节数。
-- 返回：行数；空指针或零长度返回 0。
-#### `WordCountFast::LongestWordLength`（方法）
-
-```cpp
-static SizeType LongestWordLength(const Byte* data, SizeType length) noexcept
-```
-
-求最长单词的字节长度。
-
-- 参数 `data`：文本字节。
-- 参数 `length`：字节数。
-- 返回：最长词长度；全是空白或空指针返回 0。
 ## ASL/Text/WordFrequency.h
 
 #### `WordFrequencyEntry`（类型）

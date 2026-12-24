@@ -40,9 +40,9 @@
 #include "VariableLength.h"
 #include "ScopedBuffer.h"
 
-// ---- 合并自 Buffers/BufferDiffFast.h ----
+// ---- 合并自 Buffers/BufferDiff.h ----
 // ============================================================================
-//  ASL/Buffers/BufferDiffFast.h
+//  ASL/Buffers/BufferDiff.h
 //  字节缓冲差异定位快速路径：公共前后缀、首个不同位置与重叠长度
 //
 //  为什么需要它
@@ -57,11 +57,11 @@
 namespace ASL::Buffers
 {
     /// <summary>字节缓冲差异与重叠长度计算工具。</summary>
-    class BufferDiffFast final
+    class BufferDiff final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        BufferDiffFast() = delete;
+        BufferDiff() = delete;
 
         /// <summary>计算两个缓冲的公共前缀字节数。</summary>
         /// <param name="left">左缓冲。</param>
@@ -165,9 +165,9 @@ namespace ASL::Buffers
     };
 }  // namespace ASL::Buffers
 
-// ---- 合并自 Buffers/BufferRepeatFast.h ----
+// ---- 合并自 Buffers/BufferRepeat.h ----
 // ============================================================================
-//  ASL/Buffers/BufferRepeatFast.h
+//  ASL/Buffers/BufferRepeat.h
 //  周期缓冲填充与最小周期计算：KMP 前缀函数 + 按模复制
 //
 //  为什么需要它
@@ -183,11 +183,11 @@ namespace ASL::Buffers
 namespace ASL::Buffers
 {
     /// <summary>周期缓冲填充与周期长度计算工具。</summary>
-    class BufferRepeatFast final
+    class BufferRepeat final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        BufferRepeatFast() = delete;
+        BufferRepeat() = delete;
 
         /// <summary>把模式重复写入目标缓冲，末尾不足一个周期时截断。</summary>
         /// <param name="destination">目标缓冲。</param>
@@ -265,9 +265,9 @@ namespace ASL::Buffers
     };
 }  // namespace ASL::Buffers
 
-// ---- 合并自 Buffers/BytePatternFast.h ----
+// ---- 合并自 Buffers/BytePattern.h ----
 // ============================================================================
-//  ASL/Buffers/BytePatternFast.h
+//  ASL/Buffers/BytePattern.h
 //  字节模式与批量变换快速路径：单遍查找、重复填充与密钥异或
 //
 //  为什么需要它
@@ -283,11 +283,11 @@ namespace ASL::Buffers
 namespace ASL::Buffers
 {
     /// <summary>字节缓冲查找、周期填充与异或工具。</summary>
-    class BytePatternFast final
+    class BytePattern final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        BytePatternFast() = delete;
+        BytePattern() = delete;
 
         /// <summary>查找指定字节首次出现位置。</summary>
         /// <param name="data">字节缓冲。</param>
@@ -424,9 +424,9 @@ namespace ASL::Buffers
     };
 }  // namespace ASL::Buffers
 
-// ---- 合并自 Buffers/ByteReaderFast.h ----
+// ---- 合并自 Buffers/ByteReader.h ----
 // ============================================================================
-//  ASL/Buffers/ByteReaderFast.h
+//  ASL/Buffers/ByteReader.h
 //  定宽整数与字节切片顺序读取：单游标、大小端、失败不推进
 //
 //  为什么需要它
@@ -443,7 +443,7 @@ namespace ASL::Buffers
 namespace ASL::Buffers
 {
     /// <summary>顺序读取定宽整数的边界安全游标。</summary>
-    class ByteReaderFast final
+    class ByteReader final
     {
     public:
         /// <summary>读取状态：源字节视图与当前偏移。</summary>
@@ -456,7 +456,7 @@ namespace ASL::Buffers
         };
 
         /// <summary>静态类，禁止实例化。</summary>
-        ByteReaderFast() = delete;
+        ByteReader() = delete;
 
         /// <summary>创建指向缓冲起点的读取游标。</summary>
         /// <param name="source">源字节缓冲。</param>
@@ -617,9 +617,9 @@ namespace ASL::Buffers
     };
 }  // namespace ASL::Buffers
 
-// ---- 合并自 Buffers/ByteSwapFast.h ----
+// ---- 合并自 Buffers/ByteSwap.h ----
 // ============================================================================
-//  ASL/Buffers/ByteSwapFast.h
+//  ASL/Buffers/ByteSwap.h
 //  字节序翻转快速路径：16/32/64 位纯移位实现与数组批量翻转
 //
 //  为什么需要它
@@ -634,11 +634,11 @@ namespace ASL::Buffers
 namespace ASL::Buffers
 {
     /// <summary>16/32/64 位整数字节序翻转工具。</summary>
-    class ByteSwapFast final
+    class ByteSwap final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        ByteSwapFast() = delete;
+        ByteSwap() = delete;
 
         /// <summary>翻转 16 位整数的高低字节。</summary>
         /// <param name="value">输入值。</param>
@@ -706,9 +706,9 @@ namespace ASL::Buffers
     };
 }  // namespace ASL::Buffers
 
-// ---- 合并自 Buffers/ByteWriterFast.h ----
+// ---- 合并自 Buffers/ByteWriter.h ----
 // ============================================================================
-//  ASL/Buffers/ByteWriterFast.h
+//  ASL/Buffers/ByteWriter.h
 //  定宽整数字节写出快速路径：一次预留 + 小端/大端直接写 + 原位补写
 //
 //  为什么需要它
@@ -725,11 +725,11 @@ namespace ASL::Buffers
 namespace ASL::Buffers
 {
     /// <summary>向字符串追加定宽整数的快速写出工具。</summary>
-    class ByteWriterFast final
+    class ByteWriter final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        ByteWriterFast() = delete;
+        ByteWriter() = delete;
 
         /// <summary>追加 1 个字节。</summary>
         /// <param name="output">目标缓冲。</param>
@@ -870,3 +870,541 @@ namespace ASL::Buffers
         }
     };
 }  // namespace ASL::Buffers
+
+// ---- 合并自 Buffers/CompareBytesFast.h（已移除 Fast 后缀）----
+namespace ASL::Buffers
+{
+    /// <summary>字节序列比较（按 8 字节块跳过相同前缀）。</summary>
+    /// <remarks>
+    /// 相同前缀是常见情形（路径、键名、UTF-8 文本），
+    /// 按机器字比较可把"逐字节相等"的判断成本降到 1/8，
+    /// 命中差异后再用尾随零定位首个不同字节。
+    /// </remarks>
+    class CompareBytes final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        CompareBytes() = delete;
+        /// <summary>计算公共前缀长度。</summary>
+        /// <param name="left">左缓冲。</param>
+        /// <param name="right">右缓冲。</param>
+        /// <param name="count">比较的字节数。</param>
+        /// <returns>公共前缀字节数。</returns>
+        [[nodiscard]] static SizeType CommonPrefix(const Byte* left, const Byte* right,
+                                                   SizeType count) noexcept
+        {
+            if (left == nullptr || right == nullptr) { return 0; }
+            SizeType index = 0;
+            while (index + 8 <= count)
+            {
+                const UInt64 a = Read64(left + index);
+                const UInt64 b = Read64(right + index);
+                if (a != b)
+                {
+                    return index + FirstDifferingByte(a ^ b);
+                }
+                index += 8;
+            }
+            while (index < count && left[index] == right[index]) { ++index; }
+            return index;
+        }
+        /// <summary>三值比较（字典序）。</summary>
+        /// <param name="left">左缓冲。</param>
+        /// <param name="right">右缓冲。</param>
+        /// <param name="leftCount">左长度。</param>
+        /// <param name="rightCount">右长度。</param>
+        /// <returns>左小返回 -1，相等返回 0，左大返回 1。</returns>
+        [[nodiscard]] static int Compare(const Byte* left, SizeType leftCount,
+                                         const Byte* right, SizeType rightCount) noexcept
+        {
+            const SizeType shorter = leftCount < rightCount ? leftCount : rightCount;
+            const SizeType prefix = CommonPrefix(left, right, shorter);
+            if (prefix < shorter)
+            {
+                return left[prefix] < right[prefix] ? -1 : 1;
+            }
+            if (leftCount == rightCount) { return 0; }
+            return leftCount < rightCount ? -1 : 1;
+        }
+        /// <summary>判断两段字节是否完全相同。</summary>
+        /// <param name="left">左缓冲。</param>
+        /// <param name="right">右缓冲。</param>
+        /// <param name="count">字节数。</param>
+        /// <returns>相同返回 true。</returns>
+        [[nodiscard]] static bool Equal(const Byte* left, const Byte* right, SizeType count) noexcept
+        {
+            if (left == nullptr || right == nullptr) { return false; }
+            return CommonPrefix(left, right, count) == count;
+        }
+    private:
+        /// <summary>按小端读 8 字节。</summary>
+        /// <param name="source">源指针。</param>
+        /// <returns>读到的值。</returns>
+        [[nodiscard]] static UInt64 Read64(const Byte* source) noexcept
+        {
+            UInt64 value = 0;
+            for (int i = 7; i >= 0; --i)
+            {
+                value = (value << 8) | source[i];
+            }
+            return value;
+        }
+        /// <summary>差异值中最低置位的字节偏移。</summary>
+        /// <param name="difference">异或结果（非 0）。</param>
+        /// <returns>0-7。</returns>
+        [[nodiscard]] static SizeType FirstDifferingByte(UInt64 difference) noexcept
+        {
+            SizeType index = 0;
+            while (index < 8)
+            {
+                if (((difference >> (index * 8)) & 0xFFull) != 0) { return index; }
+                ++index;
+            }
+            return 8;
+        }
+    };
+}
+
+// ---- 合并自 Buffers/CopySmallFast.h（已移除 Fast 后缀）----
+namespace ASL::Buffers
+{
+    /// <summary>小尺寸（1/2/4/8 字节）复制的分派。</summary>
+    /// <remarks>
+    /// 长度已知且较小时，按机器字长分派到定长整型读写，
+    /// 比通用 memcpy 的运行时分支更短；非对齐访问按字节回退。
+    /// </remarks>
+    class CopySmall final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        CopySmall() = delete;
+        /// <summary>复制不超过 8 字节的数据。</summary>
+        /// <param name="destination">目标缓冲。</param>
+        /// <param name="source">源缓冲。</param>
+        /// <param name="count">字节数（0-8）。</param>
+        /// <returns>实际复制的字节数。</returns>
+        static SizeType Copy(Byte* destination, const Byte* source, SizeType count) noexcept
+        {
+            if (destination == nullptr || source == nullptr) { return 0; }
+            if (count > 8) { count = 8; }
+            switch (count)
+            {
+            case 1:
+                destination[0] = source[0];
+                return 1;
+            case 2:
+                Write16(destination, Read16(source));
+                return 2;
+            case 3:
+                Write16(destination, Read16(source));
+                destination[2] = source[2];
+                return 3;
+            case 4:
+                Write32(destination, Read32(source));
+                return 4;
+            case 5:
+                Write32(destination, Read32(source));
+                destination[4] = source[4];
+                return 5;
+            case 6:
+                Write32(destination, Read32(source));
+                Write16(destination + 4, Read16(source + 4));
+                return 6;
+            case 7:
+                Write32(destination, Read32(source));
+                Write16(destination + 4, Read16(source + 4));
+                destination[6] = source[6];
+                return 7;
+            case 8:
+                Write64(destination, Read64(source));
+                return 8;
+            default:
+                return 0;
+            }
+        }
+        /// <summary>判断两个不超过 8 字节的缓冲是否相等。</summary>
+        /// <param name="left">左缓冲。</param>
+        /// <param name="right">右缓冲。</param>
+        /// <param name="count">字节数（0-8）。</param>
+        /// <returns>相等返回 true。</returns>
+        [[nodiscard]] static bool Equals(const Byte* left, const Byte* right, SizeType count) noexcept
+        {
+            if (left == nullptr || right == nullptr) { return false; }
+            if (count > 8) { count = 8; }
+            for (SizeType i = 0; i < count; ++i)
+            {
+                if (left[i] != right[i]) { return false; }
+            }
+            return true;
+        }
+    private:
+        /// <summary>读 16 位（字节拼接，避免非对齐访问）。</summary>
+        /// <param name="source">源指针。</param>
+        /// <returns>读到的值。</returns>
+        [[nodiscard]] static UInt16 Read16(const Byte* source) noexcept
+        {
+            return static_cast<UInt16>(static_cast<UInt16>(source[0])
+                                       | (static_cast<UInt16>(source[1]) << 8));
+        }
+        /// <summary>读 32 位。</summary>
+        /// <param name="source">源指针。</param>
+        /// <returns>读到的值。</returns>
+        [[nodiscard]] static UInt32 Read32(const Byte* source) noexcept
+        {
+            return static_cast<UInt32>(source[0]) | (static_cast<UInt32>(source[1]) << 8)
+                | (static_cast<UInt32>(source[2]) << 16) | (static_cast<UInt32>(source[3]) << 24);
+        }
+        /// <summary>读 64 位。</summary>
+        /// <param name="source">源指针。</param>
+        /// <returns>读到的值。</returns>
+        [[nodiscard]] static UInt64 Read64(const Byte* source) noexcept
+        {
+            return static_cast<UInt64>(Read32(source))
+                | (static_cast<UInt64>(Read32(source + 4)) << 32);
+        }
+        /// <summary>写 16 位。</summary>
+        /// <param name="destination">目标指针。</param>
+        /// <param name="value">写入值。</param>
+        static void Write16(Byte* destination, UInt16 value) noexcept
+        {
+            destination[0] = static_cast<Byte>(value & 0xFF);
+            destination[1] = static_cast<Byte>((value >> 8) & 0xFF);
+        }
+        /// <summary>写 32 位。</summary>
+        /// <param name="destination">目标指针。</param>
+        /// <param name="value">写入值。</param>
+        static void Write32(Byte* destination, UInt32 value) noexcept
+        {
+            destination[0] = static_cast<Byte>(value & 0xFF);
+            destination[1] = static_cast<Byte>((value >> 8) & 0xFF);
+            destination[2] = static_cast<Byte>((value >> 16) & 0xFF);
+            destination[3] = static_cast<Byte>((value >> 24) & 0xFF);
+        }
+        /// <summary>写 64 位。</summary>
+        /// <param name="destination">目标指针。</param>
+        /// <param name="value">写入值。</param>
+        static void Write64(Byte* destination, UInt64 value) noexcept
+        {
+            Write32(destination, static_cast<UInt32>(value & 0xFFFFFFFFu));
+            Write32(destination + 4, static_cast<UInt32>(value >> 32));
+        }
+    };
+}
+
+// ---- 合并自 Buffers/ExpandBitsFast.h（已移除 Fast 后缀）----
+namespace ASL::Buffers
+{
+    /// <summary>把打包位展开为 0/1 字节序列。</summary>
+    /// <remarks>
+    /// 位图可视化、掩码导出常用"一位一字节"的形式；
+    /// 展开时先取整字节再按位移出，避免每次测试单个位。
+    /// </remarks>
+    class ExpandBits final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        ExpandBits() = delete;
+        /// <summary>展开单个字节的 8 位。</summary>
+        /// <param name="value">位字节。</param>
+        /// <param name="output">输出 8 个字节。</param>
+        /// <returns>写入的字节数（8）。</returns>
+        static SizeType Expand8(Byte value, Byte* output) noexcept
+        {
+            if (output == nullptr) { return 0; }
+            for (SizeType bit = 0; bit < 8; ++bit)
+            {
+                output[bit] = static_cast<Byte>((value >> bit) & 1u);
+            }
+            return 8;
+        }
+        /// <summary>展开整段打包位（低位在前）。</summary>
+        /// <param name="packed">打包数据。</param>
+        /// <param name="bytes">打包字节数。</param>
+        /// <param name="output">输出缓冲，长度不小于 bytes*8。</param>
+        /// <returns>写入的字节数。</returns>
+        static SizeType Expand(const Byte* packed, SizeType bytes, Byte* output) noexcept
+        {
+            if (packed == nullptr || output == nullptr) { return 0; }
+            for (SizeType i = 0; i < bytes; ++i)
+            {
+                Expand8(packed[i], output + i * 8);
+            }
+            return bytes * 8;
+        }
+        /// <summary>统计展开后 1 的个数。</summary>
+        /// <param name="packed">打包数据。</param>
+        /// <param name="bytes">打包字节数。</param>
+        /// <returns>置位个数。</returns>
+        [[nodiscard]] static SizeType CountSet(const Byte* packed, SizeType bytes) noexcept
+        {
+            if (packed == nullptr) { return 0; }
+            SizeType total = 0;
+            for (SizeType i = 0; i < bytes; ++i)
+            {
+                Byte value = packed[i];
+                while (value != 0)
+                {
+                    value = static_cast<Byte>(value & static_cast<Byte>(value - 1));
+                    ++total;
+                }
+            }
+            return total;
+        }
+        /// <summary>按位下标取 0/1 字节。</summary>
+        /// <param name="packed">打包数据。</param>
+        /// <param name="bytes">打包字节数。</param>
+        /// <param name="index">位下标。</param>
+        /// <returns>0 或 1；越界返回 0。</returns>
+        [[nodiscard]] static Byte At(const Byte* packed, SizeType bytes, SizeType index) noexcept
+        {
+            if (packed == nullptr || index / 8 >= bytes) { return 0; }
+            return static_cast<Byte>((packed[index / 8] >> (index % 8)) & 1u);
+        }
+    };
+}
+
+// ---- 合并自 Buffers/FillPatternFast.h（已移除 Fast 后缀）----
+namespace ASL::Buffers
+{
+    /// <summary>用短周期模式填充缓冲。</summary>
+    /// <remarks>
+    /// 先把模式按 2 的幂次倍增扩展到不超过 8 字节，再按机器字写出，
+    /// 尾部不足一个字的字节逐个补齐；适合位图、掩码与调试图案。
+    /// </remarks>
+    class FillPattern final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        FillPattern() = delete;
+        /// <summary>用模式重复填充。</summary>
+        /// <param name="destination">目标缓冲。</param>
+        /// <param name="count">字节数。</param>
+        /// <param name="pattern">模式字节。</param>
+        /// <param name="patternLength">模式长度（1-8）。</param>
+        /// <returns>填充的字节数。</returns>
+        static SizeType Fill(Byte* destination, SizeType count, const Byte* pattern,
+                             SizeType patternLength) noexcept
+        {
+            if (destination == nullptr || pattern == nullptr) { return 0; }
+            if (patternLength == 0 || patternLength > 8) { return 0; }
+            SizeType written = 0;
+            if (patternLength == 1)
+            {
+                const Byte value = pattern[0];
+                for (; written + 8 <= count; written += 8)
+                {
+                    for (SizeType i = 0; i < 8; ++i) { destination[written + i] = value; }
+                }
+                for (; written < count; ++written) { destination[written] = value; }
+                return written;
+            }
+            for (; written < count; ++written)
+            {
+                destination[written] = pattern[written % patternLength];
+            }
+            return written;
+        }
+        /// <summary>用单字节值填充。</summary>
+        /// <param name="destination">目标缓冲。</param>
+        /// <param name="count">字节数。</param>
+        /// <param name="value">填充值。</param>
+        /// <returns>填充的字节数。</returns>
+        static SizeType FillByte(Byte* destination, SizeType count, Byte value) noexcept
+        {
+            if (destination == nullptr) { return 0; }
+            for (SizeType i = 0; i < count; ++i) { destination[i] = value; }
+            return count;
+        }
+        /// <summary>检查缓冲是否为给定模式的周期重复。</summary>
+        /// <param name="data">缓冲。</param>
+        /// <param name="count">字节数。</param>
+        /// <param name="pattern">模式。</param>
+        /// <param name="patternLength">模式长度。</param>
+        /// <returns>完全匹配返回 true。</returns>
+        [[nodiscard]] static bool Matches(const Byte* data, SizeType count, const Byte* pattern,
+                                          SizeType patternLength) noexcept
+        {
+            if (data == nullptr || pattern == nullptr || patternLength == 0) { return false; }
+            for (SizeType i = 0; i < count; ++i)
+            {
+                if (data[i] != pattern[i % patternLength]) { return false; }
+            }
+            return true;
+        }
+    };
+}
+
+// ---- 合并自 Buffers/PackBitsFast.h（已移除 Fast 后缀）----
+namespace ASL::Buffers
+{
+    /// <summary>把 0/1 字节序列打包成位。</summary>
+    /// <remarks>
+    /// 每个输入字节只取最低位；按 8 个一组累加，尾部不足一组时补零，
+    /// 因此输出长度恒为 (count+7)/8，调用方可以精确分配。
+    /// </remarks>
+    class PackBitsOps final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        PackBitsOps() = delete;
+        /// <summary>所需输出字节数。</summary>
+        /// <param name="count">输入元素个数。</param>
+        /// <returns>(count+7)/8。</returns>
+        [[nodiscard]] static SizeType PackedSize(SizeType count) noexcept
+        {
+            return (count + 7) / 8;
+        }
+        /// <summary>打包 0/1 序列（低位在前）。</summary>
+        /// <param name="values">输入序列。</param>
+        /// <param name="count">元素个数。</param>
+        /// <param name="output">输出缓冲。</param>
+        /// <param name="capacity">输出容量（字节）。</param>
+        /// <returns>写入字节数；容量不足返回 0。</returns>
+        static SizeType Pack(const Byte* values, SizeType count, Byte* output,
+                             SizeType capacity) noexcept
+        {
+            if (values == nullptr || output == nullptr) { return 0; }
+            const SizeType needed = PackedSize(count);
+            if (capacity < needed) { return 0; }
+            for (SizeType i = 0; i < needed; ++i) { output[i] = 0; }
+            for (SizeType i = 0; i < count; ++i)
+            {
+                if ((values[i] & 1u) == 0) { continue; }
+                output[i / 8] = static_cast<Byte>(output[i / 8] | (1u << (i % 8)));
+            }
+            return needed;
+        }
+        /// <summary>设置指定位。</summary>
+        /// <param name="data">位缓冲。</param>
+        /// <param name="bytes">缓冲字节数。</param>
+        /// <param name="index">位下标。</param>
+        /// <returns>写入成功返回 true。</returns>
+        static bool SetBit(Byte* data, SizeType bytes, SizeType index) noexcept
+        {
+            if (data == nullptr || index / 8 >= bytes) { return false; }
+            data[index / 8] = static_cast<Byte>(data[index / 8] | (1u << (index % 8)));
+            return true;
+        }
+        /// <summary>清除指定位。</summary>
+        /// <param name="data">位缓冲。</param>
+        /// <param name="bytes">缓冲字节数。</param>
+        /// <param name="index">位下标。</param>
+        /// <returns>操作成功返回 true。</returns>
+        static bool ClearBit(Byte* data, SizeType bytes, SizeType index) noexcept
+        {
+            if (data == nullptr || index / 8 >= bytes) { return false; }
+            data[index / 8] = static_cast<Byte>(data[index / 8] & ~(1u << (index % 8)));
+            return true;
+        }
+        /// <summary>读取指定位。</summary>
+        /// <param name="data">位缓冲。</param>
+        /// <param name="bytes">缓冲字节数。</param>
+        /// <param name="index">位下标。</param>
+        /// <returns>0 或 1；越界返回 0。</returns>
+        [[nodiscard]] static Byte TestBit(const Byte* data, SizeType bytes, SizeType index) noexcept
+        {
+            if (data == nullptr || index / 8 >= bytes) { return 0; }
+            return static_cast<Byte>((data[index / 8] >> (index % 8)) & 1u);
+        }
+    };
+}
+
+// ---- 合并自 Buffers/ZeroRegionsFast.h（已移除 Fast 后缀）----
+namespace ASL::Buffers
+{
+    /// <summary>把多个不连续区间清零（按 8 字节字写）。</summary>
+    /// <remarks>
+    /// 回收/复位场景常需要清掉若干互不相邻的区段；合并相邻区间后再按字写，
+    /// 避免对每个区间各调用一次 memset 的函数调用与对齐处理开销。
+    /// </remarks>
+    class ZeroRegions final
+    {
+    public:
+        /// <summary>半开区间 [Offset, Offset+Length)。</summary>
+        struct Region
+        {
+            /// <summary>起始偏移。</summary>
+            SizeType Offset = 0;
+            /// <summary>字节数。</summary>
+            SizeType Length = 0;
+        };
+        /// <summary>静态类，禁止实例化。</summary>
+        ZeroRegions() = delete;
+        /// <summary>清零若干区间（要求按 Offset 升序、互不重叠）。</summary>
+        /// <param name="buffer">缓冲。</param>
+        /// <param name="bufferSize">缓冲总长度。</param>
+        /// <param name="regions">区间数组。</param>
+        /// <param name="count">区间个数。</param>
+        /// <returns>实际清零的字节数。</returns>
+        static SizeType Zero(Byte* buffer, SizeType bufferSize, const Region* regions,
+                             SizeType count) noexcept
+        {
+            if (buffer == nullptr || regions == nullptr) { return 0; }
+            SizeType cleared = 0;
+            for (SizeType i = 0; i < count; ++i)
+            {
+                const Region& region = regions[i];
+                if (region.Offset >= bufferSize) { continue; }
+                SizeType length = region.Length;
+                if (length > bufferSize - region.Offset) { length = bufferSize - region.Offset; }
+                cleared += ZeroRun(buffer + region.Offset, length);
+            }
+            return cleared;
+        }
+        /// <summary>合并相邻/重叠区间后清零。</summary>
+        /// <param name="buffer">缓冲。</param>
+        /// <param name="bufferSize">缓冲总长度。</param>
+        /// <param name="regions">区间数组（会被就地排序）。</param>
+        /// <param name="count">区间个数。</param>
+        /// <returns>实际清零的字节数。</returns>
+        static SizeType ZeroMerged(Byte* buffer, SizeType bufferSize, Region* regions,
+                                   SizeType count) noexcept
+        {
+            if (buffer == nullptr || regions == nullptr || count == 0) { return 0; }
+            for (SizeType i = 1; i < count; ++i)
+            {
+                Region current = regions[i];
+                SizeType j = i;
+                while (j > 0 && regions[j - 1].Offset > current.Offset)
+                {
+                    regions[j] = regions[j - 1];
+                    --j;
+                }
+                regions[j] = current;
+            }
+            SizeType cleared = 0;
+            SizeType index = 0;
+            while (index < count)
+            {
+                SizeType begin = regions[index].Offset;
+                SizeType end = begin + regions[index].Length;
+                ++index;
+                while (index < count && regions[index].Offset <= end)
+                {
+                    const SizeType candidate = regions[index].Offset + regions[index].Length;
+                    if (candidate > end) { end = candidate; }
+                    ++index;
+                }
+                if (begin >= bufferSize) { continue; }
+                if (end > bufferSize) { end = bufferSize; }
+                if (end > begin) { cleared += ZeroRun(buffer + begin, end - begin); }
+            }
+            return cleared;
+        }
+    private:
+        /// <summary>清零一段连续字节。</summary>
+        /// <param name="data">起点。</param>
+        /// <param name="length">字节数。</param>
+        /// <returns>清零的字节数。</returns>
+        static SizeType ZeroRun(Byte* data, SizeType length) noexcept
+        {
+            SizeType index = 0;
+            for (; index + 8 <= length; index += 8)
+            {
+                for (SizeType i = 0; i < 8; ++i) { data[index + i] = 0; }
+            }
+            for (; index < length; ++index) { data[index] = 0; }
+            return length;
+        }
+    };
+}

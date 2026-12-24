@@ -2033,22 +2033,10 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Algorithms/IsqrtLite.h"
         # 第 1233 批（查表法位计数）
         "ASL/Algorithms/PopCountTable.h"
-        # 第 1234 批（前导零与尾随零计数）
-        "ASL/Algorithms/ClzCtzFast.h"
-        # 第 1235 批（整数二进制对数）
-        "ASL/Algorithms/Log2FloorFast.h"
         # 第 1236 批（批量整除取余）
         "ASL/Algorithms/DivModBatch.h"
-        # 第 1237 批（小范围整数众数统计）
-        "ASL/Algorithms/ModeCountFast.h"
         # 第 1238 批（分块矩阵转置）
         "ASL/Algorithms/MatrixTransposeBlocked.h"
-        # 第 1239 批（快速倍增斐波那契）
-        "ASL/Algorithms/FibonacciFast.h"
-        # 第 1240 批（迭代扩展欧几里得求模逆）
-        "ASL/Algorithms/ModInverseFast.h"
-        # 第 1241 批（6k±1 轮式素数筛）
-        "ASL/Algorithms/SieveWheelFast.h"
         # 第 1242 批（查表法 ASCII 小写转换）
         "ASL/Text/AsciiLowerTable.h"
         # 第 1243 批（空白掩码扫描）
@@ -2063,28 +2051,12 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Text/DelimiterScan.h"
         # 第 1248 批（换行风格与行数统计）
         "ASL/Text/NewlineCountScan.h"
-        # 第 1249 批（小尺寸复制分派）
-        "ASL/Buffers/CopySmallFast.h"
-        # 第 1250 批（周期模式填充）
-        "ASL/Buffers/FillPatternFast.h"
-        # 第 1251 批（字节比较）
-        "ASL/Buffers/CompareBytesFast.h"
-        # 第 1252 批（多区间批量清零）
-        "ASL/Buffers/ZeroRegionsFast.h"
-        # 第 1253 批（字级批量位计数）
-        "ASL/Collections/BitCountWordsFast.h"
-        # 第 1254 批（字跳过式置位查找）
-        "ASL/Collections/NextSetBitFast.h"
-        # 第 1255 批（堆的挖洞式调整）
-        "ASL/Collections/SiftHoleFast.h"
         # 第 1256 批（二分查找边界）
         "ASL/Collections/BinarySearchBounds.h"
         # 第 1257 批（二分定位插入排序）
         "ASL/Collections/InsertionSortLite.h"
         # 第 1258 批（小容量线性探测映射）
         "ASL/Collections/SmallMapLinear.h"
-        # 第 1259 批（字宽 XOR 缓冲）
-        "ASL/Cryptography/XorBytesFast.h"
         # 第 1260 批（CRC-32 拼接）
         "ASL/Cryptography/Crc32Combine.h"
         # 第 1261 批（常量时间比较）
@@ -2105,20 +2077,10 @@ if [ "${MODE}" = "check" ]; then
         "ASL/IO/ExtensionLookup.h"
         # 第 1269 批（补偿求和）
         "ASL/Mathematics/KahanSum.h"
-        # 第 1270 批（4 路展开点积）
-        "ASL/Mathematics/DotProductFast.h"
-        # 第 1271 批（行主序矩阵乘向量）
-        "ASL/Mathematics/MatVecRowFast.h"
-        # 第 1272 批（快速平方根）
-        "ASL/Mathematics/SqrtApproxFast.h"
         # 第 1273 批（正弦/余弦查表）
         "ASL/Mathematics/SinCosTableLookup.h"
-        # 第 1274 批（指数近似）
-        "ASL/Mathematics/ExpApproxFast.h"
         # 第 1275 批（直方图分桶）
         "ASL/Diagnostics/HistogramBucketIndex.h"
-        # 第 1276 批（指数加权移动平均）
-        "ASL/Diagnostics/EwmaFast.h"
         # 第 1277 批（时钟节拍换算）
         "ASL/Runtime/ClockTickConvert.h"
         # 第 1278 批（字节序探测）
@@ -2127,10 +2089,6 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Compression/VarintBulkEncode.h"
         # 第 1280 批（模前缀积）
         "ASL/Algorithms/PrefixProductMod.h"
-        # 第 1281 批（数组旋转）
-        "ASL/Algorithms/RotateArrayFast.h"
-        # 第 1332 批（整数平方根与余数）
-        "ASL/Algorithms/SqrtRemFast.h"
         # 第 1333 批（尾部连续 1 位）
         "ASL/Algorithms/TrailingOnesScan.h"
         # 第 1334 批（查表法位反转）
@@ -2147,8 +2105,6 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Algorithms/TwoPassPartition.h"
         # 第 1340 批（第 k 小元素）
         "ASL/Algorithms/NthElementLite.h"
-        # 第 1341 批（游程计数）
-        "ASL/Algorithms/RunLengthCountFast.h"
         # 第 1342 批（ASCII 数字解析）
         "ASL/Text/AsciiDigitTable.h"
         # 第 1343 批（字节频次直方图）
@@ -2157,74 +2113,30 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Text/WordBoundaryScan.h"
         # 第 1345 批（行首偏移扫描）
         "ASL/Text/LineStartsScan.h"
-        # 第 1346 批（引号与转义扫描）
-        "ASL/Text/QuoteScanFast.h"
         # 第 1347 批（公共前缀）
         "ASL/Text/CommonPrefixScan.h"
         # 第 1348 批（公共后缀）
         "ASL/Text/SuffixMatchScan.h"
         # 第 1349 批（批量字节序交换）
         "ASL/Buffers/ByteSwapBlocks.h"
-        # 第 1350 批（位展开为字节）
-        "ASL/Buffers/ExpandBitsFast.h"
-        # 第 1351 批（位打包）
-        "ASL/Buffers/PackBitsFast.h"
         # 第 1352 批（字节块循环移位）
         "ASL/Buffers/MemRotateBlocks.h"
-        # 第 1353 批（位图集合运算）
-        "ASL/Collections/BitSetUnionFast.h"
-        # 第 1354 批（位图秩/选择）
-        "ASL/Collections/RankIndexFast.h"
-        # 第 1355 批（堆替换根）
-        "ASL/Collections/HeapPushPopFast.h"
-        # 第 1356 批（相邻去重）
-        "ASL/Collections/DedupAdjacentFast.h"
-        # 第 1357 批（差分数组区间累加）
-        "ASL/Collections/RangeAccumulateFast.h"
         # 第 1358 批（环形缓冲跨度）
         "ASL/Collections/CircularShiftLite.h"
-        # 第 1359 批（FNV-1a 64 位哈希）
-        "ASL/Cryptography/Fnv1a64Fast.h"
         # 第 1360 批（64 位雪崩混合）
         "ASL/Cryptography/Mix64.h"
-        # 第 1361 批（CRC-16/CCITT-FALSE）
-        "ASL/Cryptography/Crc16CcittFast.h"
-        # 第 1362 批（CRC-8 查表）
-        "ASL/Cryptography/Crc8TableFast.h"
-        # 第 1363 批（HTTP 日期解析）
-        "ASL/Net/HttpDateParseFast.h"
         # 第 1364 批（查询串键值定位）
         "ASL/Net/QueryKeyScan.h"
         # 第 1365 批（Host 头拆分）
         "ASL/Net/HostHeaderScan.h"
         # 第 1366 批（状态行拆分）
         "ASL/Net/StatusLineSplit.h"
-        # 第 1367 批（zigzag varint）
-        "ASL/Serialization/VarintZigZagFast.h"
-        # 第 1368 批（十六进制解析）
-        "ASL/Serialization/HexParseFast.h"
         # 第 1369 批（UTF-8 编解码）
         "ASL/Serialization/Utf8EncodeTable.h"
         # 第 1370 批（Base64 字符判定）
         "ASL/Serialization/Base64DecodeTable.h"
-        # 第 1371 批（路径比较）
-        "ASL/IO/PathCompareFast.h"
-        # 第 1372 批（文件名哈希）
-        "ASL/IO/FileNameHashFast.h"
-        # 第 1373 批（Horner 多项式）
-        "ASL/Mathematics/PolyEvalFast.h"
-        # 第 1374 批（矩阵行/列极值）
-        "ASL/Mathematics/MatrixRowMaxFast.h"
-        # 第 1375 批（向量归一化）
-        "ASL/Mathematics/NormalizeVectorFast.h"
-        # 第 1376 批（批量夹紧）
-        "ASL/Mathematics/ClampArrayFast.h"
-        # 第 1377 批（等间隔抽样）
-        "ASL/Diagnostics/SampleDownFast.h"
         # 第 1378 批（有序样本分位）
         "ASL/Diagnostics/PercentileFromSorted.h"
-        # 第 1379 批（整数 ID 哈希）
-        "ASL/Runtime/IdHashFast.h"
         # 第 1380 批（差值 zigzag 批量）
         "ASL/Compression/DeltaZigZagBulk.h"
         # 第 1381 批（滑动窗口最大值）
@@ -2329,38 +2241,12 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/NuspecManifest.h"
         # 第 1431 批（CBOR 诊断记法）
         "ASL/Formats/CborDiagnostic.h"
-        # 第 1432 批（四路展开求和）
-        "ASL/Algorithms/SumUInt64Fast.h"
         # 第 1433 批（成对扫描极值）
         "ASL/Algorithms/MinMaxPairScan.h"
-        # 第 1434 批（无分支条件计数）
-        "ASL/Algorithms/CountLessThanFast.h"
         # 第 1435 批（无分支二分下界）
         "ASL/Algorithms/LowerBoundBranchless.h"
         # 第 1436 批（无分支二分上界）
         "ASL/Algorithms/UpperBoundBranchless.h"
-        # 第 1437 批（三路二分查找）
-        "ASL/Algorithms/BinarySearchFast.h"
-        # 第 1438 批（允许重叠块拷贝）
-        "ASL/Algorithms/CopyOverlapFast.h"
-        # 第 1439 批（字典序块比较）
-        "ASL/Algorithms/CompareBlocksFast.h"
-        # 第 1440 批（定长块混合哈希）
-        "ASL/Algorithms/HashBlocksFast.h"
-        # 第 1441 批（按块异或折叠）
-        "ASL/Algorithms/XorBlocksFast.h"
-        # 第 1442 批（逐块加减饱和）
-        "ASL/Algorithms/AddBlocksFast.h"
-        # 第 1443 批（乘加与缩放）
-        "ASL/Algorithms/MulAddBlocksFast.h"
-        # 第 1444 批（平方和与内积）
-        "ASL/Algorithms/SumSquaresFast.h"
-        # 第 1445 批（一趟扫描方差）
-        "ASL/Algorithms/VarianceOnePassFast.h"
-        # 第 1446 批（互相关与最佳滞后）
-        "ASL/Algorithms/CrossCorrelationFast.h"
-        # 第 1447 批（滑动窗口和）
-        "ASL/Algorithms/MovingSumFast.h"
         # 第 1448 批（整数滑动平均）
         "ASL/Algorithms/MovingAverageFixed.h"
         # 第 1449 批（异或前缀和）
@@ -2399,36 +2285,16 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Algorithms/ThreeWayPartition.h"
         # 第 1466 批（三值数组分组）
         "ASL/Algorithms/DutchFlagSort.h"
-        # 第 1467 批（大顶堆建堆与出入堆）
-        "ASL/Algorithms/HeapifyFast.h"
         # 第 1468 批（区间内堆下沉）
         "ASL/Algorithms/SiftDownRange.h"
         # 第 1469 批（定长堆选第K小）
         "ASL/Algorithms/KthSmallestHeap.h"
-        # 第 1470 批（原地翻转单词）
-        "ASL/Text/ReverseWordsFast.h"
-        # 第 1471 批（空白裁剪边界）
-        "ASL/Text/TrimWhitespaceFast.h"
-        # 第 1472 批（制表符展开）
-        "ASL/Text/TabExpandFast.h"
-        # 第 1473 批（转义需求统计）
-        "ASL/Text/EscapeCountFast.h"
-        # 第 1474 批（UTF-8合法性校验）
-        "ASL/Text/Utf8ValidateFast.h"
-        # 第 1475 批（UTF-8码点计数）
-        "ASL/Text/Utf8LengthFast.h"
-        # 第 1476 批（批量最大公约数）
-        "ASL/Algorithms/GcdBulkFast.h"
-        # 第 1477 批（稀疏数组下标收集）
-        "ASL/Algorithms/SparseIndexOfFast.h"
         # 第 1478 批（浮点ULP距离）
         "ASL/Algorithms/FloatUlpCompare.h"
         # 第 1479 批（括号深度与配对）
         "ASL/Text/BracketDepthScan.h"
         # 第 1480 批（缩进宽度分析）
         "ASL/Text/IndentProfileScan.h"
-        # 第 1481 批（忽略大小写文本哈希）
-        "ASL/Text/CaseFoldHashFast.h"
         # 第 1482 批（极简CSS规则扫描）
         "ASL/Formats/CssStylesheetMini.h"
         # 第 1483 批（iCalendar重复规则）
@@ -2533,22 +2399,16 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Algorithms/TernarySearchLite.h"
         # 第 1533 批（插值查找）
         "ASL/Algorithms/InterpolationSearchLite.h"
-        # 第 1534 批（指数查找）
-        "ASL/Algorithms/ExponentialSearchFast.h"
         # 第 1535 批（斐波那契查找）
         "ASL/Algorithms/FibonacciSearchLite.h"
         # 第 1536 批（跳跃查找）
         "ASL/Algorithms/JumpSearchLite.h"
         # 第 1537 批（哨兵线性查找）
         "ASL/Algorithms/SentinelLinearSearch.h"
-        # 第 1538 批（并查集）
-        "ASL/Algorithms/UnionFindFast.h"
         # 第 1539 批（树状数组）
         "ASL/Algorithms/FenwickTreeLite.h"
         # 第 1540 批（区间最小值线段树）
         "ASL/Algorithms/SegmentTreeLite.h"
-        # 第 1541 批（单调队列滑动最值）
-        "ASL/Algorithms/MinQueueFast.h"
         # 第 1542 批（WavPack块头）
         "ASL/Formats/WavPackHeader.h"
         # 第 1543 批（Monkey音频头）
@@ -2569,106 +2429,28 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/TomlTable.h"
         # 第 1551 批（ID3v1尾部标签）
         "ASL/Formats/Id3v1Tag.h"
-        # 第 1552 批（批量绝对值）
-        "ASL/Algorithms/AbsArrayFast.h"
-        # 第 1553 批（批量取负）
-        "ASL/Algorithms/NegateArrayFast.h"
         # 第 1554 批（符号掩码）
         "ASL/Algorithms/SignMaskBuild.h"
         # 第 1555 批（符号变化计数）
         "ASL/Algorithms/CountSignChanges.h"
-        # 第 1556 批（符号位打包）
-        "ASL/Algorithms/CompressSignsFast.h"
-        # 第 1557 批（半字节打包）
-        "ASL/Algorithms/NibblePackFast.h"
-        # 第 1558 批（半字节解包）
-        "ASL/Algorithms/NibbleUnpackFast.h"
-        # 第 1559 批（位交错）
-        "ASL/Algorithms/BitInterleaveFast.h"
-        # 第 1560 批（位解交错）
-        "ASL/Algorithms/BitDeinterleaveFast.h"
-        # 第 1561 批（Morton编码）
-        "ASL/Algorithms/MortonEncodeFast.h"
-        # 第 1562 批（Morton解码）
-        "ASL/Algorithms/MortonDecodeFast.h"
-        # 第 1563 批（格雷码编码）
-        "ASL/Algorithms/GrayEncodeFast.h"
-        # 第 1564 批（格雷码解码）
-        "ASL/Algorithms/GrayDecodeFast.h"
         # 第 1565 批（批量循环移位）
         "ASL/Algorithms/BitRotateBlocks.h"
-        # 第 1566 批（奇偶位折叠）
-        "ASL/Algorithms/ParityFoldFast.h"
-        # 第 1567 批（xorshift随机数）
-        "ASL/Algorithms/XorShiftFast.h"
-        # 第 1568 批（PCG32随机数）
-        "ASL/Algorithms/PcgNextFast.h"
-        # 第 1569 批（xoshiro128随机数）
-        "ASL/Algorithms/XoshiroNextFast.h"
-        # 第 1570 批（Murmur3终结混合）
-        "ASL/Algorithms/Murmur3MixFast.h"
-        # 第 1571 批（SipHash轮函数）
-        "ASL/Algorithms/SipRoundFast.h"
-        # 第 1572 批（滚动哈希）
-        "ASL/Algorithms/RollingHashFast.h"
-        # 第 1573 批（Zobrist哈希）
-        "ASL/Algorithms/ZobristHashFast.h"
         # 第 1574 批（平方差之和）
         "ASL/Algorithms/SumOfSquaresDiff.h"
         # 第 1575 批（绝对差均值）
         "ASL/Algorithms/MeanAbsoluteDiff.h"
-        # 第 1576 批（均方根）
-        "ASL/Algorithms/RmsFast.h"
-        # 第 1577 批（峰值检测）
-        "ASL/Algorithms/PeakDetectFast.h"
         # 第 1578 批（过零计数）
         "ASL/Algorithms/ZeroCrossingCount.h"
-        # 第 1579 批（包络跟随）
-        "ASL/Algorithms/EnvelopeFollowFast.h"
-        # 第 1580 批（量化取整）
-        "ASL/Algorithms/QuantizeFast.h"
-        # 第 1581 批（线性转分贝）
-        "ASL/Algorithms/LinearToDbFast.h"
-        # 第 1582 批（立体声混音）
-        "ASL/Algorithms/StereoMixFast.h"
-        # 第 1583 批（淡入淡出增益）
-        "ASL/Algorithms/FadeGainFast.h"
-        # 第 1584 批（矩阵迹）
-        "ASL/Algorithms/MatrixTraceFast.h"
-        # 第 1585 批（矩阵加法）
-        "ASL/Algorithms/MatrixAddFast.h"
-        # 第 1586 批（矩阵数乘）
-        "ASL/Algorithms/MatrixScaleFast.h"
-        # 第 1587 批（矩阵行和）
-        "ASL/Algorithms/MatrixRowSumFast.h"
-        # 第 1588 批（矩阵列和）
-        "ASL/Algorithms/MatrixColSumFast.h"
-        # 第 1589 批（矩阵范数）
-        "ASL/Algorithms/MatrixNormFast.h"
         # 第 1590 批（方阵原地转置）
         "ASL/Algorithms/MatrixTransposeInPlace.h"
-        # 第 1591 批（平方距离）
-        "ASL/Algorithms/DistanceSqFast.h"
         # 第 1592 批（包围盒扫描）
         "ASL/Algorithms/BoundingBoxScan.h"
-        # 第 1593 批（三角形面积）
-        "ASL/Algorithms/TriangleAreaFast.h"
         # 第 1594 批（点到直线距离）
         "ASL/Algorithms/PerpendicularDistance.h"
-        # 第 1595 批（贝塞尔求值）
-        "ASL/Algorithms/BezierEvalFast.h"
         # 第 1596 批（批量线性插值）
         "ASL/Algorithms/LerpBlocks.h"
         # 第 1597 批（批量平滑阶跃）
         "ASL/Algorithms/SmoothstepBlocks.h"
-        # 第 1598 批（缓动函数）
-        "ASL/Algorithms/EaseInOutFast.h"
-        # 第 1599 批（词数统计）
-        "ASL/Text/WordCountFast.h"
-        # 第 1600 批（句子切分）
-        "ASL/Text/SentenceSplitFast.h"
-        # 第 1601 批（十六进制转储）
-        "ASL/Text/HexDumpTextFast.h"
         # 第 1602 批（MPEG音频帧头）
         "ASL/Formats/MpegAudioFrame.h"
         # 第 1603 批（Ogg Opus头）
@@ -2769,42 +2551,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/PurlSpec.h"
         # 第 1651 批（CPE名称）
         "ASL/Formats/CpeName.h"
-        # 第 1652 批（汉明距离）
-        "ASL/Algorithms/HammingDistanceFast.h"
-        # 第 1653 批（位反转）
-        "ASL/Algorithms/ReverseBitsFast.h"
         # 第 1654 批（批量字节序翻转）
         "ASL/Algorithms/SwapEndianBlocks.h"
-        # 第 1655 批（位扩散）
-        "ASL/Algorithms/BitSpreadFast.h"
-        # 第 1656 批（位收集）
-        "ASL/Algorithms/BitGatherFast.h"
-        # 第 1657 批（2的幂取整）
-        "ASL/Algorithms/NextPowerOfTwoFast.h"
-        # 第 1658 批（向上对齐）
-        "ASL/Algorithms/AlignUpFast.h"
-        # 第 1659 批（向下对齐）
-        "ASL/Algorithms/AlignDownFast.h"
-        # 第 1660 批（2的幂取模）
-        "ASL/Algorithms/ModPow2Fast.h"
-        # 第 1661 批（定点乘右移）
-        "ASL/Algorithms/MulShiftFast.h"
-        # 第 1662 批（定点乘法）
-        "ASL/Algorithms/FixedPointMulFast.h"
-        # 第 1663 批（BCD编码）
-        "ASL/Algorithms/BcdEncodeFast.h"
-        # 第 1664 批（BCD解码）
-        "ASL/Algorithms/BcdDecodeFast.h"
-        # 第 1665 批（Fletcher16校验）
-        "ASL/Algorithms/Fletcher16Fast.h"
-        # 第 1666 批（Fletcher32校验）
-        "ASL/Algorithms/Fletcher32Fast.h"
-        # 第 1667 批（Adler32组合）
-        "ASL/Algorithms/Adler32CombineFast.h"
-        # 第 1668 批（异或校验）
-        "ASL/Algorithms/XorChecksumFast.h"
-        # 第 1669 批（半字节交换）
-        "ASL/Algorithms/SwapNibblesFast.h"
         # 第 1670 批（位平面抽取）
         "ASL/Algorithms/BitPlaneExtract.h"
         # 第 1671 批（位平面写入）
@@ -2813,62 +2561,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Algorithms/Rgb565ToRgb888.h"
         # 第 1673 批（RGB888转565）
         "ASL/Algorithms/Rgb888ToRgb565.h"
-        # 第 1674 批（预乘Alpha）
-        "ASL/Algorithms/RgbaPremultiplyFast.h"
-        # 第 1675 批（Alpha混合）
-        "ASL/Algorithms/AlphaBlendFast.h"
-        # 第 1676 批（YUV转RGB）
-        "ASL/Algorithms/YuvToRgbFast.h"
-        # 第 1677 批（RGB转YUV）
-        "ASL/Algorithms/RgbToYuvFast.h"
-        # 第 1678 批（亮度计算）
-        "ASL/Algorithms/LumaFast.h"
         # 第 1679 批（对比度拉伸）
         "ASL/Algorithms/ContrastStretch.h"
-        # 第 1680 批（阈值二值化）
-        "ASL/Algorithms/ThresholdFast.h"
-        # 第 1681 批（直方图累积分布）
-        "ASL/Algorithms/HistogramCdfFast.h"
-        # 第 1682 批（行盒式模糊）
-        "ASL/Algorithms/BoxBlurRowFast.h"
-        # 第 1683 批（Sobel梯度）
-        "ASL/Algorithms/SobelMagnitudeFast.h"
-        # 第 1684 批（双线性采样）
-        "ASL/Algorithms/BilinearSampleFast.h"
-        # 第 1685 批（最近邻采样）
-        "ASL/Algorithms/NearestSampleFast.h"
-        # 第 1686 批（环绕索引）
-        "ASL/Algorithms/WrapIndexFast.h"
-        # 第 1687 批（钳位索引）
-        "ASL/Algorithms/ClampIndexFast.h"
-        # 第 1688 批（镜像索引）
-        "ASL/Algorithms/ReflectIndexFast.h"
-        # 第 1689 批（汉明窗）
-        "ASL/Algorithms/WindowHammingFast.h"
-        # 第 1690 批（汉宁窗）
-        "ASL/Algorithms/WindowHannFast.h"
-        # 第 1691 批（Goertzel单频检测）
-        "ASL/Algorithms/GoertzelFast.h"
-        # 第 1692 批（小点数DFT）
-        "ASL/Algorithms/DftMagFast.h"
-        # 第 1693 批（线性重采样）
-        "ASL/Algorithms/ResampleLinearFast.h"
-        # 第 1694 批（均值降采样）
-        "ASL/Algorithms/DownsampleAverageFast.h"
-        # 第 1695 批（线性升采样）
-        "ASL/Algorithms/UpsampleLinearFast.h"
-        # 第 1696 批（多声道混单）
-        "ASL/Algorithms/MixdownMonoFast.h"
-        # 第 1697 批（声道交织）
-        "ASL/Algorithms/InterleaveChannelsFast.h"
-        # 第 1698 批（声道解交织）
-        "ASL/Algorithms/DeinterleaveChannelsFast.h"
-        # 第 1699 批（软限幅）
-        "ASL/Algorithms/SoftClipFast.h"
-        # 第 1700 批（抖动）
-        "ASL/Algorithms/DitherFast.h"
-        # 第 1701 批（分贝转线性）
-        "ASL/Algorithms/DbToLinearFast.h"
         # 第 1702 批（SWIFT MT103）
         "ASL/Formats/SwiftMt103.h"
         # 第 1703 批（ISO 20022头）
@@ -2969,36 +2663,8 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Formats/SvgViewBox.h"
         # 第 1751 批（CPE匹配）
         "ASL/Formats/CpeMatch.h"
-        # 第 1752 批（极值下标）
-        "ASL/Algorithms/ArgMinMaxFast.h"
-        # 第 1753 批（绝对值极值）
-        "ASL/Algorithms/MinMaxAbsFast.h"
-        # 第 1754 批（区间重叠）
-        "ASL/Algorithms/RangeOverlapFast.h"
         # 第 1755 批（就地区间合并）
         "ASL/Algorithms/IntervalMergeInPlace.h"
-        # 第 1756 批（有序去重）
-        "ASL/Algorithms/SortedDedupFast.h"
-        # 第 1757 批（掩码稳定压缩）
-        "ASL/Algorithms/StableCompactFast.h"
-        # 第 1758 批（索引收集）
-        "ASL/Algorithms/GatherIndicesFast.h"
-        # 第 1759 批（索引散播）
-        "ASL/Algorithms/ScatterIndicesFast.h"
-        # 第 1760 批（批量块反转）
-        "ASL/Algorithms/ReverseBlocksFast.h"
-        # 第 1761 批（块交换旋转）
-        "ASL/Algorithms/BlockSwapFast.h"
-        # 第 1762 批（模式填充）
-        "ASL/Algorithms/PatternFillFast.h"
-        # 第 1763 批（块重复展开）
-        "ASL/Algorithms/RepeatBlockFast.h"
-        # 第 1764 批（跨步拷贝）
-        "ASL/Algorithms/CopyStridedFast.h"
-        # 第 1765 批（两路交织）
-        "ASL/Algorithms/Interleave2Fast.h"
-        # 第 1766 批（两路解交织）
-        "ASL/Algorithms/Deinterleave2Fast.h"
         # 第 1767 批（就地前缀和）
         "ASL/Algorithms/PrefixSumInPlace.h"
         # 第 1768 批（就地后缀最大）
@@ -3007,68 +2673,16 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Algorithms/PrefixMinInPlace.h"
         # 第 1770 批（运行最大值）
         "ASL/Algorithms/RunningMaxScan.h"
-        # 第 1771 批（滑窗和）
-        "ASL/Algorithms/WindowSumFast.h"
-        # 第 1772 批（滑窗方差）
-        "ASL/Algorithms/WindowVarianceFast.h"
-        # 第 1773 批（指数移动平均）
-        "ASL/Algorithms/EmaFast.h"
-        # 第 1774 批（三数中值）
-        "ASL/Algorithms/Median3Fast.h"
-        # 第 1775 批（五数中值）
-        "ASL/Algorithms/Median5Fast.h"
-        # 第 1776 批（部分排序）
-        "ASL/Algorithms/PartialSortFast.h"
         # 第 1777 批（区间插入排序）
         "ASL/Algorithms/InsertionSortRange.h"
-        # 第 1778 批（堆上浮）
-        "ASL/Algorithms/SiftUpFast.h"
-        # 第 1779 批（堆下沉）
-        "ASL/Algorithms/SiftDownArrayFast.h"
-        # 第 1780 批（线性建堆）
-        "ASL/Algorithms/BuildHeapFast.h"
         # 第 1781 批（合并到独立缓冲）
         "ASL/Algorithms/MergeIntoBuffer.h"
-        # 第 1782 批（末个相等二分）
-        "ASL/Algorithms/BinarySearchLastFast.h"
-        # 第 1783 批（下界扩展）
-        "ASL/Algorithms/LowerBoundExFast.h"
-        # 第 1784 批（上界扩展）
-        "ASL/Algorithms/UpperBoundExFast.h"
-        # 第 1785 批（等值区间）
-        "ASL/Algorithms/EqualRangeFast.h"
-        # 第 1786 批（区间计数）
-        "ASL/Algorithms/CountInRangeFast.h"
-        # 第 1787 批（区间加）
-        "ASL/Algorithms/RangeAddFast.h"
         # 第 1788 批（就地差分）
         "ASL/Algorithms/DifferenceInPlace.h"
-        # 第 1789 批（累积乘积）
-        "ASL/Algorithms/CumProdFast.h"
         # 第 1790 批（分块点积）
         "ASL/Algorithms/DotProductBlocks.h"
-        # 第 1791 批（L1范数）
-        "ASL/Algorithms/NormL1Fast.h"
-        # 第 1792 批（L2范数）
-        "ASL/Algorithms/NormL2Fast.h"
-        # 第 1793 批（余弦相似度）
-        "ASL/Algorithms/CosineSimilarityFast.h"
-        # 第 1794 批（位集Jaccard）
-        "ASL/Algorithms/JaccardBitsFast.h"
-        # 第 1795 批（位集汉明距离）
-        "ASL/Algorithms/HammingSetFast.h"
-        # 第 1796 批（分位数位置）
-        "ASL/Algorithms/QuantileRankFast.h"
-        # 第 1797 批（加权和）
-        "ASL/Algorithms/WeightedSumFast.h"
         # 第 1798 批（仿射变换）
         "ASL/Algorithms/AffineBlocks.h"
-        # 第 1799 批（批量钳位）
-        "ASL/Algorithms/ClampBlocksFast.h"
-        # 第 1800 批（按符号复制）
-        "ASL/Algorithms/SignCopyFast.h"
-        # 第 1801 批（批量绝对差）
-        "ASL/Algorithms/AbsDiffBlocksFast.h"
         # 第 1802 批（PGN着法文本）
         "ASL/Formats/PgnMoveText.h"
         # 第 1803 批（FEN棋局）
@@ -3669,6 +3283,46 @@ if [ "${MODE}" = "check" ]; then
         "ASL/CodeDom/IdentifierScanKernels.h"
         # 第 2001 批（文件魔数快速识别内核）
         "ASL/Formats/MagicScanKernels.h"
+        # 第 2052 批（UTF-8 码点扫描与边界工具）
+        "ASL/Text/CodePointOps.h"
+        # 第 2053 批（URL 短横线标识与反转工具）
+        "ASL/Text/SlugifySuite.h"
+        # 第 2054 批（双有序数组中位数与第 k 小工具）
+        "ASL/Algorithms/MedianSuite.h"
+        # 第 2055 批（小矩阵旋转、转折与三阶行列式工具）
+        "ASL/Algorithms/MatrixSuite.h"
+        # 第 2056 批（定容环形队列无分支索引工具）
+        "ASL/Collections/RingQueueOps.h"
+        # 第 2057 批（HTTP 状态码分类与原因短语工具）
+        "ASL/Net/HttpStatusText.h"
+        # 第 2058 批（扩展名与 MIME 类型映射工具）
+        "ASL/Net/MimeTypeTable.h"
+        # 第 2059 批（JSONPath 简化路径分段工具）
+        "ASL/Serialization/JsonPathTok.h"
+        # 第 2060 批（位打包与 ZigZag 变长整数工具）
+        "ASL/Serialization/BinaryPacking.h"
+        # 第 2061 批（排名变换、标准化与温莎化工具）
+        "ASL/Data/RankTransform.h"
+        # 第 2062 批（有序键表连接比较工具）
+        "ASL/Data/TableJoinOps.h"
+        # 第 2063 批（路径 glob 星号方括号匹配工具）
+        "ASL/IO/PathGlobOps.h"
+        # 第 2064 批（行切分、公共前后缀与行号工具）
+        "ASL/IO/TextLineOps.h"
+        # 第 2065 批（语义化版本范围匹配工具）
+        "ASL/Runtime/VersionRange.h"
+        # 第 2066 批（紧凑时长解析与格式化工具）
+        "ASL/Runtime/DurationFormatLite.h"
+        # 第 2067 批（日志脱敏与敏感信息检测工具）
+        "ASL/Diagnostics/LogRedaction.h"
+        # 第 2068 批（Base58 编解码与校验工具）
+        "ASL/Cryptography/Base58CheckLite.h"
+        # 第 2069 批（64 位安全模运算工具（加法倍增乘法））
+        "ASL/Mathematics/BigModOps.h"
+        # 第 2070 批（C# 特性行解析工具）
+        "ASL/CodeDom/CSharpAttributeParse.h"
+        # 第 2071 批（字节码指令打包与常量折叠工具）
+        "ASL/Scripting/OpcodeFoldLite.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

@@ -25,9 +25,9 @@
 #include "PropertyGraph.h"
 #include "ContentDefinedChunking.h"
 
-// ---- 合并自 Data/BoolParseFast.h ----
+// ---- 合并自 Data/BoolParse.h ----
 // ============================================================================
-//  ASL/Data/BoolParseFast.h
+//  ASL/Data/BoolParse.h
 //  布尔文本解析与格式化：零分配 ASCII 忽略大小写匹配常见真假词
 //
 //  为什么需要它
@@ -44,11 +44,11 @@
 namespace ASL::Data
 {
     /// <summary>布尔文本解析与格式化工具。</summary>
-    class BoolParseFast final
+    class BoolParse final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        BoolParseFast() = delete;
+        BoolParse() = delete;
 
         /// <summary>解析常见真假词（ASCII 忽略大小写）。</summary>
         /// <param name="text">输入文本，不含首尾空白。</param>
@@ -146,9 +146,9 @@ namespace ASL::Data
     };
 }  // namespace ASL::Data
 
-// ---- 合并自 Data/CellAddressFast.h ----
+// ---- 合并自 Data/CellAddress.h ----
 // ============================================================================
-//  ASL/Data/CellAddressFast.h
+//  ASL/Data/CellAddress.h
 //  电子表格单元格地址：A1 / $AB$12 解析与格式化（双射 26 进制列名）
 // ============================================================================
 
@@ -158,11 +158,11 @@ namespace ASL::Data
 namespace ASL::Data
 {
     /// <summary>电子表格单元格地址解析与格式化（行列均从 1 开始）。</summary>
-    class CellAddressFast final
+    class CellAddress final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        CellAddressFast() = delete;
+        CellAddress() = delete;
 
         /// <summary>解析 A1 风格地址（允许 $ 绝对引用标记）。</summary>
         /// <param name="text">地址文本，如 "A1"、"$AB$12"。</param>
@@ -290,9 +290,9 @@ namespace ASL::Data
     };
 }  // namespace ASL::Data
 
-// ---- 合并自 Data/CsvEscapeFast.h ----
+// ---- 合并自 Data/CsvEscape.h ----
 // ============================================================================
-//  ASL/Data/CsvEscapeFast.h
+//  ASL/Data/CsvEscape.h
 //  RFC 4180 CSV 字段转义快速路径：单遍判定 + 引号翻倍批量写 + 行写出
 //
 //  为什么需要它
@@ -309,11 +309,11 @@ namespace ASL::Data
 namespace ASL::Data
 {
     /// <summary>CSV 字段与行转义写出工具。</summary>
-    class CsvEscapeFast final
+    class CsvEscape final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        CsvEscapeFast() = delete;
+        CsvEscape() = delete;
 
         /// <summary>判断字段是否必须加引号。</summary>
         /// <param name="field">原始字段文本。</param>
@@ -413,9 +413,9 @@ namespace ASL::Data
     };
 }  // namespace ASL::Data
 
-// ---- 合并自 Data/CsvScanFast.h ----
+// ---- 合并自 Data/CsvScan.h ----
 // ============================================================================
-//  ASL/Data/CsvScanFast.h
+//  ASL/Data/CsvScan.h
 //  RFC 4180 CSV 零拷贝流式扫描：视图字段、无字符串复制、单次顺序扫描
 //
 //  为什么需要它
@@ -435,7 +435,7 @@ namespace ASL::Data
 namespace ASL::Data
 {
     /// <summary>CSV 零拷贝流式扫描器。</summary>
-    class CsvScanFast final
+    class CsvScan final
     {
     public:
         /// <summary>扫描游标：记录源视图与当前字节偏移。</summary>
@@ -448,7 +448,7 @@ namespace ASL::Data
         };
 
         /// <summary>静态类，禁止实例化。</summary>
-        CsvScanFast() = delete;
+        CsvScan() = delete;
 
         /// <summary>创建指向文本起点的游标（跳过 UTF-8 BOM）。</summary>
         /// <param name="text">CSV 文本。</param>
@@ -643,9 +643,9 @@ namespace ASL::Data
     };
 }  // namespace ASL::Data
 
-// ---- 合并自 Data/DecimalFormatFast.h ----
+// ---- 合并自 Data/DecimalFormat.h ----
 // ============================================================================
-//  ASL/Data/DecimalFormatFast.h
+//  ASL/Data/DecimalFormat.h
 //  整数千分位分组快速路径：栈上逆序取位 + 前导组长度直接写缓冲
 //
 //  为什么需要它
@@ -662,11 +662,11 @@ namespace ASL::Data
 namespace ASL::Data
 {
     /// <summary>整数千分位分组格式化工具。</summary>
-    class DecimalFormatFast final
+    class DecimalFormat final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        DecimalFormatFast() = delete;
+        DecimalFormat() = delete;
 
         /// <summary>把无符号整数分组追加到目标字符串。</summary>
         /// <param name="value">非负整数。</param>
@@ -752,9 +752,9 @@ namespace ASL::Data
     };
 }  // namespace ASL::Data
 
-// ---- 合并自 Data/FixedWidthFast.h ----
+// ---- 合并自 Data/FixedWidth.h ----
 // ============================================================================
-//  ASL/Data/FixedWidthFast.h
+//  ASL/Data/FixedWidth.h
 //  定宽字段解析与格式化：按列宽切分、可选裁剪与补齐
 // ============================================================================
 
@@ -765,11 +765,11 @@ namespace ASL::Data
 namespace ASL::Data
 {
     /// <summary>定宽文本记录的字段切分与格式化。</summary>
-    class FixedWidthFast final
+    class FixedWidth final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        FixedWidthFast() = delete;
+        FixedWidth() = delete;
 
         /// <summary>按列宽切分一行定宽文本。</summary>
         /// <param name="line">输入行。</param>
@@ -848,9 +848,9 @@ namespace ASL::Data
     };
 }  // namespace ASL::Data
 
-// ---- 合并自 Data/ScaledDecimalFast.h ----
+// ---- 合并自 Data/ScaledDecimal.h ----
 // ============================================================================
-//  ASL/Data/ScaledDecimalFast.h
+//  ASL/Data/ScaledDecimal.h
 //  定点十进制解析/格式化/缩放：无浮点，精确到 10^-9 并带溢出检查
 //
 //  为什么需要它
@@ -867,11 +867,11 @@ namespace ASL::Data
 namespace ASL::Data
 {
     /// <summary>Int64 定点十进制解析、格式化与比例缩放工具。</summary>
-    class ScaledDecimalFast final
+    class ScaledDecimal final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        ScaledDecimalFast() = delete;
+        ScaledDecimal() = delete;
 
         /// <summary>把十进制文本解析为放大 10^scale 的定点整数。</summary>
         /// <param name="text">可带正负号与小数点的十进制文本，不接受空白。</param>
@@ -1031,9 +1031,9 @@ namespace ASL::Data
     };
 }  // namespace ASL::Data
 
-// ---- 合并自 Data/SliceSpecFast.h ----
+// ---- 合并自 Data/SliceSpecOps.h ----
 // ============================================================================
-//  ASL/Data/SliceSpecFast.h
+//  ASL/Data/SliceSpecOps.h
 //  Python 风格切片说明（start:stop:step）解析与正步长区间归一化
 // ============================================================================
 
@@ -1060,11 +1060,11 @@ namespace ASL::Data
     };
 
     /// <summary>切片表达式解析与区间计算。</summary>
-    class SliceSpecFast final
+    class SliceSpecOps final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        SliceSpecFast() = delete;
+        SliceSpecOps() = delete;
 
         /// <summary>解析 start:stop[:step] 形式的切片说明。</summary>
         /// <param name="text">切片文本，如 "1:5"、":3"、"::2"、"-3:"。</param>
@@ -1196,9 +1196,9 @@ namespace ASL::Data
     };
 }  // namespace ASL::Data
 
-// ---- 合并自 Data/TableColumnFast.h ----
+// ---- 合并自 Data/TableColumnOps.h ----
 // ============================================================================
-//  ASL/Data/TableColumnFast.h
+//  ASL/Data/TableColumnOps.h
 //  数值列统计快速路径：最小/最大/总和/均值/总体方差单遍或两遍计算
 //
 //  为什么需要它
@@ -1214,7 +1214,7 @@ namespace ASL::Data
 namespace ASL::Data
 {
     /// <summary>数值列统计计算器。</summary>
-    class TableColumnFast final
+    class TableColumnOps final
     {
     public:
         /// <summary>整列描述统计结果。</summary>
@@ -1235,7 +1235,7 @@ namespace ASL::Data
         };
 
         /// <summary>静态类，禁止实例化。</summary>
-        TableColumnFast() = delete;
+        TableColumnOps() = delete;
 
         /// <summary>计算列的基础统计信息。</summary>
         /// <param name="data">Int64 数据数组（count 为 0 时可为空）。</param>
@@ -1304,9 +1304,9 @@ namespace ASL::Data
     };
 }  // namespace ASL::Data
 
-// ---- 合并自 Data/TableSortFast.h ----
+// ---- 合并自 Data/TableSort.h ----
 // ============================================================================
-//  ASL/Data/TableSortFast.h
+//  ASL/Data/TableSort.h
 //  表格行索引排序与排名：稳定归并 + 排序索引回填稠密秩
 //
 //  为什么需要它
@@ -1323,11 +1323,11 @@ namespace ASL::Data
 namespace ASL::Data
 {
     /// <summary>单列值的行索引排序与稠密排名工具。</summary>
-    class TableSortFast final
+    class TableSort final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        TableSortFast() = delete;
+        TableSort() = delete;
 
         /// <summary>按 Int64 列值升序稳定排序行索引。</summary>
         /// <param name="values">列值数组。</param>

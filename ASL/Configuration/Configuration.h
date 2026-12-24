@@ -5,9 +5,9 @@
 //  Configuration 模块汇总头（已合并原 *Fast.h 工具类）
 // ============================================================================
 
-// ---- 合并自 Configuration/EnvExpandFast.h ----
+// ---- 合并自 Configuration/EnvExpand.h ----
 // ============================================================================
-//  ASL/Configuration/EnvExpandFast.h
+//  ASL/Configuration/EnvExpand.h
 //  环境变量风格展开：$VAR、${VAR} 与 $$ 转义，回调解析单遍写出
 //
 //  为什么需要它
@@ -24,11 +24,11 @@
 namespace ASL::Configuration
 {
     /// <summary>环境变量占位符展开工具。</summary>
-    class EnvExpandFast final
+    class EnvExpand final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        EnvExpandFast() = delete;
+        EnvExpand() = delete;
 
         /// <summary>判断名称是否由字母/下划线开头且仅含字母数字下划线。</summary>
         /// <param name="name">变量名。</param>
@@ -161,9 +161,9 @@ namespace ASL::Configuration
     };
 }  // namespace ASL::Configuration
 
-// ---- 合并自 Configuration/IniScanFast.h ----
+// ---- 合并自 Configuration/IniScan.h ----
 // ============================================================================
-//  ASL/Configuration/IniScanFast.h
+//  ASL/Configuration/IniScan.h
 //  INI 配置快速扫描：单遍分行、节跟踪、注释跳过与首匹配查询
 //
 //  为什么需要它
@@ -181,7 +181,7 @@ namespace ASL::Configuration
 namespace ASL::Configuration
 {
     /// <summary>INI 文件解析器与条目查询工具。</summary>
-    class IniScanFast final
+    class IniScan final
     {
     public:
         /// <summary>解析出的一条键值配置项。</summary>
@@ -198,7 +198,7 @@ namespace ASL::Configuration
         };
 
         /// <summary>静态类，禁止实例化。</summary>
-        IniScanFast() = delete;
+        IniScan() = delete;
 
         /// <summary>解析 INI 文本为条目列表。</summary>
         /// <param name="text">INI 文本。</param>
@@ -326,9 +326,9 @@ namespace ASL::Configuration
     };
 }  // namespace ASL::Configuration
 
-// ---- 合并自 Configuration/SettingMergeFast.h ----
+// ---- 合并自 Configuration/SettingMerge.h ----
 // ============================================================================
-//  ASL/Configuration/SettingMergeFast.h
+//  ASL/Configuration/SettingMerge.h
 //  分层配置合并：有序键值表查找、覆盖合并与变更计数
 //
 //  为什么需要它
@@ -344,11 +344,11 @@ namespace ASL::Configuration
 namespace ASL::Configuration
 {
     /// <summary>有序配置键值表的查询与分层合并工具。</summary>
-    class SettingMergeFast final
+    class SettingMerge final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        SettingMergeFast() = delete;
+        SettingMerge() = delete;
 
         /// <summary>在升序配置表中二分查找键。</summary>
         /// <param name="keys">升序键数组。</param>

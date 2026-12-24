@@ -91,9 +91,9 @@
 #include "ModbusFrame.h"
 #include "Icmpv6Packet.h"
 
-// ---- 合并自 Net/Base64UrlFast.h ----
+// ---- 合并自 Net/Base64UrlOps.h ----
 // ============================================================================
-//  ASL/Net/Base64UrlFast.h
+//  ASL/Net/Base64UrlOps.h
 //  URL 安全无填充 Base64：'-'/'_' 字母表、严格尾位校验与容量预检
 //
 //  为什么需要它
@@ -110,11 +110,11 @@
 namespace ASL::Net
 {
     /// <summary>URL 安全无填充 Base64 编解码工具。</summary>
-    class Base64UrlFast final
+    class Base64UrlOps final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        Base64UrlFast() = delete;
+        Base64UrlOps() = delete;
 
         /// <summary>计算无填充编码后的字符数。</summary>
         /// <param name="byteCount">原始字节数。</param>
@@ -264,9 +264,9 @@ namespace ASL::Net
     };
 }  // namespace ASL::Net
 
-// ---- 合并自 Net/BasicAuthFast.h ----
+// ---- 合并自 Net/BasicAuth.h ----
 // ============================================================================
-//  ASL/Net/BasicAuthFast.h
+//  ASL/Net/BasicAuth.h
 //  HTTP Basic 认证头生成与解析（基于查表 Base64，拒绝控制字符）
 // ============================================================================
 
@@ -278,11 +278,11 @@ namespace ASL::Net
 namespace ASL::Net
 {
     /// <summary>HTTP Basic 认证凭据编解码工具。</summary>
-    class BasicAuthFast final
+    class BasicAuth final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        BasicAuthFast() = delete;
+        BasicAuth() = delete;
 
         /// <summary>生成 Authorization 头的 Basic 凭据值。</summary>
         /// <param name="user">用户名：非空且不含冒号与控制字符。</param>
@@ -435,9 +435,9 @@ namespace ASL::Net
     };
 }  // namespace ASL::Net
 
-// ---- 合并自 Net/ChunkedFrameFast.h ----
+// ---- 合并自 Net/ChunkedFrame.h ----
 // ============================================================================
-//  ASL/Net/ChunkedFrameFast.h
+//  ASL/Net/ChunkedFrame.h
 //  HTTP chunked 分块帧编解码：十六进制长度行、CRLF 校验与终止块
 //
 //  为什么需要它
@@ -454,11 +454,11 @@ namespace ASL::Net
 namespace ASL::Net
 {
     /// <summary>HTTP chunked 单块帧编解码工具。</summary>
-    class ChunkedFrameFast final
+    class ChunkedFrame final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        ChunkedFrameFast() = delete;
+        ChunkedFrame() = delete;
 
         /// <summary>解析分块长度行（可含 ';' 扩展参数）。</summary>
         /// <param name="line">长度行（不含 CRLF）。</param>
@@ -609,9 +609,9 @@ namespace ASL::Net
     };
 }  // namespace ASL::Net
 
-// ---- 合并自 Net/CookieParseFast.h ----
+// ---- 合并自 Net/CookieParse.h ----
 // ============================================================================
-//  ASL/Net/CookieParseFast.h
+//  ASL/Net/CookieParse.h
 //  Cookie 请求头零拷贝解析：分号切分 + OWS 修剪 + 首个 '=' 拆分
 //
 //  为什么需要它
@@ -628,101 +628,11 @@ namespace ASL::Net
 
 namespace ASL::Net
 {
-    /// <summary>Cookie 请求头零拷贝解析器。</summary>
-    class CookieParseFast final
-    {
-    public:
-        /// <summary>解析出的名称/值视图对。</summary>
-        struct Pair
-        {
-            /// <summary>去除两端 OWS 的 Cookie 名称。</summary>
-            StringView Name;
-            /// <summary>去除两端 OWS 的 Cookie 值（保留引号原样）。</summary>
-            StringView Value;
-        };
-
-        /// <summary>静态类，禁止实例化。</summary>
-        CookieParseFast() = delete;
-
-        /// <summary>解析 Cookie 头为键值视图列表。</summary>
-        /// <param name="header">Cookie 头字段值（不含 "Cookie:"）。</param>
-        /// <param name="pairs">输出列表（成功时覆盖，失败保持不变）。</param>
-        /// <returns>每段均含非空名称与 '=' 返回 true；空段忽略。</returns>
-        static bool Parse(StringView header, Collections::List<Pair>& pairs)
-        {
-            Collections::List<Pair> collected;
-            SizeType start = 0;
-            while (start <= header.Length())
-            {
-                SizeType end = start;
-                while (end < header.Length() && header[end] != ';') { ++end; }
-                StringView segment = TrimOws(header.SubView(start, end - start));
-                if (!segment.IsEmpty())
-                {
-                    const SizeType equals = segment.IndexOf('=');
-                    if (equals == InvalidIndex) { return false; }
-                    Pair pair;
-                    pair.Name = TrimOws(StringView(segment.Data(), equals));
-                    pair.Value = TrimOws(StringView(segment.Data() + equals + 1,
-                                                    segment.Length() - equals - 1));
-                    if (pair.Name.IsEmpty()) { return false; }
-                    collected.PushBack(pair);
-                }
-                if (end >= header.Length()) { break; }
-                start = end + 1;
-            }
-            pairs = std::move(collected);
-            return true;
-        }
-
-        /// <summary>按名称查找第一个匹配的 Cookie 值。</summary>
-        /// <param name="header">Cookie 头值。</param>
-        /// <param name="name">目标名称（区分大小写、精确匹配）。</param>
-        /// <param name="value">命中时写入值视图。</param>
-        /// <returns>找到返回 true；未找到或格式错误返回 false 且不修改 value。</returns>
-        [[nodiscard]] static bool TryGet(StringView header, StringView name,
-                                          StringView& value)
-        {
-            SizeType start = 0;
-            while (start <= header.Length())
-            {
-                SizeType end = start;
-                while (end < header.Length() && header[end] != ';') { ++end; }
-                StringView segment = TrimOws(header.SubView(start, end - start));
-                if (!segment.IsEmpty())
-                {
-                    const SizeType equals = segment.IndexOf('=');
-                    if (equals == InvalidIndex) { return false; }
-                    const StringView key = TrimOws(StringView(segment.Data(), equals));
-                    if (key.IsEmpty()) { return false; }
-                    if (key == name)
-                    {
-                        value = TrimOws(StringView(segment.Data() + equals + 1,
-                                                   segment.Length() - equals - 1));
-                        return true;
-                    }
-                }
-                if (end >= header.Length()) { break; }
-                start = end + 1;
-            }
-            return false;
-        }
-
-    private:
-        static StringView TrimOws(StringView text) noexcept
-        {
-            SizeType begin = 0;
-            SizeType end = text.Length();
-            while (begin < end && (text[begin] == ' ' || text[begin] == '\t')) { ++begin; }
-            while (end > begin && (text[end - 1] == ' ' || text[end - 1] == '\t')) { --end; }
-            return StringView(text.Data() + begin, end - begin);
-        }
-    };
 }  // namespace ASL::Net
 
-// ---- 合并自 Net/HeaderTableFast.h ----
+// ---- 合并自 Net/HeaderTable.h ----
 // ============================================================================
-//  ASL/Net/HeaderTableFast.h
+//  ASL/Net/HeaderTable.h
 //  HTTP 头名表快速路径：ASCII 忽略大小写哈希查找、更新与删除
 //
 //  为什么需要它
@@ -738,11 +648,11 @@ namespace ASL::Net
 namespace ASL::Net
 {
     /// <summary>大小写不敏感 HTTP 头名表操作工具。</summary>
-    class HeaderTableFast final
+    class HeaderTable final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        HeaderTableFast() = delete;
+        HeaderTable() = delete;
 
         /// <summary>把 ASCII 大写字母折叠为小写。</summary>
         /// <param name="ch">输入字符。</param>
@@ -869,9 +779,9 @@ namespace ASL::Net
     };
 }  // namespace ASL::Net
 
-// ---- 合并自 Net/HostPortFast.h ----
+// ---- 合并自 Net/HostPort.h ----
 // ============================================================================
-//  ASL/Net/HostPortFast.h
+//  ASL/Net/HostPort.h
 //  host:port 文本解析与格式化：支持 [IPv6]:port、裸主机与可选端口
 // ============================================================================
 
@@ -881,11 +791,11 @@ namespace ASL::Net
 namespace ASL::Net
 {
     /// <summary>主机与端口文本工具（不做 DNS 解析与地址合法性校验）。</summary>
-    class HostPortFast final
+    class HostPort final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        HostPortFast() = delete;
+        HostPort() = delete;
 
         /// <summary>解析 host[:port] 或 [IPv6][:port]。</summary>
         /// <param name="text">输入文本；不允许空白字符。</param>
@@ -1037,9 +947,9 @@ namespace ASL::Net
     };
 }  // namespace ASL::Net
 
-// ---- 合并自 Net/HttpStatusFast.h ----
+// ---- 合并自 Net/HttpStatus.h ----
 // ============================================================================
-//  ASL/Net/HttpStatusFast.h
+//  ASL/Net/HttpStatus.h
 //   HTTP 状态码分类、原因短语与三位码解析：区间判断 + 常量映射
 //
 //  为什么需要它
@@ -1056,11 +966,11 @@ namespace ASL::Net
 namespace ASL::Net
 {
     /// <summary>HTTP 状态码分类、原因短语与解析工具。</summary>
-    class HttpStatusFast final
+    class HttpStatus final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        HttpStatusFast() = delete;
+        HttpStatus() = delete;
 
         /// <summary>返回状态码对应的标准原因短语。</summary>
         /// <param name="status">三位状态码。</param>
@@ -1182,9 +1092,9 @@ namespace ASL::Net
     };
 }  // namespace ASL::Net
 
-// ---- 合并自 Net/Ipv4ParseFast.h ----
+// ---- 合并自 Net/Ipv4Parse.h ----
 // ============================================================================
-//  ASL/Net/Ipv4ParseFast.h
+//  ASL/Net/Ipv4Parse.h
 //  IPv4 点分十进制严格解析与快速格式化：单遍三段计数 + 主机序 UInt32
 //
 //  为什么需要它
@@ -1201,11 +1111,11 @@ namespace ASL::Net
 namespace ASL::Net
 {
     /// <summary>IPv4 文本地址解析与格式化工具。</summary>
-    class Ipv4ParseFast final
+    class Ipv4Parse final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        Ipv4ParseFast() = delete;
+        Ipv4Parse() = delete;
 
         /// <summary>解析严格点分十进制 IPv4 地址。</summary>
         /// <param name="text">形如 "192.168.0.1" 的文本。</param>
@@ -1300,9 +1210,9 @@ namespace ASL::Net
     };
 }  // namespace ASL::Net
 
-// ---- 合并自 Net/Ipv6TextFast.h ----
+// ---- 合并自 Net/Ipv6Text.h ----
 // ============================================================================
-//  ASL/Net/Ipv6TextFast.h
+//  ASL/Net/Ipv6Text.h
 //  IPv6 文本解析快速路径：压缩 ::、IPv4 尾部映射与 128 位前缀比较
 //
 //  为什么需要它
@@ -1319,11 +1229,11 @@ namespace ASL::Net
 namespace ASL::Net
 {
     /// <summary>IPv6 文本解析与前缀比较工具。</summary>
-    class Ipv6TextFast final
+    class Ipv6Text final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        Ipv6TextFast() = delete;
+        Ipv6Text() = delete;
 
         /// <summary>把 IPv6 文本解析为 16 字节大端地址。</summary>
         /// <param name="text">IPv6 文本，支持 :: 压缩与内嵌 IPv4 尾部。</param>
@@ -1500,9 +1410,9 @@ namespace ASL::Net
     };
 }  // namespace ASL::Net
 
-// ---- 合并自 Net/MediaTypeFast.h ----
+// ---- 合并自 Net/MediaType.h ----
 // ============================================================================
-//  ASL/Net/MediaTypeFast.h
+//  ASL/Net/MediaType.h
 //  Content-Type 媒体类型与参数解析：大小写归一、引用值反转义
 // ============================================================================
 
@@ -1512,11 +1422,11 @@ namespace ASL::Net
 namespace ASL::Net
 {
     /// <summary>媒体类型（type/subtype; name=value）解析工具。</summary>
-    class MediaTypeFast final
+    class MediaType final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        MediaTypeFast() = delete;
+        MediaType() = delete;
 
         /// <summary>解析媒体类型主类型与子类型（小写归一）。</summary>
         /// <param name="text">Content-Type 文本。</param>
@@ -1735,9 +1645,9 @@ namespace ASL::Net
     };
 }  // namespace ASL::Net
 
-// ---- 合并自 Net/PortRangeFast.h ----
+// ---- 合并自 Net/PortRange.h ----
 // ============================================================================
-//  ASL/Net/PortRangeFast.h
+//  ASL/Net/PortRange.h
 //  端口范围列表：解析 "80,443,8000-8080" 并做成员判定
 // ============================================================================
 
@@ -1747,11 +1657,11 @@ namespace ASL::Net
 namespace ASL::Net
 {
     /// <summary>端口范围列表校验与成员判定（逗号分隔，支持 a-b 区间）。</summary>
-    class PortRangeFast final
+    class PortRange final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        PortRangeFast() = delete;
+        PortRange() = delete;
 
         /// <summary>判断端口是否落在列表任一范围内。</summary>
         /// <param name="spec">端口范围列表，例如 "80,443,8000-8080"。</param>
@@ -1922,9 +1832,9 @@ namespace ASL::Net
     };
 }  // namespace ASL::Net
 
-// ---- 合并自 Net/QueryStringFast.h ----
+// ---- 合并自 Net/QueryStringOps.h ----
 // ============================================================================
-//  ASL/Net/QueryStringFast.h
+//  ASL/Net/QueryStringOps.h
 //  查询串解析快速路径：零分配键值视图 + 精确百分号解码预校验
 //
 //  为什么需要它
@@ -1941,11 +1851,11 @@ namespace ASL::Net
 namespace ASL::Net
 {
     /// <summary>URL 查询串键值遍历与百分号解码工具。</summary>
-    class QueryStringFast final
+    class QueryStringOps final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        QueryStringFast() = delete;
+        QueryStringOps() = delete;
 
         /// <summary>读取下一个查询键值对。</summary>
         /// <param name="query">查询串（可含前导 ?）。</param>
@@ -2077,9 +1987,9 @@ namespace ASL::Net
     };
 }  // namespace ASL::Net
 
-// ---- 合并自 Net/StatusLineFast.h ----
+// ---- 合并自 Net/StatusLine.h ----
 // ============================================================================
-//  ASL/Net/StatusLineFast.h
+//  ASL/Net/StatusLine.h
 //  HTTP 状态行解析与生成：HTTP/版本、三位状态码与原因短语视图
 //
 //  为什么需要它
@@ -2095,11 +2005,11 @@ namespace ASL::Net
 namespace ASL::Net
 {
     /// <summary>HTTP 状态行解析与生成工具。</summary>
-    class StatusLineFast final
+    class StatusLine final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        StatusLineFast() = delete;
+        StatusLine() = delete;
 
         /// <summary>判断文本是否符合 HTTP/主.次 版本格式。</summary>
         /// <param name="version">版本视图。</param>
@@ -2193,9 +2103,9 @@ namespace ASL::Net
     };
 }  // namespace ASL::Net
 
-// ---- 合并自 Net/UrlCodecFast.h ----
+// ---- 合并自 Net/UrlCodec.h ----
 // ============================================================================
-//  ASL/Net/UrlCodecFast.h
+//  ASL/Net/UrlCodec.h
 //  URL 百分号编解码快速路径：256 项安全位图 + 大写十六进制表 + 批量写
 //
 //  为什么需要它
@@ -2212,11 +2122,11 @@ namespace ASL::Net
 namespace ASL::Net
 {
     /// <summary>URL 百分号编解码器。</summary>
-    class UrlCodecFast final
+    class UrlCodec final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        UrlCodecFast() = delete;
+        UrlCodec() = delete;
 
         /// <summary>返回 256 项安全字节位图（unreserved 字符置 1）。</summary>
         /// <returns>只读表指针。</returns>
@@ -2342,9 +2252,9 @@ namespace ASL::Net
     };
 }  // namespace ASL::Net
 
-// ---- 合并自 Net/UrlPathJoinFast.h ----
+// ---- 合并自 Net/UrlPathJoin.h ----
 // ============================================================================
-//  ASL/Net/UrlPathJoinFast.h
+//  ASL/Net/UrlPathJoin.h
 //  URL 路径合并与点段消除（RFC 3986 风格词法解析，不处理查询串）
 // ============================================================================
 
@@ -2355,11 +2265,11 @@ namespace ASL::Net
 namespace ASL::Net
 {
     /// <summary>URL 路径拼接与点段（. / ..）消除。</summary>
-    class UrlPathJoinFast final
+    class UrlPathJoin final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        UrlPathJoinFast() = delete;
+        UrlPathJoin() = delete;
 
         /// <summary>消除路径中的 "." 与 ".." 段并规范斜杠。</summary>
         /// <param name="path">输入路径。</param>
@@ -2476,3 +2386,118 @@ namespace ASL::Net
         }
     };
 }  // namespace ASL::Net
+
+// ---- 合并自 Net/HttpDateParseFast.h（已移除 Fast 后缀）----
+namespace ASL::Net
+{
+    /// <summary>HTTP 日期（RFC 7231 IMF-fixdate）的定长解析。</summary>
+    /// <remarks>
+    /// 格式固定为 "Sun, 06 Nov 1994 08:49:37 GMT"，因此按位置取字段，
+    /// 不做分词、不分配；月份走 12 项名称表，数字字段做范围校验。
+    /// </remarks>
+    struct HttpDateTime
+    {
+        /// <summary>年（如 1994）。</summary>
+        Int32 Year = 0;
+        /// <summary>月（1-12）。</summary>
+        Int32 Month = 0;
+        /// <summary>日（1-31）。</summary>
+        Int32 Day = 0;
+        /// <summary>时（0-23）。</summary>
+        Int32 Hour = 0;
+        /// <summary>分（0-59）。</summary>
+        Int32 Minute = 0;
+        /// <summary>秒（0-60，允许闰秒）。</summary>
+        Int32 Second = 0;
+    };
+
+    /// <summary>HTTP 日期解析器。</summary>
+    class HttpDateParse final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        HttpDateParse() = delete;
+        /// <summary>解析 IMF-fixdate。</summary>
+        /// <param name="text">日期文本（29 字节）。</param>
+        /// <param name="value">输出时间。</param>
+        /// <returns>格式与取值合法返回 true。</returns>
+        static bool Parse(StringView text, HttpDateTime& value)
+        {
+            value = HttpDateTime();
+            if (text.Length() < 29) { return false; }
+            const char* data = text.Data();
+            for (SizeType i = 0; i < 3; ++i)
+            {
+                const char ch = data[i];
+                if (!((ch >= 'A' && ch <= 'Z') || (ch >= 'a' && ch <= 'z'))) { return false; }
+            }
+            if (data[3] != ',' || data[4] != ' ') { return false; }
+            Int32 day = 0;
+            if (!ReadFixed(data + 5, 2, day)) { return false; }
+            if (data[7] != ' ') { return false; }
+            const Int32 month = MonthOf(data + 8);
+            if (month == 0 || data[11] != ' ') { return false; }
+            Int32 year = 0;
+            if (!ReadFixed(data + 12, 4, year)) { return false; }
+            if (data[16] != ' ') { return false; }
+            Int32 hour = 0;
+            Int32 minute = 0;
+            Int32 second = 0;
+            if (!ReadFixed(data + 17, 2, hour) || data[19] != ':') { return false; }
+            if (!ReadFixed(data + 20, 2, minute) || data[22] != ':') { return false; }
+            if (!ReadFixed(data + 23, 2, second) || data[25] != ' ') { return false; }
+            if (!(data[26] == 'G' && data[27] == 'M' && data[28] == 'T')) { return false; }
+            if (day < 1 || day > 31 || hour > 23 || minute > 59 || second > 60) { return false; }
+            value.Year = year;
+            value.Month = month;
+            value.Day = day;
+            value.Hour = hour;
+            value.Minute = minute;
+            value.Second = second;
+            return true;
+        }
+        /// <summary>判断文本是否像 HTTP 日期。</summary>
+        /// <param name="text">日期文本。</param>
+        /// <returns>格式匹配返回 true。</returns>
+        static bool LooksLikeDate(StringView text) noexcept
+        {
+            HttpDateTime value;
+            return Parse(text, value);
+        }
+    private:
+        /// <summary>读取定长十进制数字。</summary>
+        /// <param name="source">源指针。</param>
+        /// <param name="digits">位数。</param>
+        /// <param name="value">输出值。</param>
+        /// <returns>成功返回 true。</returns>
+        static bool ReadFixed(const char* source, SizeType digits, Int32& value) noexcept
+        {
+            Int32 result = 0;
+            for (SizeType i = 0; i < digits; ++i)
+            {
+                const char ch = source[i];
+                if (ch < '0' || ch > '9') { return false; }
+                result = result * 10 + (ch - '0');
+            }
+            value = result;
+            return true;
+        }
+        /// <summary>月份名称转编号。</summary>
+        /// <param name="source">三字母月份。</param>
+        /// <returns>1-12；未知返回 0。</returns>
+        static Int32 MonthOf(const char* source) noexcept
+        {
+            static const char* kNames[12] = {"Jan", "Feb", "Mar", "Apr", "May", "Jun",
+                                             "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"};
+            for (Int32 month = 0; month < 12; ++month)
+            {
+                const char* name = kNames[month];
+                if (source[0] == name[0] && source[1] == name[1] && source[2] == name[2])
+                {
+                    return month + 1;
+                }
+            }
+            return 0;
+        }
+    };
+}

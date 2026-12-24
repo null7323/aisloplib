@@ -17222,23 +17222,23 @@ Sqlite = 15
 
 SQLite 3 数据库。
 
-#### `FileSignatureFast`（类型）
+#### `FileSignature`（类型）
 
 ```cpp
-class FileSignatureFast final {
+class FileSignature final {
 ```
 
 文件魔数识别与元信息映射工具。
 
-#### `FileSignatureFast::FileSignatureFast`（方法）
+#### `FileSignature::FileSignature`（方法）
 
 ```cpp
-FileSignatureFast()
+FileSignature()
 ```
 
 静态类，禁止实例化。
 
-#### `FileSignatureFast::Detect`（方法）
+#### `FileSignature::Detect`（方法）
 
 ```cpp
 static SignatureKind Detect(const UInt8* data, SizeType length) noexcept
@@ -17249,7 +17249,7 @@ static SignatureKind Detect(const UInt8* data, SizeType length) noexcept
 - 参数 `data`：文件起始字节。
 - 参数 `length`：可用字节数。
 - 返回：识别出的类型；无法识别或空指针返回 Unknown。
-#### `FileSignatureFast::Extension`（方法）
+#### `FileSignature::Extension`（方法）
 
 ```cpp
 static const char* Extension(SignatureKind kind) noexcept
@@ -17259,7 +17259,7 @@ static const char* Extension(SignatureKind kind) noexcept
 
 - 参数 `kind`：文件类型。
 - 返回：扩展名；Unknown 返回空串。
-#### `FileSignatureFast::Name`（方法）
+#### `FileSignature::Name`（方法）
 
 ```cpp
 static const char* Name(SignatureKind kind) noexcept

@@ -2415,29 +2415,11 @@
 // ---- 第 1233 批：查表法位计数 ----
 #include "Algorithms/PopCountTable.h"
 
-// ---- 第 1234 批：前导零与尾随零计数 ----
-#include "Algorithms/ClzCtzFast.h"
-
-// ---- 第 1235 批：整数二进制对数 ----
-#include "Algorithms/Log2FloorFast.h"
-
 // ---- 第 1236 批：批量整除取余 ----
 #include "Algorithms/DivModBatch.h"
 
-// ---- 第 1237 批：小范围整数众数统计 ----
-#include "Algorithms/ModeCountFast.h"
-
 // ---- 第 1238 批：分块矩阵转置 ----
 #include "Algorithms/MatrixTransposeBlocked.h"
-
-// ---- 第 1239 批：快速倍增斐波那契 ----
-#include "Algorithms/FibonacciFast.h"
-
-// ---- 第 1240 批：迭代扩展欧几里得求模逆 ----
-#include "Algorithms/ModInverseFast.h"
-
-// ---- 第 1241 批：6k±1 轮式素数筛 ----
-#include "Algorithms/SieveWheelFast.h"
 
 // ---- 第 1242 批：查表法 ASCII 小写转换 ----
 #include "Text/AsciiLowerTable.h"
@@ -2460,27 +2442,6 @@
 // ---- 第 1248 批：换行风格与行数统计 ----
 #include "Text/NewlineCountScan.h"
 
-// ---- 第 1249 批：小尺寸复制分派 ----
-#include "Buffers/CopySmallFast.h"
-
-// ---- 第 1250 批：周期模式填充 ----
-#include "Buffers/FillPatternFast.h"
-
-// ---- 第 1251 批：字节比较 ----
-#include "Buffers/CompareBytesFast.h"
-
-// ---- 第 1252 批：多区间批量清零 ----
-#include "Buffers/ZeroRegionsFast.h"
-
-// ---- 第 1253 批：字级批量位计数 ----
-#include "Collections/BitCountWordsFast.h"
-
-// ---- 第 1254 批：字跳过式置位查找 ----
-#include "Collections/NextSetBitFast.h"
-
-// ---- 第 1255 批：堆的挖洞式调整 ----
-#include "Collections/SiftHoleFast.h"
-
 // ---- 第 1256 批：二分查找边界 ----
 #include "Collections/BinarySearchBounds.h"
 
@@ -2489,9 +2450,6 @@
 
 // ---- 第 1258 批：小容量线性探测映射 ----
 #include "Collections/SmallMapLinear.h"
-
-// ---- 第 1259 批：字宽 XOR 缓冲 ----
-#include "Cryptography/XorBytesFast.h"
 
 // ---- 第 1260 批：CRC-32 拼接 ----
 #include "Cryptography/Crc32Combine.h"
@@ -2523,26 +2481,11 @@
 // ---- 第 1269 批：补偿求和 ----
 #include "Mathematics/KahanSum.h"
 
-// ---- 第 1270 批：4 路展开点积 ----
-#include "Mathematics/DotProductFast.h"
-
-// ---- 第 1271 批：行主序矩阵乘向量 ----
-#include "Mathematics/MatVecRowFast.h"
-
-// ---- 第 1272 批：快速平方根 ----
-#include "Mathematics/SqrtApproxFast.h"
-
 // ---- 第 1273 批：正弦/余弦查表 ----
 #include "Mathematics/SinCosTableLookup.h"
 
-// ---- 第 1274 批：指数近似 ----
-#include "Mathematics/ExpApproxFast.h"
-
 // ---- 第 1275 批：直方图分桶 ----
 #include "Diagnostics/HistogramBucketIndex.h"
-
-// ---- 第 1276 批：指数加权移动平均 ----
-#include "Diagnostics/EwmaFast.h"
 
 // ---- 第 1277 批：时钟节拍换算 ----
 #include "Runtime/ClockTickConvert.h"
@@ -2555,9 +2498,6 @@
 
 // ---- 第 1280 批：模前缀积 ----
 #include "Algorithms/PrefixProductMod.h"
-
-// ---- 第 1281 批：数组旋转 ----
-#include "Algorithms/RotateArrayFast.h"
 
 // ---- 第 1282 批：GenBank 平文件 ----
 #include "Formats/GenBankFlat.h"
@@ -2710,9 +2650,6 @@
 #include "Formats/JsoncStrip.h"
 
 
-// ---- 第 1332 批：整数平方根与余数 ----
-#include "Algorithms/SqrtRemFast.h"
-
 // ---- 第 1333 批：尾部连续 1 位 ----
 #include "Algorithms/TrailingOnesScan.h"
 
@@ -2737,9 +2674,6 @@
 // ---- 第 1340 批：第 k 小元素 ----
 #include "Algorithms/NthElementLite.h"
 
-// ---- 第 1341 批：游程计数 ----
-#include "Algorithms/RunLengthCountFast.h"
-
 // ---- 第 1342 批：ASCII 数字解析 ----
 #include "Text/AsciiDigitTable.h"
 
@@ -2752,9 +2686,6 @@
 // ---- 第 1345 批：行首偏移扫描 ----
 #include "Text/LineStartsScan.h"
 
-// ---- 第 1346 批：引号与转义扫描 ----
-#include "Text/QuoteScanFast.h"
-
 // ---- 第 1347 批：公共前缀 ----
 #include "Text/CommonPrefixScan.h"
 
@@ -2764,47 +2695,14 @@
 // ---- 第 1349 批：批量字节序交换 ----
 #include "Buffers/ByteSwapBlocks.h"
 
-// ---- 第 1350 批：位展开为字节 ----
-#include "Buffers/ExpandBitsFast.h"
-
-// ---- 第 1351 批：位打包 ----
-#include "Buffers/PackBitsFast.h"
-
 // ---- 第 1352 批：字节块循环移位 ----
 #include "Buffers/MemRotateBlocks.h"
-
-// ---- 第 1353 批：位图集合运算 ----
-#include "Collections/BitSetUnionFast.h"
-
-// ---- 第 1354 批：位图秩/选择 ----
-#include "Collections/RankIndexFast.h"
-
-// ---- 第 1355 批：堆替换根 ----
-#include "Collections/HeapPushPopFast.h"
-
-// ---- 第 1356 批：相邻去重 ----
-#include "Collections/DedupAdjacentFast.h"
-
-// ---- 第 1357 批：差分数组区间累加 ----
-#include "Collections/RangeAccumulateFast.h"
 
 // ---- 第 1358 批：环形缓冲跨度 ----
 #include "Collections/CircularShiftLite.h"
 
-// ---- 第 1359 批：FNV-1a 64 位哈希 ----
-#include "Cryptography/Fnv1a64Fast.h"
-
 // ---- 第 1360 批：64 位雪崩混合 ----
 #include "Cryptography/Mix64.h"
-
-// ---- 第 1361 批：CRC-16/CCITT-FALSE ----
-#include "Cryptography/Crc16CcittFast.h"
-
-// ---- 第 1362 批：CRC-8 查表 ----
-#include "Cryptography/Crc8TableFast.h"
-
-// ---- 第 1363 批：HTTP 日期解析 ----
-#include "Net/HttpDateParseFast.h"
 
 // ---- 第 1364 批：查询串键值定位 ----
 #include "Net/QueryKeyScan.h"
@@ -2815,44 +2713,14 @@
 // ---- 第 1366 批：状态行拆分 ----
 #include "Net/StatusLineSplit.h"
 
-// ---- 第 1367 批：zigzag varint ----
-#include "Serialization/VarintZigZagFast.h"
-
-// ---- 第 1368 批：十六进制解析 ----
-#include "Serialization/HexParseFast.h"
-
 // ---- 第 1369 批：UTF-8 编解码 ----
 #include "Serialization/Utf8EncodeTable.h"
 
 // ---- 第 1370 批：Base64 字符判定 ----
 #include "Serialization/Base64DecodeTable.h"
 
-// ---- 第 1371 批：路径比较 ----
-#include "IO/PathCompareFast.h"
-
-// ---- 第 1372 批：文件名哈希 ----
-#include "IO/FileNameHashFast.h"
-
-// ---- 第 1373 批：Horner 多项式 ----
-#include "Mathematics/PolyEvalFast.h"
-
-// ---- 第 1374 批：矩阵行/列极值 ----
-#include "Mathematics/MatrixRowMaxFast.h"
-
-// ---- 第 1375 批：向量归一化 ----
-#include "Mathematics/NormalizeVectorFast.h"
-
-// ---- 第 1376 批：批量夹紧 ----
-#include "Mathematics/ClampArrayFast.h"
-
-// ---- 第 1377 批：等间隔抽样 ----
-#include "Diagnostics/SampleDownFast.h"
-
 // ---- 第 1378 批：有序样本分位 ----
 #include "Diagnostics/PercentileFromSorted.h"
-
-// ---- 第 1379 批：整数 ID 哈希 ----
-#include "Runtime/IdHashFast.h"
 
 // ---- 第 1380 批：差值 zigzag 批量 ----
 #include "Compression/DeltaZigZagBulk.h"
@@ -3011,53 +2879,14 @@
 // ---- 第 1431 批：CBOR 诊断记法 ----
 #include "Formats/CborDiagnostic.h"
 
-// ---- 第 1432 批：四路展开求和 ----
-#include "Algorithms/SumUInt64Fast.h"
-
 // ---- 第 1433 批：成对扫描极值 ----
 #include "Algorithms/MinMaxPairScan.h"
-
-// ---- 第 1434 批：无分支条件计数 ----
-#include "Algorithms/CountLessThanFast.h"
 
 // ---- 第 1435 批：无分支二分下界 ----
 #include "Algorithms/LowerBoundBranchless.h"
 
 // ---- 第 1436 批：无分支二分上界 ----
 #include "Algorithms/UpperBoundBranchless.h"
-
-// ---- 第 1437 批：三路二分查找 ----
-#include "Algorithms/BinarySearchFast.h"
-
-// ---- 第 1438 批：允许重叠块拷贝 ----
-#include "Algorithms/CopyOverlapFast.h"
-
-// ---- 第 1439 批：字典序块比较 ----
-#include "Algorithms/CompareBlocksFast.h"
-
-// ---- 第 1440 批：定长块混合哈希 ----
-#include "Algorithms/HashBlocksFast.h"
-
-// ---- 第 1441 批：按块异或折叠 ----
-#include "Algorithms/XorBlocksFast.h"
-
-// ---- 第 1442 批：逐块加减饱和 ----
-#include "Algorithms/AddBlocksFast.h"
-
-// ---- 第 1443 批：乘加与缩放 ----
-#include "Algorithms/MulAddBlocksFast.h"
-
-// ---- 第 1444 批：平方和与内积 ----
-#include "Algorithms/SumSquaresFast.h"
-
-// ---- 第 1445 批：一趟扫描方差 ----
-#include "Algorithms/VarianceOnePassFast.h"
-
-// ---- 第 1446 批：互相关与最佳滞后 ----
-#include "Algorithms/CrossCorrelationFast.h"
-
-// ---- 第 1447 批：滑动窗口和 ----
-#include "Algorithms/MovingSumFast.h"
 
 // ---- 第 1448 批：整数滑动平均 ----
 #include "Algorithms/MovingAverageFixed.h"
@@ -3116,38 +2945,11 @@
 // ---- 第 1466 批：三值数组分组 ----
 #include "Algorithms/DutchFlagSort.h"
 
-// ---- 第 1467 批：大顶堆建堆与出入堆 ----
-#include "Algorithms/HeapifyFast.h"
-
 // ---- 第 1468 批：区间内堆下沉 ----
 #include "Algorithms/SiftDownRange.h"
 
 // ---- 第 1469 批：定长堆选第K小 ----
 #include "Algorithms/KthSmallestHeap.h"
-
-// ---- 第 1470 批：原地翻转单词 ----
-#include "Text/ReverseWordsFast.h"
-
-// ---- 第 1471 批：空白裁剪边界 ----
-#include "Text/TrimWhitespaceFast.h"
-
-// ---- 第 1472 批：制表符展开 ----
-#include "Text/TabExpandFast.h"
-
-// ---- 第 1473 批：转义需求统计 ----
-#include "Text/EscapeCountFast.h"
-
-// ---- 第 1474 批：UTF-8合法性校验 ----
-#include "Text/Utf8ValidateFast.h"
-
-// ---- 第 1475 批：UTF-8码点计数 ----
-#include "Text/Utf8LengthFast.h"
-
-// ---- 第 1476 批：批量最大公约数 ----
-#include "Algorithms/GcdBulkFast.h"
-
-// ---- 第 1477 批：稀疏数组下标收集 ----
-#include "Algorithms/SparseIndexOfFast.h"
 
 // ---- 第 1478 批：浮点ULP距离 ----
 #include "Algorithms/FloatUlpCompare.h"
@@ -3157,9 +2959,6 @@
 
 // ---- 第 1480 批：缩进宽度分析 ----
 #include "Text/IndentProfileScan.h"
-
-// ---- 第 1481 批：忽略大小写文本哈希 ----
-#include "Text/CaseFoldHashFast.h"
 
 // ---- 第 1482 批：极简CSS规则扫描 ----
 #include "Formats/CssStylesheetMini.h"
@@ -3317,9 +3116,6 @@
 // ---- 第 1533 批：插值查找 ----
 #include "Algorithms/InterpolationSearchLite.h"
 
-// ---- 第 1534 批：指数查找 ----
-#include "Algorithms/ExponentialSearchFast.h"
-
 // ---- 第 1535 批：斐波那契查找 ----
 #include "Algorithms/FibonacciSearchLite.h"
 
@@ -3329,17 +3125,11 @@
 // ---- 第 1537 批：哨兵线性查找 ----
 #include "Algorithms/SentinelLinearSearch.h"
 
-// ---- 第 1538 批：并查集 ----
-#include "Algorithms/UnionFindFast.h"
-
 // ---- 第 1539 批：树状数组 ----
 #include "Algorithms/FenwickTreeLite.h"
 
 // ---- 第 1540 批：区间最小值线段树 ----
 #include "Algorithms/SegmentTreeLite.h"
-
-// ---- 第 1541 批：单调队列滑动最值 ----
-#include "Algorithms/MinQueueFast.h"
 
 // ---- 第 1542 批：WavPack块头 ----
 #include "Formats/WavPackHeader.h"
@@ -3371,71 +3161,14 @@
 // ---- 第 1551 批：ID3v1尾部标签 ----
 #include "Formats/Id3v1Tag.h"
 
-// ---- 第 1552 批：批量绝对值 ----
-#include "Algorithms/AbsArrayFast.h"
-
-// ---- 第 1553 批：批量取负 ----
-#include "Algorithms/NegateArrayFast.h"
-
 // ---- 第 1554 批：符号掩码 ----
 #include "Algorithms/SignMaskBuild.h"
 
 // ---- 第 1555 批：符号变化计数 ----
 #include "Algorithms/CountSignChanges.h"
 
-// ---- 第 1556 批：符号位打包 ----
-#include "Algorithms/CompressSignsFast.h"
-
-// ---- 第 1557 批：半字节打包 ----
-#include "Algorithms/NibblePackFast.h"
-
-// ---- 第 1558 批：半字节解包 ----
-#include "Algorithms/NibbleUnpackFast.h"
-
-// ---- 第 1559 批：位交错 ----
-#include "Algorithms/BitInterleaveFast.h"
-
-// ---- 第 1560 批：位解交错 ----
-#include "Algorithms/BitDeinterleaveFast.h"
-
-// ---- 第 1561 批：Morton编码 ----
-#include "Algorithms/MortonEncodeFast.h"
-
-// ---- 第 1562 批：Morton解码 ----
-#include "Algorithms/MortonDecodeFast.h"
-
-// ---- 第 1563 批：格雷码编码 ----
-#include "Algorithms/GrayEncodeFast.h"
-
-// ---- 第 1564 批：格雷码解码 ----
-#include "Algorithms/GrayDecodeFast.h"
-
 // ---- 第 1565 批：批量循环移位 ----
 #include "Algorithms/BitRotateBlocks.h"
-
-// ---- 第 1566 批：奇偶位折叠 ----
-#include "Algorithms/ParityFoldFast.h"
-
-// ---- 第 1567 批：xorshift随机数 ----
-#include "Algorithms/XorShiftFast.h"
-
-// ---- 第 1568 批：PCG32随机数 ----
-#include "Algorithms/PcgNextFast.h"
-
-// ---- 第 1569 批：xoshiro128随机数 ----
-#include "Algorithms/XoshiroNextFast.h"
-
-// ---- 第 1570 批：Murmur3终结混合 ----
-#include "Algorithms/Murmur3MixFast.h"
-
-// ---- 第 1571 批：SipHash轮函数 ----
-#include "Algorithms/SipRoundFast.h"
-
-// ---- 第 1572 批：滚动哈希 ----
-#include "Algorithms/RollingHashFast.h"
-
-// ---- 第 1573 批：Zobrist哈希 ----
-#include "Algorithms/ZobristHashFast.h"
 
 // ---- 第 1574 批：平方差之和 ----
 #include "Algorithms/SumOfSquaresDiff.h"
@@ -3443,83 +3176,23 @@
 // ---- 第 1575 批：绝对差均值 ----
 #include "Algorithms/MeanAbsoluteDiff.h"
 
-// ---- 第 1576 批：均方根 ----
-#include "Algorithms/RmsFast.h"
-
-// ---- 第 1577 批：峰值检测 ----
-#include "Algorithms/PeakDetectFast.h"
-
 // ---- 第 1578 批：过零计数 ----
 #include "Algorithms/ZeroCrossingCount.h"
-
-// ---- 第 1579 批：包络跟随 ----
-#include "Algorithms/EnvelopeFollowFast.h"
-
-// ---- 第 1580 批：量化取整 ----
-#include "Algorithms/QuantizeFast.h"
-
-// ---- 第 1581 批：线性转分贝 ----
-#include "Algorithms/LinearToDbFast.h"
-
-// ---- 第 1582 批：立体声混音 ----
-#include "Algorithms/StereoMixFast.h"
-
-// ---- 第 1583 批：淡入淡出增益 ----
-#include "Algorithms/FadeGainFast.h"
-
-// ---- 第 1584 批：矩阵迹 ----
-#include "Algorithms/MatrixTraceFast.h"
-
-// ---- 第 1585 批：矩阵加法 ----
-#include "Algorithms/MatrixAddFast.h"
-
-// ---- 第 1586 批：矩阵数乘 ----
-#include "Algorithms/MatrixScaleFast.h"
-
-// ---- 第 1587 批：矩阵行和 ----
-#include "Algorithms/MatrixRowSumFast.h"
-
-// ---- 第 1588 批：矩阵列和 ----
-#include "Algorithms/MatrixColSumFast.h"
-
-// ---- 第 1589 批：矩阵范数 ----
-#include "Algorithms/MatrixNormFast.h"
 
 // ---- 第 1590 批：方阵原地转置 ----
 #include "Algorithms/MatrixTransposeInPlace.h"
 
-// ---- 第 1591 批：平方距离 ----
-#include "Algorithms/DistanceSqFast.h"
-
 // ---- 第 1592 批：包围盒扫描 ----
 #include "Algorithms/BoundingBoxScan.h"
 
-// ---- 第 1593 批：三角形面积 ----
-#include "Algorithms/TriangleAreaFast.h"
-
 // ---- 第 1594 批：点到直线距离 ----
 #include "Algorithms/PerpendicularDistance.h"
-
-// ---- 第 1595 批：贝塞尔求值 ----
-#include "Algorithms/BezierEvalFast.h"
 
 // ---- 第 1596 批：批量线性插值 ----
 #include "Algorithms/LerpBlocks.h"
 
 // ---- 第 1597 批：批量平滑阶跃 ----
 #include "Algorithms/SmoothstepBlocks.h"
-
-// ---- 第 1598 批：缓动函数 ----
-#include "Algorithms/EaseInOutFast.h"
-
-// ---- 第 1599 批：词数统计 ----
-#include "Text/WordCountFast.h"
-
-// ---- 第 1600 批：句子切分 ----
-#include "Text/SentenceSplitFast.h"
-
-// ---- 第 1601 批：十六进制转储 ----
-#include "Text/HexDumpTextFast.h"
 
 // ---- 第 1602 批：MPEG音频帧头 ----
 #include "Formats/MpegAudioFrame.h"
@@ -3671,42 +3344,8 @@
 // ---- 第 1651 批：CPE名称 ----
 #include "Formats/CpeName.h"
 
-// ---- 第 1652 批：汉明距离 ----
-#include "Algorithms/HammingDistanceFast.h"
-// ---- 第 1653 批：位反转 ----
-#include "Algorithms/ReverseBitsFast.h"
 // ---- 第 1654 批：批量字节序翻转 ----
 #include "Algorithms/SwapEndianBlocks.h"
-// ---- 第 1655 批：位扩散 ----
-#include "Algorithms/BitSpreadFast.h"
-// ---- 第 1656 批：位收集 ----
-#include "Algorithms/BitGatherFast.h"
-// ---- 第 1657 批：2的幂取整 ----
-#include "Algorithms/NextPowerOfTwoFast.h"
-// ---- 第 1658 批：向上对齐 ----
-#include "Algorithms/AlignUpFast.h"
-// ---- 第 1659 批：向下对齐 ----
-#include "Algorithms/AlignDownFast.h"
-// ---- 第 1660 批：2的幂取模 ----
-#include "Algorithms/ModPow2Fast.h"
-// ---- 第 1661 批：定点乘右移 ----
-#include "Algorithms/MulShiftFast.h"
-// ---- 第 1662 批：定点乘法 ----
-#include "Algorithms/FixedPointMulFast.h"
-// ---- 第 1663 批：BCD编码 ----
-#include "Algorithms/BcdEncodeFast.h"
-// ---- 第 1664 批：BCD解码 ----
-#include "Algorithms/BcdDecodeFast.h"
-// ---- 第 1665 批：Fletcher16校验 ----
-#include "Algorithms/Fletcher16Fast.h"
-// ---- 第 1666 批：Fletcher32校验 ----
-#include "Algorithms/Fletcher32Fast.h"
-// ---- 第 1667 批：Adler32组合 ----
-#include "Algorithms/Adler32CombineFast.h"
-// ---- 第 1668 批：异或校验 ----
-#include "Algorithms/XorChecksumFast.h"
-// ---- 第 1669 批：半字节交换 ----
-#include "Algorithms/SwapNibblesFast.h"
 // ---- 第 1670 批：位平面抽取 ----
 #include "Algorithms/BitPlaneExtract.h"
 // ---- 第 1671 批：位平面写入 ----
@@ -3715,62 +3354,8 @@
 #include "Algorithms/Rgb565ToRgb888.h"
 // ---- 第 1673 批：RGB888转565 ----
 #include "Algorithms/Rgb888ToRgb565.h"
-// ---- 第 1674 批：预乘Alpha ----
-#include "Algorithms/RgbaPremultiplyFast.h"
-// ---- 第 1675 批：Alpha混合 ----
-#include "Algorithms/AlphaBlendFast.h"
-// ---- 第 1676 批：YUV转RGB ----
-#include "Algorithms/YuvToRgbFast.h"
-// ---- 第 1677 批：RGB转YUV ----
-#include "Algorithms/RgbToYuvFast.h"
-// ---- 第 1678 批：亮度计算 ----
-#include "Algorithms/LumaFast.h"
 // ---- 第 1679 批：对比度拉伸 ----
 #include "Algorithms/ContrastStretch.h"
-// ---- 第 1680 批：阈值二值化 ----
-#include "Algorithms/ThresholdFast.h"
-// ---- 第 1681 批：直方图累积分布 ----
-#include "Algorithms/HistogramCdfFast.h"
-// ---- 第 1682 批：行盒式模糊 ----
-#include "Algorithms/BoxBlurRowFast.h"
-// ---- 第 1683 批：Sobel梯度 ----
-#include "Algorithms/SobelMagnitudeFast.h"
-// ---- 第 1684 批：双线性采样 ----
-#include "Algorithms/BilinearSampleFast.h"
-// ---- 第 1685 批：最近邻采样 ----
-#include "Algorithms/NearestSampleFast.h"
-// ---- 第 1686 批：环绕索引 ----
-#include "Algorithms/WrapIndexFast.h"
-// ---- 第 1687 批：钳位索引 ----
-#include "Algorithms/ClampIndexFast.h"
-// ---- 第 1688 批：镜像索引 ----
-#include "Algorithms/ReflectIndexFast.h"
-// ---- 第 1689 批：汉明窗 ----
-#include "Algorithms/WindowHammingFast.h"
-// ---- 第 1690 批：汉宁窗 ----
-#include "Algorithms/WindowHannFast.h"
-// ---- 第 1691 批：Goertzel单频检测 ----
-#include "Algorithms/GoertzelFast.h"
-// ---- 第 1692 批：小点数DFT ----
-#include "Algorithms/DftMagFast.h"
-// ---- 第 1693 批：线性重采样 ----
-#include "Algorithms/ResampleLinearFast.h"
-// ---- 第 1694 批：均值降采样 ----
-#include "Algorithms/DownsampleAverageFast.h"
-// ---- 第 1695 批：线性升采样 ----
-#include "Algorithms/UpsampleLinearFast.h"
-// ---- 第 1696 批：多声道混单 ----
-#include "Algorithms/MixdownMonoFast.h"
-// ---- 第 1697 批：声道交织 ----
-#include "Algorithms/InterleaveChannelsFast.h"
-// ---- 第 1698 批：声道解交织 ----
-#include "Algorithms/DeinterleaveChannelsFast.h"
-// ---- 第 1699 批：软限幅 ----
-#include "Algorithms/SoftClipFast.h"
-// ---- 第 1700 批：抖动 ----
-#include "Algorithms/DitherFast.h"
-// ---- 第 1701 批：分贝转线性 ----
-#include "Algorithms/DbToLinearFast.h"
 // ---- 第 1702 批：SWIFT MT103 ----
 #include "Formats/SwiftMt103.h"
 // ---- 第 1703 批：ISO 20022头 ----
@@ -3872,36 +3457,8 @@
 // ---- 第 1751 批：CPE匹配 ----
 #include "Formats/CpeMatch.h"
 
-// ---- 第 1752 批：极值下标 ----
-#include "Algorithms/ArgMinMaxFast.h"
-// ---- 第 1753 批：绝对值极值 ----
-#include "Algorithms/MinMaxAbsFast.h"
-// ---- 第 1754 批：区间重叠 ----
-#include "Algorithms/RangeOverlapFast.h"
 // ---- 第 1755 批：就地区间合并 ----
 #include "Algorithms/IntervalMergeInPlace.h"
-// ---- 第 1756 批：有序去重 ----
-#include "Algorithms/SortedDedupFast.h"
-// ---- 第 1757 批：掩码稳定压缩 ----
-#include "Algorithms/StableCompactFast.h"
-// ---- 第 1758 批：索引收集 ----
-#include "Algorithms/GatherIndicesFast.h"
-// ---- 第 1759 批：索引散播 ----
-#include "Algorithms/ScatterIndicesFast.h"
-// ---- 第 1760 批：批量块反转 ----
-#include "Algorithms/ReverseBlocksFast.h"
-// ---- 第 1761 批：块交换旋转 ----
-#include "Algorithms/BlockSwapFast.h"
-// ---- 第 1762 批：模式填充 ----
-#include "Algorithms/PatternFillFast.h"
-// ---- 第 1763 批：块重复展开 ----
-#include "Algorithms/RepeatBlockFast.h"
-// ---- 第 1764 批：跨步拷贝 ----
-#include "Algorithms/CopyStridedFast.h"
-// ---- 第 1765 批：两路交织 ----
-#include "Algorithms/Interleave2Fast.h"
-// ---- 第 1766 批：两路解交织 ----
-#include "Algorithms/Deinterleave2Fast.h"
 // ---- 第 1767 批：就地前缀和 ----
 #include "Algorithms/PrefixSumInPlace.h"
 // ---- 第 1768 批：就地后缀最大 ----
@@ -3910,68 +3467,16 @@
 #include "Algorithms/PrefixMinInPlace.h"
 // ---- 第 1770 批：运行最大值 ----
 #include "Algorithms/RunningMaxScan.h"
-// ---- 第 1771 批：滑窗和 ----
-#include "Algorithms/WindowSumFast.h"
-// ---- 第 1772 批：滑窗方差 ----
-#include "Algorithms/WindowVarianceFast.h"
-// ---- 第 1773 批：指数移动平均 ----
-#include "Algorithms/EmaFast.h"
-// ---- 第 1774 批：三数中值 ----
-#include "Algorithms/Median3Fast.h"
-// ---- 第 1775 批：五数中值 ----
-#include "Algorithms/Median5Fast.h"
-// ---- 第 1776 批：部分排序 ----
-#include "Algorithms/PartialSortFast.h"
 // ---- 第 1777 批：区间插入排序 ----
 #include "Algorithms/InsertionSortRange.h"
-// ---- 第 1778 批：堆上浮 ----
-#include "Algorithms/SiftUpFast.h"
-// ---- 第 1779 批：堆下沉 ----
-#include "Algorithms/SiftDownArrayFast.h"
-// ---- 第 1780 批：线性建堆 ----
-#include "Algorithms/BuildHeapFast.h"
 // ---- 第 1781 批：合并到独立缓冲 ----
 #include "Algorithms/MergeIntoBuffer.h"
-// ---- 第 1782 批：末个相等二分 ----
-#include "Algorithms/BinarySearchLastFast.h"
-// ---- 第 1783 批：下界扩展 ----
-#include "Algorithms/LowerBoundExFast.h"
-// ---- 第 1784 批：上界扩展 ----
-#include "Algorithms/UpperBoundExFast.h"
-// ---- 第 1785 批：等值区间 ----
-#include "Algorithms/EqualRangeFast.h"
-// ---- 第 1786 批：区间计数 ----
-#include "Algorithms/CountInRangeFast.h"
-// ---- 第 1787 批：区间加 ----
-#include "Algorithms/RangeAddFast.h"
 // ---- 第 1788 批：就地差分 ----
 #include "Algorithms/DifferenceInPlace.h"
-// ---- 第 1789 批：累积乘积 ----
-#include "Algorithms/CumProdFast.h"
 // ---- 第 1790 批：分块点积 ----
 #include "Algorithms/DotProductBlocks.h"
-// ---- 第 1791 批：L1范数 ----
-#include "Algorithms/NormL1Fast.h"
-// ---- 第 1792 批：L2范数 ----
-#include "Algorithms/NormL2Fast.h"
-// ---- 第 1793 批：余弦相似度 ----
-#include "Algorithms/CosineSimilarityFast.h"
-// ---- 第 1794 批：位集Jaccard ----
-#include "Algorithms/JaccardBitsFast.h"
-// ---- 第 1795 批：位集汉明距离 ----
-#include "Algorithms/HammingSetFast.h"
-// ---- 第 1796 批：分位数位置 ----
-#include "Algorithms/QuantileRankFast.h"
-// ---- 第 1797 批：加权和 ----
-#include "Algorithms/WeightedSumFast.h"
 // ---- 第 1798 批：仿射变换 ----
 #include "Algorithms/AffineBlocks.h"
-// ---- 第 1799 批：批量钳位 ----
-#include "Algorithms/ClampBlocksFast.h"
-// ---- 第 1800 批：按符号复制 ----
-#include "Algorithms/SignCopyFast.h"
-// ---- 第 1801 批：批量绝对差 ----
-#include "Algorithms/AbsDiffBlocksFast.h"
 // ---- 第 1802 批：PGN着法文本 ----
 #include "Formats/PgnMoveText.h"
 // ---- 第 1803 批：FEN棋局 ----
@@ -4672,3 +4177,63 @@
 
 // ---- 第 2001 批：文件魔数快速识别内核 ----
 #include "Formats/MagicScanKernels.h"
+
+// ---- 第 2052 批：UTF-8 码点扫描与边界工具 ----
+#include "Text/CodePointOps.h"
+
+// ---- 第 2053 批：URL 短横线标识与反转工具 ----
+#include "Text/SlugifySuite.h"
+
+// ---- 第 2054 批：双有序数组中位数与第 k 小工具 ----
+#include "Algorithms/MedianSuite.h"
+
+// ---- 第 2055 批：小矩阵旋转、转折与三阶行列式工具 ----
+#include "Algorithms/MatrixSuite.h"
+
+// ---- 第 2056 批：定容环形队列无分支索引工具 ----
+#include "Collections/RingQueueOps.h"
+
+// ---- 第 2057 批：HTTP 状态码分类与原因短语工具 ----
+#include "Net/HttpStatusText.h"
+
+// ---- 第 2058 批：扩展名与 MIME 类型映射工具 ----
+#include "Net/MimeTypeTable.h"
+
+// ---- 第 2059 批：JSONPath 简化路径分段工具 ----
+#include "Serialization/JsonPathTok.h"
+
+// ---- 第 2060 批：位打包与 ZigZag 变长整数工具 ----
+#include "Serialization/BinaryPacking.h"
+
+// ---- 第 2061 批：排名变换、标准化与温莎化工具 ----
+#include "Data/RankTransform.h"
+
+// ---- 第 2062 批：有序键表连接比较工具 ----
+#include "Data/TableJoinOps.h"
+
+// ---- 第 2063 批：路径 glob 星号方括号匹配工具 ----
+#include "IO/PathGlobOps.h"
+
+// ---- 第 2064 批：行切分、公共前后缀与行号工具 ----
+#include "IO/TextLineOps.h"
+
+// ---- 第 2065 批：语义化版本范围匹配工具 ----
+#include "Runtime/VersionRange.h"
+
+// ---- 第 2066 批：紧凑时长解析与格式化工具 ----
+#include "Runtime/DurationFormatLite.h"
+
+// ---- 第 2067 批：日志脱敏与敏感信息检测工具 ----
+#include "Diagnostics/LogRedaction.h"
+
+// ---- 第 2068 批：Base58 编解码与校验工具 ----
+#include "Cryptography/Base58CheckLite.h"
+
+// ---- 第 2069 批：64 位安全模运算工具（加法倍增乘法） ----
+#include "Mathematics/BigModOps.h"
+
+// ---- 第 2070 批：C# 特性行解析工具 ----
+#include "CodeDom/CSharpAttributeParse.h"
+
+// ---- 第 2071 批：字节码指令打包与常量折叠工具 ----
+#include "Scripting/OpcodeFoldLite.h"

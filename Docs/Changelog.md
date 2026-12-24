@@ -4,6 +4,15 @@
 
 ## 2026-12-24
 
+### Fast 后缀清理、模块头合并与基础设施优化
+- 移除全部 193 个 `*Fast.h` 与 380 个以 `Fast` 结尾的类名：独立 Fast 头内容整体并入模块汇总头，同名原类直接合并方法（`UnionFind`、`Crc32`、`ZobristHash`、`CodeBuilder`、`Lzf`、`Lzss`、`GolombRice`、`Crc16`、`Crc8`、`CookieParse`、`TabExpand` 等 11 处，同签名替换、其余重载追加，嵌套类型/常量一并保留）；存在跨模块同名或命名冲突的改为唯一 `*Ops` 名称（如 `SortOps`、`JoinOps`、`JsonPointerOps`、`QueryStringOps`、`HexDumpOps`、`ModularArithmeticOps` 等）。
+- 基础设施优化：`String` 查找新增 8 字节 SWAR 反向扫描内核 `FindLastCharacter`，`LastIndexOf` 字符/子串改为反向定位首字节 + 候选确认，单字符模式走专用快路径；`Searching::KmpSearch` 对 ≤256 字节模式使用栈上失败函数表，避免每次搜索堆分配。
+- 全量 debug/release 回归 91,120 checks（仅既有环境 IO 失败）；文档 2,526 头、54,849 符号 100% 已文档化；逐符号网页重建并清理过时页面。
+
+### 第 2052-2071 批：二十轮大批次扩充
+新增 20 个多方法工具头文件与配套测试，覆盖 Text（`CodePointOps`、`SlugifySuite`）、Algorithms（`MedianSuite`、`MatrixSuite`）、Collections（`RingQueueOps`）、Net（`HttpStatusText`、`MimeTypeTable`）、Serialization（`JsonPathTok`、`BinaryPacking`）、Data（`RankTransform`、`TableJoinOps`）、IO（`PathGlobOps`、`TextLineOps`）、Runtime（`VersionRange`、`DurationFormatLite`）、Diagnostics（`LogRedaction`）、Cryptography（`Base58CheckLite`）、Mathematics（`BigModOps`）、CodeDom（`CSharpAttributeParse`）、Scripting（`OpcodeFoldLite`）。
+同步接入 `ASL/ASL.h`、`build.sh`、`tests/Batches/Batch_2052_2071.inl` 与逐符号网页。
+
 ### 全模块性能改造与已有测试批次压缩
 - 对全部 54 个模块逐一审计并实施性能优化：提升循环条件中只读 `Length()`/`Count()`/`size()` 到循环外（按作用域去重，共 1,327 处），为 `String`/`List` 输出与局部容器补充 `Reserve`/`reserve` 预分配（244 处），并对 Caching、Channels、Drawing、Geometry、ReverseEngineering、ServiceProcess 等模块做定点优化（消除轮询取模除法、复用环形缓冲容量、BMP 输出一次预分配、服务枚举结果预分配等）。
 - 本地测试批次压缩：914 个逐轮 `.inl` 合并为 10 个批次文件（`tests/Batches/`）并归档为 `tests/RoundBatchesArchive.tar.gz`，全部 914 个测试函数与注册保持不变。

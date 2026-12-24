@@ -206,9 +206,9 @@
 #include "ChessFen.h"
 #include "TmxMap.h"
 
-// ---- 合并自 Formats/FileSignatureFast.h ----
+// ---- 合并自 Formats/FileSignature.h ----
 // ============================================================================
-//  ASL/Formats/FileSignatureFast.h
+//  ASL/Formats/FileSignature.h
 //  魔数文件类型识别：常见图像/归档/可执行/音频格式静态前缀表
 //
 //  为什么需要它
@@ -261,11 +261,11 @@ namespace ASL::Formats
     };
 
     /// <summary>文件魔数识别与元信息映射工具。</summary>
-    class FileSignatureFast final
+    class FileSignature final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        FileSignatureFast() = delete;
+        FileSignature() = delete;
 
         /// <summary>根据文件头字节识别格式。</summary>
         /// <param name="data">文件起始字节。</param>

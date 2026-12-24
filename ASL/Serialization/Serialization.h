@@ -25,9 +25,9 @@
 #include "Protobuf.h"
 #include "JsonPatch.h"
 
-// ---- 合并自 Serialization/BinaryRecordFast.h ----
+// ---- 合并自 Serialization/BinaryRecord.h ----
 // ============================================================================
-//  ASL/Serialization/BinaryRecordFast.h
+//  ASL/Serialization/BinaryRecord.h
 //  长度前缀记录帧：UInt32 小端帧长与 UInt16 小端字段读取
 //
 //  为什么需要它
@@ -43,11 +43,11 @@
 namespace ASL::Serialization
 {
     /// <summary>长度前缀二进制记录与字段解析工具。</summary>
-    class BinaryRecordFast final
+    class BinaryRecord final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        BinaryRecordFast() = delete;
+        BinaryRecord() = delete;
 
         /// <summary>写出一条 [UInt32 长度][负载] 记录。</summary>
         /// <param name="payload">负载视图。</param>
@@ -143,9 +143,9 @@ namespace ASL::Serialization
     };
 }  // namespace ASL::Serialization
 
-// ---- 合并自 Serialization/HexDumpFast.h ----
+// ---- 合并自 Serialization/HexDumpOps.h ----
 // ============================================================================
-//  ASL/Serialization/HexDumpFast.h
+//  ASL/Serialization/HexDumpOps.h
 //  十六进制转储快速路径：查表写字节 + 对齐 ASCII 柱 + 单次预留
 //
 //  为什么需要它
@@ -162,11 +162,11 @@ namespace ASL::Serialization
 namespace ASL::Serialization
 {
     /// <summary>缓冲区十六进制转储格式化工具。</summary>
-    class HexDumpFast final
+    class HexDumpOps final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        HexDumpFast() = delete;
+        HexDumpOps() = delete;
 
         /// <summary>把字节缓冲格式化为多行十六进制转储文本。</summary>
         /// <param name="data">字节缓冲。</param>
@@ -237,9 +237,9 @@ namespace ASL::Serialization
     };
 }  // namespace ASL::Serialization
 
-// ---- 合并自 Serialization/JsonNumberFast.h ----
+// ---- 合并自 Serialization/JsonNumber.h ----
 // ============================================================================
-//  ASL/Serialization/JsonNumberFast.h
+//  ASL/Serialization/JsonNumber.h
 //  JSON 数字严格解析与整数快速格式化：无区域设置依赖 + 单遍文法校验
 //
 //  为什么需要它
@@ -256,11 +256,11 @@ namespace ASL::Serialization
 namespace ASL::Serialization
 {
     /// <summary>JSON 数字解析与整数格式化快速路径。</summary>
-    class JsonNumberFast final
+    class JsonNumber final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        JsonNumberFast() = delete;
+        JsonNumber() = delete;
 
         /// <summary>按 JSON 数字文法解析为 double。</summary>
         /// <param name="text">候选数字文本（整串必须完全匹配）。</param>
@@ -461,9 +461,9 @@ namespace ASL::Serialization
     };
 }  // namespace ASL::Serialization
 
-// ---- 合并自 Serialization/JsonPointerFast.h ----
+// ---- 合并自 Serialization/JsonPointerOps.h ----
 // ============================================================================
-//  ASL/Serialization/JsonPointerFast.h
+//  ASL/Serialization/JsonPointerOps.h
 //  RFC 6901 JSON Pointer 词法工具：转义/还原、合法性、路径分段与数组下标
 //
 //  为什么需要它
@@ -480,11 +480,11 @@ namespace ASL::Serialization
 namespace ASL::Serialization
 {
     /// <summary>JSON Pointer 转义、分段与数组下标解析工具。</summary>
-    class JsonPointerFast final
+    class JsonPointerOps final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        JsonPointerFast() = delete;
+        JsonPointerOps() = delete;
 
         /// <summary>把单个引用令牌转义为 JSON Pointer 片段。</summary>
         /// <param name="token">原始键名。</param>
@@ -638,9 +638,9 @@ namespace ASL::Serialization
     };
 }  // namespace ASL::Serialization
 
-// ---- 合并自 Serialization/JsonValidateFast.h ----
+// ---- 合并自 Serialization/JsonValidate.h ----
 // ============================================================================
-//  ASL/Serialization/JsonValidateFast.h
+//  ASL/Serialization/JsonValidate.h
 //  RFC 8259 JSON 严格校验：无分配递归下降 + 嵌套深度上限 + 数字/转义语法
 //
 //  为什么需要它
@@ -657,11 +657,11 @@ namespace ASL::Serialization
 namespace ASL::Serialization
 {
     /// <summary>严格 JSON 语法校验工具。</summary>
-    class JsonValidateFast final
+    class JsonValidate final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        JsonValidateFast() = delete;
+        JsonValidate() = delete;
 
         /// <summary>校验文本是否为完整合法的 JSON 值（允许首尾空白）。</summary>
         /// <param name="text">待校验文本。</param>
@@ -875,9 +875,9 @@ namespace ASL::Serialization
     };
 }  // namespace ASL::Serialization
 
-// ---- 合并自 Serialization/Leb128Fast.h ----
+// ---- 合并自 Serialization/Leb128Ops.h ----
 // ============================================================================
-//  ASL/Serialization/Leb128Fast.h
+//  ASL/Serialization/Leb128Ops.h
 //  LEB128 变长整数编解码：无符号/有符号 SLEB128，最多 10 字节且防溢出
 //
 //  为什么需要它
@@ -893,11 +893,11 @@ namespace ASL::Serialization
 namespace ASL::Serialization
 {
     /// <summary>LEB128 变长整数编码与解码工具。</summary>
-    class Leb128Fast final
+    class Leb128Ops final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        Leb128Fast() = delete;
+        Leb128Ops() = delete;
 
         /// <summary>计算无符号 LEB128 编码字节数。</summary>
         /// <param name="value">无符号值。</param>
@@ -1057,9 +1057,9 @@ namespace ASL::Serialization
     };
 }  // namespace ASL::Serialization
 
-// ---- 合并自 Serialization/VarintFast.h ----
+// ---- 合并自 Serialization/Varint.h ----
 // ============================================================================
-//  ASL/Serialization/VarintFast.h
+//  ASL/Serialization/Varint.h
 //  LEB128 / Protobuf varint 快速编解码：精确长度、连续写与严格溢出校验
 //
 //  为什么需要它
@@ -1075,11 +1075,11 @@ namespace ASL::Serialization
 namespace ASL::Serialization
 {
     /// <summary>无符号 LEB128（proto2/proto3 varint）快速路径。</summary>
-    class VarintFast final
+    class Varint final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        VarintFast() = delete;
+        Varint() = delete;
 
         /// <summary>计算无符号整数的 varint 字节数。</summary>
         /// <param name="value">64 位无符号值。</param>
@@ -1186,3 +1186,168 @@ namespace ASL::Serialization
         }
     };
 }  // namespace ASL::Serialization
+
+// ---- 合并自 Serialization/HexParseFast.h（已移除 Fast 后缀）----
+namespace ASL::Serialization
+{
+    /// <summary>十六进制文本解析。</summary>
+    /// <remarks>
+    /// 半字节用区间比较直接换算（数字 / 大写 / 小写三段），不需要 256 项表；
+    /// 解析前先校验长度与字符集，失败时不写输出。
+    /// </remarks>
+    class HexParse final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        HexParse() = delete;
+        /// <summary>单个十六进制字符转半字节。</summary>
+        /// <param name="ch">字符。</param>
+        /// <returns>0-15；非法返回 -1。</returns>
+        [[nodiscard]] static Int32 Nibble(char ch) noexcept
+        {
+            if (ch >= '0' && ch <= '9') { return ch - '0'; }
+            if (ch >= 'a' && ch <= 'f') { return ch - 'a' + 10; }
+            if (ch >= 'A' && ch <= 'F') { return ch - 'A' + 10; }
+            return -1;
+        }
+        /// <summary>判断是否全为十六进制字符。</summary>
+        /// <param name="text">文本。</param>
+        /// <returns>合法返回 true（空串视为合法）。</returns>
+        [[nodiscard]] static bool IsHex(StringView text) noexcept
+        {
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
+            {
+                if (Nibble(text.Data()[i]) < 0) { return false; }
+            }
+            return true;
+        }
+        /// <summary>解析为字节数组。</summary>
+        /// <param name="text">十六进制文本。</param>
+        /// <param name="output">输出缓冲。</param>
+        /// <param name="capacity">容量（字节）。</param>
+        /// <returns>写入字节数；奇数长度或容量不足返回 0。</returns>
+        static SizeType Parse(StringView text, Byte* output, SizeType capacity) noexcept
+        {
+            if (output == nullptr || text.Length() % 2 != 0) { return 0; }
+            const SizeType bytes = text.Length() / 2;
+            if (bytes > capacity) { return 0; }
+            for (SizeType i = 0; i < bytes; ++i)
+            {
+                const Int32 high = Nibble(text.Data()[i * 2]);
+                const Int32 low = Nibble(text.Data()[i * 2 + 1]);
+                if (high < 0 || low < 0) { return 0; }
+                output[i] = static_cast<Byte>((high << 4) | low);
+            }
+            return bytes;
+        }
+        /// <summary>解析 32 位无符号整数。</summary>
+        /// <param name="text">十六进制文本。</param>
+        /// <param name="value">输出值。</param>
+        /// <returns>成功返回 true。</returns>
+        static bool ParseUInt32(StringView text, UInt32& value) noexcept
+        {
+            value = 0;
+            if (text.Length() == 0 || text.Length() > 8) { return false; }
+            UInt32 result = 0;
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
+            {
+                const Int32 nibble = Nibble(text.Data()[i]);
+                if (nibble < 0) { return false; }
+                result = (result << 4) | static_cast<UInt32>(nibble);
+            }
+            value = result;
+            return true;
+        }
+    };
+}
+
+// ---- 合并自 Serialization/VarintZigZagFast.h（已移除 Fast 后缀）----
+namespace ASL::Serialization
+{
+    /// <summary>有符号整数的 zigzag + LEB128 编解码。</summary>
+    /// <remarks>
+    /// zigzag 把小的负数映射到小的无符号数（-1→1、1→2），
+    /// 之后接 LEB128 即可让"接近零"的有符号值只占一个字节。
+    /// </remarks>
+    class VarintZigZag final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        VarintZigZag() = delete;
+        /// <summary>zigzag 编码。</summary>
+        /// <param name="value">有符号值。</param>
+        /// <returns>无符号编码。</returns>
+        [[nodiscard]] static UInt64 ZigZagEncode(Int64 value) noexcept
+        {
+            return (static_cast<UInt64>(value) << 1)
+                ^ static_cast<UInt64>(value >> 63);
+        }
+        /// <summary>zigzag 解码。</summary>
+        /// <param name="value">无符号编码。</param>
+        /// <returns>有符号值。</returns>
+        [[nodiscard]] static Int64 ZigZagDecode(UInt64 value) noexcept
+        {
+            return static_cast<Int64>((value >> 1) ^ (~(value & 1ull) + 1ull));
+        }
+        /// <summary>编码有符号值到缓冲。</summary>
+        /// <param name="value">有符号值。</param>
+        /// <param name="output">输出缓冲。</param>
+        /// <param name="capacity">容量。</param>
+        /// <returns>写入字节数；容量不足返回 0。</returns>
+        static SizeType Write(Int64 value, Byte* output, SizeType capacity) noexcept
+        {
+            if (output == nullptr) { return 0; }
+            UInt64 encoded = ZigZagEncode(value);
+            SizeType written = 0;
+            do
+            {
+                if (written >= capacity) { return 0; }
+                Byte byte = static_cast<Byte>(encoded & 0x7Fu);
+                encoded >>= 7;
+                if (encoded != 0) { byte = static_cast<Byte>(byte | 0x80u); }
+                output[written++] = byte;
+            } while (encoded != 0);
+            return written;
+        }
+        /// <summary>从缓冲解码有符号值。</summary>
+        /// <param name="input">输入缓冲。</param>
+        /// <param name="count">可用字节数。</param>
+        /// <param name="value">输出有符号值。</param>
+        /// <returns>消耗字节数；非法返回 0。</returns>
+        static SizeType Read(const Byte* input, SizeType count, Int64& value) noexcept
+        {
+            value = 0;
+            if (input == nullptr) { return 0; }
+            UInt64 encoded = 0;
+            SizeType shift = 0;
+            for (SizeType i = 0; i < count && i < 10; ++i)
+            {
+                const Byte byte = input[i];
+                encoded |= static_cast<UInt64>(byte & 0x7Fu) << shift;
+                shift += 7;
+                if ((byte & 0x80u) == 0)
+                {
+                    value = ZigZagDecode(encoded);
+                    return i + 1;
+                }
+            }
+            return 0;
+        }
+        /// <summary>编码后的字节数。</summary>
+        /// <param name="value">有符号值。</param>
+        /// <returns>1-10。</returns>
+        [[nodiscard]] static SizeType SizeOf(Int64 value) noexcept
+        {
+            UInt64 encoded = ZigZagEncode(value);
+            SizeType size = 1;
+            while (encoded >= 0x80u)
+            {
+                encoded >>= 7;
+                ++size;
+            }
+            return size;
+        }
+    };
+}

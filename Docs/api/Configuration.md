@@ -25,23 +25,23 @@
 
 ## ASL/Configuration/Configuration.h
 
-#### `EnvExpandFast`（类型）
+#### `EnvExpand`（类型）
 
 ```cpp
-class EnvExpandFast final {
+class EnvExpand final {
 ```
 
 环境变量占位符展开工具。
 
-#### `EnvExpandFast::EnvExpandFast`（方法）
+#### `EnvExpand::EnvExpand`（方法）
 
 ```cpp
-EnvExpandFast()
+EnvExpand()
 ```
 
 静态类，禁止实例化。
 
-#### `EnvExpandFast::IsValidName`（方法）
+#### `EnvExpand::IsValidName`（方法）
 
 ```cpp
 static bool IsValidName(StringView name) noexcept
@@ -51,7 +51,7 @@ static bool IsValidName(StringView name) noexcept
 
 - 参数 `name`：变量名。
 - 返回：合法返回 true；空串或含非法字符返回 false。
-#### `EnvExpandFast::Expand`（方法）
+#### `EnvExpand::Expand`（方法）
 
 ```cpp
 static SizeType Expand(StringView text, TResolver resolve, String& output)
@@ -64,7 +64,7 @@ static SizeType Expand(StringView text, TResolver resolve, String& output)
 - 参数 `output`：输出字符串，先清空后写入。
 - 类型参数 `TResolver`：可调用类型，接收变量名 StringView 并返回 StringView 替换值。
 - 返回：输出字节数。
-#### `EnvExpandFast::ExpandTable`（方法）
+#### `EnvExpand::ExpandTable`（方法）
 
 ```cpp
 static SizeType ExpandTable(StringView text, const StringView* names, const StringView* values, SizeType count, String& output)
@@ -78,15 +78,15 @@ static SizeType ExpandTable(StringView text, const StringView* names, const Stri
 - 参数 `count`：表项个数。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：输出字节数。
-#### `IniScanFast`（类型）
+#### `IniScan`（类型）
 
 ```cpp
-class IniScanFast final {
+class IniScan final {
 ```
 
 INI 文件解析器与条目查询工具。
 
-#### `IniScanFast::Entry`（类型）
+#### `IniScan::Entry`（类型）
 
 ```cpp
 struct Entry {
@@ -94,7 +94,7 @@ struct Entry {
 
 解析出的一条键值配置项。
 
-#### `IniScanFast::Entry::Section`（字段）
+#### `IniScan::Entry::Section`（字段）
 
 ```cpp
 String Section
@@ -102,7 +102,7 @@ String Section
 
 所属节名（全局节为空串）。
 
-#### `IniScanFast::Entry::Key`（字段）
+#### `IniScan::Entry::Key`（字段）
 
 ```cpp
 String Key
@@ -110,7 +110,7 @@ String Key
 
 键名（已去除两端空白）。
 
-#### `IniScanFast::Entry::Value`（字段）
+#### `IniScan::Entry::Value`（字段）
 
 ```cpp
 String Value
@@ -118,7 +118,7 @@ String Value
 
 值文本（已去除两端空白，保留内部内容）。
 
-#### `IniScanFast::Entry::Line`（字段）
+#### `IniScan::Entry::Line`（字段）
 
 ```cpp
 SizeType Line
@@ -126,15 +126,15 @@ SizeType Line
 
 物理行号（从 1 开始，含注释与空行）。
 
-#### `IniScanFast::IniScanFast`（方法）
+#### `IniScan::IniScan`（方法）
 
 ```cpp
-IniScanFast()
+IniScan()
 ```
 
 静态类，禁止实例化。
 
-#### `IniScanFast::Parse`（方法）
+#### `IniScan::Parse`（方法）
 
 ```cpp
 static bool Parse(StringView text, Collections::List<Entry>& output, String* error = nullptr)
@@ -146,7 +146,7 @@ static bool Parse(StringView text, Collections::List<Entry>& output, String* err
 - 参数 `output`：成功时覆盖写入条目；失败保持不变。
 - 参数 `error`：可选：失败时写入含行号的错误说明。
 - 返回：全部行合法返回 true；空节名、未闭合节头或缺少等号返回 false。
-#### `IniScanFast::TryGet`（方法）
+#### `IniScan::TryGet`（方法）
 
 ```cpp
 static bool TryGet(const Collections::List<Entry>& entries, StringView section, StringView key, String& value)
@@ -159,23 +159,23 @@ static bool TryGet(const Collections::List<Entry>& entries, StringView section, 
 - 参数 `key`：键名（区分大小写精确匹配）。
 - 参数 `value`：命中时写入值副本，未命中保持不变。
 - 返回：找到返回 true。
-#### `SettingMergeFast`（类型）
+#### `SettingMerge`（类型）
 
 ```cpp
-class SettingMergeFast final {
+class SettingMerge final {
 ```
 
 有序配置键值表的查询与分层合并工具。
 
-#### `SettingMergeFast::SettingMergeFast`（方法）
+#### `SettingMerge::SettingMerge`（方法）
 
 ```cpp
-SettingMergeFast()
+SettingMerge()
 ```
 
 静态类，禁止实例化。
 
-#### `SettingMergeFast::Lookup`（方法）
+#### `SettingMerge::Lookup`（方法）
 
 ```cpp
 static bool Lookup(const StringView* keys, const UInt64* values, SizeType count, StringView key, UInt64& value) noexcept
@@ -189,7 +189,7 @@ static bool Lookup(const StringView* keys, const UInt64* values, SizeType count,
 - 参数 `key`：目标键。
 - 参数 `value`：成功时写入值。
 - 返回：找到返回 true。
-#### `SettingMergeFast::Merge`（方法）
+#### `SettingMerge::Merge`（方法）
 
 ```cpp
 static SizeType Merge( const StringView* baseKeys, const UInt64* baseValues, SizeType baseCount, const StringView* overrideKeys, const UInt64* overrideValues, SizeType overrideCount, StringView* outKeys, UInt64* outValues, SizeType capacity) noexcept
@@ -207,7 +207,7 @@ static SizeType Merge( const StringView* baseKeys, const UInt64* baseValues, Siz
 - 参数 `outValues`：输出值数组。
 - 参数 `capacity`：输出容量。
 - 返回：实际写出条目数；参数非法返回 0。
-#### `SettingMergeFast::CountOverrides`（方法）
+#### `SettingMerge::CountOverrides`（方法）
 
 ```cpp
 static SizeType CountOverrides( const StringView* baseKeys, const UInt64* baseValues, SizeType baseCount, const StringView* overrideKeys, const UInt64* overrideValues, SizeType overrideCount) noexcept

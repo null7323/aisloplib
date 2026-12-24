@@ -5,9 +5,9 @@
 //  CodeDom 模块汇总头（已合并原 *Fast.h 工具类）
 // ============================================================================
 
-// ---- 合并自 CodeDom/BlankLineFast.h ----
+// ---- 合并自 CodeDom/BlankLine.h ----
 // ============================================================================
-//  ASL/CodeDom/BlankLineFast.h
+//  ASL/CodeDom/BlankLine.h
 //  生成代码空白行整理：行尾空白裁剪与连续空行折叠
 //
 //  为什么需要它
@@ -23,11 +23,11 @@
 namespace ASL::CodeDom
 {
     /// <summary>代码文本行尾空白与空行折叠工具。</summary>
-    class BlankLineFast final
+    class BlankLine final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        BlankLineFast() = delete;
+        BlankLine() = delete;
 
         /// <summary>移除每行行尾的空格与制表并统一换行为 LF。</summary>
         /// <param name="source">源码视图。</param>
@@ -180,9 +180,9 @@ namespace ASL::CodeDom
     };
 }  // namespace ASL::CodeDom
 
-// ---- 合并自 CodeDom/CodeBuilderFast.h ----
+// ---- 合并自 CodeDom/CodeBuilder.h ----
 // ============================================================================
-//  ASL/CodeDom/CodeBuilderFast.h
+//  ASL/CodeDom/CodeBuilder.h
 //  代码片段一次预留拼接：精确长度计算、引号字面量与行尾追加
 //
 //  为什么需要它
@@ -197,117 +197,11 @@ namespace ASL::CodeDom
 
 namespace ASL::CodeDom
 {
-    /// <summary>代码片段精确预留拼接工具。</summary>
-    class CodeBuilderFast final
-    {
-    public:
-        /// <summary>静态类，禁止实例化。</summary>
-        CodeBuilderFast() = delete;
-
-        /// <summary>计算片段与分隔符拼接后的总字节数。</summary>
-        /// <param name="parts">片段数组。</param>
-        /// <param name="count">片段个数。</param>
-        /// <param name="separator">片段间分隔符。</param>
-        /// <returns>总字节数；空指针或零片段返回 0。</returns>
-        [[nodiscard]] static SizeType TotalLength(const StringView* parts,
-                                                    SizeType count,
-                                                    StringView separator) noexcept
-        {
-            if (parts == nullptr || count == 0) { return 0; }
-            SizeType total = 0;
-            for (SizeType i = 0; i < count; ++i) { total += parts[i].Length(); }
-            return total + separator.Length() * (count - 1);
-        }
-
-        /// <summary>把片段按分隔符追加到已有 String（一次预留）。</summary>
-        /// <param name="parts">片段数组。</param>
-        /// <param name="count">片段个数。</param>
-        /// <param name="separator">分隔符。</param>
-        /// <param name="output">目标字符串，保留原有内容。</param>
-        /// <returns>本次追加字节数。</returns>
-        [[nodiscard]] static SizeType AppendParts(const StringView* parts,
-                                                    SizeType count,
-                                                    StringView separator,
-                                                    String& output)
-        {
-            const SizeType added = TotalLength(parts, count, separator);
-            if (added == 0) { return 0; }
-            output.Reserve(output.Length() + added);
-            for (SizeType i = 0; i < count; ++i)
-            {
-                if (i != 0)
-                {
-                    const SizeType separatorLength = separator.Length();
-                    for (SizeType j = 0; j < separatorLength; ++j)
-                    {
-                        output.PushBack(separator[j]);
-                    }
-                }
-                const StringView part = parts[i];
-                for (SizeType j = 0; j < part.Length(); ++j)
-                {
-                    output.PushBack(part[j]);
-                }
-            }
-            return added;
-        }
-
-        /// <summary>追加带引号并双写内部引号的字面量。</summary>
-        /// <param name="text">原始文本。</param>
-        /// <param name="quote">引用字符。</param>
-        /// <param name="output">目标字符串，保留原有内容。</param>
-        /// <returns>本次追加字节数。</returns>
-        [[nodiscard]] static SizeType AppendQuoted(StringView text, char quote,
-                                                     String& output)
-        {
-            SizeType length = 2;
-            const SizeType textLength = text.Length();
-            for (SizeType i = 0; i < textLength; ++i)
-            {
-                ++length;
-                if (text[i] == quote) { ++length; }
-            }
-            output.Reserve(output.Length() + length);
-            output.PushBack(quote);
-            for (SizeType i = 0; i < text.Length(); ++i)
-            {
-                if (text[i] == quote) { output.PushBack(quote); }
-                output.PushBack(text[i]);
-            }
-            output.PushBack(quote);
-            return length;
-        }
-
-        /// <summary>追加一行文本与行尾符。</summary>
-        /// <param name="text">行内容。</param>
-        /// <param name="eol">行尾符（如 "\\n" 或 "\\r\\n"）。</param>
-        /// <param name="output">目标字符串，保留原有内容。</param>
-        /// <returns>本次追加字节数。</returns>
-        [[nodiscard]] static SizeType AppendLine(StringView text, StringView eol,
-                                                   String& output)
-        {
-            output.Reserve(output.Length() + text.Length() + eol.Length());
-            SizeType added = 0;
-            const SizeType textLength = text.Length();
-            for (SizeType i = 0; i < textLength; ++i)
-            {
-                output.PushBack(text[i]);
-                ++added;
-            }
-            const SizeType eolLength = eol.Length();
-            for (SizeType i = 0; i < eolLength; ++i)
-            {
-                output.PushBack(eol[i]);
-                ++added;
-            }
-            return added;
-        }
-    };
 }  // namespace ASL::CodeDom
 
-// ---- 合并自 CodeDom/CodeIdentifierFast.h ----
+// ---- 合并自 CodeDom/CodeIdentifier.h ----
 // ============================================================================
-//  ASL/CodeDom/CodeIdentifierFast.h
+//  ASL/CodeDom/CodeIdentifier.h
 //  代码标识符快速处理：ASCII 分类表 + 驼峰/蛇形转换 + 安全净化
 //
 //  为什么需要它
@@ -324,11 +218,11 @@ namespace ASL::CodeDom
 namespace ASL::CodeDom
 {
     /// <summary>ASCII 标识符分类、转换与净化工具。</summary>
-    class CodeIdentifierFast final
+    class CodeIdentifier final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        CodeIdentifierFast() = delete;
+        CodeIdentifier() = delete;
 
         /// <summary>判断字节能否作为标识符首字符（字母或下划线）。</summary>
         /// <param name="ch">字节。</param>
@@ -501,9 +395,9 @@ namespace ASL::CodeDom
     };
 }  // namespace ASL::CodeDom
 
-// ---- 合并自 CodeDom/CodeNamespaceFast.h ----
+// ---- 合并自 CodeDom/CodeNamespaceOps.h ----
 // ============================================================================
-//  ASL/CodeDom/CodeNamespaceFast.h
+//  ASL/CodeDom/CodeNamespaceOps.h
 //  点分命名空间词法：段校验、按序号提取、段数统计与拼接
 //
 //  为什么需要它
@@ -519,11 +413,11 @@ namespace ASL::CodeDom
 namespace ASL::CodeDom
 {
     /// <summary>点分命名空间校验与分段工具。</summary>
-    class CodeNamespaceFast final
+    class CodeNamespaceOps final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        CodeNamespaceFast() = delete;
+        CodeNamespaceOps() = delete;
 
         /// <summary>判断段是否为合法标识符（字母或下划线开头）。</summary>
         /// <param name="segment">段视图。</param>
@@ -638,9 +532,9 @@ namespace ASL::CodeDom
     };
 }  // namespace ASL::CodeDom
 
-// ---- 合并自 CodeDom/CodeRegionFast.h ----
+// ---- 合并自 CodeDom/CodeRegion.h ----
 // ============================================================================
-//  ASL/CodeDom/CodeRegionFast.h
+//  ASL/CodeDom/CodeRegion.h
 //  #region/#endregion 指令扫描：嵌套深度、失配行与区域计数
 //
 //  为什么需要它
@@ -656,11 +550,11 @@ namespace ASL::CodeDom
 namespace ASL::CodeDom
 {
     /// <summary>#region/#endregion 指令扫描工具。</summary>
-    class CodeRegionFast final
+    class CodeRegion final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        CodeRegionFast() = delete;
+        CodeRegion() = delete;
 
         /// <summary>识别单行是否为 #region 或 #endregion 指令。</summary>
         /// <param name="line">单行文本（不含行尾）。</param>
@@ -804,9 +698,9 @@ namespace ASL::CodeDom
     };
 }  // namespace ASL::CodeDom
 
-// ---- 合并自 CodeDom/CommentStripFast.h ----
+// ---- 合并自 CodeDom/CommentStrip.h ----
 // ============================================================================
-//  ASL/CodeDom/CommentStripFast.h
+//  ASL/CodeDom/CommentStrip.h
 //  C/C++ 注释剥离与计数：识别字符串/字符字面量，保留换行以维持行号
 //
 //  为什么需要它
@@ -823,11 +717,11 @@ namespace ASL::CodeDom
 namespace ASL::CodeDom
 {
     /// <summary>C/C++ 风格注释剥离、检测与计数工具。</summary>
-    class CommentStripFast final
+    class CommentStrip final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        CommentStripFast() = delete;
+        CommentStrip() = delete;
 
         /// <summary>剥离源码中的 // 与 /* */ 注释，保留字符串字面量与换行。</summary>
         /// <param name="source">源码文本。</param>
@@ -973,9 +867,9 @@ namespace ASL::CodeDom
     };
 }  // namespace ASL::CodeDom
 
-// ---- 合并自 CodeDom/DiagnosticFormatFast.h ----
+// ---- 合并自 CodeDom/DiagnosticFormat.h ----
 // ============================================================================
-//  ASL/CodeDom/DiagnosticFormatFast.h
+//  ASL/CodeDom/DiagnosticFormat.h
 //  编译器诊断格式化与前缀解析：统一行列/级别前缀与尾部消息提取
 //
 //  为什么需要它
@@ -991,11 +885,11 @@ namespace ASL::CodeDom
 namespace ASL::CodeDom
 {
     /// <summary>编译器诊断文本格式化与前缀解析工具。</summary>
-    class DiagnosticFormatFast final
+    class DiagnosticFormat final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        DiagnosticFormatFast() = delete;
+        DiagnosticFormat() = delete;
 
         /// <summary>识别 error/warning 级别词。</summary>
         /// <param name="token">级别词。</param>
@@ -1143,9 +1037,9 @@ namespace ASL::CodeDom
     };
 }  // namespace ASL::CodeDom
 
-// ---- 合并自 CodeDom/EmitterBufferFast.h ----
+// ---- 合并自 CodeDom/EmitterBuffer.h ----
 // ============================================================================
-//  ASL/CodeDom/EmitterBufferFast.h
+//  ASL/CodeDom/EmitterBuffer.h
 //  代码生成输出缓冲：定长字符数组直写、缩进与溢出标记
 //
 //  为什么需要它
@@ -1162,11 +1056,11 @@ namespace ASL::CodeDom
 namespace ASL::CodeDom
 {
     /// <summary>绑定外部定长缓冲的代码输出器。</summary>
-    class EmitterBufferFast final
+    class EmitterBuffer final
     {
     public:
         /// <summary>构造未绑定的输出器。</summary>
-        EmitterBufferFast() noexcept = default;
+        EmitterBuffer() noexcept = default;
 
         /// <summary>绑定可写字符数组并重置状态。</summary>
         /// <param name="buffer">目标字符数组。</param>
@@ -1280,9 +1174,9 @@ namespace ASL::CodeDom
     };
 }  // namespace ASL::CodeDom
 
-// ---- 合并自 CodeDom/EscapeIdentifierFast.h ----
+// ---- 合并自 CodeDom/EscapeIdentifier.h ----
 // ============================================================================
-//  ASL/CodeDom/EscapeIdentifierFast.h
+//  ASL/CodeDom/EscapeIdentifier.h
 //  多语言标识符转义：C# 关键字 @ 前缀、SQL 方括号、反引号配对与还原
 //
 //  为什么需要它
@@ -1299,11 +1193,11 @@ namespace ASL::CodeDom
 namespace ASL::CodeDom
 {
     /// <summary>多语言代码标识符转义与还原工具。</summary>
-    class EscapeIdentifierFast final
+    class EscapeIdentifier final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        EscapeIdentifierFast() = delete;
+        EscapeIdentifier() = delete;
 
         /// <summary>判断标识符是否为常见 C# 保留关键字。</summary>
         /// <param name="name">标识符。</param>
@@ -1446,9 +1340,9 @@ namespace ASL::CodeDom
     };
 }  // namespace ASL::CodeDom
 
-// ---- 合并自 CodeDom/ExpressionDepthFast.h ----
+// ---- 合并自 CodeDom/ExpressionDepth.h ----
 // ============================================================================
-//  ASL/CodeDom/ExpressionDepthFast.h
+//  ASL/CodeDom/ExpressionDepth.h
 //  表达式括号平衡与深度扫描：跳过字符串/字符字面量，返回失配位置
 //
 //  为什么需要它
@@ -1465,11 +1359,11 @@ namespace ASL::CodeDom
 namespace ASL::CodeDom
 {
     /// <summary>表达式括号平衡、深度与配对定位工具。</summary>
-    class ExpressionDepthFast final
+    class ExpressionDepth final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        ExpressionDepthFast() = delete;
+        ExpressionDepth() = delete;
 
         /// <summary>扫描括号最大深度并检查配对。</summary>
         /// <param name="text">表达式文本。</param>
@@ -1630,9 +1524,9 @@ namespace ASL::CodeDom
     };
 }  // namespace ASL::CodeDom
 
-// ---- 合并自 CodeDom/GeneratedFileMapFast.h ----
+// ---- 合并自 CodeDom/GeneratedFileMap.h ----
 // ============================================================================
-//  ASL/CodeDom/GeneratedFileMapFast.h
+//  ASL/CodeDom/GeneratedFileMap.h
 //  增量代码生成文件指纹表：有序路径二分查找、插入与变更统计
 //
 //  为什么需要它
@@ -1658,11 +1552,11 @@ namespace ASL::CodeDom
     };
 
     /// <summary>有序生成文件指纹表查询与更新工具。</summary>
-    class GeneratedFileMapFast final
+    class GeneratedFileMap final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        GeneratedFileMapFast() = delete;
+        GeneratedFileMap() = delete;
 
         /// <summary>比较两个路径的无符号字节序。</summary>
         /// <param name="left">左路径。</param>
@@ -1791,9 +1685,9 @@ namespace ASL::CodeDom
     };
 }  // namespace ASL::CodeDom
 
-// ---- 合并自 CodeDom/IncludeGuardFast.h ----
+// ---- 合并自 CodeDom/IncludeGuard.h ----
 // ============================================================================
-//  ASL/CodeDom/IncludeGuardFast.h
+//  ASL/CodeDom/IncludeGuard.h
 //  头文件保护宏生成与识别：#ifndef/#define 配对检测
 // ============================================================================
 
@@ -1803,11 +1697,11 @@ namespace ASL::CodeDom
 namespace ASL::CodeDom
 {
     /// <summary>include guard 生成与识别工具。</summary>
-    class IncludeGuardFast final
+    class IncludeGuard final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        IncludeGuardFast() = delete;
+        IncludeGuard() = delete;
 
         /// <summary>按路径生成保护宏名（大写、非字母数字折成单下划线并追加 _H）。</summary>
         /// <param name="path">文件路径（/ 或 \ 均可）。</param>
@@ -2002,9 +1896,9 @@ namespace ASL::CodeDom
     };
 }  // namespace ASL::CodeDom
 
-// ---- 合并自 CodeDom/IndentStackFast.h ----
+// ---- 合并自 CodeDom/IndentStack.h ----
 // ============================================================================
-//  ASL/CodeDom/IndentStackFast.h
+//  ASL/CodeDom/IndentStack.h
 //  生成代码缩进作用域栈：外部数组存每层增量，O(1) 层级与总缩进查询
 //
 //  为什么需要它
@@ -2019,11 +1913,11 @@ namespace ASL::CodeDom
 namespace ASL::CodeDom
 {
     /// <summary>绑定外部数组的缩进作用域栈。</summary>
-    class IndentStackFast final
+    class IndentStack final
     {
     public:
         /// <summary>构造未绑定的缩进栈。</summary>
-        IndentStackFast() noexcept = default;
+        IndentStack() noexcept = default;
 
         /// <summary>绑定作用域数组并清空栈。</summary>
         /// <param name="steps">每层缩进增量数组。</param>
@@ -2098,9 +1992,9 @@ namespace ASL::CodeDom
     };
 }  // namespace ASL::CodeDom
 
-// ---- 合并自 CodeDom/IndentWriterFast.h ----
+// ---- 合并自 CodeDom/IndentWriter.h ----
 // ============================================================================
-//  ASL/CodeDom/IndentWriterFast.h
+//  ASL/CodeDom/IndentWriter.h
 //  缩进感知代码写出器：层级栈 + 预计算缩进前缀 + 预留缓冲
 //
 //  为什么需要它
@@ -2117,12 +2011,12 @@ namespace ASL::CodeDom
 namespace ASL::CodeDom
 {
     /// <summary>带缩进层级的文本构建器。</summary>
-    class IndentWriterFast final
+    class IndentWriter final
     {
     public:
         /// <summary>构造写入器并设置每级缩进单元。</summary>
         /// <param name="indentUnit">每级缩进内容，默认 4 个空格。</param>
-        explicit IndentWriterFast(StringView indentUnit = StringView("    "))
+        explicit IndentWriter(StringView indentUnit = StringView("    "))
             : unit_(indentUnit)
         {
             output_.Reserve(256);
@@ -2197,9 +2091,9 @@ namespace ASL::CodeDom
     };
 }  // namespace ASL::CodeDom
 
-// ---- 合并自 CodeDom/KeywordFast.h ----
+// ---- 合并自 CodeDom/Keyword.h ----
 // ============================================================================
-//  ASL/CodeDom/KeywordFast.h
+//  ASL/CodeDom/Keyword.h
 //  C / C++ 保留字识别：C11 关键字、C++20 关键字与已移除候选词
 // ============================================================================
 
@@ -2209,11 +2103,11 @@ namespace ASL::CodeDom
 namespace ASL::CodeDom
 {
     /// <summary>C 与 C++ 关键字识别工具。</summary>
-    class KeywordFast final
+    class Keyword final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        KeywordFast() = delete;
+        Keyword() = delete;
 
         /// <summary>判断是否为 C11 关键字。</summary>
         /// <param name="word">候选标识符。</param>
@@ -2308,9 +2202,9 @@ namespace ASL::CodeDom
     };
 }  // namespace ASL::CodeDom
 
-// ---- 合并自 CodeDom/SourceLineTableFast.h ----
+// ---- 合并自 CodeDom/SourceLineTable.h ----
 // ============================================================================
-//  ASL/CodeDom/SourceLineTableFast.h
+//  ASL/CodeDom/SourceLineTable.h
 //  源码行起始偏移表：单遍建表 + 二分行列定位 + 行长度计算
 //
 //  为什么需要它
@@ -2327,11 +2221,11 @@ namespace ASL::CodeDom
 namespace ASL::CodeDom
 {
     /// <summary>源码行起始表构建与偏移定位工具。</summary>
-    class SourceLineTableFast final
+    class SourceLineTable final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        SourceLineTableFast() = delete;
+        SourceLineTable() = delete;
 
         /// <summary>统计源码行数（以 \n 分段）。</summary>
         /// <param name="source">源码文本。</param>
@@ -2425,9 +2319,9 @@ namespace ASL::CodeDom
     };
 }  // namespace ASL::CodeDom
 
-// ---- 合并自 CodeDom/TypeRefFormatFast.h ----
+// ---- 合并自 CodeDom/TypeRefFormat.h ----
 // ============================================================================
-//  ASL/CodeDom/TypeRefFormatFast.h
+//  ASL/CodeDom/TypeRefFormat.h
 //  泛型类型名格式与反引号元数据解析：零分配拼接与顶层逗号计数
 //
 //  为什么需要它
@@ -2444,11 +2338,11 @@ namespace ASL::CodeDom
 namespace ASL::CodeDom
 {
     /// <summary>泛型类型名拆解与格式化工具。</summary>
-    class TypeRefFormatFast final
+    class TypeRefFormat final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        TypeRefFormatFast() = delete;
+        TypeRefFormat() = delete;
 
         /// <summary>拆解 CLR 风格反引号元数（如 List`1 → List、1）。</summary>
         /// <param name="name">类型名。</param>

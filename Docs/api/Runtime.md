@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 52 |
-| 类型 / 别名 | 124 |
-| 方法 / 函数 | 766 |
+| 头文件 | 53 |
+| 类型 / 别名 | 126 |
+| 方法 / 函数 | 773 |
 | 字段 | 18 |
 | 枚举值 | 52 |
-| 符号总数 | 960 |
-| 已文档化 | 960 |
+| 符号总数 | 969 |
+| 已文档化 | 969 |
 
 ## 头文件
 
@@ -28,6 +28,7 @@
 - `ASL/Runtime/Console.h`
 - `ASL/Runtime/Convert.h`
 - `ASL/Runtime/CpuTimeFormat.h`
+- `ASL/Runtime/DurationFormatLite.h`
 - `ASL/Runtime/DurationParseLite.h`
 - `ASL/Runtime/Environment.h`
 - `ASL/Runtime/Exceptions.h`
@@ -35,7 +36,6 @@
 - `ASL/Runtime/GarbageCollector.h`
 - `ASL/Runtime/Guid.h`
 - `ASL/Runtime/HexTimestamp.h`
-- `ASL/Runtime/IdHashFast.h`
 - `ASL/Runtime/InteropServices.h`
 - `ASL/Runtime/Lazy.h`
 - `ASL/Runtime/LeapYearCheck.h`
@@ -63,6 +63,7 @@
 - `ASL/Runtime/TokenBucket.h`
 - `ASL/Runtime/VersionCompareLite.h`
 - `ASL/Runtime/VersionKernels.h`
+- `ASL/Runtime/VersionRange.h`
 - `ASL/Runtime/WeakReference.h`
 - `ASL/Runtime/Loader/AssemblyLoadContext.h`
 - `ASL/Runtime/Serialization/Serialization.h`
@@ -2324,6 +2325,56 @@ static UInt64 ToMilliseconds(UInt64 ticks, UInt64 frequency) noexcept
 - 参数 `ticks`：tick 数。
 - 参数 `frequency`：每秒 tick 数。
 - 返回：毫秒数。
+## ASL/Runtime/DurationFormatLite.h
+
+#### `DurationFormatLite`（类型）
+
+```cpp
+class DurationFormatLite final {
+```
+
+紧凑时长解析与格式化工具。
+
+#### `DurationFormatLite::DurationFormatLite`（方法）
+
+```cpp
+DurationFormatLite()
+```
+
+静态类，禁止实例化。
+
+#### `DurationFormatLite::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, UInt64& seconds)
+```
+
+解析 1h2m3s 形式时长。
+
+- 参数 `text`：输入文本。
+- 参数 `seconds`：输出秒数。
+- 返回：合法返回 true。
+#### `DurationFormatLite::Format`（方法）
+
+```cpp
+static SizeType Format(UInt64 seconds, String& output)
+```
+
+格式化为 h/m/s 紧凑文本。
+
+- 参数 `seconds`：秒数。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `DurationFormatLite::RoundToMinutes`（方法）
+
+```cpp
+static UInt64 RoundToMinutes(UInt64 seconds) noexcept
+```
+
+四舍五入到分钟。
+
+- 参数 `seconds`：秒数。
+- 返回：分钟数。
 ## ASL/Runtime/DurationParseLite.h
 
 #### `DurationParseLite`（类型）
@@ -4224,68 +4275,6 @@ static SizeType Format(UInt64 epochSeconds, String& output)
 - 参数 `epochSeconds`：纪元秒数。
 - 参数 `output`：输出字符串（先清空）。
 - 返回：输出字节数，固定为 16。
-## ASL/Runtime/IdHashFast.h
-
-#### `IdHashFast`（类型）
-
-```cpp
-class IdHashFast final {
-```
-
-顺序 ID 的打散与桶分配。
-
-- 说明：自增 ID 的低位规律性强，直接取模会严重偏斜； 先做一次乘法混合再取模，可让连续 ID 均匀落到各个桶。
-#### `IdHashFast::IdHashFast`（方法）
-
-```cpp
-IdHashFast()
-```
-
-静态类，禁止实例化。
-
-#### `IdHashFast::Hash`（方法）
-
-```cpp
-static UInt64 Hash(UInt64 id) noexcept
-```
-
-混合单个 ID。
-
-- 参数 `id`：输入 ID。
-- 返回：混合后的值。
-#### `IdHashFast::Bucket`（方法）
-
-```cpp
-static SizeType Bucket(UInt64 id, SizeType bucketCount) noexcept
-```
-
-映射到桶下标。
-
-- 参数 `id`：输入 ID。
-- 参数 `bucketCount`：桶数。
-- 返回：桶下标；桶数为 0 返回 0。
-#### `IdHashFast::Sequence`（方法）
-
-```cpp
-static SizeType Sequence(UInt64 seed, SizeType count, UInt64* output) noexcept
-```
-
-生成连续的伪随机序列（同一种子可复现）。
-
-- 参数 `seed`：种子。
-- 参数 `count`：个数。
-- 参数 `output`：输出数组。
-- 返回：写入个数。
-#### `IdHashFast::Fold`（方法）
-
-```cpp
-static UInt32 Fold(UInt64 id) noexcept
-```
-
-把 64 位 ID 折成 32 位（保持低位分布）。
-
-- 参数 `id`：输入 ID。
-- 返回：32 位值。
 ## ASL/Runtime/InteropServices.h
 
 #### `NativeMemory`（类型）
@@ -6058,23 +6047,23 @@ static UInt32 JitteredBackoff(UInt32 attempt, UInt32 base, UInt32 cap, UInt32 sa
 - 返回：等待毫秒数。
 ## ASL/Runtime/Runtime.h
 
-#### `DottedVersionFast`（类型）
+#### `DottedVersion`（类型）
 
 ```cpp
-class DottedVersionFast final {
+class DottedVersion final {
 ```
 
 点分数字版本（如 1.2.10）的解析与比较。
 
-#### `DottedVersionFast::DottedVersionFast`（方法）
+#### `DottedVersion::DottedVersion`（方法）
 
 ```cpp
-DottedVersionFast()
+DottedVersion()
 ```
 
 静态类，禁止实例化。
 
-#### `DottedVersionFast::Parse`（方法）
+#### `DottedVersion::Parse`（方法）
 
 ```cpp
 static bool Parse(StringView text, Collections::List<UInt32>& parts)
@@ -6085,7 +6074,7 @@ static bool Parse(StringView text, Collections::List<UInt32>& parts)
 - 参数 `text`：版本文本，每段为非空十进制数字。
 - 参数 `parts`：输出段列表（先清空）。
 - 返回：格式合法且每段不超过 UInt32 最大值返回 true。
-#### `DottedVersionFast::TryCompare`（方法）
+#### `DottedVersion::TryCompare`（方法）
 
 ```cpp
 static bool TryCompare(StringView left, StringView right, int& result)
@@ -6097,7 +6086,7 @@ static bool TryCompare(StringView left, StringView right, int& result)
 - 参数 `right`：右版本文本。
 - 参数 `result`：输出：-1/0/1 表示小于/等于/大于。
 - 返回：两侧均合法返回 true；否则 result 置 0 并返回 false。
-#### `DottedVersionFast::Compare`（方法）
+#### `DottedVersion::Compare`（方法）
 
 ```cpp
 static int Compare(StringView left, StringView right)
@@ -6108,23 +6097,23 @@ static int Compare(StringView left, StringView right)
 - 参数 `left`：左版本文本。
 - 参数 `right`：右版本文本。
 - 返回：-1/0/1；非法输入返回 0。
-#### `GuidTextFast`（类型）
+#### `GuidText`（类型）
 
 ```cpp
-class GuidTextFast final {
+class GuidText final {
 ```
 
 16 字节 GUID 与文本互转工具。
 
-#### `GuidTextFast::GuidTextFast`（方法）
+#### `GuidText::GuidText`（方法）
 
 ```cpp
-GuidTextFast()
+GuidText()
 ```
 
 静态类，禁止实例化。
 
-#### `GuidTextFast::Parse`（方法）
+#### `GuidText::Parse`（方法）
 
 ```cpp
 static bool Parse(StringView text, UInt8* output) noexcept
@@ -6135,7 +6124,7 @@ static bool Parse(StringView text, UInt8* output) noexcept
 - 参数 `text`：32 位十六进制文本，可带标准连字符与首尾花括号。
 - 参数 `output`：长度至少 16 的字节数组，失败不修改。
 - 返回：合法返回 true；长度、连字符或十六进制非法返回 false。
-#### `GuidTextFast::IsValid`（方法）
+#### `GuidText::IsValid`（方法）
 
 ```cpp
 static bool IsValid(StringView text) noexcept
@@ -6145,7 +6134,7 @@ static bool IsValid(StringView text) noexcept
 
 - 参数 `text`：GUID 文本。
 - 返回：合法返回 true。
-#### `GuidTextFast::Format`（方法）
+#### `GuidText::Format`（方法）
 
 ```cpp
 static SizeType Format(const UInt8* bytes, bool uppercase, bool withHyphens, String& output)
@@ -6158,23 +6147,23 @@ static SizeType Format(const UInt8* bytes, bool uppercase, bool withHyphens, Str
 - 参数 `withHyphens`：是否按 8-4-4-4-12 插入连字符。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：输出字节数（36 或 32）；空指针返回 0。
-#### `IdDecodeFast`（类型）
+#### `IdDecode`（类型）
 
 ```cpp
-class IdDecodeFast final {
+class IdDecode final {
 ```
 
 Snowflake 风格 63 位 ID 的打包与拆解工具。
 
-#### `IdDecodeFast::IdDecodeFast`（方法）
+#### `IdDecode::IdDecode`（方法）
 
 ```cpp
-IdDecodeFast()
+IdDecode()
 ```
 
 静态类，禁止实例化。
 
-#### `IdDecodeFast::Pack`（方法）
+#### `IdDecode::Pack`（方法）
 
 ```cpp
 static bool Pack(UInt64 timestamp, UInt32 worker, UInt32 sequence, UInt64& id) noexcept
@@ -6187,7 +6176,7 @@ static bool Pack(UInt64 timestamp, UInt32 worker, UInt32 sequence, UInt64& id) n
 - 参数 `sequence`：同毫秒序号（12 位）。
 - 参数 `id`：成功时写入 63 位 ID。
 - 返回：字段均不越界返回 true；否则返回 false 且不改输出。
-#### `IdDecodeFast::Decode`（方法）
+#### `IdDecode::Decode`（方法）
 
 ```cpp
 static void Decode(UInt64 id, UInt64& timestamp, UInt32& worker, UInt32& sequence) noexcept
@@ -6199,7 +6188,7 @@ static void Decode(UInt64 id, UInt64& timestamp, UInt32& worker, UInt32& sequenc
 - 参数 `timestamp`：成功时写入时间戳。
 - 参数 `worker`：成功时写入工作节点号。
 - 参数 `sequence`：成功时写入序号。
-#### `IdDecodeFast::Timestamp`（方法）
+#### `IdDecode::Timestamp`（方法）
 
 ```cpp
 static UInt64 Timestamp(UInt64 id) noexcept
@@ -6209,7 +6198,7 @@ static UInt64 Timestamp(UInt64 id) noexcept
 
 - 参数 `id`：63 位 ID。
 - 返回：41 位时间戳。
-#### `IdDecodeFast::WithSequence`（方法）
+#### `IdDecode::WithSequence`（方法）
 
 ```cpp
 static bool WithSequence(UInt64 id, UInt32 sequence, UInt64& result) noexcept
@@ -6221,7 +6210,7 @@ static bool WithSequence(UInt64 id, UInt32 sequence, UInt64& result) noexcept
 - 参数 `sequence`：新序号（12 位）。
 - 参数 `result`：成功时写入新 ID。
 - 返回：序号合法返回 true。
-#### `IdDecodeFast::IsValid`（方法）
+#### `IdDecode::IsValid`（方法）
 
 ```cpp
 static bool IsValid(UInt64 id) noexcept
@@ -6231,23 +6220,23 @@ static bool IsValid(UInt64 id) noexcept
 
 - 参数 `id`：待检查 ID。
 - 返回：时间戳非零且最高位为 0 返回 true。
-#### `LockFreeRingFast`（类型）
+#### `LockFreeRing`（类型）
 
 ```cpp
-class LockFreeRingFast final {
+class LockFreeRing final {
 ```
 
 单生产者单消费者 UInt64 无锁环形队列。
 
-#### `LockFreeRingFast::LockFreeRingFast`（方法）
+#### `LockFreeRing::LockFreeRing`（方法）
 
 ```cpp
-LockFreeRingFast() noexcept
+LockFreeRing() noexcept
 ```
 
 构造未绑定的空队列。
 
-#### `LockFreeRingFast::Bind`（方法）
+#### `LockFreeRing::Bind`（方法）
 
 ```cpp
 bool Bind(UInt64* storage, SizeType capacity) noexcept
@@ -6258,7 +6247,7 @@ bool Bind(UInt64* storage, SizeType capacity) noexcept
 - 参数 `storage`：UInt64 数组。
 - 参数 `capacity`：容量，必须大于 0。
 - 返回：参数合法返回 true。
-#### `LockFreeRingFast::Size`（方法）
+#### `LockFreeRing::Size`（方法）
 
 ```cpp
 SizeType Size() const noexcept
@@ -6267,7 +6256,7 @@ SizeType Size() const noexcept
 当前已入队但未出队的数量（并发下为近似值）。
 
 - 返回：约为 tail-head 的元素数。
-#### `LockFreeRingFast::Capacity`（方法）
+#### `LockFreeRing::Capacity`（方法）
 
 ```cpp
 SizeType Capacity() const noexcept
@@ -6276,7 +6265,7 @@ SizeType Capacity() const noexcept
 队列容量。
 
 - 返回：绑定容量；未绑定为 0。
-#### `LockFreeRingFast::IsEmpty`（方法）
+#### `LockFreeRing::IsEmpty`（方法）
 
 ```cpp
 bool IsEmpty() const noexcept
@@ -6285,7 +6274,7 @@ bool IsEmpty() const noexcept
 只读快照判断是否为空（并发下为近似值）。
 
 - 返回：快照为空返回 true。
-#### `LockFreeRingFast::IsFull`（方法）
+#### `LockFreeRing::IsFull`（方法）
 
 ```cpp
 bool IsFull() const noexcept
@@ -6294,7 +6283,7 @@ bool IsFull() const noexcept
 只读快照判断是否已满（并发下为近似值）。
 
 - 返回：快照已满或未绑定返回 true。
-#### `LockFreeRingFast::TryPush`（方法）
+#### `LockFreeRing::TryPush`（方法）
 
 ```cpp
 bool TryPush(UInt64 value) noexcept
@@ -6304,7 +6293,7 @@ bool TryPush(UInt64 value) noexcept
 
 - 参数 `value`：待入队值。
 - 返回：未满返回 true；已满或未绑定返回 false。
-#### `LockFreeRingFast::TryPop`（方法）
+#### `LockFreeRing::TryPop`（方法）
 
 ```cpp
 bool TryPop(UInt64& value) noexcept
@@ -6314,7 +6303,7 @@ bool TryPop(UInt64& value) noexcept
 
 - 参数 `value`：成功时写入出队值。
 - 返回：非空返回 true；空队列或未绑定返回 false。
-#### `LockFreeRingFast::Reset`（方法）
+#### `LockFreeRing::Reset`（方法）
 
 ```cpp
 void Reset() noexcept
@@ -6322,6 +6311,66 @@ void Reset() noexcept
 
 无并发访问时重置游标。
 
+#### `IdHash`（类型）
+
+```cpp
+class IdHash final {
+```
+
+顺序 ID 的打散与桶分配。
+
+- 说明：自增 ID 的低位规律性强，直接取模会严重偏斜； 先做一次乘法混合再取模，可让连续 ID 均匀落到各个桶。
+#### `IdHash::IdHash`（方法）
+
+```cpp
+IdHash()
+```
+
+静态类，禁止实例化。
+
+#### `IdHash::Hash`（方法）
+
+```cpp
+static UInt64 Hash(UInt64 id) noexcept
+```
+
+混合单个 ID。
+
+- 参数 `id`：输入 ID。
+- 返回：混合后的值。
+#### `IdHash::Bucket`（方法）
+
+```cpp
+static SizeType Bucket(UInt64 id, SizeType bucketCount) noexcept
+```
+
+映射到桶下标。
+
+- 参数 `id`：输入 ID。
+- 参数 `bucketCount`：桶数。
+- 返回：桶下标；桶数为 0 返回 0。
+#### `IdHash::Sequence`（方法）
+
+```cpp
+static SizeType Sequence(UInt64 seed, SizeType count, UInt64* output) noexcept
+```
+
+生成连续的伪随机序列（同一种子可复现）。
+
+- 参数 `seed`：种子。
+- 参数 `count`：个数。
+- 参数 `output`：输出数组。
+- 返回：写入个数。
+#### `IdHash::Fold`（方法）
+
+```cpp
+static UInt32 Fold(UInt64 id) noexcept
+```
+
+把 64 位 ID 折成 32 位（保持低位分布）。
+
+- 参数 `id`：输入 ID。
+- 返回：32 位值。
 ## ASL/Runtime/RuntimeInformation.h
 
 #### `Architecture`（类型）
@@ -8207,6 +8256,48 @@ static bool IsStable(StringView version) noexcept
 
 - 参数 `version`：版本文本。
 - 返回：稳定格式返回 true。
+## ASL/Runtime/VersionRange.h
+
+#### `VersionRange`（类型）
+
+```cpp
+class VersionRange final {
+```
+
+语义化版本范围匹配工具。
+
+#### `VersionRange::VersionRange`（方法）
+
+```cpp
+VersionRange()
+```
+
+静态类，禁止实例化。
+
+#### `VersionRange::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, UInt32& major, UInt32& minor, UInt32& patch)
+```
+
+解析点分三段数字（major.minor.patch）。
+
+- 参数 `text`：输入文本。
+- 参数 `major`：输出主版本。
+- 参数 `minor`：输出次版本。
+- 参数 `patch`：输出修订号。
+- 返回：合法返回 true。
+#### `VersionRange::MatchesCaret`（方法）
+
+```cpp
+static bool MatchesCaret(StringView version, StringView range) noexcept
+```
+
+判断 version 是否满足 ^range（同主版本且不低于）。
+
+- 参数 `version`：版本。
+- 参数 `range`：范围起点。
+- 返回：满足返回 true。
 ## ASL/Runtime/WeakReference.h
 
 #### `WeakReference`（类型）

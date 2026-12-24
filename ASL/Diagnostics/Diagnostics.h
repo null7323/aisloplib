@@ -45,9 +45,9 @@
 #include "EventLog.h"
 #endif
 
-// ---- 合并自 Diagnostics/EmaMeterFast.h ----
+// ---- 合并自 Diagnostics/EmaMeter.h ----
 // ============================================================================
-//  ASL/Diagnostics/EmaMeterFast.h
+//  ASL/Diagnostics/EmaMeter.h
 //  指数滑动平均（EWMA）计量器：首样本对齐、固定增量公式与参数钳制
 // ============================================================================
 
@@ -56,12 +56,12 @@
 namespace ASL::Diagnostics
 {
     /// <summary>指数滑动平均计量器（非线程安全，适合单线程统计热点）。</summary>
-    class EmaMeterFast final
+    class EmaMeter final
     {
     public:
         /// <summary>用平滑系数构造计量器。</summary>
         /// <param name="alpha">平滑系数（0..1，越大约束越弱；越界被钳制）。</param>
-        explicit EmaMeterFast(Float64 alpha = 0.2) noexcept
+        explicit EmaMeter(Float64 alpha = 0.2) noexcept
             : alpha_(ClampAlpha(alpha))
         {
         }
@@ -140,9 +140,9 @@ namespace ASL::Diagnostics
     };
 }  // namespace ASL::Diagnostics
 
-// ---- 合并自 Diagnostics/ThroughputStatsFast.h ----
+// ---- 合并自 Diagnostics/ThroughputStats.h ----
 // ============================================================================
-//  ASL/Diagnostics/ThroughputStatsFast.h
+//  ASL/Diagnostics/ThroughputStats.h
 //  滑动窗口吞吐统计：外部环形样本、总和数据与极值/均值查询
 //
 //  为什么需要它
@@ -157,11 +157,11 @@ namespace ASL::Diagnostics
 namespace ASL::Diagnostics
 {
     /// <summary>绑定外部数组的滑动窗口数值统计器。</summary>
-    class ThroughputStatsFast final
+    class ThroughputStats final
     {
     public:
         /// <summary>构造未绑定的空统计器。</summary>
-        ThroughputStatsFast() noexcept = default;
+        ThroughputStats() noexcept = default;
 
         /// <summary>绑定样本数组并清空统计。</summary>
         /// <param name="samples">UInt64 样本数组。</param>
@@ -267,3 +267,129 @@ namespace ASL::Diagnostics
         UInt64 sum_ = 0;
     };
 }  // namespace ASL::Diagnostics
+
+// ---- 合并自 Diagnostics/EwmaFast.h（已移除 Fast 后缀）----
+namespace ASL::Diagnostics
+{
+    /// <summary>指数加权移动平均（单状态更新，无分配）。</summary>
+    /// <remarks>
+    /// 更新式 y += alpha * (x - y) 在 alpha 较小时数值稳定，
+    /// 且只需一次乘加；另给出由"半衰期样本数"换算 alpha 的辅助函数。
+    /// </remarks>
+    class Ewma final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        Ewma() = delete;
+        /// <summary>更新一次。</summary>
+        /// <param name="state">当前平均值（就地更新）。</param>
+        /// <param name="sample">新样本。</param>
+        /// <param name="alpha">平滑系数 (0,1]。</param>
+        /// <returns>更新后的平均值。</returns>
+        static double Update(double& state, double sample, double alpha) noexcept
+        {
+            state += alpha * (sample - state);
+            return state;
+        }
+        /// <summary>批量更新。</summary>
+        /// <param name="state">当前平均值。</param>
+        /// <param name="samples">样本数组。</param>
+        /// <param name="count">样本数。</param>
+        /// <param name="alpha">平滑系数。</param>
+        /// <returns>更新后的平均值。</returns>
+        static double UpdateAll(double& state, const double* samples, SizeType count,
+                                double alpha) noexcept
+        {
+            if (samples == nullptr) { return state; }
+            for (SizeType i = 0; i < count; ++i) { Update(state, samples[i], alpha); }
+            return state;
+        }
+        /// <summary>按等效窗口长度换算 alpha。</summary>
+        /// <param name="span">等效窗口样本数。</param>
+        /// <returns>alpha = 2/(span+1)；非法输入返回 1。</returns>
+        [[nodiscard]] static double AlphaForSpan(double span) noexcept
+        {
+            if (!(span > 0.0)) { return 1.0; }
+            return 2.0 / (span + 1.0);
+        }
+        /// <summary>预热：直接用前 n 个样本的算术平均作为初值。</summary>
+        /// <param name="samples">样本数组。</param>
+        /// <param name="count">样本数。</param>
+        /// <returns>初值；空数组返回 0。</returns>
+        [[nodiscard]] static double Seed(const double* samples, SizeType count) noexcept
+        {
+            if (samples == nullptr || count == 0) { return 0.0; }
+            double sum = 0.0;
+            for (SizeType i = 0; i < count; ++i) { sum += samples[i]; }
+            return sum / static_cast<double>(count);
+        }
+    };
+}
+
+// ---- 合并自 Diagnostics/SampleDownFast.h（已移除 Fast 后缀）----
+namespace ASL::Diagnostics
+{
+    /// <summary>等间隔抽样（保留首尾）。</summary>
+    /// <remarks>
+    /// 指标序列降采样时最关心趋势与端点；这里用定点步长
+    /// （累加而不是每步乘法）选出近似等距的下标，并保证最后一个样本入选。
+    /// </remarks>
+    class SampleDown final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        SampleDown() = delete;
+        /// <summary>抽样到输出数组。</summary>
+        /// <param name="values">输入序列。</param>
+        /// <param name="count">元素个数。</param>
+        /// <param name="output">输出数组。</param>
+        /// <param name="capacity">输出容量。</param>
+        /// <returns>写入的样本数。</returns>
+        static SizeType Sample(const Int32* values, SizeType count, Int32* output,
+                               SizeType capacity) noexcept
+        {
+            if (values == nullptr || output == nullptr || count == 0 || capacity == 0) { return 0; }
+            if (count <= capacity)
+            {
+                for (SizeType i = 0; i < count; ++i) { output[i] = values[i]; }
+                return count;
+            }
+            SizeType written = 0;
+            SizeType index = 0;
+            for (SizeType i = 0; i < capacity; ++i)
+            {
+                output[written++] = values[index];
+                index += count / capacity;
+                if (index >= count) { index = count - 1; }
+            }
+            output[capacity - 1] = values[count - 1];
+            return written;
+        }
+        /// <summary>取指定比例的抽样下标。</summary>
+        /// <param name="count">元素个数。</param>
+        /// <param name="sampleCount">希望样本数。</param>
+        /// <param name="index">第 index 个样本的原始下标。</param>
+        /// <returns>调整后的样本数。</returns>
+        [[nodiscard]] static SizeType SourceIndex(SizeType count, SizeType sampleCount,
+                                                  SizeType index) noexcept
+        {
+            if (count == 0 || sampleCount == 0) { return 0; }
+            if (sampleCount >= count) { return index < count ? index : count - 1; }
+            const SizeType step = count / sampleCount;
+            SizeType source = index * step;
+            if (source >= count) { source = count - 1; }
+            return source;
+        }
+        /// <summary>计算平均值（抽样后比较趋势时使用）。</summary>
+        /// <param name="values">序列。</param>
+        /// <param name="count">元素个数。</param>
+        /// <returns>平均值；空序列返回 0。</returns>
+        [[nodiscard]] static double Mean(const Int32* values, SizeType count) noexcept
+        {
+            if (values == nullptr || count == 0) { return 0.0; }
+            double sum = 0.0;
+            for (SizeType i = 0; i < count; ++i) { sum += static_cast<double>(values[i]); }
+            return sum / static_cast<double>(count);
+        }
+    };
+}

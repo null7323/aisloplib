@@ -5,9 +5,9 @@
 //  Dynamic 模块汇总头（已合并原 *Fast.h 工具类）
 // ============================================================================
 
-// ---- 合并自 Dynamic/DynamicPathFast.h ----
+// ---- 合并自 Dynamic/DynamicPath.h ----
 // ============================================================================
-//  ASL/Dynamic/DynamicPathFast.h
+//  ASL/Dynamic/DynamicPath.h
 //  预编译动态值路径：一次解析段序列，多次零字符串分配求值
 //
 //  为什么需要它
@@ -26,7 +26,7 @@
 namespace ASL::Dynamic
 {
     /// <summary>动态值路径预编译器与求值器。</summary>
-    class DynamicPathFast final
+    class DynamicPath final
     {
     public:
         /// <summary>路径中的单个段：对象键名或数组下标。</summary>
@@ -52,7 +52,7 @@ namespace ASL::Dynamic
         };
 
         /// <summary>静态类，禁止实例化。</summary>
-        DynamicPathFast() = delete;
+        DynamicPath() = delete;
 
         /// <summary>把路径文本编译为段序列。</summary>
         /// <param name="path">路径文本，支持 "a.b[0].c" 语法；空串表示根值。</param>
@@ -190,9 +190,9 @@ namespace ASL::Dynamic
     };
 }  // namespace ASL::Dynamic
 
-// ---- 合并自 Dynamic/NumericCoerceFast.h ----
+// ---- 合并自 Dynamic/NumericCoerce.h ----
 // ============================================================================
-//  ASL/Dynamic/NumericCoerceFast.h
+//  ASL/Dynamic/NumericCoerce.h
 //  动态数值强制转换：饱和截断、区间钳制与浮点转整数溢出检查
 //
 //  为什么需要它
@@ -208,11 +208,11 @@ namespace ASL::Dynamic
 namespace ASL::Dynamic
 {
     /// <summary>动态数值饱和转换与溢出检测工具。</summary>
-    class NumericCoerceFast final
+    class NumericCoerce final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        NumericCoerceFast() = delete;
+        NumericCoerce() = delete;
 
         /// <summary>把无符号 64 位值饱和转换为有符号 64 位。</summary>
         /// <param name="value">输入值。</param>
@@ -284,9 +284,9 @@ namespace ASL::Dynamic
     };
 }  // namespace ASL::Dynamic
 
-// ---- 合并自 Dynamic/VariantCompareFast.h ----
+// ---- 合并自 Dynamic/VariantCompare.h ----
 // ============================================================================
-//  ASL/Dynamic/VariantCompareFast.h
+//  ASL/Dynamic/VariantCompare.h
 //  动态标量三路比较：整型跨符号安全比较、浮点与字节串字典序
 //
 //  为什么需要它
@@ -303,11 +303,11 @@ namespace ASL::Dynamic
 namespace ASL::Dynamic
 {
     /// <summary>动态标量三路比较工具。</summary>
-    class VariantCompareFast final
+    class VariantCompare final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        VariantCompareFast() = delete;
+        VariantCompare() = delete;
 
         /// <summary>比较两个有符号 64 位整数。</summary>
         /// <param name="left">左值。</param>
@@ -382,9 +382,9 @@ namespace ASL::Dynamic
     };
 }  // namespace ASL::Dynamic
 
-// ---- 合并自 Dynamic/VariantHashFast.h ----
+// ---- 合并自 Dynamic/VariantHash.h ----
 // ============================================================================
-//  ASL/Dynamic/VariantHashFast.h
+//  ASL/Dynamic/VariantHash.h
 //  动态标量哈希混合：按类型标签与位模式稳定混洗，无分配
 //
 //  为什么需要它
@@ -403,11 +403,11 @@ namespace ASL::Dynamic
 namespace ASL::Dynamic
 {
     /// <summary>动态标量值的稳定哈希计算与混合工具。</summary>
-    class VariantHashFast final
+    class VariantHash final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        VariantHashFast() = delete;
+        VariantHash() = delete;
 
         /// <summary>混合两段 32 位值（32 位 finalizer 风格）。</summary>
         /// <param name="seed">累积种子。</param>
@@ -488,9 +488,9 @@ namespace ASL::Dynamic
     };
 }  // namespace ASL::Dynamic
 
-// ---- 合并自 Dynamic/VariantKeyFast.h ----
+// ---- 合并自 Dynamic/VariantKey.h ----
 // ============================================================================
-//  ASL/Dynamic/VariantKeyFast.h
+//  ASL/Dynamic/VariantKey.h
 //  动态对象键表快速路径：哈希+键比较的去重查找、更新与删除
 //
 //  为什么需要它
@@ -507,11 +507,11 @@ namespace ASL::Dynamic
 namespace ASL::Dynamic
 {
     /// <summary>字符串键到 UInt64 值槽的查找与更新工具。</summary>
-    class VariantKeyFast final
+    class VariantKey final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        VariantKeyFast() = delete;
+        VariantKey() = delete;
 
         /// <summary>计算属性键的 32 位 FNV-1a 哈希。</summary>
         /// <param name="key">属性键。</param>
@@ -633,9 +633,9 @@ namespace ASL::Dynamic
     };
 }  // namespace ASL::Dynamic
 
-// ---- 合并自 Dynamic/VariantMergeFast.h ----
+// ---- 合并自 Dynamic/VariantMerge.h ----
 // ============================================================================
-//  ASL/Dynamic/VariantMergeFast.h
+//  ASL/Dynamic/VariantMerge.h
 //  有序键值表集合运算：交集/并集/差集单次归并写出
 //
 //  为什么需要它
@@ -652,11 +652,11 @@ namespace ASL::Dynamic
 namespace ASL::Dynamic
 {
     /// <summary>两张升序键值表的交、并、差归并工具。</summary>
-    class VariantMergeFast final
+    class VariantMerge final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        VariantMergeFast() = delete;
+        VariantMerge() = delete;
 
         /// <summary>比较两个键的字典序。</summary>
         /// <param name="left">左键。</param>

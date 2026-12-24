@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 71 |
-| 类型 / 别名 | 181 |
-| 方法 / 函数 | 746 |
+| 头文件 | 68 |
+| 类型 / 别名 | 179 |
+| 方法 / 函数 | 747 |
 | 字段 | 152 |
 | 枚举值 | 52 |
-| 符号总数 | 1131 |
-| 已文档化 | 1131 |
+| 符号总数 | 1130 |
+| 已文档化 | 1130 |
 
 ## 头文件
 
@@ -20,6 +20,7 @@
 - `ASL/Cryptography/Base32Crockford.h`
 - `ASL/Cryptography/Base32Kernels.h`
 - `ASL/Cryptography/Base45.h`
+- `ASL/Cryptography/Base58CheckLite.h`
 - `ASL/Cryptography/Base64StreamKernels.h`
 - `ASL/Cryptography/Blake2.h`
 - `ASL/Cryptography/Blake3.h`
@@ -27,10 +28,8 @@
 - `ASL/Cryptography/ConstantTime.h`
 - `ASL/Cryptography/Crc.h`
 - `ASL/Cryptography/Crc16.h`
-- `ASL/Cryptography/Crc16CcittFast.h`
 - `ASL/Cryptography/Crc32Combine.h`
 - `ASL/Cryptography/Crc8.h`
-- `ASL/Cryptography/Crc8TableFast.h`
 - `ASL/Cryptography/CryptoStream.h`
 - `ASL/Cryptography/Cryptography.h`
 - `ASL/Cryptography/CtCompareBytes.h`
@@ -44,7 +43,6 @@
 - `ASL/Cryptography/Encoding.h`
 - `ASL/Cryptography/Encoding85.h`
 - `ASL/Cryptography/Fnv1a32.h`
-- `ASL/Cryptography/Fnv1a64Fast.h`
 - `ASL/Cryptography/Hash.h`
 - `ASL/Cryptography/HashMixKernels.h`
 - `ASL/Cryptography/HexNibbleDecode.h`
@@ -78,7 +76,6 @@
 - `ASL/Cryptography/Symmetric.h`
 - `ASL/Cryptography/X509Certificate.h`
 - `ASL/Cryptography/X509Verify.h`
-- `ASL/Cryptography/XorBytesFast.h`
 - `ASL/Cryptography/XorFold32.h`
 - `ASL/Cryptography/XorFoldKernels.h`
 - `ASL/Cryptography/XorMaskApply.h`
@@ -1520,6 +1517,70 @@ static bool Decode(const StringView& text, Collections::List<Byte>& output)
 - 参数 `text`：编码文本。
 - 参数 `output`：输出字节；失败时不修改。
 - 返回：长度非法 / 字符越界时 false。
+## ASL/Cryptography/Base58CheckLite.h
+
+#### `Base58CheckLite`（类型）
+
+```cpp
+class Base58CheckLite final {
+```
+
+Base58 编解码与校验工具。
+
+#### `Base58CheckLite::Base58CheckLite`（方法）
+
+```cpp
+Base58CheckLite()
+```
+
+静态类，禁止实例化。
+
+#### `Base58CheckLite::DigitValue`（方法）
+
+```cpp
+static int DigitValue(char ch) noexcept
+```
+
+Base58 字符值。
+
+- 参数 `ch`：输入字符。
+- 返回：0..57，非法返回 -1。
+#### `Base58CheckLite::Checksum32`（方法）
+
+```cpp
+static UInt32 Checksum32(const UInt8* data, SizeType length) noexcept
+```
+
+FNV-1a 32 位校验和。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：校验和。
+#### `Base58CheckLite::Encode`（方法）
+
+```cpp
+static SizeType Encode(const UInt8* data, SizeType length, String& output)
+```
+
+把字节编码为 Base58 文本。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `Base58CheckLite::Decode`（方法）
+
+```cpp
+static bool Decode(StringView text, UInt8* output, SizeType capacity, SizeType& written)
+```
+
+解码 Base58 文本为字节。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出数组。
+- 参数 `capacity`：容量。
+- 参数 `written`：输出字节数。
+- 返回：合法且容量足够返回 true。
 ## ASL/Cryptography/Base64StreamKernels.h
 
 #### `Base64StreamKernels`（类型）
@@ -2306,75 +2367,47 @@ Crc16()
 #### `Crc16::Compute`（方法）
 
 ```cpp
-static UInt16 Compute(const UInt8* data, SizeType length)
+static UInt16 Compute(const UInt8* data, SizeType length) noexcept
 ```
 
-计算 CRC-16/CCITT-FALSE（多项式 0x1021、初值 0xFFFF）。
+计算 CRC-16 校验值。
 
-- 参数 `data`：输入字节数组。
+- 参数 `data`：输入字节。
 - 参数 `length`：字节数。
 - 返回：16 位校验值。
-## ASL/Cryptography/Crc16CcittFast.h
-
-#### `Crc16CcittFast`（类型）
+#### `Crc16::Table`（方法）
 
 ```cpp
-class Crc16CcittFast final {
+static const UInt16* Table() noexcept
 ```
 
-CRC-16/CCITT-FALSE（多项式 0x1021，初值 0xFFFF）。
+返回 256 项 CRC-16/CCITT 表。
 
-- 说明：用 256 项查表把逐位循环摊到编译期；表在首次调用时按位生成， 之后每次更新只需一次查表与一次异或移位。
-#### `Crc16CcittFast::Crc16CcittFast`（方法）
+- 返回：只读表指针。
+#### `Crc16::Update`（方法）
 
 ```cpp
-Crc16CcittFast()
+static UInt16 Update(UInt16 crc, const UInt8* data, SizeType length) noexcept
 ```
 
-静态类，禁止实例化。
+在已有 CRC 状态上继续累计字节。
 
-#### `Crc16CcittFast::Polynomial`（字段）
+- 参数 `crc`：当前 CRC 状态，新计算使用 0xFFFF。
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：更新后的 CRC 状态。
+#### `Crc16::ComputeWithInit`（方法）
 
 ```cpp
-static constexpr UInt16 Polynomial = 0x1021u
+static UInt16 ComputeWithInit(const UInt8* data, SizeType length, UInt16 initial) noexcept
 ```
 
-多项式。
+使用给定初值计算字节串 CRC。
 
-#### `Crc16CcittFast::Compute`（方法）
-
-```cpp
-static UInt16 Compute(const Byte* data, SizeType count) noexcept
-```
-
-计算 CRC。
-
-- 参数 `data`：数据。
-- 参数 `count`：字节数。
-- 返回：CRC 值。
-#### `Crc16CcittFast::Update`（方法）
-
-```cpp
-static UInt16 Update(UInt16 crc, const Byte* data, SizeType count) noexcept
-```
-
-在已有 CRC 上追加数据。
-
-- 参数 `crc`：当前 CRC。
-- 参数 `data`：数据。
-- 参数 `count`：字节数。
-- 返回：更新后的 CRC。
-#### `Crc16CcittFast::Step`（方法）
-
-```cpp
-static UInt16 Step(UInt16 crc, Byte value) noexcept
-```
-
-单字节更新（供流式调用）。
-
-- 参数 `crc`：当前 CRC。
-- 参数 `value`：字节。
-- 返回：更新后的 CRC。
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `initial`：初始 CRC 状态。
+- 返回：CRC 结果。
 ## ASL/Cryptography/Crc32Combine.h
 
 #### `Crc32Combine`（类型）
@@ -2439,75 +2472,47 @@ Crc8()
 #### `Crc8::Compute`（方法）
 
 ```cpp
-static UInt8 Compute(const UInt8* data, SizeType length)
+static UInt8 Compute(const UInt8* data, SizeType length) noexcept
 ```
 
-计算 CRC-8/SMBus（多项式 0x07、初值 0x00）。
+计算 CRC-8 校验值。
 
-- 参数 `data`：输入字节数组。
+- 参数 `data`：输入字节。
 - 参数 `length`：字节数。
 - 返回：8 位校验值。
-## ASL/Cryptography/Crc8TableFast.h
-
-#### `Crc8TableFast`（类型）
+#### `Crc8::Table`（方法）
 
 ```cpp
-class Crc8TableFast final {
+static const UInt8* Table() noexcept
 ```
 
-CRC-8（poly 0x07，init 0x00）查表实现。
+返回 256 项 CRC-8 表。
 
-- 说明：8 位 CRC 常见于传感器总线与短报文校验；256 项表把逐位循环 压缩成一次查表与一次异或，适合逐字节流式更新。
-#### `Crc8TableFast::Crc8TableFast`（方法）
+- 返回：只读表指针。
+#### `Crc8::Update`（方法）
 
 ```cpp
-Crc8TableFast()
+static UInt8 Update(UInt8 crc, const UInt8* data, SizeType length) noexcept
 ```
 
-静态类，禁止实例化。
+在已有 CRC 状态上继续累计字节。
 
-#### `Crc8TableFast::Polynomial`（字段）
+- 参数 `crc`：当前 CRC 状态，新计算使用 0x00。
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：更新后的 CRC 状态。
+#### `Crc8::ComputeWithInit`（方法）
 
 ```cpp
-static constexpr Byte Polynomial = 0x07u
+static UInt8 ComputeWithInit(const UInt8* data, SizeType length, UInt8 initial) noexcept
 ```
 
-多项式。
+使用给定初值计算字节串 CRC-8。
 
-#### `Crc8TableFast::Compute`（方法）
-
-```cpp
-static Byte Compute(const Byte* data, SizeType count) noexcept
-```
-
-计算 CRC。
-
-- 参数 `data`：数据。
-- 参数 `count`：字节数。
-- 返回：CRC-8 值。
-#### `Crc8TableFast::Update`（方法）
-
-```cpp
-static Byte Update(Byte crc, const Byte* data, SizeType count) noexcept
-```
-
-在已有 CRC 上追加数据。
-
-- 参数 `crc`：当前 CRC。
-- 参数 `data`：数据。
-- 参数 `count`：字节数。
-- 返回：更新后的 CRC。
-#### `Crc8TableFast::Step`（方法）
-
-```cpp
-static Byte Step(Byte crc, Byte value) noexcept
-```
-
-单字节更新。
-
-- 参数 `crc`：当前 CRC。
-- 参数 `value`：字节。
-- 返回：更新后的 CRC。
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `initial`：初始 CRC 状态。
+- 返回：CRC 结果。
 ## ASL/Cryptography/CryptoStream.h
 
 #### `CryptoStreamMode`（类型）
@@ -2675,174 +2680,23 @@ Int64 Seek(Int64 /*offset*/, int /*origin*/) override
 - 返回：操作结果。
 ## ASL/Cryptography/Cryptography.h
 
-#### `Crc16Fast`（类型）
+#### `Crc64Ops`（类型）
 
 ```cpp
-class Crc16Fast final {
-```
-
-CRC-16/CCITT-FALSE 查表计算工具。
-
-#### `Crc16Fast::Crc16Fast`（方法）
-
-```cpp
-Crc16Fast()
-```
-
-静态类，禁止实例化。
-
-#### `Crc16Fast::Table`（方法）
-
-```cpp
-static const UInt16* Table() noexcept
-```
-
-返回 256 项 CRC-16/CCITT 表。
-
-- 返回：只读表指针。
-#### `Crc16Fast::Update`（方法）
-
-```cpp
-static UInt16 Update(UInt16 crc, const UInt8* data, SizeType length) noexcept
-```
-
-在已有 CRC 状态上继续累计字节。
-
-- 参数 `crc`：当前 CRC 状态，新计算使用 0xFFFF。
-- 参数 `data`：输入字节。
-- 参数 `length`：字节数。
-- 返回：更新后的 CRC 状态。
-#### `Crc16Fast::ComputeWithInit`（方法）
-
-```cpp
-static UInt16 ComputeWithInit(const UInt8* data, SizeType length, UInt16 initial) noexcept
-```
-
-使用给定初值计算字节串 CRC。
-
-- 参数 `data`：输入字节。
-- 参数 `length`：字节数。
-- 参数 `initial`：初始 CRC 状态。
-- 返回：CRC 结果。
-#### `Crc16Fast::Compute`（方法）
-
-```cpp
-static UInt16 Compute(const UInt8* data, SizeType length) noexcept
-```
-
-以标准初值 0xFFFF 计算字节串 CRC-16/CCITT-FALSE。
-
-- 参数 `data`：输入字节。
-- 参数 `length`：字节数。
-- 返回：CRC 结果；空输入返回 0xFFFF。
-#### `Crc32Fast`（类型）
-
-```cpp
-class Crc32Fast final {
-```
-
-CRC-32（IEEE）与 CRC-32C（Castagnoli）固定多项式快速实现。
-
-#### `Crc32Fast::Crc32Fast`（方法）
-
-```cpp
-Crc32Fast()
-```
-
-静态类，禁止实例化。
-
-#### `Crc32Fast::Init`（方法）
-
-```cpp
-static UInt32 Init() noexcept
-```
-
-CRC-32 初始余数（0xFFFFFFFF）。
-
-- 返回：未取反的初始状态。
-#### `Crc32Fast::Finalize`（方法）
-
-```cpp
-static UInt32 Finalize(UInt32 state) noexcept
-```
-
-CRC-32 终点取反。
-
-- 参数 `state`：Update 返回的内部状态。
-- 返回：最终校验值。
-#### `Crc32Fast::UpdateIso`（方法）
-
-```cpp
-static UInt32 UpdateIso(UInt32 state, const UInt8* data, SizeType length) noexcept
-```
-
-按 4 字节切片更新 CRC-32（IEEE 多项式 0xEDB88320）内部状态。
-
-- 参数 `state`：当前内部状态（首次传 Init()）。
-- 参数 `data`：字节起点（length 为 0 时可为空）。
-- 参数 `length`：字节数。
-- 返回：更新后的内部状态。
-#### `Crc32Fast::UpdateCastagnoli`（方法）
-
-```cpp
-static UInt32 UpdateCastagnoli(UInt32 state, const UInt8* data, SizeType length) noexcept
-```
-
-按 4 字节切片更新 CRC-32C（Castagnoli 多项式 0x82F63B78）。
-
-- 参数 `state`：当前内部状态（首次传 Init()）。
-- 参数 `data`：字节起点。
-- 参数 `length`：字节数。
-- 返回：更新后的内部状态。
-#### `Crc32Fast::ComputeIso`（方法）
-
-```cpp
-static UInt32 ComputeIso(const UInt8* data, SizeType length) noexcept
-```
-
-计算 CRC-32（IEEE）校验值。
-
-- 参数 `data`：字节起点。
-- 参数 `length`：字节数。
-- 返回：32 位校验值；空输入返回 0。
-#### `Crc32Fast::ComputeCastagnoli`（方法）
-
-```cpp
-static UInt32 ComputeCastagnoli(const UInt8* data, SizeType length) noexcept
-```
-
-计算 CRC-32C（Castagnoli）校验值。
-
-- 参数 `data`：字节起点。
-- 参数 `length`：字节数。
-- 返回：32 位校验值；空输入返回 0。
-#### `Crc32Fast::ComputeIso`（方法）
-
-```cpp
-static UInt32 ComputeIso(StringView text) noexcept
-```
-
-计算字符串字节的 CRC-32（IEEE）校验值。
-
-- 参数 `text`：输入文本。
-- 返回：32 位校验值。
-#### `Crc64Fast`（类型）
-
-```cpp
-class Crc64Fast final {
+class Crc64Ops final {
 ```
 
 CRC-64/XZ 切片表快速实现。
 
-#### `Crc64Fast::Crc64Fast`（方法）
+#### `Crc64Ops::Crc64Ops`（方法）
 
 ```cpp
-Crc64Fast()
+Crc64Ops()
 ```
 
 静态类，禁止实例化。
 
-#### `Crc64Fast::Init`（方法）
+#### `Crc64Ops::Init`（方法）
 
 ```cpp
 static UInt64 Init() noexcept
@@ -2851,7 +2705,7 @@ static UInt64 Init() noexcept
 CRC-64/XZ 初始内部状态（全 1）。
 
 - 返回：未取反初始余数。
-#### `Crc64Fast::Finalize`（方法）
+#### `Crc64Ops::Finalize`（方法）
 
 ```cpp
 static UInt64 Finalize(UInt64 state) noexcept
@@ -2861,7 +2715,7 @@ CRC-64/XZ 终点取反。
 
 - 参数 `state`：Update 返回的内部状态。
 - 返回：最终校验值。
-#### `Crc64Fast::Update`（方法）
+#### `Crc64Ops::Update`（方法）
 
 ```cpp
 static UInt64 Update(UInt64 state, const UInt8* data, SizeType length) noexcept
@@ -2873,7 +2727,7 @@ static UInt64 Update(UInt64 state, const UInt8* data, SizeType length) noexcept
 - 参数 `data`：字节起点（length 为 0 时可为空）。
 - 参数 `length`：字节数。
 - 返回：更新后的内部状态。
-#### `Crc64Fast::Compute`（方法）
+#### `Crc64Ops::Compute`（方法）
 
 ```cpp
 static UInt64 Compute(const UInt8* data, SizeType length) noexcept
@@ -2884,7 +2738,7 @@ static UInt64 Compute(const UInt8* data, SizeType length) noexcept
 - 参数 `data`：字节起点。
 - 参数 `length`：字节数。
 - 返回：64 位校验值；空输入返回 0。
-#### `Crc64Fast::Compute`（方法）
+#### `Crc64Ops::Compute`（方法）
 
 ```cpp
 static UInt64 Compute(StringView text) noexcept
@@ -2894,83 +2748,23 @@ static UInt64 Compute(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：64 位校验值。
-#### `Crc8Fast`（类型）
+#### `FnvHash`（类型）
 
 ```cpp
-class Crc8Fast final {
-```
-
-CRC-8（多项式 0x07）查表计算工具。
-
-#### `Crc8Fast::Crc8Fast`（方法）
-
-```cpp
-Crc8Fast()
-```
-
-静态类，禁止实例化。
-
-#### `Crc8Fast::Table`（方法）
-
-```cpp
-static const UInt8* Table() noexcept
-```
-
-返回 256 项 CRC-8 表。
-
-- 返回：只读表指针。
-#### `Crc8Fast::Update`（方法）
-
-```cpp
-static UInt8 Update(UInt8 crc, const UInt8* data, SizeType length) noexcept
-```
-
-在已有 CRC 状态上继续累计字节。
-
-- 参数 `crc`：当前 CRC 状态，新计算使用 0x00。
-- 参数 `data`：输入字节。
-- 参数 `length`：字节数。
-- 返回：更新后的 CRC 状态。
-#### `Crc8Fast::ComputeWithInit`（方法）
-
-```cpp
-static UInt8 ComputeWithInit(const UInt8* data, SizeType length, UInt8 initial) noexcept
-```
-
-使用给定初值计算字节串 CRC-8。
-
-- 参数 `data`：输入字节。
-- 参数 `length`：字节数。
-- 参数 `initial`：初始 CRC 状态。
-- 返回：CRC 结果。
-#### `Crc8Fast::Compute`（方法）
-
-```cpp
-static UInt8 Compute(const UInt8* data, SizeType length) noexcept
-```
-
-以标准初值 0x00 计算字节串 CRC-8/SMBUS。
-
-- 参数 `data`：输入字节。
-- 参数 `length`：字节数。
-- 返回：CRC 结果；空输入返回 0。
-#### `FnvHashFast`（类型）
-
-```cpp
-class FnvHashFast final {
+class FnvHash final {
 ```
 
 FNV-1a 32/64 位哈希计算工具。
 
-#### `FnvHashFast::FnvHashFast`（方法）
+#### `FnvHash::FnvHash`（方法）
 
 ```cpp
-FnvHashFast()
+FnvHash()
 ```
 
 静态类，禁止实例化。
 
-#### `FnvHashFast::Basis32`（方法）
+#### `FnvHash::Basis32`（方法）
 
 ```cpp
 static constexpr UInt32 Basis32() noexcept
@@ -2979,7 +2773,7 @@ static constexpr UInt32 Basis32() noexcept
 FNV-1a 32 位偏移基数。
 
 - 返回：2166136261。
-#### `FnvHashFast::Prime32`（方法）
+#### `FnvHash::Prime32`（方法）
 
 ```cpp
 static constexpr UInt32 Prime32() noexcept
@@ -2988,7 +2782,7 @@ static constexpr UInt32 Prime32() noexcept
 FNV-1a 32 位素数。
 
 - 返回：16777619。
-#### `FnvHashFast::Basis64`（方法）
+#### `FnvHash::Basis64`（方法）
 
 ```cpp
 static constexpr UInt64 Basis64() noexcept
@@ -2997,7 +2791,7 @@ static constexpr UInt64 Basis64() noexcept
 FNV-1a 64 位偏移基数。
 
 - 返回：14695981039346656037。
-#### `FnvHashFast::Prime64`（方法）
+#### `FnvHash::Prime64`（方法）
 
 ```cpp
 static constexpr UInt64 Prime64() noexcept
@@ -3006,7 +2800,7 @@ static constexpr UInt64 Prime64() noexcept
 FNV-1a 64 位素数。
 
 - 返回：1099511628211。
-#### `FnvHashFast::Update32`（方法）
+#### `FnvHash::Update32`（方法）
 
 ```cpp
 static UInt32 Update32(UInt32 state, const UInt8* data, SizeType length) noexcept
@@ -3018,7 +2812,7 @@ static UInt32 Update32(UInt32 state, const UInt8* data, SizeType length) noexcep
 - 参数 `data`：输入字节。
 - 参数 `length`：字节数。
 - 返回：更新后的 32 位状态。
-#### `FnvHashFast::Hash32`（方法）
+#### `FnvHash::Hash32`（方法）
 
 ```cpp
 static UInt32 Hash32(const UInt8* data, SizeType length, UInt32 basis = Basis32()) noexcept
@@ -3030,7 +2824,7 @@ static UInt32 Hash32(const UInt8* data, SizeType length, UInt32 basis = Basis32(
 - 参数 `length`：字节数。
 - 参数 `basis`：初始状态，默认为标准基数。
 - 返回：32 位哈希值；空输入返回 basis。
-#### `FnvHashFast::Update64`（方法）
+#### `FnvHash::Update64`（方法）
 
 ```cpp
 static UInt64 Update64(UInt64 state, const UInt8* data, SizeType length) noexcept
@@ -3042,7 +2836,7 @@ static UInt64 Update64(UInt64 state, const UInt8* data, SizeType length) noexcep
 - 参数 `data`：输入字节。
 - 参数 `length`：字节数。
 - 返回：更新后的 64 位状态。
-#### `FnvHashFast::Hash64`（方法）
+#### `FnvHash::Hash64`（方法）
 
 ```cpp
 static UInt64 Hash64(const UInt8* data, SizeType length, UInt64 basis = Basis64()) noexcept
@@ -3054,6 +2848,268 @@ static UInt64 Hash64(const UInt8* data, SizeType length, UInt64 basis = Basis64(
 - 参数 `length`：字节数。
 - 参数 `basis`：初始状态，默认为标准基数。
 - 返回：64 位哈希值；空输入返回 basis。
+#### `Crc16Ccitt`（类型）
+
+```cpp
+class Crc16Ccitt final {
+```
+
+CRC-16/CCITT-FALSE（多项式 0x1021，初值 0xFFFF）。
+
+- 说明：用 256 项查表把逐位循环摊到编译期；表在首次调用时按位生成， 之后每次更新只需一次查表与一次异或移位。
+#### `Crc16Ccitt::Crc16Ccitt`（方法）
+
+```cpp
+Crc16Ccitt()
+```
+
+静态类，禁止实例化。
+
+#### `Crc16Ccitt::Polynomial`（字段）
+
+```cpp
+static constexpr UInt16 Polynomial = 0x1021u
+```
+
+多项式。
+
+#### `Crc16Ccitt::Compute`（方法）
+
+```cpp
+static UInt16 Compute(const Byte* data, SizeType count) noexcept
+```
+
+计算 CRC。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 返回：CRC 值。
+#### `Crc16Ccitt::Update`（方法）
+
+```cpp
+static UInt16 Update(UInt16 crc, const Byte* data, SizeType count) noexcept
+```
+
+在已有 CRC 上追加数据。
+
+- 参数 `crc`：当前 CRC。
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 返回：更新后的 CRC。
+#### `Crc16Ccitt::Step`（方法）
+
+```cpp
+static UInt16 Step(UInt16 crc, Byte value) noexcept
+```
+
+单字节更新（供流式调用）。
+
+- 参数 `crc`：当前 CRC。
+- 参数 `value`：字节。
+- 返回：更新后的 CRC。
+#### `Crc8Table`（类型）
+
+```cpp
+class Crc8Table final {
+```
+
+CRC-8（poly 0x07，init 0x00）查表实现。
+
+- 说明：8 位 CRC 常见于传感器总线与短报文校验；256 项表把逐位循环 压缩成一次查表与一次异或，适合逐字节流式更新。
+#### `Crc8Table::Crc8Table`（方法）
+
+```cpp
+Crc8Table()
+```
+
+静态类，禁止实例化。
+
+#### `Crc8Table::Polynomial`（字段）
+
+```cpp
+static constexpr Byte Polynomial = 0x07u
+```
+
+多项式。
+
+#### `Crc8Table::Compute`（方法）
+
+```cpp
+static Byte Compute(const Byte* data, SizeType count) noexcept
+```
+
+计算 CRC。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 返回：CRC-8 值。
+#### `Crc8Table::Update`（方法）
+
+```cpp
+static Byte Update(Byte crc, const Byte* data, SizeType count) noexcept
+```
+
+在已有 CRC 上追加数据。
+
+- 参数 `crc`：当前 CRC。
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 返回：更新后的 CRC。
+#### `Crc8Table::Step`（方法）
+
+```cpp
+static Byte Step(Byte crc, Byte value) noexcept
+```
+
+单字节更新。
+
+- 参数 `crc`：当前 CRC。
+- 参数 `value`：字节。
+- 返回：更新后的 CRC。
+#### `Fnv1a64`（类型）
+
+```cpp
+class Fnv1a64 final {
+```
+
+FNV-1a 64 位非加密哈希。
+
+- 说明：每字节一次异或 + 一次乘法，实现极短；质数与偏移基为规范常量， 增量接口允许把多次写入串成一条哈希（例如分块计算）。
+#### `Fnv1a64::Fnv1a64`（方法）
+
+```cpp
+Fnv1a64()
+```
+
+静态类，禁止实例化。
+
+#### `Fnv1a64::OffsetBasis`（字段）
+
+```cpp
+static constexpr UInt64 OffsetBasis = 14695981039346656037ull
+```
+
+FNV 偏移基。
+
+#### `Fnv1a64::Prime`（字段）
+
+```cpp
+static constexpr UInt64 Prime = 1099511628211ull
+```
+
+FNV 质数。
+
+#### `Fnv1a64::Hash`（方法）
+
+```cpp
+static UInt64 Hash(const Byte* data, SizeType count) noexcept
+```
+
+计算字节序列哈希。
+
+- 参数 `data`：数据。
+- 参数 `count`：字节数。
+- 返回：64 位哈希。
+#### `Fnv1a64::HashText`（方法）
+
+```cpp
+static UInt64 HashText(StringView text) noexcept
+```
+
+计算文本哈希。
+
+- 参数 `text`：文本。
+- 返回：64 位哈希。
+#### `Fnv1a64::Update`（方法）
+
+```cpp
+static UInt64 Update(UInt64 hash, const Byte* data, SizeType count) noexcept
+```
+
+在已有哈希上继续累加。
+
+- 参数 `hash`：当前哈希值。
+- 参数 `data`：追加数据。
+- 参数 `count`：字节数。
+- 返回：更新后的哈希。
+#### `Fnv1a64::Bucket`（方法）
+
+```cpp
+static SizeType Bucket(UInt64 hash, SizeType bucketCount) noexcept
+```
+
+把哈希映射到 2 的幂大小的桶。
+
+- 参数 `hash`：哈希值。
+- 参数 `bucketCount`：桶数（2 的幂）。
+- 返回：桶下标。
+#### `XorBytes`（类型）
+
+```cpp
+class XorBytes final {
+```
+
+字节缓冲异或（8 字节字批处理）。
+
+- 说明：掩码/密钥长度远小于数据时，异或本身是带宽瓶颈； 按 8 字节字写比逐字节写减少约 7/8 的存储指令。
+#### `XorBytes::XorBytes`（方法）
+
+```cpp
+XorBytes()
+```
+
+静态类，禁止实例化。
+
+#### `XorBytes::ApplyInPlace`（方法）
+
+```cpp
+static SizeType ApplyInPlace(Byte* data, SizeType count, const Byte* mask, SizeType maskLength) noexcept
+```
+
+就地异或掩码（掩码循环复用）。
+
+- 参数 `data`：待处理缓冲。
+- 参数 `count`：字节数。
+- 参数 `mask`：掩码。
+- 参数 `maskLength`：掩码长度（可为 0，此时直接返回）。
+- 返回：处理的字节数。
+#### `XorBytes::Combine`（方法）
+
+```cpp
+static SizeType Combine(Byte* destination, const Byte* left, const Byte* right, SizeType count) noexcept
+```
+
+异或结果写入目标缓冲。
+
+- 参数 `destination`：目标缓冲。
+- 参数 `left`：左操作数。
+- 参数 `right`：右操作数。
+- 参数 `count`：字节数。
+- 返回：写入的字节数。
+#### `XorBytes::ApplyByte`（方法）
+
+```cpp
+static SizeType ApplyByte(Byte* data, SizeType count, Byte value) noexcept
+```
+
+把固定单字节掩码应用到缓冲。
+
+- 参数 `data`：缓冲。
+- 参数 `count`：字节数。
+- 参数 `value`：掩码字节。
+- 返回：处理的字节数。
+#### `XorBytes::DifferenceCount`（方法）
+
+```cpp
+static SizeType DifferenceCount(const Byte* left, const Byte* right, SizeType count) noexcept
+```
+
+统计异或结果中非零字节个数。
+
+- 参数 `left`：左缓冲。
+- 参数 `right`：右缓冲。
+- 参数 `count`：字节数。
+- 返回：不同字节的个数。
 ## ASL/Cryptography/CtCompareBytes.h
 
 #### `CtCompareBytes`（类型）
@@ -4974,85 +5030,6 @@ static UInt32 Compute(StringView text)
 
 - 参数 `text`：输入文本。
 - 返回：32 位哈希值。
-## ASL/Cryptography/Fnv1a64Fast.h
-
-#### `Fnv1a64Fast`（类型）
-
-```cpp
-class Fnv1a64Fast final {
-```
-
-FNV-1a 64 位非加密哈希。
-
-- 说明：每字节一次异或 + 一次乘法，实现极短；质数与偏移基为规范常量， 增量接口允许把多次写入串成一条哈希（例如分块计算）。
-#### `Fnv1a64Fast::Fnv1a64Fast`（方法）
-
-```cpp
-Fnv1a64Fast()
-```
-
-静态类，禁止实例化。
-
-#### `Fnv1a64Fast::OffsetBasis`（字段）
-
-```cpp
-static constexpr UInt64 OffsetBasis = 14695981039346656037ull
-```
-
-FNV 偏移基。
-
-#### `Fnv1a64Fast::Prime`（字段）
-
-```cpp
-static constexpr UInt64 Prime = 1099511628211ull
-```
-
-FNV 质数。
-
-#### `Fnv1a64Fast::Hash`（方法）
-
-```cpp
-static UInt64 Hash(const Byte* data, SizeType count) noexcept
-```
-
-计算字节序列哈希。
-
-- 参数 `data`：数据。
-- 参数 `count`：字节数。
-- 返回：64 位哈希。
-#### `Fnv1a64Fast::HashText`（方法）
-
-```cpp
-static UInt64 HashText(StringView text) noexcept
-```
-
-计算文本哈希。
-
-- 参数 `text`：文本。
-- 返回：64 位哈希。
-#### `Fnv1a64Fast::Update`（方法）
-
-```cpp
-static UInt64 Update(UInt64 hash, const Byte* data, SizeType count) noexcept
-```
-
-在已有哈希上继续累加。
-
-- 参数 `hash`：当前哈希值。
-- 参数 `data`：追加数据。
-- 参数 `count`：字节数。
-- 返回：更新后的哈希。
-#### `Fnv1a64Fast::Bucket`（方法）
-
-```cpp
-static SizeType Bucket(UInt64 hash, SizeType bucketCount) noexcept
-```
-
-把哈希映射到 2 的幂大小的桶。
-
-- 参数 `hash`：哈希值。
-- 参数 `bucketCount`：桶数（2 的幂）。
-- 返回：桶下标。
 ## ASL/Cryptography/Hash.h
 
 #### `Crc32`（类型）
@@ -5112,6 +5089,91 @@ static UInt32 Compute(const void* data, SizeType length) noexcept
 - 参数 `data`：其类型与用途由方法签名决定。
 - 参数 `length`：长度（元素个数或字节数）。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Crc32::Init`（方法）
+
+```cpp
+static UInt32 Init() noexcept
+```
+
+CRC-32 初始余数（0xFFFFFFFF）。
+
+- 返回：未取反的初始状态。
+#### `Crc32::Finalize`（方法）
+
+```cpp
+static UInt32 Finalize(UInt32 state) noexcept
+```
+
+CRC-32 终点取反。
+
+- 参数 `state`：Update 返回的内部状态。
+- 返回：最终校验值。
+#### `Crc32::UpdateIso`（方法）
+
+```cpp
+static UInt32 UpdateIso(UInt32 state, const UInt8* data, SizeType length) noexcept
+```
+
+按 4 字节切片更新 CRC-32（IEEE 多项式 0xEDB88320）内部状态。
+
+- 参数 `state`：当前内部状态（首次传 Init()）。
+- 参数 `data`：字节起点（length 为 0 时可为空）。
+- 参数 `length`：字节数。
+- 返回：更新后的内部状态。
+#### `Crc32::UpdateCastagnoli`（方法）
+
+```cpp
+static UInt32 UpdateCastagnoli(UInt32 state, const UInt8* data, SizeType length) noexcept
+```
+
+按 4 字节切片更新 CRC-32C（Castagnoli 多项式 0x82F63B78）。
+
+- 参数 `state`：当前内部状态（首次传 Init()）。
+- 参数 `data`：字节起点。
+- 参数 `length`：字节数。
+- 返回：更新后的内部状态。
+#### `Crc32::ComputeIso`（方法）
+
+```cpp
+static UInt32 ComputeIso(const UInt8* data, SizeType length) noexcept
+```
+
+计算 CRC-32（IEEE）校验值。
+
+- 参数 `data`：字节起点。
+- 参数 `length`：字节数。
+- 返回：32 位校验值；空输入返回 0。
+#### `Crc32::ComputeCastagnoli`（方法）
+
+```cpp
+static UInt32 ComputeCastagnoli(const UInt8* data, SizeType length) noexcept
+```
+
+计算 CRC-32C（Castagnoli）校验值。
+
+- 参数 `data`：字节起点。
+- 参数 `length`：字节数。
+- 返回：32 位校验值；空输入返回 0。
+#### `Crc32::ComputeIso`（方法）
+
+```cpp
+static UInt32 ComputeIso(StringView text) noexcept
+```
+
+计算字符串字节的 CRC-32（IEEE）校验值。
+
+- 参数 `text`：输入文本。
+- 返回：32 位校验值。
+#### `Crc32::UInt32`（方法）
+
+```cpp
+static const UInt32 (*Table(bool castagnoli))[256]
+```
+
+获取指定多项式的 4 字节切片查表。
+
+- 参数 `castagnoli`：true 返回 Castagnoli 多项式表，false 返回 IEEE 表。
+- 返回：4×256 查表指针。
 #### `Md5`（类型）
 
 ```cpp
@@ -10433,75 +10495,6 @@ using Cryptography::X509ChainResult
 
 别名 `Cryptography::X509ChainResult`：等价于声明中的目标类型。
 
-## ASL/Cryptography/XorBytesFast.h
-
-#### `XorBytesFast`（类型）
-
-```cpp
-class XorBytesFast final {
-```
-
-字节缓冲异或（8 字节字批处理）。
-
-- 说明：掩码/密钥长度远小于数据时，异或本身是带宽瓶颈； 按 8 字节字写比逐字节写减少约 7/8 的存储指令。
-#### `XorBytesFast::XorBytesFast`（方法）
-
-```cpp
-XorBytesFast()
-```
-
-静态类，禁止实例化。
-
-#### `XorBytesFast::ApplyInPlace`（方法）
-
-```cpp
-static SizeType ApplyInPlace(Byte* data, SizeType count, const Byte* mask, SizeType maskLength) noexcept
-```
-
-就地异或掩码（掩码循环复用）。
-
-- 参数 `data`：待处理缓冲。
-- 参数 `count`：字节数。
-- 参数 `mask`：掩码。
-- 参数 `maskLength`：掩码长度（可为 0，此时直接返回）。
-- 返回：处理的字节数。
-#### `XorBytesFast::Combine`（方法）
-
-```cpp
-static SizeType Combine(Byte* destination, const Byte* left, const Byte* right, SizeType count) noexcept
-```
-
-异或结果写入目标缓冲。
-
-- 参数 `destination`：目标缓冲。
-- 参数 `left`：左操作数。
-- 参数 `right`：右操作数。
-- 参数 `count`：字节数。
-- 返回：写入的字节数。
-#### `XorBytesFast::ApplyByte`（方法）
-
-```cpp
-static SizeType ApplyByte(Byte* data, SizeType count, Byte value) noexcept
-```
-
-把固定单字节掩码应用到缓冲。
-
-- 参数 `data`：缓冲。
-- 参数 `count`：字节数。
-- 参数 `value`：掩码字节。
-- 返回：处理的字节数。
-#### `XorBytesFast::DifferenceCount`（方法）
-
-```cpp
-static SizeType DifferenceCount(const Byte* left, const Byte* right, SizeType count) noexcept
-```
-
-统计异或结果中非零字节个数。
-
-- 参数 `left`：左缓冲。
-- 参数 `right`：右缓冲。
-- 参数 `count`：字节数。
-- 返回：不同字节的个数。
 ## ASL/Cryptography/XorFold32.h
 
 #### `XorFold32`（类型）

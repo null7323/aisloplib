@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 134 |
-| 类型 / 别名 | 386 |
-| 方法 / 函数 | 1471 |
+| 头文件 | 135 |
+| 类型 / 别名 | 387 |
+| 方法 / 函数 | 1480 |
 | 字段 | 611 |
 | 枚举值 | 462 |
-| 符号总数 | 2930 |
-| 已文档化 | 2930 |
+| 符号总数 | 2940 |
+| 已文档化 | 2940 |
 
 ## 头文件
 
@@ -35,7 +35,6 @@
 - `ASL/Net/HttpBearer.h`
 - `ASL/Net/HttpCacheControl.h`
 - `ASL/Net/HttpDateEpoch.h`
-- `ASL/Net/HttpDateParseFast.h`
 - `ASL/Net/HttpETag.h`
 - `ASL/Net/HttpFieldSplit.h`
 - `ASL/Net/HttpForwardedFor.h`
@@ -50,6 +49,7 @@
 - `ASL/Net/HttpRequestLine.h`
 - `ASL/Net/HttpRouter.h`
 - `ASL/Net/HttpStatusClass.h`
+- `ASL/Net/HttpStatusText.h`
 - `ASL/Net/HttpVersionParse.h`
 - `ASL/Net/HttpViaParse.h`
 - `ASL/Net/IcmpPacket.h`
@@ -66,6 +66,7 @@
 - `ASL/Net/MacAddressBits.h`
 - `ASL/Net/MacKernels.h`
 - `ASL/Net/MemcachedText.h`
+- `ASL/Net/MimeTypeTable.h`
 - `ASL/Net/MimeTypes.h`
 - `ASL/Net/ModbusFrame.h`
 - `ASL/Net/Net.h`
@@ -619,6 +620,63 @@ static bool Parse(StringView header, String& name, String& value)
 - 参数 `name`：输出名称。
 - 参数 `value`：输出值。
 - 返回：存在合法键值对返回 true。
+#### `CookieParse::Pair`（类型）
+
+```cpp
+struct Pair {
+```
+
+解析出的名称/值视图对。
+
+#### `CookieParse::Pair::Name`（字段）
+
+```cpp
+StringView Name
+```
+
+去除两端 OWS 的 Cookie 名称。
+
+#### `CookieParse::Pair::Value`（字段）
+
+```cpp
+StringView Value
+```
+
+去除两端 OWS 的 Cookie 值（保留引号原样）。
+
+#### `CookieParse::Parse`（方法）
+
+```cpp
+static bool Parse(StringView header, Collections::List<Pair>& pairs)
+```
+
+解析 Cookie 头为键值视图列表。
+
+- 参数 `header`：Cookie 头字段值（不含 "Cookie:"）。
+- 参数 `pairs`：输出列表（成功时覆盖，失败保持不变）。
+- 返回：每段均含非空名称与 '=' 返回 true；空段忽略。
+#### `CookieParse::TryGet`（方法）
+
+```cpp
+static bool TryGet(StringView header, StringView name, StringView& value)
+```
+
+按名称查找第一个匹配的 Cookie 值。
+
+- 参数 `header`：Cookie 头值。
+- 参数 `name`：目标名称（区分大小写、精确匹配）。
+- 参数 `value`：命中时写入值视图。
+- 返回：找到返回 true；未找到或格式错误返回 false 且不修改 value。
+#### `CookieParse::TrimOws`（方法）
+
+```cpp
+static StringView TrimOws(StringView text) noexcept
+```
+
+裁剪首尾可选空白（空格与制表符）。
+
+- 参数 `text`：输入视图。
+- 返回：裁剪后的视图。
 ## ASL/Net/DhcpPacket.h
 
 #### `DhcpHeaderSize`（字段）
@@ -1968,102 +2026,6 @@ static StringView MonthName(UInt32 month) noexcept
 
 - 参数 `month`：月份（1-12）。
 - 返回：缩写；非法返回空视图。
-## ASL/Net/HttpDateParseFast.h
-
-#### `HttpDateTime`（类型）
-
-```cpp
-struct HttpDateTime {
-```
-
-HTTP 日期（RFC 7231 IMF-fixdate）的定长解析。
-
-- 说明：格式固定为 "Sun, 06 Nov 1994 08:49:37 GMT"，因此按位置取字段， 不做分词、不分配；月份走 12 项名称表，数字字段做范围校验。
-#### `HttpDateTime::Year`（字段）
-
-```cpp
-Int32 Year
-```
-
-年（如 1994）。
-
-#### `HttpDateTime::Month`（字段）
-
-```cpp
-Int32 Month
-```
-
-月（1-12）。
-
-#### `HttpDateTime::Day`（字段）
-
-```cpp
-Int32 Day
-```
-
-日（1-31）。
-
-#### `HttpDateTime::Hour`（字段）
-
-```cpp
-Int32 Hour
-```
-
-时（0-23）。
-
-#### `HttpDateTime::Minute`（字段）
-
-```cpp
-Int32 Minute
-```
-
-分（0-59）。
-
-#### `HttpDateTime::Second`（字段）
-
-```cpp
-Int32 Second
-```
-
-秒（0-60，允许闰秒）。
-
-#### `HttpDateParseFast`（类型）
-
-```cpp
-class HttpDateParseFast final {
-```
-
-HTTP 日期解析器。
-
-#### `HttpDateParseFast::HttpDateParseFast`（方法）
-
-```cpp
-HttpDateParseFast()
-```
-
-静态类，禁止实例化。
-
-#### `HttpDateParseFast::Parse`（方法）
-
-```cpp
-static bool Parse(StringView text, HttpDateTime& value)
-```
-
-解析 IMF-fixdate。
-
-- 参数 `text`：日期文本（29 字节）。
-- 参数 `value`：输出时间。
-- 返回：格式与取值合法返回 true。
-#### `HttpDateParseFast::LooksLikeDate`（方法）
-
-```cpp
-static bool LooksLikeDate(StringView text) noexcept
-```
-
-判断文本是否像 HTTP 日期。
-
-- 参数 `text`：日期文本。
-- 返回：格式匹配返回 true。
 ## ASL/Net/HttpETag.h
 
 #### `HttpETag`（类型）
@@ -3313,6 +3275,64 @@ static bool IsSuccess(UInt16 status)
 
 - 参数 `status`：三位状态码。
 - 返回：2xx 返回 true。
+## ASL/Net/HttpStatusText.h
+
+#### `HttpStatusText`（类型）
+
+```cpp
+class HttpStatusText final {
+```
+
+HTTP 状态码分类与原因短语工具。
+
+#### `HttpStatusText::HttpStatusText`（方法）
+
+```cpp
+HttpStatusText()
+```
+
+静态类，禁止实例化。
+
+#### `HttpStatusText::IsSuccess`（方法）
+
+```cpp
+static bool IsSuccess(int status) noexcept
+```
+
+是否 2xx。
+
+- 参数 `status`：状态码。
+- 返回：2xx 返回 true。
+#### `HttpStatusText::IsRedirect`（方法）
+
+```cpp
+static bool IsRedirect(int status) noexcept
+```
+
+是否 3xx。
+
+- 参数 `status`：状态码。
+- 返回：3xx 返回 true。
+#### `HttpStatusText::IsError`（方法）
+
+```cpp
+static bool IsError(int status) noexcept
+```
+
+是否 4xx/5xx。
+
+- 参数 `status`：状态码。
+- 返回：错误返回 true。
+#### `HttpStatusText::Reason`（方法）
+
+```cpp
+static StringView Reason(int status) noexcept
+```
+
+取原因短语视图。
+
+- 参数 `status`：状态码。
+- 返回：短语视图，未知返回 "Unknown"。
 ## ASL/Net/HttpVersionParse.h
 
 #### `HttpVersionParse`（类型）
@@ -4621,6 +4641,54 @@ static bool Parse(const std::string& text, MemcachedResponse& response)
 - 参数 `text`：响应文本。
 - 参数 `response`：输出。
 - 返回：响应完整且合法时返回 true。
+## ASL/Net/MimeTypeTable.h
+
+#### `MimeTypeTable`（类型）
+
+```cpp
+class MimeTypeTable final {
+```
+
+扩展名与 MIME 类型映射工具。
+
+#### `MimeTypeTable::MimeTypeTable`（方法）
+
+```cpp
+MimeTypeTable()
+```
+
+静态类，禁止实例化。
+
+#### `MimeTypeTable::ForExtension`（方法）
+
+```cpp
+static StringView ForExtension(StringView ext) noexcept
+```
+
+按扩展名（不含点，忽略大小写）查 MIME。
+
+- 参数 `ext`：扩展名。
+- 返回：MIME 视图，未知返回 application/octet-stream。
+#### `MimeTypeTable::IsText`（方法）
+
+```cpp
+static bool IsText(StringView mime) noexcept
+```
+
+是否 text/* 或常见文本类型。
+
+- 参数 `mime`：MIME 类型。
+- 返回：文本返回 true。
+#### `MimeTypeTable::IsImage`（方法）
+
+```cpp
+static bool IsImage(StringView mime) noexcept
+```
+
+是否 image/*。
+
+- 参数 `mime`：MIME 类型。
+- 返回：图片返回 true。
 ## ASL/Net/MimeTypes.h
 
 #### `MimeTypes`（类型）
@@ -5099,23 +5167,23 @@ static bool UnpackRegisters( const UInt8* data, SizeType size, SizeType count, s
 
 ## ASL/Net/Net.h
 
-#### `Base64UrlFast`（类型）
+#### `Base64UrlOps`（类型）
 
 ```cpp
-class Base64UrlFast final {
+class Base64UrlOps final {
 ```
 
 URL 安全无填充 Base64 编解码工具。
 
-#### `Base64UrlFast::Base64UrlFast`（方法）
+#### `Base64UrlOps::Base64UrlOps`（方法）
 
 ```cpp
-Base64UrlFast()
+Base64UrlOps()
 ```
 
 静态类，禁止实例化。
 
-#### `Base64UrlFast::EncodedLength`（方法）
+#### `Base64UrlOps::EncodedLength`（方法）
 
 ```cpp
 static SizeType EncodedLength(SizeType byteCount) noexcept
@@ -5125,7 +5193,7 @@ static SizeType EncodedLength(SizeType byteCount) noexcept
 
 - 参数 `byteCount`：原始字节数。
 - 返回：Base64Url 字符数；0 字节返回 0。
-#### `Base64UrlFast::DecodedLength`（方法）
+#### `Base64UrlOps::DecodedLength`（方法）
 
 ```cpp
 static SizeType DecodedLength(StringView text) noexcept
@@ -5135,7 +5203,7 @@ static SizeType DecodedLength(StringView text) noexcept
 
 - 参数 `text`：Base64Url 文本。
 - 返回：字节数；长度模 4 为 1 或含非法字符返回 0。
-#### `Base64UrlFast::Encode`（方法）
+#### `Base64UrlOps::Encode`（方法）
 
 ```cpp
 static SizeType Encode(const UInt8* data, SizeType length, String& output)
@@ -5147,7 +5215,7 @@ static SizeType Encode(const UInt8* data, SizeType length, String& output)
 - 参数 `length`：字节数。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：输出字符数；空指针返回 0。
-#### `Base64UrlFast::Decode`（方法）
+#### `Base64UrlOps::Decode`（方法）
 
 ```cpp
 static SizeType Decode(StringView text, UInt8* output, SizeType capacity) noexcept
@@ -5159,23 +5227,23 @@ static SizeType Decode(StringView text, UInt8* output, SizeType capacity) noexce
 - 参数 `output`：输出字节缓冲。
 - 参数 `capacity`：输出容量。
 - 返回：写出字节数；非法字符、尾位非零或容量不足返回 0 且不写缓冲。
-#### `BasicAuthFast`（类型）
+#### `BasicAuth`（类型）
 
 ```cpp
-class BasicAuthFast final {
+class BasicAuth final {
 ```
 
 HTTP Basic 认证凭据编解码工具。
 
-#### `BasicAuthFast::BasicAuthFast`（方法）
+#### `BasicAuth::BasicAuth`（方法）
 
 ```cpp
-BasicAuthFast()
+BasicAuth()
 ```
 
 静态类，禁止实例化。
 
-#### `BasicAuthFast::Generate`（方法）
+#### `BasicAuth::Generate`（方法）
 
 ```cpp
 static bool Generate(StringView user, StringView password, String& header)
@@ -5187,7 +5255,7 @@ static bool Generate(StringView user, StringView password, String& header)
 - 参数 `password`：口令：不含控制字符。
 - 参数 `header`：输出：形如 "Basic dXNlcjpwYXNz"。
 - 返回：参数合法返回 true；失败时 header 为空。
-#### `BasicAuthFast::Parse`（方法）
+#### `BasicAuth::Parse`（方法）
 
 ```cpp
 static bool Parse(StringView header, String& user, String& password)
@@ -5199,7 +5267,7 @@ static bool Parse(StringView header, String& user, String& password)
 - 参数 `user`：输出用户名。
 - 参数 `password`：输出口令（允许包含冒号）。
 - 返回：方案、Base64 与分隔冒号均合法返回 true。
-#### `BasicAuthFast::IsBasicScheme`（方法）
+#### `BasicAuth::IsBasicScheme`（方法）
 
 ```cpp
 static bool IsBasicScheme(StringView header) noexcept
@@ -5209,23 +5277,23 @@ static bool IsBasicScheme(StringView header) noexcept
 
 - 参数 `header`：头部文本。
 - 返回：方案为 Basic 且后接空白或结束返回 true。
-#### `ChunkedFrameFast`（类型）
+#### `ChunkedFrame`（类型）
 
 ```cpp
-class ChunkedFrameFast final {
+class ChunkedFrame final {
 ```
 
 HTTP chunked 单块帧编解码工具。
 
-#### `ChunkedFrameFast::ChunkedFrameFast`（方法）
+#### `ChunkedFrame::ChunkedFrame`（方法）
 
 ```cpp
-ChunkedFrameFast()
+ChunkedFrame()
 ```
 
 静态类，禁止实例化。
 
-#### `ChunkedFrameFast::HexSize`（方法）
+#### `ChunkedFrame::HexSize`（方法）
 
 ```cpp
 static bool HexSize(StringView line, SizeType& size) noexcept
@@ -5236,7 +5304,7 @@ static bool HexSize(StringView line, SizeType& size) noexcept
 - 参数 `line`：长度行（不含 CRLF）。
 - 参数 `size`：成功时写入块字节数。
 - 返回：合法十六进制且无溢出返回 true。
-#### `ChunkedFrameFast::EncodeChunk`（方法）
+#### `ChunkedFrame::EncodeChunk`（方法）
 
 ```cpp
 static SizeType EncodeChunk(StringView data, String& output)
@@ -5247,7 +5315,7 @@ static SizeType EncodeChunk(StringView data, String& output)
 - 参数 `data`：块数据。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：输出字节数。
-#### `ChunkedFrameFast::EncodeFinal`（方法）
+#### `ChunkedFrame::EncodeFinal`（方法）
 
 ```cpp
 static SizeType EncodeFinal(String& output)
@@ -5257,7 +5325,7 @@ static SizeType EncodeFinal(String& output)
 
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：固定为 5（"0\r\n\r\n"）。
-#### `ChunkedFrameFast::DecodeChunk`（方法）
+#### `ChunkedFrame::DecodeChunk`（方法）
 
 ```cpp
 static bool DecodeChunk(StringView input, SizeType& offset, String& output)
@@ -5269,7 +5337,7 @@ static bool DecodeChunk(StringView input, SizeType& offset, String& output)
 - 参数 `offset`：读写偏移，成功时推进到下一帧起点。
 - 参数 `output`：成功时追加解码数据；失败保持不变。
 - 返回：成功返回 true；长度行、数据或尾随 CRLF 非法返回 false。
-#### `ChunkedFrameFast::IsFinal`（方法）
+#### `ChunkedFrame::IsFinal`（方法）
 
 ```cpp
 static bool IsFinal(StringView input) noexcept
@@ -5279,86 +5347,23 @@ static bool IsFinal(StringView input) noexcept
 
 - 参数 `input`：字节流。
 - 返回：以 "0\r\n" 开头返回 true。
-#### `CookieParseFast`（类型）
+#### `HeaderTable`（类型）
 
 ```cpp
-class CookieParseFast final {
-```
-
-Cookie 请求头零拷贝解析器。
-
-#### `CookieParseFast::Pair`（类型）
-
-```cpp
-struct Pair {
-```
-
-解析出的名称/值视图对。
-
-#### `CookieParseFast::Pair::Name`（字段）
-
-```cpp
-StringView Name
-```
-
-去除两端 OWS 的 Cookie 名称。
-
-#### `CookieParseFast::Pair::Value`（字段）
-
-```cpp
-StringView Value
-```
-
-去除两端 OWS 的 Cookie 值（保留引号原样）。
-
-#### `CookieParseFast::CookieParseFast`（方法）
-
-```cpp
-CookieParseFast()
-```
-
-静态类，禁止实例化。
-
-#### `CookieParseFast::Parse`（方法）
-
-```cpp
-static bool Parse(StringView header, Collections::List<Pair>& pairs)
-```
-
-解析 Cookie 头为键值视图列表。
-
-- 参数 `header`：Cookie 头字段值（不含 "Cookie:"）。
-- 参数 `pairs`：输出列表（成功时覆盖，失败保持不变）。
-- 返回：每段均含非空名称与 '=' 返回 true；空段忽略。
-#### `CookieParseFast::TryGet`（方法）
-
-```cpp
-static bool TryGet(StringView header, StringView name, StringView& value)
-```
-
-按名称查找第一个匹配的 Cookie 值。
-
-- 参数 `header`：Cookie 头值。
-- 参数 `name`：目标名称（区分大小写、精确匹配）。
-- 参数 `value`：命中时写入值视图。
-- 返回：找到返回 true；未找到或格式错误返回 false 且不修改 value。
-#### `HeaderTableFast`（类型）
-
-```cpp
-class HeaderTableFast final {
+class HeaderTable final {
 ```
 
 大小写不敏感 HTTP 头名表操作工具。
 
-#### `HeaderTableFast::HeaderTableFast`（方法）
+#### `HeaderTable::HeaderTable`（方法）
 
 ```cpp
-HeaderTableFast()
+HeaderTable()
 ```
 
 静态类，禁止实例化。
 
-#### `HeaderTableFast::LowerAscii`（方法）
+#### `HeaderTable::LowerAscii`（方法）
 
 ```cpp
 static char LowerAscii(char ch) noexcept
@@ -5368,7 +5373,7 @@ static char LowerAscii(char ch) noexcept
 
 - 参数 `ch`：输入字符。
 - 返回：小写字符；非 ASCII 大写原样返回。
-#### `HeaderTableFast::Hash`（方法）
+#### `HeaderTable::Hash`（方法）
 
 ```cpp
 static UInt32 Hash(StringView name) noexcept
@@ -5378,7 +5383,7 @@ static UInt32 Hash(StringView name) noexcept
 
 - 参数 `name`：头名。
 - 返回：32 位哈希。
-#### `HeaderTableFast::EqualsIgnoreCase`（方法）
+#### `HeaderTable::EqualsIgnoreCase`（方法）
 
 ```cpp
 static bool EqualsIgnoreCase(StringView left, StringView right) noexcept
@@ -5389,7 +5394,7 @@ static bool EqualsIgnoreCase(StringView left, StringView right) noexcept
 - 参数 `left`：左头名。
 - 参数 `right`：右头名。
 - 返回：相等返回 true。
-#### `HeaderTableFast::Find`（方法）
+#### `HeaderTable::Find`（方法）
 
 ```cpp
 static SizeType Find(const StringView* names, const UInt32* hashes, SizeType count, StringView name) noexcept
@@ -5402,7 +5407,7 @@ static SizeType Find(const StringView* names, const UInt32* hashes, SizeType cou
 - 参数 `count`：表项数。
 - 参数 `name`：待查找头名。
 - 返回：找到返回下标；未找到返回 count。
-#### `HeaderTableFast::Upsert`（方法）
+#### `HeaderTable::Upsert`（方法）
 
 ```cpp
 static SizeType Upsert(StringView* names, UInt32* hashes, UInt64* values, SizeType& count, SizeType capacity, StringView name, UInt64 value)
@@ -5418,7 +5423,7 @@ static SizeType Upsert(StringView* names, UInt32* hashes, UInt64* values, SizeTy
 - 参数 `name`：头名。
 - 参数 `value`：头值。
 - 返回：写入下标；表满或空指针返回当前 count 且不修改。
-#### `HeaderTableFast::RemoveAt`（方法）
+#### `HeaderTable::RemoveAt`（方法）
 
 ```cpp
 static bool RemoveAt(StringView* names, UInt32* hashes, UInt64* values, SizeType& count, SizeType index) noexcept
@@ -5432,23 +5437,23 @@ static bool RemoveAt(StringView* names, UInt32* hashes, UInt64* values, SizeType
 - 参数 `count`：当前项数，成功时减 1。
 - 参数 `index`：目标下标。
 - 返回：下标合法返回 true。
-#### `HostPortFast`（类型）
+#### `HostPort`（类型）
 
 ```cpp
-class HostPortFast final {
+class HostPort final {
 ```
 
 主机与端口文本工具（不做 DNS 解析与地址合法性校验）。
 
-#### `HostPortFast::HostPortFast`（方法）
+#### `HostPort::HostPort`（方法）
 
 ```cpp
-HostPortFast()
+HostPort()
 ```
 
 静态类，禁止实例化。
 
-#### `HostPortFast::Parse`（方法）
+#### `HostPort::Parse`（方法）
 
 ```cpp
 static bool Parse(StringView text, String& host, UInt16& port, bool requirePort = false)
@@ -5461,7 +5466,7 @@ static bool Parse(StringView text, String& host, UInt16& port, bool requirePort 
 - 参数 `port`：输出端口；缺省为 0，失败为 0。
 - 参数 `requirePort`：是否要求必须显式给出端口。
 - 返回：格式合法返回 true。
-#### `HostPortFast::Format`（方法）
+#### `HostPort::Format`（方法）
 
 ```cpp
 static String Format(StringView host, UInt16 port, bool includePort = true)
@@ -5473,7 +5478,7 @@ static String Format(StringView host, UInt16 port, bool includePort = true)
 - 参数 `port`：端口（0..65535）。
 - 参数 `includePort`：是否写出端口；为 false 时仅输出主机。
 - 返回：格式化文本；空主机返回空串。
-#### `HostPortFast::AppendPort`（方法）
+#### `HostPort::AppendPort`（方法）
 
 ```cpp
 static void AppendPort(UInt16 port, String& output)
@@ -5483,23 +5488,23 @@ static void AppendPort(UInt16 port, String& output)
 
 - 参数 `port`：端口值。
 - 参数 `output`：目标字符串。
-#### `HttpStatusFast`（类型）
+#### `HttpStatus`（类型）
 
 ```cpp
-class HttpStatusFast final {
+class HttpStatus final {
 ```
 
 HTTP 状态码分类、原因短语与解析工具。
 
-#### `HttpStatusFast::HttpStatusFast`（方法）
+#### `HttpStatus::HttpStatus`（方法）
 
 ```cpp
-HttpStatusFast()
+HttpStatus()
 ```
 
 静态类，禁止实例化。
 
-#### `HttpStatusFast::Reason`（方法）
+#### `HttpStatus::Reason`（方法）
 
 ```cpp
 static const char* Reason(UInt16 status) noexcept
@@ -5509,7 +5514,7 @@ static const char* Reason(UInt16 status) noexcept
 
 - 参数 `status`：三位状态码。
 - 返回：静态原因短语；未知状态码返回 "Unknown"。
-#### `HttpStatusFast::Category`（方法）
+#### `HttpStatus::Category`（方法）
 
 ```cpp
 static UInt8 Category(UInt16 status) noexcept
@@ -5519,7 +5524,7 @@ static UInt8 Category(UInt16 status) noexcept
 
 - 参数 `status`：状态码。
 - 返回：status/100；不在 100..599 范围返回 0。
-#### `HttpStatusFast::IsInformational`（方法）
+#### `HttpStatus::IsInformational`（方法）
 
 ```cpp
 static bool IsInformational(UInt16 status) noexcept
@@ -5529,7 +5534,7 @@ static bool IsInformational(UInt16 status) noexcept
 
 - 参数 `status`：状态码。
 - 返回：1xx 返回 true。
-#### `HttpStatusFast::IsSuccess`（方法）
+#### `HttpStatus::IsSuccess`（方法）
 
 ```cpp
 static bool IsSuccess(UInt16 status) noexcept
@@ -5539,7 +5544,7 @@ static bool IsSuccess(UInt16 status) noexcept
 
 - 参数 `status`：状态码。
 - 返回：2xx 返回 true。
-#### `HttpStatusFast::IsRedirect`（方法）
+#### `HttpStatus::IsRedirect`（方法）
 
 ```cpp
 static bool IsRedirect(UInt16 status) noexcept
@@ -5549,7 +5554,7 @@ static bool IsRedirect(UInt16 status) noexcept
 
 - 参数 `status`：状态码。
 - 返回：3xx 返回 true。
-#### `HttpStatusFast::IsClientError`（方法）
+#### `HttpStatus::IsClientError`（方法）
 
 ```cpp
 static bool IsClientError(UInt16 status) noexcept
@@ -5559,7 +5564,7 @@ static bool IsClientError(UInt16 status) noexcept
 
 - 参数 `status`：状态码。
 - 返回：4xx 返回 true。
-#### `HttpStatusFast::IsServerError`（方法）
+#### `HttpStatus::IsServerError`（方法）
 
 ```cpp
 static bool IsServerError(UInt16 status) noexcept
@@ -5569,7 +5574,7 @@ static bool IsServerError(UInt16 status) noexcept
 
 - 参数 `status`：状态码。
 - 返回：5xx 返回 true。
-#### `HttpStatusFast::IsError`（方法）
+#### `HttpStatus::IsError`（方法）
 
 ```cpp
 static bool IsError(UInt16 status) noexcept
@@ -5579,7 +5584,7 @@ static bool IsError(UInt16 status) noexcept
 
 - 参数 `status`：状态码。
 - 返回：4xx 或 5xx 返回 true。
-#### `HttpStatusFast::TryParseCode`（方法）
+#### `HttpStatus::TryParseCode`（方法）
 
 ```cpp
 static bool TryParseCode(StringView text, UInt16& status) noexcept
@@ -5590,23 +5595,23 @@ static bool TryParseCode(StringView text, UInt16& status) noexcept
 - 参数 `text`：输入文本，必须恰好三个 ASCII 数字。
 - 参数 `status`：成功时写入状态码。
 - 返回：解析成功返回 true；长度不符或含非数字返回 false。
-#### `Ipv4ParseFast`（类型）
+#### `Ipv4Parse`（类型）
 
 ```cpp
-class Ipv4ParseFast final {
+class Ipv4Parse final {
 ```
 
 IPv4 文本地址解析与格式化工具。
 
-#### `Ipv4ParseFast::Ipv4ParseFast`（方法）
+#### `Ipv4Parse::Ipv4Parse`（方法）
 
 ```cpp
-Ipv4ParseFast()
+Ipv4Parse()
 ```
 
 静态类，禁止实例化。
 
-#### `Ipv4ParseFast::Parse`（方法）
+#### `Ipv4Parse::Parse`（方法）
 
 ```cpp
 static bool Parse(StringView text, UInt32& address) noexcept
@@ -5617,7 +5622,7 @@ static bool Parse(StringView text, UInt32& address) noexcept
 - 参数 `text`：形如 "192.168.0.1" 的文本。
 - 参数 `address`：成功时写入主机序 UInt32（高字节为第一段），失败保持不变。
 - 返回：恰好 4 段且每段 0..255、无前导零（单个 0 除外）、无空白返回 true。
-#### `Ipv4ParseFast::IsValid`（方法）
+#### `Ipv4Parse::IsValid`（方法）
 
 ```cpp
 static bool IsValid(StringView text) noexcept
@@ -5627,7 +5632,7 @@ static bool IsValid(StringView text) noexcept
 
 - 参数 `text`：待检查文本。
 - 返回：合法返回 true。
-#### `Ipv4ParseFast::Format`（方法）
+#### `Ipv4Parse::Format`（方法）
 
 ```cpp
 static String Format(UInt32 address)
@@ -5637,7 +5642,7 @@ static String Format(UInt32 address)
 
 - 参数 `address`：高字节为第 1 段的 32 位地址。
 - 返回：点分十进制文本，无多余前导零。
-#### `Ipv4ParseFast::AppendNormalized`（方法）
+#### `Ipv4Parse::AppendNormalized`（方法）
 
 ```cpp
 static bool AppendNormalized(StringView text, String& output)
@@ -5648,23 +5653,23 @@ static bool AppendNormalized(StringView text, String& output)
 - 参数 `text`：IPv4 文本。
 - 参数 `output`：追加目标。
 - 返回：合法并追加成功返回 true。
-#### `Ipv6TextFast`（类型）
+#### `Ipv6Text`（类型）
 
 ```cpp
-class Ipv6TextFast final {
+class Ipv6Text final {
 ```
 
 IPv6 文本解析与前缀比较工具。
 
-#### `Ipv6TextFast::Ipv6TextFast`（方法）
+#### `Ipv6Text::Ipv6Text`（方法）
 
 ```cpp
-Ipv6TextFast()
+Ipv6Text()
 ```
 
 静态类，禁止实例化。
 
-#### `Ipv6TextFast::Parse`（方法）
+#### `Ipv6Text::Parse`（方法）
 
 ```cpp
 static bool Parse(StringView text, UInt8* output) noexcept
@@ -5675,7 +5680,7 @@ static bool Parse(StringView text, UInt8* output) noexcept
 - 参数 `text`：IPv6 文本，支持 :: 压缩与内嵌 IPv4 尾部。
 - 参数 `output`：长度至少 16 字节的输出缓冲，失败时保持不变。
 - 返回：解析成功返回 true；格式非法返回 false。
-#### `Ipv6TextFast::IsValid`（方法）
+#### `Ipv6Text::IsValid`（方法）
 
 ```cpp
 static bool IsValid(StringView text) noexcept
@@ -5685,7 +5690,7 @@ static bool IsValid(StringView text) noexcept
 
 - 参数 `text`：IPv6 文本。
 - 返回：合法返回 true。
-#### `Ipv6TextFast::PrefixEqual`（方法）
+#### `Ipv6Text::PrefixEqual`（方法）
 
 ```cpp
 static bool PrefixEqual(const UInt8* left, const UInt8* right, UInt32 bits) noexcept
@@ -5697,23 +5702,23 @@ static bool PrefixEqual(const UInt8* left, const UInt8* right, UInt32 bits) noex
 - 参数 `right`：右地址 16 字节。
 - 参数 `bits`：比较的前缀位数，超过 128 按 128 处理。
 - 返回：前缀相同返回 true；空指针返回 false。
-#### `MediaTypeFast`（类型）
+#### `MediaType`（类型）
 
 ```cpp
-class MediaTypeFast final {
+class MediaType final {
 ```
 
 媒体类型（type/subtype; name=value）解析工具。
 
-#### `MediaTypeFast::MediaTypeFast`（方法）
+#### `MediaType::MediaType`（方法）
 
 ```cpp
-MediaTypeFast()
+MediaType()
 ```
 
 静态类，禁止实例化。
 
-#### `MediaTypeFast::Parse`（方法）
+#### `MediaType::Parse`（方法）
 
 ```cpp
 static bool Parse(StringView text, String& type, String& subtype)
@@ -5725,7 +5730,7 @@ static bool Parse(StringView text, String& type, String& subtype)
 - 参数 `type`：输出主类型（小写）；失败时为空。
 - 参数 `subtype`：输出子类型（小写）；失败时为空。
 - 返回：含合法 token/token 返回 true。
-#### `MediaTypeFast::Parameter`（方法）
+#### `MediaType::Parameter`（方法）
 
 ```cpp
 static bool Parameter(StringView text, StringView name, String& value)
@@ -5737,23 +5742,23 @@ static bool Parameter(StringView text, StringView name, String& value)
 - 参数 `name`：参数名。
 - 参数 `value`：输出参数值；未找到时为空。
 - 返回：找到合法参数返回 true。
-#### `PortRangeFast`（类型）
+#### `PortRange`（类型）
 
 ```cpp
-class PortRangeFast final {
+class PortRange final {
 ```
 
 端口范围列表校验与成员判定（逗号分隔，支持 a-b 区间）。
 
-#### `PortRangeFast::PortRangeFast`（方法）
+#### `PortRange::PortRange`（方法）
 
 ```cpp
-PortRangeFast()
+PortRange()
 ```
 
 静态类，禁止实例化。
 
-#### `PortRangeFast::Contains`（方法）
+#### `PortRange::Contains`（方法）
 
 ```cpp
 static bool Contains(StringView spec, UInt16 port) noexcept
@@ -5764,7 +5769,7 @@ static bool Contains(StringView spec, UInt16 port) noexcept
 - 参数 `spec`：端口范围列表，例如 "80,443,8000-8080"。
 - 参数 `port`：待判定端口。
 - 返回：规范合法且命中返回 true；规范非法返回 false。
-#### `PortRangeFast::IsValid`（方法）
+#### `PortRange::IsValid`（方法）
 
 ```cpp
 static bool IsValid(StringView spec, SizeType* rangeCount = nullptr) noexcept
@@ -5775,7 +5780,7 @@ static bool IsValid(StringView spec, SizeType* rangeCount = nullptr) noexcept
 - 参数 `spec`：端口范围列表。
 - 参数 `rangeCount`：可选输出：范围段数量。
 - 返回：至少一段且全部合法返回 true。
-#### `PortRangeFast::CoveredCount`（方法）
+#### `PortRange::CoveredCount`（方法）
 
 ```cpp
 static SizeType CoveredCount(StringView spec) noexcept
@@ -5785,7 +5790,7 @@ static SizeType CoveredCount(StringView spec) noexcept
 
 - 参数 `spec`：端口范围列表。
 - 返回：各段长度之和；非法返回 0。
-#### `PortRangeFast::ParseRange`（方法）
+#### `PortRange::ParseRange`（方法）
 
 ```cpp
 static bool ParseRange(StringView token, UInt16& low, UInt16& high) noexcept
@@ -5797,23 +5802,23 @@ static bool ParseRange(StringView token, UInt16& low, UInt16& high) noexcept
 - 参数 `low`：输出下界。
 - 参数 `high`：输出上界。
 - 返回：格式合法且 low <= high 返回 true。
-#### `QueryStringFast`（类型）
+#### `QueryStringOps`（类型）
 
 ```cpp
-class QueryStringFast final {
+class QueryStringOps final {
 ```
 
 URL 查询串键值遍历与百分号解码工具。
 
-#### `QueryStringFast::QueryStringFast`（方法）
+#### `QueryStringOps::QueryStringOps`（方法）
 
 ```cpp
-QueryStringFast()
+QueryStringOps()
 ```
 
 静态类，禁止实例化。
 
-#### `QueryStringFast::NextPair`（方法）
+#### `QueryStringOps::NextPair`（方法）
 
 ```cpp
 static bool NextPair(StringView query, SizeType& offset, StringView& key, StringView& value) noexcept
@@ -5826,7 +5831,7 @@ static bool NextPair(StringView query, SizeType& offset, StringView& key, String
 - 参数 `key`：输出等号前的原始键视图。
 - 参数 `value`：输出等号后的原始值视图；无等号时为空。
 - 返回：读到键值对返回 true；结束时返回 false。
-#### `QueryStringFast::CountPairs`（方法）
+#### `QueryStringOps::CountPairs`（方法）
 
 ```cpp
 static SizeType CountPairs(StringView query) noexcept
@@ -5836,7 +5841,7 @@ static SizeType CountPairs(StringView query) noexcept
 
 - 参数 `query`：查询串。
 - 返回：键值对个数。
-#### `QueryStringFast::Find`（方法）
+#### `QueryStringOps::Find`（方法）
 
 ```cpp
 static bool Find(StringView query, StringView wantedKey, StringView& value) noexcept
@@ -5848,7 +5853,7 @@ static bool Find(StringView query, StringView wantedKey, StringView& value) noex
 - 参数 `wantedKey`：要查找的完整键（未解码）。
 - 参数 `value`：找到时写入原始值视图。
 - 返回：找到返回 true；否则返回 false 且不改 value。
-#### `QueryStringFast::PercentDecode`（方法）
+#### `QueryStringOps::PercentDecode`（方法）
 
 ```cpp
 static bool PercentDecode(StringView input, bool plusAsSpace, String& output)
@@ -5860,23 +5865,23 @@ static bool PercentDecode(StringView input, bool plusAsSpace, String& output)
 - 参数 `plusAsSpace`：是否把 '+' 解码为空格。
 - 参数 `output`：输出字符串，先清空后写入；非法输入保持不变。
 - 返回：解码成功返回 true；存在不完整或非法 % 转义返回 false。
-#### `StatusLineFast`（类型）
+#### `StatusLine`（类型）
 
 ```cpp
-class StatusLineFast final {
+class StatusLine final {
 ```
 
 HTTP 状态行解析与生成工具。
 
-#### `StatusLineFast::StatusLineFast`（方法）
+#### `StatusLine::StatusLine`（方法）
 
 ```cpp
-StatusLineFast()
+StatusLine()
 ```
 
 静态类，禁止实例化。
 
-#### `StatusLineFast::IsHttpVersion`（方法）
+#### `StatusLine::IsHttpVersion`（方法）
 
 ```cpp
 static bool IsHttpVersion(StringView version) noexcept
@@ -5886,7 +5891,7 @@ static bool IsHttpVersion(StringView version) noexcept
 
 - 参数 `version`：版本视图。
 - 返回：符合返回 true。
-#### `StatusLineFast::Parse`（方法）
+#### `StatusLine::Parse`（方法）
 
 ```cpp
 static bool Parse(StringView line, StringView& version, UInt16& status, StringView& reason) noexcept
@@ -5899,7 +5904,7 @@ static bool Parse(StringView line, StringView& version, UInt16& status, StringVi
 - 参数 `status`：成功时写入三位状态码。
 - 参数 `reason`：成功时写入原因短语视图，可为空。
 - 返回：格式合法返回 true；否则返回 false 且不改输出。
-#### `StatusLineFast::Build`（方法）
+#### `StatusLine::Build`（方法）
 
 ```cpp
 static SizeType Build(StringView version, UInt16 status, StringView reason, String& output)
@@ -5912,23 +5917,23 @@ static SizeType Build(StringView version, UInt16 status, StringView reason, Stri
 - 参数 `reason`：原因短语，可为空。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：输出字节数。
-#### `UrlCodecFast`（类型）
+#### `UrlCodec`（类型）
 
 ```cpp
-class UrlCodecFast final {
+class UrlCodec final {
 ```
 
 URL 百分号编解码器。
 
-#### `UrlCodecFast::UrlCodecFast`（方法）
+#### `UrlCodec::UrlCodec`（方法）
 
 ```cpp
-UrlCodecFast()
+UrlCodec()
 ```
 
 静态类，禁止实例化。
 
-#### `UrlCodecFast::SafeTable`（方法）
+#### `UrlCodec::SafeTable`（方法）
 
 ```cpp
 static const UInt8* SafeTable() noexcept
@@ -5937,7 +5942,7 @@ static const UInt8* SafeTable() noexcept
 返回 256 项安全字节位图（unreserved 字符置 1）。
 
 - 返回：只读表指针。
-#### `UrlCodecFast::Encode`（方法）
+#### `UrlCodec::Encode`（方法）
 
 ```cpp
 static String Encode(StringView text, bool spaceAsPlus = false, bool keepSlash = false)
@@ -5949,7 +5954,7 @@ static String Encode(StringView text, bool spaceAsPlus = false, bool keepSlash =
 - 参数 `spaceAsPlus`：true 时空格编码为 '+'（application/x-www-form-urlencoded）。
 - 参数 `keepSlash`：true 时保留 '/' 不编码（路径整体编码）。
 - 返回：编码后的文本。
-#### `UrlCodecFast::AppendEncoded`（方法）
+#### `UrlCodec::AppendEncoded`（方法）
 
 ```cpp
 static void AppendEncoded(StringView text, String& output, bool spaceAsPlus = false, bool keepSlash = false)
@@ -5961,7 +5966,7 @@ static void AppendEncoded(StringView text, String& output, bool spaceAsPlus = fa
 - 参数 `output`：追加目标。
 - 参数 `spaceAsPlus`：空格是否编码为 '+'。
 - 参数 `keepSlash`：是否保留 '/'。
-#### `UrlCodecFast::DecodeInto`（方法）
+#### `UrlCodec::DecodeInto`（方法）
 
 ```cpp
 static bool DecodeInto(StringView text, String& output, bool plusAsSpace = false)
@@ -5973,7 +5978,7 @@ static bool DecodeInto(StringView text, String& output, bool plusAsSpace = false
 - 参数 `output`：追加目标。
 - 参数 `plusAsSpace`：true 时 '+' 还原为空格。
 - 返回：全部 % 后均为两个十六进制字符返回 true，否则 false 且不追加。
-#### `UrlCodecFast::DecodeOrEmpty`（方法）
+#### `UrlCodec::DecodeOrEmpty`（方法）
 
 ```cpp
 static String DecodeOrEmpty(StringView text, bool plusAsSpace = false)
@@ -5984,23 +5989,23 @@ static String DecodeOrEmpty(StringView text, bool plusAsSpace = false)
 - 参数 `text`：编码文本。
 - 参数 `plusAsSpace`：'+' 是否还原为空格。
 - 返回：解码结果。
-#### `UrlPathJoinFast`（类型）
+#### `UrlPathJoin`（类型）
 
 ```cpp
-class UrlPathJoinFast final {
+class UrlPathJoin final {
 ```
 
 URL 路径拼接与点段（. / ..）消除。
 
-#### `UrlPathJoinFast::UrlPathJoinFast`（方法）
+#### `UrlPathJoin::UrlPathJoin`（方法）
 
 ```cpp
-UrlPathJoinFast()
+UrlPathJoin()
 ```
 
 静态类，禁止实例化。
 
-#### `UrlPathJoinFast::RemoveDotSegments`（方法）
+#### `UrlPathJoin::RemoveDotSegments`（方法）
 
 ```cpp
 static SizeType RemoveDotSegments(StringView path, String& output)
@@ -6011,7 +6016,7 @@ static SizeType RemoveDotSegments(StringView path, String& output)
 - 参数 `path`：输入路径。
 - 参数 `output`：输出路径（先清空）。
 - 返回：输出字节数。
-#### `UrlPathJoinFast::Resolve`（方法）
+#### `UrlPathJoin::Resolve`（方法）
 
 ```cpp
 static SizeType Resolve(StringView basePath, StringView reference, String& output)
@@ -6023,6 +6028,100 @@ static SizeType Resolve(StringView basePath, StringView reference, String& outpu
 - 参数 `reference`：相对/绝对路径引用。
 - 参数 `output`：解析结果（先清空）。
 - 返回：输出字节数。
+#### `HttpDateTime`（类型）
+
+```cpp
+struct HttpDateTime {
+```
+
+HTTP 日期（RFC 7231 IMF-fixdate）的定长解析。
+
+- 说明：格式固定为 "Sun, 06 Nov 1994 08:49:37 GMT"，因此按位置取字段， 不做分词、不分配；月份走 12 项名称表，数字字段做范围校验。
+#### `HttpDateTime::Year`（字段）
+
+```cpp
+Int32 Year
+```
+
+年（如 1994）。
+
+#### `HttpDateTime::Month`（字段）
+
+```cpp
+Int32 Month
+```
+
+月（1-12）。
+
+#### `HttpDateTime::Day`（字段）
+
+```cpp
+Int32 Day
+```
+
+日（1-31）。
+
+#### `HttpDateTime::Hour`（字段）
+
+```cpp
+Int32 Hour
+```
+
+时（0-23）。
+
+#### `HttpDateTime::Minute`（字段）
+
+```cpp
+Int32 Minute
+```
+
+分（0-59）。
+
+#### `HttpDateTime::Second`（字段）
+
+```cpp
+Int32 Second
+```
+
+秒（0-60，允许闰秒）。
+
+#### `HttpDateParse`（类型）
+
+```cpp
+class HttpDateParse final {
+```
+
+HTTP 日期解析器。
+
+#### `HttpDateParse::HttpDateParse`（方法）
+
+```cpp
+HttpDateParse()
+```
+
+静态类，禁止实例化。
+
+#### `HttpDateParse::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, HttpDateTime& value)
+```
+
+解析 IMF-fixdate。
+
+- 参数 `text`：日期文本（29 字节）。
+- 参数 `value`：输出时间。
+- 返回：格式与取值合法返回 true。
+#### `HttpDateParse::LooksLikeDate`（方法）
+
+```cpp
+static bool LooksLikeDate(StringView text) noexcept
+```
+
+判断文本是否像 HTTP 日期。
+
+- 参数 `text`：日期文本。
+- 返回：格式匹配返回 true。
 ## ASL/Net/NetworkAddressing.h
 
 #### `MacAddressBits`（类型）

@@ -63,9 +63,9 @@
 #include "Symmetric.h"
 #include "ConstantTime.h"
 
-// ---- 合并自 Cryptography/Crc16Fast.h ----
+// ---- 合并自 Cryptography/Crc16.h ----
 // ============================================================================
-//  ASL/Cryptography/Crc16Fast.h
+//  ASL/Cryptography/Crc16.h
 //  CRC-16/CCITT-FALSE 查表路径：256 项 UInt16 表 + 增量 Update
 //
 //  为什么需要它
@@ -80,90 +80,11 @@
 
 namespace ASL::Cryptography
 {
-    /// <summary>CRC-16/CCITT-FALSE 查表计算工具。</summary>
-    class Crc16Fast final
-    {
-    public:
-        /// <summary>静态类，禁止实例化。</summary>
-        Crc16Fast() = delete;
-
-        /// <summary>返回 256 项 CRC-16/CCITT 表。</summary>
-        /// <returns>只读表指针。</returns>
-        [[nodiscard]] static const UInt16* Table() noexcept
-        {
-            struct TableData
-            {
-                UInt16 values[256];
-                TableData()
-                {
-                    for (UInt32 i = 0; i < 256; ++i)
-                    {
-                        UInt16 crc = static_cast<UInt16>(i << 8);
-                        for (UInt32 bit = 0; bit < 8; ++bit)
-                        {
-                            if ((crc & 0x8000u) != 0)
-                            {
-                                crc = static_cast<UInt16>((crc << 1) ^ 0x1021u);
-                            }
-                            else
-                            {
-                                crc = static_cast<UInt16>(crc << 1);
-                            }
-                        }
-                        values[i] = crc;
-                    }
-                }
-            };
-            static const TableData table;
-            return table.values;
-        }
-
-        /// <summary>在已有 CRC 状态上继续累计字节。</summary>
-        /// <param name="crc">当前 CRC 状态，新计算使用 0xFFFF。</param>
-        /// <param name="data">输入字节。</param>
-        /// <param name="length">字节数。</param>
-        /// <returns>更新后的 CRC 状态。</returns>
-        [[nodiscard]] static UInt16 Update(UInt16 crc, const UInt8* data,
-                                             SizeType length) noexcept
-        {
-            if (data == nullptr || length == 0) { return crc; }
-            const UInt16* table = Table();
-            for (SizeType i = 0; i < length; ++i)
-            {
-                const UInt8 index = static_cast<UInt8>(
-                    (crc >> 8) ^ data[i]);
-                crc = static_cast<UInt16>((crc << 8) ^ table[index]);
-            }
-            return crc;
-        }
-
-        /// <summary>使用给定初值计算字节串 CRC。</summary>
-        /// <param name="data">输入字节。</param>
-        /// <param name="length">字节数。</param>
-        /// <param name="initial">初始 CRC 状态。</param>
-        /// <returns>CRC 结果。</returns>
-        [[nodiscard]] static UInt16 ComputeWithInit(const UInt8* data,
-                                                      SizeType length,
-                                                      UInt16 initial) noexcept
-        {
-            return Update(initial, data, length);
-        }
-
-        /// <summary>以标准初值 0xFFFF 计算字节串 CRC-16/CCITT-FALSE。</summary>
-        /// <param name="data">输入字节。</param>
-        /// <param name="length">字节数。</param>
-        /// <returns>CRC 结果；空输入返回 0xFFFF。</returns>
-        [[nodiscard]] static UInt16 Compute(const UInt8* data,
-                                              SizeType length) noexcept
-        {
-            return Update(0xFFFFu, data, length);
-        }
-    };
 }  // namespace ASL::Cryptography
 
-// ---- 合并自 Cryptography/Crc32Fast.h ----
+// ---- 合并自 Cryptography/Crc32.h ----
 // ============================================================================
-//  ASL/Cryptography/Crc32Fast.h
+//  ASL/Cryptography/Crc32.h
 //  CRC-32 / CRC-32C 切片四字节表快速路径：单次 4 字节推进 + 流式状态
 //
 //  为什么需要它
@@ -179,158 +100,11 @@ namespace ASL::Cryptography
 
 namespace ASL::Cryptography
 {
-    /// <summary>CRC-32（IEEE）与 CRC-32C（Castagnoli）固定多项式快速实现。</summary>
-    class Crc32Fast final
-    {
-    public:
-        /// <summary>静态类，禁止实例化。</summary>
-        Crc32Fast() = delete;
-
-        /// <summary>CRC-32 初始余数（0xFFFFFFFF）。</summary>
-        /// <returns>未取反的初始状态。</returns>
-        [[nodiscard]] static UInt32 Init() noexcept { return 0xFFFFFFFFu; }
-
-        /// <summary>CRC-32 终点取反。</summary>
-        /// <param name="state">Update 返回的内部状态。</param>
-        /// <returns>最终校验值。</returns>
-        [[nodiscard]] static UInt32 Finalize(UInt32 state) noexcept
-        {
-            return state ^ 0xFFFFFFFFu;
-        }
-
-        /// <summary>按 4 字节切片更新 CRC-32（IEEE 多项式 0xEDB88320）内部状态。</summary>
-        /// <param name="state">当前内部状态（首次传 Init()）。</param>
-        /// <param name="data">字节起点（length 为 0 时可为空）。</param>
-        /// <param name="length">字节数。</param>
-        /// <returns>更新后的内部状态。</returns>
-        [[nodiscard]] static UInt32 UpdateIso(UInt32 state, const UInt8* data,
-                                               SizeType length) noexcept
-        {
-            if (data == nullptr || length == 0) { return state; }
-            const UInt32 (*table)[256] = Table(false);
-            SizeType i = 0;
-            for (; i + 4 <= length; i += 4)
-            {
-                const UInt32 word = static_cast<UInt32>(data[i]) |
-                    (static_cast<UInt32>(data[i + 1]) << 8) |
-                    (static_cast<UInt32>(data[i + 2]) << 16) |
-                    (static_cast<UInt32>(data[i + 3]) << 24);
-                state ^= word;
-                state = table[3][state & 0xFFu] ^
-                        table[2][(state >> 8) & 0xFFu] ^
-                        table[1][(state >> 16) & 0xFFu] ^
-                        table[0][(state >> 24) & 0xFFu];
-            }
-            for (; i < length; ++i)
-            {
-                state = (state >> 8) ^ table[0][(state ^ data[i]) & 0xFFu];
-            }
-            return state;
-        }
-
-        /// <summary>按 4 字节切片更新 CRC-32C（Castagnoli 多项式 0x82F63B78）。</summary>
-        /// <param name="state">当前内部状态（首次传 Init()）。</param>
-        /// <param name="data">字节起点。</param>
-        /// <param name="length">字节数。</param>
-        /// <returns>更新后的内部状态。</returns>
-        [[nodiscard]] static UInt32 UpdateCastagnoli(UInt32 state,
-                                                      const UInt8* data,
-                                                      SizeType length) noexcept
-        {
-            if (data == nullptr || length == 0) { return state; }
-            const UInt32 (*table)[256] = Table(true);
-            SizeType i = 0;
-            for (; i + 4 <= length; i += 4)
-            {
-                const UInt32 word = static_cast<UInt32>(data[i]) |
-                    (static_cast<UInt32>(data[i + 1]) << 8) |
-                    (static_cast<UInt32>(data[i + 2]) << 16) |
-                    (static_cast<UInt32>(data[i + 3]) << 24);
-                state ^= word;
-                state = table[3][state & 0xFFu] ^
-                        table[2][(state >> 8) & 0xFFu] ^
-                        table[1][(state >> 16) & 0xFFu] ^
-                        table[0][(state >> 24) & 0xFFu];
-            }
-            for (; i < length; ++i)
-            {
-                state = (state >> 8) ^ table[0][(state ^ data[i]) & 0xFFu];
-            }
-            return state;
-        }
-
-        /// <summary>计算 CRC-32（IEEE）校验值。</summary>
-        /// <param name="data">字节起点。</param>
-        /// <param name="length">字节数。</param>
-        /// <returns>32 位校验值；空输入返回 0。</returns>
-        [[nodiscard]] static UInt32 ComputeIso(const UInt8* data,
-                                                SizeType length) noexcept
-        {
-            return Finalize(UpdateIso(Init(), data, length));
-        }
-
-        /// <summary>计算 CRC-32C（Castagnoli）校验值。</summary>
-        /// <param name="data">字节起点。</param>
-        /// <param name="length">字节数。</param>
-        /// <returns>32 位校验值；空输入返回 0。</returns>
-        [[nodiscard]] static UInt32 ComputeCastagnoli(const UInt8* data,
-                                                       SizeType length) noexcept
-        {
-            return Finalize(UpdateCastagnoli(Init(), data, length));
-        }
-
-        /// <summary>计算字符串字节的 CRC-32（IEEE）校验值。</summary>
-        /// <param name="text">输入文本。</param>
-        /// <returns>32 位校验值。</returns>
-        [[nodiscard]] static UInt32 ComputeIso(StringView text) noexcept
-        {
-            return ComputeIso(reinterpret_cast<const UInt8*>(text.Data()),
-                              text.Length());
-        }
-
-    private:
-        static const UInt32 (*Table(bool castagnoli))[256]
-        {
-            struct Tables
-            {
-                UInt32 iso[4][256];
-                UInt32 castagnoli[4][256];
-                Tables()
-                {
-                    Build(iso, 0xEDB88320u);
-                    Build(castagnoli, 0x82F63B78u);
-                }
-                static void Build(UInt32 table[4][256], UInt32 polynomial)
-                {
-                    for (UInt32 n = 0; n < 256; ++n)
-                    {
-                        UInt32 c = n;
-                        for (int k = 0; k < 8; ++k)
-                        {
-                            c = (c & 1u) != 0 ? (polynomial ^ (c >> 1)) : (c >> 1);
-                        }
-                        table[0][n] = c;
-                    }
-                    for (int slice = 1; slice < 4; ++slice)
-                    {
-                        for (UInt32 n = 0; n < 256; ++n)
-                        {
-                            const UInt32 previous = table[slice - 1][n];
-                            table[slice][n] = (previous >> 8) ^
-                                table[0][previous & 0xFFu];
-                        }
-                    }
-                }
-            };
-            static const Tables tables;
-            return castagnoli ? tables.castagnoli : tables.iso;
-        }
-    };
 }  // namespace ASL::Cryptography
 
-// ---- 合并自 Cryptography/Crc64Fast.h ----
+// ---- 合并自 Cryptography/Crc64Ops.h ----
 // ============================================================================
-//  ASL/Cryptography/Crc64Fast.h
+//  ASL/Cryptography/Crc64Ops.h
 //  CRC-64/XZ 切片八字节表快速路径：64 位余数 + 流式分段更新
 //
 //  为什么需要它
@@ -347,11 +121,11 @@ namespace ASL::Cryptography
 namespace ASL::Cryptography
 {
     /// <summary>CRC-64/XZ 切片表快速实现。</summary>
-    class Crc64Fast final
+    class Crc64Ops final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        Crc64Fast() = delete;
+        Crc64Ops() = delete;
 
         /// <summary>CRC-64/XZ 初始内部状态（全 1）。</summary>
         /// <returns>未取反初始余数。</returns>
@@ -454,9 +228,9 @@ namespace ASL::Cryptography
     };
 }  // namespace ASL::Cryptography
 
-// ---- 合并自 Cryptography/Crc8Fast.h ----
+// ---- 合并自 Cryptography/Crc8.h ----
 // ============================================================================
-//  ASL/Cryptography/Crc8Fast.h
+//  ASL/Cryptography/Crc8.h
 //  CRC-8/SMBUS 查表路径：多项式 0x07、初值 0x00，单字节一次查表
 //
 //  为什么需要它
@@ -470,89 +244,11 @@ namespace ASL::Cryptography
 
 namespace ASL::Cryptography
 {
-    /// <summary>CRC-8（多项式 0x07）查表计算工具。</summary>
-    class Crc8Fast final
-    {
-    public:
-        /// <summary>静态类，禁止实例化。</summary>
-        Crc8Fast() = delete;
-
-        /// <summary>返回 256 项 CRC-8 表。</summary>
-        /// <returns>只读表指针。</returns>
-        [[nodiscard]] static const UInt8* Table() noexcept
-        {
-            struct TableData
-            {
-                UInt8 values[256];
-                TableData()
-                {
-                    for (UInt32 i = 0; i < 256; ++i)
-                    {
-                        UInt8 crc = static_cast<UInt8>(i);
-                        for (UInt32 bit = 0; bit < 8; ++bit)
-                        {
-                            if ((crc & 0x80u) != 0)
-                            {
-                                crc = static_cast<UInt8>(
-                                    static_cast<UInt8>(crc << 1) ^ 0x07u);
-                            }
-                            else
-                            {
-                                crc = static_cast<UInt8>(crc << 1);
-                            }
-                        }
-                        values[i] = crc;
-                    }
-                }
-            };
-            static const TableData table;
-            return table.values;
-        }
-
-        /// <summary>在已有 CRC 状态上继续累计字节。</summary>
-        /// <param name="crc">当前 CRC 状态，新计算使用 0x00。</param>
-        /// <param name="data">输入字节。</param>
-        /// <param name="length">字节数。</param>
-        /// <returns>更新后的 CRC 状态。</returns>
-        [[nodiscard]] static UInt8 Update(UInt8 crc, const UInt8* data,
-                                            SizeType length) noexcept
-        {
-            if (data == nullptr || length == 0) { return crc; }
-            const UInt8* table = Table();
-            for (SizeType i = 0; i < length; ++i)
-            {
-                crc = table[crc ^ data[i]];
-            }
-            return crc;
-        }
-
-        /// <summary>使用给定初值计算字节串 CRC-8。</summary>
-        /// <param name="data">输入字节。</param>
-        /// <param name="length">字节数。</param>
-        /// <param name="initial">初始 CRC 状态。</param>
-        /// <returns>CRC 结果。</returns>
-        [[nodiscard]] static UInt8 ComputeWithInit(const UInt8* data,
-                                                     SizeType length,
-                                                     UInt8 initial) noexcept
-        {
-            return Update(initial, data, length);
-        }
-
-        /// <summary>以标准初值 0x00 计算字节串 CRC-8/SMBUS。</summary>
-        /// <param name="data">输入字节。</param>
-        /// <param name="length">字节数。</param>
-        /// <returns>CRC 结果；空输入返回 0。</returns>
-        [[nodiscard]] static UInt8 Compute(const UInt8* data,
-                                             SizeType length) noexcept
-        {
-            return Update(0x00u, data, length);
-        }
-    };
 }  // namespace ASL::Cryptography
 
-// ---- 合并自 Cryptography/FnvHashFast.h ----
+// ---- 合并自 Cryptography/FnvHash.h ----
 // ============================================================================
-//  ASL/Cryptography/FnvHashFast.h
+//  ASL/Cryptography/FnvHash.h
 //  FNV-1a 32/64 位哈希：逐字节异或乘素数，支持分段增量状态
 //
 //  为什么需要它
@@ -567,11 +263,11 @@ namespace ASL::Cryptography
 namespace ASL::Cryptography
 {
     /// <summary>FNV-1a 32/64 位哈希计算工具。</summary>
-    class FnvHashFast final
+    class FnvHash final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        FnvHashFast() = delete;
+        FnvHash() = delete;
 
         /// <summary>FNV-1a 32 位偏移基数。</summary>
         /// <returns>2166136261。</returns>
@@ -658,3 +354,323 @@ namespace ASL::Cryptography
         }
     };
 }  // namespace ASL::Cryptography
+
+// ---- 合并自 Cryptography/Crc16CcittFast.h（已移除 Fast 后缀）----
+namespace ASL::Cryptography
+{
+    /// <summary>CRC-16/CCITT-FALSE（多项式 0x1021，初值 0xFFFF）。</summary>
+    /// <remarks>
+    /// 用 256 项查表把逐位循环摊到编译期；表在首次调用时按位生成，
+    /// 之后每次更新只需一次查表与一次异或移位。
+    /// </remarks>
+    class Crc16Ccitt final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        Crc16Ccitt() = delete;
+        /// <summary>多项式。</summary>
+        static constexpr UInt16 Polynomial = 0x1021u;
+        /// <summary>计算 CRC。</summary>
+        /// <param name="data">数据。</param>
+        /// <param name="count">字节数。</param>
+        /// <returns>CRC 值。</returns>
+        [[nodiscard]] static UInt16 Compute(const Byte* data, SizeType count) noexcept
+        {
+            return Update(0xFFFFu, data, count);
+        }
+        /// <summary>在已有 CRC 上追加数据。</summary>
+        /// <param name="crc">当前 CRC。</param>
+        /// <param name="data">数据。</param>
+        /// <param name="count">字节数。</param>
+        /// <returns>更新后的 CRC。</returns>
+        static UInt16 Update(UInt16 crc, const Byte* data, SizeType count) noexcept
+        {
+            if (data == nullptr) { return crc; }
+            const UInt16* table = Table();
+            UInt16 value = crc;
+            for (SizeType i = 0; i < count; ++i)
+            {
+                value = static_cast<UInt16>((value << 8)
+                                            ^ table[((value >> 8) ^ data[i]) & 0xFFu]);
+            }
+            return value;
+        }
+        /// <summary>单字节更新（供流式调用）。</summary>
+        /// <param name="crc">当前 CRC。</param>
+        /// <param name="value">字节。</param>
+        /// <returns>更新后的 CRC。</returns>
+        [[nodiscard]] static UInt16 Step(UInt16 crc, Byte value) noexcept
+        {
+            const UInt16* table = Table();
+            return static_cast<UInt16>((crc << 8) ^ table[((crc >> 8) ^ value) & 0xFFu]);
+        }
+    private:
+        /// <summary>取查表。</summary>
+        /// <returns>表首指针。</returns>
+        [[nodiscard]] static const UInt16* Table() noexcept
+        {
+            static UInt16 table[256];
+            static bool ready = false;
+            if (!ready)
+            {
+                for (UInt32 i = 0; i < 256; ++i)
+                {
+                    UInt16 value = static_cast<UInt16>(i << 8);
+                    for (int bit = 0; bit < 8; ++bit)
+                    {
+                        value = (value & 0x8000u) != 0
+                            ? static_cast<UInt16>((value << 1) ^ Polynomial)
+                            : static_cast<UInt16>(value << 1);
+                    }
+                    table[i] = value;
+                }
+                ready = true;
+            }
+            return table;
+        }
+    };
+}
+
+// ---- 合并自 Cryptography/Crc8TableFast.h（已移除 Fast 后缀）----
+namespace ASL::Cryptography
+{
+    /// <summary>CRC-8（poly 0x07，init 0x00）查表实现。</summary>
+    /// <remarks>
+    /// 8 位 CRC 常见于传感器总线与短报文校验；256 项表把逐位循环
+    /// 压缩成一次查表与一次异或，适合逐字节流式更新。
+    /// </remarks>
+    class Crc8Table final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        Crc8Table() = delete;
+        /// <summary>多项式。</summary>
+        static constexpr Byte Polynomial = 0x07u;
+        /// <summary>计算 CRC。</summary>
+        /// <param name="data">数据。</param>
+        /// <param name="count">字节数。</param>
+        /// <returns>CRC-8 值。</returns>
+        [[nodiscard]] static Byte Compute(const Byte* data, SizeType count) noexcept
+        {
+            return Update(0x00u, data, count);
+        }
+        /// <summary>在已有 CRC 上追加数据。</summary>
+        /// <param name="crc">当前 CRC。</param>
+        /// <param name="data">数据。</param>
+        /// <param name="count">字节数。</param>
+        /// <returns>更新后的 CRC。</returns>
+        static Byte Update(Byte crc, const Byte* data, SizeType count) noexcept
+        {
+            if (data == nullptr) { return crc; }
+            const Byte* table = Table();
+            Byte value = crc;
+            for (SizeType i = 0; i < count; ++i)
+            {
+                value = table[value ^ data[i]];
+            }
+            return value;
+        }
+        /// <summary>单字节更新。</summary>
+        /// <param name="crc">当前 CRC。</param>
+        /// <param name="value">字节。</param>
+        /// <returns>更新后的 CRC。</returns>
+        [[nodiscard]] static Byte Step(Byte crc, Byte value) noexcept
+        {
+            return Table()[crc ^ value];
+        }
+    private:
+        /// <summary>取查表。</summary>
+        /// <returns>表首指针。</returns>
+        [[nodiscard]] static const Byte* Table() noexcept
+        {
+            static Byte table[256];
+            static bool ready = false;
+            if (!ready)
+            {
+                for (UInt32 i = 0; i < 256; ++i)
+                {
+                    Byte value = static_cast<Byte>(i);
+                    for (int bit = 0; bit < 8; ++bit)
+                    {
+                        value = (value & 0x80u) != 0
+                            ? static_cast<Byte>((value << 1) ^ Polynomial)
+                            : static_cast<Byte>(value << 1);
+                    }
+                    table[i] = value;
+                }
+                ready = true;
+            }
+            return table;
+        }
+    };
+}
+
+// ---- 合并自 Cryptography/Fnv1a64Fast.h（已移除 Fast 后缀）----
+namespace ASL::Cryptography
+{
+    /// <summary>FNV-1a 64 位非加密哈希。</summary>
+    /// <remarks>
+    /// 每字节一次异或 + 一次乘法，实现极短；质数与偏移基为规范常量，
+    /// 增量接口允许把多次写入串成一条哈希（例如分块计算）。
+    /// </remarks>
+    class Fnv1a64 final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        Fnv1a64() = delete;
+        /// <summary>FNV 偏移基。</summary>
+        static constexpr UInt64 OffsetBasis = 14695981039346656037ull;
+        /// <summary>FNV 质数。</summary>
+        static constexpr UInt64 Prime = 1099511628211ull;
+        /// <summary>计算字节序列哈希。</summary>
+        /// <param name="data">数据。</param>
+        /// <param name="count">字节数。</param>
+        /// <returns>64 位哈希。</returns>
+        [[nodiscard]] static UInt64 Hash(const Byte* data, SizeType count) noexcept
+        {
+            return Update(OffsetBasis, data, count);
+        }
+        /// <summary>计算文本哈希。</summary>
+        /// <param name="text">文本。</param>
+        /// <returns>64 位哈希。</returns>
+        [[nodiscard]] static UInt64 HashText(StringView text) noexcept
+        {
+            return Update(OffsetBasis, reinterpret_cast<const Byte*>(text.Data()), text.Length());
+        }
+        /// <summary>在已有哈希上继续累加。</summary>
+        /// <param name="hash">当前哈希值。</param>
+        /// <param name="data">追加数据。</param>
+        /// <param name="count">字节数。</param>
+        /// <returns>更新后的哈希。</returns>
+        static UInt64 Update(UInt64 hash, const Byte* data, SizeType count) noexcept
+        {
+            if (data == nullptr) { return hash; }
+            UInt64 value = hash;
+            for (SizeType i = 0; i < count; ++i)
+            {
+                value ^= data[i];
+                value *= Prime;
+            }
+            return value;
+        }
+        /// <summary>把哈希映射到 2 的幂大小的桶。</summary>
+        /// <param name="hash">哈希值。</param>
+        /// <param name="bucketCount">桶数（2 的幂）。</param>
+        /// <returns>桶下标。</returns>
+        [[nodiscard]] static SizeType Bucket(UInt64 hash, SizeType bucketCount) noexcept
+        {
+            if (bucketCount == 0) { return 0; }
+            return static_cast<SizeType>(hash & static_cast<UInt64>(bucketCount - 1));
+        }
+    };
+}
+
+// ---- 合并自 Cryptography/XorBytesFast.h（已移除 Fast 后缀）----
+namespace ASL::Cryptography
+{
+    /// <summary>字节缓冲异或（8 字节字批处理）。</summary>
+    /// <remarks>
+    /// 掩码/密钥长度远小于数据时，异或本身是带宽瓶颈；
+    /// 按 8 字节字写比逐字节写减少约 7/8 的存储指令。
+    /// </remarks>
+    class XorBytes final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        XorBytes() = delete;
+        /// <summary>就地异或掩码（掩码循环复用）。</summary>
+        /// <param name="data">待处理缓冲。</param>
+        /// <param name="count">字节数。</param>
+        /// <param name="mask">掩码。</param>
+        /// <param name="maskLength">掩码长度（可为 0，此时直接返回）。</param>
+        /// <returns>处理的字节数。</returns>
+        static SizeType ApplyInPlace(Byte* data, SizeType count, const Byte* mask,
+                                     SizeType maskLength) noexcept
+        {
+            if (data == nullptr || mask == nullptr || maskLength == 0) { return 0; }
+            SizeType index = 0;
+            while (index + 8 <= count)
+            {
+                UInt64 word = Read64(data + index);
+                for (SizeType i = 0; i < 8; ++i)
+                {
+                    const SizeType maskIndex = (index + i) % maskLength;
+                    word ^= static_cast<UInt64>(mask[maskIndex]) << (i * 8);
+                }
+                Write64(data + index, word);
+                index += 8;
+            }
+            for (; index < count; ++index)
+            {
+                data[index] = static_cast<Byte>(data[index] ^ mask[index % maskLength]);
+            }
+            return count;
+        }
+        /// <summary>异或结果写入目标缓冲。</summary>
+        /// <param name="destination">目标缓冲。</param>
+        /// <param name="left">左操作数。</param>
+        /// <param name="right">右操作数。</param>
+        /// <param name="count">字节数。</param>
+        /// <returns>写入的字节数。</returns>
+        static SizeType Combine(Byte* destination, const Byte* left, const Byte* right,
+                                SizeType count) noexcept
+        {
+            if (destination == nullptr || left == nullptr || right == nullptr) { return 0; }
+            for (SizeType i = 0; i < count; ++i)
+            {
+                destination[i] = static_cast<Byte>(left[i] ^ right[i]);
+            }
+            return count;
+        }
+        /// <summary>把固定单字节掩码应用到缓冲。</summary>
+        /// <param name="data">缓冲。</param>
+        /// <param name="count">字节数。</param>
+        /// <param name="value">掩码字节。</param>
+        /// <returns>处理的字节数。</returns>
+        static SizeType ApplyByte(Byte* data, SizeType count, Byte value) noexcept
+        {
+            if (data == nullptr) { return 0; }
+            for (SizeType i = 0; i < count; ++i)
+            {
+                data[i] = static_cast<Byte>(data[i] ^ value);
+            }
+            return count;
+        }
+        /// <summary>统计异或结果中非零字节个数。</summary>
+        /// <param name="left">左缓冲。</param>
+        /// <param name="right">右缓冲。</param>
+        /// <param name="count">字节数。</param>
+        /// <returns>不同字节的个数。</returns>
+        [[nodiscard]] static SizeType DifferenceCount(const Byte* left, const Byte* right,
+                                                      SizeType count) noexcept
+        {
+            if (left == nullptr || right == nullptr) { return 0; }
+            SizeType total = 0;
+            for (SizeType i = 0; i < count; ++i)
+            {
+                total += left[i] != right[i] ? 1u : 0u;
+            }
+            return total;
+        }
+    private:
+        /// <summary>按小端读 8 字节。</summary>
+        /// <param name="source">源指针。</param>
+        /// <returns>读到的值。</returns>
+        [[nodiscard]] static UInt64 Read64(const Byte* source) noexcept
+        {
+            UInt64 value = 0;
+            for (int i = 7; i >= 0; --i) { value = (value << 8) | source[i]; }
+            return value;
+        }
+        /// <summary>按小端写 8 字节。</summary>
+        /// <param name="destination">目标指针。</param>
+        /// <param name="value">写入值。</param>
+        static void Write64(Byte* destination, UInt64 value) noexcept
+        {
+            for (int i = 0; i < 8; ++i)
+            {
+                destination[i] = static_cast<Byte>((value >> (i * 8)) & 0xFFull);
+            }
+        }
+    };
+}

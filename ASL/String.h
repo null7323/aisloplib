@@ -183,6 +183,69 @@ namespace ASL
             return nullptr;
         }
 
+        /// <summary>从尾部向前查找字符（8 字节 SWAR 反向扫描 + 标量收尾）。</summary>
+        /// <param name="text">字符缓冲区首地址。</param>
+        /// <param name="count">字符数。</param>
+        /// <param name="target">目标字符。</param>
+        /// <returns>最后一个匹配位置；未找到返回 nullptr。</returns>
+        template <typename CharT>
+        [[nodiscard]] inline const CharT* FindLastCharacter(const CharT* text, SizeType count, CharT target) noexcept
+        {
+            if (text == nullptr || count == 0)
+            {
+                return nullptr;
+            }
+            if constexpr (sizeof(CharT) == 1)
+            {
+                const UInt8 needle = static_cast<UInt8>(target);
+                SizeType index = count;
+                if (count >= 8)
+                {
+                    const UInt64 pattern = 0x0101010101010101ull * static_cast<UInt64>(needle);
+                    while (index >= 8)
+                    {
+                        UInt64 word = 0;
+                        std::memcpy(&word, text + index - 8, 8);
+                        const UInt64 x = word ^ pattern;
+                        const UInt64 zero = (x - 0x0101010101010101ull) & ~x & 0x8080808080808080ull;
+                        if (zero != 0)
+                        {
+                            for (int k = 7; k >= 0; --k)
+                            {
+                                if ((zero & (0x80ull << (k * 8))) != 0)
+                                {
+                                    return text + index - 8 + static_cast<SizeType>(k);
+                                }
+                            }
+                        }
+                        index -= 8;
+                    }
+                }
+                while (index > 0)
+                {
+                    --index;
+                    if (static_cast<UInt8>(text[index]) == needle)
+                    {
+                        return text + index;
+                    }
+                }
+                return nullptr;
+            }
+            else
+            {
+                SizeType index = count;
+                while (index > 0)
+                {
+                    --index;
+                    if (text[index] == target)
+                    {
+                        return text + index;
+                    }
+                }
+                return nullptr;
+            }
+        }
+
         /// <summary>
         /// 两位数字查表：一次除法产出两位，19 位整数的除法次数从 19 降到 10。
         /// 表本身 201 字节，编译期生成，不占运行时初始化。
@@ -775,6 +838,10 @@ namespace ASL
             {
                 return NPos;
             }
+            if (pattern.viewLength == 1)
+            {
+                return IndexOf(pattern.viewData[0]);
+            }
             const SizeType limit = viewLength - pattern.viewLength;
             for (SizeType start = 0; start <= limit; ++start)
             {
@@ -850,12 +917,9 @@ namespace ASL
             {
                 return NPos;
             }
-            SizeType index = start < viewLength ? start + 1 : viewLength;
-            while (index-- > 0)
-            {
-                if (viewData[index] == value) { return index; }
-            }
-            return NPos;
+            const SizeType end = start < viewLength ? start + 1 : viewLength;
+            const CharT* found = Detail::FindLastCharacter(viewData, end, value);
+            return (found == nullptr) ? NPos : static_cast<SizeType>(found - viewData);
         }
 
         /// <summary>反向查找子串（取最右一次出现）。</summary>
@@ -871,14 +935,20 @@ namespace ASL
             {
                 return NPos;
             }
-            SizeType index = viewLength - pattern.viewLength + 1;
-            while (index-- > 0)
+            SizeType window = viewLength - pattern.viewLength + 1;
+            while (window > 0)
             {
-                if (Traits::Compare(viewData + index, pattern.viewData,
-                                    pattern.viewLength) == 0)
+                const CharT* hit = Detail::FindLastCharacter(viewData, window, pattern.viewData[0]);
+                if (hit == nullptr)
+                {
+                    return NPos;
+                }
+                const SizeType index = static_cast<SizeType>(hit - viewData);
+                if (Traits::Compare(hit, pattern.viewData, pattern.viewLength) == 0)
                 {
                     return index;
                 }
+                window = index;
             }
             return NPos;
         }

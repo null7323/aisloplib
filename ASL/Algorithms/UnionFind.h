@@ -229,5 +229,86 @@ namespace ASL::Algorithms
         std::vector<SizeType> parents;   ///< parent[i] 为 i 的父节点；根节点 parent[root] == root。
         std::vector<SizeType> sizes;     ///< 仅根节点有效：该集合的元素个数。
         SizeType componentCount;         ///< 当前集合个数，成功 Union 时自减。
+        public:
+        /// <summary>初始化父指针（每个元素自成一棵树）。</summary>
+        /// <param name="parent">父指针数组。</param>
+        /// <param name="count">元素个数。</param>
+        /// <returns>初始化的元素个数。</returns>
+        static SizeType Init(UInt32* parent, SizeType count) noexcept
+        {
+            if (parent == nullptr) { return 0; }
+            for (SizeType index = 0; index < count; ++index)
+            {
+                parent[index] = static_cast<UInt32>(index);
+            }
+            return count;
+        }
+        /// <summary>求所在树的根（路径减半）。</summary>
+        /// <param name="parent">父指针数组。</param>
+        /// <param name="node">起始结点。</param>
+        /// <returns>根结点。</returns>
+        static UInt32 Find(UInt32* parent, UInt32 node) noexcept
+        {
+            while (parent[node] != node)
+            {
+                parent[node] = parent[parent[node]];
+                node = parent[node];
+            }
+            return node;
+        }
+        /// <summary>合并两个集合。</summary>
+        /// <param name="parent">父指针数组。</param>
+        /// <param name="rank">秩数组，可由 InitRank 初始化。</param>
+        /// <param name="left">结点一。</param>
+        /// <param name="right">结点二。</param>
+        /// <returns>原本不在同一集合（发生了合并）返回 true。</returns>
+        static bool Union(UInt32* parent, UInt8* rank, UInt32 left, UInt32 right) noexcept
+        {
+            UInt32 rootLeft = Find(parent, left);
+            UInt32 rootRight = Find(parent, right);
+            if (rootLeft == rootRight) { return false; }
+            if (rank[rootLeft] < rank[rootRight])
+            {
+                const UInt32 swap = rootLeft;
+                rootLeft = rootRight;
+                rootRight = swap;
+            }
+            parent[rootRight] = rootLeft;
+            if (rank[rootLeft] == rank[rootRight]) { ++rank[rootLeft]; }
+            return true;
+        }
+        /// <summary>初始化秩数组。</summary>
+        /// <param name="rank">秩数组。</param>
+        /// <param name="count">元素个数。</param>
+        /// <returns>初始化的元素个数。</returns>
+        static SizeType InitRank(UInt8* rank, SizeType count) noexcept
+        {
+            if (rank == nullptr) { return 0; }
+            for (SizeType index = 0; index < count; ++index) { rank[index] = 0; }
+            return count;
+        }
+        /// <summary>统计集合个数（根结点数量）。</summary>
+        /// <param name="parent">父指针数组。</param>
+        /// <param name="count">元素个数。</param>
+        /// <returns>集合个数。</returns>
+        [[nodiscard]] static SizeType CountRoots(const UInt32* parent, SizeType count) noexcept
+        {
+            if (parent == nullptr) { return 0; }
+            SizeType total = 0;
+            for (SizeType index = 0; index < count; ++index)
+            {
+                total += parent[index] == index ? 1u : 0u;
+            }
+            return total;
+        }
+        /// <summary>判断两个结点是否连通。</summary>
+        /// <param name="parent">父指针数组。</param>
+        /// <param name="left">结点一。</param>
+        /// <param name="right">结点二。</param>
+        /// <returns>连通返回 true。</returns>
+        [[nodiscard]] static bool Connected(UInt32* parent, UInt32 left, UInt32 right) noexcept
+        {
+            return Find(parent, left) == Find(parent, right);
+        }
     };
 }

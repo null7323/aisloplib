@@ -97,7 +97,7 @@
     <article><h1 id="asl-api-参考--buffers">ASL API 参考 · Buffers</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>34</td></tr>
+<tr><td>头文件</td><td>28</td></tr>
 <tr><td>类型 / 别名</td><td>67</td></tr>
 <tr><td>方法 / 函数</td><td>541</td></tr>
 <tr><td>字段</td><td>19</td></tr>
@@ -106,7 +106,7 @@
 <tr><td>已文档化</td><td>633</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Buffers/ArrayBufferWriter.h</code></li><li><code>ASL/Buffers/ArrayPool.h</code></li><li><code>ASL/Buffers/ArrayPoolBufferWriter.h</code></li><li><code>ASL/Buffers/Buffers.h</code></li><li><code>ASL/Buffers/ByteSwapBlocks.h</code></li><li><code>ASL/Buffers/CompareBytesFast.h</code></li><li><code>ASL/Buffers/CopySmallFast.h</code></li><li><code>ASL/Buffers/ExpandBitsFast.h</code></li><li><code>ASL/Buffers/FillPatternFast.h</code></li><li><code>ASL/Buffers/MemRotateBlocks.h</code></li><li><code>ASL/Buffers/MemoryExtensions.h</code></li><li><code>ASL/Buffers/MemoryPool.h</code></li><li><code>ASL/Buffers/OperationStatus.h</code></li><li><code>ASL/Buffers/PackBitsFast.h</code></li><li><code>ASL/Buffers/ScopedBuffer.h</code></li><li><code>ASL/Buffers/SearchValues.h</code></li><li><code>ASL/Buffers/Sequence.h</code></li><li><code>ASL/Buffers/VariableLength.h</code></li><li><code>ASL/Buffers/ZeroRegionsFast.h</code></li><li><code>ASL/Buffers/Binary/Binary.h</code></li><li><code>ASL/Buffers/Binary/BinaryPrimitives.h</code></li><li><code>ASL/Buffers/Binary/BitStream.h</code></li><li><code>ASL/Buffers/Binary/ByteStuffing.h</code></li><li><code>ASL/Buffers/Binary/Endian.h</code></li><li><code>ASL/Buffers/Binary/PrimitiveReaderWriter.h</code></li><li><code>ASL/Buffers/Text/Base16.h</code></li><li><code>ASL/Buffers/Text/Base32.h</code></li><li><code>ASL/Buffers/Text/Base58.h</code></li><li><code>ASL/Buffers/Text/Base64.h</code></li><li><code>ASL/Buffers/Text/Base64Url.h</code></li><li><code>ASL/Buffers/Text/QuotedPrintable.h</code></li><li><code>ASL/Buffers/Text/Text.h</code></li><li><code>ASL/Buffers/Text/Utf8Formatter.h</code></li><li><code>ASL/Buffers/Text/Utf8Parser.h</code></li></ul>
+<ul><li><code>ASL/Buffers/ArrayBufferWriter.h</code></li><li><code>ASL/Buffers/ArrayPool.h</code></li><li><code>ASL/Buffers/ArrayPoolBufferWriter.h</code></li><li><code>ASL/Buffers/Buffers.h</code></li><li><code>ASL/Buffers/ByteSwapBlocks.h</code></li><li><code>ASL/Buffers/MemRotateBlocks.h</code></li><li><code>ASL/Buffers/MemoryExtensions.h</code></li><li><code>ASL/Buffers/MemoryPool.h</code></li><li><code>ASL/Buffers/OperationStatus.h</code></li><li><code>ASL/Buffers/ScopedBuffer.h</code></li><li><code>ASL/Buffers/SearchValues.h</code></li><li><code>ASL/Buffers/Sequence.h</code></li><li><code>ASL/Buffers/VariableLength.h</code></li><li><code>ASL/Buffers/Binary/Binary.h</code></li><li><code>ASL/Buffers/Binary/BinaryPrimitives.h</code></li><li><code>ASL/Buffers/Binary/BitStream.h</code></li><li><code>ASL/Buffers/Binary/ByteStuffing.h</code></li><li><code>ASL/Buffers/Binary/Endian.h</code></li><li><code>ASL/Buffers/Binary/PrimitiveReaderWriter.h</code></li><li><code>ASL/Buffers/Text/Base16.h</code></li><li><code>ASL/Buffers/Text/Base32.h</code></li><li><code>ASL/Buffers/Text/Base58.h</code></li><li><code>ASL/Buffers/Text/Base64.h</code></li><li><code>ASL/Buffers/Text/Base64Url.h</code></li><li><code>ASL/Buffers/Text/QuotedPrintable.h</code></li><li><code>ASL/Buffers/Text/Text.h</code></li><li><code>ASL/Buffers/Text/Utf8Formatter.h</code></li><li><code>ASL/Buffers/Text/Utf8Parser.h</code></li></ul>
 <h2 id="asl-buffers-arraybufferwriterh">ASL/Buffers/ArrayBufferWriter.h</h2>
 <h4 id="arraybufferwriter类型"><code>ArrayBufferWriter</code>（类型）</h4>
 <pre><code class="language-cpp">class ArrayBufferWriter {</code></pre>
@@ -309,231 +309,358 @@
 <p>清空已写内容（保留底层缓冲，供下一轮复用）</p>
 <ul><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
 <h2 id="asl-buffers-buffersh">ASL/Buffers/Buffers.h</h2>
-<h4 id="bufferdifffast类型"><code>BufferDiffFast</code>（类型）</h4>
-<pre><code class="language-cpp">class BufferDiffFast final {</code></pre>
+<h4 id="bufferdiff类型"><code>BufferDiff</code>（类型）</h4>
+<pre><code class="language-cpp">class BufferDiff final {</code></pre>
 <p>字节缓冲差异与重叠长度计算工具。</p>
-<h4 id="bufferdifffastbufferdifffast方法"><code>BufferDiffFast::BufferDiffFast</code>（方法）</h4>
-<pre><code class="language-cpp">BufferDiffFast()</code></pre>
+<h4 id="bufferdiffbufferdiff方法"><code>BufferDiff::BufferDiff</code>（方法）</h4>
+<pre><code class="language-cpp">BufferDiff()</code></pre>
 <p>静态类，禁止实例化。</p>
-<h4 id="bufferdifffastcommonprefix方法"><code>BufferDiffFast::CommonPrefix</code>（方法）</h4>
+<h4 id="bufferdiffcommonprefix方法"><code>BufferDiff::CommonPrefix</code>（方法）</h4>
 <pre><code class="language-cpp">static SizeType CommonPrefix(const UInt8* left, SizeType leftLength, const UInt8* right, SizeType rightLength) noexcept</code></pre>
 <p>计算两个缓冲的公共前缀字节数。</p>
 <ul><li>参数 <code>left</code>：左缓冲。</li><li>参数 <code>leftLength</code>：左字节数。</li><li>参数 <code>right</code>：右缓冲。</li><li>参数 <code>rightLength</code>：右字节数。</li><li>返回：公共前缀长度；空指针按长度 0 处理。</li></ul>
-<h4 id="bufferdifffastcommonsuffix方法"><code>BufferDiffFast::CommonSuffix</code>（方法）</h4>
+<h4 id="bufferdiffcommonsuffix方法"><code>BufferDiff::CommonSuffix</code>（方法）</h4>
 <pre><code class="language-cpp">static SizeType CommonSuffix(const UInt8* left, SizeType leftLength, const UInt8* right, SizeType rightLength) noexcept</code></pre>
 <p>计算两个缓冲的公共后缀字节数。</p>
 <ul><li>参数 <code>left</code>：左缓冲。</li><li>参数 <code>leftLength</code>：左字节数。</li><li>参数 <code>right</code>：右缓冲。</li><li>参数 <code>rightLength</code>：右字节数。</li><li>返回：公共后缀长度；空指针按长度 0 处理。</li></ul>
-<h4 id="bufferdifffastfirstdifference方法"><code>BufferDiffFast::FirstDifference</code>（方法）</h4>
+<h4 id="bufferdifffirstdifference方法"><code>BufferDiff::FirstDifference</code>（方法）</h4>
 <pre><code class="language-cpp">static SizeType FirstDifference(const UInt8* left, SizeType leftLength, const UInt8* right, SizeType rightLength) noexcept</code></pre>
 <p>返回两个缓冲首个不同字节的位置。</p>
 <ul><li>参数 <code>left</code>：左缓冲。</li><li>参数 <code>leftLength</code>：左字节数。</li><li>参数 <code>right</code>：右缓冲。</li><li>参数 <code>rightLength</code>：右字节数。</li><li>返回：首个不同下标；一方为另一方前缀时返回较短长度。</li></ul>
-<h4 id="bufferdifffastequal方法"><code>BufferDiffFast::Equal</code>（方法）</h4>
+<h4 id="bufferdiffequal方法"><code>BufferDiff::Equal</code>（方法）</h4>
 <pre><code class="language-cpp">static bool Equal(const UInt8* left, SizeType leftLength, const UInt8* right, SizeType rightLength) noexcept</code></pre>
 <p>判断两个缓冲长度与内容是否完全相等。</p>
 <ul><li>参数 <code>left</code>：左缓冲。</li><li>参数 <code>leftLength</code>：左字节数。</li><li>参数 <code>right</code>：右缓冲。</li><li>参数 <code>rightLength</code>：右字节数。</li><li>返回：完全相等返回 true；两个空缓冲视为相等。</li></ul>
-<h4 id="bufferdifffastsuffixprefixoverlap方法"><code>BufferDiffFast::SuffixPrefixOverlap</code>（方法）</h4>
+<h4 id="bufferdiffsuffixprefixoverlap方法"><code>BufferDiff::SuffixPrefixOverlap</code>（方法）</h4>
 <pre><code class="language-cpp">static SizeType SuffixPrefixOverlap(const UInt8* left, SizeType leftLength, const UInt8* right, SizeType rightLength) noexcept</code></pre>
 <p>计算左缓冲后缀与右缓冲前缀的最大重叠长度。</p>
 <ul><li>参数 <code>left</code>：左缓冲。</li><li>参数 <code>leftLength</code>：左字节数。</li><li>参数 <code>right</code>：右缓冲。</li><li>参数 <code>rightLength</code>：右字节数。</li><li>返回：最大重叠字节数；无重叠或空指针返回 0。</li></ul>
-<h4 id="bufferrepeatfast类型"><code>BufferRepeatFast</code>（类型）</h4>
-<pre><code class="language-cpp">class BufferRepeatFast final {</code></pre>
+<h4 id="bufferrepeat类型"><code>BufferRepeat</code>（类型）</h4>
+<pre><code class="language-cpp">class BufferRepeat final {</code></pre>
 <p>周期缓冲填充与周期长度计算工具。</p>
-<h4 id="bufferrepeatfastbufferrepeatfast方法"><code>BufferRepeatFast::BufferRepeatFast</code>（方法）</h4>
-<pre><code class="language-cpp">BufferRepeatFast()</code></pre>
+<h4 id="bufferrepeatbufferrepeat方法"><code>BufferRepeat::BufferRepeat</code>（方法）</h4>
+<pre><code class="language-cpp">BufferRepeat()</code></pre>
 <p>静态类，禁止实例化。</p>
-<h4 id="bufferrepeatfastrepeat方法"><code>BufferRepeatFast::Repeat</code>（方法）</h4>
+<h4 id="bufferrepeatrepeat方法"><code>BufferRepeat::Repeat</code>（方法）</h4>
 <pre><code class="language-cpp">static SizeType Repeat(UInt8* destination, SizeType length, const UInt8* pattern, SizeType patternLength) noexcept</code></pre>
 <p>把模式重复写入目标缓冲，末尾不足一个周期时截断。</p>
 <ul><li>参数 <code>destination</code>：目标缓冲。</li><li>参数 <code>length</code>：要写入的字节数。</li><li>参数 <code>pattern</code>：周期模式。</li><li>参数 <code>patternLength</code>：模式长度，必须大于 0。</li><li>返回：写入字节数（等于 length）；参数非法返回 0。</li></ul>
-<h4 id="bufferrepeatfastminimalperiod方法"><code>BufferRepeatFast::MinimalPeriod</code>（方法）</h4>
+<h4 id="bufferrepeatminimalperiod方法"><code>BufferRepeat::MinimalPeriod</code>（方法）</h4>
 <pre><code class="language-cpp">static SizeType MinimalPeriod(const UInt8* data, SizeType length)</code></pre>
 <p>计算缓冲的最小周期长度（允许末尾为不完整周期）。</p>
 <ul><li>参数 <code>data</code>：缓冲。</li><li>参数 <code>length</code>：字节数。</li><li>返回：最小周期；空缓冲返回 0。</li></ul>
-<h4 id="bufferrepeatfastisrepeating方法"><code>BufferRepeatFast::IsRepeating</code>（方法）</h4>
+<h4 id="bufferrepeatisrepeating方法"><code>BufferRepeat::IsRepeating</code>（方法）</h4>
 <pre><code class="language-cpp">static bool IsRepeating(const UInt8* data, SizeType length, SizeType unitLength) noexcept</code></pre>
 <p>判断缓冲是否由长度 unitLength 的重复单元组成。</p>
 <ul><li>参数 <code>data</code>：缓冲。</li><li>参数 <code>length</code>：字节数。</li><li>参数 <code>unitLength</code>：单元长度，必须为 0 到 length 之间。</li><li>返回：每个字节都等于 data[i % unitLength] 时返回 true。</li></ul>
-<h4 id="bufferrepeatfastfill方法"><code>BufferRepeatFast::Fill</code>（方法）</h4>
+<h4 id="bufferrepeatfill方法"><code>BufferRepeat::Fill</code>（方法）</h4>
 <pre><code class="language-cpp">static SizeType Fill(UInt8* destination, SizeType length, UInt8 value) noexcept</code></pre>
 <p>用单字节值填充整个缓冲。</p>
 <ul><li>参数 <code>destination</code>：目标缓冲。</li><li>参数 <code>length</code>：字节数。</li><li>参数 <code>value</code>：填充字节。</li><li>返回：写入字节数；空指针返回 0。</li></ul>
-<h4 id="bytepatternfast类型"><code>BytePatternFast</code>（类型）</h4>
-<pre><code class="language-cpp">class BytePatternFast final {</code></pre>
+<h4 id="bytepattern类型"><code>BytePattern</code>（类型）</h4>
+<pre><code class="language-cpp">class BytePattern final {</code></pre>
 <p>字节缓冲查找、周期填充与异或工具。</p>
-<h4 id="bytepatternfastbytepatternfast方法"><code>BytePatternFast::BytePatternFast</code>（方法）</h4>
-<pre><code class="language-cpp">BytePatternFast()</code></pre>
+<h4 id="bytepatternbytepattern方法"><code>BytePattern::BytePattern</code>（方法）</h4>
+<pre><code class="language-cpp">BytePattern()</code></pre>
 <p>静态类，禁止实例化。</p>
-<h4 id="bytepatternfastfindbyte方法"><code>BytePatternFast::FindByte</code>（方法）</h4>
+<h4 id="bytepatternfindbyte方法"><code>BytePattern::FindByte</code>（方法）</h4>
 <pre><code class="language-cpp">static SizeType FindByte(const UInt8* data, SizeType length, UInt8 value) noexcept</code></pre>
 <p>查找指定字节首次出现位置。</p>
 <ul><li>参数 <code>data</code>：字节缓冲。</li><li>参数 <code>length</code>：字节数。</li><li>参数 <code>value</code>：目标字节。</li><li>返回：首次出现的下标；未找到或空缓冲返回 length。</li></ul>
-<h4 id="bytepatternfastfindany方法"><code>BytePatternFast::FindAny</code>（方法）</h4>
+<h4 id="bytepatternfindany方法"><code>BytePattern::FindAny</code>（方法）</h4>
 <pre><code class="language-cpp">static SizeType FindAny(const UInt8* data, SizeType length, const UInt8* needles, SizeType needleCount) noexcept</code></pre>
 <p>查找任意目标字节首次出现位置（目标集合构建 256 项位图）。</p>
 <ul><li>参数 <code>data</code>：字节缓冲。</li><li>参数 <code>length</code>：字节数。</li><li>参数 <code>needles</code>：目标字节数组。</li><li>参数 <code>needleCount</code>：目标字节个数。</li><li>返回：首次命中下标；未命中、空输入或空集合返回 length。</li></ul>
-<h4 id="bytepatternfastcountbyte方法"><code>BytePatternFast::CountByte</code>（方法）</h4>
+<h4 id="bytepatterncountbyte方法"><code>BytePattern::CountByte</code>（方法）</h4>
 <pre><code class="language-cpp">static SizeType CountByte(const UInt8* data, SizeType length, UInt8 value) noexcept</code></pre>
 <p>统计指定字节在缓冲中的出现次数。</p>
 <ul><li>参数 <code>data</code>：字节缓冲。</li><li>参数 <code>length</code>：字节数。</li><li>参数 <code>value</code>：目标字节。</li><li>返回：出现次数；空缓冲返回 0。</li></ul>
-<h4 id="bytepatternfastfillpattern方法"><code>BytePatternFast::FillPattern</code>（方法）</h4>
+<h4 id="bytepatternfillpattern方法"><code>BytePattern::FillPattern</code>（方法）</h4>
 <pre><code class="language-cpp">static SizeType FillPattern(UInt8* destination, SizeType length, const UInt8* pattern, SizeType patternLength) noexcept</code></pre>
 <p>用周期模式重复填充目标缓冲。</p>
 <ul><li>参数 <code>destination</code>：目标缓冲。</li><li>参数 <code>length</code>：目标字节数。</li><li>参数 <code>pattern</code>：周期模式字节。</li><li>参数 <code>patternLength</code>：模式长度，必须大于 0。</li><li>返回：写入字节数（等于 length）；参数非法返回 0。</li></ul>
-<h4 id="bytepatternfastcheckpattern方法"><code>BytePatternFast::CheckPattern</code>（方法）</h4>
+<h4 id="bytepatterncheckpattern方法"><code>BytePattern::CheckPattern</code>（方法）</h4>
 <pre><code class="language-cpp">static bool CheckPattern(const UInt8* data, SizeType length, const UInt8* pattern, SizeType patternLength) noexcept</code></pre>
 <p>检查缓冲是否完全由周期模式重复组成（末周期可截断）。</p>
 <ul><li>参数 <code>data</code>：待检查缓冲。</li><li>参数 <code>length</code>：字节数。</li><li>参数 <code>pattern</code>：周期模式字节。</li><li>参数 <code>patternLength</code>：模式长度，必须大于 0。</li><li>返回：完全匹配返回 true；参数非法或空模式返回 false。</li></ul>
-<h4 id="bytepatternfastreverse方法"><code>BytePatternFast::Reverse</code>（方法）</h4>
+<h4 id="bytepatternreverse方法"><code>BytePattern::Reverse</code>（方法）</h4>
 <pre><code class="language-cpp">static void Reverse(UInt8* data, SizeType length) noexcept</code></pre>
 <p>原地反转字节顺序。</p>
 <ul><li>参数 <code>data</code>：字节缓冲。</li><li>参数 <code>length</code>：字节数。</li></ul>
-<h4 id="bytepatternfastxorinplace方法"><code>BytePatternFast::XorInPlace</code>（方法）</h4>
+<h4 id="bytepatternxorinplace方法"><code>BytePattern::XorInPlace</code>（方法）</h4>
 <pre><code class="language-cpp">static SizeType XorInPlace(UInt8* data, SizeType length, UInt8 key) noexcept</code></pre>
 <p>原地用单字节密钥异或缓冲。</p>
 <ul><li>参数 <code>data</code>：字节缓冲。</li><li>参数 <code>length</code>：字节数。</li><li>参数 <code>key</code>：异或密钥。</li><li>返回：处理的字节数；空指针返回 0。</li></ul>
-<h4 id="bytereaderfast类型"><code>ByteReaderFast</code>（类型）</h4>
-<pre><code class="language-cpp">class ByteReaderFast final {</code></pre>
+<h4 id="bytereader类型"><code>ByteReader</code>（类型）</h4>
+<pre><code class="language-cpp">class ByteReader final {</code></pre>
 <p>顺序读取定宽整数的边界安全游标。</p>
-<h4 id="bytereaderfastcursor类型"><code>ByteReaderFast::Cursor</code>（类型）</h4>
+<h4 id="bytereadercursor类型"><code>ByteReader::Cursor</code>（类型）</h4>
 <pre><code class="language-cpp">struct Cursor {</code></pre>
 <p>读取状态：源字节视图与当前偏移。</p>
-<h4 id="bytereaderfastcursorsource字段"><code>ByteReaderFast::Cursor::Source</code>（字段）</h4>
+<h4 id="bytereadercursorsource字段"><code>ByteReader::Cursor::Source</code>（字段）</h4>
 <pre><code class="language-cpp">StringView Source</code></pre>
 <p>待读取的完整字节缓冲。</p>
-<h4 id="bytereaderfastcursoroffset字段"><code>ByteReaderFast::Cursor::Offset</code>（字段）</h4>
+<h4 id="bytereadercursoroffset字段"><code>ByteReader::Cursor::Offset</code>（字段）</h4>
 <pre><code class="language-cpp">SizeType Offset</code></pre>
 <p>下一个待读字节偏移。</p>
-<h4 id="bytereaderfastbytereaderfast方法"><code>ByteReaderFast::ByteReaderFast</code>（方法）</h4>
-<pre><code class="language-cpp">ByteReaderFast()</code></pre>
+<h4 id="bytereaderbytereader方法"><code>ByteReader::ByteReader</code>（方法）</h4>
+<pre><code class="language-cpp">ByteReader()</code></pre>
 <p>静态类，禁止实例化。</p>
-<h4 id="bytereaderfastbegin方法"><code>ByteReaderFast::Begin</code>（方法）</h4>
+<h4 id="bytereaderbegin方法"><code>ByteReader::Begin</code>（方法）</h4>
 <pre><code class="language-cpp">static Cursor Begin(StringView source) noexcept</code></pre>
 <p>创建指向缓冲起点的读取游标。</p>
 <ul><li>参数 <code>source</code>：源字节缓冲。</li><li>返回：初始游标。</li></ul>
-<h4 id="bytereaderfastremaining方法"><code>ByteReaderFast::Remaining</code>（方法）</h4>
+<h4 id="bytereaderremaining方法"><code>ByteReader::Remaining</code>（方法）</h4>
 <pre><code class="language-cpp">static SizeType Remaining(const Cursor&amp; cursor) noexcept</code></pre>
 <p>剩余未读字节数。</p>
 <ul><li>参数 <code>cursor</code>：读取游标。</li><li>返回：Source.Length() - Offset（Offset 超界时为 0）。</li></ul>
-<h4 id="bytereaderfastreadu8方法"><code>ByteReaderFast::ReadU8</code>（方法）</h4>
+<h4 id="bytereaderreadu8方法"><code>ByteReader::ReadU8</code>（方法）</h4>
 <pre><code class="language-cpp">static bool ReadU8(Cursor&amp; cursor, UInt8&amp; value) noexcept</code></pre>
 <p>读取 1 字节。</p>
 <ul><li>参数 <code>cursor</code>：读写游标。</li><li>参数 <code>value</code>：成功时写入值；失败保持不变。</li><li>返回：成功返回 true；剩余不足返回 false。</li></ul>
-<h4 id="bytereaderfastreadu16le方法"><code>ByteReaderFast::ReadU16LE</code>（方法）</h4>
+<h4 id="bytereaderreadu16le方法"><code>ByteReader::ReadU16LE</code>（方法）</h4>
 <pre><code class="language-cpp">static bool ReadU16LE(Cursor&amp; cursor, UInt16&amp; value) noexcept</code></pre>
 <p>读取小端 16 位整数。</p>
 <ul><li>参数 <code>cursor</code>：读写游标。</li><li>参数 <code>value</code>：成功时写入值；失败保持不变。</li><li>返回：成功返回 true；剩余不足返回 false。</li></ul>
-<h4 id="bytereaderfastreadu16be方法"><code>ByteReaderFast::ReadU16BE</code>（方法）</h4>
+<h4 id="bytereaderreadu16be方法"><code>ByteReader::ReadU16BE</code>（方法）</h4>
 <pre><code class="language-cpp">static bool ReadU16BE(Cursor&amp; cursor, UInt16&amp; value) noexcept</code></pre>
 <p>读取大端 16 位整数。</p>
 <ul><li>参数 <code>cursor</code>：读写游标。</li><li>参数 <code>value</code>：成功时写入值；失败保持不变。</li><li>返回：成功返回 true；剩余不足返回 false。</li></ul>
-<h4 id="bytereaderfastreadu32le方法"><code>ByteReaderFast::ReadU32LE</code>（方法）</h4>
+<h4 id="bytereaderreadu32le方法"><code>ByteReader::ReadU32LE</code>（方法）</h4>
 <pre><code class="language-cpp">static bool ReadU32LE(Cursor&amp; cursor, UInt32&amp; value) noexcept</code></pre>
 <p>读取小端 32 位整数。</p>
 <ul><li>参数 <code>cursor</code>：读写游标。</li><li>参数 <code>value</code>：成功时写入值；失败保持不变。</li><li>返回：成功返回 true；剩余不足返回 false。</li></ul>
-<h4 id="bytereaderfastreadu32be方法"><code>ByteReaderFast::ReadU32BE</code>（方法）</h4>
+<h4 id="bytereaderreadu32be方法"><code>ByteReader::ReadU32BE</code>（方法）</h4>
 <pre><code class="language-cpp">static bool ReadU32BE(Cursor&amp; cursor, UInt32&amp; value) noexcept</code></pre>
 <p>读取大端 32 位整数。</p>
 <ul><li>参数 <code>cursor</code>：读写游标。</li><li>参数 <code>value</code>：成功时写入值；失败保持不变。</li><li>返回：成功返回 true；剩余不足返回 false。</li></ul>
-<h4 id="bytereaderfastreadu64le方法"><code>ByteReaderFast::ReadU64LE</code>（方法）</h4>
+<h4 id="bytereaderreadu64le方法"><code>ByteReader::ReadU64LE</code>（方法）</h4>
 <pre><code class="language-cpp">static bool ReadU64LE(Cursor&amp; cursor, UInt64&amp; value) noexcept</code></pre>
 <p>读取小端 64 位整数。</p>
 <ul><li>参数 <code>cursor</code>：读写游标。</li><li>参数 <code>value</code>：成功时写入值；失败保持不变。</li><li>返回：成功返回 true；剩余不足返回 false。</li></ul>
-<h4 id="bytereaderfastreadu64be方法"><code>ByteReaderFast::ReadU64BE</code>（方法）</h4>
+<h4 id="bytereaderreadu64be方法"><code>ByteReader::ReadU64BE</code>（方法）</h4>
 <pre><code class="language-cpp">static bool ReadU64BE(Cursor&amp; cursor, UInt64&amp; value) noexcept</code></pre>
 <p>读取大端 64 位整数。</p>
 <ul><li>参数 <code>cursor</code>：读写游标。</li><li>参数 <code>value</code>：成功时写入值；失败保持不变。</li><li>返回：成功返回 true；剩余不足返回 false。</li></ul>
-<h4 id="bytereaderfastreadbytes方法"><code>ByteReaderFast::ReadBytes</code>（方法）</h4>
+<h4 id="bytereaderreadbytes方法"><code>ByteReader::ReadBytes</code>（方法）</h4>
 <pre><code class="language-cpp">static bool ReadBytes(Cursor&amp; cursor, SizeType count, StringView&amp; bytes) noexcept</code></pre>
 <p>读取原始字节切片视图。</p>
 <ul><li>参数 <code>cursor</code>：读写游标。</li><li>参数 <code>count</code>：要读取的字节数。</li><li>参数 <code>bytes</code>：成功时写入切片视图；失败保持不变。</li><li>返回：剩余字节足够返回 true。</li></ul>
-<h4 id="bytereaderfastskip方法"><code>ByteReaderFast::Skip</code>（方法）</h4>
+<h4 id="bytereaderskip方法"><code>ByteReader::Skip</code>（方法）</h4>
 <pre><code class="language-cpp">static bool Skip(Cursor&amp; cursor, SizeType count) noexcept</code></pre>
 <p>跳过指定字节数。</p>
 <ul><li>参数 <code>cursor</code>：读写游标。</li><li>参数 <code>count</code>：要跳过的字节数。</li><li>返回：剩余字节足够并完成推进返回 true；否则游标不变。</li></ul>
-<h4 id="byteswapfast类型"><code>ByteSwapFast</code>（类型）</h4>
-<pre><code class="language-cpp">class ByteSwapFast final {</code></pre>
+<h4 id="byteswap类型"><code>ByteSwap</code>（类型）</h4>
+<pre><code class="language-cpp">class ByteSwap final {</code></pre>
 <p>16/32/64 位整数字节序翻转工具。</p>
-<h4 id="byteswapfastbyteswapfast方法"><code>ByteSwapFast::ByteSwapFast</code>（方法）</h4>
-<pre><code class="language-cpp">ByteSwapFast()</code></pre>
+<h4 id="byteswapbyteswap方法"><code>ByteSwap::ByteSwap</code>（方法）</h4>
+<pre><code class="language-cpp">ByteSwap()</code></pre>
 <p>静态类，禁止实例化。</p>
-<h4 id="byteswapfastswap16方法"><code>ByteSwapFast::Swap16</code>（方法）</h4>
+<h4 id="byteswapswap16方法"><code>ByteSwap::Swap16</code>（方法）</h4>
 <pre><code class="language-cpp">static UInt16 Swap16(UInt16 value) noexcept</code></pre>
 <p>翻转 16 位整数的高低字节。</p>
 <ul><li>参数 <code>value</code>：输入值。</li><li>返回：字节序翻转后的值。</li></ul>
-<h4 id="byteswapfastswap32方法"><code>ByteSwapFast::Swap32</code>（方法）</h4>
+<h4 id="byteswapswap32方法"><code>ByteSwap::Swap32</code>（方法）</h4>
 <pre><code class="language-cpp">static UInt32 Swap32(UInt32 value) noexcept</code></pre>
 <p>翻转 32 位整数的四个字节。</p>
 <ul><li>参数 <code>value</code>：输入值。</li><li>返回：字节序翻转后的值。</li></ul>
-<h4 id="byteswapfastswap64方法"><code>ByteSwapFast::Swap64</code>（方法）</h4>
+<h4 id="byteswapswap64方法"><code>ByteSwap::Swap64</code>（方法）</h4>
 <pre><code class="language-cpp">static UInt64 Swap64(UInt64 value) noexcept</code></pre>
 <p>翻转 64 位整数的八个字节。</p>
 <ul><li>参数 <code>value</code>：输入值。</li><li>返回：字节序翻转后的值。</li></ul>
-<h4 id="byteswapfastswap16array方法"><code>ByteSwapFast::Swap16Array</code>（方法）</h4>
+<h4 id="byteswapswap16array方法"><code>ByteSwap::Swap16Array</code>（方法）</h4>
 <pre><code class="language-cpp">static SizeType Swap16Array(UInt16* values, SizeType count) noexcept</code></pre>
 <p>原地翻转 16 位整型数组的每个元素。</p>
 <ul><li>参数 <code>values</code>：数组首地址。</li><li>参数 <code>count</code>：元素个数。</li><li>返回：处理的元素个数；空指针返回 0。</li></ul>
-<h4 id="byteswapfastswap32array方法"><code>ByteSwapFast::Swap32Array</code>（方法）</h4>
+<h4 id="byteswapswap32array方法"><code>ByteSwap::Swap32Array</code>（方法）</h4>
 <pre><code class="language-cpp">static SizeType Swap32Array(UInt32* values, SizeType count) noexcept</code></pre>
 <p>原地翻转 32 位整型数组的每个元素。</p>
 <ul><li>参数 <code>values</code>：数组首地址。</li><li>参数 <code>count</code>：元素个数。</li><li>返回：处理的元素个数；空指针返回 0。</li></ul>
-<h4 id="byteswapfastswap64array方法"><code>ByteSwapFast::Swap64Array</code>（方法）</h4>
+<h4 id="byteswapswap64array方法"><code>ByteSwap::Swap64Array</code>（方法）</h4>
 <pre><code class="language-cpp">static SizeType Swap64Array(UInt64* values, SizeType count) noexcept</code></pre>
 <p>原地翻转 64 位整型数组的每个元素。</p>
 <ul><li>参数 <code>values</code>：数组首地址。</li><li>参数 <code>count</code>：元素个数。</li><li>返回：处理的元素个数；空指针返回 0。</li></ul>
-<h4 id="bytewriterfast类型"><code>ByteWriterFast</code>（类型）</h4>
-<pre><code class="language-cpp">class ByteWriterFast final {</code></pre>
+<h4 id="bytewriter类型"><code>ByteWriter</code>（类型）</h4>
+<pre><code class="language-cpp">class ByteWriter final {</code></pre>
 <p>向字符串追加定宽整数的快速写出工具。</p>
-<h4 id="bytewriterfastbytewriterfast方法"><code>ByteWriterFast::ByteWriterFast</code>（方法）</h4>
-<pre><code class="language-cpp">ByteWriterFast()</code></pre>
+<h4 id="bytewriterbytewriter方法"><code>ByteWriter::ByteWriter</code>（方法）</h4>
+<pre><code class="language-cpp">ByteWriter()</code></pre>
 <p>静态类，禁止实例化。</p>
-<h4 id="bytewriterfastappendu8方法"><code>ByteWriterFast::AppendU8</code>（方法）</h4>
+<h4 id="bytewriterappendu8方法"><code>ByteWriter::AppendU8</code>（方法）</h4>
 <pre><code class="language-cpp">static void AppendU8(String&amp; output, UInt8 value)</code></pre>
 <p>追加 1 个字节。</p>
 <ul><li>参数 <code>output</code>：目标缓冲。</li><li>参数 <code>value</code>：字节值。</li></ul>
-<h4 id="bytewriterfastappendu16le方法"><code>ByteWriterFast::AppendU16LE</code>（方法）</h4>
+<h4 id="bytewriterappendu16le方法"><code>ByteWriter::AppendU16LE</code>（方法）</h4>
 <pre><code class="language-cpp">static void AppendU16LE(String&amp; output, UInt16 value)</code></pre>
 <p>追加小端 16 位整数。</p>
 <ul><li>参数 <code>output</code>：目标缓冲。</li><li>参数 <code>value</code>：待写入值。</li></ul>
-<h4 id="bytewriterfastappendu16be方法"><code>ByteWriterFast::AppendU16BE</code>（方法）</h4>
+<h4 id="bytewriterappendu16be方法"><code>ByteWriter::AppendU16BE</code>（方法）</h4>
 <pre><code class="language-cpp">static void AppendU16BE(String&amp; output, UInt16 value)</code></pre>
 <p>追加大端 16 位整数。</p>
 <ul><li>参数 <code>output</code>：目标缓冲。</li><li>参数 <code>value</code>：待写入值。</li></ul>
-<h4 id="bytewriterfastappendu32le方法"><code>ByteWriterFast::AppendU32LE</code>（方法）</h4>
+<h4 id="bytewriterappendu32le方法"><code>ByteWriter::AppendU32LE</code>（方法）</h4>
 <pre><code class="language-cpp">static void AppendU32LE(String&amp; output, UInt32 value)</code></pre>
 <p>追加小端 32 位整数。</p>
 <ul><li>参数 <code>output</code>：目标缓冲。</li><li>参数 <code>value</code>：待写入值。</li></ul>
-<h4 id="bytewriterfastappendu32be方法"><code>ByteWriterFast::AppendU32BE</code>（方法）</h4>
+<h4 id="bytewriterappendu32be方法"><code>ByteWriter::AppendU32BE</code>（方法）</h4>
 <pre><code class="language-cpp">static void AppendU32BE(String&amp; output, UInt32 value)</code></pre>
 <p>追加大端 32 位整数。</p>
 <ul><li>参数 <code>output</code>：目标缓冲。</li><li>参数 <code>value</code>：待写入值。</li></ul>
-<h4 id="bytewriterfastappendu64le方法"><code>ByteWriterFast::AppendU64LE</code>（方法）</h4>
+<h4 id="bytewriterappendu64le方法"><code>ByteWriter::AppendU64LE</code>（方法）</h4>
 <pre><code class="language-cpp">static void AppendU64LE(String&amp; output, UInt64 value)</code></pre>
 <p>追加小端 64 位整数。</p>
 <ul><li>参数 <code>output</code>：目标缓冲。</li><li>参数 <code>value</code>：待写入值。</li></ul>
-<h4 id="bytewriterfastappendu64be方法"><code>ByteWriterFast::AppendU64BE</code>（方法）</h4>
+<h4 id="bytewriterappendu64be方法"><code>ByteWriter::AppendU64BE</code>（方法）</h4>
 <pre><code class="language-cpp">static void AppendU64BE(String&amp; output, UInt64 value)</code></pre>
 <p>追加大端 64 位整数。</p>
 <ul><li>参数 <code>output</code>：目标缓冲。</li><li>参数 <code>value</code>：待写入值。</li></ul>
-<h4 id="bytewriterfastappendbytes方法"><code>ByteWriterFast::AppendBytes</code>（方法）</h4>
+<h4 id="bytewriterappendbytes方法"><code>ByteWriter::AppendBytes</code>（方法）</h4>
 <pre><code class="language-cpp">static void AppendBytes(String&amp; output, StringView bytes)</code></pre>
 <p>追加一段原始字节。</p>
 <ul><li>参数 <code>output</code>：目标缓冲。</li><li>参数 <code>bytes</code>：字节视图。</li></ul>
-<h4 id="bytewriterfastappendzeros方法"><code>ByteWriterFast::AppendZeros</code>（方法）</h4>
+<h4 id="bytewriterappendzeros方法"><code>ByteWriter::AppendZeros</code>（方法）</h4>
 <pre><code class="language-cpp">static void AppendZeros(String&amp; output, SizeType count)</code></pre>
 <p>追加指定个数的零字节。</p>
 <ul><li>参数 <code>output</code>：目标缓冲。</li><li>参数 <code>count</code>：零字节个数。</li></ul>
-<h4 id="bytewriterfastpatchu16le方法"><code>ByteWriterFast::PatchU16LE</code>（方法）</h4>
+<h4 id="bytewriterpatchu16le方法"><code>ByteWriter::PatchU16LE</code>（方法）</h4>
 <pre><code class="language-cpp">static bool PatchU16LE(String&amp; output, SizeType offset, UInt16 value)</code></pre>
 <p>在指定偏移原位写入小端 16 位整数（用于回填长度/校验）。</p>
 <ul><li>参数 <code>output</code>：已有缓冲。</li><li>参数 <code>offset</code>：起始偏移。</li><li>参数 <code>value</code>：写入值。</li><li>返回：偏移与长度在范围内返回 true；否则不改缓冲返回 false。</li></ul>
-<h4 id="bytewriterfastpatchu32be方法"><code>ByteWriterFast::PatchU32BE</code>（方法）</h4>
+<h4 id="bytewriterpatchu32be方法"><code>ByteWriter::PatchU32BE</code>（方法）</h4>
 <pre><code class="language-cpp">static bool PatchU32BE(String&amp; output, SizeType offset, UInt32 value)</code></pre>
 <p>在指定偏移原位写入大端 32 位整数。</p>
 <ul><li>参数 <code>output</code>：已有缓冲。</li><li>参数 <code>offset</code>：起始偏移。</li><li>参数 <code>value</code>：写入值。</li><li>返回：偏移与长度在范围内返回 true；否则不改缓冲返回 false。</li></ul>
-<h4 id="bytewriterfastpatchu32le方法"><code>ByteWriterFast::PatchU32LE</code>（方法）</h4>
+<h4 id="bytewriterpatchu32le方法"><code>ByteWriter::PatchU32LE</code>（方法）</h4>
 <pre><code class="language-cpp">static bool PatchU32LE(String&amp; output, SizeType offset, UInt32 value)</code></pre>
 <p>在指定偏移原位写入小端 32 位整数。</p>
 <ul><li>参数 <code>output</code>：已有缓冲。</li><li>参数 <code>offset</code>：起始偏移。</li><li>参数 <code>value</code>：写入值。</li><li>返回：偏移与长度在范围内返回 true；否则不改缓冲返回 false。</li></ul>
+<h4 id="comparebytes类型"><code>CompareBytes</code>（类型）</h4>
+<pre><code class="language-cpp">class CompareBytes final {</code></pre>
+<p>字节序列比较（按 8 字节块跳过相同前缀）。</p>
+<ul><li>说明：相同前缀是常见情形（路径、键名、UTF-8 文本）， 按机器字比较可把"逐字节相等"的判断成本降到 1/8， 命中差异后再用尾随零定位首个不同字节。</li></ul>
+<h4 id="comparebytescomparebytes方法"><code>CompareBytes::CompareBytes</code>（方法）</h4>
+<pre><code class="language-cpp">CompareBytes()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="comparebytescommonprefix方法"><code>CompareBytes::CommonPrefix</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType CommonPrefix(const Byte* left, const Byte* right, SizeType count) noexcept</code></pre>
+<p>计算公共前缀长度。</p>
+<ul><li>参数 <code>left</code>：左缓冲。</li><li>参数 <code>right</code>：右缓冲。</li><li>参数 <code>count</code>：比较的字节数。</li><li>返回：公共前缀字节数。</li></ul>
+<h4 id="comparebytescompare方法"><code>CompareBytes::Compare</code>（方法）</h4>
+<pre><code class="language-cpp">static int Compare(const Byte* left, SizeType leftCount, const Byte* right, SizeType rightCount) noexcept</code></pre>
+<p>三值比较（字典序）。</p>
+<ul><li>参数 <code>left</code>：左缓冲。</li><li>参数 <code>right</code>：右缓冲。</li><li>参数 <code>leftCount</code>：左长度。</li><li>参数 <code>rightCount</code>：右长度。</li><li>返回：左小返回 -1，相等返回 0，左大返回 1。</li></ul>
+<h4 id="comparebytesequal方法"><code>CompareBytes::Equal</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Equal(const Byte* left, const Byte* right, SizeType count) noexcept</code></pre>
+<p>判断两段字节是否完全相同。</p>
+<ul><li>参数 <code>left</code>：左缓冲。</li><li>参数 <code>right</code>：右缓冲。</li><li>参数 <code>count</code>：字节数。</li><li>返回：相同返回 true。</li></ul>
+<h4 id="copysmall类型"><code>CopySmall</code>（类型）</h4>
+<pre><code class="language-cpp">class CopySmall final {</code></pre>
+<p>小尺寸（1/2/4/8 字节）复制的分派。</p>
+<ul><li>说明：长度已知且较小时，按机器字长分派到定长整型读写， 比通用 memcpy 的运行时分支更短；非对齐访问按字节回退。</li></ul>
+<h4 id="copysmallcopysmall方法"><code>CopySmall::CopySmall</code>（方法）</h4>
+<pre><code class="language-cpp">CopySmall()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="copysmallcopy方法"><code>CopySmall::Copy</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Copy(Byte* destination, const Byte* source, SizeType count) noexcept</code></pre>
+<p>复制不超过 8 字节的数据。</p>
+<ul><li>参数 <code>destination</code>：目标缓冲。</li><li>参数 <code>source</code>：源缓冲。</li><li>参数 <code>count</code>：字节数（0-8）。</li><li>返回：实际复制的字节数。</li></ul>
+<h4 id="copysmallequals方法"><code>CopySmall::Equals</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Equals(const Byte* left, const Byte* right, SizeType count) noexcept</code></pre>
+<p>判断两个不超过 8 字节的缓冲是否相等。</p>
+<ul><li>参数 <code>left</code>：左缓冲。</li><li>参数 <code>right</code>：右缓冲。</li><li>参数 <code>count</code>：字节数（0-8）。</li><li>返回：相等返回 true。</li></ul>
+<h4 id="expandbits类型"><code>ExpandBits</code>（类型）</h4>
+<pre><code class="language-cpp">class ExpandBits final {</code></pre>
+<p>把打包位展开为 0/1 字节序列。</p>
+<ul><li>说明：位图可视化、掩码导出常用"一位一字节"的形式； 展开时先取整字节再按位移出，避免每次测试单个位。</li></ul>
+<h4 id="expandbitsexpandbits方法"><code>ExpandBits::ExpandBits</code>（方法）</h4>
+<pre><code class="language-cpp">ExpandBits()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="expandbitsexpand8方法"><code>ExpandBits::Expand8</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Expand8(Byte value, Byte* output) noexcept</code></pre>
+<p>展开单个字节的 8 位。</p>
+<ul><li>参数 <code>value</code>：位字节。</li><li>参数 <code>output</code>：输出 8 个字节。</li><li>返回：写入的字节数（8）。</li></ul>
+<h4 id="expandbitsexpand方法"><code>ExpandBits::Expand</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Expand(const Byte* packed, SizeType bytes, Byte* output) noexcept</code></pre>
+<p>展开整段打包位（低位在前）。</p>
+<ul><li>参数 <code>packed</code>：打包数据。</li><li>参数 <code>bytes</code>：打包字节数。</li><li>参数 <code>output</code>：输出缓冲，长度不小于 bytes*8。</li><li>返回：写入的字节数。</li></ul>
+<h4 id="expandbitscountset方法"><code>ExpandBits::CountSet</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType CountSet(const Byte* packed, SizeType bytes) noexcept</code></pre>
+<p>统计展开后 1 的个数。</p>
+<ul><li>参数 <code>packed</code>：打包数据。</li><li>参数 <code>bytes</code>：打包字节数。</li><li>返回：置位个数。</li></ul>
+<h4 id="expandbitsat方法"><code>ExpandBits::At</code>（方法）</h4>
+<pre><code class="language-cpp">static Byte At(const Byte* packed, SizeType bytes, SizeType index) noexcept</code></pre>
+<p>按位下标取 0/1 字节。</p>
+<ul><li>参数 <code>packed</code>：打包数据。</li><li>参数 <code>bytes</code>：打包字节数。</li><li>参数 <code>index</code>：位下标。</li><li>返回：0 或 1；越界返回 0。</li></ul>
+<h4 id="fillpattern类型"><code>FillPattern</code>（类型）</h4>
+<pre><code class="language-cpp">class FillPattern final {</code></pre>
+<p>用短周期模式填充缓冲。</p>
+<ul><li>说明：先把模式按 2 的幂次倍增扩展到不超过 8 字节，再按机器字写出， 尾部不足一个字的字节逐个补齐；适合位图、掩码与调试图案。</li></ul>
+<h4 id="fillpatternfillpattern方法"><code>FillPattern::FillPattern</code>（方法）</h4>
+<pre><code class="language-cpp">FillPattern()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="fillpatternfill方法"><code>FillPattern::Fill</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Fill(Byte* destination, SizeType count, const Byte* pattern, SizeType patternLength) noexcept</code></pre>
+<p>用模式重复填充。</p>
+<ul><li>参数 <code>destination</code>：目标缓冲。</li><li>参数 <code>count</code>：字节数。</li><li>参数 <code>pattern</code>：模式字节。</li><li>参数 <code>patternLength</code>：模式长度（1-8）。</li><li>返回：填充的字节数。</li></ul>
+<h4 id="fillpatternfillbyte方法"><code>FillPattern::FillByte</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType FillByte(Byte* destination, SizeType count, Byte value) noexcept</code></pre>
+<p>用单字节值填充。</p>
+<ul><li>参数 <code>destination</code>：目标缓冲。</li><li>参数 <code>count</code>：字节数。</li><li>参数 <code>value</code>：填充值。</li><li>返回：填充的字节数。</li></ul>
+<h4 id="fillpatternmatches方法"><code>FillPattern::Matches</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Matches(const Byte* data, SizeType count, const Byte* pattern, SizeType patternLength) noexcept</code></pre>
+<p>检查缓冲是否为给定模式的周期重复。</p>
+<ul><li>参数 <code>data</code>：缓冲。</li><li>参数 <code>count</code>：字节数。</li><li>参数 <code>pattern</code>：模式。</li><li>参数 <code>patternLength</code>：模式长度。</li><li>返回：完全匹配返回 true。</li></ul>
+<h4 id="packbitsops类型"><code>PackBitsOps</code>（类型）</h4>
+<pre><code class="language-cpp">class PackBitsOps final {</code></pre>
+<p>把 0/1 字节序列打包成位。</p>
+<ul><li>说明：每个输入字节只取最低位；按 8 个一组累加，尾部不足一组时补零， 因此输出长度恒为 (count+7)/8，调用方可以精确分配。</li></ul>
+<h4 id="packbitsopspackbitsops方法"><code>PackBitsOps::PackBitsOps</code>（方法）</h4>
+<pre><code class="language-cpp">PackBitsOps()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="packbitsopspackedsize方法"><code>PackBitsOps::PackedSize</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType PackedSize(SizeType count) noexcept</code></pre>
+<p>所需输出字节数。</p>
+<ul><li>参数 <code>count</code>：输入元素个数。</li><li>返回：(count+7)/8。</li></ul>
+<h4 id="packbitsopspack方法"><code>PackBitsOps::Pack</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Pack(const Byte* values, SizeType count, Byte* output, SizeType capacity) noexcept</code></pre>
+<p>打包 0/1 序列（低位在前）。</p>
+<ul><li>参数 <code>values</code>：输入序列。</li><li>参数 <code>count</code>：元素个数。</li><li>参数 <code>output</code>：输出缓冲。</li><li>参数 <code>capacity</code>：输出容量（字节）。</li><li>返回：写入字节数；容量不足返回 0。</li></ul>
+<h4 id="packbitsopssetbit方法"><code>PackBitsOps::SetBit</code>（方法）</h4>
+<pre><code class="language-cpp">static bool SetBit(Byte* data, SizeType bytes, SizeType index) noexcept</code></pre>
+<p>设置指定位。</p>
+<ul><li>参数 <code>data</code>：位缓冲。</li><li>参数 <code>bytes</code>：缓冲字节数。</li><li>参数 <code>index</code>：位下标。</li><li>返回：写入成功返回 true。</li></ul>
+<h4 id="packbitsopsclearbit方法"><code>PackBitsOps::ClearBit</code>（方法）</h4>
+<pre><code class="language-cpp">static bool ClearBit(Byte* data, SizeType bytes, SizeType index) noexcept</code></pre>
+<p>清除指定位。</p>
+<ul><li>参数 <code>data</code>：位缓冲。</li><li>参数 <code>bytes</code>：缓冲字节数。</li><li>参数 <code>index</code>：位下标。</li><li>返回：操作成功返回 true。</li></ul>
+<h4 id="packbitsopstestbit方法"><code>PackBitsOps::TestBit</code>（方法）</h4>
+<pre><code class="language-cpp">static Byte TestBit(const Byte* data, SizeType bytes, SizeType index) noexcept</code></pre>
+<p>读取指定位。</p>
+<ul><li>参数 <code>data</code>：位缓冲。</li><li>参数 <code>bytes</code>：缓冲字节数。</li><li>参数 <code>index</code>：位下标。</li><li>返回：0 或 1；越界返回 0。</li></ul>
+<h4 id="zeroregions类型"><code>ZeroRegions</code>（类型）</h4>
+<pre><code class="language-cpp">class ZeroRegions final {</code></pre>
+<p>把多个不连续区间清零（按 8 字节字写）。</p>
+<ul><li>说明：回收/复位场景常需要清掉若干互不相邻的区段；合并相邻区间后再按字写， 避免对每个区间各调用一次 memset 的函数调用与对齐处理开销。</li></ul>
+<h4 id="zeroregionsregion类型"><code>ZeroRegions::Region</code>（类型）</h4>
+<pre><code class="language-cpp">struct Region {</code></pre>
+<p>半开区间 [Offset, Offset+Length)。</p>
+<h4 id="zeroregionsregionoffset字段"><code>ZeroRegions::Region::Offset</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Offset</code></pre>
+<p>起始偏移。</p>
+<h4 id="zeroregionsregionlength字段"><code>ZeroRegions::Region::Length</code>（字段）</h4>
+<pre><code class="language-cpp">SizeType Length</code></pre>
+<p>字节数。</p>
+<h4 id="zeroregionszeroregions方法"><code>ZeroRegions::ZeroRegions</code>（方法）</h4>
+<pre><code class="language-cpp">ZeroRegions()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="zeroregionszero方法"><code>ZeroRegions::Zero</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Zero(Byte* buffer, SizeType bufferSize, const Region* regions, SizeType count) noexcept</code></pre>
+<p>清零若干区间（要求按 Offset 升序、互不重叠）。</p>
+<ul><li>参数 <code>buffer</code>：缓冲。</li><li>参数 <code>bufferSize</code>：缓冲总长度。</li><li>参数 <code>regions</code>：区间数组。</li><li>参数 <code>count</code>：区间个数。</li><li>返回：实际清零的字节数。</li></ul>
+<h4 id="zeroregionszeromerged方法"><code>ZeroRegions::ZeroMerged</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType ZeroMerged(Byte* buffer, SizeType bufferSize, Region* regions, SizeType count) noexcept</code></pre>
+<p>合并相邻/重叠区间后清零。</p>
+<ul><li>参数 <code>buffer</code>：缓冲。</li><li>参数 <code>bufferSize</code>：缓冲总长度。</li><li>参数 <code>regions</code>：区间数组（会被就地排序）。</li><li>参数 <code>count</code>：区间个数。</li><li>返回：实际清零的字节数。</li></ul>
 <h2 id="asl-buffers-byteswapblocksh">ASL/Buffers/ByteSwapBlocks.h</h2>
 <h4 id="byteswapblocks类型"><code>ByteSwapBlocks</code>（类型）</h4>
 <pre><code class="language-cpp">class ByteSwapBlocks final {</code></pre>
@@ -558,86 +685,6 @@
 <pre><code class="language-cpp">static bool IsLittleEndian() noexcept</code></pre>
 <p>判断主机是否小端（供调用方决定是否需要交换）。</p>
 <ul><li>返回：小端返回 true。</li></ul>
-<h2 id="asl-buffers-comparebytesfasth">ASL/Buffers/CompareBytesFast.h</h2>
-<h4 id="comparebytesfast类型"><code>CompareBytesFast</code>（类型）</h4>
-<pre><code class="language-cpp">class CompareBytesFast final {</code></pre>
-<p>字节序列比较（按 8 字节块跳过相同前缀）。</p>
-<ul><li>说明：相同前缀是常见情形（路径、键名、UTF-8 文本）， 按机器字比较可把"逐字节相等"的判断成本降到 1/8， 命中差异后再用尾随零定位首个不同字节。</li></ul>
-<h4 id="comparebytesfastcomparebytesfast方法"><code>CompareBytesFast::CompareBytesFast</code>（方法）</h4>
-<pre><code class="language-cpp">CompareBytesFast()</code></pre>
-<p>静态类，禁止实例化。</p>
-<h4 id="comparebytesfastcommonprefix方法"><code>CompareBytesFast::CommonPrefix</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType CommonPrefix(const Byte* left, const Byte* right, SizeType count) noexcept</code></pre>
-<p>计算公共前缀长度。</p>
-<ul><li>参数 <code>left</code>：左缓冲。</li><li>参数 <code>right</code>：右缓冲。</li><li>参数 <code>count</code>：比较的字节数。</li><li>返回：公共前缀字节数。</li></ul>
-<h4 id="comparebytesfastcompare方法"><code>CompareBytesFast::Compare</code>（方法）</h4>
-<pre><code class="language-cpp">static int Compare(const Byte* left, SizeType leftCount, const Byte* right, SizeType rightCount) noexcept</code></pre>
-<p>三值比较（字典序）。</p>
-<ul><li>参数 <code>left</code>：左缓冲。</li><li>参数 <code>right</code>：右缓冲。</li><li>参数 <code>leftCount</code>：左长度。</li><li>参数 <code>rightCount</code>：右长度。</li><li>返回：左小返回 -1，相等返回 0，左大返回 1。</li></ul>
-<h4 id="comparebytesfastequal方法"><code>CompareBytesFast::Equal</code>（方法）</h4>
-<pre><code class="language-cpp">static bool Equal(const Byte* left, const Byte* right, SizeType count) noexcept</code></pre>
-<p>判断两段字节是否完全相同。</p>
-<ul><li>参数 <code>left</code>：左缓冲。</li><li>参数 <code>right</code>：右缓冲。</li><li>参数 <code>count</code>：字节数。</li><li>返回：相同返回 true。</li></ul>
-<h2 id="asl-buffers-copysmallfasth">ASL/Buffers/CopySmallFast.h</h2>
-<h4 id="copysmallfast类型"><code>CopySmallFast</code>（类型）</h4>
-<pre><code class="language-cpp">class CopySmallFast final {</code></pre>
-<p>小尺寸（1/2/4/8 字节）复制的分派。</p>
-<ul><li>说明：长度已知且较小时，按机器字长分派到定长整型读写， 比通用 memcpy 的运行时分支更短；非对齐访问按字节回退。</li></ul>
-<h4 id="copysmallfastcopysmallfast方法"><code>CopySmallFast::CopySmallFast</code>（方法）</h4>
-<pre><code class="language-cpp">CopySmallFast()</code></pre>
-<p>静态类，禁止实例化。</p>
-<h4 id="copysmallfastcopy方法"><code>CopySmallFast::Copy</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType Copy(Byte* destination, const Byte* source, SizeType count) noexcept</code></pre>
-<p>复制不超过 8 字节的数据。</p>
-<ul><li>参数 <code>destination</code>：目标缓冲。</li><li>参数 <code>source</code>：源缓冲。</li><li>参数 <code>count</code>：字节数（0-8）。</li><li>返回：实际复制的字节数。</li></ul>
-<h4 id="copysmallfastequals方法"><code>CopySmallFast::Equals</code>（方法）</h4>
-<pre><code class="language-cpp">static bool Equals(const Byte* left, const Byte* right, SizeType count) noexcept</code></pre>
-<p>判断两个不超过 8 字节的缓冲是否相等。</p>
-<ul><li>参数 <code>left</code>：左缓冲。</li><li>参数 <code>right</code>：右缓冲。</li><li>参数 <code>count</code>：字节数（0-8）。</li><li>返回：相等返回 true。</li></ul>
-<h2 id="asl-buffers-expandbitsfasth">ASL/Buffers/ExpandBitsFast.h</h2>
-<h4 id="expandbitsfast类型"><code>ExpandBitsFast</code>（类型）</h4>
-<pre><code class="language-cpp">class ExpandBitsFast final {</code></pre>
-<p>把打包位展开为 0/1 字节序列。</p>
-<ul><li>说明：位图可视化、掩码导出常用"一位一字节"的形式； 展开时先取整字节再按位移出，避免每次测试单个位。</li></ul>
-<h4 id="expandbitsfastexpandbitsfast方法"><code>ExpandBitsFast::ExpandBitsFast</code>（方法）</h4>
-<pre><code class="language-cpp">ExpandBitsFast()</code></pre>
-<p>静态类，禁止实例化。</p>
-<h4 id="expandbitsfastexpand8方法"><code>ExpandBitsFast::Expand8</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType Expand8(Byte value, Byte* output) noexcept</code></pre>
-<p>展开单个字节的 8 位。</p>
-<ul><li>参数 <code>value</code>：位字节。</li><li>参数 <code>output</code>：输出 8 个字节。</li><li>返回：写入的字节数（8）。</li></ul>
-<h4 id="expandbitsfastexpand方法"><code>ExpandBitsFast::Expand</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType Expand(const Byte* packed, SizeType bytes, Byte* output) noexcept</code></pre>
-<p>展开整段打包位（低位在前）。</p>
-<ul><li>参数 <code>packed</code>：打包数据。</li><li>参数 <code>bytes</code>：打包字节数。</li><li>参数 <code>output</code>：输出缓冲，长度不小于 bytes*8。</li><li>返回：写入的字节数。</li></ul>
-<h4 id="expandbitsfastcountset方法"><code>ExpandBitsFast::CountSet</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType CountSet(const Byte* packed, SizeType bytes) noexcept</code></pre>
-<p>统计展开后 1 的个数。</p>
-<ul><li>参数 <code>packed</code>：打包数据。</li><li>参数 <code>bytes</code>：打包字节数。</li><li>返回：置位个数。</li></ul>
-<h4 id="expandbitsfastat方法"><code>ExpandBitsFast::At</code>（方法）</h4>
-<pre><code class="language-cpp">static Byte At(const Byte* packed, SizeType bytes, SizeType index) noexcept</code></pre>
-<p>按位下标取 0/1 字节。</p>
-<ul><li>参数 <code>packed</code>：打包数据。</li><li>参数 <code>bytes</code>：打包字节数。</li><li>参数 <code>index</code>：位下标。</li><li>返回：0 或 1；越界返回 0。</li></ul>
-<h2 id="asl-buffers-fillpatternfasth">ASL/Buffers/FillPatternFast.h</h2>
-<h4 id="fillpatternfast类型"><code>FillPatternFast</code>（类型）</h4>
-<pre><code class="language-cpp">class FillPatternFast final {</code></pre>
-<p>用短周期模式填充缓冲。</p>
-<ul><li>说明：先把模式按 2 的幂次倍增扩展到不超过 8 字节，再按机器字写出， 尾部不足一个字的字节逐个补齐；适合位图、掩码与调试图案。</li></ul>
-<h4 id="fillpatternfastfillpatternfast方法"><code>FillPatternFast::FillPatternFast</code>（方法）</h4>
-<pre><code class="language-cpp">FillPatternFast()</code></pre>
-<p>静态类，禁止实例化。</p>
-<h4 id="fillpatternfastfill方法"><code>FillPatternFast::Fill</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType Fill(Byte* destination, SizeType count, const Byte* pattern, SizeType patternLength) noexcept</code></pre>
-<p>用模式重复填充。</p>
-<ul><li>参数 <code>destination</code>：目标缓冲。</li><li>参数 <code>count</code>：字节数。</li><li>参数 <code>pattern</code>：模式字节。</li><li>参数 <code>patternLength</code>：模式长度（1-8）。</li><li>返回：填充的字节数。</li></ul>
-<h4 id="fillpatternfastfillbyte方法"><code>FillPatternFast::FillByte</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType FillByte(Byte* destination, SizeType count, Byte value) noexcept</code></pre>
-<p>用单字节值填充。</p>
-<ul><li>参数 <code>destination</code>：目标缓冲。</li><li>参数 <code>count</code>：字节数。</li><li>参数 <code>value</code>：填充值。</li><li>返回：填充的字节数。</li></ul>
-<h4 id="fillpatternfastmatches方法"><code>FillPatternFast::Matches</code>（方法）</h4>
-<pre><code class="language-cpp">static bool Matches(const Byte* data, SizeType count, const Byte* pattern, SizeType patternLength) noexcept</code></pre>
-<p>检查缓冲是否为给定模式的周期重复。</p>
-<ul><li>参数 <code>data</code>：缓冲。</li><li>参数 <code>count</code>：字节数。</li><li>参数 <code>pattern</code>：模式。</li><li>参数 <code>patternLength</code>：模式长度。</li><li>返回：完全匹配返回 true。</li></ul>
 <h2 id="asl-buffers-memrotateblocksh">ASL/Buffers/MemRotateBlocks.h</h2>
 <h4 id="memrotateblocks类型"><code>MemRotateBlocks</code>（类型）</h4>
 <pre><code class="language-cpp">class MemRotateBlocks final {</code></pre>
@@ -911,34 +958,6 @@
 <pre><code class="language-cpp">static inline const char* Name(OperationStatus status) noexcept</code></pre>
 <p>提供 <code>Name</code> 相关的功能；具体语义见实现。</p>
 <ul><li>参数 <code>status</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
-<h2 id="asl-buffers-packbitsfasth">ASL/Buffers/PackBitsFast.h</h2>
-<h4 id="packbitsfast类型"><code>PackBitsFast</code>（类型）</h4>
-<pre><code class="language-cpp">class PackBitsFast final {</code></pre>
-<p>把 0/1 字节序列打包成位。</p>
-<ul><li>说明：每个输入字节只取最低位；按 8 个一组累加，尾部不足一组时补零， 因此输出长度恒为 (count+7)/8，调用方可以精确分配。</li></ul>
-<h4 id="packbitsfastpackbitsfast方法"><code>PackBitsFast::PackBitsFast</code>（方法）</h4>
-<pre><code class="language-cpp">PackBitsFast()</code></pre>
-<p>静态类，禁止实例化。</p>
-<h4 id="packbitsfastpackedsize方法"><code>PackBitsFast::PackedSize</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType PackedSize(SizeType count) noexcept</code></pre>
-<p>所需输出字节数。</p>
-<ul><li>参数 <code>count</code>：输入元素个数。</li><li>返回：(count+7)/8。</li></ul>
-<h4 id="packbitsfastpack方法"><code>PackBitsFast::Pack</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType Pack(const Byte* values, SizeType count, Byte* output, SizeType capacity) noexcept</code></pre>
-<p>打包 0/1 序列（低位在前）。</p>
-<ul><li>参数 <code>values</code>：输入序列。</li><li>参数 <code>count</code>：元素个数。</li><li>参数 <code>output</code>：输出缓冲。</li><li>参数 <code>capacity</code>：输出容量（字节）。</li><li>返回：写入字节数；容量不足返回 0。</li></ul>
-<h4 id="packbitsfastsetbit方法"><code>PackBitsFast::SetBit</code>（方法）</h4>
-<pre><code class="language-cpp">static bool SetBit(Byte* data, SizeType bytes, SizeType index) noexcept</code></pre>
-<p>设置指定位。</p>
-<ul><li>参数 <code>data</code>：位缓冲。</li><li>参数 <code>bytes</code>：缓冲字节数。</li><li>参数 <code>index</code>：位下标。</li><li>返回：写入成功返回 true。</li></ul>
-<h4 id="packbitsfastclearbit方法"><code>PackBitsFast::ClearBit</code>（方法）</h4>
-<pre><code class="language-cpp">static bool ClearBit(Byte* data, SizeType bytes, SizeType index) noexcept</code></pre>
-<p>清除指定位。</p>
-<ul><li>参数 <code>data</code>：位缓冲。</li><li>参数 <code>bytes</code>：缓冲字节数。</li><li>参数 <code>index</code>：位下标。</li><li>返回：操作成功返回 true。</li></ul>
-<h4 id="packbitsfasttestbit方法"><code>PackBitsFast::TestBit</code>（方法）</h4>
-<pre><code class="language-cpp">static Byte TestBit(const Byte* data, SizeType bytes, SizeType index) noexcept</code></pre>
-<p>读取指定位。</p>
-<ul><li>参数 <code>data</code>：位缓冲。</li><li>参数 <code>bytes</code>：缓冲字节数。</li><li>参数 <code>index</code>：位下标。</li><li>返回：0 或 1；越界返回 0。</li></ul>
 <h2 id="asl-buffers-scopedbufferh">ASL/Buffers/ScopedBuffer.h</h2>
 <h4 id="scopedbufferemptybyte字段"><code>ScopedBufferEmptyByte</code>（字段）</h4>
 <pre><code class="language-cpp">inline Byte ScopedBufferEmptyByte</code></pre>
@@ -1503,31 +1522,6 @@
 <pre><code class="language-cpp">static bool TryDecodeFixedLittleEndian(const Byte* data, SizeType length, SizeType width, UInt64&amp; value) noexcept</code></pre>
 <p>从固定宽度小端字段读取整数。</p>
 <ul><li>参数 <code>data</code>：输入起点。</li><li>参数 <code>length</code>：输入可用字节数，必须不小于 。</li><li>参数 <code>width</code>：字段宽度，必须为 1..8。</li><li>参数 <code>value</code>：成功时写入结果；失败时保持原值不变。</li><li>返回：成功返回 true；宽度非法、指针为空或数据不足时返回 false。</li></ul>
-<h2 id="asl-buffers-zeroregionsfasth">ASL/Buffers/ZeroRegionsFast.h</h2>
-<h4 id="zeroregionsfast类型"><code>ZeroRegionsFast</code>（类型）</h4>
-<pre><code class="language-cpp">class ZeroRegionsFast final {</code></pre>
-<p>把多个不连续区间清零（按 8 字节字写）。</p>
-<ul><li>说明：回收/复位场景常需要清掉若干互不相邻的区段；合并相邻区间后再按字写， 避免对每个区间各调用一次 memset 的函数调用与对齐处理开销。</li></ul>
-<h4 id="zeroregionsfastregion类型"><code>ZeroRegionsFast::Region</code>（类型）</h4>
-<pre><code class="language-cpp">struct Region {</code></pre>
-<p>半开区间 [Offset, Offset+Length)。</p>
-<h4 id="zeroregionsfastregionoffset字段"><code>ZeroRegionsFast::Region::Offset</code>（字段）</h4>
-<pre><code class="language-cpp">SizeType Offset</code></pre>
-<p>起始偏移。</p>
-<h4 id="zeroregionsfastregionlength字段"><code>ZeroRegionsFast::Region::Length</code>（字段）</h4>
-<pre><code class="language-cpp">SizeType Length</code></pre>
-<p>字节数。</p>
-<h4 id="zeroregionsfastzeroregionsfast方法"><code>ZeroRegionsFast::ZeroRegionsFast</code>（方法）</h4>
-<pre><code class="language-cpp">ZeroRegionsFast()</code></pre>
-<p>静态类，禁止实例化。</p>
-<h4 id="zeroregionsfastzero方法"><code>ZeroRegionsFast::Zero</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType Zero(Byte* buffer, SizeType bufferSize, const Region* regions, SizeType count) noexcept</code></pre>
-<p>清零若干区间（要求按 Offset 升序、互不重叠）。</p>
-<ul><li>参数 <code>buffer</code>：缓冲。</li><li>参数 <code>bufferSize</code>：缓冲总长度。</li><li>参数 <code>regions</code>：区间数组。</li><li>参数 <code>count</code>：区间个数。</li><li>返回：实际清零的字节数。</li></ul>
-<h4 id="zeroregionsfastzeromerged方法"><code>ZeroRegionsFast::ZeroMerged</code>（方法）</h4>
-<pre><code class="language-cpp">static SizeType ZeroMerged(Byte* buffer, SizeType bufferSize, Region* regions, SizeType count) noexcept</code></pre>
-<p>合并相邻/重叠区间后清零。</p>
-<ul><li>参数 <code>buffer</code>：缓冲。</li><li>参数 <code>bufferSize</code>：缓冲总长度。</li><li>参数 <code>regions</code>：区间数组（会被就地排序）。</li><li>参数 <code>count</code>：区间个数。</li><li>返回：实际清零的字节数。</li></ul>
 <h2 id="asl-buffers-binary-binaryprimitivesh">ASL/Buffers/Binary/BinaryPrimitives.h</h2>
 <h4 id="reversebytes方法"><code>ReverseBytes</code>（方法）</h4>
 <pre><code class="language-cpp">inline T ReverseBytes(T value) noexcept</code></pre>

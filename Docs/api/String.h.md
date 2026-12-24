@@ -6,11 +6,11 @@
 |---|---:|
 | 头文件 | 1 |
 | 类型 / 别名 | 50 |
-| 方法 / 函数 | 327 |
+| 方法 / 函数 | 328 |
 | 字段 | 2 |
 | 枚举值 | 0 |
-| 符号总数 | 379 |
-| 已文档化 | 379 |
+| 符号总数 | 380 |
+| 已文档化 | 380 |
 
 ## 头文件
 
@@ -30,6 +30,18 @@ inline const CharT* FindCharacter(const CharT* text, SizeType count, CharT targe
 - 参数 `count`：要搜索的字符数；为 0 时直接返回 nullptr。
 - 参数 `target`：要定位的目标字符。
 - 返回：首个匹配字符的指针；未找到返回 nullptr。
+#### `FindLastCharacter`（方法）
+
+```cpp
+inline const CharT* FindLastCharacter(const CharT* text, SizeType count, CharT target) noexcept
+```
+
+从尾部向前查找字符（8 字节 SWAR 反向扫描 + 标量收尾）。
+
+- 参数 `text`：字符缓冲区首地址。
+- 参数 `count`：字符数。
+- 参数 `target`：目标字符。
+- 返回：最后一个匹配位置；未找到返回 nullptr。
 #### `DigitPairTable`（类型）
 
 ```cpp

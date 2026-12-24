@@ -59,9 +59,9 @@
 #include "Packaging/Package.h"
 #include "LineTail.h"
 
-// ---- 合并自 IO/ByteSizeFormatFast.h ----
+// ---- 合并自 IO/ByteSizeFormat.h ----
 // ============================================================================
-//  ASL/IO/ByteSizeFormatFast.h
+//  ASL/IO/ByteSizeFormat.h
 //  字节量可读格式互转：1024 进制缩放、一位小数与溢出保护
 //
 //  为什么需要它
@@ -78,11 +78,11 @@
 namespace ASL::IO
 {
     /// <summary>字节数量与人类可读单位的互转工具。</summary>
-    class ByteSizeFormatFast final
+    class ByteSizeFormat final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        ByteSizeFormatFast() = delete;
+        ByteSizeFormat() = delete;
 
         /// <summary>把字节数格式化为 B/KB/MB/GB/TB 文本（保留一位小数）。</summary>
         /// <param name="bytes">字节数。</param>
@@ -265,9 +265,9 @@ namespace ASL::IO
     };
 }  // namespace ASL::IO
 
-// ---- 合并自 IO/FileNameSanitizeFast.h ----
+// ---- 合并自 IO/FileNameSanitize.h ----
 // ============================================================================
-//  ASL/IO/FileNameSanitizeFast.h
+//  ASL/IO/FileNameSanitize.h
 //  文件名净化：非法字符替换、首尾点空格修剪、Windows 保留名规避与长度限制
 // ============================================================================
 
@@ -277,11 +277,11 @@ namespace ASL::IO
 namespace ASL::IO
 {
     /// <summary>跨平台文件名净化工具（不作文件系统存在性检查）。</summary>
-    class FileNameSanitizeFast final
+    class FileNameSanitize final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        FileNameSanitizeFast() = delete;
+        FileNameSanitize() = delete;
 
         /// <summary>净化文件名或单段路径。</summary>
         /// <param name="name">原始名称。</param>
@@ -399,9 +399,9 @@ namespace ASL::IO
     };
 }  // namespace ASL::IO
 
-// ---- 合并自 IO/PathNormalizeFast.h ----
+// ---- 合并自 IO/PathNormalize.h ----
 // ============================================================================
-//  ASL/IO/PathNormalizeFast.h
+//  ASL/IO/PathNormalize.h
 //  词法路径规范化：折叠分隔符与点段、处理 .. 回退、保留绝对/相对语义
 //
 //  为什么需要它
@@ -419,11 +419,11 @@ namespace ASL::IO
 namespace ASL::IO
 {
     /// <summary>POSIX 风格词法路径规范化与组成部分提取工具。</summary>
-    class PathNormalizeFast final
+    class PathNormalize final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        PathNormalizeFast() = delete;
+        PathNormalize() = delete;
 
         /// <summary>判断路径是否以分隔符开头（绝对路径）。</summary>
         /// <param name="path">路径文本。</param>
@@ -535,9 +535,9 @@ namespace ASL::IO
     };
 }  // namespace ASL::IO
 
-// ---- 合并自 IO/PathTreeFast.h ----
+// ---- 合并自 IO/PathTree.h ----
 // ============================================================================
-//  ASL/IO/PathTreeFast.h
+//  ASL/IO/PathTree.h
 //  路径树词法：段深度、父路径、共同祖先与包含关系
 //
 //  为什么需要它
@@ -554,11 +554,11 @@ namespace ASL::IO
 namespace ASL::IO
 {
     /// <summary>路径层级、父路径与祖先关系词法工具。</summary>
-    class PathTreeFast final
+    class PathTree final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        PathTreeFast() = delete;
+        PathTree() = delete;
 
         /// <summary>统计路径中的有效段数（忽略分隔符与点段）。</summary>
         /// <param name="path">路径文本。</param>
@@ -687,3 +687,157 @@ namespace ASL::IO
         }
     };
 }  // namespace ASL::IO
+
+// ---- 合并自 IO/FileNameHashFast.h（已移除 Fast 后缀）----
+namespace ASL::IO
+{
+    /// <summary>文件名的稳定哈希与等价判定。</summary>
+    /// <remarks>
+    /// 目录索引常需要"文件名 → 桶"的映射；这里把 ASCII 大写折叠为小写后
+    /// 做 FNV-1a，保证大小写不同的同名文件命中同一个桶。
+    /// </remarks>
+    class FileNameHash final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        FileNameHash() = delete;
+        /// <summary>计算文件名哈希。</summary>
+        /// <param name="name">文件名。</param>
+        /// <param name="ignoreCase">是否忽略 ASCII 大小写。</param>
+        /// <returns>64 位哈希。</returns>
+        [[nodiscard]] static UInt64 Hash(StringView name, bool ignoreCase = true) noexcept
+        {
+            UInt64 hash = 14695981039346656037ull;
+            const SizeType nameLength = name.Length();
+            for (SizeType i = 0; i < nameLength; ++i)
+            {
+                char ch = name.Data()[i];
+                if (ignoreCase && ch >= 'A' && ch <= 'Z') { ch = static_cast<char>(ch - 'A' + 'a'); }
+                hash ^= static_cast<Byte>(ch);
+                hash *= 1099511628211ull;
+            }
+            return hash;
+        }
+        /// <summary>比较两个文件名（可选忽略大小写）。</summary>
+        /// <param name="left">左文件名。</param>
+        /// <param name="right">右文件名。</param>
+        /// <param name="ignoreCase">是否忽略大小写。</param>
+        /// <returns>相同返回 true。</returns>
+        [[nodiscard]] static bool Equals(StringView left, StringView right,
+                                         bool ignoreCase = true) noexcept
+        {
+            if (left.Length() != right.Length()) { return false; }
+            const SizeType leftLength = left.Length();
+            for (SizeType i = 0; i < leftLength; ++i)
+            {
+                char a = left.Data()[i];
+                char b = right.Data()[i];
+                if (ignoreCase)
+                {
+                    if (a >= 'A' && a <= 'Z') { a = static_cast<char>(a - 'A' + 'a'); }
+                    if (b >= 'A' && b <= 'Z') { b = static_cast<char>(b - 'A' + 'a'); }
+                }
+                if (a != b) { return false; }
+            }
+            return true;
+        }
+        /// <summary>映射到桶下标。</summary>
+        /// <param name="name">文件名。</param>
+        /// <param name="bucketCount">桶数（2 的幂）。</param>
+        /// <returns>桶下标。</returns>
+        [[nodiscard]] static SizeType Bucket(StringView name, SizeType bucketCount) noexcept
+        {
+            if (bucketCount == 0) { return 0; }
+            return static_cast<SizeType>(Hash(name) & static_cast<UInt64>(bucketCount - 1));
+        }
+        /// <summary>取扩展名（含点，大小写保留）。</summary>
+        /// <param name="name">文件名。</param>
+        /// <returns>扩展名视图；无扩展名返回空视图。</returns>
+        [[nodiscard]] static StringView Extension(StringView name) noexcept
+        {
+            SizeType dot = name.Length();
+            for (SizeType i = name.Length(); i > 0; --i)
+            {
+                const char ch = name.Data()[i - 1];
+                if (ch == '.')
+                {
+                    dot = i - 1;
+                    break;
+                }
+                if (ch == '/' || ch == '\\') { return StringView(); }
+            }
+            if (dot >= name.Length()) { return StringView(); }
+            return name.SubString(dot);
+        }
+    };
+}
+
+// ---- 合并自 IO/PathCompareFast.h（已移除 Fast 后缀）----
+namespace ASL::IO
+{
+    /// <summary>路径比较（大小写不敏感、分隔符归一）。</summary>
+    /// <remarks>
+    /// Windows 路径常见反斜杠与正斜杠混用、盘符大小写不一；
+    /// 比较时把 '\\' 视为 '/'、字母折叠为小写，避免先规范化再比较的分配。
+    /// </remarks>
+    class PathCompare final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        PathCompare() = delete;
+        /// <summary>比较两个路径是否等价。</summary>
+        /// <param name="left">左路径。</param>
+        /// <param name="right">右路径。</param>
+        /// <returns>等价返回 true。</returns>
+        [[nodiscard]] static bool Equals(StringView left, StringView right) noexcept
+        {
+            if (left.Length() != right.Length()) { return false; }
+            const SizeType leftLength = left.Length();
+            for (SizeType i = 0; i < leftLength; ++i)
+            {
+                if (Normalize(left.Data()[i]) != Normalize(right.Data()[i])) { return false; }
+            }
+            return true;
+        }
+        /// <summary>路径哈希（与 Equals 一致的等价类）。</summary>
+        /// <param name="path">路径。</param>
+        /// <returns>64 位哈希。</returns>
+        [[nodiscard]] static UInt64 Hash(StringView path) noexcept
+        {
+            UInt64 hash = 14695981039346656037ull;
+            const SizeType pathLength = path.Length();
+            for (SizeType i = 0; i < pathLength; ++i)
+            {
+                hash ^= static_cast<Byte>(Normalize(path.Data()[i]));
+                hash *= 1099511628211ull;
+            }
+            return hash;
+        }
+        /// <summary>比较两个路径的字典序（按归一化字符）。</summary>
+        /// <param name="left">左路径。</param>
+        /// <param name="right">右路径。</param>
+        /// <returns>左小返回 -1，相等返回 0，左大返回 1。</returns>
+        [[nodiscard]] static int Compare(StringView left, StringView right) noexcept
+        {
+            const SizeType limit = left.Length() < right.Length() ? left.Length() : right.Length();
+            for (SizeType i = 0; i < limit; ++i)
+            {
+                const char a = Normalize(left.Data()[i]);
+                const char b = Normalize(right.Data()[i]);
+                if (a != b) { return a < b ? -1 : 1; }
+            }
+            if (left.Length() == right.Length()) { return 0; }
+            return left.Length() < right.Length() ? -1 : 1;
+        }
+    private:
+        /// <summary>字符归一化（分隔符与大小写）。</summary>
+        /// <param name="ch">字符。</param>
+        /// <returns>归一化字符。</returns>
+        [[nodiscard]] static char Normalize(char ch) noexcept
+        {
+            if (ch == '\\') { return '/'; }
+            if (ch >= 'A' && ch <= 'Z') { return static_cast<char>(ch - 'A' + 'a'); }
+            return ch;
+        }
+    };
+}

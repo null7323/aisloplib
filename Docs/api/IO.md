@@ -5,12 +5,12 @@
 | 指标 | 数量 |
 |---|---:|
 | 头文件 | 83 |
-| 类型 / 别名 | 245 |
-| 方法 / 函数 | 1183 |
+| 类型 / 别名 | 247 |
+| 方法 / 函数 | 1191 |
 | 字段 | 144 |
 | 枚举值 | 122 |
-| 符号总数 | 1694 |
-| 已文档化 | 1694 |
+| 符号总数 | 1704 |
+| 已文档化 | 1704 |
 
 ## 头文件
 
@@ -26,7 +26,6 @@
 - `ASL/IO/FileExtIs.h`
 - `ASL/IO/FileExtensionLower.h`
 - `ASL/IO/FileLock.h`
-- `ASL/IO/FileNameHashFast.h`
 - `ASL/IO/FileNameOnly.h`
 - `ASL/IO/FileNameStem.h`
 - `ASL/IO/FileSizeFormat.h`
@@ -45,9 +44,9 @@
 - `ASL/IO/ParentSegment.h`
 - `ASL/IO/Path.h`
 - `ASL/IO/PathCommonRoot.h`
-- `ASL/IO/PathCompareFast.h`
 - `ASL/IO/PathDepth.h`
 - `ASL/IO/PathExtension.h`
+- `ASL/IO/PathGlobOps.h`
 - `ASL/IO/PathIsAbsoluteLite.h`
 - `ASL/IO/PathListSplitter.h`
 - `ASL/IO/PathMatchKernels.h`
@@ -66,6 +65,7 @@
 - `ASL/IO/StripTrailingSlash.h`
 - `ASL/IO/TempDirectory.h`
 - `ASL/IO/TempNameGen.h`
+- `ASL/IO/TextLineOps.h`
 - `ASL/IO/TextReader.h`
 - `ASL/IO/WildcardKernels.h`
 - `ASL/IO/Compression/Compression.h`
@@ -1349,69 +1349,6 @@ bool Release() noexcept
 释放锁并关闭文件（幂等）。
 
 - 返回：原本持有锁并成功释放时 true。
-## ASL/IO/FileNameHashFast.h
-
-#### `FileNameHashFast`（类型）
-
-```cpp
-class FileNameHashFast final {
-```
-
-文件名的稳定哈希与等价判定。
-
-- 说明：目录索引常需要"文件名 → 桶"的映射；这里把 ASCII 大写折叠为小写后 做 FNV-1a，保证大小写不同的同名文件命中同一个桶。
-#### `FileNameHashFast::FileNameHashFast`（方法）
-
-```cpp
-FileNameHashFast()
-```
-
-静态类，禁止实例化。
-
-#### `FileNameHashFast::Hash`（方法）
-
-```cpp
-static UInt64 Hash(StringView name, bool ignoreCase = true) noexcept
-```
-
-计算文件名哈希。
-
-- 参数 `name`：文件名。
-- 参数 `ignoreCase`：是否忽略 ASCII 大小写。
-- 返回：64 位哈希。
-#### `FileNameHashFast::Equals`（方法）
-
-```cpp
-static bool Equals(StringView left, StringView right, bool ignoreCase = true) noexcept
-```
-
-比较两个文件名（可选忽略大小写）。
-
-- 参数 `left`：左文件名。
-- 参数 `right`：右文件名。
-- 参数 `ignoreCase`：是否忽略大小写。
-- 返回：相同返回 true。
-#### `FileNameHashFast::Bucket`（方法）
-
-```cpp
-static SizeType Bucket(StringView name, SizeType bucketCount) noexcept
-```
-
-映射到桶下标。
-
-- 参数 `name`：文件名。
-- 参数 `bucketCount`：桶数（2 的幂）。
-- 返回：桶下标。
-#### `FileNameHashFast::Extension`（方法）
-
-```cpp
-static StringView Extension(StringView name) noexcept
-```
-
-取扩展名（含点，大小写保留）。
-
-- 参数 `name`：文件名。
-- 返回：扩展名视图；无扩展名返回空视图。
 ## ASL/IO/FileNameOnly.h
 
 #### `FileNameOnly`（类型）
@@ -2470,23 +2407,23 @@ inline SizeType FileSystemWatcher::PendingCount() const
 - 返回：操作结果。
 ## ASL/IO/IO.h
 
-#### `ByteSizeFormatFast`（类型）
+#### `ByteSizeFormat`（类型）
 
 ```cpp
-class ByteSizeFormatFast final {
+class ByteSizeFormat final {
 ```
 
 字节数量与人类可读单位的互转工具。
 
-#### `ByteSizeFormatFast::ByteSizeFormatFast`（方法）
+#### `ByteSizeFormat::ByteSizeFormat`（方法）
 
 ```cpp
-ByteSizeFormatFast()
+ByteSizeFormat()
 ```
 
 静态类，禁止实例化。
 
-#### `ByteSizeFormatFast::Format`（方法）
+#### `ByteSizeFormat::Format`（方法）
 
 ```cpp
 static SizeType Format(UInt64 bytes, String& output)
@@ -2497,7 +2434,7 @@ static SizeType Format(UInt64 bytes, String& output)
 - 参数 `bytes`：字节数。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：输出字节数。
-#### `ByteSizeFormatFast::Parse`（方法）
+#### `ByteSizeFormat::Parse`（方法）
 
 ```cpp
 static bool Parse(StringView text, UInt64& output) noexcept
@@ -2508,7 +2445,7 @@ static bool Parse(StringView text, UInt64& output) noexcept
 - 参数 `text`：如 "512"、"1.5 KB"、"2 MiB"。
 - 参数 `output`：成功时写入字节数；失败保持不变。
 - 返回：合法且无溢出返回 true。
-#### `ByteSizeFormatFast::ParseUnit`（方法）
+#### `ByteSizeFormat::ParseUnit`（方法）
 
 ```cpp
 static bool ParseUnit(StringView unit, UInt64& scale) noexcept
@@ -2519,23 +2456,23 @@ static bool ParseUnit(StringView unit, UInt64& scale) noexcept
 - 参数 `unit`：单位文本（忽略大小写与末尾 i）。
 - 参数 `scale`：成功时写入倍率。
 - 返回：识别成功返回 true；空串视为 B。
-#### `FileNameSanitizeFast`（类型）
+#### `FileNameSanitize`（类型）
 
 ```cpp
-class FileNameSanitizeFast final {
+class FileNameSanitize final {
 ```
 
 跨平台文件名净化工具（不作文件系统存在性检查）。
 
-#### `FileNameSanitizeFast::FileNameSanitizeFast`（方法）
+#### `FileNameSanitize::FileNameSanitize`（方法）
 
 ```cpp
-FileNameSanitizeFast()
+FileNameSanitize()
 ```
 
 静态类，禁止实例化。
 
-#### `FileNameSanitizeFast::Sanitize`（方法）
+#### `FileNameSanitize::Sanitize`（方法）
 
 ```cpp
 static SizeType Sanitize(StringView name, String& output, bool windows = true, SizeType maxLength = 255)
@@ -2548,7 +2485,7 @@ static SizeType Sanitize(StringView name, String& output, bool windows = true, S
 - 参数 `windows`：是否额外替换 Windows 禁用字符并规避保留名。
 - 参数 `maxLength`：最大字节数；0 表示不限制。
 - 返回：输出字节数。
-#### `FileNameSanitizeFast::IsReserved`（方法）
+#### `FileNameSanitize::IsReserved`（方法）
 
 ```cpp
 static bool IsReserved(StringView name) noexcept
@@ -2558,23 +2495,23 @@ static bool IsReserved(StringView name) noexcept
 
 - 参数 `name`：文件名。
 - 返回：属于 CON/PRN/AUX/NUL/COM1-9/LPT1-9 返回 true。
-#### `PathNormalizeFast`（类型）
+#### `PathNormalize`（类型）
 
 ```cpp
-class PathNormalizeFast final {
+class PathNormalize final {
 ```
 
 POSIX 风格词法路径规范化与组成部分提取工具。
 
-#### `PathNormalizeFast::PathNormalizeFast`（方法）
+#### `PathNormalize::PathNormalize`（方法）
 
 ```cpp
-PathNormalizeFast()
+PathNormalize()
 ```
 
 静态类，禁止实例化。
 
-#### `PathNormalizeFast::IsAbsolute`（方法）
+#### `PathNormalize::IsAbsolute`（方法）
 
 ```cpp
 static bool IsAbsolute(StringView path) noexcept
@@ -2584,7 +2521,7 @@ static bool IsAbsolute(StringView path) noexcept
 
 - 参数 `path`：路径文本。
 - 返回：以 '/' 或 '\\' 开头返回 true。
-#### `PathNormalizeFast::Normalize`（方法）
+#### `PathNormalize::Normalize`（方法）
 
 ```cpp
 static SizeType Normalize(StringView path, String& output)
@@ -2595,7 +2532,7 @@ static SizeType Normalize(StringView path, String& output)
 - 参数 `path`：原始路径。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：输出字节数。
-#### `PathNormalizeFast::FileName`（方法）
+#### `PathNormalize::FileName`（方法）
 
 ```cpp
 static StringView FileName(StringView path) noexcept
@@ -2605,7 +2542,7 @@ static StringView FileName(StringView path) noexcept
 
 - 参数 `path`：路径文本。
 - 返回：文件名视图；尾部为分隔符或空路径时为空。
-#### `PathNormalizeFast::Extension`（方法）
+#### `PathNormalize::Extension`（方法）
 
 ```cpp
 static StringView Extension(StringView path) noexcept
@@ -2615,23 +2552,23 @@ static StringView Extension(StringView path) noexcept
 
 - 参数 `path`：路径文本。
 - 返回：扩展名视图；无扩展名或以点开头的隐藏文件返回空。
-#### `PathTreeFast`（类型）
+#### `PathTree`（类型）
 
 ```cpp
-class PathTreeFast final {
+class PathTree final {
 ```
 
 路径层级、父路径与祖先关系词法工具。
 
-#### `PathTreeFast::PathTreeFast`（方法）
+#### `PathTree::PathTree`（方法）
 
 ```cpp
-PathTreeFast()
+PathTree()
 ```
 
 静态类，禁止实例化。
 
-#### `PathTreeFast::Depth`（方法）
+#### `PathTree::Depth`（方法）
 
 ```cpp
 static SizeType Depth(StringView path) noexcept
@@ -2641,7 +2578,7 @@ static SizeType Depth(StringView path) noexcept
 
 - 参数 `path`：路径文本。
 - 返回：段数；根路径返回 0。
-#### `PathTreeFast::Parent`（方法）
+#### `PathTree::Parent`（方法）
 
 ```cpp
 static SizeType Parent(StringView path, String& output)
@@ -2652,7 +2589,7 @@ static SizeType Parent(StringView path, String& output)
 - 参数 `path`：路径文本。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：父路径字节数；根路径返回 "/"，无父段返回 "."。
-#### `PathTreeFast::CommonAncestor`（方法）
+#### `PathTree::CommonAncestor`（方法）
 
 ```cpp
 static SizeType CommonAncestor(StringView left, StringView right, String& output)
@@ -2664,7 +2601,7 @@ static SizeType CommonAncestor(StringView left, StringView right, String& output
 - 参数 `right`：第二条路径。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：祖先路径字节数；无公共段返回 "/" 或 "."。
-#### `PathTreeFast::IsWithin`（方法）
+#### `PathTree::IsWithin`（方法）
 
 ```cpp
 static bool IsWithin(StringView ancestor, StringView path) noexcept
@@ -2675,6 +2612,116 @@ static bool IsWithin(StringView ancestor, StringView path) noexcept
 - 参数 `ancestor`：祖先路径。
 - 参数 `path`：待检查路径。
 - 返回：path 的段序列以 ancestor 开头返回 true；根祖先匹配任意路径。
+#### `FileNameHash`（类型）
+
+```cpp
+class FileNameHash final {
+```
+
+文件名的稳定哈希与等价判定。
+
+- 说明：目录索引常需要"文件名 → 桶"的映射；这里把 ASCII 大写折叠为小写后 做 FNV-1a，保证大小写不同的同名文件命中同一个桶。
+#### `FileNameHash::FileNameHash`（方法）
+
+```cpp
+FileNameHash()
+```
+
+静态类，禁止实例化。
+
+#### `FileNameHash::Hash`（方法）
+
+```cpp
+static UInt64 Hash(StringView name, bool ignoreCase = true) noexcept
+```
+
+计算文件名哈希。
+
+- 参数 `name`：文件名。
+- 参数 `ignoreCase`：是否忽略 ASCII 大小写。
+- 返回：64 位哈希。
+#### `FileNameHash::Equals`（方法）
+
+```cpp
+static bool Equals(StringView left, StringView right, bool ignoreCase = true) noexcept
+```
+
+比较两个文件名（可选忽略大小写）。
+
+- 参数 `left`：左文件名。
+- 参数 `right`：右文件名。
+- 参数 `ignoreCase`：是否忽略大小写。
+- 返回：相同返回 true。
+#### `FileNameHash::Bucket`（方法）
+
+```cpp
+static SizeType Bucket(StringView name, SizeType bucketCount) noexcept
+```
+
+映射到桶下标。
+
+- 参数 `name`：文件名。
+- 参数 `bucketCount`：桶数（2 的幂）。
+- 返回：桶下标。
+#### `FileNameHash::Extension`（方法）
+
+```cpp
+static StringView Extension(StringView name) noexcept
+```
+
+取扩展名（含点，大小写保留）。
+
+- 参数 `name`：文件名。
+- 返回：扩展名视图；无扩展名返回空视图。
+#### `PathCompare`（类型）
+
+```cpp
+class PathCompare final {
+```
+
+路径比较（大小写不敏感、分隔符归一）。
+
+- 说明：Windows 路径常见反斜杠与正斜杠混用、盘符大小写不一； 比较时把 '\\' 视为 '/'、字母折叠为小写，避免先规范化再比较的分配。
+#### `PathCompare::PathCompare`（方法）
+
+```cpp
+PathCompare()
+```
+
+静态类，禁止实例化。
+
+#### `PathCompare::Equals`（方法）
+
+```cpp
+static bool Equals(StringView left, StringView right) noexcept
+```
+
+比较两个路径是否等价。
+
+- 参数 `left`：左路径。
+- 参数 `right`：右路径。
+- 返回：等价返回 true。
+#### `PathCompare::Hash`（方法）
+
+```cpp
+static UInt64 Hash(StringView path) noexcept
+```
+
+路径哈希（与 Equals 一致的等价类）。
+
+- 参数 `path`：路径。
+- 返回：64 位哈希。
+#### `PathCompare::Compare`（方法）
+
+```cpp
+static int Compare(StringView left, StringView right) noexcept
+```
+
+比较两个路径的字典序（按归一化字符）。
+
+- 参数 `left`：左路径。
+- 参数 `right`：右路径。
+- 返回：左小返回 -1，相等返回 0，左大返回 1。
 ## ASL/IO/LineAccumulator.h
 
 #### `LineAccumulator`（类型）
@@ -3653,57 +3700,6 @@ static SizeType CommonRoot(StringView left, StringView right, String& output)
 - 参数 `right`：右路径。
 - 参数 `output`：输出公共根（先清空）。
 - 返回：输出字节数；无公共段返回 0。
-## ASL/IO/PathCompareFast.h
-
-#### `PathCompareFast`（类型）
-
-```cpp
-class PathCompareFast final {
-```
-
-路径比较（大小写不敏感、分隔符归一）。
-
-- 说明：Windows 路径常见反斜杠与正斜杠混用、盘符大小写不一； 比较时把 '\\' 视为 '/'、字母折叠为小写，避免先规范化再比较的分配。
-#### `PathCompareFast::PathCompareFast`（方法）
-
-```cpp
-PathCompareFast()
-```
-
-静态类，禁止实例化。
-
-#### `PathCompareFast::Equals`（方法）
-
-```cpp
-static bool Equals(StringView left, StringView right) noexcept
-```
-
-比较两个路径是否等价。
-
-- 参数 `left`：左路径。
-- 参数 `right`：右路径。
-- 返回：等价返回 true。
-#### `PathCompareFast::Hash`（方法）
-
-```cpp
-static UInt64 Hash(StringView path) noexcept
-```
-
-路径哈希（与 Equals 一致的等价类）。
-
-- 参数 `path`：路径。
-- 返回：64 位哈希。
-#### `PathCompareFast::Compare`（方法）
-
-```cpp
-static int Compare(StringView left, StringView right) noexcept
-```
-
-比较两个路径的字典序（按归一化字符）。
-
-- 参数 `left`：左路径。
-- 参数 `right`：右路径。
-- 返回：左小返回 -1，相等返回 0，左大返回 1。
 ## ASL/IO/PathDepth.h
 
 #### `PathDepth`（类型）
@@ -3761,6 +3757,58 @@ static bool Extract(StringView path, String& output)
 - 参数 `path`：输入路径。
 - 参数 `output`：输出扩展名（先清空）。
 - 返回：存在非空扩展名返回 true。
+## ASL/IO/PathGlobOps.h
+
+#### `PathGlobOps`（类型）
+
+```cpp
+class PathGlobOps final {
+```
+
+路径 glob 星号方括号匹配工具。
+
+#### `PathGlobOps::PathGlobOps`（方法）
+
+```cpp
+PathGlobOps()
+```
+
+静态类，禁止实例化。
+
+#### `PathGlobOps::MatchBracket`（方法）
+
+```cpp
+static bool MatchBracket(StringView pattern, SizeType& p, char ch, bool& matched) noexcept
+```
+
+解析字符类 [...] 并返回是否命中；p 指向 [ 之后。
+
+- 参数 `pattern`：完整模式。
+- 参数 `p`：当前下标（读取后前移过 ]）。
+- 参数 `ch`：待匹配字符。
+- 参数 `matched`：输出是否命中。
+- 返回：字符类闭合返回 true。
+#### `PathGlobOps::Match`（方法）
+
+```cpp
+static bool Match(StringView pattern, StringView text) noexcept
+```
+
+路径通配符匹配：* 不跨 /，** 跨目录，? 单字符，[abc] 字符类。
+
+- 参数 `pattern`：模式。
+- 参数 `text`：路径。
+- 返回：匹配返回 true。
+#### `PathGlobOps::HasWildcard`（方法）
+
+```cpp
+static bool HasWildcard(StringView pattern) noexcept
+```
+
+判断模式是否含通配符。
+
+- 参数 `pattern`：模式。
+- 返回：含 * ? [ 返回 true。
 ## ASL/IO/PathIsAbsoluteLite.h
 
 #### `PathIsAbsoluteLite`（类型）
@@ -6769,6 +6817,58 @@ static bool IsSafeName(StringView name) noexcept
 
 - 参数 `name`：候选名称。
 - 返回：安全返回 true。
+## ASL/IO/TextLineOps.h
+
+#### `TextLineOps`（类型）
+
+```cpp
+class TextLineOps final {
+```
+
+行切分、公共前后缀与行号工具。
+
+#### `TextLineOps::TextLineOps`（方法）
+
+```cpp
+TextLineOps()
+```
+
+静态类，禁止实例化。
+
+#### `TextLineOps::SplitLines`（方法）
+
+```cpp
+static SizeType SplitLines(StringView text, StringView* lines, SizeType capacity)
+```
+
+按换行符切分文本（保留空行）。
+
+- 参数 `text`：输入文本。
+- 参数 `lines`：输出行数组。
+- 参数 `capacity`：容量。
+- 返回：行数，容量不足返回 0，空文本返回 0。
+#### `TextLineOps::CommonPrefixLines`（方法）
+
+```cpp
+static SizeType CommonPrefixLines(StringView a, StringView b) noexcept
+```
+
+求两块文本公共行前缀行数。
+
+- 参数 `a`：第一文本。
+- 参数 `b`：第二文本。
+- 返回：公共行数。
+#### `TextLineOps::NumberLines`（方法）
+
+```cpp
+static SizeType NumberLines(StringView text, String& output)
+```
+
+给每行加 "1: " 形式前缀。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/IO/TextReader.h
 
 #### `HasCharacterType`（类型）

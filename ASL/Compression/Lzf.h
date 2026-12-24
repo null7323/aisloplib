@@ -22,6 +22,17 @@
 
 namespace ASL::Compression
 {
+    /// <summary>LZF 解压状态。</summary>
+    enum class LzfDecodeStatus : UInt8
+    {
+        /// <summary>成功。</summary>
+        Ok = 0,
+        /// <summary>数据损坏（截断/距离越界）。</summary>
+        Malformed = 1,
+        /// <summary>输出缓冲区不足（仅 DecompressInto 会返回）。</summary>
+        Capacity = 2
+    };
+
     /// <summary>LZF 块压缩器。</summary>
     class Lzf final
     {
@@ -135,58 +146,55 @@ namespace ASL::Compression
             return true;
         }
 
-        /// <summary>解压数据。</summary>
-        /// <param name="data">压缩数据指针（可为空，长度须为 0）。</param>
-        /// <param name="length">压缩数据字节数。</param>
-        /// <param name="expectedLength">期望解压长度；0 表示不校验。</param>
-        /// <param name="output">输出缓冲（会先清空）。</param>
-        /// <returns>成功返回 true。</returns>
+        /// <summary>把 LZF 压缩数据解压到列表。</summary>
+        /// <param name="data">压缩数据。</param>
+        /// <param name="length">压缩字节数。</param>
+        /// <param name="expectedLength">期望解压字节数。</param>
+        /// <param name="output">输出字节列表（先清空）。</param>
+        /// <returns>解压结果与期望长度一致且格式合法返回 true。</returns>
         static bool Decompress(const void* data, SizeType length, SizeType expectedLength,
                                Collections::List<Byte>& output)
         {
             output.Clear();
-            output.Reserve(length);
             if (data == nullptr && length != 0) { return false; }
-            const Byte* bytes = static_cast<const Byte*>(data);
-            SizeType position = 0;
-            Collections::List<Byte> result;
-            while (position < length)
+            if (length == 0)
             {
-                const UInt32 control = bytes[position++];
-                if (control < 32)
-                {
-                    const SizeType count = control + 1;
-                    if (position + count > length) { output.Clear(); return false; }
-                    for (SizeType index = 0; index < count; ++index)
-                    {
-                        result.PushBack(bytes[position + index]);
-                    }
-                    position += count;
-                    continue;
-                }
-                SizeType copyLength = control >> 5;
-                if (copyLength == 7)
-                {
-                    if (position >= length) { output.Clear(); return false; }
-                    copyLength += bytes[position++];
-                }
-                if (position >= length) { output.Clear(); return false; }
-                const SizeType offset = ((control & 0x1Fu) << 8) + bytes[position++];
-                const SizeType distance = offset + 1;
-                if (distance > result.Count()) { output.Clear(); return false; }
-                const SizeType total = copyLength + 2;
-                for (SizeType index = 0; index < total; ++index)
-                {
-                    result.PushBack(result[result.Count() - distance]);
-                }
+                return expectedLength == 0;
             }
-            if (expectedLength != 0 && result.Count() != expectedLength)
+            const Byte* source = static_cast<const Byte*>(data);
+            if (expectedLength != 0)
             {
-                output.Clear();
-                return false;
+                Collections::List<Byte> buffer;
+                buffer.Resize(expectedLength);
+                SizeType written = 0;
+                const LzfDecodeStatus status =
+                    Decode(source, length, buffer.Data(), expectedLength, written);
+                if (status != LzfDecodeStatus::Ok || written != expectedLength)
+                {
+                    return false;
+                }
+                output = std::move(buffer);
+                return true;
             }
-            output = std::move(result);
-            return true;
+            // 长度未知：按容量倍增重试，避免逐字节增长
+            SizeType capacity = length * 2 + 64;
+            for (int attempt = 0; attempt < 24; ++attempt)
+            {
+                Collections::List<Byte> buffer;
+                buffer.Resize(capacity);
+                SizeType written = 0;
+                const LzfDecodeStatus status =
+                    Decode(source, length, buffer.Data(), capacity, written);
+                if (status == LzfDecodeStatus::Ok)
+                {
+                    buffer.Resize(written);
+                    output = std::move(buffer);
+                    return true;
+                }
+                if (status == LzfDecodeStatus::Malformed) { return false; }
+                capacity *= 2;
+            }
+            return false;
         }
 
     private:
@@ -200,6 +208,88 @@ namespace ASL::Compression
             const UInt32 b = bytes[position + 1];
             const UInt32 c = bytes[position + 2];
             return ((a << 16) | (b << 8) | c) * 2654435761u >> 16 & (HashSize - 1);
+        }
+        public:
+        /// <summary>解压到调用方缓冲区（零临时分配）。</summary>
+        /// <param name="data">压缩数据。</param>
+        /// <param name="length">压缩数据字节数。</param>
+        /// <param name="destination">目标缓冲区。</param>
+        /// <param name="capacity">目标容量。</param>
+        /// <param name="written">输出：实际写入字节数。</param>
+        /// <returns>状态码。</returns>
+        static LzfDecodeStatus DecompressInto(const void* data, SizeType length,
+                                              Byte* destination, SizeType capacity,
+                                              SizeType& written)
+        {
+            written = 0;
+            if (data == nullptr && length != 0) { return LzfDecodeStatus::Malformed; }
+            if (destination == nullptr && capacity != 0)
+            {
+                return LzfDecodeStatus::Malformed;
+            }
+            if (length == 0) { return LzfDecodeStatus::Ok; }
+            return Decode(static_cast<const Byte*>(data), length, destination, capacity,
+                          written);
+        }
+        /// <summary>核心解码循环。</summary>
+        /// <param name="source">压缩数据。</param>
+        /// <param name="length">压缩数据字节数。</param>
+        /// <param name="destination">目标缓冲区。</param>
+        /// <param name="capacity">目标容量。</param>
+        /// <param name="written">输出：写入字节数。</param>
+        /// <returns>状态码。</returns>
+        static LzfDecodeStatus Decode(const Byte* source, SizeType length, Byte* destination,
+                                      SizeType capacity, SizeType& written)
+        {
+            written = 0;
+            SizeType input = 0;
+            SizeType produced = 0;
+            while (input < length)
+            {
+                const UInt32 control = source[input];
+                ++input;
+                if (control < 32)
+                {
+                    const SizeType count = control + 1;
+                    if (input + count > length) { return LzfDecodeStatus::Malformed; }
+                    if (produced + count > capacity)
+                    {
+                        return LzfDecodeStatus::Capacity;
+                    }
+                    std::memcpy(destination + produced, source + input, count);
+                    produced += count;
+                    input += count;
+                    continue;
+                }
+                SizeType copyLength = control >> 5;
+                if (copyLength == 7)
+                {
+                    if (input >= length) { return LzfDecodeStatus::Malformed; }
+                    copyLength += source[input];
+                    ++input;
+                }
+                if (input >= length) { return LzfDecodeStatus::Malformed; }
+                const SizeType distance = ((control & 0x1Fu) << 8) + source[input] + 1;
+                ++input;
+                const SizeType total = copyLength + 2;
+                if (distance > produced) { return LzfDecodeStatus::Malformed; }
+                if (produced + total > capacity) { return LzfDecodeStatus::Capacity; }
+                const Byte* reference = destination + produced - distance;
+                if (distance >= total)
+                {
+                    std::memcpy(destination + produced, reference, total);
+                    produced += total;
+                    continue;
+                }
+                // 重叠复制：逐字节向后展开
+                for (SizeType index = 0; index < total; ++index)
+                {
+                    destination[produced + index] = reference[index];
+                }
+                produced += total;
+            }
+            written = produced;
+            return LzfDecodeStatus::Ok;
         }
     };
 }  // namespace ASL::Compression

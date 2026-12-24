@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 46 |
-| 类型 / 别名 | 140 |
-| 方法 / 函数 | 633 |
+| 头文件 | 45 |
+| 类型 / 别名 | 141 |
+| 方法 / 函数 | 637 |
 | 字段 | 141 |
 | 枚举值 | 72 |
-| 符号总数 | 986 |
-| 已文档化 | 986 |
+| 符号总数 | 991 |
+| 已文档化 | 991 |
 
 ## 头文件
 
@@ -22,7 +22,6 @@
 - `ASL/Diagnostics/Diagnostics.h`
 - `ASL/Diagnostics/DurationBuckets.h`
 - `ASL/Diagnostics/EventLog.h`
-- `ASL/Diagnostics/EwmaFast.h`
 - `ASL/Diagnostics/HeapSnapshot.h`
 - `ASL/Diagnostics/HexDump.h`
 - `ASL/Diagnostics/HistogramBucketIndex.h`
@@ -31,6 +30,7 @@
 - `ASL/Diagnostics/LogFormatKernels.h`
 - `ASL/Diagnostics/LogLevelName.h`
 - `ASL/Diagnostics/LogLevelParse.h`
+- `ASL/Diagnostics/LogRedaction.h`
 - `ASL/Diagnostics/LogSampler.h`
 - `ASL/Diagnostics/LogSeverity.h`
 - `ASL/Diagnostics/LogTemplateHash.h`
@@ -43,7 +43,6 @@
 - `ASL/Diagnostics/PrometheusExporter.h`
 - `ASL/Diagnostics/RateFromCounts.h`
 - `ASL/Diagnostics/RollingMetricKernels.h`
-- `ASL/Diagnostics/SampleDownFast.h`
 - `ASL/Diagnostics/SampleSummary.h`
 - `ASL/Diagnostics/SeverityThreshold.h`
 - `ASL/Diagnostics/StackTrace.h`
@@ -1766,24 +1765,24 @@ static void PrintSeparator(char character = '-', int width = 60) noexcept
 - 返回：返回操作结果或计算值；失败条件见方法说明。
 ## ASL/Diagnostics/Diagnostics.h
 
-#### `EmaMeterFast`（类型）
+#### `EmaMeter`（类型）
 
 ```cpp
-class EmaMeterFast final {
+class EmaMeter final {
 ```
 
 指数滑动平均计量器（非线程安全，适合单线程统计热点）。
 
-#### `EmaMeterFast::EmaMeterFast`（方法）
+#### `EmaMeter::EmaMeter`（方法）
 
 ```cpp
-explicit EmaMeterFast(Float64 alpha = 0.2) noexcept : alpha_(ClampAlpha(alpha))
+explicit EmaMeter(Float64 alpha = 0.2) noexcept : alpha_(ClampAlpha(alpha))
 ```
 
 用平滑系数构造计量器。
 
 - 参数 `alpha`：平滑系数（0..1，越大约束越弱；越界被钳制）。
-#### `EmaMeterFast::Reset`（方法）
+#### `EmaMeter::Reset`（方法）
 
 ```cpp
 void Reset() noexcept
@@ -1791,7 +1790,7 @@ void Reset() noexcept
 
 清空计数与均值，回到未采样状态。
 
-#### `EmaMeterFast::Update`（方法）
+#### `EmaMeter::Update`（方法）
 
 ```cpp
 void Update(Float64 sample) noexcept
@@ -1800,7 +1799,7 @@ void Update(Float64 sample) noexcept
 加入一个样本；首个样本直接作为初值。
 
 - 参数 `sample`：样本值。
-#### `EmaMeterFast::IsPrimed`（方法）
+#### `EmaMeter::IsPrimed`（方法）
 
 ```cpp
 bool IsPrimed() const noexcept
@@ -1809,7 +1808,7 @@ bool IsPrimed() const noexcept
 是否已采样至少一次。
 
 - 返回：已采样返回 true。
-#### `EmaMeterFast::Value`（方法）
+#### `EmaMeter::Value`（方法）
 
 ```cpp
 Float64 Value() const noexcept
@@ -1818,7 +1817,7 @@ Float64 Value() const noexcept
 当前指数平均。
 
 - 返回：均值；未采样时为 0。
-#### `EmaMeterFast::Count`（方法）
+#### `EmaMeter::Count`（方法）
 
 ```cpp
 SizeType Count() const noexcept
@@ -1827,7 +1826,7 @@ SizeType Count() const noexcept
 累计样本数。
 
 - 返回：样本总数。
-#### `EmaMeterFast::Alpha`（方法）
+#### `EmaMeter::Alpha`（方法）
 
 ```cpp
 Float64 Alpha() const noexcept
@@ -1836,7 +1835,7 @@ Float64 Alpha() const noexcept
 当前平滑系数。
 
 - 返回：0..1 之间的系数。
-#### `EmaMeterFast::SetAlpha`（方法）
+#### `EmaMeter::SetAlpha`（方法）
 
 ```cpp
 void SetAlpha(Float64 alpha) noexcept
@@ -1845,7 +1844,7 @@ void SetAlpha(Float64 alpha) noexcept
 修改平滑系数。
 
 - 参数 `alpha`：新系数，越界被钳制到 0..1。
-#### `EmaMeterFast::Step`（方法）
+#### `EmaMeter::Step`（方法）
 
 ```cpp
 static Float64 Step(Float64 current, Float64 sample, Float64 alpha) noexcept
@@ -1857,23 +1856,23 @@ static Float64 Step(Float64 current, Float64 sample, Float64 alpha) noexcept
 - 参数 `sample`：新样本。
 - 参数 `alpha`：平滑系数（越界被钳制）。
 - 返回：更新后的均值。
-#### `ThroughputStatsFast`（类型）
+#### `ThroughputStats`（类型）
 
 ```cpp
-class ThroughputStatsFast final {
+class ThroughputStats final {
 ```
 
 绑定外部数组的滑动窗口数值统计器。
 
-#### `ThroughputStatsFast::ThroughputStatsFast`（方法）
+#### `ThroughputStats::ThroughputStats`（方法）
 
 ```cpp
-ThroughputStatsFast() noexcept
+ThroughputStats() noexcept
 ```
 
 构造未绑定的空统计器。
 
-#### `ThroughputStatsFast::Bind`（方法）
+#### `ThroughputStats::Bind`（方法）
 
 ```cpp
 bool Bind(UInt64* samples, SizeType capacity) noexcept
@@ -1884,7 +1883,7 @@ bool Bind(UInt64* samples, SizeType capacity) noexcept
 - 参数 `samples`：UInt64 样本数组。
 - 参数 `capacity`：窗口容量。
 - 返回：参数合法返回 true。
-#### `ThroughputStatsFast::Clear`（方法）
+#### `ThroughputStats::Clear`（方法）
 
 ```cpp
 void Clear() noexcept
@@ -1892,7 +1891,7 @@ void Clear() noexcept
 
 清空窗口与累计和。
 
-#### `ThroughputStatsFast::Count`（方法）
+#### `ThroughputStats::Count`（方法）
 
 ```cpp
 SizeType Count() const noexcept
@@ -1901,7 +1900,7 @@ SizeType Count() const noexcept
 当前窗口样本数。
 
 - 返回：不超过容量的样本数。
-#### `ThroughputStatsFast::Capacity`（方法）
+#### `ThroughputStats::Capacity`（方法）
 
 ```cpp
 SizeType Capacity() const noexcept
@@ -1910,7 +1909,7 @@ SizeType Capacity() const noexcept
 窗口容量。
 
 - 返回：绑定容量；未绑定为 0。
-#### `ThroughputStatsFast::Add`（方法）
+#### `ThroughputStats::Add`（方法）
 
 ```cpp
 bool Add(UInt64 value) noexcept
@@ -1920,7 +1919,7 @@ bool Add(UInt64 value) noexcept
 
 - 参数 `value`：样本值。
 - 返回：未绑定返回 false；成功返回 true。
-#### `ThroughputStatsFast::Sum`（方法）
+#### `ThroughputStats::Sum`（方法）
 
 ```cpp
 UInt64 Sum() const noexcept
@@ -1929,7 +1928,7 @@ UInt64 Sum() const noexcept
 窗口内所有样本之和（UInt64 自然回绕）。
 
 - 返回：累加和。
-#### `ThroughputStatsFast::Min`（方法）
+#### `ThroughputStats::Min`（方法）
 
 ```cpp
 bool Min(UInt64& value) const noexcept
@@ -1939,7 +1938,7 @@ bool Min(UInt64& value) const noexcept
 
 - 参数 `value`：成功时写入最小值。
 - 返回：窗口非空返回 true。
-#### `ThroughputStatsFast::Max`（方法）
+#### `ThroughputStats::Max`（方法）
 
 ```cpp
 bool Max(UInt64& value) const noexcept
@@ -1949,7 +1948,7 @@ bool Max(UInt64& value) const noexcept
 
 - 参数 `value`：成功时写入最大值。
 - 返回：窗口非空返回 true。
-#### `ThroughputStatsFast::Average`（方法）
+#### `ThroughputStats::Average`（方法）
 
 ```cpp
 bool Average(double& value) const noexcept
@@ -1959,6 +1958,122 @@ bool Average(double& value) const noexcept
 
 - 参数 `value`：成功时写入均值。
 - 返回：窗口非空返回 true。
+#### `Ewma`（类型）
+
+```cpp
+class Ewma final {
+```
+
+指数加权移动平均（单状态更新，无分配）。
+
+- 说明：更新式 y += alpha * (x - y) 在 alpha 较小时数值稳定， 且只需一次乘加；另给出由"半衰期样本数"换算 alpha 的辅助函数。
+#### `Ewma::Ewma`（方法）
+
+```cpp
+Ewma()
+```
+
+静态类，禁止实例化。
+
+#### `Ewma::Update`（方法）
+
+```cpp
+static double Update(double& state, double sample, double alpha) noexcept
+```
+
+更新一次。
+
+- 参数 `state`：当前平均值（就地更新）。
+- 参数 `sample`：新样本。
+- 参数 `alpha`：平滑系数 (0,1]。
+- 返回：更新后的平均值。
+#### `Ewma::UpdateAll`（方法）
+
+```cpp
+static double UpdateAll(double& state, const double* samples, SizeType count, double alpha) noexcept
+```
+
+批量更新。
+
+- 参数 `state`：当前平均值。
+- 参数 `samples`：样本数组。
+- 参数 `count`：样本数。
+- 参数 `alpha`：平滑系数。
+- 返回：更新后的平均值。
+#### `Ewma::AlphaForSpan`（方法）
+
+```cpp
+static double AlphaForSpan(double span) noexcept
+```
+
+按等效窗口长度换算 alpha。
+
+- 参数 `span`：等效窗口样本数。
+- 返回：alpha = 2/(span+1)；非法输入返回 1。
+#### `Ewma::Seed`（方法）
+
+```cpp
+static double Seed(const double* samples, SizeType count) noexcept
+```
+
+预热：直接用前 n 个样本的算术平均作为初值。
+
+- 参数 `samples`：样本数组。
+- 参数 `count`：样本数。
+- 返回：初值；空数组返回 0。
+#### `SampleDown`（类型）
+
+```cpp
+class SampleDown final {
+```
+
+等间隔抽样（保留首尾）。
+
+- 说明：指标序列降采样时最关心趋势与端点；这里用定点步长 （累加而不是每步乘法）选出近似等距的下标，并保证最后一个样本入选。
+#### `SampleDown::SampleDown`（方法）
+
+```cpp
+SampleDown()
+```
+
+静态类，禁止实例化。
+
+#### `SampleDown::Sample`（方法）
+
+```cpp
+static SizeType Sample(const Int32* values, SizeType count, Int32* output, SizeType capacity) noexcept
+```
+
+抽样到输出数组。
+
+- 参数 `values`：输入序列。
+- 参数 `count`：元素个数。
+- 参数 `output`：输出数组。
+- 参数 `capacity`：输出容量。
+- 返回：写入的样本数。
+#### `SampleDown::SourceIndex`（方法）
+
+```cpp
+static SizeType SourceIndex(SizeType count, SizeType sampleCount, SizeType index) noexcept
+```
+
+取指定比例的抽样下标。
+
+- 参数 `count`：元素个数。
+- 参数 `sampleCount`：希望样本数。
+- 参数 `index`：第 index 个样本的原始下标。
+- 返回：调整后的样本数。
+#### `SampleDown::Mean`（方法）
+
+```cpp
+static double Mean(const Int32* values, SizeType count) noexcept
+```
+
+计算平均值（抽样后比较趋势时使用）。
+
+- 参数 `values`：序列。
+- 参数 `count`：元素个数。
+- 返回：平均值；空序列返回 0。
 ## ASL/Diagnostics/DurationBuckets.h
 
 #### `DurationBuckets`（类型）
@@ -2272,71 +2387,6 @@ static bool SourceExists(const String& source)
 
 - 参数 `source`：源对象或源数据。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
-## ASL/Diagnostics/EwmaFast.h
-
-#### `EwmaFast`（类型）
-
-```cpp
-class EwmaFast final {
-```
-
-指数加权移动平均（单状态更新，无分配）。
-
-- 说明：更新式 y += alpha * (x - y) 在 alpha 较小时数值稳定， 且只需一次乘加；另给出由"半衰期样本数"换算 alpha 的辅助函数。
-#### `EwmaFast::EwmaFast`（方法）
-
-```cpp
-EwmaFast()
-```
-
-静态类，禁止实例化。
-
-#### `EwmaFast::Update`（方法）
-
-```cpp
-static double Update(double& state, double sample, double alpha) noexcept
-```
-
-更新一次。
-
-- 参数 `state`：当前平均值（就地更新）。
-- 参数 `sample`：新样本。
-- 参数 `alpha`：平滑系数 (0,1]。
-- 返回：更新后的平均值。
-#### `EwmaFast::UpdateAll`（方法）
-
-```cpp
-static double UpdateAll(double& state, const double* samples, SizeType count, double alpha) noexcept
-```
-
-批量更新。
-
-- 参数 `state`：当前平均值。
-- 参数 `samples`：样本数组。
-- 参数 `count`：样本数。
-- 参数 `alpha`：平滑系数。
-- 返回：更新后的平均值。
-#### `EwmaFast::AlphaForSpan`（方法）
-
-```cpp
-static double AlphaForSpan(double span) noexcept
-```
-
-按等效窗口长度换算 alpha。
-
-- 参数 `span`：等效窗口样本数。
-- 返回：alpha = 2/(span+1)；非法输入返回 1。
-#### `EwmaFast::Seed`（方法）
-
-```cpp
-static double Seed(const double* samples, SizeType count) noexcept
-```
-
-预热：直接用前 n 个样本的算术平均作为初值。
-
-- 参数 `samples`：样本数组。
-- 参数 `count`：样本数。
-- 返回：初值；空数组返回 0。
 ## ASL/Diagnostics/HeapSnapshot.h
 
 #### `HeapSnapshotClockOrigin`（方法）
@@ -2930,6 +2980,56 @@ static bool Parse(StringView name, UInt8& level)
 - 参数 `name`：级别名称，如 Trace/Debug/Info/Warn/Warning/Error/Fatal。
 - 参数 `level`：输出级别数值（0-5）。
 - 返回：识别成功返回 true。
+## ASL/Diagnostics/LogRedaction.h
+
+#### `LogRedaction`（类型）
+
+```cpp
+class LogRedaction final {
+```
+
+日志脱敏与敏感信息检测工具。
+
+#### `LogRedaction::LogRedaction`（方法）
+
+```cpp
+LogRedaction()
+```
+
+静态类，禁止实例化。
+
+#### `LogRedaction::MaskEmail`（方法）
+
+```cpp
+static SizeType MaskEmail(StringView text, String& output)
+```
+
+把邮箱地址掩码为 a***@domain。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `LogRedaction::RedactBearer`（方法）
+
+```cpp
+static SizeType RedactBearer(StringView text, String& output)
+```
+
+把 "Bearer xxx" 中的令牌替换为 ***。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `LogRedaction::LooksSecret`（方法）
+
+```cpp
+static bool LooksSecret(StringView token) noexcept
+```
+
+按长度与字符集粗判是否疑似密钥（>=16 且含数字和字母）。
+
+- 参数 `token`：候选令牌。
+- 返回：疑似返回 true。
 ## ASL/Diagnostics/LogSampler.h
 
 #### `LogSampler`（类型）
@@ -5325,61 +5425,6 @@ static bool MinMax(const UInt64* ring, SizeType capacity, SizeType head, SizeTyp
 - 参数 `minValue`：输出最小值。
 - 参数 `maxValue`：输出最大值。
 - 返回：非空返回 true。
-## ASL/Diagnostics/SampleDownFast.h
-
-#### `SampleDownFast`（类型）
-
-```cpp
-class SampleDownFast final {
-```
-
-等间隔抽样（保留首尾）。
-
-- 说明：指标序列降采样时最关心趋势与端点；这里用定点步长 （累加而不是每步乘法）选出近似等距的下标，并保证最后一个样本入选。
-#### `SampleDownFast::SampleDownFast`（方法）
-
-```cpp
-SampleDownFast()
-```
-
-静态类，禁止实例化。
-
-#### `SampleDownFast::Sample`（方法）
-
-```cpp
-static SizeType Sample(const Int32* values, SizeType count, Int32* output, SizeType capacity) noexcept
-```
-
-抽样到输出数组。
-
-- 参数 `values`：输入序列。
-- 参数 `count`：元素个数。
-- 参数 `output`：输出数组。
-- 参数 `capacity`：输出容量。
-- 返回：写入的样本数。
-#### `SampleDownFast::SourceIndex`（方法）
-
-```cpp
-static SizeType SourceIndex(SizeType count, SizeType sampleCount, SizeType index) noexcept
-```
-
-取指定比例的抽样下标。
-
-- 参数 `count`：元素个数。
-- 参数 `sampleCount`：希望样本数。
-- 参数 `index`：第 index 个样本的原始下标。
-- 返回：调整后的样本数。
-#### `SampleDownFast::Mean`（方法）
-
-```cpp
-static double Mean(const Int32* values, SizeType count) noexcept
-```
-
-计算平均值（抽样后比较趋势时使用）。
-
-- 参数 `values`：序列。
-- 参数 `count`：元素个数。
-- 返回：平均值；空序列返回 0。
 ## ASL/Diagnostics/SampleSummary.h
 
 #### `SampleSummary`（类型）

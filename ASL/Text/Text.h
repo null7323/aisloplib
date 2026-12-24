@@ -56,9 +56,9 @@
 #include "PorterStemmer.h"
 #include "Base91.h"
 
-// ---- 合并自 Text/AffixFast.h ----
+// ---- 合并自 Text/Affix.h ----
 // ============================================================================
-//  ASL/Text/AffixFast.h
+//  ASL/Text/Affix.h
 //  前后缀判定与公共首尾快速路径：长度先行比较 + ASCII 忽略大小写匹配
 //
 //  为什么需要它
@@ -74,11 +74,11 @@
 namespace ASL::Text
 {
     /// <summary>字符串前后缀判定与剥离工具。</summary>
-    class AffixFast final
+    class Affix final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        AffixFast() = delete;
+        Affix() = delete;
 
         /// <summary>判断文本是否以指定前缀开头（区分大小写）。</summary>
         /// <param name="text">输入文本。</param>
@@ -207,9 +207,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/AnsiStripFast.h ----
+// ---- 合并自 Text/AnsiStrip.h ----
 // ============================================================================
-//  ASL/Text/AnsiStripFast.h
+//  ASL/Text/AnsiStrip.h
 //  ANSI 转义序列剥离：CSI/OSC 与双字符 ESC 扫描，可见长度统计
 //
 //  为什么需要它
@@ -226,11 +226,11 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>ANSI 终端转义序列剥离与可见长度工具。</summary>
-    class AnsiStripFast final
+    class AnsiStrip final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        AnsiStripFast() = delete;
+        AnsiStrip() = delete;
 
         /// <summary>剥离 ANSI 转义序列。</summary>
         /// <param name="text">含终端控制序列的文本。</param>
@@ -334,9 +334,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/AsciiTransformFast.h ----
+// ---- 合并自 Text/AsciiTransform.h ----
 // ============================================================================
-//  ASL/Text/AsciiTransformFast.h
+//  ASL/Text/AsciiTransform.h
 //  ASCII 大小写变换快速路径：原地翻转 / 生成新串，返回实际改动计数
 //
 //  为什么需要它
@@ -353,11 +353,11 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>ASCII 大小写与大小写互换工具。</summary>
-    class AsciiTransformFast final
+    class AsciiTransform final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        AsciiTransformFast() = delete;
+        AsciiTransform() = delete;
 
         /// <summary>原地把 ASCII 小写字母转为大写。</summary>
         /// <param name="data">可写字节缓冲。</param>
@@ -452,9 +452,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/Base36Fast.h ----
+// ---- 合并自 Text/Base36.h ----
 // ============================================================================
-//  ASL/Text/Base36Fast.h
+//  ASL/Text/Base36.h
 //  Base36 大整数编码：字节串与 0-9a-z 文本互转（无动态大数依赖）
 // ============================================================================
 
@@ -465,11 +465,11 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>Base36 编解码器（大端字节串按无符号大整数解释）。</summary>
-    class Base36Fast final
+    class Base36 final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        Base36Fast() = delete;
+        Base36() = delete;
 
         /// <summary>Base36 字符表（小写）。</summary>
         /// <returns>36 字符字母表指针。</returns>
@@ -594,9 +594,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/BomFast.h ----
+// ---- 合并自 Text/Bom.h ----
 // ============================================================================
-//  ASL/Text/BomFast.h
+//  ASL/Text/Bom.h
 //  Unicode BOM 识别与剥离：前缀字节判定 / 零拷贝跳过 / 写出前缀
 //
 //  为什么需要它
@@ -630,11 +630,11 @@ namespace ASL::Text
     };
 
     /// <summary>Unicode BOM 识别、剥离与写出工具。</summary>
-    class BomFast final
+    class Bom final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        BomFast() = delete;
+        Bom() = delete;
 
         /// <summary>识别字节串开头的 BOM，按最长匹配优先。</summary>
         /// <param name="text">输入字节视图。</param>
@@ -740,9 +740,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/CaseFoldFast.h ----
+// ---- 合并自 Text/CaseFold.h ----
 // ============================================================================
-//  ASL/Text/CaseFoldFast.h
+//  ASL/Text/CaseFold.h
 //  ASCII 大小写折叠：256 项查表 + 原地转换 + 不敏感比较/查找
 //
 //  为什么需要它
@@ -766,11 +766,11 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>ASCII 大小写折叠工具。</summary>
-    class CaseFoldFast final
+    class CaseFold final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        CaseFoldFast() = delete;
+        CaseFold() = delete;
 
         /// <summary>小写查表（256 项，非字母项映射到自身）。</summary>
         /// <returns>表指针。</returns>
@@ -941,9 +941,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/CharClassFast.h ----
+// ---- 合并自 Text/CharClass.h ----
 // ============================================================================
-//  ASL/Text/CharClassFast.h
+//  ASL/Text/CharClass.h
 //  ASCII 字符类别 256 项位掩码表与批量扫描
 //
 //  为什么需要它
@@ -960,7 +960,7 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>ASCII 字符类别位掩码快速判定。</summary>
-    class CharClassFast final
+    class CharClass final
     {
     public:
         /// <summary>字符属性位（可按位或组合）。</summary>
@@ -987,7 +987,7 @@ namespace ASL::Text
         };
 
         /// <summary>静态类，禁止实例化。</summary>
-        CharClassFast() = delete;
+        CharClass() = delete;
 
         /// <summary>返回 256 项字符类别位图表。</summary>
         /// <returns>只读 UInt16 表指针，按字节值索引。</returns>
@@ -1144,9 +1144,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/CharFrequencyFast.h ----
+// ---- 合并自 Text/CharFrequency.h ----
 // ============================================================================
-//  ASL/Text/CharFrequencyFast.h
+//  ASL/Text/CharFrequency.h
 //  ASCII 字节频率统计快速路径：单遍累计 256 项直方图与分类计数
 //
 //  为什么需要它
@@ -1162,11 +1162,11 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>ASCII 字节频率与字符分类统计工具。</summary>
-    class CharFrequencyFast final
+    class CharFrequency final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        CharFrequencyFast() = delete;
+        CharFrequency() = delete;
 
         /// <summary>统计每个字节出现次数，并返回不同字节数。</summary>
         /// <param name="text">输入文本。</param>
@@ -1302,9 +1302,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/CharsetNameFast.h ----
+// ---- 合并自 Text/CharsetName.h ----
 // ============================================================================
-//  ASL/Text/CharsetNameFast.h
+//  ASL/Text/CharsetName.h
 //  字符集名称规范化：忽略大小写与分隔符，将常见别名映射到标准名
 // ============================================================================
 
@@ -1314,11 +1314,11 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>字符集别名规范化工具。</summary>
-    class CharsetNameFast final
+    class CharsetName final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        CharsetNameFast() = delete;
+        CharsetName() = delete;
 
         /// <summary>把字符集别名规范化为标准小写名称。</summary>
         /// <param name="name">输入名称（大小写、连字符、下划线、空格不限）。</param>
@@ -1441,9 +1441,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/EscapeHtmlFast.h ----
+// ---- 合并自 Text/EscapeHtml.h ----
 // ============================================================================
-//  ASL/Text/EscapeHtmlFast.h
+//  ASL/Text/EscapeHtml.h
 //  HTML 文本转义快速路径：精确长度 + 256 项宽度表 + 安全区段批量拷贝
 //
 //  为什么需要它
@@ -1460,11 +1460,11 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>HTML 特殊字符转义快速路径。</summary>
-    class EscapeHtmlFast final
+    class EscapeHtml final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        EscapeHtmlFast() = delete;
+        EscapeHtml() = delete;
 
         /// <summary>返回 256 项转义宽度表（普通字节为 1，特殊字符为实体长度）。</summary>
         /// <returns>只读表指针。</returns>
@@ -1569,9 +1569,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/GlobMatchFast.h ----
+// ---- 合并自 Text/GlobMatch.h ----
 // ============================================================================
-//  ASL/Text/GlobMatchFast.h
+//  ASL/Text/GlobMatch.h
 //  通配符匹配快速路径：* ? 与字符类 [abc]/[a-z]/[!x]，单星回溯
 //
 //  为什么需要它
@@ -1587,11 +1587,11 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>shell 风格通配符匹配工具。</summary>
-    class GlobMatchFast final
+    class GlobMatch final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        GlobMatchFast() = delete;
+        GlobMatch() = delete;
 
         /// <summary>判断文本是否匹配通配模式。</summary>
         /// <param name="pattern">模式，支持 *、?、[abc]、[a-z]、[!abc] 与反斜杠转义。</param>
@@ -1732,9 +1732,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/HtmlTagStripFast.h ----
+// ---- 合并自 Text/HtmlTagStrip.h ----
 // ============================================================================
-//  ASL/Text/HtmlTagStripFast.h
+//  ASL/Text/HtmlTagStrip.h
 //  HTML 标签剥离：跳过普通标签、引号内 '>' 与注释，保留文本
 // ============================================================================
 
@@ -1744,11 +1744,11 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>HTML 标签剥离工具（不做实体解码）。</summary>
-    class HtmlTagStripFast final
+    class HtmlTagStrip final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        HtmlTagStripFast() = delete;
+        HtmlTagStrip() = delete;
 
         /// <summary>移除标签与注释，仅保留文本节点。</summary>
         /// <param name="html">输入 HTML 文本。</param>
@@ -1864,9 +1864,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/JoinFast.h ----
+// ---- 合并自 Text/JoinOps.h ----
 // ============================================================================
-//  ASL/Text/JoinFast.h
+//  ASL/Text/JoinOps.h
 //  字符串视图连接快速路径：预计算总长 + 单次预留 + 可选引用包装
 //
 //  为什么需要它
@@ -1883,11 +1883,11 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>多个字符串视图的分隔连接工具。</summary>
-    class JoinFast final
+    class JoinOps final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        JoinFast() = delete;
+        JoinOps() = delete;
 
         /// <summary>计算连接后的精确字节数。</summary>
         /// <param name="items">元素数组。</param>
@@ -1975,9 +1975,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/LineDiffFast.h ----
+// ---- 合并自 Text/LineDiff.h ----
 // ============================================================================
-//  ASL/Text/LineDiffFast.h
+//  ASL/Text/LineDiff.h
 //  行级差异计算：外部 DP 表的 LCS 回溯与三类编辑操作输出
 //
 //  为什么需要它
@@ -1994,11 +1994,11 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>按行 LCS 差异计算工具。</summary>
-    class LineDiffFast final
+    class LineDiff final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        LineDiffFast() = delete;
+        LineDiff() = delete;
 
         /// <summary>计算 DP 表所需 UInt32 单元数。</summary>
         /// <param name="leftCount">左行数。</param>
@@ -2124,9 +2124,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/LineEndingNormalizeFast.h ----
+// ---- 合并自 Text/LineEndingNormalizeOps.h ----
 // ============================================================================
-//  ASL/Text/LineEndingNormalizeFast.h
+//  ASL/Text/LineEndingNormalizeOps.h
 //  行尾归一化快速路径：CRLF / CR → LF，安全区段批量拷贝与原地压缩
 //
 //  为什么需要它
@@ -2143,11 +2143,11 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>行尾归一化（CRLF / CR → LF）工具。</summary>
-    class LineEndingNormalizeFast final
+    class LineEndingNormalizeOps final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        LineEndingNormalizeFast() = delete;
+        LineEndingNormalizeOps() = delete;
 
         /// <summary>统计三类行尾出现次数。</summary>
         struct Counts
@@ -2285,9 +2285,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/LineScanFast.h ----
+// ---- 合并自 Text/LineScan.h ----
 // ============================================================================
-//  ASL/Text/LineScanFast.h
+//  ASL/Text/LineScan.h
 //  零拷贝行游标：统一处理 LF / CRLF / CR 行尾与末行无换行
 //
 //  为什么需要它
@@ -2305,7 +2305,7 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>零拷贝逐行扫描游标工具。</summary>
-    class LineScanFast final
+    class LineScan final
     {
     public:
         /// <summary>扫描状态：源文本、当前偏移与已读行号。</summary>
@@ -2320,7 +2320,7 @@ namespace ASL::Text
         };
 
         /// <summary>静态类，禁止实例化。</summary>
-        LineScanFast() = delete;
+        LineScan() = delete;
 
         /// <summary>创建指向文本起点的行游标。</summary>
         /// <param name="text">源文本。</param>
@@ -2414,9 +2414,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/NumberParseFast.h ----
+// ---- 合并自 Text/NumberParse.h ----
 // ============================================================================
-//  ASL/Text/NumberParseFast.h
+//  ASL/Text/NumberParse.h
 //  十进制/十六进制整数查表解析：零分配、逐位溢出检测
 //
 //  为什么需要它
@@ -2435,11 +2435,11 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>严格整数文本解析快速路径。</summary>
-    class NumberParseFast final
+    class NumberParse final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        NumberParseFast() = delete;
+        NumberParse() = delete;
 
     private:
         [[nodiscard]] static StringView SkipLeadingSpace(StringView text) noexcept
@@ -2615,9 +2615,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/PaddingFast.h ----
+// ---- 合并自 Text/Padding.h ----
 // ============================================================================
-//  ASL/Text/PaddingFast.h
+//  ASL/Text/Padding.h
 //  文本填充快速路径：单次预留 + 批量填充字符 + 数字零填充
 //
 //  为什么需要它
@@ -2634,11 +2634,11 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>字符串与数字填充格式化工具。</summary>
-    class PaddingFast final
+    class Padding final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        PaddingFast() = delete;
+        Padding() = delete;
 
         /// <summary>左侧填充直到达到指定宽度并追加到输出。</summary>
         /// <param name="text">原始文本。</param>
@@ -2774,9 +2774,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/PorterStemmerFast.h ----
+// ---- 合并自 Text/PorterStemmerMemo.h ----
 // ============================================================================
-//  ASL/Text/PorterStemmerFast.h
+//  ASL/Text/PorterStemmerMemo.h
 //  带缓存的 Porter 词干提取：结果与 PorterStemmer 完全一致
 //
 //  为什么需要它
@@ -2805,7 +2805,7 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>带缓存的 Porter 词干提取器。</summary>
-    class PorterStemmerFast final
+    class PorterStemmerMemo final
     {
     public:
         /// <summary>缓存容量上限。</summary>
@@ -2905,9 +2905,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/ReplaceAllFast.h ----
+// ---- 合并自 Text/ReplaceAll.h ----
 // ============================================================================
-//  ASL/Text/ReplaceAllFast.h
+//  ASL/Text/ReplaceAll.h
 //  ASCII 子串批量替换快速路径：先定位再整段追加，单次预留输出缓冲
 //
 //  为什么需要它
@@ -2923,11 +2923,11 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>子串非重叠替换、删除与计数工具。</summary>
-    class ReplaceAllFast final
+    class ReplaceAll final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        ReplaceAllFast() = delete;
+        ReplaceAll() = delete;
 
         /// <summary>统计模式在文本中不重叠出现的次数。</summary>
         /// <param name="text">输入文本。</param>
@@ -3036,9 +3036,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/ShellQuoteFast.h ----
+// ---- 合并自 Text/ShellQuote.h ----
 // ============================================================================
-//  ASL/Text/ShellQuoteFast.h
+//  ASL/Text/ShellQuote.h
 //  POSIX shell 参数引用：安全字符直通，其余单引号包裹并转义内部单引号
 // ============================================================================
 
@@ -3048,11 +3048,11 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>POSIX shell 参数引用工具。</summary>
-    class ShellQuoteFast final
+    class ShellQuote final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        ShellQuoteFast() = delete;
+        ShellQuote() = delete;
 
         /// <summary>判断文本是否需要引用。</summary>
         /// <param name="text">待判定文本。</param>
@@ -3137,9 +3137,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/SplitAnyFast.h ----
+// ---- 合并自 Text/SplitAny.h ----
 // ============================================================================
-//  ASL/Text/SplitAnyFast.h
+//  ASL/Text/SplitAny.h
 //  多分隔符零拷贝分词游标：256 项位图 + 单遍推进
 //
 //  为什么需要它
@@ -3157,7 +3157,7 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>按任意 ASCII 分隔符集合切分的零拷贝游标。</summary>
-    class SplitAnyFast final
+    class SplitAny final
     {
     public:
         /// <summary>分词游标：源视图、当前位置与分隔符位图。</summary>
@@ -3174,7 +3174,7 @@ namespace ASL::Text
         };
 
         /// <summary>静态类，禁止实例化。</summary>
-        SplitAnyFast() = delete;
+        SplitAny() = delete;
 
         /// <summary>构建指向文本起点的分词游标。</summary>
         /// <param name="text">源文本。</param>
@@ -3269,9 +3269,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/SqueezeSpacesFast.h ----
+// ---- 合并自 Text/SqueezeSpaces.h ----
 // ============================================================================
-//  ASL/Text/SqueezeSpacesFast.h
+//  ASL/Text/SqueezeSpaces.h
 //  空白折叠与词数统计：连续空白压成单空格，可选去首尾
 // ============================================================================
 
@@ -3281,11 +3281,11 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>ASCII 空白折叠、词数统计与空文本判断。</summary>
-    class SqueezeSpacesFast final
+    class SqueezeSpaces final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        SqueezeSpacesFast() = delete;
+        SqueezeSpaces() = delete;
 
         /// <summary>是否为 ASCII 空白（空格、制表、回车、换行、垂直制表、换页）。</summary>
         /// <param name="ch">输入字节。</param>
@@ -3364,9 +3364,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/TokenScanFast.h ----
+// ---- 合并自 Text/TokenScan.h ----
 // ============================================================================
-//  ASL/Text/TokenScanFast.h
+//  ASL/Text/TokenScan.h
 //  轻量词法扫描游标：标识符/数字/字符串/单字符运算符零拷贝切分
 //
 //  为什么需要它
@@ -3409,11 +3409,11 @@ namespace ASL::Text
     };
 
     /// <summary>零拷贝词法扫描工具。</summary>
-    class TokenScanFast final
+    class TokenScan final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        TokenScanFast() = delete;
+        TokenScan() = delete;
 
         /// <summary>读取下一个 token。</summary>
         /// <param name="text">完整源文本。</param>
@@ -3525,9 +3525,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/TrimFast.h ----
+// ---- 合并自 Text/TrimOps.h ----
 // ============================================================================
-//  ASL/Text/TrimFast.h
+//  ASL/Text/TrimOps.h
 //  ASCII 空白裁剪查表：零分配视图裁剪 + 原地就地收缩
 //
 //  为什么需要它
@@ -3544,11 +3544,11 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>ASCII 空白裁剪快速路径。</summary>
-    class TrimFast final
+    class TrimOps final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        TrimFast() = delete;
+        TrimOps() = delete;
 
         /// <summary>返回 256 项空白标记表（空格、制表、换行、回车、垂直制表、换页、NUL）。</summary>
         /// <returns>只读表指针，下标为字节值。</returns>
@@ -3648,14 +3648,14 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/TrimSetFast.h ----
+// ---- 合并自 Text/TrimSet.h ----
 // ============================================================================
-//  ASL/Text/TrimSetFast.h
+//  ASL/Text/TrimSet.h
 //  任意字符集合裁剪快速路径：256 项成员位图 + 零拷贝视图 / 原地收缩
 //
 //  为什么需要它
 //  --------------------------------------------------------------------------
-//  TrimFast 只处理 ASCII 空白。解析 CSV、路径、括号和引号时经常需要按
+//  TrimOps 只处理 ASCII 空白。解析 CSV、路径、括号和引号时经常需要按
 //  任意字符集合裁剪两端（如 "/ \t" 或 "\r\n"）。逐字符线性查找集合在
 //  长串与多分隔符下成本高；本文件一次建立 256 项位图，之后每次判定
 //  只有一次数组访问，并提供零分配视图与原地收缩两种返回形式。
@@ -3669,11 +3669,11 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>按任意 ASCII 字符集合裁剪首尾的工具。</summary>
-    class TrimSetFast final
+    class TrimSet final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        TrimSetFast() = delete;
+        TrimSet() = delete;
 
         /// <summary>建立 256 项字符集合位图（按字节值索引，1 表示属于集合）。</summary>
         /// <param name="chars">集合字符；重复字符只置位一次。</param>
@@ -3798,9 +3798,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/Utf16AsciiFast.h ----
+// ---- 合并自 Text/Utf16Ascii.h ----
 // ============================================================================
-//  ASL/Text/Utf16AsciiFast.h
+//  ASL/Text/Utf16Ascii.h
 //  UTF-16 ↔ UTF-8 的纯 ASCII 快速转换：批量窄化/宽化 + 快速失败
 //
 //  为什么需要它
@@ -3818,11 +3818,11 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>UTF-16 与 UTF-8 的 ASCII 快速转换器。</summary>
-    class Utf16AsciiFast final
+    class Utf16Ascii final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        Utf16AsciiFast() = delete;
+        Utf16Ascii() = delete;
 
         /// <summary>判断 UTF-16 单元序列是否全部落在 ASCII 范围。</summary>
         /// <param name="data">UTF-16 单元指针（可为空，此时 units 必须为 0）。</param>
@@ -3918,9 +3918,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/Utf8PositionFast.h ----
+// ---- 合并自 Text/Utf8Position.h ----
 // ============================================================================
-//  ASL/Text/Utf8PositionFast.h
+//  ASL/Text/Utf8Position.h
 //  UTF-8 码位定位与按码位切片：只数前导字节，零分配遍历
 //
 //  为什么需要它
@@ -3937,11 +3937,11 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>UTF-8 码位计数、偏移换算与切片工具。</summary>
-    class Utf8PositionFast final
+    class Utf8Position final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        Utf8PositionFast() = delete;
+        Utf8Position() = delete;
 
         /// <summary>统计文本中的 UTF-8 码位数。</summary>
         /// <param name="text">输入文本（预期为合法 UTF-8）。</param>
@@ -4053,9 +4053,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/Utf8TruncateFast.h ----
+// ---- 合并自 Text/Utf8Truncate.h ----
 // ============================================================================
-//  ASL/Text/Utf8TruncateFast.h
+//  ASL/Text/Utf8Truncate.h
 //  UTF-8 安全截断：按码点边界取前缀，支持省略后缀与码点计数
 // ============================================================================
 
@@ -4065,11 +4065,11 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>UTF-8 码点边界截断与计数工具。</summary>
-    class Utf8TruncateFast final
+    class Utf8Truncate final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        Utf8TruncateFast() = delete;
+        Utf8Truncate() = delete;
 
         /// <summary>按首字节推断 UTF-8 序列长度。</summary>
         /// <param name="lead">首字节。</param>
@@ -4180,9 +4180,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/Utf8ValidateFast.h ----
+// ---- 合并自 Text/Utf8Validate.h ----
 // ============================================================================
-//  ASL/Text/Utf8ValidateFast.h
+//  ASL/Text/Utf8Validate.h
 //  UTF-8 严格校验快速路径：ASCII 字块跳读 + 单次分支解码 + 精确错误定位
 //
 //  为什么需要它
@@ -4201,11 +4201,11 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>UTF-8 严格校验与码点迭代快速路径。</summary>
-    class Utf8ValidateFast final
+    class Utf8Validate final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        Utf8ValidateFast() = delete;
+        Utf8Validate() = delete;
 
         /// <summary>计算从起点连续 ASCII 字节数（按 8 字节块跳读）。</summary>
         /// <param name="text">输入文本。</param>
@@ -4380,9 +4380,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/WhitespaceSplitFast.h ----
+// ---- 合并自 Text/WhitespaceSplit.h ----
 // ============================================================================
-//  ASL/Text/WhitespaceSplitFast.h
+//  ASL/Text/WhitespaceSplit.h
 //  ASCII 空白分词零拷贝游标：单遍查表跳过空白、不构造中间列表
 //
 //  为什么需要它
@@ -4400,7 +4400,7 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>ASCII 空白分词的零拷贝扫描器。</summary>
-    class WhitespaceSplitFast final
+    class WhitespaceSplit final
     {
     public:
         /// <summary>分词游标：保存源视图与当前读取位置。</summary>
@@ -4413,7 +4413,7 @@ namespace ASL::Text
         };
 
         /// <summary>静态类，禁止实例化。</summary>
-        WhitespaceSplitFast() = delete;
+        WhitespaceSplit() = delete;
 
         /// <summary>返回 256 项 ASCII 空白标记表。</summary>
         /// <returns>只读表指针。</returns>
@@ -4539,9 +4539,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/WordMetricsFast.h ----
+// ---- 合并自 Text/WordMetrics.h ----
 // ============================================================================
-//  ASL/Text/WordMetricsFast.h
+//  ASL/Text/WordMetrics.h
 //  文本度量快速路径：词数 / 行数 / 最长行 / 最长词 / 非重叠出现次数
 //
 //  为什么需要它
@@ -4557,11 +4557,11 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>文本词、行与模式出现次数度量工具。</summary>
-    class WordMetricsFast final
+    class WordMetrics final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        WordMetricsFast() = delete;
+        WordMetrics() = delete;
 
         /// <summary>统计以 ASCII 空白分隔的词个数。</summary>
         /// <param name="text">输入文本。</param>
@@ -4705,9 +4705,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/WordWrapFast.h ----
+// ---- 合并自 Text/WordWrap.h ----
 // ============================================================================
-//  ASL/Text/WordWrapFast.h
+//  ASL/Text/WordWrap.h
 //  贪心单词换行快速路径：单遍扫描 + 精确预留 + 长词可选硬切
 //
 //  为什么需要它
@@ -4724,11 +4724,11 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>按目标列宽的贪心单词换行工具。</summary>
-    class WordWrapFast final
+    class WordWrap final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        WordWrapFast() = delete;
+        WordWrap() = delete;
 
         /// <summary>把文本按列宽折行并追加到输出。</summary>
         /// <param name="text">输入文本；换行符按硬断行处理。</param>
@@ -4829,9 +4829,9 @@ namespace ASL::Text
     };
 }  // namespace ASL::Text
 
-// ---- 合并自 Text/XmlEscapeFast.h ----
+// ---- 合并自 Text/XmlEscape.h ----
 // ============================================================================
-//  ASL/Text/XmlEscapeFast.h
+//  ASL/Text/XmlEscape.h
 //  XML 文本/属性转义与实体还原：查表分支 + 单次预留写出
 //
 //  为什么需要它
@@ -4848,11 +4848,11 @@ namespace ASL::Text
 namespace ASL::Text
 {
     /// <summary>XML 转义与实体还原工具。</summary>
-    class XmlEscapeFast final
+    class XmlEscape final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        XmlEscapeFast() = delete;
+        XmlEscape() = delete;
 
         /// <summary>转义 XML 文本内容（只处理 &amp; &lt; &gt;）。</summary>
         /// <param name="text">原始文本。</param>
@@ -5063,3 +5063,809 @@ namespace ASL::Text
         }
     };
 }  // namespace ASL::Text
+
+// ---- 合并自 Text/CaseFoldHashFast.h（已移除 Fast 后缀）----
+namespace ASL::Text
+{
+    /// <summary>忽略 ASCII 大小写的文本哈希。</summary>
+    /// <remarks>
+    /// 逐字节折叠到小写后做 FNV-1a 乘法混合，末尾再用 splitmix64 的收尾函数打散，
+    /// 因此 "Header" 与 "header" 得到同一个哈希，可直接用于不区分大小写的字典键。
+    /// 非 ASCII 字节（UTF-8 续字节 ≥ 0x80）不参与折叠，折叠前后长度不变。
+    /// </remarks>
+    class CaseFoldHash final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        CaseFoldHash() = delete;
+        /// <summary>求忽略大小写的哈希。</summary>
+        /// <param name="text">字符缓冲。</param>
+        /// <param name="length">字符数。</param>
+        /// <param name="seed">初始种子。</param>
+        /// <returns>64 位哈希值。</returns>
+        [[nodiscard]] static UInt64 Hash(const char* text, SizeType length,
+                                        UInt64 seed = 0) noexcept
+        {
+            UInt64 hash = 0xCBF29CE484222325ull ^ seed;
+            if (text == nullptr) { return Finalize(hash); }
+            for (SizeType index = 0; index < length; ++index)
+            {
+                hash = (hash ^ static_cast<UInt64>(Fold(text[index]))) * 0x100000001B3ull;
+            }
+            return Finalize(hash);
+        }
+        /// <summary>判断两段文本折叠后是否相等。</summary>
+        /// <param name="left">左串。</param>
+        /// <param name="leftLength">左串长度。</param>
+        /// <param name="right">右串。</param>
+        /// <param name="rightLength">右串长度。</param>
+        /// <returns>忽略大小写相等返回 true。</returns>
+        [[nodiscard]] static bool Equals(const char* left, SizeType leftLength, const char* right,
+                                         SizeType rightLength) noexcept
+        {
+            if (left == nullptr || right == nullptr || leftLength != rightLength) { return false; }
+            for (SizeType index = 0; index < leftLength; ++index)
+            {
+                if (Fold(left[index]) != Fold(right[index])) { return false; }
+            }
+            return true;
+        }
+        /// <summary>统计折叠后发生变化的字符个数。</summary>
+        /// <param name="text">字符缓冲。</param>
+        /// <param name="length">字符数。</param>
+        /// <returns>大写字母个数。</returns>
+        [[nodiscard]] static SizeType FoldedCount(const char* text, SizeType length) noexcept
+        {
+            if (text == nullptr) { return 0; }
+            SizeType total = 0;
+            for (SizeType index = 0; index < length; ++index)
+            {
+                total += text[index] >= 'A' && text[index] <= 'Z' ? 1u : 0u;
+            }
+            return total;
+        }
+    private:
+        /// <summary>把单个字符折叠为小写。</summary>
+        /// <param name="value">字符。</param>
+        /// <returns>折叠结果。</returns>
+        static char Fold(char value) noexcept
+        {
+            return value >= 'A' && value <= 'Z' ? static_cast<char>(value - 'A' + 'a') : value;
+        }
+        /// <summary>收尾打散。</summary>
+        /// <param name="hash">中间哈希。</param>
+        /// <returns>打散后的哈希。</returns>
+        static UInt64 Finalize(UInt64 hash) noexcept
+        {
+            hash ^= hash >> 33;
+            hash *= 0xFF51AFD7ED558CCDull;
+            hash ^= hash >> 33;
+            return hash;
+        }
+    };
+}
+
+// ---- 合并自 Text/EscapeCountFast.h（已移除 Fast 后缀）----
+namespace ASL::Text
+{
+    /// <summary>统计需要转义的字符并预估转义后长度。</summary>
+    /// <remarks>
+    /// 转义通常会把 1 个字符变成 2 个（反斜杠 + 原字符），因此"先数再写"
+    /// 可以一次性分配准确容量。判定把控制字符、反斜杠、引号与调用方给出的
+    /// 额外字符统一覆盖，避免不同调用点各写一份逻辑而产生不一致。
+    /// </remarks>
+    class EscapeCount final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        EscapeCount() = delete;
+        /// <summary>判断字符是否需要转义。</summary>
+        /// <param name="value">字符。</param>
+        /// <param name="extra">额外需要转义的字符集合，可为 nullptr。</param>
+        /// <returns>需要转义返回 true。</returns>
+        [[nodiscard]] static bool NeedsEscape(char value, const char* extra) noexcept
+        {
+            const unsigned char code = static_cast<unsigned char>(value);
+            if (code < 0x20 || code == 0x7F) { return true; }
+            if (value == '\\' || value == '"' || value == '\'') { return true; }
+            if (extra == nullptr) { return false; }
+            for (const char* cursor = extra; *cursor != '\0'; ++cursor)
+            {
+                if (*cursor == value) { return true; }
+            }
+            return false;
+        }
+        /// <summary>统计需要转义的字符个数。</summary>
+        /// <param name="text">字符缓冲。</param>
+        /// <param name="length">字符数。</param>
+        /// <param name="extra">额外需要转义的字符集合，可为 nullptr。</param>
+        /// <returns>需要转义的字符个数。</returns>
+        [[nodiscard]] static SizeType CountEscapes(const char* text, SizeType length,
+                                                   const char* extra = nullptr) noexcept
+        {
+            if (text == nullptr) { return 0; }
+            SizeType total = 0;
+            for (SizeType index = 0; index < length; ++index)
+            {
+                total += NeedsEscape(text[index], extra) ? 1u : 0u;
+            }
+            return total;
+        }
+        /// <summary>预估转义后的长度。</summary>
+        /// <param name="text">字符缓冲。</param>
+        /// <param name="length">字符数。</param>
+        /// <param name="extra">额外需要转义的字符集合，可为 nullptr。</param>
+        /// <returns>转义后的字符数（每个待转义字符记两个）。</returns>
+        [[nodiscard]] static SizeType EscapedLength(const char* text, SizeType length,
+                                                    const char* extra = nullptr) noexcept
+        {
+            return length + CountEscapes(text, length, extra);
+        }
+        /// <summary>统计控制字符个数。</summary>
+        /// <param name="text">字符缓冲。</param>
+        /// <param name="length">字符数。</param>
+        /// <returns>控制字符个数。</returns>
+        [[nodiscard]] static SizeType CountControls(const char* text, SizeType length) noexcept
+        {
+            if (text == nullptr) { return 0; }
+            SizeType total = 0;
+            for (SizeType index = 0; index < length; ++index)
+            {
+                const unsigned char code = static_cast<unsigned char>(text[index]);
+                total += (code < 0x20 || code == 0x7F) ? 1u : 0u;
+            }
+            return total;
+        }
+    };
+}
+
+// ---- 合并自 Text/HexDumpTextFast.h（已移除 Fast 后缀）----
+namespace ASL::Text
+{
+    /// <summary>把字节缓冲格式化成经典十六进制转储文本。</summary>
+    /// <remarks>
+    /// 每行形如 "00000010  DE AD BE EF\n"：先是 8 位大写偏移，
+    /// 两个空格后是每字节两位大写十六进制、以单个空格分隔，行尾换行。
+    /// 输出不写结尾零，容量不够时直接截断在当前行之前。
+    /// 与 Serialization 域的同名工具区分：这里只做纯文本排版，不参与序列化。
+    /// </remarks>
+    class HexDumpText final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        HexDumpText() = delete;
+        /// <summary>把数据格式化成十六进制转储。</summary>
+        /// <param name="data">待转储的字节。</param>
+        /// <param name="length">字节数。</param>
+        /// <param name="destination">输出字符缓冲。</param>
+        /// <param name="capacity">输出缓冲容量（字符数）。</param>
+        /// <param name="bytesPerLine">每行字节数，0 视为 1。</param>
+        /// <returns>实际写入的字符数，不含结尾零。</returns>
+        static SizeType Dump(const Byte* data, SizeType length, char* destination,
+                             SizeType capacity, SizeType bytesPerLine) noexcept
+        {
+            if (data == nullptr || destination == nullptr || capacity == 0) { return 0; }
+            const SizeType perLine = bytesPerLine == 0 ? 1 : bytesPerLine;
+            SizeType written = 0;
+            for (SizeType offset = 0; offset < length; offset += perLine)
+            {
+                const SizeType chunk = length - offset < perLine ? length - offset : perLine;
+                const SizeType needed = PrefixColumns + chunk * 3;
+                if (written + needed > capacity) { break; }
+                written = AppendOffset(destination, written, offset);
+                for (SizeType index = 0; index < chunk; ++index)
+                {
+                    if (index != 0) { destination[written++] = ' '; }
+                    const Byte value = data[offset + index];
+                    destination[written++] = NibbleToHex(static_cast<Byte>(value >> 4));
+                    destination[written++] = NibbleToHex(static_cast<Byte>(value & 0x0Fu));
+                }
+                destination[written++] = '\n';
+            }
+            return written;
+        }
+        /// <summary>根据一行可用的字符列数推算每行字节数。</summary>
+        /// <param name="columns">一行可用的字符列数。</param>
+        /// <returns>每行可容纳的字节数，至少为 1（每字节占 3 列）。</returns>
+        [[nodiscard]] static SizeType BytesPerLine(SizeType columns) noexcept
+        {
+            const SizeType bytes = columns / 3;
+            return bytes == 0 ? 1 : bytes;
+        }
+        /// <summary>把半字节转换成大写十六进制字符。</summary>
+        /// <param name="value">低 4 位有效的半字节。</param>
+        /// <returns>'0'..'9' 或 'A'..'F'。</returns>
+        [[nodiscard]] static char NibbleToHex(Byte value) noexcept
+        {
+            const Byte nibble = static_cast<Byte>(value & 0x0Fu);
+            return static_cast<char>(nibble < 10 ? ('0' + nibble) : ('A' + nibble - 10));
+        }
+    private:
+        static constexpr SizeType PrefixColumns = 10;
+        /// <summary>写入 8 位偏移与两空格。</summary>
+        static SizeType AppendOffset(char* destination, SizeType written, SizeType offset) noexcept
+        {
+            SizeType cursor = written;
+            for (int shift = 28; shift >= 0; shift -= 4)
+            {
+                destination[cursor++] =
+                    NibbleToHex(static_cast<Byte>((offset >> shift) & 0x0Fu));
+            }
+            destination[cursor++] = ' ';
+            destination[cursor++] = ' ';
+            return cursor;
+        }
+    };
+}
+
+// ---- 合并自 Text/QuoteScanFast.h（已移除 Fast 后缀）----
+namespace ASL::Text
+{
+    /// <summary>带反斜杠转义的引号扫描。</summary>
+    /// <remarks>
+    /// 只维护"是否处于转义中"一个状态位，遇到反斜杠直接跳过下一个字符，
+    /// 因此对 JSON/配置类文本可以一次扫描找到闭合引号。
+    /// </remarks>
+    class QuoteScan final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        QuoteScan() = delete;
+        /// <summary>从 from 起找未转义的引号。</summary>
+        /// <param name="text">文本。</param>
+        /// <param name="length">字节数。</param>
+        /// <param name="quote">引号字符。</param>
+        /// <param name="from">起始偏移。</param>
+        /// <returns>引号位置；未找到返回 length。</returns>
+        [[nodiscard]] static SizeType FindUnescaped(const char* text, SizeType length, char quote,
+                                                    SizeType from = 0) noexcept
+        {
+            if (text == nullptr || from >= length) { return length; }
+            SizeType index = from;
+            while (index < length)
+            {
+                const char ch = text[index];
+                if (ch == '\\')
+                {
+                    index += 2;
+                    continue;
+                }
+                if (ch == quote) { return index; }
+                ++index;
+            }
+            return length;
+        }
+        /// <summary>统计未转义引号个数。</summary>
+        /// <param name="text">文本。</param>
+        /// <param name="length">字节数。</param>
+        /// <param name="quote">引号字符。</param>
+        /// <returns>引号个数。</returns>
+        [[nodiscard]] static SizeType CountUnescaped(const char* text, SizeType length,
+                                                     char quote) noexcept
+        {
+            SizeType total = 0;
+            SizeType index = 0;
+            while (index < length)
+            {
+                const SizeType found = FindUnescaped(text, length, quote, index);
+                if (found >= length) { break; }
+                ++total;
+                index = found + 1;
+            }
+            return total;
+        }
+        /// <summary>判断整段是否被同一对引号完整包裹。</summary>
+        /// <param name="text">文本。</param>
+        /// <param name="length">字节数。</param>
+        /// <param name="quote">引号字符。</param>
+        /// <returns>完整包裹返回 true。</returns>
+        [[nodiscard]] static bool IsQuoted(const char* text, SizeType length, char quote) noexcept
+        {
+            if (text == nullptr || length < 2) { return false; }
+            if (text[0] != quote) { return false; }
+            return FindUnescaped(text, length, quote, 1) == length - 1;
+        }
+        /// <summary>取引号内文本长度（不含引号）。</summary>
+        /// <param name="text">文本。</param>
+        /// <param name="length">字节数。</param>
+        /// <param name="quote">引号字符。</param>
+        /// <returns>内部长度；未闭合返回 0。</returns>
+        [[nodiscard]] static SizeType InnerLength(const char* text, SizeType length,
+                                                  char quote) noexcept
+        {
+            if (!IsQuoted(text, length, quote)) { return 0; }
+            return length - 2;
+        }
+    };
+}
+
+// ---- 合并自 Text/ReverseWordsFast.h（已移除 Fast 后缀）----
+namespace ASL::Text
+{
+    /// <summary>原地翻转字符序列与单词顺序。</summary>
+    /// <remarks>
+    /// 先整体翻转、再逐个单词翻转，两步都是双指针向中间靠拢，
+    /// 每个字符被交换一次，额外空间为零。"单词"以空格、制表、换行分隔，
+    /// 连续分隔符之间的空段会被跳过而不产生空单词。
+    /// </remarks>
+    class ReverseWordsOps final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        ReverseWordsOps() = delete;
+        /// <summary>原地翻转整段字符。</summary>
+        /// <param name="text">字符缓冲。</param>
+        /// <param name="length">字符数。</param>
+        /// <returns>处理的字符数。</returns>
+        static SizeType ReverseChars(char* text, SizeType length) noexcept
+        {
+            if (text == nullptr || length < 2) { return length; }
+            SizeType left = 0;
+            SizeType right = length - 1;
+            while (left < right)
+            {
+                const char swap = text[left];
+                text[left] = text[right];
+                text[right] = swap;
+                ++left;
+                --right;
+            }
+            return length;
+        }
+        /// <summary>原地翻转单词顺序（单词内部字符保持原序）。</summary>
+        /// <param name="text">字符缓冲。</param>
+        /// <param name="length">字符数。</param>
+        /// <returns>单词个数。</returns>
+        static SizeType ReverseWords(char* text, SizeType length) noexcept
+        {
+            if (text == nullptr || length == 0) { return 0; }
+            ReverseChars(text, length);
+            SizeType words = 0;
+            SizeType index = 0;
+            while (index < length)
+            {
+                while (index < length && IsSpace(text[index])) { ++index; }
+                const SizeType begin = index;
+                while (index < length && !IsSpace(text[index])) { ++index; }
+                if (index > begin)
+                {
+                    ReverseChars(text + begin, index - begin);
+                    ++words;
+                }
+            }
+            return words;
+        }
+        /// <summary>统计单词个数。</summary>
+        /// <param name="text">字符缓冲。</param>
+        /// <param name="length">字符数。</param>
+        /// <returns>单词个数。</returns>
+        [[nodiscard]] static SizeType CountWords(const char* text, SizeType length) noexcept
+        {
+            if (text == nullptr) { return 0; }
+            SizeType words = 0;
+            bool inside = false;
+            for (SizeType index = 0; index < length; ++index)
+            {
+                if (IsSpace(text[index]))
+                {
+                    inside = false;
+                }
+                else if (!inside)
+                {
+                    inside = true;
+                    ++words;
+                }
+            }
+            return words;
+        }
+    private:
+        /// <summary>判断是否为词间分隔符。</summary>
+        /// <param name="value">字符。</param>
+        /// <returns>是分隔符返回 true。</returns>
+        static bool IsSpace(char value) noexcept
+        {
+            return value == ' ' || value == '\t' || value == '\r' || value == '\n' ||
+                   value == '\f' || value == '\v';
+        }
+    };
+}
+
+// ---- 合并自 Text/SentenceSplitFast.h（已移除 Fast 后缀）----
+namespace ASL::Text
+{
+    /// <summary>按终止符把文本切分成句子区间。</summary>
+    /// <remarks>
+    /// 终止符为 '.'、'!'、'?' 三种；区间包含终止符本身，
+    /// 但会去掉终止符前后的空白，句首空白不进入区间。
+    /// 不追求语言学意义上的正确（不识别缩写与省略号），只保证确定性。
+    /// </remarks>
+    class SentenceSplit final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        SentenceSplit() = delete;
+        /// <summary>一个句子的字节区间，End 不含。</summary>
+        struct Range
+        {
+            /// <summary>起始偏移（含）。</summary>
+            SizeType Begin;
+            /// <summary>结束偏移（不含）。</summary>
+            SizeType End;
+        };
+        /// <summary>把文本切分成句子区间。</summary>
+        /// <param name="data">文本字节。</param>
+        /// <param name="length">字节数。</param>
+        /// <param name="ranges">输出区间数组，长度不小于 capacity。</param>
+        /// <param name="capacity">输出数组可容纳的区间数。</param>
+        /// <returns>写入的句子数，不超过 capacity。</returns>
+        static SizeType Split(const Byte* data, SizeType length, Range* ranges, SizeType capacity) noexcept
+        {
+            if (data == nullptr || ranges == nullptr || capacity == 0) { return 0; }
+            SizeType written = 0;
+            SizeType index = 0;
+            while (index < length && written < capacity)
+            {
+                while (index < length && IsSeparator(data[index])) { ++index; }
+                if (index >= length) { break; }
+                const SizeType begin = index;
+                SizeType end = length;
+                while (index < length)
+                {
+                    if (IsTerminator(data[index])) { end = ++index; break; }
+                    ++index;
+                }
+                while (end > begin && IsSeparator(data[end - 1])) { --end; }
+                ranges[written].Begin = begin;
+                ranges[written].End = end;
+                ++written;
+            }
+            return written;
+        }
+        /// <summary>统计句子数。</summary>
+        /// <param name="data">文本字节。</param>
+        /// <param name="length">字节数。</param>
+        /// <returns>句子数；空指针返回 0。</returns>
+        [[nodiscard]] static SizeType CountSentences(const Byte* data, SizeType length) noexcept
+        {
+            if (data == nullptr) { return 0; }
+            SizeType sentences = 0;
+            bool pending = false;
+            for (SizeType index = 0; index < length; ++index)
+            {
+                const Byte value = data[index];
+                if (IsTerminator(value)) { if (pending) { ++sentences; } pending = false; }
+                else if (!IsSeparator(value)) { pending = true; }
+            }
+            return pending ? sentences + 1 : sentences;
+        }
+        /// <summary>判断字节是否为句子终止符。</summary>
+        /// <param name="value">待判断的字节。</param>
+        /// <returns>是 '.'、'!' 或 '?' 时返回 true。</returns>
+        [[nodiscard]] static bool IsTerminator(Byte value) noexcept
+        {
+            return value == '.' || value == '!' || value == '?';
+        }
+    private:
+        static bool IsSeparator(Byte value) noexcept
+        {
+            return value == ' ' || value == '\t' || value == '\n' || value == '\r';
+        }
+    };
+}
+
+// ---- 合并自 Text/TrimWhitespaceFast.h（已移除 Fast 后缀）----
+namespace ASL::Text
+{
+    /// <summary>计算空白裁剪后的区间边界。</summary>
+    /// <remarks>
+    /// 裁剪本质上是"返回两个下标"而不是"改写字符串"：找到首个非空白与末个非空白，
+    /// 调用方据此切片即可，不复制任何字节。两端的扫描彼此独立，
+    /// 因此对"前导短、尾部长"或相反的输入都只做必要的工作。
+    /// </remarks>
+    class TrimWhitespace final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        TrimWhitespace() = delete;
+        /// <summary>求首个非空白字符的下标。</summary>
+        /// <param name="text">字符缓冲。</param>
+        /// <param name="length">字符数。</param>
+        /// <returns>下标；全为空白时返回 length。</returns>
+        [[nodiscard]] static SizeType TrimStart(const char* text, SizeType length) noexcept
+        {
+            if (text == nullptr) { return 0; }
+            SizeType index = 0;
+            while (index < length && IsWhitespace(text[index])) { ++index; }
+            return index;
+        }
+        /// <summary>求裁剪后的长度（保留前缀部分）。</summary>
+        /// <param name="text">字符缓冲。</param>
+        /// <param name="length">字符数。</param>
+        /// <returns>去掉首尾空白后的长度。</returns>
+        [[nodiscard]] static SizeType TrimEnd(const char* text, SizeType length) noexcept
+        {
+            if (text == nullptr) { return 0; }
+            SizeType end = length;
+            while (end > 0 && IsWhitespace(text[end - 1])) { --end; }
+            const SizeType begin = TrimStart(text, end);
+            return begin >= end ? 0 : end - begin;
+        }
+        /// <summary>同时给出裁剪区间的起点与终点。</summary>
+        /// <param name="text">字符缓冲。</param>
+        /// <param name="length">字符数。</param>
+        /// <param name="begin">输出起点。</param>
+        /// <param name="end">输出终点（不含）。</param>
+        static void Bounds(const char* text, SizeType length, SizeType& begin,
+                           SizeType& end) noexcept
+        {
+            begin = TrimStart(text, length);
+            end = length;
+            if (text == nullptr) { end = 0; return; }
+            while (end > begin && IsWhitespace(text[end - 1])) { --end; }
+        }
+        /// <summary>判断字符是否为空白。</summary>
+        /// <param name="value">字符。</param>
+        /// <returns>是空白返回 true。</returns>
+        [[nodiscard]] static bool IsWhitespace(char value) noexcept
+        {
+            return value == ' ' || value == '\t' || value == '\r' || value == '\n' ||
+                   value == '\f' || value == '\v';
+        }
+    };
+}
+
+// ---- 合并自 Text/Utf8LengthFast.h（已移除 Fast 后缀）----
+namespace ASL::Text
+{
+    /// <summary>UTF-8 码点计数、编码长度与安全截断。</summary>
+    /// <remarks>
+    /// 计数只看首字节的高位模式：0xxxxxxx 记 1 字节、110 记 2、1110 记 3、11110 记 4，
+    /// 续字节 10xxxxxx 直接跳过，因此不用解码码点就能得到码点数。
+    /// 截断必须停在字符边界上，否则会把多字节序列切成两半，产生非法 UTF-8。
+    /// </remarks>
+    class Utf8Length final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        Utf8Length() = delete;
+        /// <summary>统计码点个数。</summary>
+        /// <param name="data">字节缓冲。</param>
+        /// <param name="length">字节数。</param>
+        /// <returns>码点个数。</returns>
+        [[nodiscard]] static SizeType CodePointCount(const Byte* data, SizeType length) noexcept
+        {
+            if (data == nullptr) { return 0; }
+            SizeType total = 0;
+            for (SizeType index = 0; index < length; ++index)
+            {
+                total += (data[index] & 0xC0u) != 0x80u ? 1u : 0u;
+            }
+            return total;
+        }
+        /// <summary>求一个码点编码成 UTF-8 后的字节数。</summary>
+        /// <param name="codePoint">码点。</param>
+        /// <returns>1..4；超过 0x10FFFF 返回 0。</returns>
+        [[nodiscard]] static SizeType EncodedLength(UInt32 codePoint) noexcept
+        {
+            if (codePoint < 0x80u) { return 1; }
+            if (codePoint < 0x800u) { return 2; }
+            if (codePoint < 0x10000u) { return 3; }
+            if (codePoint <= 0x10FFFFu) { return 4; }
+            return 0;
+        }
+        /// <summary>把上限回退到最近的字符边界。</summary>
+        /// <param name="data">字节缓冲。</param>
+        /// <param name="length">字节数。</param>
+        /// <param name="limit">期望的字节上限。</param>
+        /// <returns>不超过 limit 的合法边界。</returns>
+        [[nodiscard]] static SizeType TruncateBoundary(const Byte* data, SizeType length,
+                                                       SizeType limit) noexcept
+        {
+            if (data == nullptr) { return 0; }
+            SizeType end = limit < length ? limit : length;
+            SizeType steps = 0;
+            while (end > 0 && (data[end] & 0xC0u) == 0x80u && steps < 3)
+            {
+                --end;
+                ++steps;
+            }
+            return end;
+        }
+        /// <summary>求字节偏移对应的码点序号。</summary>
+        /// <param name="data">字节缓冲。</param>
+        /// <param name="length">字节数。</param>
+        /// <param name="offset">字节偏移。</param>
+        /// <returns>码点序号（从 0 开始）。</returns>
+        [[nodiscard]] static SizeType CodePointIndexOf(const Byte* data, SizeType length,
+                                                       SizeType offset) noexcept
+        {
+            if (data == nullptr || offset > length) { return 0; }
+            SizeType total = 0;
+            for (SizeType index = 0; index < offset; ++index)
+            {
+                total += (data[index] & 0xC0u) != 0x80u ? 1u : 0u;
+            }
+            return total;
+        }
+    };
+}
+
+// ---- 合并自 Text/Utf8ValidateFast.h（已移除 Fast 后缀）----
+namespace ASL::Text
+{
+    /// <summary>UTF-8 字节序列的合法性校验。</summary>
+    /// <remarks>
+    /// 除了检查每个续字节的高两位是 10，还必须拒绝三类"过长编码"：
+    /// 两字节序列小于 0x80、三字节小于 0x800、四字节小于 0x10000，
+    /// 以及代理区 0xD800..0xDFFF 和超过 0x10FFFF 的码点。
+    /// 先算出所需续字节数，再把码点从高位往低位拼起来，最后一次判定。
+    /// </remarks>
+    class Utf8Validator final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        Utf8Validator() = delete;
+        /// <summary>校验整段字节是否是合法 UTF-8。</summary>
+        /// <param name="data">字节缓冲。</param>
+        /// <param name="length">字节数。</param>
+        /// <returns>合法返回 true。</returns>
+        [[nodiscard]] static bool Validate(const Byte* data, SizeType length) noexcept
+        {
+            return InvalidOffset(data, length) == InvalidIndex;
+        }
+        /// <summary>定位首个非法序列的起始偏移。</summary>
+        /// <param name="data">字节缓冲。</param>
+        /// <param name="length">字节数。</param>
+        /// <returns>非法起点；全部合法返回 InvalidIndex。</returns>
+        [[nodiscard]] static SizeType InvalidOffset(const Byte* data, SizeType length) noexcept
+        {
+            if (data == nullptr) { return length == 0 ? InvalidIndex : 0; }
+            SizeType index = 0;
+            while (index < length)
+            {
+                SizeType consumed = 0;
+                if (!DecodeAt(data, length, index, consumed)) { return index; }
+                index += consumed;
+            }
+            return InvalidIndex;
+        }
+        /// <summary>校验并解出 index 处的码点与占用字节数。</summary>
+        /// <param name="data">字节缓冲。</param>
+        /// <param name="length">字节数。</param>
+        /// <param name="index">起始偏移。</param>
+        /// <param name="consumed">输出占用字节数（1..4）。</param>
+        /// <returns>合法返回 true。</returns>
+        [[nodiscard]] static bool DecodeAt(const Byte* data, SizeType length, SizeType index,
+                                           SizeType& consumed) noexcept
+        {
+            consumed = 0;
+            if (data == nullptr || index >= length) { return false; }
+            const Byte lead = data[index];
+            if (lead < 0x80)
+            {
+                consumed = 1;
+                return true;
+            }
+            SizeType extra = 0;
+            UInt32 code = 0;
+            UInt32 minimum = 0;
+            if ((lead & 0xE0u) == 0xC0u)
+            {
+                extra = 1;
+                code = lead & 0x1Fu;
+                minimum = 0x80u;
+            }
+            else if ((lead & 0xF0u) == 0xE0u)
+            {
+                extra = 2;
+                code = lead & 0x0Fu;
+                minimum = 0x800u;
+            }
+            else if ((lead & 0xF8u) == 0xF0u)
+            {
+                extra = 3;
+                code = lead & 0x07u;
+                minimum = 0x10000u;
+            }
+            else
+            {
+                return false;
+            }
+            if (index + extra >= length) { return false; }
+            for (SizeType step = 1; step <= extra; ++step)
+            {
+                const Byte continuation = data[index + step];
+                if ((continuation & 0xC0u) != 0x80u) { return false; }
+                code = (code << 6) | (continuation & 0x3Fu);
+            }
+            if (code < minimum || code > 0x10FFFFu) { return false; }
+            if (code >= 0xD800u && code <= 0xDFFFu) { return false; }
+            consumed = extra + 1;
+            return true;
+        }
+    };
+}
+
+// ---- 合并自 Text/WordCountFast.h（已移除 Fast 后缀）----
+namespace ASL::Text
+{
+    /// <summary>ASCII 文本的词数、行数与最长词长度统计。</summary>
+    /// <remarks>
+    /// 空白只认空格、制表、换行、回车、垂直制表与换页六种字节，
+    /// 词数按"从空白进入词"计次，所以连续多个空白不会被重复计数；
+    /// 行数把末尾换行视为上一行的结束，不额外产生空行。
+    /// </remarks>
+    class WordCount final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        WordCount() = delete;
+        /// <summary>统计空白分隔的词数。</summary>
+        /// <param name="data">文本字节。</param>
+        /// <param name="length">字节数。</param>
+        /// <returns>词数；空指针返回 0。</returns>
+        [[nodiscard]] static SizeType Count(const Byte* data, SizeType length) noexcept
+        {
+            if (data == nullptr) { return 0; }
+            SizeType words = 0;
+            bool inside = false;
+            for (SizeType index = 0; index < length; ++index)
+            {
+                if (IsSpace(data[index]))
+                {
+                    inside = false;
+                }
+                else if (!inside)
+                {
+                    inside = true;
+                    ++words;
+                }
+            }
+            return words;
+        }
+        /// <summary>统计行数。</summary>
+        /// <param name="data">文本字节。</param>
+        /// <param name="length">字节数。</param>
+        /// <returns>行数；空指针或零长度返回 0。</returns>
+        [[nodiscard]] static SizeType CountLines(const Byte* data, SizeType length) noexcept
+        {
+            if (data == nullptr || length == 0) { return 0; }
+            SizeType lines = 1;
+            for (SizeType index = 0; index < length; ++index)
+            {
+                if (data[index] == '\n') { ++lines; }
+            }
+            if (data[length - 1] == '\n') { --lines; }
+            return lines;
+        }
+        /// <summary>求最长单词的字节长度。</summary>
+        /// <param name="data">文本字节。</param>
+        /// <param name="length">字节数。</param>
+        /// <returns>最长词长度；全是空白或空指针返回 0。</returns>
+        [[nodiscard]] static SizeType LongestWordLength(const Byte* data, SizeType length) noexcept
+        {
+            if (data == nullptr) { return 0; }
+            SizeType longest = 0;
+            SizeType current = 0;
+            for (SizeType index = 0; index < length; ++index)
+            {
+                if (IsSpace(data[index]))
+                {
+                    current = 0;
+                }
+                else
+                {
+                    ++current;
+                    if (current > longest) { longest = current; }
+                }
+            }
+            return longest;
+        }
+    private:
+        static bool IsSpace(Byte value) noexcept
+        {
+            return value == ' ' || value == '\t' || value == '\n' || value == '\r' ||
+                   value == '\v' || value == '\f';
+        }
+    };
+}

@@ -4,18 +4,19 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 50 |
+| 头文件 | 51 |
 | 类型 / 别名 | 178 |
-| 方法 / 函数 | 505 |
+| 方法 / 函数 | 508 |
 | 字段 | 243 |
 | 枚举值 | 52 |
-| 符号总数 | 978 |
-| 已文档化 | 978 |
+| 符号总数 | 981 |
+| 已文档化 | 981 |
 
 ## 头文件
 
 - `ASL/CodeDom/BraceBalanceCheck.h`
 - `ASL/CodeDom/CHeaderEmitter.h`
+- `ASL/CodeDom/CSharpAttributeParse.h`
 - `ASL/CodeDom/CSharpEmitter.h`
 - `ASL/CodeDom/CamelToSnake.h`
 - `ASL/CodeDom/CodeBuilder.h`
@@ -304,6 +305,57 @@ static bool IsValidIdentifier(StringView name) noexcept
 
 - 参数 `name`：标识符文本。
 - 返回：合法返回 true。
+## ASL/CodeDom/CSharpAttributeParse.h
+
+#### `CSharpAttributeParse`（类型）
+
+```cpp
+class CSharpAttributeParse final {
+```
+
+C# 特性行解析工具。
+
+#### `CSharpAttributeParse::CSharpAttributeParse`（方法）
+
+```cpp
+CSharpAttributeParse()
+```
+
+静态类，禁止实例化。
+
+#### `CSharpAttributeParse::ParseAttributeLine`（方法）
+
+```cpp
+static bool ParseAttributeLine(StringView line, StringView& name, SizeType& argCount)
+```
+
+解析 [Attr(1, "x")] 形式的单行特性。
+
+- 参数 `line`：输入行。
+- 参数 `name`：输出特性名。
+- 参数 `argCount`：输出参数个数。
+- 返回：格式合法返回 true。
+#### `CSharpAttributeParse::IsAttributeLine`（方法）
+
+```cpp
+static bool IsAttributeLine(StringView line) noexcept
+```
+
+是否以方括号开头。
+
+- 参数 `line`：输入行。
+- 返回：是则 true。
+#### `CSharpAttributeParse::StripAll`（方法）
+
+```cpp
+static SizeType StripAll(StringView text, String& output)
+```
+
+移除所有方括号特性片段（忽略引号内方括号）。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/CodeDom/CSharpEmitter.h
 
 #### `CSharpProperty`（类型）
@@ -800,6 +852,55 @@ CodeLanguage Language() const noexcept
 目标语言。
 
 - 返回：构造时传入的语言。
+#### `CodeBuilder::TotalLength`（方法）
+
+```cpp
+static SizeType TotalLength(const StringView* parts, SizeType count, StringView separator) noexcept
+```
+
+计算片段与分隔符拼接后的总字节数。
+
+- 参数 `parts`：片段数组。
+- 参数 `count`：片段个数。
+- 参数 `separator`：片段间分隔符。
+- 返回：总字节数；空指针或零片段返回 0。
+#### `CodeBuilder::AppendParts`（方法）
+
+```cpp
+static SizeType AppendParts(const StringView* parts, SizeType count, StringView separator, String& output)
+```
+
+把片段按分隔符追加到已有 String（一次预留）。
+
+- 参数 `parts`：片段数组。
+- 参数 `count`：片段个数。
+- 参数 `separator`：分隔符。
+- 参数 `output`：目标字符串，保留原有内容。
+- 返回：本次追加字节数。
+#### `CodeBuilder::AppendQuoted`（方法）
+
+```cpp
+static SizeType AppendQuoted(StringView text, char quote, String& output)
+```
+
+追加带引号并双写内部引号的字面量。
+
+- 参数 `text`：原始文本。
+- 参数 `quote`：引用字符。
+- 参数 `output`：目标字符串，保留原有内容。
+- 返回：本次追加字节数。
+#### `CodeBuilder::AppendLine`（方法）
+
+```cpp
+static SizeType AppendLine(StringView text, StringView eol, String& output)
+```
+
+追加一行文本与行尾符。
+
+- 参数 `text`：行内容。
+- 参数 `eol`：行尾符（如 "\\n" 或 "\\r\\n"）。
+- 参数 `output`：目标字符串，保留原有内容。
+- 返回：本次追加字节数。
 #### `IdentifierSanitizer`（类型）
 
 ```cpp
@@ -879,23 +980,23 @@ String ToMarkdown() const
 - 说明：不校验语言标签是否合法，也不转义正文中的反引号。
 ## ASL/CodeDom/CodeDom.h
 
-#### `BlankLineFast`（类型）
+#### `BlankLine`（类型）
 
 ```cpp
-class BlankLineFast final {
+class BlankLine final {
 ```
 
 代码文本行尾空白与空行折叠工具。
 
-#### `BlankLineFast::BlankLineFast`（方法）
+#### `BlankLine::BlankLine`（方法）
 
 ```cpp
-BlankLineFast()
+BlankLine()
 ```
 
 静态类，禁止实例化。
 
-#### `BlankLineFast::TrimTrailingWhitespace`（方法）
+#### `BlankLine::TrimTrailingWhitespace`（方法）
 
 ```cpp
 static SizeType TrimTrailingWhitespace(StringView source, String& output)
@@ -906,7 +1007,7 @@ static SizeType TrimTrailingWhitespace(StringView source, String& output)
 - 参数 `source`：源码视图。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：输出字节数。
-#### `BlankLineFast::CollapseBlankLines`（方法）
+#### `BlankLine::CollapseBlankLines`（方法）
 
 ```cpp
 static SizeType CollapseBlankLines(StringView source, SizeType maxBlank, String& output)
@@ -918,7 +1019,7 @@ static SizeType CollapseBlankLines(StringView source, SizeType maxBlank, String&
 - 参数 `maxBlank`：允许连续空行数，0 表示不留空行。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：输出字节数。
-#### `BlankLineFast::Clean`（方法）
+#### `BlankLine::Clean`（方法）
 
 ```cpp
 static SizeType Clean(StringView source, SizeType maxBlank, String& output)
@@ -930,7 +1031,7 @@ static SizeType Clean(StringView source, SizeType maxBlank, String& output)
 - 参数 `maxBlank`：允许连续空行数。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：输出字节数。
-#### `BlankLineFast::CountBlankLines`（方法）
+#### `BlankLine::CountBlankLines`（方法）
 
 ```cpp
 static SizeType CountBlankLines(StringView source) noexcept
@@ -940,88 +1041,23 @@ static SizeType CountBlankLines(StringView source) noexcept
 
 - 参数 `source`：输入文本。
 - 返回：空行数；空文本返回 0。
-#### `CodeBuilderFast`（类型）
+#### `CodeIdentifier`（类型）
 
 ```cpp
-class CodeBuilderFast final {
-```
-
-代码片段精确预留拼接工具。
-
-#### `CodeBuilderFast::CodeBuilderFast`（方法）
-
-```cpp
-CodeBuilderFast()
-```
-
-静态类，禁止实例化。
-
-#### `CodeBuilderFast::TotalLength`（方法）
-
-```cpp
-static SizeType TotalLength(const StringView* parts, SizeType count, StringView separator) noexcept
-```
-
-计算片段与分隔符拼接后的总字节数。
-
-- 参数 `parts`：片段数组。
-- 参数 `count`：片段个数。
-- 参数 `separator`：片段间分隔符。
-- 返回：总字节数；空指针或零片段返回 0。
-#### `CodeBuilderFast::AppendParts`（方法）
-
-```cpp
-static SizeType AppendParts(const StringView* parts, SizeType count, StringView separator, String& output)
-```
-
-把片段按分隔符追加到已有 String（一次预留）。
-
-- 参数 `parts`：片段数组。
-- 参数 `count`：片段个数。
-- 参数 `separator`：分隔符。
-- 参数 `output`：目标字符串，保留原有内容。
-- 返回：本次追加字节数。
-#### `CodeBuilderFast::AppendQuoted`（方法）
-
-```cpp
-static SizeType AppendQuoted(StringView text, char quote, String& output)
-```
-
-追加带引号并双写内部引号的字面量。
-
-- 参数 `text`：原始文本。
-- 参数 `quote`：引用字符。
-- 参数 `output`：目标字符串，保留原有内容。
-- 返回：本次追加字节数。
-#### `CodeBuilderFast::AppendLine`（方法）
-
-```cpp
-static SizeType AppendLine(StringView text, StringView eol, String& output)
-```
-
-追加一行文本与行尾符。
-
-- 参数 `text`：行内容。
-- 参数 `eol`：行尾符（如 "\\n" 或 "\\r\\n"）。
-- 参数 `output`：目标字符串，保留原有内容。
-- 返回：本次追加字节数。
-#### `CodeIdentifierFast`（类型）
-
-```cpp
-class CodeIdentifierFast final {
+class CodeIdentifier final {
 ```
 
 ASCII 标识符分类、转换与净化工具。
 
-#### `CodeIdentifierFast::CodeIdentifierFast`（方法）
+#### `CodeIdentifier::CodeIdentifier`（方法）
 
 ```cpp
-CodeIdentifierFast()
+CodeIdentifier()
 ```
 
 静态类，禁止实例化。
 
-#### `CodeIdentifierFast::IsStart`（方法）
+#### `CodeIdentifier::IsStart`（方法）
 
 ```cpp
 static bool IsStart(char ch) noexcept
@@ -1031,7 +1067,7 @@ static bool IsStart(char ch) noexcept
 
 - 参数 `ch`：字节。
 - 返回：ASCII 字母或 '_' 返回 true。
-#### `CodeIdentifierFast::IsPart`（方法）
+#### `CodeIdentifier::IsPart`（方法）
 
 ```cpp
 static bool IsPart(char ch) noexcept
@@ -1041,7 +1077,7 @@ static bool IsPart(char ch) noexcept
 
 - 参数 `ch`：字节。
 - 返回：首字符集合或数字返回 true。
-#### `CodeIdentifierFast::IsIdentifier`（方法）
+#### `CodeIdentifier::IsIdentifier`（方法）
 
 ```cpp
 static bool IsIdentifier(StringView text) noexcept
@@ -1051,7 +1087,7 @@ static bool IsIdentifier(StringView text) noexcept
 
 - 参数 `text`：候选文本。
 - 返回：非空、首字节合法且其余字节均为后续字符返回 true。
-#### `CodeIdentifierFast::ToSnakeCase`（方法）
+#### `CodeIdentifier::ToSnakeCase`（方法）
 
 ```cpp
 static void ToSnakeCase(StringView text, String& output)
@@ -1061,7 +1097,7 @@ static void ToSnakeCase(StringView text, String& output)
 
 - 参数 `text`：输入标识符，可含驼峰与分隔符。
 - 参数 `output`：输出（调用前清空）。
-#### `CodeIdentifierFast::ToPascalCase`（方法）
+#### `CodeIdentifier::ToPascalCase`（方法）
 
 ```cpp
 static void ToPascalCase(StringView text, String& output)
@@ -1071,7 +1107,7 @@ static void ToPascalCase(StringView text, String& output)
 
 - 参数 `text`：输入文本（分隔符可为 _ - 空格 . /）。
 - 参数 `output`：输出（调用前清空）。
-#### `CodeIdentifierFast::Sanitize`（方法）
+#### `CodeIdentifier::Sanitize`（方法）
 
 ```cpp
 static void Sanitize(StringView text, String& output, char replacement = '_')
@@ -1082,23 +1118,23 @@ static void Sanitize(StringView text, String& output, char replacement = '_')
 - 参数 `text`：输入文本。
 - 参数 `output`：输出（调用前清空）。
 - 参数 `replacement`：非法字符替换字符，默认下划线。
-#### `CodeNamespaceFast`（类型）
+#### `CodeNamespaceOps`（类型）
 
 ```cpp
-class CodeNamespaceFast final {
+class CodeNamespaceOps final {
 ```
 
 点分命名空间校验与分段工具。
 
-#### `CodeNamespaceFast::CodeNamespaceFast`（方法）
+#### `CodeNamespaceOps::CodeNamespaceOps`（方法）
 
 ```cpp
-CodeNamespaceFast()
+CodeNamespaceOps()
 ```
 
 静态类，禁止实例化。
 
-#### `CodeNamespaceFast::IsValidSegment`（方法）
+#### `CodeNamespaceOps::IsValidSegment`（方法）
 
 ```cpp
 static bool IsValidSegment(StringView segment) noexcept
@@ -1108,7 +1144,7 @@ static bool IsValidSegment(StringView segment) noexcept
 
 - 参数 `segment`：段视图。
 - 返回：合法返回 true。
-#### `CodeNamespaceFast::IsValid`（方法）
+#### `CodeNamespaceOps::IsValid`（方法）
 
 ```cpp
 static bool IsValid(StringView ns) noexcept
@@ -1118,7 +1154,7 @@ static bool IsValid(StringView ns) noexcept
 
 - 参数 `ns`：命名空间视图；空串视为全局命名空间。
 - 返回：所有段均合法返回 true；含空段或非法字符返回 false。
-#### `CodeNamespaceFast::CountSegments`（方法）
+#### `CodeNamespaceOps::CountSegments`（方法）
 
 ```cpp
 static SizeType CountSegments(StringView ns) noexcept
@@ -1128,7 +1164,7 @@ static SizeType CountSegments(StringView ns) noexcept
 
 - 参数 `ns`：命名空间视图。
 - 返回：段数；空串返回 0。
-#### `CodeNamespaceFast::SegmentAt`（方法）
+#### `CodeNamespaceOps::SegmentAt`（方法）
 
 ```cpp
 static bool SegmentAt(StringView ns, SizeType index, StringView& segment) noexcept
@@ -1140,7 +1176,7 @@ static bool SegmentAt(StringView ns, SizeType index, StringView& segment) noexce
 - 参数 `index`：0 基段序号。
 - 参数 `segment`：成功时写入段视图。
 - 返回：序号有效返回 true。
-#### `CodeNamespaceFast::Join`（方法）
+#### `CodeNamespaceOps::Join`（方法）
 
 ```cpp
 static SizeType Join(const StringView* segments, SizeType count, String& output)
@@ -1152,23 +1188,23 @@ static SizeType Join(const StringView* segments, SizeType count, String& output)
 - 参数 `count`：段个数。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：输出字节数。
-#### `CodeRegionFast`（类型）
+#### `CodeRegion`（类型）
 
 ```cpp
-class CodeRegionFast final {
+class CodeRegion final {
 ```
 
 #region/#endregion 指令扫描工具。
 
-#### `CodeRegionFast::CodeRegionFast`（方法）
+#### `CodeRegion::CodeRegion`（方法）
 
 ```cpp
-CodeRegionFast()
+CodeRegion()
 ```
 
 静态类，禁止实例化。
 
-#### `CodeRegionFast::IsDirectiveLine`（方法）
+#### `CodeRegion::IsDirectiveLine`（方法）
 
 ```cpp
 static bool IsDirectiveLine(StringView line, bool& isRegion) noexcept
@@ -1179,7 +1215,7 @@ static bool IsDirectiveLine(StringView line, bool& isRegion) noexcept
 - 参数 `line`：单行文本（不含行尾）。
 - 参数 `isRegion`：成功时写入是否为 #region；#endregion 为 false。
 - 返回：是区域指令返回 true；普通行返回 false。
-#### `CodeRegionFast::Balance`（方法）
+#### `CodeRegion::Balance`（方法）
 
 ```cpp
 static bool Balance(StringView text, SizeType& maxDepth, SizeType& unmatchedLine) noexcept
@@ -1191,7 +1227,7 @@ static bool Balance(StringView text, SizeType& maxDepth, SizeType& unmatchedLine
 - 参数 `maxDepth`：写入观察到的最大嵌套深度。
 - 参数 `unmatchedLine`：失败时写入失配的 1 基行号；成功为 0。
 - 返回：配对返回 true；多余 #endregion 或末尾未闭合返回 false。
-#### `CodeRegionFast::CountRegions`（方法）
+#### `CodeRegion::CountRegions`（方法）
 
 ```cpp
 static SizeType CountRegions(StringView text) noexcept
@@ -1201,23 +1237,23 @@ static SizeType CountRegions(StringView text) noexcept
 
 - 参数 `text`：源码文本。
 - 返回：#region 行数。
-#### `CommentStripFast`（类型）
+#### `CommentStrip`（类型）
 
 ```cpp
-class CommentStripFast final {
+class CommentStrip final {
 ```
 
 C/C++ 风格注释剥离、检测与计数工具。
 
-#### `CommentStripFast::CommentStripFast`（方法）
+#### `CommentStrip::CommentStrip`（方法）
 
 ```cpp
-CommentStripFast()
+CommentStrip()
 ```
 
 静态类，禁止实例化。
 
-#### `CommentStripFast::Strip`（方法）
+#### `CommentStrip::Strip`（方法）
 
 ```cpp
 static SizeType Strip(StringView source, String& output)
@@ -1228,7 +1264,7 @@ static SizeType Strip(StringView source, String& output)
 - 参数 `source`：源码文本。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：输出字节数。
-#### `CommentStripFast::HasComments`（方法）
+#### `CommentStrip::HasComments`（方法）
 
 ```cpp
 static bool HasComments(StringView source) noexcept
@@ -1238,7 +1274,7 @@ static bool HasComments(StringView source) noexcept
 
 - 参数 `source`：源码文本。
 - 返回：存在至少一个注释返回 true。
-#### `CommentStripFast::CountComments`（方法）
+#### `CommentStrip::CountComments`（方法）
 
 ```cpp
 static SizeType CountComments(StringView source) noexcept
@@ -1248,23 +1284,23 @@ static SizeType CountComments(StringView source) noexcept
 
 - 参数 `source`：源码文本。
 - 返回：注释起始个数；字面量内的标记不计入。
-#### `DiagnosticFormatFast`（类型）
+#### `DiagnosticFormat`（类型）
 
 ```cpp
-class DiagnosticFormatFast final {
+class DiagnosticFormat final {
 ```
 
 编译器诊断文本格式化与前缀解析工具。
 
-#### `DiagnosticFormatFast::DiagnosticFormatFast`（方法）
+#### `DiagnosticFormat::DiagnosticFormat`（方法）
 
 ```cpp
-DiagnosticFormatFast()
+DiagnosticFormat()
 ```
 
 静态类，禁止实例化。
 
-#### `DiagnosticFormatFast::IsSeverity`（方法）
+#### `DiagnosticFormat::IsSeverity`（方法）
 
 ```cpp
 static bool IsSeverity(StringView token, bool& isError) noexcept
@@ -1275,7 +1311,7 @@ static bool IsSeverity(StringView token, bool& isError) noexcept
 - 参数 `token`：级别词。
 - 参数 `isError`：成功时写入是否为 error。
 - 返回：识别成功返回 true。
-#### `DiagnosticFormatFast::Format`（方法）
+#### `DiagnosticFormat::Format`（方法）
 
 ```cpp
 static SizeType Format(UInt32 line, UInt32 column, bool isError, StringView code, StringView message, String& output)
@@ -1290,7 +1326,7 @@ static SizeType Format(UInt32 line, UInt32 column, bool isError, StringView code
 - 参数 `message`：诊断消息。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：输出字节数。
-#### `DiagnosticFormatFast::TryParsePrefix`（方法）
+#### `DiagnosticFormat::TryParsePrefix`（方法）
 
 ```cpp
 static bool TryParsePrefix(StringView text, UInt32& line, UInt32& column, bool& isError, StringView& rest) noexcept
@@ -1304,23 +1340,23 @@ static bool TryParsePrefix(StringView text, UInt32& line, UInt32& column, bool& 
 - 参数 `isError`：成功时写入级别。
 - 参数 `rest`：成功时写入级别后的剩余文本视图。
 - 返回：前缀合法返回 true；否则返回 false 且不改输出。
-#### `EmitterBufferFast`（类型）
+#### `EmitterBuffer`（类型）
 
 ```cpp
-class EmitterBufferFast final {
+class EmitterBuffer final {
 ```
 
 绑定外部定长缓冲的代码输出器。
 
-#### `EmitterBufferFast::EmitterBufferFast`（方法）
+#### `EmitterBuffer::EmitterBuffer`（方法）
 
 ```cpp
-EmitterBufferFast() noexcept
+EmitterBuffer() noexcept
 ```
 
 构造未绑定的输出器。
 
-#### `EmitterBufferFast::Bind`（方法）
+#### `EmitterBuffer::Bind`（方法）
 
 ```cpp
 bool Bind(char* buffer, SizeType capacity) noexcept
@@ -1331,7 +1367,7 @@ bool Bind(char* buffer, SizeType capacity) noexcept
 - 参数 `buffer`：目标字符数组。
 - 参数 `capacity`：容量。
 - 返回：参数合法返回 true。
-#### `EmitterBufferFast::Clear`（方法）
+#### `EmitterBuffer::Clear`（方法）
 
 ```cpp
 void Clear() noexcept
@@ -1339,7 +1375,7 @@ void Clear() noexcept
 
 清空输出长度与溢出标记。
 
-#### `EmitterBufferFast::Length`（方法）
+#### `EmitterBuffer::Length`（方法）
 
 ```cpp
 SizeType Length() const noexcept
@@ -1348,7 +1384,7 @@ SizeType Length() const noexcept
 已写入字符数（截断前的请求不计）。
 
 - 返回：缓冲内字符数。
-#### `EmitterBufferFast::Capacity`（方法）
+#### `EmitterBuffer::Capacity`（方法）
 
 ```cpp
 SizeType Capacity() const noexcept
@@ -1357,7 +1393,7 @@ SizeType Capacity() const noexcept
 缓冲容量。
 
 - 返回：绑定容量；未绑定为 0。
-#### `EmitterBufferFast::IsOverflow`（方法）
+#### `EmitterBuffer::IsOverflow`（方法）
 
 ```cpp
 bool IsOverflow() const noexcept
@@ -1366,7 +1402,7 @@ bool IsOverflow() const noexcept
 是否曾发生容量不足。
 
 - 返回：发生截断或写入失败返回 true。
-#### `EmitterBufferFast::Write`（方法）
+#### `EmitterBuffer::Write`（方法）
 
 ```cpp
 SizeType Write(StringView text) noexcept
@@ -1376,7 +1412,7 @@ SizeType Write(StringView text) noexcept
 
 - 参数 `text`：待写入文本。
 - 返回：实际写入字符数；未绑定返回 0。
-#### `EmitterBufferFast::WriteChar`（方法）
+#### `EmitterBuffer::WriteChar`（方法）
 
 ```cpp
 bool WriteChar(char ch) noexcept
@@ -1386,7 +1422,7 @@ bool WriteChar(char ch) noexcept
 
 - 参数 `ch`：字符。
 - 返回：成功写入返回 true；容量不足或空指针返回 false。
-#### `EmitterBufferFast::WriteIndent`（方法）
+#### `EmitterBuffer::WriteIndent`（方法）
 
 ```cpp
 SizeType WriteIndent(SizeType level, SizeType width = 4, char fill = ' ') noexcept
@@ -1398,7 +1434,7 @@ SizeType WriteIndent(SizeType level, SizeType width = 4, char fill = ' ') noexce
 - 参数 `width`：每层字符数。
 - 参数 `fill`：缩进字符。
 - 返回：实际写入字符数。
-#### `EmitterBufferFast::ToString`（方法）
+#### `EmitterBuffer::ToString`（方法）
 
 ```cpp
 String ToString() const
@@ -1407,23 +1443,23 @@ String ToString() const
 写出当前缓冲内容到 String。
 
 - 返回：长度为 Length() 的字符串；未绑定返回空串。
-#### `EscapeIdentifierFast`（类型）
+#### `EscapeIdentifier`（类型）
 
 ```cpp
-class EscapeIdentifierFast final {
+class EscapeIdentifier final {
 ```
 
 多语言代码标识符转义与还原工具。
 
-#### `EscapeIdentifierFast::EscapeIdentifierFast`（方法）
+#### `EscapeIdentifier::EscapeIdentifier`（方法）
 
 ```cpp
-EscapeIdentifierFast()
+EscapeIdentifier()
 ```
 
 静态类，禁止实例化。
 
-#### `EscapeIdentifierFast::IsCSharpKeyword`（方法）
+#### `EscapeIdentifier::IsCSharpKeyword`（方法）
 
 ```cpp
 static bool IsCSharpKeyword(StringView name) noexcept
@@ -1433,7 +1469,7 @@ static bool IsCSharpKeyword(StringView name) noexcept
 
 - 参数 `name`：标识符。
 - 返回：命中关键字返回 true。
-#### `EscapeIdentifierFast::EscapeCSharp`（方法）
+#### `EscapeIdentifier::EscapeCSharp`（方法）
 
 ```cpp
 static SizeType EscapeCSharp(StringView name, String& output)
@@ -1444,7 +1480,7 @@ static SizeType EscapeCSharp(StringView name, String& output)
 - 参数 `name`：原始标识符。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：输出字节数。
-#### `EscapeIdentifierFast::EscapeSql`（方法）
+#### `EscapeIdentifier::EscapeSql`（方法）
 
 ```cpp
 static SizeType EscapeSql(StringView name, String& output)
@@ -1455,7 +1491,7 @@ static SizeType EscapeSql(StringView name, String& output)
 - 参数 `name`：原始标识符。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：输出字节数。
-#### `EscapeIdentifierFast::EscapeBacktick`（方法）
+#### `EscapeIdentifier::EscapeBacktick`（方法）
 
 ```cpp
 static SizeType EscapeBacktick(StringView name, String& output)
@@ -1466,7 +1502,7 @@ static SizeType EscapeBacktick(StringView name, String& output)
 - 参数 `name`：原始标识符。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：输出字节数。
-#### `EscapeIdentifierFast::Unquote`（方法）
+#### `EscapeIdentifier::Unquote`（方法）
 
 ```cpp
 static bool Unquote(StringView quoted, char openQuote, char closeQuote, String& output)
@@ -1479,23 +1515,23 @@ static bool Unquote(StringView quoted, char openQuote, char closeQuote, String& 
 - 参数 `closeQuote`：结束引用字符；内部双写时同样使用该字符。
 - 参数 `output`：输出字符串，先清空后写入；未配对时保持不变。
 - 返回：配对合法返回 true；首尾引号不匹配返回 false。
-#### `ExpressionDepthFast`（类型）
+#### `ExpressionDepth`（类型）
 
 ```cpp
-class ExpressionDepthFast final {
+class ExpressionDepth final {
 ```
 
 表达式括号平衡、深度与配对定位工具。
 
-#### `ExpressionDepthFast::ExpressionDepthFast`（方法）
+#### `ExpressionDepth::ExpressionDepth`（方法）
 
 ```cpp
-ExpressionDepthFast()
+ExpressionDepth()
 ```
 
 静态类，禁止实例化。
 
-#### `ExpressionDepthFast::MaxDepth`（方法）
+#### `ExpressionDepth::MaxDepth`（方法）
 
 ```cpp
 static bool MaxDepth(StringView text, SizeType& maxDepth, SizeType& mismatchPos) noexcept
@@ -1507,7 +1543,7 @@ static bool MaxDepth(StringView text, SizeType& maxDepth, SizeType& mismatchPos)
 - 参数 `maxDepth`：成功或失败时写入已观察到的最大深度。
 - 参数 `mismatchPos`：失败时写入失配下标；成功写入 text.Length()。
 - 返回：全部配对返回 true；多余右括号或结束时仍有未闭合返回 false。
-#### `ExpressionDepthFast::IsBalanced`（方法）
+#### `ExpressionDepth::IsBalanced`（方法）
 
 ```cpp
 static bool IsBalanced(StringView text) noexcept
@@ -1517,7 +1553,7 @@ static bool IsBalanced(StringView text) noexcept
 
 - 参数 `text`：表达式文本。
 - 返回：配对返回 true。
-#### `ExpressionDepthFast::CountPairs`（方法）
+#### `ExpressionDepth::CountPairs`（方法）
 
 ```cpp
 static SizeType CountPairs(StringView text, char open, char close) noexcept
@@ -1529,7 +1565,7 @@ static SizeType CountPairs(StringView text, char open, char close) noexcept
 - 参数 `open`：左括号字符。
 - 参数 `close`：右括号字符。
 - 返回：配对数；字符串字面量内不计入。
-#### `ExpressionDepthFast::FindMatching`（方法）
+#### `ExpressionDepth::FindMatching`（方法）
 
 ```cpp
 static bool FindMatching(StringView text, SizeType openPos, SizeType& closePos) noexcept
@@ -1565,23 +1601,23 @@ UInt64 Hash
 
 内容指纹（如 FNV-1a 64 位）。
 
-#### `GeneratedFileMapFast`（类型）
+#### `GeneratedFileMap`（类型）
 
 ```cpp
-class GeneratedFileMapFast final {
+class GeneratedFileMap final {
 ```
 
 有序生成文件指纹表查询与更新工具。
 
-#### `GeneratedFileMapFast::GeneratedFileMapFast`（方法）
+#### `GeneratedFileMap::GeneratedFileMap`（方法）
 
 ```cpp
-GeneratedFileMapFast()
+GeneratedFileMap()
 ```
 
 静态类，禁止实例化。
 
-#### `GeneratedFileMapFast::ComparePath`（方法）
+#### `GeneratedFileMap::ComparePath`（方法）
 
 ```cpp
 static Int32 ComparePath(StringView left, StringView right) noexcept
@@ -1592,7 +1628,7 @@ static Int32 ComparePath(StringView left, StringView right) noexcept
 - 参数 `left`：左路径。
 - 参数 `right`：右路径。
 - 返回：-1、0 或 1。
-#### `GeneratedFileMapFast::IsSorted`（方法）
+#### `GeneratedFileMap::IsSorted`（方法）
 
 ```cpp
 static bool IsSorted(const GeneratedFileEntry* entries, SizeType count) noexcept
@@ -1603,7 +1639,7 @@ static bool IsSorted(const GeneratedFileEntry* entries, SizeType count) noexcept
 - 参数 `entries`：指纹表。
 - 参数 `count`：条目数。
 - 返回：升序或空表返回 true。
-#### `GeneratedFileMapFast::Find`（方法）
+#### `GeneratedFileMap::Find`（方法）
 
 ```cpp
 static bool Find(const GeneratedFileEntry* entries, SizeType count, StringView path, UInt64& hash) noexcept
@@ -1616,7 +1652,7 @@ static bool Find(const GeneratedFileEntry* entries, SizeType count, StringView p
 - 参数 `path`：目标路径。
 - 参数 `hash`：成功时写入指纹。
 - 返回：找到返回 true。
-#### `GeneratedFileMapFast::Upsert`（方法）
+#### `GeneratedFileMap::Upsert`（方法）
 
 ```cpp
 static SizeType Upsert(GeneratedFileEntry* entries, SizeType& count, SizeType capacity, StringView path, UInt64 hash) noexcept
@@ -1630,7 +1666,7 @@ static SizeType Upsert(GeneratedFileEntry* entries, SizeType& count, SizeType ca
 - 参数 `path`：文件路径。
 - 参数 `hash`：新指纹。
 - 返回：写入下标；表满或参数非法时返回当前 count 且不修改。
-#### `GeneratedFileMapFast::ChangedCount`（方法）
+#### `GeneratedFileMap::ChangedCount`（方法）
 
 ```cpp
 static SizeType ChangedCount( const GeneratedFileEntry* oldEntries, SizeType oldCount, const GeneratedFileEntry* newEntries, SizeType newCount) noexcept
@@ -1643,23 +1679,23 @@ static SizeType ChangedCount( const GeneratedFileEntry* oldEntries, SizeType old
 - 参数 `newEntries`：本轮升序指纹表。
 - 参数 `newCount`：本轮条目数。
 - 返回：需要重新生成的文件数；空指针返回 0。
-#### `IncludeGuardFast`（类型）
+#### `IncludeGuard`（类型）
 
 ```cpp
-class IncludeGuardFast final {
+class IncludeGuard final {
 ```
 
 include guard 生成与识别工具。
 
-#### `IncludeGuardFast::IncludeGuardFast`（方法）
+#### `IncludeGuard::IncludeGuard`（方法）
 
 ```cpp
-IncludeGuardFast()
+IncludeGuard()
 ```
 
 静态类，禁止实例化。
 
-#### `IncludeGuardFast::BuildGuard`（方法）
+#### `IncludeGuard::BuildGuard`（方法）
 
 ```cpp
 static String BuildGuard(StringView path)
@@ -1669,7 +1705,7 @@ static String BuildGuard(StringView path)
 
 - 参数 `path`：文件路径（/ 或 \ 均可）。
 - 返回：保护宏名；空路径返回 "HEADER_H"。
-#### `IncludeGuardFast::Detect`（方法）
+#### `IncludeGuard::Detect`（方法）
 
 ```cpp
 static bool Detect(StringView source, String& guard)
@@ -1680,23 +1716,23 @@ static bool Detect(StringView source, String& guard)
 - 参数 `source`：源码文本。
 - 参数 `guard`：输出保护宏名；未找到时为空。
 - 返回：找到并配对成功返回 true。
-#### `IndentStackFast`（类型）
+#### `IndentStack`（类型）
 
 ```cpp
-class IndentStackFast final {
+class IndentStack final {
 ```
 
 绑定外部数组的缩进作用域栈。
 
-#### `IndentStackFast::IndentStackFast`（方法）
+#### `IndentStack::IndentStack`（方法）
 
 ```cpp
-IndentStackFast() noexcept
+IndentStack() noexcept
 ```
 
 构造未绑定的缩进栈。
 
-#### `IndentStackFast::Bind`（方法）
+#### `IndentStack::Bind`（方法）
 
 ```cpp
 bool Bind(UInt32* steps, SizeType capacity) noexcept
@@ -1707,7 +1743,7 @@ bool Bind(UInt32* steps, SizeType capacity) noexcept
 - 参数 `steps`：每层缩进增量数组。
 - 参数 `capacity`：最大嵌套层数。
 - 返回：参数合法返回 true。
-#### `IndentStackFast::Clear`（方法）
+#### `IndentStack::Clear`（方法）
 
 ```cpp
 void Clear() noexcept
@@ -1715,7 +1751,7 @@ void Clear() noexcept
 
 清空所有缩进层。
 
-#### `IndentStackFast::Depth`（方法）
+#### `IndentStack::Depth`（方法）
 
 ```cpp
 SizeType Depth() const noexcept
@@ -1724,7 +1760,7 @@ SizeType Depth() const noexcept
 当前嵌套层数。
 
 - 返回：活动作用域数。
-#### `IndentStackFast::TotalSteps`（方法）
+#### `IndentStack::TotalSteps`（方法）
 
 ```cpp
 UInt32 TotalSteps() const noexcept
@@ -1733,7 +1769,7 @@ UInt32 TotalSteps() const noexcept
 当前总缩进增量。
 
 - 返回：各层增量之和。
-#### `IndentStackFast::IndentColumns`（方法）
+#### `IndentStack::IndentColumns`（方法）
 
 ```cpp
 SizeType IndentColumns(UInt32 width) const noexcept
@@ -1743,7 +1779,7 @@ SizeType IndentColumns(UInt32 width) const noexcept
 
 - 参数 `width`：每层宽度。
 - 返回：total_ × width。
-#### `IndentStackFast::Push`（方法）
+#### `IndentStack::Push`（方法）
 
 ```cpp
 bool Push(UInt32 step = 1) noexcept
@@ -1753,7 +1789,7 @@ bool Push(UInt32 step = 1) noexcept
 
 - 参数 `step`：该层增量，0 表示不增加缩进。
 - 返回：未绑定或栈满返回 false。
-#### `IndentStackFast::Pop`（方法）
+#### `IndentStack::Pop`（方法）
 
 ```cpp
 bool Pop(UInt32& step) noexcept
@@ -1763,7 +1799,7 @@ bool Pop(UInt32& step) noexcept
 
 - 参数 `step`：成功时写入弹出层的增量。
 - 返回：栈非空返回 true。
-#### `IndentStackFast::Peek`（方法）
+#### `IndentStack::Peek`（方法）
 
 ```cpp
 bool Peek(UInt32& step) const noexcept
@@ -1773,24 +1809,24 @@ bool Peek(UInt32& step) const noexcept
 
 - 参数 `step`：成功时写入增量。
 - 返回：栈非空返回 true。
-#### `IndentWriterFast`（类型）
+#### `IndentWriter`（类型）
 
 ```cpp
-class IndentWriterFast final {
+class IndentWriter final {
 ```
 
 带缩进层级的文本构建器。
 
-#### `IndentWriterFast::IndentWriterFast`（方法）
+#### `IndentWriter::IndentWriter`（方法）
 
 ```cpp
-explicit IndentWriterFast(StringView indentUnit = StringView(" ")) : unit_(indentUnit)
+explicit IndentWriter(StringView indentUnit = StringView(" ")) : unit_(indentUnit)
 ```
 
 构造写入器并设置每级缩进单元。
 
 - 参数 `indentUnit`：每级缩进内容，默认 4 个空格。
-#### `IndentWriterFast::Push`（方法）
+#### `IndentWriter::Push`（方法）
 
 ```cpp
 void Push() noexcept
@@ -1798,7 +1834,7 @@ void Push() noexcept
 
 进入更深的缩进层级。
 
-#### `IndentWriterFast::Pop`（方法）
+#### `IndentWriter::Pop`（方法）
 
 ```cpp
 void Pop() noexcept
@@ -1806,7 +1842,7 @@ void Pop() noexcept
 
 退回上一级缩进（层级不会小于 0）。
 
-#### `IndentWriterFast::Level`（方法）
+#### `IndentWriter::Level`（方法）
 
 ```cpp
 UInt32 Level() const noexcept
@@ -1815,7 +1851,7 @@ UInt32 Level() const noexcept
 当前缩进层级。
 
 - 返回：非负层级值。
-#### `IndentWriterFast::SetLevel`（方法）
+#### `IndentWriter::SetLevel`（方法）
 
 ```cpp
 void SetLevel(UInt32 level) noexcept
@@ -1824,7 +1860,7 @@ void SetLevel(UInt32 level) noexcept
 直接设置缩进层级。
 
 - 参数 `level`：新的层级值。
-#### `IndentWriterFast::Line`（方法）
+#### `IndentWriter::Line`（方法）
 
 ```cpp
 void Line(StringView text)
@@ -1833,7 +1869,7 @@ void Line(StringView text)
 按当前层级写出一行（空文本仅输出换行）。
 
 - 参数 `text`：行内容（不含换行）。
-#### `IndentWriterFast::Raw`（方法）
+#### `IndentWriter::Raw`（方法）
 
 ```cpp
 void Raw(StringView text)
@@ -1842,7 +1878,7 @@ void Raw(StringView text)
 不缩进地追加原始片段（用于已有排版的片段或多行文本）。
 
 - 参数 `text`：原始文本。
-#### `IndentWriterFast::Blank`（方法）
+#### `IndentWriter::Blank`（方法）
 
 ```cpp
 void Blank()
@@ -1850,7 +1886,7 @@ void Blank()
 
 追加空白行（一个换行）。
 
-#### `IndentWriterFast::Clear`（方法）
+#### `IndentWriter::Clear`（方法）
 
 ```cpp
 void Clear() noexcept
@@ -1858,7 +1894,7 @@ void Clear() noexcept
 
 清空内容与缩进层级（保留缩进单元设置）。
 
-#### `IndentWriterFast::Text`（方法）
+#### `IndentWriter::Text`（方法）
 
 ```cpp
 const String& Text() const noexcept
@@ -1867,7 +1903,7 @@ const String& Text() const noexcept
 当前输出内容只读引用。
 
 - 返回：已写文本。
-#### `IndentWriterFast::Size`（方法）
+#### `IndentWriter::Size`（方法）
 
 ```cpp
 SizeType Size() const noexcept
@@ -1876,23 +1912,23 @@ SizeType Size() const noexcept
 当前输出字节长度。
 
 - 返回：字节数。
-#### `KeywordFast`（类型）
+#### `Keyword`（类型）
 
 ```cpp
-class KeywordFast final {
+class Keyword final {
 ```
 
 C 与 C++ 关键字识别工具。
 
-#### `KeywordFast::KeywordFast`（方法）
+#### `Keyword::Keyword`（方法）
 
 ```cpp
-KeywordFast()
+Keyword()
 ```
 
 静态类，禁止实例化。
 
-#### `KeywordFast::IsCKeyword`（方法）
+#### `Keyword::IsCKeyword`（方法）
 
 ```cpp
 static bool IsCKeyword(StringView word) noexcept
@@ -1902,7 +1938,7 @@ static bool IsCKeyword(StringView word) noexcept
 
 - 参数 `word`：候选标识符。
 - 返回：是 C 关键字返回 true。
-#### `KeywordFast::IsCPlusPlusKeyword`（方法）
+#### `Keyword::IsCPlusPlusKeyword`（方法）
 
 ```cpp
 static bool IsCPlusPlusKeyword(StringView word) noexcept
@@ -1912,7 +1948,7 @@ static bool IsCPlusPlusKeyword(StringView word) noexcept
 
 - 参数 `word`：候选标识符。
 - 返回：是 C++ 关键字返回 true。
-#### `KeywordFast::IsReserved`（方法）
+#### `Keyword::IsReserved`（方法）
 
 ```cpp
 static bool IsReserved(StringView word, bool cplusplus) noexcept
@@ -1923,7 +1959,7 @@ static bool IsReserved(StringView word, bool cplusplus) noexcept
 - 参数 `word`：候选标识符。
 - 参数 `cplusplus`：true 按 C++20，false 按 C11。
 - 返回：是保留字返回 true。
-#### `KeywordFast::IsIdentifier`（方法）
+#### `Keyword::IsIdentifier`（方法）
 
 ```cpp
 static bool IsIdentifier(StringView word) noexcept
@@ -1933,23 +1969,23 @@ static bool IsIdentifier(StringView word) noexcept
 
 - 参数 `word`：候选文本。
 - 返回：首字符非数字且全部为字母数字下划线返回 true。
-#### `SourceLineTableFast`（类型）
+#### `SourceLineTable`（类型）
 
 ```cpp
-class SourceLineTableFast final {
+class SourceLineTable final {
 ```
 
 源码行起始表构建与偏移定位工具。
 
-#### `SourceLineTableFast::SourceLineTableFast`（方法）
+#### `SourceLineTable::SourceLineTable`（方法）
 
 ```cpp
-SourceLineTableFast()
+SourceLineTable()
 ```
 
 静态类，禁止实例化。
 
-#### `SourceLineTableFast::LineCount`（方法）
+#### `SourceLineTable::LineCount`（方法）
 
 ```cpp
 static SizeType LineCount(StringView source) noexcept
@@ -1959,7 +1995,7 @@ static SizeType LineCount(StringView source) noexcept
 
 - 参数 `source`：源码文本。
 - 返回：行数；空文本返回 0。
-#### `SourceLineTableFast::BuildLineStarts`（方法）
+#### `SourceLineTable::BuildLineStarts`（方法）
 
 ```cpp
 static SizeType BuildLineStarts(StringView source, SizeType* starts, SizeType capacity) noexcept
@@ -1971,7 +2007,7 @@ static SizeType BuildLineStarts(StringView source, SizeType* starts, SizeType ca
 - 参数 `starts`：输出数组，写入 min(总行数, capacity) 项。
 - 参数 `capacity`：输出数组容量。
 - 返回：源码总行数（可能大于已写入项数）；空文本返回 0。
-#### `SourceLineTableFast::Locate`（方法）
+#### `SourceLineTable::Locate`（方法）
 
 ```cpp
 static bool Locate(const SizeType* starts, SizeType lineCount, StringView source, SizeType offset, SizeType& line, SizeType& column) noexcept
@@ -1986,7 +2022,7 @@ static bool Locate(const SizeType* starts, SizeType lineCount, StringView source
 - 参数 `line`：输出 0 基行号。
 - 参数 `column`：输出 0 基列号（字节偏移减行首）。
 - 返回：定位成功返回 true；starts 为空或 lineCount 为 0 返回 false。
-#### `SourceLineTableFast::LineLength`（方法）
+#### `SourceLineTable::LineLength`（方法）
 
 ```cpp
 static SizeType LineLength(StringView source, SizeType lineStart) noexcept
@@ -1997,23 +2033,23 @@ static SizeType LineLength(StringView source, SizeType lineStart) noexcept
 - 参数 `source`：源码文本。
 - 参数 `lineStart`：行起始字节偏移。
 - 返回：行内容字节数；越界或空行返回 0。
-#### `TypeRefFormatFast`（类型）
+#### `TypeRefFormat`（类型）
 
 ```cpp
-class TypeRefFormatFast final {
+class TypeRefFormat final {
 ```
 
 泛型类型名拆解与格式化工具。
 
-#### `TypeRefFormatFast::TypeRefFormatFast`（方法）
+#### `TypeRefFormat::TypeRefFormat`（方法）
 
 ```cpp
-TypeRefFormatFast()
+TypeRefFormat()
 ```
 
 静态类，禁止实例化。
 
-#### `TypeRefFormatFast::SplitArity`（方法）
+#### `TypeRefFormat::SplitArity`（方法）
 
 ```cpp
 static bool SplitArity(StringView name, StringView& baseName, SizeType& arity) noexcept
@@ -2025,7 +2061,7 @@ static bool SplitArity(StringView name, StringView& baseName, SizeType& arity) n
 - 参数 `baseName`：成功时写入去元数的名称。
 - 参数 `arity`：成功时写入元数；无反引号为 0。
 - 返回：合法返回 true；空输入或非法数字返回 false。
-#### `TypeRefFormatFast::CountTopLevelCommas`（方法）
+#### `TypeRefFormat::CountTopLevelCommas`（方法）
 
 ```cpp
 static SizeType CountTopLevelCommas(StringView text) noexcept
@@ -2035,7 +2071,7 @@ static SizeType CountTopLevelCommas(StringView text) noexcept
 
 - 参数 `text`：类型参数列表文本。
 - 返回：顶层逗号个数；括号未配对时仍按深度统计。
-#### `TypeRefFormatFast::Format`（方法）
+#### `TypeRefFormat::Format`（方法）
 
 ```cpp
 static SizeType Format(StringView ns, StringView name, const StringView* arguments, SizeType argumentCount, String& output)
@@ -2049,7 +2085,7 @@ static SizeType Format(StringView ns, StringView name, const StringView* argumen
 - 参数 `argumentCount`：泛型实参个数。
 - 参数 `output`：输出字符串，先清空后写入。
 - 返回：输出字节数。
-#### `TypeRefFormatFast::JoinArguments`（方法）
+#### `TypeRefFormat::JoinArguments`（方法）
 
 ```cpp
 static SizeType JoinArguments(const StringView* names, SizeType count, String& output)

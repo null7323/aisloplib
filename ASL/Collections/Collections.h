@@ -147,9 +147,9 @@
 #include "RankSelectBitvector.h"
 #include "RandomAccessList.h"
 
-// ---- 合并自 Collections/BinaryHeapFast.h ----
+// ---- 合并自 Collections/BinaryHeap.h ----
 // ============================================================================
-//  ASL/Collections/BinaryHeapFast.h
+//  ASL/Collections/BinaryHeap.h
 //  连续数组二叉堆快速路径：O(n) 建堆、上浮/下沉、原地堆排序
 //
 //  为什么需要它
@@ -167,11 +167,11 @@
 namespace ASL::Collections
 {
     /// <summary>基于连续数组的二叉堆算法集合。</summary>
-    class BinaryHeapFast final
+    class BinaryHeap final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        BinaryHeapFast() = delete;
+        BinaryHeap() = delete;
 
         /// <summary>自底向上原地堆化，复杂度 O(n)。</summary>
         /// <typeparam name="T">元素类型，须可移动赋值。</typeparam>
@@ -319,9 +319,9 @@ namespace ASL::Collections
     };
 }  // namespace ASL::Collections
 
-// ---- 合并自 Collections/BitBlitFast.h ----
+// ---- 合并自 Collections/BitBlit.h ----
 // ============================================================================
-//  ASL/Collections/BitBlitFast.h
+//  ASL/Collections/BitBlit.h
 //  原始 UInt64 位图批量运算：字对齐 And/Or/Xor/AndNot、区间填充与位统计
 //
 //  为什么需要它
@@ -339,11 +339,11 @@ namespace ASL::Collections
 namespace ASL::Collections
 {
     /// <summary>字对齐批量位运算快速路径。</summary>
-    class BitBlitFast final
+    class BitBlit final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        BitBlitFast() = delete;
+        BitBlit() = delete;
 
         /// <summary>每个 UInt64 字的位数。</summary>
         static constexpr SizeType BitsPerWord = 64;
@@ -534,9 +534,9 @@ namespace ASL::Collections
     };
 }  // namespace ASL::Collections
 
-// ---- 合并自 Collections/BitFieldFast.h ----
+// ---- 合并自 Collections/BitFieldOps.h ----
 // ============================================================================
-//  ASL/Collections/BitFieldFast.h
+//  ASL/Collections/BitFieldOps.h
 //  跨字位域提取与写入：1..64 位任意位偏移，最多跨两个 UInt64 字
 //
 //  为什么需要它
@@ -552,11 +552,11 @@ namespace ASL::Collections
 namespace ASL::Collections
 {
     /// <summary>UInt64 字数组上的跨字位域读写工具。</summary>
-    class BitFieldFast final
+    class BitFieldOps final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        BitFieldFast() = delete;
+        BitFieldOps() = delete;
 
         /// <summary>从位数组提取指定偏移与宽度的无符号字段。</summary>
         /// <param name="words">位数组（每字 64 位，小端位编号）。</param>
@@ -662,9 +662,9 @@ namespace ASL::Collections
     };
 }  // namespace ASL::Collections
 
-// ---- 合并自 Collections/BitSetIterFast.h ----
+// ---- 合并自 Collections/BitSetIter.h ----
 // ============================================================================
-//  ASL/Collections/BitSetIterFast.h
+//  ASL/Collections/BitSetIter.h
 //  位图置位/清零位检索快速路径：整字跳过 + 位运算定位 + 区间计数
 //
 //  为什么需要它
@@ -681,11 +681,11 @@ namespace ASL::Collections
 namespace ASL::Collections
 {
     /// <summary>UInt64 位图的置位/清零位检索工具。</summary>
-    class BitSetIterFast final
+    class BitSetIter final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        BitSetIterFast() = delete;
+        BitSetIter() = delete;
 
         /// <summary>查找从 start 起第一个置位位。</summary>
         /// <param name="words">位图字数组。</param>
@@ -832,9 +832,9 @@ namespace ASL::Collections
     };
 }  // namespace ASL::Collections
 
-// ---- 合并自 Collections/BitSetScanFast.h ----
+// ---- 合并自 Collections/BitSetScan.h ----
 // ============================================================================
-//  ASL/Collections/BitSetScanFast.h
+//  ASL/Collections/BitSetScan.h
 //  位向量区间置位/清零/计数与下一个置位查找：整字掩码 + 逐字扫描
 //
 //  为什么需要它
@@ -850,11 +850,11 @@ namespace ASL::Collections
 namespace ASL::Collections
 {
     /// <summary>位向量区间操作与置位位扫描工具。</summary>
-    class BitSetScanFast final
+    class BitSetScan final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        BitSetScanFast() = delete;
+        BitSetScan() = delete;
 
         /// <summary>计算容纳指定位数需要的 UInt64 字个数。</summary>
         /// <param name="bitCount">逻辑位数。</param>
@@ -1041,9 +1041,9 @@ namespace ASL::Collections
     };
 }  // namespace ASL::Collections
 
-// ---- 合并自 Collections/DeadlineQueueFast.h ----
+// ---- 合并自 Collections/DeadlineQueue.h ----
 // ============================================================================
-//  ASL/Collections/DeadlineQueueFast.h
+//  ASL/Collections/DeadlineQueue.h
 //  定时器截止队列：调用方数组上的小顶二叉堆，按截止时刻出队
 //
 //  为什么需要它
@@ -1058,11 +1058,11 @@ namespace ASL::Collections
 namespace ASL::Collections
 {
     /// <summary>绑定外部数组的截止时刻小顶堆。</summary>
-    class DeadlineQueueFast final
+    class DeadlineQueue final
     {
     public:
         /// <summary>构造未绑定的空队列。</summary>
-        DeadlineQueueFast() noexcept = default;
+        DeadlineQueue() noexcept = default;
 
         /// <summary>绑定截止时刻与 ID 数组并清空。</summary>
         /// <param name="deadlines">UInt64 截止时刻数组。</param>
@@ -1194,9 +1194,9 @@ namespace ASL::Collections
     };
 }  // namespace ASL::Collections
 
-// ---- 合并自 Collections/HashIndexFast.h ----
+// ---- 合并自 Collections/HashIndex.h ----
 // ============================================================================
-//  ASL/Collections/HashIndexFast.h
+//  ASL/Collections/HashIndex.h
 //  UInt64 → UInt32 开放寻址哈希索引：splitmix64 + 线性探测 + 墓碑重哈希
 //
 //  为什么需要它
@@ -1214,7 +1214,7 @@ namespace ASL::Collections
 namespace ASL::Collections
 {
     /// <summary>64 位键到 32 位值的开放寻址哈希索引。</summary>
-    class HashIndexFast final
+    class HashIndex final
     {
     public:
         /// <summary>哈希槽：键、值与使用状态。</summary>
@@ -1229,7 +1229,7 @@ namespace ASL::Collections
         };
 
         /// <summary>构造空索引。</summary>
-        HashIndexFast() = default;
+        HashIndex() = default;
 
         /// <summary>splitmix64 混合函数。</summary>
         /// <param name="key">原始 64 位键。</param>
@@ -1467,9 +1467,9 @@ namespace ASL::Collections
     };
 }  // namespace ASL::Collections
 
-// ---- 合并自 Collections/SortFast.h ----
+// ---- 合并自 Collections/SortOps.h ----
 // ============================================================================
-//  ASL/Collections/SortFast.h
+//  ASL/Collections/SortOps.h
 //  内省排序快速路径：小数组插入排序 + 三点取中快排 + 堆排序兜底
 //
 //  为什么需要它
@@ -1490,11 +1490,11 @@ namespace ASL::Collections
 namespace ASL::Collections
 {
     /// <summary>连续数组的原地内省排序。</summary>
-    class SortFast final
+    class SortOps final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        SortFast() = delete;
+        SortOps() = delete;
 
         /// <summary>以严格弱序比较器排序原始数组区间。</summary>
         /// <typeparam name="T">元素类型，须可移动赋值。</typeparam>
@@ -1673,9 +1673,9 @@ namespace ASL::Collections
     };
 }  // namespace ASL::Collections
 
-// ---- 合并自 Collections/IntervalMergeFast.h ----
+// ---- 合并自 Collections/IntervalMerge.h ----
 // ============================================================================
-//  ASL/Collections/IntervalMergeFast.h
+//  ASL/Collections/IntervalMerge.h
 //  半开区间归并快速路径：已排序单遍合并 + 排序合并 + 覆盖长度
 //
 //  为什么需要它
@@ -1693,7 +1693,7 @@ namespace ASL::Collections
 namespace ASL::Collections
 {
     /// <summary>半开区间归并工具。</summary>
-    class IntervalMergeFast final
+    class IntervalMerge final
     {
     public:
         /// <summary>半开区间 [Begin, End)，Begin &gt;= End 视为空区间并忽略。</summary>
@@ -1706,7 +1706,7 @@ namespace ASL::Collections
         };
 
         /// <summary>静态类，禁止实例化。</summary>
-        IntervalMergeFast() = delete;
+        IntervalMerge() = delete;
 
         /// <summary>合并已按 Begin 升序排列的区间列表。</summary>
         /// <param name="input">已排序区间数组。</param>
@@ -1769,7 +1769,7 @@ namespace ASL::Collections
             List<Interval> copy;
             copy.Resize(count);
             for (SizeType i = 0; i < count; ++i) { copy[i] = intervals[i]; }
-            SortFast::Sort(&copy[0], count, [](const Interval& a, const Interval& b) {
+            SortOps::Sort(&copy[0], count, [](const Interval& a, const Interval& b) {
                 if (a.Begin != b.Begin) { return a.Begin < b.Begin; }
                 return a.End < b.End;
             });
@@ -1805,9 +1805,9 @@ namespace ASL::Collections
     };
 }  // namespace ASL::Collections
 
-// ---- 合并自 Collections/LruIndexFast.h ----
+// ---- 合并自 Collections/LruIndex.h ----
 // ============================================================================
-//  ASL/Collections/LruIndexFast.h
+//  ASL/Collections/LruIndex.h
 //  整数键 LRU 索引：外部数组双向链表，O(1) 命中提升与容量淘汰
 //
 //  为什么需要它
@@ -1823,7 +1823,7 @@ namespace ASL::Collections
 namespace ASL::Collections
 {
     /// <summary>绑定外部数组的定长 UInt32 键 LRU 索引。</summary>
-    class LruIndexFast final
+    class LruIndex final
     {
     public:
         /// <summary>无效键/无淘汰哨兵值。</summary>
@@ -1834,7 +1834,7 @@ namespace ASL::Collections
         }
 
         /// <summary>构造未绑定的空索引。</summary>
-        LruIndexFast() noexcept = default;
+        LruIndex() noexcept = default;
 
         /// <summary>绑定键与链表数组并清空。</summary>
         /// <param name="keys">UInt32 键数组。</param>
@@ -2016,9 +2016,9 @@ namespace ASL::Collections
     };
 }  // namespace ASL::Collections
 
-// ---- 合并自 Collections/MedianTrackerFast.h ----
+// ---- 合并自 Collections/MedianTracker.h ----
 // ============================================================================
-//  ASL/Collections/MedianTrackerFast.h
+//  ASL/Collections/MedianTracker.h
 //  固定容量有序样本统计：二分插入 + O(1) 中位数/极值/百分位
 //
 //  为什么需要它
@@ -2034,11 +2034,11 @@ namespace ASL::Collections
 namespace ASL::Collections
 {
     /// <summary>固定容量升序样本集合与统计查询。</summary>
-    class MedianTrackerFast final
+    class MedianTracker final
     {
     public:
         /// <summary>构造未绑定存储的空跟踪器。</summary>
-        MedianTrackerFast() noexcept = default;
+        MedianTracker() noexcept = default;
 
         /// <summary>绑定调用方存储并清空样本计数。</summary>
         /// <param name="storage">可写 Int32 数组。</param>
@@ -2171,9 +2171,9 @@ namespace ASL::Collections
     };
 }  // namespace ASL::Collections
 
-// ---- 合并自 Collections/OrderStatisticFast.h ----
+// ---- 合并自 Collections/OrderStatistic.h ----
 // ============================================================================
-//  ASL/Collections/OrderStatisticFast.h
+//  ASL/Collections/OrderStatistic.h
 //  外部树数组上的 Fenwick 顺序统计：O(log n) 前缀和与按频次查找
 //
 //  为什么需要它
@@ -2189,11 +2189,11 @@ namespace ASL::Collections
 namespace ASL::Collections
 {
     /// <summary>绑定外部数组的 Fenwick 树与顺序统计查询。</summary>
-    class OrderStatisticFast final
+    class OrderStatistic final
     {
     public:
         /// <summary>构造未绑定数组的空树。</summary>
-        OrderStatisticFast() noexcept = default;
+        OrderStatistic() noexcept = default;
 
         /// <summary>绑定调用方提供的 Fenwick 树数组并清零。</summary>
         /// <param name="tree">长度至少为 size+1 的可写数组。</param>
@@ -2287,9 +2287,9 @@ namespace ASL::Collections
     };
 }  // namespace ASL::Collections
 
-// ---- 合并自 Collections/RingBufferFast.h ----
+// ---- 合并自 Collections/RingBuffer.h ----
 // ============================================================================
-//  ASL/Collections/RingBufferFast.h
+//  ASL/Collections/RingBuffer.h
 //  2 的幂容量字节环形缓冲：掩码取模、零分配、批量入队/出队视图
 //
 //  为什么需要它
@@ -2306,11 +2306,11 @@ namespace ASL::Collections
 namespace ASL::Collections
 {
     /// <summary>基于调用方提供的 2 的幂容量字节缓冲的环形队列。</summary>
-    class RingBufferFast final
+    class RingBuffer final
     {
     public:
         /// <summary>构造空环形缓冲（未绑定存储）。</summary>
-        RingBufferFast() noexcept = default;
+        RingBuffer() noexcept = default;
 
         /// <summary>绑定外部存储并复位读写指针。</summary>
         /// <param name="storage">外部字节数组，长度必须为 2 的幂且非 0。</param>
@@ -2427,9 +2427,9 @@ namespace ASL::Collections
     };
 }  // namespace ASL::Collections
 
-// ---- 合并自 Collections/SortedArrayOpsFast.h ----
+// ---- 合并自 Collections/SortedArrayOps.h ----
 // ============================================================================
-//  ASL/Collections/SortedArrayOpsFast.h
+//  ASL/Collections/SortedArrayOps.h
 //  有序数组二分定位与移动插入/删除：无分配原地维护
 //
 //  为什么需要它
@@ -2445,11 +2445,11 @@ namespace ASL::Collections
 namespace ASL::Collections
 {
     /// <summary>升序数组的二分查找与原地维护工具。</summary>
-    class SortedArrayOpsFast final
+    class SortedArrayOps final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        SortedArrayOpsFast() = delete;
+        SortedArrayOps() = delete;
 
         /// <summary>返回第一个不小于 value 的下标。</summary>
         /// <typeparam name="T">可比较元素类型。</typeparam>
@@ -2569,9 +2569,9 @@ namespace ASL::Collections
     };
 }  // namespace ASL::Collections
 
-// ---- 合并自 Collections/StaticBitVectorFast.h ----
+// ---- 合并自 Collections/StaticBitVector.h ----
 // ============================================================================
-//  ASL/Collections/StaticBitVectorFast.h
+//  ASL/Collections/StaticBitVector.h
 //  定点位向量快速路径：首字/尾字掩码 + 分字 popcount 的 Rank/Select
 //
 //  为什么需要它
@@ -2587,11 +2587,11 @@ namespace ASL::Collections
 namespace ASL::Collections
 {
     /// <summary>基于外部 UInt64 字数组的位向量统计与定位工具。</summary>
-    class StaticBitVectorFast final
+    class StaticBitVector final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        StaticBitVectorFast() = delete;
+        StaticBitVector() = delete;
 
         /// <summary>清零整个字数组。</summary>
         /// <param name="words">字数组。</param>
@@ -2733,3 +2733,772 @@ namespace ASL::Collections
         }
     };
 }  // namespace ASL::Collections
+
+// ---- 合并自 Collections/BitCountWordsFast.h（已移除 Fast 后缀）----
+namespace ASL::Collections
+{
+    /// <summary>字级批量位计数与前缀叠加。</summary>
+    /// <remarks>
+    /// 逐字 popcount 后累加；另提供"按累计和写出"的变体，
+    /// 让基数树/位图索引一次遍历就能得到每个字的累计置位数。
+    /// </remarks>
+    class BitCountWords final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        BitCountWords() = delete;
+        /// <summary>统计 64 位字数组中 1 的个数。</summary>
+        /// <param name="words">字数组。</param>
+        /// <param name="count">字数。</param>
+        /// <returns>置位总数。</returns>
+        [[nodiscard]] static UInt64 Count(const UInt64* words, SizeType count) noexcept
+        {
+            if (words == nullptr) { return 0; }
+            UInt64 total = 0;
+            for (SizeType i = 0; i < count; ++i)
+            {
+                total += PopCount(words[i]);
+            }
+            return total;
+        }
+        /// <summary>统计前 prefixWords 个字的置位数。</summary>
+        /// <param name="words">字数组。</param>
+        /// <param name="count">字数。</param>
+        /// <param name="prefixWords">前缀字数。</param>
+        /// <returns>前缀内的置位数。</returns>
+        [[nodiscard]] static UInt64 CountPrefix(const UInt64* words, SizeType count,
+                                                SizeType prefixWords) noexcept
+        {
+            if (words == nullptr) { return 0; }
+            if (prefixWords > count) { prefixWords = count; }
+            return Count(words, prefixWords);
+        }
+        /// <summary>写出每个字之后的累计置位数。</summary>
+        /// <param name="words">字数组。</param>
+        /// <param name="count">字数。</param>
+        /// <param name="prefixSums">输出数组，长度不小于 count。</param>
+        /// <returns>总置位数。</returns>
+        static UInt64 PrefixSums(const UInt64* words, SizeType count, UInt64* prefixSums) noexcept
+        {
+            if (words == nullptr || prefixSums == nullptr) { return 0; }
+            UInt64 total = 0;
+            for (SizeType i = 0; i < count; ++i)
+            {
+                total += PopCount(words[i]);
+                prefixSums[i] = total;
+            }
+            return total;
+        }
+        /// <summary>按累计置位数定位第 index 个 1 所在的字。</summary>
+        /// <param name="prefixSums">累计置位数数组。</param>
+        /// <param name="count">字数。</param>
+        /// <param name="index">0 基序号。</param>
+        /// <returns>字下标；越界返回 count。</returns>
+        [[nodiscard]] static SizeType LocateWord(const UInt64* prefixSums, SizeType count,
+                                                 UInt64 index) noexcept
+        {
+            if (prefixSums == nullptr) { return count; }
+            SizeType low = 0;
+            SizeType high = count;
+            while (low < high)
+            {
+                const SizeType middle = low + (high - low) / 2;
+                if (prefixSums[middle] <= index) { low = middle + 1; }
+                else { high = middle; }
+            }
+            return low;
+        }
+    private:
+        /// <summary>SWAR 位计数。</summary>
+        /// <param name="value">输入字。</param>
+        /// <returns>置位个数。</returns>
+        [[nodiscard]] static UInt32 PopCount(UInt64 value) noexcept
+        {
+            value -= (value >> 1) & 0x5555555555555555ull;
+            value = (value & 0x3333333333333333ull) + ((value >> 2) & 0x3333333333333333ull);
+            value = (value + (value >> 4)) & 0x0F0F0F0F0F0F0F0Full;
+            return static_cast<UInt32>((value * 0x0101010101010101ull) >> 56);
+        }
+    };
+}
+
+// ---- 合并自 Collections/BitSetUnionFast.h（已移除 Fast 后缀）----
+namespace ASL::Collections
+{
+    /// <summary>字级位图集合运算。</summary>
+    /// <remarks>
+    /// 并/交/差/异或都按 64 位字处理，最后一字之外不做掩码裁剪，
+    /// 因此调用方应保证末尾多余位已清零；对大规模位图可省去逐位判断。
+    /// </remarks>
+    class BitSetUnion final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        BitSetUnion() = delete;
+        /// <summary>并集。</summary>
+        /// <param name="left">左位图。</param>
+        /// <param name="right">右位图。</param>
+        /// <param name="words">字数。</param>
+        /// <param name="output">输出位图。</param>
+        /// <returns>写入的字数。</returns>
+        static SizeType Or(const UInt64* left, const UInt64* right, SizeType words,
+                           UInt64* output) noexcept
+        {
+            return Apply(left, right, words, output, 0);
+        }
+        /// <summary>交集。</summary>
+        /// <param name="left">左位图。</param>
+        /// <param name="right">右位图。</param>
+        /// <param name="words">字数。</param>
+        /// <param name="output">输出位图。</param>
+        /// <returns>写入的字数。</returns>
+        static SizeType And(const UInt64* left, const UInt64* right, SizeType words,
+                            UInt64* output) noexcept
+        {
+            return Apply(left, right, words, output, 1);
+        }
+        /// <summary>差集（left &amp; ~right）。</summary>
+        /// <param name="left">左位图。</param>
+        /// <param name="right">右位图。</param>
+        /// <param name="words">字数。</param>
+        /// <param name="output">输出位图。</param>
+        /// <returns>写入的字数。</returns>
+        static SizeType AndNot(const UInt64* left, const UInt64* right, SizeType words,
+                               UInt64* output) noexcept
+        {
+            return Apply(left, right, words, output, 2);
+        }
+        /// <summary>异或。</summary>
+        /// <param name="left">左位图。</param>
+        /// <param name="right">右位图。</param>
+        /// <param name="words">字数。</param>
+        /// <param name="output">输出位图。</param>
+        /// <returns>写入的字数。</returns>
+        static SizeType Xor(const UInt64* left, const UInt64* right, SizeType words,
+                            UInt64* output) noexcept
+        {
+            return Apply(left, right, words, output, 3);
+        }
+        /// <summary>把右位图并入左位图。</summary>
+        /// <param name="target">目标位图（就地修改）。</param>
+        /// <param name="source">来源位图。</param>
+        /// <param name="words">字数。</param>
+        /// <returns>写入的字数。</returns>
+        static SizeType OrInPlace(UInt64* target, const UInt64* source, SizeType words) noexcept
+        {
+            if (target == nullptr || source == nullptr) { return 0; }
+            for (SizeType i = 0; i < words; ++i) { target[i] |= source[i]; }
+            return words;
+        }
+        /// <summary>判断交集是否为空。</summary>
+        /// <param name="left">左位图。</param>
+        /// <param name="right">右位图。</param>
+        /// <param name="words">字数。</param>
+        /// <returns>无交集返回 true。</returns>
+        [[nodiscard]] static bool Intersects(const UInt64* left, const UInt64* right,
+                                             SizeType words) noexcept
+        {
+            if (left == nullptr || right == nullptr) { return false; }
+            for (SizeType i = 0; i < words; ++i)
+            {
+                if ((left[i] & right[i]) != 0) { return true; }
+            }
+            return false;
+        }
+    private:
+        /// <summary>按运算码批量处理。</summary>
+        /// <param name="left">左位图。</param>
+        /// <param name="right">右位图。</param>
+        /// <param name="words">字数。</param>
+        /// <param name="output">输出。</param>
+        /// <param name="op">0 或、1 与、2 差、3 异或。</param>
+        /// <returns>写入的字数。</returns>
+        static SizeType Apply(const UInt64* left, const UInt64* right, SizeType words,
+                              UInt64* output, int op) noexcept
+        {
+            if (left == nullptr || right == nullptr || output == nullptr) { return 0; }
+            for (SizeType i = 0; i < words; ++i)
+            {
+                switch (op)
+                {
+                case 0: output[i] = left[i] | right[i]; break;
+                case 1: output[i] = left[i] & right[i]; break;
+                case 2: output[i] = left[i] & ~right[i]; break;
+                default: output[i] = left[i] ^ right[i]; break;
+                }
+            }
+            return words;
+        }
+    };
+}
+
+// ---- 合并自 Collections/DedupAdjacentFast.h（已移除 Fast 后缀）----
+namespace ASL::Collections
+{
+    /// <summary>已排序/连续重复序列的相邻去重（就地）。</summary>
+    /// <remarks>
+    /// 读写下标分离，单遍完成；与"先去重再排序"相比省一次排序，
+    /// 适用于已经有序或只关心连续重复的数据（如时间序列快照）。
+    /// </remarks>
+    class DedupAdjacent final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        DedupAdjacent() = delete;
+        /// <summary>就地去除相邻重复，返回新长度。</summary>
+        /// <param name="data">数组。</param>
+        /// <param name="count">元素个数。</param>
+        /// <returns>去重后的元素个数。</returns>
+        static SizeType Compact(Int32* data, SizeType count) noexcept
+        {
+            if (data == nullptr || count == 0) { return 0; }
+            SizeType written = 1;
+            for (SizeType i = 1; i < count; ++i)
+            {
+                if (data[i] != data[written - 1]) { data[written++] = data[i]; }
+            }
+            return written;
+        }
+        /// <summary>统计去重后的长度（不修改数组）。</summary>
+        /// <param name="data">数组。</param>
+        /// <param name="count">元素个数。</param>
+        /// <returns>去重后的长度。</returns>
+        [[nodiscard]] static SizeType CountUnique(const Int32* data, SizeType count) noexcept
+        {
+            if (data == nullptr || count == 0) { return 0; }
+            SizeType unique = 1;
+            for (SizeType i = 1; i < count; ++i)
+            {
+                if (data[i] != data[i - 1]) { ++unique; }
+            }
+            return unique;
+        }
+        /// <summary>判断是否已无相邻重复。</summary>
+        /// <param name="data">数组。</param>
+        /// <param name="count">元素个数。</param>
+        /// <returns>无相邻重复返回 true。</returns>
+        [[nodiscard]] static bool IsDeduplicated(const Int32* data, SizeType count) noexcept
+        {
+            if (data == nullptr) { return true; }
+            for (SizeType i = 1; i < count; ++i)
+            {
+                if (data[i] == data[i - 1]) { return false; }
+            }
+            return true;
+        }
+        /// <summary>统计最长重复段长度。</summary>
+        /// <param name="data">数组。</param>
+        /// <param name="count">元素个数。</param>
+        /// <returns>最长重复段长度（全不重复返回 1）。</returns>
+        [[nodiscard]] static SizeType LongestRepeat(const Int32* data, SizeType count) noexcept
+        {
+            if (data == nullptr || count == 0) { return 0; }
+            SizeType best = 1;
+            SizeType current = 1;
+            for (SizeType i = 1; i < count; ++i)
+            {
+                if (data[i] == data[i - 1])
+                {
+                    ++current;
+                    if (current > best) { best = current; }
+                }
+                else
+                {
+                    current = 1;
+                }
+            }
+            return best;
+        }
+    };
+}
+
+// ---- 合并自 Collections/HeapPushPopFast.h（已移除 Fast 后缀）----
+namespace ASL::Collections
+{
+    /// <summary>大顶堆的"替换根"与"压入即弹出"。</summary>
+    /// <remarks>
+    /// 先弹出再压入会做两次调整；这里把新值放在根上直接下沉一次，
+    /// 对 Top-K 场景（固定容量堆）可省掉一半的调整开销。
+    /// </remarks>
+    class HeapPushPop final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        HeapPushPop() = delete;
+        /// <summary>替换堆顶（要求已是合法大顶堆）。</summary>
+        /// <param name="heap">堆数组。</param>
+        /// <param name="count">元素个数。</param>
+        /// <param name="value">新值。</param>
+        /// <returns>被替换掉的旧堆顶；空堆返回传入值。</returns>
+        static Int32 ReplaceRoot(Int32* heap, SizeType count, Int32 value) noexcept
+        {
+            if (heap == nullptr || count == 0) { return value; }
+            const Int32 previous = heap[0];
+            heap[0] = value;
+            SizeType hole = 0;
+            while (true)
+            {
+                const SizeType left = hole * 2 + 1;
+                if (left >= count) { break; }
+                SizeType larger = left;
+                const SizeType right = left + 1;
+                if (right < count && heap[right] > heap[left]) { larger = right; }
+                if (heap[larger] <= heap[hole]) { break; }
+                const Int32 temporary = heap[hole];
+                heap[hole] = heap[larger];
+                heap[larger] = temporary;
+                hole = larger;
+            }
+            return previous;
+        }
+        /// <summary>压入新值并弹出最大者（容量固定）。</summary>
+        /// <param name="heap">堆数组。</param>
+        /// <param name="count">元素个数（容量）。</param>
+        /// <param name="value">要压入的值。</param>
+        /// <param name="popped">输出被弹出的最大值。</param>
+        /// <returns>成功返回 true；堆未满时不会弹出。</returns>
+        static bool PushPop(Int32* heap, SizeType count, Int32 value, Int32& popped) noexcept
+        {
+            popped = value;
+            if (heap == nullptr || count == 0) { return false; }
+            if (value >= heap[0])
+            {
+                popped = value;
+                return false;
+            }
+            popped = heap[0];
+            heap[0] = value;
+            SizeType hole = 0;
+            while (true)
+            {
+                const SizeType left = hole * 2 + 1;
+                if (left >= count) { break; }
+                SizeType larger = left;
+                const SizeType right = left + 1;
+                if (right < count && heap[right] > heap[left]) { larger = right; }
+                if (heap[larger] <= heap[hole]) { break; }
+                const Int32 temporary = heap[hole];
+                heap[hole] = heap[larger];
+                heap[larger] = temporary;
+                hole = larger;
+            }
+            return true;
+        }
+        /// <summary>校验大顶堆性质。</summary>
+        /// <param name="heap">堆数组。</param>
+        /// <param name="count">元素个数。</param>
+        /// <returns>合法返回 true。</returns>
+        [[nodiscard]] static bool IsHeap(const Int32* heap, SizeType count) noexcept
+        {
+            if (heap == nullptr) { return true; }
+            for (SizeType i = 1; i < count; ++i)
+            {
+                if (heap[(i - 1) / 2] < heap[i]) { return false; }
+            }
+            return true;
+        }
+    };
+}
+
+// ---- 合并自 Collections/NextSetBitFast.h（已移除 Fast 后缀）----
+namespace ASL::Collections
+{
+    /// <summary>位图中下一个置位/清零下标的定位。</summary>
+    /// <remarks>
+    /// 先整字判断再定位字内位，稀疏位图的遍历代价与置位数成正比，
+    /// 而不是与位宽成正比。
+    /// </remarks>
+    class NextSetBit final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        NextSetBit() = delete;
+        /// <summary>查找从 start 起（含）的下一个置位下标。</summary>
+        /// <param name="words">64 位字数组（小端位序）。</param>
+        /// <param name="wordCount">字数。</param>
+        /// <param name="start">起始位下标。</param>
+        /// <returns>置位下标；没有则返回 wordCount*64。</returns>
+        [[nodiscard]] static SizeType NextSet(const UInt64* words, SizeType wordCount,
+                                              SizeType start) noexcept
+        {
+            if (words == nullptr) { return wordCount * 64; }
+            const SizeType total = wordCount * 64;
+            if (start >= total) { return total; }
+            SizeType wordIndex = start / 64;
+            UInt64 word = words[wordIndex] & (~static_cast<UInt64>(0) << (start % 64));
+            while (true)
+            {
+                if (word != 0) { return wordIndex * 64 + TrailingZeros(word); }
+                ++wordIndex;
+                if (wordIndex >= wordCount) { return total; }
+                word = words[wordIndex];
+            }
+        }
+        /// <summary>统计区间 [begin, end) 内的置位数。</summary>
+        /// <param name="words">字数组。</param>
+        /// <param name="wordCount">字数。</param>
+        /// <param name="begin">起始位下标。</param>
+        /// <param name="end">结束位下标（不含）。</param>
+        /// <returns>区间内置位数。</returns>
+        [[nodiscard]] static SizeType CountRange(const UInt64* words, SizeType wordCount,
+                                                 SizeType begin, SizeType end) noexcept
+        {
+            if (words == nullptr) { return 0; }
+            const SizeType total = wordCount * 64;
+            if (begin >= end || begin >= total) { return 0; }
+            if (end > total) { end = total; }
+            SizeType count = 0;
+            SizeType wordIndex = begin / 64;
+            while (wordIndex * 64 < end)
+            {
+                const SizeType wordBegin = wordIndex * 64;
+                UInt64 word = words[wordIndex];
+                if (wordBegin < begin) { word &= ~static_cast<UInt64>(0) << (begin - wordBegin); }
+                if (wordBegin + 64 > end)
+                {
+                    const SizeType keep = end - wordBegin;
+                    word &= (static_cast<UInt64>(1) << keep) - 1;
+                }
+                count += PopCount(word);
+                ++wordIndex;
+            }
+            return count;
+        }
+    private:
+        /// <summary>尾随零计数（0 返回 64）。</summary>
+        /// <param name="value">输入字。</param>
+        /// <returns>尾随零个数。</returns>
+        [[nodiscard]] static SizeType TrailingZeros(UInt64 value) noexcept
+        {
+            if (value == 0) { return 64; }
+            SizeType count = 0;
+            while ((value & 1ull) == 0)
+            {
+                value >>= 1;
+                ++count;
+            }
+            return count;
+        }
+        /// <summary>SWAR 位计数。</summary>
+        /// <param name="value">输入字。</param>
+        /// <returns>置位个数。</returns>
+        [[nodiscard]] static SizeType PopCount(UInt64 value) noexcept
+        {
+            value -= (value >> 1) & 0x5555555555555555ull;
+            value = (value & 0x3333333333333333ull) + ((value >> 2) & 0x3333333333333333ull);
+            value = (value + (value >> 4)) & 0x0F0F0F0F0F0F0F0Full;
+            return static_cast<SizeType>((value * 0x0101010101010101ull) >> 56);
+        }
+    };
+}
+
+// ---- 合并自 Collections/RangeAccumulateFast.h（已移除 Fast 后缀）----
+namespace ASL::Collections
+{
+    /// <summary>差分数组：多区间累加后一次性还原。</summary>
+    /// <remarks>
+    /// 每个区间只改两个位置（起点加、终点减），最后做一次前缀和；
+    /// k 个区间 + n 个元素的代价是 O(n+k)，远优于逐区间遍历的 O(nk)。
+    /// </remarks>
+    class RangeAccumulate final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        RangeAccumulate() = delete;
+        /// <summary>清空差分数组。</summary>
+        /// <param name="diff">差分数组。</param>
+        /// <param name="count">元素个数。</param>
+        static void Clear(Int64* diff, SizeType count) noexcept
+        {
+            if (diff == nullptr) { return; }
+            for (SizeType i = 0; i < count; ++i) { diff[i] = 0; }
+        }
+        /// <summary>在 [begin, end) 上加 delta。</summary>
+        /// <param name="diff">差分数组。</param>
+        /// <param name="count">元素个数。</param>
+        /// <param name="begin">起点（含）。</param>
+        /// <param name="end">终点（不含）。</param>
+        /// <param name="delta">增量。</param>
+        /// <returns>修改的位置数。</returns>
+        static SizeType AddRange(Int64* diff, SizeType count, SizeType begin, SizeType end,
+                                 Int64 delta) noexcept
+        {
+            if (diff == nullptr || begin >= end || begin >= count) { return 0; }
+            diff[begin] += delta;
+            SizeType changes = 1;
+            if (end < count)
+            {
+                diff[end] -= delta;
+                ++changes;
+            }
+            return changes;
+        }
+        /// <summary>由差分数组还原值数组。</summary>
+        /// <param name="diff">差分数组。</param>
+        /// <param name="count">元素个数。</param>
+        /// <param name="values">输出值数组。</param>
+        /// <returns>写入的元素个数。</returns>
+        static SizeType PrefixSum(const Int64* diff, SizeType count, Int64* values) noexcept
+        {
+            if (diff == nullptr || values == nullptr) { return 0; }
+            Int64 running = 0;
+            for (SizeType i = 0; i < count; ++i)
+            {
+                running += diff[i];
+                values[i] = running;
+            }
+            return count;
+        }
+        /// <summary>取还原后数组的最大值。</summary>
+        /// <param name="diff">差分数组。</param>
+        /// <param name="count">元素个数。</param>
+        /// <returns>最大值；空数组返回 0。</returns>
+        [[nodiscard]] static Int64 MaxValue(const Int64* diff, SizeType count) noexcept
+        {
+            if (diff == nullptr || count == 0) { return 0; }
+            Int64 running = 0;
+            Int64 best = 0;
+            bool first = true;
+            for (SizeType i = 0; i < count; ++i)
+            {
+                running += diff[i];
+                if (first || running > best)
+                {
+                    best = running;
+                    first = false;
+                }
+            }
+            return best;
+        }
+        /// <summary>取还原后数组的最小值。</summary>
+        /// <param name="diff">差分数组。</param>
+        /// <param name="count">元素个数。</param>
+        /// <returns>最小值；空数组返回 0。</returns>
+        [[nodiscard]] static Int64 MinValue(const Int64* diff, SizeType count) noexcept
+        {
+            if (diff == nullptr || count == 0) { return 0; }
+            Int64 running = 0;
+            Int64 best = 0;
+            bool first = true;
+            for (SizeType i = 0; i < count; ++i)
+            {
+                running += diff[i];
+                if (first || running < best)
+                {
+                    best = running;
+                    first = false;
+                }
+            }
+            return best;
+        }
+    };
+}
+
+// ---- 合并自 Collections/RankIndexFast.h（已移除 Fast 后缀）----
+namespace ASL::Collections
+{
+    /// <summary>位图的秩（rank）与选择（select）索引。</summary>
+    /// <remarks>
+    /// 每 64 字（4096 位）记一个累计数，rank 先取块累计再数块内字，
+    /// 因此单次查询最多 64 次字级操作；select 用块累计做二分再线性定位。
+    /// </remarks>
+    class RankIndex final
+    {
+    public:
+        /// <summary>每块的字节数（64 字 = 512 字节 = 4096 位）。</summary>
+        static constexpr SizeType BlockWords = 64;
+        /// <summary>静态类，禁止实例化。</summary>
+        RankIndex() = delete;
+        /// <summary>构建块累计数组。</summary>
+        /// <param name="words">位图字数组。</param>
+        /// <param name="wordCount">字数。</param>
+        /// <param name="blocks">输出块累计（每块之前的置位总数）。</param>
+        /// <param name="blockCapacity">块数组容量。</param>
+        /// <returns>块数。</returns>
+        static SizeType Build(const UInt64* words, SizeType wordCount, SizeType* blocks,
+                              SizeType blockCapacity) noexcept
+        {
+            if (words == nullptr || blocks == nullptr || blockCapacity == 0) { return 0; }
+            SizeType total = 0;
+            SizeType block = 0;
+            for (SizeType i = 0; i < wordCount; i += BlockWords)
+            {
+                if (block >= blockCapacity) { break; }
+                blocks[block++] = total;
+                const SizeType end = (i + BlockWords < wordCount) ? i + BlockWords : wordCount;
+                for (SizeType w = i; w < end; ++w) { total += PopCount(words[w]); }
+            }
+            return block;
+        }
+        /// <summary>查询 [0, index) 内 1 的个数。</summary>
+        /// <param name="words">位图。</param>
+        /// <param name="wordCount">字数。</param>
+        /// <param name="blocks">块累计。</param>
+        /// <param name="blockCount">块数。</param>
+        /// <param name="index">位下标。</param>
+        /// <returns>秩；越界按边界截断。</returns>
+        [[nodiscard]] static SizeType Rank(const UInt64* words, SizeType wordCount,
+                                           const SizeType* blocks, SizeType blockCount,
+                                           SizeType index) noexcept
+        {
+            if (words == nullptr || blocks == nullptr || wordCount == 0) { return 0; }
+            const SizeType limit = wordCount * 64;
+            if (index > limit) { index = limit; }
+            const SizeType block = index / (BlockWords * 64);
+            const SizeType useBlock = block < blockCount ? block : blockCount - 1;
+            SizeType total = blocks[useBlock];
+            SizeType begin = useBlock * BlockWords;
+            if (begin > wordCount) { begin = wordCount; }
+            const SizeType targetWord = index / 64;
+            for (SizeType w = begin; w < targetWord && w < wordCount; ++w)
+            {
+                total += PopCount(words[w]);
+            }
+            const SizeType remainder = index % 64;
+            if (remainder != 0 && targetWord < wordCount)
+            {
+                const UInt64 mask = (static_cast<UInt64>(1) << remainder) - 1ull;
+                total += PopCount(words[targetWord] & mask);
+            }
+            return total;
+        }
+        /// <summary>定位第 k 个 1 的下标。</summary>
+        /// <param name="words">位图。</param>
+        /// <param name="wordCount">字数。</param>
+        /// <param name="blocks">块累计。</param>
+        /// <param name="blockCount">块数。</param>
+        /// <param name="k">0 基序号。</param>
+        /// <returns>位下标；不存在返回 wordCount*64。</returns>
+        [[nodiscard]] static SizeType Select(const UInt64* words, SizeType wordCount,
+                                             const SizeType* blocks, SizeType blockCount,
+                                             SizeType k) noexcept
+        {
+            if (words == nullptr || blocks == nullptr || wordCount == 0) { return wordCount * 64; }
+            SizeType block = 0;
+            while (block + 1 < blockCount && blocks[block + 1] <= k) { ++block; }
+            SizeType remaining = k - blocks[block];
+            SizeType begin = block * BlockWords;
+            const SizeType end = (begin + BlockWords < wordCount) ? begin + BlockWords : wordCount;
+            for (SizeType w = begin; w < end; ++w)
+            {
+                const SizeType count = PopCount(words[w]);
+                if (remaining >= count)
+                {
+                    remaining -= count;
+                    continue;
+                }
+                SizeType bit = 0;
+                while (bit < 64)
+                {
+                    if (((words[w] >> bit) & 1ull) != 0)
+                    {
+                        if (remaining == 0) { return w * 64 + bit; }
+                        --remaining;
+                    }
+                    ++bit;
+                }
+            }
+            return wordCount * 64;
+        }
+    private:
+        /// <summary>SWAR 位计数。</summary>
+        /// <param name="value">输入字。</param>
+        /// <returns>置位个数。</returns>
+        [[nodiscard]] static SizeType PopCount(UInt64 value) noexcept
+        {
+            value -= (value >> 1) & 0x5555555555555555ull;
+            value = (value & 0x3333333333333333ull) + ((value >> 2) & 0x3333333333333333ull);
+            value = (value + (value >> 4)) & 0x0F0F0F0F0F0F0F0Full;
+            return static_cast<SizeType>((value * 0x0101010101010101ull) >> 56);
+        }
+    };
+}
+
+// ---- 合并自 Collections/SiftHoleFast.h（已移除 Fast 后缀）----
+namespace ASL::Collections
+{
+    /// <summary>二叉堆的挖洞式调整（减少数据交换）。</summary>
+    /// <remarks>
+    /// 常规实现每层做一次 swap（三次移动）；挖洞法把待调整元素暂存，
+    /// 每层只把子节点上移一次，最后一次性落位，移动次数降为约 1/3。
+    /// </remarks>
+    class SiftHole final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        SiftHole() = delete;
+        /// <summary>大顶堆下沉。</summary>
+        /// <param name="data">堆数组。</param>
+        /// <param name="count">元素个数。</param>
+        /// <param name="index">待下沉下标。</param>
+        /// <returns>最终落位下标。</returns>
+        static SizeType SiftDown(Int32* data, SizeType count, SizeType index) noexcept
+        {
+            if (data == nullptr || index >= count) { return index; }
+            const Int32 value = data[index];
+            SizeType hole = index;
+            while (true)
+            {
+                const SizeType left = hole * 2 + 1;
+                if (left >= count) { break; }
+                SizeType larger = left;
+                const SizeType right = left + 1;
+                if (right < count && data[right] > data[left]) { larger = right; }
+                if (data[larger] <= value) { break; }
+                data[hole] = data[larger];
+                hole = larger;
+            }
+            data[hole] = value;
+            return hole;
+        }
+        /// <summary>大顶堆上浮。</summary>
+        /// <param name="data">堆数组。</param>
+        /// <param name="count">元素个数。</param>
+        /// <param name="index">待上浮下标。</param>
+        /// <returns>最终落位下标。</returns>
+        static SizeType SiftUp(Int32* data, SizeType count, SizeType index) noexcept
+        {
+            if (data == nullptr || index >= count) { return index; }
+            const Int32 value = data[index];
+            SizeType hole = index;
+            while (hole > 0)
+            {
+                const SizeType parent = (hole - 1) / 2;
+                if (data[parent] >= value) { break; }
+                data[hole] = data[parent];
+                hole = parent;
+            }
+            data[hole] = value;
+            return hole;
+        }
+        /// <summary>自底向上建堆。</summary>
+        /// <param name="data">数组。</param>
+        /// <param name="count">元素个数。</param>
+        /// <returns>下沉次数。</returns>
+        static SizeType MakeHeap(Int32* data, SizeType count) noexcept
+        {
+            if (data == nullptr || count < 2) { return 0; }
+            SizeType operations = 0;
+            for (SizeType index = count / 2; index > 0; --index)
+            {
+                SiftDown(data, count, index - 1);
+                ++operations;
+            }
+            return operations;
+        }
+        /// <summary>校验数组是否满足大顶堆性质。</summary>
+        /// <param name="data">数组。</param>
+        /// <param name="count">元素个数。</param>
+        /// <returns>满足返回 true。</returns>
+        [[nodiscard]] static bool IsHeap(const Int32* data, SizeType count) noexcept
+        {
+            if (data == nullptr) { return true; }
+            for (SizeType index = 1; index < count; ++index)
+            {
+                const SizeType parent = (index - 1) / 2;
+                if (data[parent] < data[index]) { return false; }
+            }
+            return true;
+        }
+    };
+}

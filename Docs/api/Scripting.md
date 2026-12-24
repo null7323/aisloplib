@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 47 |
-| 类型 / 别名 | 143 |
-| 方法 / 函数 | 681 |
+| 头文件 | 48 |
+| 类型 / 别名 | 144 |
+| 方法 / 函数 | 686 |
 | 字段 | 238 |
 | 枚举值 | 148 |
-| 符号总数 | 1210 |
-| 已文档化 | 1210 |
+| 符号总数 | 1216 |
+| 已文档化 | 1216 |
 
 ## 头文件
 
@@ -37,6 +37,7 @@
 - `ASL/Scripting/NativeBinding.h`
 - `ASL/Scripting/NativeInterop.h`
 - `ASL/Scripting/OpcodeDispatchTable.h`
+- `ASL/Scripting/OpcodeFoldLite.h`
 - `ASL/Scripting/Optimizer.h`
 - `ASL/Scripting/Promise.h`
 - `ASL/Scripting/RegisterAllocator.h`
@@ -4440,6 +4441,68 @@ static bool Unregister(UInt32* table, SizeType size, UInt32 opcode) noexcept
 - 参数 `size`：表大小。
 - 参数 `opcode`：操作码。
 - 返回：下标合法返回 true。
+## ASL/Scripting/OpcodeFoldLite.h
+
+#### `OpcodeFoldLite`（类型）
+
+```cpp
+class OpcodeFoldLite final {
+```
+
+字节码指令打包与常量折叠工具。
+
+#### `OpcodeFoldLite::OpcodeFoldLite`（方法）
+
+```cpp
+OpcodeFoldLite()
+```
+
+静态类，禁止实例化。
+
+#### `OpcodeFoldLite::Pack`（方法）
+
+```cpp
+static UInt32 Pack(UInt32 op, UInt32 a, UInt32 b) noexcept
+```
+
+把 8 位操作码与两个 12 位操作数打包为 32 位指令。
+
+- 参数 `op`：操作码。
+- 参数 `a`：操作数 a。
+- 参数 `b`：操作数 b。
+- 返回：打包结果。
+#### `OpcodeFoldLite::OpcodeOf`（方法）
+
+```cpp
+static UInt32 OpcodeOf(UInt32 instruction) noexcept
+```
+
+取操作码。
+
+- 参数 `instruction`：指令字。
+- 返回：8 位操作码。
+#### `OpcodeFoldLite::OperandOf`（方法）
+
+```cpp
+static UInt32 OperandOf(UInt32 instruction, bool second) noexcept
+```
+
+取操作数 a 或 b。
+
+- 参数 `instruction`：指令字。
+- 参数 `second`：true 取 b，false 取 a。
+- 返回：12 位操作数。
+#### `OpcodeFoldLite::FoldAdd`（方法）
+
+```cpp
+static bool FoldAdd(UInt32 instruction, UInt32& folded) noexcept
+```
+
+若为两常量加法指令（op=1）则折叠为常量装入（op=0）。
+
+- 参数 `instruction`：输入指令。
+- 参数 `folded`：输出折叠结果。
+- 返回：可折叠返回 true。
 ## ASL/Scripting/Optimizer.h
 
 #### `ScriptOptimizer`（类型）
@@ -9908,23 +9971,23 @@ static String Compact(ScriptRuntime& runtime, const ScriptValue& value)
 - 返回：单行文本。
 ## ASL/Scripting/Scripting.h
 
-#### `BytecodeVerifyFast`（类型）
+#### `BytecodeVerify`（类型）
 
 ```cpp
-class BytecodeVerifyFast final {
+class BytecodeVerify final {
 ```
 
 字节码栈深度静态校验工具。
 
-#### `BytecodeVerifyFast::BytecodeVerifyFast`（方法）
+#### `BytecodeVerify::BytecodeVerify`（方法）
 
 ```cpp
-BytecodeVerifyFast()
+BytecodeVerify()
 ```
 
 静态类，禁止实例化。
 
-#### `BytecodeVerifyFast::IsValidEffectTable`（方法）
+#### `BytecodeVerify::IsValidEffectTable`（方法）
 
 ```cpp
 static bool IsValidEffectTable(const Int8* effects, SizeType count) noexcept
@@ -9935,7 +9998,7 @@ static bool IsValidEffectTable(const Int8* effects, SizeType count) noexcept
 - 参数 `effects`：栈实效数组。
 - 参数 `count`：表长度。
 - 返回：全部合法返回 true。
-#### `BytecodeVerifyFast::Compute`（方法）
+#### `BytecodeVerify::Compute`（方法）
 
 ```cpp
 static bool Compute(const UInt8* code, SizeType length, const UInt8* widths, SizeType widthCount, const Int8* effects, SizeType effectCount, SizeType initialDepth, SizeType& maxDepth, SizeType& finalDepth) noexcept
@@ -9953,7 +10016,7 @@ static bool Compute(const UInt8* code, SizeType length, const UInt8* widths, Siz
 - 参数 `maxDepth`：成功时写入执行期间峰值栈深。
 - 参数 `finalDepth`：成功时写入末尾栈深。
 - 返回：无下溢、截断与非法操作码返回 true；失败不改输出。
-#### `BytecodeVerifyFast::Verify`（方法）
+#### `BytecodeVerify::Verify`（方法）
 
 ```cpp
 static bool Verify(const UInt8* code, SizeType length, const UInt8* widths, SizeType widthCount, const Int8* effects, SizeType effectCount, SizeType initialDepth, SizeType allowedMaxDepth, SizeType& finalDepth) noexcept
@@ -9971,23 +10034,23 @@ static bool Verify(const UInt8* code, SizeType length, const UInt8* widths, Size
 - 参数 `allowedMaxDepth`：允许的最大栈深。
 - 参数 `finalDepth`：成功时写入末尾栈深。
 - 返回：合法且峰值不超过 allowedMaxDepth 返回 true。
-#### `BytecodeWalkFast`（类型）
+#### `BytecodeWalk`（类型）
 
 ```cpp
-class BytecodeWalkFast final {
+class BytecodeWalk final {
 ```
 
 按外部宽度表遍历字节码的工具。
 
-#### `BytecodeWalkFast::BytecodeWalkFast`（方法）
+#### `BytecodeWalk::BytecodeWalk`（方法）
 
 ```cpp
-BytecodeWalkFast()
+BytecodeWalk()
 ```
 
 静态类，禁止实例化。
 
-#### `BytecodeWalkFast::IsValidWidthTable`（方法）
+#### `BytecodeWalk::IsValidWidthTable`（方法）
 
 ```cpp
 static bool IsValidWidthTable(const UInt8* widths, SizeType count) noexcept
@@ -9998,7 +10061,7 @@ static bool IsValidWidthTable(const UInt8* widths, SizeType count) noexcept
 - 参数 `widths`：宽度表。
 - 参数 `count`：表长度。
 - 返回：全部有效返回 true；空指针或零长度返回 false。
-#### `BytecodeWalkFast::Next`（方法）
+#### `BytecodeWalk::Next`（方法）
 
 ```cpp
 static bool Next(const UInt8* code, SizeType length, const UInt8* widths, SizeType widthCount, SizeType& pc, SizeType& start, UInt8& opcode) noexcept
@@ -10014,7 +10077,7 @@ static bool Next(const UInt8* code, SizeType length, const UInt8* widths, SizeTy
 - 参数 `start`：成功时写入本条指令起始偏移。
 - 参数 `opcode`：成功时写入操作码。
 - 返回：指令完整且操作码有效返回 true；越界返回 false。
-#### `BytecodeWalkFast::Count`（方法）
+#### `BytecodeWalk::Count`（方法）
 
 ```cpp
 static SizeType Count(const UInt8* code, SizeType length, const UInt8* widths, SizeType widthCount) noexcept
@@ -10027,7 +10090,7 @@ static SizeType Count(const UInt8* code, SizeType length, const UInt8* widths, S
 - 参数 `widths`：宽度表。
 - 参数 `widthCount`：宽度表长度。
 - 返回：指令条数；尾部截断或非法操作码时返回已解析条数。
-#### `BytecodeWalkFast::IsAligned`（方法）
+#### `BytecodeWalk::IsAligned`（方法）
 
 ```cpp
 static bool IsAligned(const UInt8* code, SizeType length, const UInt8* widths, SizeType widthCount) noexcept
@@ -10040,7 +10103,7 @@ static bool IsAligned(const UInt8* code, SizeType length, const UInt8* widths, S
 - 参数 `widths`：宽度表。
 - 参数 `widthCount`：宽度表长度。
 - 返回：无截断且无非法操作码返回 true；空字节码返回 true。
-#### `BytecodeWalkFast::CountOpcode`（方法）
+#### `BytecodeWalk::CountOpcode`（方法）
 
 ```cpp
 static SizeType CountOpcode(const UInt8* code, SizeType length, const UInt8* widths, SizeType widthCount, UInt8 target) noexcept
@@ -10086,23 +10149,23 @@ UInt16 Column
 
 0 基列号。
 
-#### `DebugLineMapFast`（类型）
+#### `DebugLineMap`（类型）
 
 ```cpp
-class DebugLineMapFast final {
+class DebugLineMap final {
 ```
 
 PC/源码行映射表的二分查询工具。
 
-#### `DebugLineMapFast::DebugLineMapFast`（方法）
+#### `DebugLineMap::DebugLineMap`（方法）
 
 ```cpp
-DebugLineMapFast()
+DebugLineMap()
 ```
 
 静态类，禁止实例化。
 
-#### `DebugLineMapFast::IsSorted`（方法）
+#### `DebugLineMap::IsSorted`（方法）
 
 ```cpp
 static bool IsSorted(const DebugLineEntry* entries, SizeType count) noexcept
@@ -10113,7 +10176,7 @@ static bool IsSorted(const DebugLineEntry* entries, SizeType count) noexcept
 - 参数 `entries`：映射数组。
 - 参数 `count`：条目数。
 - 返回：升序或空表返回 true。
-#### `DebugLineMapFast::Lookup`（方法）
+#### `DebugLineMap::Lookup`（方法）
 
 ```cpp
 static bool Lookup(const DebugLineEntry* entries, SizeType count, UInt32 pc, DebugLineEntry& entry) noexcept
@@ -10126,7 +10189,7 @@ static bool Lookup(const DebugLineEntry* entries, SizeType count, UInt32 pc, Deb
 - 参数 `pc`：字节码程序计数器。
 - 参数 `entry`：成功时写入匹配记录。
 - 返回：存在前驱记录返回 true；空表或 pc 小于首条返回 false。
-#### `DebugLineMapFast::LineForPc`（方法）
+#### `DebugLineMap::LineForPc`（方法）
 
 ```cpp
 static bool LineForPc(const DebugLineEntry* entries, SizeType count, UInt32 pc, UInt32& line, UInt16& column) noexcept
@@ -10140,7 +10203,7 @@ static bool LineForPc(const DebugLineEntry* entries, SizeType count, UInt32 pc, 
 - 参数 `line`：成功时写入 1 基行号。
 - 参数 `column`：成功时写入 0 基列号。
 - 返回：存在前驱记录返回 true。
-#### `DebugLineMapFast::SpanForLine`（方法）
+#### `DebugLineMap::SpanForLine`（方法）
 
 ```cpp
 static bool SpanForLine(const DebugLineEntry* entries, SizeType count, UInt32 line, UInt32& beginPc, UInt32& endPc) noexcept
@@ -10154,23 +10217,23 @@ static bool SpanForLine(const DebugLineEntry* entries, SizeType count, UInt32 li
 - 参数 `beginPc`：成功时写入最小 PC。
 - 参数 `endPc`：成功时写入下一条映射 PC 或最后一条 PC+1。
 - 返回：该行存在映射记录返回 true。
-#### `InstructionOffsetFast`（类型）
+#### `InstructionOffset`（类型）
 
 ```cpp
-class InstructionOffsetFast final {
+class InstructionOffset final {
 ```
 
 字节码指令起点偏移表构建与查询工具。
 
-#### `InstructionOffsetFast::InstructionOffsetFast`（方法）
+#### `InstructionOffset::InstructionOffset`（方法）
 
 ```cpp
-InstructionOffsetFast()
+InstructionOffset()
 ```
 
 静态类，禁止实例化。
 
-#### `InstructionOffsetFast::Build`（方法）
+#### `InstructionOffset::Build`（方法）
 
 ```cpp
 static SizeType Build(const UInt8* code, SizeType length, const UInt8* widths, SizeType widthCount, UInt32* offsets, SizeType capacity) noexcept
@@ -10185,7 +10248,7 @@ static SizeType Build(const UInt8* code, SizeType length, const UInt8* widths, S
 - 参数 `offsets`：输出起点数组，最多写 capacity 项。
 - 参数 `capacity`：输出数组容量。
 - 返回：总指令数；字节码非法或截断返回 0。
-#### `InstructionOffsetFast::IndexOfPc`（方法）
+#### `InstructionOffset::IndexOfPc`（方法）
 
 ```cpp
 static SizeType IndexOfPc(const UInt32* offsets, SizeType count, UInt32 pc) noexcept
@@ -10197,7 +10260,7 @@ static SizeType IndexOfPc(const UInt32* offsets, SizeType count, UInt32 pc) noex
 - 参数 `count`：指令条数。
 - 参数 `pc`：目标字节偏移。
 - 返回：找到返回下标；未找到返回 count。
-#### `InstructionOffsetFast::PcAt`（方法）
+#### `InstructionOffset::PcAt`（方法）
 
 ```cpp
 static bool PcAt(const UInt32* offsets, SizeType count, SizeType index, UInt32& pc) noexcept
@@ -10210,7 +10273,7 @@ static bool PcAt(const UInt32* offsets, SizeType count, SizeType index, UInt32& 
 - 参数 `index`：指令下标。
 - 参数 `pc`：成功时写入起始偏移。
 - 返回：下标合法返回 true。
-#### `InstructionOffsetFast::NearestBefore`（方法）
+#### `InstructionOffset::NearestBefore`（方法）
 
 ```cpp
 static bool NearestBefore(const UInt32* offsets, SizeType count, UInt32 pc, UInt32& pcOut, SizeType& index) noexcept
@@ -10248,23 +10311,23 @@ SizeType Target
 
 目标字节码偏移。
 
-#### `JumpPatchFast`（类型）
+#### `JumpPatchOps`（类型）
 
 ```cpp
-class JumpPatchFast final {
+class JumpPatchOps final {
 ```
 
 跳转回填记录与写入工具。
 
-#### `JumpPatchFast::JumpPatchFast`（方法）
+#### `JumpPatchOps::JumpPatchOps`（方法）
 
 ```cpp
-JumpPatchFast()
+JumpPatchOps()
 ```
 
 静态类，禁止实例化。
 
-#### `JumpPatchFast::Record`（方法）
+#### `JumpPatchOps::Record`（方法）
 
 ```cpp
 static bool Record(JumpPatch* patches, SizeType& count, SizeType capacity, SizeType site, SizeType target) noexcept
@@ -10278,7 +10341,7 @@ static bool Record(JumpPatch* patches, SizeType& count, SizeType capacity, SizeT
 - 参数 `site`：操作数字节偏移。
 - 参数 `target`：目标字节码偏移。
 - 返回：成功记录返回 true；满、空指针或重复站点返回 false。
-#### `JumpPatchFast::Resolve`（方法）
+#### `JumpPatchOps::Resolve`（方法）
 
 ```cpp
 static bool Resolve(const JumpPatch* patches, SizeType count, SizeType site, SizeType& target) noexcept
@@ -10291,7 +10354,7 @@ static bool Resolve(const JumpPatch* patches, SizeType count, SizeType site, Siz
 - 参数 `site`：操作数字节偏移。
 - 参数 `target`：成功时写入目标偏移。
 - 返回：找到返回 true。
-#### `JumpPatchFast::CountTargeting`（方法）
+#### `JumpPatchOps::CountTargeting`（方法）
 
 ```cpp
 static SizeType CountTargeting(const JumpPatch* patches, SizeType count, SizeType target) noexcept
@@ -10303,7 +10366,7 @@ static SizeType CountTargeting(const JumpPatch* patches, SizeType count, SizeTyp
 - 参数 `count`：补丁数量。
 - 参数 `target`：目标字节码偏移。
 - 返回：匹配数量；空指针返回 0。
-#### `JumpPatchFast::Validate`（方法）
+#### `JumpPatchOps::Validate`（方法）
 
 ```cpp
 static bool Validate(SizeType codeLength, const JumpPatch* patches, SizeType count) noexcept
@@ -10315,7 +10378,7 @@ static bool Validate(SizeType codeLength, const JumpPatch* patches, SizeType cou
 - 参数 `patches`：补丁数组。
 - 参数 `count`：补丁数量。
 - 返回：全部合法返回 true；越界或空指针返回 false。
-#### `JumpPatchFast::Apply`（方法）
+#### `JumpPatchOps::Apply`（方法）
 
 ```cpp
 static bool Apply(UInt8* code, SizeType codeLength, const JumpPatch* patches, SizeType count) noexcept
@@ -10328,23 +10391,23 @@ static bool Apply(UInt8* code, SizeType codeLength, const JumpPatch* patches, Si
 - 参数 `patches`：补丁数组。
 - 参数 `count`：补丁数量。
 - 返回：全部合法并写入返回 true；失败时不修改字节码。
-#### `ReadyQueueFast`（类型）
+#### `ReadyQueue`（类型）
 
 ```cpp
-class ReadyQueueFast final {
+class ReadyQueue final {
 ```
 
 绑定外部数组的定长 FIFO 就绪 ID 队列。
 
-#### `ReadyQueueFast::ReadyQueueFast`（方法）
+#### `ReadyQueue::ReadyQueue`（方法）
 
 ```cpp
-ReadyQueueFast() noexcept
+ReadyQueue() noexcept
 ```
 
 构造未绑定的空队列。
 
-#### `ReadyQueueFast::Bind`（方法）
+#### `ReadyQueue::Bind`（方法）
 
 ```cpp
 bool Bind(UInt32* storage, SizeType capacity) noexcept
@@ -10355,7 +10418,7 @@ bool Bind(UInt32* storage, SizeType capacity) noexcept
 - 参数 `storage`：UInt32 数组。
 - 参数 `capacity`：容量，必须大于 0。
 - 返回：参数合法返回 true。
-#### `ReadyQueueFast::Clear`（方法）
+#### `ReadyQueue::Clear`（方法）
 
 ```cpp
 void Clear() noexcept
@@ -10363,7 +10426,7 @@ void Clear() noexcept
 
 清空队列（不改动底层数组）。
 
-#### `ReadyQueueFast::Count`（方法）
+#### `ReadyQueue::Count`（方法）
 
 ```cpp
 SizeType Count() const noexcept
@@ -10372,7 +10435,7 @@ SizeType Count() const noexcept
 当前元素数。
 
 - 返回：队列长度。
-#### `ReadyQueueFast::Capacity`（方法）
+#### `ReadyQueue::Capacity`（方法）
 
 ```cpp
 SizeType Capacity() const noexcept
@@ -10381,7 +10444,7 @@ SizeType Capacity() const noexcept
 队列容量。
 
 - 返回：绑定容量；未绑定为 0。
-#### `ReadyQueueFast::IsEmpty`（方法）
+#### `ReadyQueue::IsEmpty`（方法）
 
 ```cpp
 bool IsEmpty() const noexcept
@@ -10390,7 +10453,7 @@ bool IsEmpty() const noexcept
 队列是否为空。
 
 - 返回：长度为 0 返回 true。
-#### `ReadyQueueFast::IsFull`（方法）
+#### `ReadyQueue::IsFull`（方法）
 
 ```cpp
 bool IsFull() const noexcept
@@ -10399,7 +10462,7 @@ bool IsFull() const noexcept
 队列是否已满。
 
 - 返回：长度等于容量返回 true。
-#### `ReadyQueueFast::Push`（方法）
+#### `ReadyQueue::Push`（方法）
 
 ```cpp
 bool Push(UInt32 id) noexcept
@@ -10409,7 +10472,7 @@ bool Push(UInt32 id) noexcept
 
 - 参数 `id`：任务 ID。
 - 返回：未满返回 true；未绑定或已满返回 false。
-#### `ReadyQueueFast::Pop`（方法）
+#### `ReadyQueue::Pop`（方法）
 
 ```cpp
 bool Pop(UInt32& id) noexcept
@@ -10419,7 +10482,7 @@ bool Pop(UInt32& id) noexcept
 
 - 参数 `id`：成功时写入任务 ID。
 - 返回：非空返回 true；空队列返回 false 且不改输出。
-#### `ReadyQueueFast::Peek`（方法）
+#### `ReadyQueue::Peek`（方法）
 
 ```cpp
 bool Peek(UInt32& id) const noexcept
@@ -10429,7 +10492,7 @@ bool Peek(UInt32& id) const noexcept
 
 - 参数 `id`：成功时写入任务 ID。
 - 返回：非空返回 true。
-#### `ReadyQueueFast::Contains`（方法）
+#### `ReadyQueue::Contains`（方法）
 
 ```cpp
 bool Contains(UInt32 id) const noexcept
@@ -10439,7 +10502,7 @@ bool Contains(UInt32 id) const noexcept
 
 - 参数 `id`：目标 ID。
 - 返回：存在返回 true。
-#### `ReadyQueueFast::Remove`（方法）
+#### `ReadyQueue::Remove`（方法）
 
 ```cpp
 bool Remove(UInt32 id) noexcept
@@ -10449,23 +10512,23 @@ bool Remove(UInt32 id) noexcept
 
 - 参数 `id`：目标 ID。
 - 返回：找到并移除返回 true；未找到返回 false。
-#### `RegisterSlotFast`（类型）
+#### `RegisterSlot`（类型）
 
 ```cpp
-class RegisterSlotFast final {
+class RegisterSlot final {
 ```
 
 绑定外部寄存器数组与脏位图的寄存器文件。
 
-#### `RegisterSlotFast::RegisterSlotFast`（方法）
+#### `RegisterSlot::RegisterSlot`（方法）
 
 ```cpp
-RegisterSlotFast() noexcept
+RegisterSlot() noexcept
 ```
 
 构造未绑定的寄存器文件。
 
-#### `RegisterSlotFast::Bind`（方法）
+#### `RegisterSlot::Bind`（方法）
 
 ```cpp
 bool Bind(UInt64* values, UInt32* dirtyWords, SizeType slotCount) noexcept
@@ -10477,7 +10540,7 @@ bool Bind(UInt64* values, UInt32* dirtyWords, SizeType slotCount) noexcept
 - 参数 `dirtyWords`：脏位图数组，长度至少为 (slotCount+31)/32。
 - 参数 `slotCount`：寄存器个数。
 - 返回：参数合法返回 true。
-#### `RegisterSlotFast::Set`（方法）
+#### `RegisterSlot::Set`（方法）
 
 ```cpp
 bool Set(SizeType slot, UInt64 value) noexcept
@@ -10488,7 +10551,7 @@ bool Set(SizeType slot, UInt64 value) noexcept
 - 参数 `slot`：寄存器下标。
 - 参数 `value`：写入值。
 - 返回：下标合法返回 true。
-#### `RegisterSlotFast::Get`（方法）
+#### `RegisterSlot::Get`（方法）
 
 ```cpp
 bool Get(SizeType slot, UInt64& value) const noexcept
@@ -10499,7 +10562,7 @@ bool Get(SizeType slot, UInt64& value) const noexcept
 - 参数 `slot`：寄存器下标。
 - 参数 `value`：成功时写入寄存器值。
 - 返回：下标合法返回 true。
-#### `RegisterSlotFast::IsDirty`（方法）
+#### `RegisterSlot::IsDirty`（方法）
 
 ```cpp
 bool IsDirty(SizeType slot) const noexcept
@@ -10509,7 +10572,7 @@ bool IsDirty(SizeType slot) const noexcept
 
 - 参数 `slot`：寄存器下标。
 - 返回：脏返回 true；越界返回 false。
-#### `RegisterSlotFast::ClearDirty`（方法）
+#### `RegisterSlot::ClearDirty`（方法）
 
 ```cpp
 bool ClearDirty(SizeType slot) noexcept
@@ -10519,7 +10582,7 @@ bool ClearDirty(SizeType slot) noexcept
 
 - 参数 `slot`：寄存器下标。
 - 返回：下标合法返回 true。
-#### `RegisterSlotFast::FirstDirty`（方法）
+#### `RegisterSlot::FirstDirty`（方法）
 
 ```cpp
 bool FirstDirty(SizeType from, SizeType& slot) const noexcept
@@ -10530,7 +10593,7 @@ bool FirstDirty(SizeType from, SizeType& slot) const noexcept
 - 参数 `from`：起始下标，超过寄存器个数时按末尾处理。
 - 参数 `slot`：成功时写入脏寄存器下标。
 - 返回：找到返回 true；无脏寄存器返回 false。
-#### `RegisterSlotFast::CountDirty`（方法）
+#### `RegisterSlot::CountDirty`（方法）
 
 ```cpp
 SizeType CountDirty() const noexcept
@@ -10539,7 +10602,7 @@ SizeType CountDirty() const noexcept
 统计脏寄存器个数。
 
 - 返回：脏位为 1 的寄存器数量。
-#### `RegisterSlotFast::CommitAll`（方法）
+#### `RegisterSlot::CommitAll`（方法）
 
 ```cpp
 void CommitAll() noexcept
@@ -10547,7 +10610,7 @@ void CommitAll() noexcept
 
 清空所有脏位（模拟写回完成）。
 
-#### `RegisterSlotFast::Reset`（方法）
+#### `RegisterSlot::Reset`（方法）
 
 ```cpp
 void Reset() noexcept
@@ -10555,23 +10618,23 @@ void Reset() noexcept
 
 清零寄存器值与脏位。
 
-#### `ScriptOperandFast`（类型）
+#### `ScriptOperand`（类型）
 
 ```cpp
-class ScriptOperandFast final {
+class ScriptOperand final {
 ```
 
 带类型标签的紧凑操作数打包与流读写工具。
 
-#### `ScriptOperandFast::ScriptOperandFast`（方法）
+#### `ScriptOperand::ScriptOperand`（方法）
 
 ```cpp
-ScriptOperandFast()
+ScriptOperand()
 ```
 
 静态类，禁止实例化。
 
-#### `ScriptOperandFast::Pack`（方法）
+#### `ScriptOperand::Pack`（方法）
 
 ```cpp
 static UInt64 Pack(UInt8 tag, UInt64 payload) noexcept
@@ -10582,7 +10645,7 @@ static UInt64 Pack(UInt8 tag, UInt64 payload) noexcept
 - 参数 `tag`：操作类型标签。
 - 参数 `payload`：负载，仅低 56 位有效。
 - 返回：打包结果。
-#### `ScriptOperandFast::Tag`（方法）
+#### `ScriptOperand::Tag`（方法）
 
 ```cpp
 static UInt8 Tag(UInt64 operand) noexcept
@@ -10592,7 +10655,7 @@ static UInt8 Tag(UInt64 operand) noexcept
 
 - 参数 `operand`：打包值。
 - 返回：高 8 位标签。
-#### `ScriptOperandFast::Payload`（方法）
+#### `ScriptOperand::Payload`（方法）
 
 ```cpp
 static UInt64 Payload(UInt64 operand) noexcept
@@ -10602,7 +10665,7 @@ static UInt64 Payload(UInt64 operand) noexcept
 
 - 参数 `operand`：打包值。
 - 返回：低 56 位负载。
-#### `ScriptOperandFast::PackRegisters`（方法）
+#### `ScriptOperand::PackRegisters`（方法）
 
 ```cpp
 static UInt64 PackRegisters(UInt16 first, UInt16 second, UInt16 third) noexcept
@@ -10614,7 +10677,7 @@ static UInt64 PackRegisters(UInt16 first, UInt16 second, UInt16 third) noexcept
 - 参数 `second`：第二操作数寄存器。
 - 参数 `third`：目标寄存器。
 - 返回：每 16 位一槽的打包值。
-#### `ScriptOperandFast::RegisterAt`（方法）
+#### `ScriptOperand::RegisterAt`（方法）
 
 ```cpp
 static UInt16 RegisterAt(UInt64 packed, SizeType index) noexcept
@@ -10625,7 +10688,7 @@ static UInt16 RegisterAt(UInt64 packed, SizeType index) noexcept
 - 参数 `packed`：打包值。
 - 参数 `index`：槽序号 0..2。
 - 返回：对应 16 位寄存器号；越界返回 0。
-#### `ScriptOperandFast::Write`（方法）
+#### `ScriptOperand::Write`（方法）
 
 ```cpp
 static SizeType Write(UInt8* buffer, SizeType capacity, UInt8 tag, UInt64 payload) noexcept
@@ -10638,7 +10701,7 @@ static SizeType Write(UInt8* buffer, SizeType capacity, UInt8 tag, UInt64 payloa
 - 参数 `tag`：标签字节。
 - 参数 `payload`：负载值。
 - 返回：写入字节数（2..9）；空指针或容量不足返回 0 且不写缓冲。
-#### `ScriptOperandFast::Read`（方法）
+#### `ScriptOperand::Read`（方法）
 
 ```cpp
 static bool Read(const UInt8* buffer, SizeType length, SizeType& offset, UInt8& tag, UInt64& payload) noexcept
@@ -10652,23 +10715,23 @@ static bool Read(const UInt8* buffer, SizeType length, SizeType& offset, UInt8& 
 - 参数 `tag`：成功时写入标签。
 - 参数 `payload`：成功时写入负载。
 - 返回：读取成功返回 true；宽度非法或截断返回 false 且偏移不变。
-#### `StackFrameFast`（类型）
+#### `StackFrameOps`（类型）
 
 ```cpp
-class StackFrameFast final {
+class StackFrameOps final {
 ```
 
 绑定外部数组的定长调用栈帧集合。
 
-#### `StackFrameFast::StackFrameFast`（方法）
+#### `StackFrameOps::StackFrameOps`（方法）
 
 ```cpp
-StackFrameFast() noexcept
+StackFrameOps() noexcept
 ```
 
 构造未绑定的空栈。
 
-#### `StackFrameFast::Bind`（方法）
+#### `StackFrameOps::Bind`（方法）
 
 ```cpp
 bool Bind(UInt32* returnPcs, UInt32* baseSlots, SizeType capacity) noexcept
@@ -10680,7 +10743,7 @@ bool Bind(UInt32* returnPcs, UInt32* baseSlots, SizeType capacity) noexcept
 - 参数 `baseSlots`：局部变量基址数组。
 - 参数 `capacity`：帧容量，两个数组均须至少容纳该长度。
 - 返回：参数合法并清空栈返回 true。
-#### `StackFrameFast::Clear`（方法）
+#### `StackFrameOps::Clear`（方法）
 
 ```cpp
 void Clear() noexcept
@@ -10688,7 +10751,7 @@ void Clear() noexcept
 
 清空栈帧计数（不改动数组内容）。
 
-#### `StackFrameFast::Depth`（方法）
+#### `StackFrameOps::Depth`（方法）
 
 ```cpp
 SizeType Depth() const noexcept
@@ -10697,7 +10760,7 @@ SizeType Depth() const noexcept
 当前栈深。
 
 - 返回：活动帧数。
-#### `StackFrameFast::Capacity`（方法）
+#### `StackFrameOps::Capacity`（方法）
 
 ```cpp
 SizeType Capacity() const noexcept
@@ -10706,7 +10769,7 @@ SizeType Capacity() const noexcept
 栈容量。
 
 - 返回：绑定容量；未绑定为 0。
-#### `StackFrameFast::IsEmpty`（方法）
+#### `StackFrameOps::IsEmpty`（方法）
 
 ```cpp
 bool IsEmpty() const noexcept
@@ -10715,7 +10778,7 @@ bool IsEmpty() const noexcept
 栈是否为空。
 
 - 返回：深度为 0 返回 true。
-#### `StackFrameFast::Push`（方法）
+#### `StackFrameOps::Push`（方法）
 
 ```cpp
 bool Push(UInt32 returnPc, UInt32 baseSlot) noexcept
@@ -10726,7 +10789,7 @@ bool Push(UInt32 returnPc, UInt32 baseSlot) noexcept
 - 参数 `returnPc`：返回程序计数器。
 - 参数 `baseSlot`：局部变量基址。
 - 返回：未绑定或已满返回 false；成功返回 true。
-#### `StackFrameFast::Pop`（方法）
+#### `StackFrameOps::Pop`（方法）
 
 ```cpp
 bool Pop(UInt32& returnPc, UInt32& baseSlot) noexcept
@@ -10737,7 +10800,7 @@ bool Pop(UInt32& returnPc, UInt32& baseSlot) noexcept
 - 参数 `returnPc`：成功时写入返回程序计数器。
 - 参数 `baseSlot`：成功时写入局部变量基址。
 - 返回：栈非空返回 true；空栈返回 false 且输出不变。
-#### `StackFrameFast::Peek`（方法）
+#### `StackFrameOps::Peek`（方法）
 
 ```cpp
 bool Peek(UInt32& returnPc, UInt32& baseSlot) const noexcept
@@ -10748,7 +10811,7 @@ bool Peek(UInt32& returnPc, UInt32& baseSlot) const noexcept
 - 参数 `returnPc`：成功时写入返回程序计数器。
 - 参数 `baseSlot`：成功时写入局部变量基址。
 - 返回：栈非空返回 true。
-#### `StackFrameFast::UnwindTo`（方法）
+#### `StackFrameOps::UnwindTo`（方法）
 
 ```cpp
 bool UnwindTo(SizeType targetDepth) noexcept
@@ -10758,23 +10821,23 @@ bool UnwindTo(SizeType targetDepth) noexcept
 
 - 参数 `targetDepth`：目标深度，大于当前深度时不改动。
 - 返回：目标深度不超过当前深度返回 true。
-#### `StringInternFast`（类型）
+#### `StringIntern`（类型）
 
 ```cpp
-class StringInternFast final {
+class StringIntern final {
 ```
 
 基于外部数组的字符串驻留工具。
 
-#### `StringInternFast::StringInternFast`（方法）
+#### `StringIntern::StringIntern`（方法）
 
 ```cpp
-StringInternFast()
+StringIntern()
 ```
 
 静态类，禁止实例化。
 
-#### `StringInternFast::Hash`（方法）
+#### `StringIntern::Hash`（方法）
 
 ```cpp
 static UInt32 Hash(StringView text) noexcept
@@ -10784,7 +10847,7 @@ static UInt32 Hash(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：哈希值；空视图返回偏移基数。
-#### `StringInternFast::Find`（方法）
+#### `StringIntern::Find`（方法）
 
 ```cpp
 static SizeType Find(const StringView* entries, const UInt32* hashes, SizeType count, StringView key, UInt32 hash) noexcept
@@ -10798,7 +10861,7 @@ static SizeType Find(const StringView* entries, const UInt32* hashes, SizeType c
 - 参数 `key`：查找文本。
 - 参数 `hash`：预先计算的 key 哈希（可用 Hash 获得）。
 - 返回：找到返回下标；未找到返回 count。
-#### `StringInternFast::Intern`（方法）
+#### `StringIntern::Intern`（方法）
 
 ```cpp
 static SizeType Intern(StringView* entries, UInt32* hashes, SizeType& count, SizeType capacity, StringView key)
@@ -10812,7 +10875,7 @@ static SizeType Intern(StringView* entries, UInt32* hashes, SizeType& count, Siz
 - 参数 `capacity`：数组容量。
 - 参数 `key`：待驻留文本。
 - 返回：驻留下标；表满或参数非法时返回当前 count 且不修改。
-#### `StringInternFast::RemoveAt`（方法）
+#### `StringIntern::RemoveAt`（方法）
 
 ```cpp
 static bool RemoveAt(StringView* entries, UInt32* hashes, SizeType& count, SizeType index) noexcept

@@ -352,9 +352,9 @@ namespace ASL::Memory
 
 }  // namespace ASL::Memory
 
-// ---- 合并自 Memory/ArenaFast.h ----
+// ---- 合并自 Memory/Arena.h ----
 // ============================================================================
-//  ASL/Memory/ArenaFast.h
+//  ASL/Memory/Arena.h
 //  外部存储绑定的线性竞技场分配器：对齐指针 bump + 快照回退 + 零释放
 //
 //  为什么需要它
@@ -373,11 +373,11 @@ namespace ASL::Memory
 namespace ASL::Memory
 {
     /// <summary>绑定外部缓冲的线性（bump）竞技场分配器。</summary>
-    class ArenaFast final
+    class Arena final
     {
     public:
         /// <summary>构造未绑定存储的分配器。</summary>
-        ArenaFast() noexcept = default;
+        Arena() noexcept = default;
 
         /// <summary>绑定外部缓冲并重置偏移。</summary>
         /// <param name="buffer">可写连续内存起始地址。</param>
@@ -468,9 +468,9 @@ namespace ASL::Memory
     };
 }  // namespace ASL::Memory
 
-// ---- 合并自 Memory/BlockPoolFast.h ----
+// ---- 合并自 Memory/BlockPool.h ----
 // ============================================================================
-//  ASL/Memory/BlockPoolFast.h
+//  ASL/Memory/BlockPool.h
 //  固定大小块池：外部存储 + 块内嵌空闲链表 + O(1) 获取/归还
 //
 //  为什么需要它
@@ -488,11 +488,11 @@ namespace ASL::Memory
 namespace ASL::Memory
 {
     /// <summary>固定块大小的零分配对象块池。</summary>
-    class BlockPoolFast final
+    class BlockPool final
     {
     public:
         /// <summary>构造未绑定的空块池。</summary>
-        BlockPoolFast() noexcept = default;
+        BlockPool() noexcept = default;
 
         /// <summary>绑定外部存储并初始化空闲链表。</summary>
         /// <param name="storage">外部字节数组。</param>
@@ -600,9 +600,9 @@ namespace ASL::Memory
     };
 }  // namespace ASL::Memory
 
-// ---- 合并自 Memory/FreeListFast.h ----
+// ---- 合并自 Memory/FreeList.h ----
 // ============================================================================
-//  ASL/Memory/FreeListFast.h
+//  ASL/Memory/FreeList.h
 //  定长块空闲链表：O(1) 分配/释放、越界校验与整池重置
 // ============================================================================
 
@@ -613,11 +613,11 @@ namespace ASL::Memory
 namespace ASL::Memory
 {
     /// <summary>定长块空闲链表分配器（状态保存于对象内，不动态分配）。</summary>
-    class FreeListFast final
+    class FreeList final
     {
     public:
         /// <summary>构造未初始化的分配器。</summary>
-        FreeListFast() noexcept = default;
+        FreeList() noexcept = default;
 
         /// <summary>初始化空闲链表并串联全部块。</summary>
         /// <param name="buffer">块缓冲区，容量至少 blockCount * blockSize。</param>

@@ -6425,21 +6425,21 @@
 <h4 id="sqlite枚举值"><code>Sqlite</code>（枚举值）</h4>
 <pre><code class="language-cpp">Sqlite = 15</code></pre>
 <p>SQLite 3 数据库。</p>
-<h4 id="filesignaturefast类型"><code>FileSignatureFast</code>（类型）</h4>
-<pre><code class="language-cpp">class FileSignatureFast final {</code></pre>
+<h4 id="filesignature类型"><code>FileSignature</code>（类型）</h4>
+<pre><code class="language-cpp">class FileSignature final {</code></pre>
 <p>文件魔数识别与元信息映射工具。</p>
-<h4 id="filesignaturefastfilesignaturefast方法"><code>FileSignatureFast::FileSignatureFast</code>（方法）</h4>
-<pre><code class="language-cpp">FileSignatureFast()</code></pre>
+<h4 id="filesignaturefilesignature方法"><code>FileSignature::FileSignature</code>（方法）</h4>
+<pre><code class="language-cpp">FileSignature()</code></pre>
 <p>静态类，禁止实例化。</p>
-<h4 id="filesignaturefastdetect方法"><code>FileSignatureFast::Detect</code>（方法）</h4>
+<h4 id="filesignaturedetect方法"><code>FileSignature::Detect</code>（方法）</h4>
 <pre><code class="language-cpp">static SignatureKind Detect(const UInt8* data, SizeType length) noexcept</code></pre>
 <p>根据文件头字节识别格式。</p>
 <ul><li>参数 <code>data</code>：文件起始字节。</li><li>参数 <code>length</code>：可用字节数。</li><li>返回：识别出的类型；无法识别或空指针返回 Unknown。</li></ul>
-<h4 id="filesignaturefastextension方法"><code>FileSignatureFast::Extension</code>（方法）</h4>
+<h4 id="filesignatureextension方法"><code>FileSignature::Extension</code>（方法）</h4>
 <pre><code class="language-cpp">static const char* Extension(SignatureKind kind) noexcept</code></pre>
 <p>返回类型对应的规范小写扩展名（不带点）。</p>
 <ul><li>参数 <code>kind</code>：文件类型。</li><li>返回：扩展名；Unknown 返回空串。</li></ul>
-<h4 id="filesignaturefastname方法"><code>FileSignatureFast::Name</code>（方法）</h4>
+<h4 id="filesignaturename方法"><code>FileSignature::Name</code>（方法）</h4>
 <pre><code class="language-cpp">static const char* Name(SignatureKind kind) noexcept</code></pre>
 <p>返回类型的展示名称。</p>
 <ul><li>参数 <code>kind</code>：文件类型。</li><li>返回：静态名称；Unknown 返回 "Unknown"。</li></ul>

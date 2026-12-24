@@ -36,9 +36,9 @@
 #include "Simple8b.h"
 #include "VarintG8iu.h"
 
-// ---- 合并自 Compression/Adler32Fast.h ----
+// ---- 合并自 Compression/Adler32Ops.h ----
 // ============================================================================
-//  ASL/Compression/Adler32Fast.h
+//  ASL/Compression/Adler32Ops.h
 //  Adler-32 展开快速路径：16 字节不展开延迟取模 + 流式组合
 //
 //  为什么需要它
@@ -55,11 +55,11 @@
 namespace ASL::Compression
 {
     /// <summary>Adler-32 校验和快速计算与组合。</summary>
-    class Adler32Fast final
+    class Adler32Ops final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        Adler32Fast() = delete;
+        Adler32Ops() = delete;
 
         /// <summary>计算 RFC 1950 Adler-32。</summary>
         /// <param name="data">字节数组（size 为 0 时可为空）。</param>
@@ -145,9 +145,9 @@ namespace ASL::Compression
     };
 }  // namespace ASL::Compression
 
-// ---- 合并自 Compression/BitPackingWidthFast.h ----
+// ---- 合并自 Compression/BitPackingWidth.h ----
 // ============================================================================
-//  ASL/Compression/BitPackingWidthFast.h
+//  ASL/Compression/BitPackingWidth.h
 //  定宽位打包快速路径：1..64 位任意宽度 LSB 优先连续打包与解包
 //
 //  为什么需要它
@@ -163,11 +163,11 @@ namespace ASL::Compression
 namespace ASL::Compression
 {
     /// <summary>定宽整数位打包与解包工具。</summary>
-    class BitPackingWidthFast final
+    class BitPackingWidth final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        BitPackingWidthFast() = delete;
+        BitPackingWidth() = delete;
 
         /// <summary>计算表示最大值所需的最少位数。</summary>
         /// <param name="maxValue">最大无符号值。</param>
@@ -312,145 +312,12 @@ namespace ASL::Compression
 
 namespace ASL::Compression
 {
-    /// <summary>LSB 优先的位写入器（写入到内部字节缓冲）。</summary>
-    class BitWriterFast final
-    {
-    public:
-        /// <summary>构造空写入器。</summary>
-        BitWriterFast() noexcept = default;
 
-        /// <summary>写入低位对齐的若干位（低 <paramref name="bits"/> 位有效）。</summary>
-        /// <param name="value">待写入值。</param>
-        /// <param name="bits">位宽，范围 1..32。</param>
-        /// <returns>成功返回 true；位宽非法返回 false 且状态不变。</returns>
-        [[nodiscard]] bool PutBits(UInt32 value, UInt32 bits)
-        {
-            if (bits == 0 || bits > 32) { return false; }
-            const UInt64 masked = static_cast<UInt64>(value) &
-                ((bits == 32) ? 0xFFFFFFFFull : ((1ull << bits) - 1ull));
-            buffer_ |= masked << pendingBits_;
-            pendingBits_ += bits;
-            while (pendingBits_ >= 8)
-            {
-                bytes_.PushBack(static_cast<char>(buffer_ & 0xFFu));
-                buffer_ >>= 8;
-                pendingBits_ -= 8;
-            }
-            return true;
-        }
-
-        /// <summary>填充 0 位直到当前字节边界。</summary>
-        void AlignToByte()
-        {
-            if (pendingBits_ != 0)
-            {
-                bytes_.PushBack(static_cast<char>(buffer_ & 0xFFu));
-                buffer_ = 0;
-                pendingBits_ = 0;
-            }
-        }
-
-        /// <summary>已写入的总位数（含尚未刷出的位）。</summary>
-        /// <returns>位数。</returns>
-        [[nodiscard]] SizeType BitCount() const noexcept
-        {
-            return bytes_.Length() * 8 + pendingBits_;
-        }
-
-        /// <summary>刷新尾部不足一字节的位并返回字节缓冲（消费内部缓冲）。</summary>
-        /// <returns>完整位流字节。</returns>
-        [[nodiscard]] String TakeBytes()
-        {
-            AlignToByte();
-            String result = std::move(bytes_);
-            bytes_ = String();
-            return result;
-        }
-
-        /// <summary>丢弃全部未完成位与字节，回到空状态。</summary>
-        void Reset() noexcept
-        {
-            bytes_.Clear();
-            buffer_ = 0;
-            pendingBits_ = 0;
-        }
-
-    private:
-        String bytes_;
-        UInt64 buffer_ = 0;
-        UInt32 pendingBits_ = 0;
-    };
-
-    /// <summary>LSB 优先的位读取器（从给定字节流按位读取）。</summary>
-    class BitReaderFast final
-    {
-    public:
-        /// <summary>构造读取器并绑定字节视图。</summary>
-        /// <param name="source">位流字节。</param>
-        explicit BitReaderFast(StringView source) noexcept
-            : source_(source)
-        {
-        }
-
-        /// <summary>读取若干位（LSB 优先组合）。</summary>
-        /// <param name="bits">位宽，范围 1..32。</param>
-        /// <param name="value">成功时写入低位对齐的值；失败保持不变。</param>
-        /// <returns>剩余位数足够返回 true；否则不推进位置返回 false。</returns>
-        [[nodiscard]] bool ReadBits(UInt32 bits, UInt32& value) noexcept
-        {
-            if (bits == 0 || bits > 32) { return false; }
-            if (BitsRemaining() < bits) { return false; }
-            UInt64 collected = 0;
-            UInt32 got = 0;
-            while (got < bits)
-            {
-                const SizeType byteIndex = bitPosition_ / 8;
-                const UInt32 bitOffset = static_cast<UInt32>(bitPosition_ % 8);
-                const UInt64 current = static_cast<unsigned char>(source_[byteIndex]);
-                UInt32 take = 8 - bitOffset;
-                if (take > bits - got) { take = bits - got; }
-                const UInt64 piece = (current >> bitOffset) & ((1ull << take) - 1ull);
-                collected |= piece << got;
-                bitPosition_ += take;
-                got += take;
-            }
-            value = static_cast<UInt32>(collected);
-            return true;
-        }
-
-        /// <summary>跳过到下一个字节边界。</summary>
-        void AlignToByte() noexcept
-        {
-            const SizeType remainder = bitPosition_ % 8;
-            if (remainder != 0)
-            {
-                const SizeType skip = 8 - remainder;
-                if (skip < BitsRemaining()) { bitPosition_ += skip; }
-                else { bitPosition_ = source_.Length() * 8; }
-            }
-        }
-
-        /// <summary>剩余可读位数。</summary>
-        /// <returns>总位数 - 当前位偏移。</returns>
-        [[nodiscard]] SizeType BitsRemaining() const noexcept
-        {
-            const SizeType total = source_.Length() * 8;
-            return bitPosition_ >= total ? 0 : total - bitPosition_;
-        }
-
-        /// <summary>当前位偏移（自流起点）。</summary>
-        /// <returns>已消费位数。</returns>
-        [[nodiscard]] SizeType BitPosition() const noexcept { return bitPosition_; }
-
-    private:
-        StringView source_;
-        SizeType bitPosition_ = 0;
-    };
 }  // namespace ASL::Compression
 
-// ---- 合并自 Compression/DeltaVarintFast.h ----
+// ---- 合并自 Compression/DeltaVarint.h ----
 // ============================================================================
-//  ASL/Compression/DeltaVarintFast.h
+//  ASL/Compression/DeltaVarint.h
 //  有符号整数序列增量 + ZigZag + varint 编解码：时间序列紧凑编码
 //
 //  为什么需要它
@@ -470,11 +337,11 @@ namespace ASL::Compression
 namespace ASL::Compression
 {
     /// <summary>有符号整数序列的增量 ZigZag varint 编码器。</summary>
-    class DeltaVarintFast final
+    class DeltaVarint final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        DeltaVarintFast() = delete;
+        DeltaVarint() = delete;
 
         /// <summary>把整数数组编码为增量 varint 字节串。</summary>
         /// <param name="values">有符号整数序列。</param>
@@ -493,8 +360,8 @@ namespace ASL::Compression
                     : static_cast<Int64>(static_cast<UInt64>(values[i]) -
                                          static_cast<UInt64>(previous));
                 previous = values[i];
-                const UInt64 zigzag = Serialization::VarintFast::ZigZagEncode(delta);
-                (void)Serialization::VarintFast::Append(zigzag, output);
+                const UInt64 zigzag = Serialization::Varint::ZigZagEncode(delta);
+                (void)Serialization::Varint::Append(zigzag, output);
             }
             return output;
         }
@@ -512,8 +379,8 @@ namespace ASL::Compression
                 : static_cast<Int64>(static_cast<UInt64>(value) -
                                      static_cast<UInt64>(previous));
             previous = value;
-            (void)Serialization::VarintFast::Append(
-                Serialization::VarintFast::ZigZagEncode(delta), output);
+            (void)Serialization::Varint::Append(
+                Serialization::Varint::ZigZagEncode(delta), output);
         }
 
         /// <summary>解码增量 varint 字节串。</summary>
@@ -532,12 +399,12 @@ namespace ASL::Compression
             {
                 UInt64 zigzag = 0;
                 const SizeType startOffset = offset;
-                if (!Serialization::VarintFast::TryDecode(input, offset, zigzag))
+                if (!Serialization::Varint::TryDecode(input, offset, zigzag))
                 {
                     return false;
                 }
                 if (offset <= startOffset) { return false; }
-                const Int64 delta = Serialization::VarintFast::ZigZagDecode(zigzag);
+                const Int64 delta = Serialization::Varint::ZigZagDecode(zigzag);
                 const Int64 value = first
                     ? delta
                     : static_cast<Int64>(static_cast<UInt64>(previous) +
@@ -552,9 +419,9 @@ namespace ASL::Compression
     };
 }  // namespace ASL::Compression
 
-// ---- 合并自 Compression/FrequencyNormalizeFast.h ----
+// ---- 合并自 Compression/FrequencyNormalize.h ----
 // ============================================================================
-//  ASL/Compression/FrequencyNormalizeFast.h
+//  ASL/Compression/FrequencyNormalize.h
 //  频率表归一化：保持零符号与最小频次 1，按占比/余数缩放到目标总和
 //
 //  为什么需要它
@@ -570,11 +437,11 @@ namespace ASL::Compression
 namespace ASL::Compression
 {
     /// <summary>符号频次表归一化与校验工具。</summary>
-    class FrequencyNormalizeFast final
+    class FrequencyNormalize final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        FrequencyNormalizeFast() = delete;
+        FrequencyNormalize() = delete;
 
         /// <summary>计算频次表总和。</summary>
         /// <param name="counts">频次数组。</param>
@@ -699,9 +566,9 @@ namespace ASL::Compression
     };
 }  // namespace ASL::Compression
 
-// ---- 合并自 Compression/GolombRiceFast.h ----
+// ---- 合并自 Compression/GolombRice.h ----
 // ============================================================================
-//  ASL/Compression/GolombRiceFast.h
+//  ASL/Compression/GolombRice.h
 //  Rice 编码快速路径：商一元码 + 余数定宽低位，复用 LSB 位流读写器
 //
 //  为什么需要它
@@ -719,101 +586,11 @@ namespace ASL::Compression
 
 namespace ASL::Compression
 {
-    /// <summary>无符号 Rice 编码器与解码器。</summary>
-    class GolombRiceFast final
-    {
-    public:
-        /// <summary>静态类，禁止实例化。</summary>
-        GolombRiceFast() = delete;
-
-        /// <summary>把无符号整数序列按参数 k 编码为字节串。</summary>
-        /// <param name="values">非负整数数组。</param>
-        /// <param name="count">元素个数。</param>
-        /// <param name="k">余数位宽，范围 0..31（越界截断到 [0,31]）。</param>
-        /// <returns>位打包后的字节串；空序列返回空串。</returns>
-        [[nodiscard]] static String Encode(const UInt32* values, SizeType count,
-                                            UInt32 k)
-        {
-            BitWriterFast writer;
-            if (values == nullptr || count == 0) { return String(); }
-            if (k > 31) { k = 31; }
-            const UInt32 mask = k == 0 ? 0u : ((1u << k) - 1u);
-            for (SizeType i = 0; i < count; ++i)
-            {
-                const UInt32 value = values[i];
-                UInt32 quotient = value >> k;
-                while (quotient >= 32)
-                {
-                    (void)writer.PutBits(0u, 32);
-                    quotient -= 32;
-                }
-                if (quotient > 0) { (void)writer.PutBits(0u, quotient); }
-                (void)writer.PutBits(1u, 1);
-                if (k > 0) { (void)writer.PutBits(value & mask, k); }
-            }
-            return writer.TakeBytes();
-        }
-
-        /// <summary>从位流解码指定个数的 Rice 编码值。</summary>
-        /// <param name="stream">Encode 产生的字节串。</param>
-        /// <param name="count">要解码的元素个数。</param>
-        /// <param name="k">编码时使用的余数位宽（截断到 [0,31]）。</param>
-        /// <param name="output">成功时覆盖写入结果；失败保持不变。</param>
-        /// <returns>完整解码 count 个值且无溢出返回 true；截断/溢出返回 false。</returns>
-        [[nodiscard]] static bool Decode(StringView stream, SizeType count,
-                                          UInt32 k,
-                                          Collections::List<UInt32>& output)
-        {
-            if (k > 31) { k = 31; }
-            Collections::List<UInt32> decoded;
-            BitReaderFast reader(stream);
-            for (SizeType i = 0; i < count; ++i)
-            {
-                UInt64 quotient = 0;
-                for (;;)
-                {
-                    UInt32 bit = 0;
-                    if (!reader.ReadBits(1, bit)) { return false; }
-                    if (bit == 1) { break; }
-                    ++quotient;
-                    if (quotient > 0xFFFFFFFFull) { return false; }
-                }
-                UInt32 remainder = 0;
-                if (k > 0)
-                {
-                    if (!reader.ReadBits(k, remainder)) { return false; }
-                }
-                if (quotient > static_cast<UInt64>(0xFFFFFFFFu >> k)) { return false; }
-                const UInt64 value = (quotient << k) | remainder;
-                if (value > 0xFFFFFFFFull) { return false; }
-                decoded.PushBack(static_cast<UInt32>(value));
-            }
-            output = std::move(decoded);
-            return true;
-        }
-
-        /// <summary>按均值估计一个启发式 Rice 参数 k（floor(log2(mean))）。</summary>
-        /// <param name="values">非负整数数组。</param>
-        /// <param name="count">元素个数。</param>
-        /// <returns>0..31 的参数；空或均值 &lt; 2 返回 0。</returns>
-        [[nodiscard]] static UInt32 EstimateK(const UInt32* values,
-                                                SizeType count) noexcept
-        {
-            if (values == nullptr || count == 0) { return 0; }
-            UInt64 sum = 0;
-            for (SizeType i = 0; i < count; ++i) { sum += values[i]; }
-            if (sum < static_cast<UInt64>(count) * 2ull) { return 0; }
-            const UInt64 mean = sum / count;
-            UInt32 k = 0;
-            while ((static_cast<UInt64>(1) << (k + 1)) <= mean && k < 31) { ++k; }
-            return k;
-        }
-    };
 }  // namespace ASL::Compression
 
-// ---- 合并自 Compression/HuffmanTableFast.h ----
+// ---- 合并自 Compression/HuffmanTable.h ----
 // ============================================================================
-//  ASL/Compression/HuffmanTableFast.h
+//  ASL/Compression/HuffmanTable.h
 //  规范 Huffman 码表构建：长度计数排序、Kraft 校验与位序反转
 //
 //  为什么需要它
@@ -828,11 +605,11 @@ namespace ASL::Compression
 namespace ASL::Compression
 {
     /// <summary>规范 Huffman 码表构建与位反转工具。</summary>
-    class HuffmanTableFast final
+    class HuffmanTable final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        HuffmanTableFast() = delete;
+        HuffmanTable() = delete;
 
         /// <summary>统计非零码长符号个数。</summary>
         /// <param name="lengths">码长数组。</param>
@@ -952,9 +729,9 @@ namespace ASL::Compression
     };
 }  // namespace ASL::Compression
 
-// ---- 合并自 Compression/LzfFast.h ----
+// ---- 合并自 Compression/Lzf.h ----
 // ============================================================================
-//  ASL/Compression/LzfFast.h
+//  ASL/Compression/Lzf.h
 //  LZF 解压快速路径：批量字面量复制 + 预分配输出 + 零分配写入
 //
 //  为什么需要它
@@ -981,164 +758,12 @@ namespace ASL::Compression
 
 namespace ASL::Compression
 {
-    /// <summary>LZF 解压状态。</summary>
-    enum class LzfDecodeStatus : UInt8
-    {
-        /// <summary>成功。</summary>
-        Ok = 0,
-        /// <summary>数据损坏（截断/距离越界）。</summary>
-        Malformed = 1,
-        /// <summary>输出缓冲区不足（仅 DecompressInto 会返回）。</summary>
-        Capacity = 2
-    };
 
-    /// <summary>LZF 解压快速路径。</summary>
-    class LzfFast final
-    {
-    public:
-        /// <summary>静态类，禁止实例化。</summary>
-        LzfFast() = delete;
-
-        /// <summary>解压到字节列表。</summary>
-        /// <param name="data">压缩数据（长度非零时不可为空）。</param>
-        /// <param name="length">压缩数据字节数。</param>
-        /// <param name="expectedLength">期望解压长度；0 表示不校验。</param>
-        /// <param name="output">输出（成功时写入，失败时清空）。</param>
-        /// <returns>成功返回 true。</returns>
-        static bool Decompress(const void* data, SizeType length, SizeType expectedLength,
-                               Collections::List<Byte>& output)
-        {
-            output.Clear();
-            if (data == nullptr && length != 0) { return false; }
-            if (length == 0)
-            {
-                return expectedLength == 0;
-            }
-            const Byte* source = static_cast<const Byte*>(data);
-            if (expectedLength != 0)
-            {
-                Collections::List<Byte> buffer;
-                buffer.Resize(expectedLength);
-                SizeType written = 0;
-                const LzfDecodeStatus status =
-                    Decode(source, length, buffer.Data(), expectedLength, written);
-                if (status != LzfDecodeStatus::Ok || written != expectedLength)
-                {
-                    return false;
-                }
-                output = std::move(buffer);
-                return true;
-            }
-            // 长度未知：按容量倍增重试，避免逐字节增长
-            SizeType capacity = length * 2 + 64;
-            for (int attempt = 0; attempt < 24; ++attempt)
-            {
-                Collections::List<Byte> buffer;
-                buffer.Resize(capacity);
-                SizeType written = 0;
-                const LzfDecodeStatus status =
-                    Decode(source, length, buffer.Data(), capacity, written);
-                if (status == LzfDecodeStatus::Ok)
-                {
-                    buffer.Resize(written);
-                    output = std::move(buffer);
-                    return true;
-                }
-                if (status == LzfDecodeStatus::Malformed) { return false; }
-                capacity *= 2;
-            }
-            return false;
-        }
-
-        /// <summary>解压到调用方缓冲区（零临时分配）。</summary>
-        /// <param name="data">压缩数据。</param>
-        /// <param name="length">压缩数据字节数。</param>
-        /// <param name="destination">目标缓冲区。</param>
-        /// <param name="capacity">目标容量。</param>
-        /// <param name="written">输出：实际写入字节数。</param>
-        /// <returns>状态码。</returns>
-        static LzfDecodeStatus DecompressInto(const void* data, SizeType length,
-                                              Byte* destination, SizeType capacity,
-                                              SizeType& written)
-        {
-            written = 0;
-            if (data == nullptr && length != 0) { return LzfDecodeStatus::Malformed; }
-            if (destination == nullptr && capacity != 0)
-            {
-                return LzfDecodeStatus::Malformed;
-            }
-            if (length == 0) { return LzfDecodeStatus::Ok; }
-            return Decode(static_cast<const Byte*>(data), length, destination, capacity,
-                          written);
-        }
-
-    private:
-        /// <summary>核心解码循环。</summary>
-        /// <param name="source">压缩数据。</param>
-        /// <param name="length">压缩数据字节数。</param>
-        /// <param name="destination">目标缓冲区。</param>
-        /// <param name="capacity">目标容量。</param>
-        /// <param name="written">输出：写入字节数。</param>
-        /// <returns>状态码。</returns>
-        static LzfDecodeStatus Decode(const Byte* source, SizeType length, Byte* destination,
-                                      SizeType capacity, SizeType& written)
-        {
-            written = 0;
-            SizeType input = 0;
-            SizeType produced = 0;
-            while (input < length)
-            {
-                const UInt32 control = source[input];
-                ++input;
-                if (control < 32)
-                {
-                    const SizeType count = control + 1;
-                    if (input + count > length) { return LzfDecodeStatus::Malformed; }
-                    if (produced + count > capacity)
-                    {
-                        return LzfDecodeStatus::Capacity;
-                    }
-                    std::memcpy(destination + produced, source + input, count);
-                    produced += count;
-                    input += count;
-                    continue;
-                }
-                SizeType copyLength = control >> 5;
-                if (copyLength == 7)
-                {
-                    if (input >= length) { return LzfDecodeStatus::Malformed; }
-                    copyLength += source[input];
-                    ++input;
-                }
-                if (input >= length) { return LzfDecodeStatus::Malformed; }
-                const SizeType distance = ((control & 0x1Fu) << 8) + source[input] + 1;
-                ++input;
-                const SizeType total = copyLength + 2;
-                if (distance > produced) { return LzfDecodeStatus::Malformed; }
-                if (produced + total > capacity) { return LzfDecodeStatus::Capacity; }
-                const Byte* reference = destination + produced - distance;
-                if (distance >= total)
-                {
-                    std::memcpy(destination + produced, reference, total);
-                    produced += total;
-                    continue;
-                }
-                // 重叠复制：逐字节向后展开
-                for (SizeType index = 0; index < total; ++index)
-                {
-                    destination[produced + index] = reference[index];
-                }
-                produced += total;
-            }
-            written = produced;
-            return LzfDecodeStatus::Ok;
-        }
-    };
 }  // namespace ASL::Compression
 
-// ---- 合并自 Compression/LzssFast.h ----
+// ---- 合并自 Compression/Lzss.h ----
 // ============================================================================
-//  ASL/Compression/LzssFast.h
+//  ASL/Compression/Lzss.h
 //  LZSS 滑动窗口压缩：4 KB 窗口 + 3 字节哈希链 + 字节对齐令牌流
 //
 //  为什么需要它
@@ -1155,157 +780,11 @@ namespace ASL::Compression
 
 namespace ASL::Compression
 {
-    /// <summary>字节对齐令牌的 LZSS 压缩/解压器。</summary>
-    class LzssFast final
-    {
-    public:
-        /// <summary>静态类，禁止实例化。</summary>
-        LzssFast() = delete;
-
-        /// <summary>滑动窗口最大回溯距离。</summary>
-        static constexpr SizeType WindowSize = 4096;
-        /// <summary>最短匹配长度。</summary>
-        static constexpr SizeType MinMatch = 3;
-        /// <summary>最长匹配长度。</summary>
-        static constexpr SizeType MaxMatch = 18;
-
-        /// <summary>压缩字节串；空输入返回空串。</summary>
-        /// <param name="input">原始字节。</param>
-        /// <returns>压缩令牌流。</returns>
-        [[nodiscard]] static String Compress(StringView input)
-        {
-            String output;
-            const SizeType length = input.Length();
-            if (length == 0) { return output; }
-            output.Reserve(length + length / 128 + 4);
-            Collections::List<Int32> head;
-            head.Resize(4096);
-            for (SizeType i = 0; i < 4096; ++i) { head[i] = -1; }
-            SizeType literalStart = 0;
-            SizeType pos = 0;
-            while (pos < length)
-            {
-                SizeType bestLength = 0;
-                SizeType bestOffset = 0;
-                if (pos + MinMatch <= length)
-                {
-                    const UInt32 hash = Hash3(input, pos);
-                    const Int32 candidate = head[static_cast<SizeType>(hash)];
-                    head[static_cast<SizeType>(hash)] = static_cast<Int32>(pos);
-                    if (candidate >= 0 &&
-                        pos - static_cast<SizeType>(candidate) <= WindowSize)
-                    {
-                        const SizeType start = static_cast<SizeType>(candidate);
-                        SizeType matched = 0;
-                        while (matched < MaxMatch && pos + matched < length &&
-                               input[start + matched] == input[pos + matched])
-                        {
-                            ++matched;
-                        }
-                        if (matched >= MinMatch)
-                        {
-                            bestLength = matched;
-                            bestOffset = pos - start;
-                        }
-                    }
-                }
-                if (bestLength >= MinMatch)
-                {
-                    FlushLiterals(input, literalStart, pos - literalStart, output);
-                    output.PushBack(static_cast<char>(128 + (bestLength - MinMatch)));
-                    output.PushBack(static_cast<char>(bestOffset & 0xFFu));
-                    output.PushBack(static_cast<char>((bestOffset >> 8) & 0xFFu));
-                    for (SizeType k = 1; k < bestLength && pos + k + MinMatch <= length; ++k)
-                    {
-                        const UInt32 hash = Hash3(input, pos + k);
-                        head[static_cast<SizeType>(hash)] = static_cast<Int32>(pos + k);
-                    }
-                    pos += bestLength;
-                    literalStart = pos;
-                }
-                else
-                {
-                    ++pos;
-                }
-            }
-            FlushLiterals(input, literalStart, length - literalStart, output);
-            return output;
-        }
-
-        /// <summary>解压令牌流到目标字符串（失败时保持目标不变）。</summary>
-        /// <param name="input">压缩令牌流。</param>
-        /// <param name="output">追加目标；损坏输入返回 false 且不追加任何字节。</param>
-        /// <returns>解压成功返回 true；截断、非法长度或偏移越界返回 false。</returns>
-        static bool DecompressInto(StringView input, String& output)
-        {
-            String decoded;
-            SizeType pos = 0;
-            const SizeType inputLength = input.Length();
-            while (pos < inputLength)
-            {
-                const unsigned char control = static_cast<unsigned char>(input[pos++]);
-                if (control < 128)
-                {
-                    const SizeType count = static_cast<SizeType>(control) + 1;
-                    if (pos + count > input.Length()) { return false; }
-                    decoded.Append(input.SubView(pos, count));
-                    pos += count;
-                }
-                else
-                {
-                    const SizeType count = static_cast<SizeType>(control - 128) + MinMatch;
-                    if (pos + 2 > input.Length()) { return false; }
-                    const SizeType offset = static_cast<SizeType>(
-                        static_cast<unsigned char>(input[pos])) |
-                        (static_cast<SizeType>(static_cast<unsigned char>(input[pos + 1])) << 8);
-                    pos += 2;
-                    if (offset == 0 || offset > decoded.Length()) { return false; }
-                    for (SizeType k = 0; k < count; ++k)
-                    {
-                        decoded.PushBack(decoded[decoded.Length() - offset]);
-                    }
-                }
-            }
-            output.Append(StringView(decoded));
-            return true;
-        }
-
-        /// <summary>解压为独立字符串；失败返回空串。</summary>
-        /// <param name="input">压缩令牌流。</param>
-        /// <returns>解压结果。</returns>
-        [[nodiscard]] static String Decompress(StringView input)
-        {
-            String output;
-            return DecompressInto(input, output) ? output : String();
-        }
-
-    private:
-        static UInt32 Hash3(StringView data, SizeType pos) noexcept
-        {
-            const UInt32 a = static_cast<unsigned char>(data[pos]);
-            const UInt32 b = static_cast<unsigned char>(data[pos + 1]);
-            const UInt32 c = static_cast<unsigned char>(data[pos + 2]);
-            return ((a * 31u + b) * 31u + c) & 4095u;
-        }
-
-        static void FlushLiterals(StringView input, SizeType start, SizeType count,
-                                   String& output)
-        {
-            while (count > 0)
-            {
-                const SizeType chunk = count > 128 ? 128 : count;
-                output.PushBack(static_cast<char>(chunk - 1));
-                output.Append(input.SubView(start, chunk));
-                start += chunk;
-                count -= chunk;
-            }
-        }
-    };
 }  // namespace ASL::Compression
 
-// ---- 合并自 Compression/MtfFast.h ----
+// ---- 合并自 Compression/Mtf.h ----
 // ============================================================================
-//  ASL/Compression/MtfFast.h
+//  ASL/Compression/Mtf.h
 //  字节 Move-To-Front 变换：位置表 O(1) 编码 + 顺序表解码
 //
 //  为什么需要它
@@ -1322,11 +801,11 @@ namespace ASL::Compression
 namespace ASL::Compression
 {
     /// <summary>字节 Move-To-Front 编解码器。</summary>
-    class MtfFast final
+    class Mtf final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        MtfFast() = delete;
+        Mtf() = delete;
 
         /// <summary>执行 Move-To-Front 变换。</summary>
         /// <param name="input">原始字节流。</param>
@@ -1390,9 +869,9 @@ namespace ASL::Compression
     };
 }  // namespace ASL::Compression
 
-// ---- 合并自 Compression/PackBitsFast.h ----
+// ---- 合并自 Compression/PackBitsOps.h ----
 // ============================================================================
-//  ASL/Compression/PackBitsFast.h
+//  ASL/Compression/PackBitsOps.h
 //  PackBits RLE 快速编解码：安全区段批量拷贝 + 单次容量预留
 //
 //  为什么需要它
@@ -1409,11 +888,11 @@ namespace ASL::Compression
 namespace ASL::Compression
 {
     /// <summary>Apple PackBits 行程编码快速路径。</summary>
-    class PackBitsFast final
+    class PackBitsOps final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        PackBitsFast() = delete;
+        PackBitsOps() = delete;
 
         /// <summary>估算编码后最大字节数（不含安全余量之外的额外头）。</summary>
         /// <param name="inputLength">原始字节数。</param>
@@ -1567,9 +1046,9 @@ namespace ASL::Compression
     };
 }  // namespace ASL::Compression
 
-// ---- 合并自 Compression/RunLengthFast.h ----
+// ---- 合并自 Compression/RunLengthOps.h ----
 // ============================================================================
-//  ASL/Compression/RunLengthFast.h
+//  ASL/Compression/RunLengthOps.h
 //  游程编码快速路径：(值, 长度) 紧凑结构 + 单遍编码/解码
 //
 //  为什么需要它
@@ -1594,11 +1073,11 @@ namespace ASL::Compression
     };
 
     /// <summary>游程编码与解码工具。</summary>
-    class RunLengthFast final
+    class RunLengthOps final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        RunLengthFast() = delete;
+        RunLengthOps() = delete;
 
         /// <summary>把字节缓冲编码为游程数组。</summary>
         /// <param name="data">输入字节缓冲。</param>
@@ -1709,9 +1188,9 @@ namespace ASL::Compression
     };
 }  // namespace ASL::Compression
 
-// ---- 合并自 Compression/ZigZagFast.h ----
+// ---- 合并自 Compression/ZigZag.h ----
 // ============================================================================
-//  ASL/Compression/ZigZagFast.h
+//  ASL/Compression/ZigZag.h
 //  ZigZag 有符号映射与差分编码：小负数映射为正整数并支持数组往返
 //
 //  为什么需要它
@@ -1727,11 +1206,11 @@ namespace ASL::Compression
 namespace ASL::Compression
 {
     /// <summary>有符号整数 ZigZag 映射与数组差分编码工具。</summary>
-    class ZigZagFast final
+    class ZigZag final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        ZigZagFast() = delete;
+        ZigZag() = delete;
 
         /// <summary>把 32 位有符号整数映射为无符号 ZigZag 码。</summary>
         /// <param name="value">有符号输入。</param>

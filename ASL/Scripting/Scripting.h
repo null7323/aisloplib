@@ -80,9 +80,9 @@
 #include "RegisterOptimizer.h"
 #include "ScriptSession.h"
 
-// ---- 合并自 Scripting/BytecodeVerifyFast.h ----
+// ---- 合并自 Scripting/BytecodeVerify.h ----
 // ============================================================================
-//  ASL/Scripting/BytecodeVerifyFast.h
+//  ASL/Scripting/BytecodeVerify.h
 //  字节码栈深度校验：宽度表推进 + 栈实效累加与上下界检查
 //
 //  为什么需要它
@@ -98,11 +98,11 @@
 namespace ASL::Scripting
 {
     /// <summary>字节码栈深度静态校验工具。</summary>
-    class BytecodeVerifyFast final
+    class BytecodeVerify final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        BytecodeVerifyFast() = delete;
+        BytecodeVerify() = delete;
 
         /// <summary>检查栈实效表中每项是否处于 -8..8。</summary>
         /// <param name="effects">栈实效数组。</param>
@@ -212,9 +212,9 @@ namespace ASL::Scripting
     };
 }  // namespace ASL::Scripting
 
-// ---- 合并自 Scripting/BytecodeWalkFast.h ----
+// ---- 合并自 Scripting/BytecodeWalk.h ----
 // ============================================================================
-//  ASL/Scripting/BytecodeWalkFast.h
+//  ASL/Scripting/BytecodeWalk.h
 //  字节码宽度表遍历：单遍指令计数、对齐检查与操作码统计
 //
 //  为什么需要它
@@ -230,11 +230,11 @@ namespace ASL::Scripting
 namespace ASL::Scripting
 {
     /// <summary>按外部宽度表遍历字节码的工具。</summary>
-    class BytecodeWalkFast final
+    class BytecodeWalk final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        BytecodeWalkFast() = delete;
+        BytecodeWalk() = delete;
 
         /// <summary>检查宽度表中每项是否在 1..8 字节范围内。</summary>
         /// <param name="widths">宽度表。</param>
@@ -349,9 +349,9 @@ namespace ASL::Scripting
     };
 }  // namespace ASL::Scripting
 
-// ---- 合并自 Scripting/DebugLineMapFast.h ----
+// ---- 合并自 Scripting/DebugLineMap.h ----
 // ============================================================================
-//  ASL/Scripting/DebugLineMapFast.h
+//  ASL/Scripting/DebugLineMap.h
 //  调试行号映射表：按程序计数器二分查找源码行/列与行段范围
 //
 //  为什么需要它
@@ -377,11 +377,11 @@ namespace ASL::Scripting
     };
 
     /// <summary>PC/源码行映射表的二分查询工具。</summary>
-    class DebugLineMapFast final
+    class DebugLineMap final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        DebugLineMapFast() = delete;
+        DebugLineMap() = delete;
 
         /// <summary>判断行映射表是否按 PC 升序。</summary>
         /// <param name="entries">映射数组。</param>
@@ -476,9 +476,9 @@ namespace ASL::Scripting
     };
 }  // namespace ASL::Scripting
 
-// ---- 合并自 Scripting/InstructionOffsetFast.h ----
+// ---- 合并自 Scripting/InstructionOffset.h ----
 // ============================================================================
-//  ASL/Scripting/InstructionOffsetFast.h
+//  ASL/Scripting/InstructionOffset.h
 //  指令起点偏移表：一次宽度遍历建表并支持 PC/下标双向定位
 //
 //  为什么需要它
@@ -494,11 +494,11 @@ namespace ASL::Scripting
 namespace ASL::Scripting
 {
     /// <summary>字节码指令起点偏移表构建与查询工具。</summary>
-    class InstructionOffsetFast final
+    class InstructionOffset final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        InstructionOffsetFast() = delete;
+        InstructionOffset() = delete;
 
         /// <summary>按宽度表构建每条指令的起始偏移。</summary>
         /// <param name="code">字节码缓冲。</param>
@@ -599,9 +599,9 @@ namespace ASL::Scripting
     };
 }  // namespace ASL::Scripting
 
-// ---- 合并自 Scripting/JumpPatchFast.h ----
+// ---- 合并自 Scripting/JumpPatchOps.h ----
 // ============================================================================
-//  ASL/Scripting/JumpPatchFast.h
+//  ASL/Scripting/JumpPatchOps.h
 //  前向跳转回填表：记录补丁点、校验范围并一次写回绝对目标
 //
 //  为什么需要它
@@ -626,11 +626,11 @@ namespace ASL::Scripting
     };
 
     /// <summary>跳转回填记录与写入工具。</summary>
-    class JumpPatchFast final
+    class JumpPatchOps final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        JumpPatchFast() = delete;
+        JumpPatchOps() = delete;
 
         /// <summary>记录一个跳转补丁点（同 Site 重复时忽略）。</summary>
         /// <param name="patches">补丁数组。</param>
@@ -744,9 +744,9 @@ namespace ASL::Scripting
     };
 }  // namespace ASL::Scripting
 
-// ---- 合并自 Scripting/ReadyQueueFast.h ----
+// ---- 合并自 Scripting/ReadyQueue.h ----
 // ============================================================================
-//  ASL/Scripting/ReadyQueueFast.h
+//  ASL/Scripting/ReadyQueue.h
 //  事件循环就绪队列：定长环形 UInt32 ID、O(1) 入队出队与线性移除
 //
 //  为什么需要它
@@ -762,11 +762,11 @@ namespace ASL::Scripting
 namespace ASL::Scripting
 {
     /// <summary>绑定外部数组的定长 FIFO 就绪 ID 队列。</summary>
-    class ReadyQueueFast final
+    class ReadyQueue final
     {
     public:
         /// <summary>构造未绑定的空队列。</summary>
-        ReadyQueueFast() noexcept = default;
+        ReadyQueue() noexcept = default;
 
         /// <summary>绑定外部缓冲并重置队列。</summary>
         /// <param name="storage">UInt32 数组。</param>
@@ -878,9 +878,9 @@ namespace ASL::Scripting
     };
 }  // namespace ASL::Scripting
 
-// ---- 合并自 Scripting/RegisterSlotFast.h ----
+// ---- 合并自 Scripting/RegisterSlot.h ----
 // ============================================================================
-//  ASL/Scripting/RegisterSlotFast.h
+//  ASL/Scripting/RegisterSlot.h
 //  虚拟机寄存器槽与脏位图：按字批量标记、查询首个脏槽与提交清理
 //
 //  为什么需要它
@@ -896,11 +896,11 @@ namespace ASL::Scripting
 namespace ASL::Scripting
 {
     /// <summary>绑定外部寄存器数组与脏位图的寄存器文件。</summary>
-    class RegisterSlotFast final
+    class RegisterSlot final
     {
     public:
         /// <summary>构造未绑定的寄存器文件。</summary>
-        RegisterSlotFast() noexcept = default;
+        RegisterSlot() noexcept = default;
 
         /// <summary>绑定寄存器值数组与脏位图并清零脏位。</summary>
         /// <param name="values">UInt64 寄存器数组。</param>
@@ -1036,9 +1036,9 @@ namespace ASL::Scripting
     };
 }  // namespace ASL::Scripting
 
-// ---- 合并自 Scripting/ScriptOperandFast.h ----
+// ---- 合并自 Scripting/ScriptOperand.h ----
 // ============================================================================
-//  ASL/Scripting/ScriptOperandFast.h
+//  ASL/Scripting/ScriptOperand.h
 //  虚拟机操作数字压缩与变长流：标签+56 位负载打包及紧凑读写
 //
 //  为什么需要它
@@ -1054,11 +1054,11 @@ namespace ASL::Scripting
 namespace ASL::Scripting
 {
     /// <summary>带类型标签的紧凑操作数打包与流读写工具。</summary>
-    class ScriptOperandFast final
+    class ScriptOperand final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        ScriptOperandFast() = delete;
+        ScriptOperand() = delete;
 
         /// <summary>把 8 位标签与低 56 位负载打包为 UInt64。</summary>
         /// <param name="tag">操作类型标签。</param>
@@ -1166,9 +1166,9 @@ namespace ASL::Scripting
     };
 }  // namespace ASL::Scripting
 
-// ---- 合并自 Scripting/StackFrameFast.h ----
+// ---- 合并自 Scripting/StackFrameOps.h ----
 // ============================================================================
-//  ASL/Scripting/StackFrameFast.h
+//  ASL/Scripting/StackFrameOps.h
 //  固定容量调用栈帧：返回地址与寄存器基址分离存储、批量回退
 //
 //  为什么需要它
@@ -1184,11 +1184,11 @@ namespace ASL::Scripting
 namespace ASL::Scripting
 {
     /// <summary>绑定外部数组的定长调用栈帧集合。</summary>
-    class StackFrameFast final
+    class StackFrameOps final
     {
     public:
         /// <summary>构造未绑定的空栈。</summary>
-        StackFrameFast() noexcept = default;
+        StackFrameOps() noexcept = default;
 
         /// <summary>绑定调用方提供的返回地址与基址数组。</summary>
         /// <param name="returnPcs">返回程序计数器数组。</param>
@@ -1280,9 +1280,9 @@ namespace ASL::Scripting
     };
 }  // namespace ASL::Scripting
 
-// ---- 合并自 Scripting/StringInternFast.h ----
+// ---- 合并自 Scripting/StringIntern.h ----
 // ============================================================================
-//  ASL/Scripting/StringInternFast.h
+//  ASL/Scripting/StringIntern.h
 //  脚本名称字符串驻留：FNV 哈希 + 外部视图数组去重与删除
 //
 //  为什么需要它
@@ -1299,11 +1299,11 @@ namespace ASL::Scripting
 namespace ASL::Scripting
 {
     /// <summary>基于外部数组的字符串驻留工具。</summary>
-    class StringInternFast final
+    class StringIntern final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        StringInternFast() = delete;
+        StringIntern() = delete;
 
         /// <summary>计算字符串视图的 32 位 FNV-1a 哈希。</summary>
         /// <param name="text">输入文本。</param>

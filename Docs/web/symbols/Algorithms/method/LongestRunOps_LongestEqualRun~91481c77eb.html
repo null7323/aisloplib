@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LongestRunOps::LongestEqualRun（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Algorithms.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Algorithms.html">Algorithms</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>LongestRunOps::LongestEqualRun</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Algorithms/Algorithms.h</code> · 第 1553 行 · 命名空间 <code>ASL::Algorithms</code></p>
+<h2>签名</h2>
+<pre><code>static SizeType LongestEqualRun(const UInt8* data, SizeType count, SizeType&amp; start, UInt8&amp; value) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>统计任意字节值的最长连续游程。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::LongestEqualRun(...)</code> 直接调用，无需实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>data</code></td><td><code>const UInt8*</code></td><td>字节数组。</td></tr><tr><td><code>count</code></td><td><code>SizeType</code></td><td>字节数。</td></tr><tr><td><code>start</code></td><td><code>SizeType&amp;</code></td><td>输出：最长游程起始下标（无数据为 0）。</td></tr><tr><td><code>value</code></td><td><code>UInt8&amp;</code></td><td>输出：最长游程的字节值（无数据为 0）。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：最长游程长度。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Algorithms/Algorithms.h&quot;
+
+ASL::SizeType start{};
+ASL::UInt8 value{};
+ASL::Algorithms::LongestRunOps::LongestEqualRun(1, 1, start, value);</code></pre>
+<h2>预期结果</h2>
+<p>最长游程长度。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Algorithms/method/LongestRunOps_LongestRunOps~d715c56a85.html">LongestRunOps::LongestRunOps</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/LongestRunOps_LongestRun~3bb94aa7b3.html">LongestRunOps::LongestRun</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/LongestRunOps_LongestEqualRun~91481c77eb.html">LongestRunOps::LongestEqualRun</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/LongestRunOps_CountRuns~a3d5de9dde.html">LongestRunOps::CountRuns</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

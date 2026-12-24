@@ -74,10 +74,35 @@ namespace ASL::Algorithms
                 return InvalidIndex;
             }
 
-            Collections::List<SizeType> prefixTable;
-            BuildPrefixTable(patternFirst, patternLength, prefixTable);
-
+            // 短模式前缀表走栈缓冲，避免每次搜索分配 List 与堆内存
+            SizeType stackTable[256];
+            Collections::List<SizeType> heapTable;
+            SizeType* prefixTable = nullptr;
+            if (patternLength <= 256)
+            {
+                prefixTable = stackTable;
+            }
+            else
+            {
+                heapTable.Resize(patternLength);
+                prefixTable = heapTable.Data();
+            }
+            prefixTable[0] = 0;
             SizeType matched = 0;
+            for (SizeType i = 1; i < patternLength; ++i)
+            {
+                while (matched > 0 && *(patternFirst + static_cast<Pointer>(i)) != *(patternFirst + static_cast<Pointer>(matched)))
+                {
+                    matched = prefixTable[matched - 1];
+                }
+                if (*(patternFirst + static_cast<Pointer>(i)) == *(patternFirst + static_cast<Pointer>(matched)))
+                {
+                    ++matched;
+                }
+                prefixTable[i] = matched;
+            }
+
+            matched = 0;
             for (SizeType i = 0; i < textLength; ++i)
             {
                 while (matched > 0 && *(textFirst + static_cast<Pointer>(i)) != *(patternFirst + static_cast<Pointer>(matched)))

@@ -527,6 +527,87 @@ namespace ASL::Compression
         {
             return Decode(bytes.data(), bytes.size(), count, k, values, bitsConsumed);
         }
+        public:
+        /// <summary>把无符号整数序列按参数 k 编码为字节串。</summary>
+        /// <param name="values">非负整数数组。</param>
+        /// <param name="count">元素个数。</param>
+        /// <param name="k">余数位宽，范围 0..31（越界截断到 [0,31]）。</param>
+        /// <returns>位打包后的字节串；空序列返回空串。</returns>
+        [[nodiscard]] static String Encode(const UInt32* values, SizeType count,
+                                            UInt32 k)
+        {
+            BitWriterPack writer;
+            if (values == nullptr || count == 0) { return String(); }
+            if (k > 31) { k = 31; }
+            const UInt32 mask = k == 0 ? 0u : ((1u << k) - 1u);
+            for (SizeType i = 0; i < count; ++i)
+            {
+                const UInt32 value = values[i];
+                UInt32 quotient = value >> k;
+                while (quotient >= 32)
+                {
+                    (void)writer.PutBits(0u, 32);
+                    quotient -= 32;
+                }
+                if (quotient > 0) { (void)writer.PutBits(0u, quotient); }
+                (void)writer.PutBits(1u, 1);
+                if (k > 0) { (void)writer.PutBits(value & mask, k); }
+            }
+            return writer.TakeBytes();
+        }
+        /// <summary>从位流解码指定个数的 Rice 编码值。</summary>
+        /// <param name="stream">Encode 产生的字节串。</param>
+        /// <param name="count">要解码的元素个数。</param>
+        /// <param name="k">编码时使用的余数位宽（截断到 [0,31]）。</param>
+        /// <param name="output">成功时覆盖写入结果；失败保持不变。</param>
+        /// <returns>完整解码 count 个值且无溢出返回 true；截断/溢出返回 false。</returns>
+        [[nodiscard]] static bool Decode(StringView stream, SizeType count,
+                                          UInt32 k,
+                                          Collections::List<UInt32>& output)
+        {
+            if (k > 31) { k = 31; }
+            Collections::List<UInt32> decoded;
+            BitReaderSource reader(stream);
+            for (SizeType i = 0; i < count; ++i)
+            {
+                UInt64 quotient = 0;
+                for (;;)
+                {
+                    UInt32 bit = 0;
+                    if (!reader.ReadBits(1, bit)) { return false; }
+                    if (bit == 1) { break; }
+                    ++quotient;
+                    if (quotient > 0xFFFFFFFFull) { return false; }
+                }
+                UInt32 remainder = 0;
+                if (k > 0)
+                {
+                    if (!reader.ReadBits(k, remainder)) { return false; }
+                }
+                if (quotient > static_cast<UInt64>(0xFFFFFFFFu >> k)) { return false; }
+                const UInt64 value = (quotient << k) | remainder;
+                if (value > 0xFFFFFFFFull) { return false; }
+                decoded.PushBack(static_cast<UInt32>(value));
+            }
+            output = std::move(decoded);
+            return true;
+        }
+        /// <summary>按均值估计一个启发式 Rice 参数 k（floor(log2(mean))）。</summary>
+        /// <param name="values">非负整数数组。</param>
+        /// <param name="count">元素个数。</param>
+        /// <returns>0..31 的参数；空或均值 &lt; 2 返回 0。</returns>
+        [[nodiscard]] static UInt32 EstimateK(const UInt32* values,
+                                                SizeType count) noexcept
+        {
+            if (values == nullptr || count == 0) { return 0; }
+            UInt64 sum = 0;
+            for (SizeType i = 0; i < count; ++i) { sum += values[i]; }
+            if (sum < static_cast<UInt64>(count) * 2ull) { return 0; }
+            const UInt64 mean = sum / count;
+            UInt32 k = 0;
+            while ((static_cast<UInt64>(1) << (k + 1)) <= mean && k < 31) { ++k; }
+            return k;
+        }
     };
 
     /// <summary>Elias-Fano 编码的单调递增序列。</summary>

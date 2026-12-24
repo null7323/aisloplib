@@ -108,177 +108,177 @@
 <h2 id="头文件">头文件</h2>
 <ul><li><code>ASL/Dynamic/Dynamic.h</code></li><li><code>ASL/Dynamic/DynamicCoercion.h</code></li><li><code>ASL/Dynamic/DynamicDiff.h</code></li><li><code>ASL/Dynamic/DynamicDispatch.h</code></li><li><code>ASL/Dynamic/DynamicQuery.h</code></li><li><code>ASL/Dynamic/DynamicTemplate.h</code></li><li><code>ASL/Dynamic/ExpandoObject.h</code></li><li><code>ASL/Dynamic/Variant.h</code></li><li><code>ASL/Dynamic/VariantFormat.h</code></li><li><code>ASL/Dynamic/VariantJson.h</code></li></ul>
 <h2 id="asl-dynamic-dynamich">ASL/Dynamic/Dynamic.h</h2>
-<h4 id="dynamicpathfast类型"><code>DynamicPathFast</code>（类型）</h4>
-<pre><code class="language-cpp">class DynamicPathFast final {</code></pre>
+<h4 id="dynamicpath类型"><code>DynamicPath</code>（类型）</h4>
+<pre><code class="language-cpp">class DynamicPath final {</code></pre>
 <p>动态值路径预编译器与求值器。</p>
-<h4 id="dynamicpathfastsegment类型"><code>DynamicPathFast::Segment</code>（类型）</h4>
+<h4 id="dynamicpathsegment类型"><code>DynamicPath::Segment</code>（类型）</h4>
 <pre><code class="language-cpp">struct Segment {</code></pre>
 <p>路径中的单个段：对象键名或数组下标。</p>
-<h4 id="dynamicpathfastsegmentname字段"><code>DynamicPathFast::Segment::Name</code>（字段）</h4>
+<h4 id="dynamicpathsegmentname字段"><code>DynamicPath::Segment::Name</code>（字段）</h4>
 <pre><code class="language-cpp">String Name</code></pre>
 <p>对象键名（IsIndex 为 false 时有效）。</p>
-<h4 id="dynamicpathfastsegmentindex字段"><code>DynamicPathFast::Segment::Index</code>（字段）</h4>
+<h4 id="dynamicpathsegmentindex字段"><code>DynamicPath::Segment::Index</code>（字段）</h4>
 <pre><code class="language-cpp">SizeType Index</code></pre>
 <p>数组下标（IsIndex 为 true 时有效）。</p>
-<h4 id="dynamicpathfastsegmentisindex字段"><code>DynamicPathFast::Segment::IsIndex</code>（字段）</h4>
+<h4 id="dynamicpathsegmentisindex字段"><code>DynamicPath::Segment::IsIndex</code>（字段）</h4>
 <pre><code class="language-cpp">bool IsIndex = false</code></pre>
 <p>true 表示数组下标段，false 表示对象键段。</p>
-<h4 id="dynamicpathfastcompiledpath类型"><code>DynamicPathFast::CompiledPath</code>（类型）</h4>
+<h4 id="dynamicpathcompiledpath类型"><code>DynamicPath::CompiledPath</code>（类型）</h4>
 <pre><code class="language-cpp">struct CompiledPath {</code></pre>
 <p>编译后的路径段序列。</p>
-<h4 id="dynamicpathfastcompiledpathsegments字段"><code>DynamicPathFast::CompiledPath::Segments</code>（字段）</h4>
+<h4 id="dynamicpathcompiledpathsegments字段"><code>DynamicPath::CompiledPath::Segments</code>（字段）</h4>
 <pre><code class="language-cpp">Collections::List&lt;Segment&gt; Segments</code></pre>
 <p>按访问顺序排列的段列表。</p>
-<h4 id="dynamicpathfastcompiledpathisempty方法"><code>DynamicPathFast::CompiledPath::IsEmpty</code>（方法）</h4>
+<h4 id="dynamicpathcompiledpathisempty方法"><code>DynamicPath::CompiledPath::IsEmpty</code>（方法）</h4>
 <pre><code class="language-cpp">bool IsEmpty() const noexcept</code></pre>
 <p>是否为空路径（直接代表根值）。</p>
 <ul><li>返回：无段时返回 true。</li></ul>
-<h4 id="dynamicpathfastdynamicpathfast方法"><code>DynamicPathFast::DynamicPathFast</code>（方法）</h4>
-<pre><code class="language-cpp">DynamicPathFast()</code></pre>
+<h4 id="dynamicpathdynamicpath方法"><code>DynamicPath::DynamicPath</code>（方法）</h4>
+<pre><code class="language-cpp">DynamicPath()</code></pre>
 <p>静态类，禁止实例化。</p>
-<h4 id="dynamicpathfastcompile方法"><code>DynamicPathFast::Compile</code>（方法）</h4>
+<h4 id="dynamicpathcompile方法"><code>DynamicPath::Compile</code>（方法）</h4>
 <pre><code class="language-cpp">static bool Compile(StringView path, CompiledPath&amp; output, String* error = nullptr)</code></pre>
 <p>把路径文本编译为段序列。</p>
 <ul><li>参数 <code>path</code>：路径文本，支持 "a.b[0].c" 语法；空串表示根值。</li><li>参数 <code>output</code>：成功时写入编译结果；失败保持不变。</li><li>参数 <code>error</code>：可选：失败时写入原因说明。</li><li>返回：路径合法返回 true；空段、非法括号或未闭合括号返回 false。</li></ul>
-<h4 id="dynamicpathfasttryget方法"><code>DynamicPathFast::TryGet</code>（方法）</h4>
+<h4 id="dynamicpathtryget方法"><code>DynamicPath::TryGet</code>（方法）</h4>
 <pre><code class="language-cpp">static bool TryGet(const DynamicValue&amp; root, const CompiledPath&amp; path, const DynamicValue*&amp; output) noexcept</code></pre>
 <p>按预编译路径在动态值中查找子值。</p>
 <ul><li>参数 <code>root</code>：根动态值。</li><li>参数 <code>path</code>：已编译路径。</li><li>参数 <code>output</code>：命中时写入值指针；未命中保持不变。</li><li>返回：路径存在返回 true。</li></ul>
-<h4 id="numericcoercefast类型"><code>NumericCoerceFast</code>（类型）</h4>
-<pre><code class="language-cpp">class NumericCoerceFast final {</code></pre>
+<h4 id="numericcoerce类型"><code>NumericCoerce</code>（类型）</h4>
+<pre><code class="language-cpp">class NumericCoerce final {</code></pre>
 <p>动态数值饱和转换与溢出检测工具。</p>
-<h4 id="numericcoercefastnumericcoercefast方法"><code>NumericCoerceFast::NumericCoerceFast</code>（方法）</h4>
-<pre><code class="language-cpp">NumericCoerceFast()</code></pre>
+<h4 id="numericcoercenumericcoerce方法"><code>NumericCoerce::NumericCoerce</code>（方法）</h4>
+<pre><code class="language-cpp">NumericCoerce()</code></pre>
 <p>静态类，禁止实例化。</p>
-<h4 id="numericcoercefasttoint64saturated方法"><code>NumericCoerceFast::ToInt64Saturated</code>（方法）</h4>
+<h4 id="numericcoercetoint64saturated方法"><code>NumericCoerce::ToInt64Saturated</code>（方法）</h4>
 <pre><code class="language-cpp">static Int64 ToInt64Saturated(UInt64 value) noexcept</code></pre>
 <p>把无符号 64 位值饱和转换为有符号 64 位。</p>
 <ul><li>参数 <code>value</code>：输入值。</li><li>返回：不超过 Int64 最大值时保持原值，否则返回 Int64 最大值。</li></ul>
-<h4 id="numericcoercefasttouint64saturated方法"><code>NumericCoerceFast::ToUInt64Saturated</code>（方法）</h4>
+<h4 id="numericcoercetouint64saturated方法"><code>NumericCoerce::ToUInt64Saturated</code>（方法）</h4>
 <pre><code class="language-cpp">static UInt64 ToUInt64Saturated(Int64 value) noexcept</code></pre>
 <p>把有符号 64 位值饱和转换为无符号 64 位。</p>
 <ul><li>参数 <code>value</code>：输入值。</li><li>返回：负数返回 0，其余保持原值。</li></ul>
-<h4 id="numericcoercefastclampint64方法"><code>NumericCoerceFast::ClampInt64</code>（方法）</h4>
+<h4 id="numericcoerceclampint64方法"><code>NumericCoerce::ClampInt64</code>（方法）</h4>
 <pre><code class="language-cpp">static Int64 ClampInt64(Int64 value, Int64 low, Int64 high) noexcept</code></pre>
 <p>把整数钳制到闭区间 [low, high]（上下界颠倒时先交换）。</p>
 <ul><li>参数 <code>value</code>：输入值。</li><li>参数 <code>low</code>：下界。</li><li>参数 <code>high</code>：上界。</li><li>返回：钳制后的值。</li></ul>
-<h4 id="numericcoercefastdoubletoint64方法"><code>NumericCoerceFast::DoubleToInt64</code>（方法）</h4>
+<h4 id="numericcoercedoubletoint64方法"><code>NumericCoerce::DoubleToInt64</code>（方法）</h4>
 <pre><code class="language-cpp">static bool DoubleToInt64(double value, Int64&amp; output) noexcept</code></pre>
 <p>把 double 安全转换为 Int64（向零截断）。</p>
 <ul><li>参数 <code>value</code>：输入浮点数。</li><li>参数 <code>output</code>：成功时写入整数结果。</li><li>返回：NaN、无穷或超出 Int64 范围返回 false，输出不变。</li></ul>
-<h4 id="numericcoercefasttryaddint64方法"><code>NumericCoerceFast::TryAddInt64</code>（方法）</h4>
+<h4 id="numericcoercetryaddint64方法"><code>NumericCoerce::TryAddInt64</code>（方法）</h4>
 <pre><code class="language-cpp">static bool TryAddInt64(Int64 left, Int64 right, Int64&amp; output) noexcept</code></pre>
 <p>检测两个 Int64 相加是否溢出。</p>
 <ul><li>参数 <code>left</code>：第一个加数。</li><li>参数 <code>right</code>：第二个加数。</li><li>参数 <code>output</code>：成功时写入和。</li><li>返回：不溢出返回 true；溢出返回 false 且输出不变。</li></ul>
-<h4 id="variantcomparefast类型"><code>VariantCompareFast</code>（类型）</h4>
-<pre><code class="language-cpp">class VariantCompareFast final {</code></pre>
+<h4 id="variantcompare类型"><code>VariantCompare</code>（类型）</h4>
+<pre><code class="language-cpp">class VariantCompare final {</code></pre>
 <p>动态标量三路比较工具。</p>
-<h4 id="variantcomparefastvariantcomparefast方法"><code>VariantCompareFast::VariantCompareFast</code>（方法）</h4>
-<pre><code class="language-cpp">VariantCompareFast()</code></pre>
+<h4 id="variantcomparevariantcompare方法"><code>VariantCompare::VariantCompare</code>（方法）</h4>
+<pre><code class="language-cpp">VariantCompare()</code></pre>
 <p>静态类，禁止实例化。</p>
-<h4 id="variantcomparefastcompareint64方法"><code>VariantCompareFast::CompareInt64</code>（方法）</h4>
+<h4 id="variantcomparecompareint64方法"><code>VariantCompare::CompareInt64</code>（方法）</h4>
 <pre><code class="language-cpp">static Int32 CompareInt64(Int64 left, Int64 right) noexcept</code></pre>
 <p>比较两个有符号 64 位整数。</p>
 <ul><li>参数 <code>left</code>：左值。</li><li>参数 <code>right</code>：右值。</li><li>返回：-1、0 或 1。</li></ul>
-<h4 id="variantcomparefastcompareuint64方法"><code>VariantCompareFast::CompareUInt64</code>（方法）</h4>
+<h4 id="variantcomparecompareuint64方法"><code>VariantCompare::CompareUInt64</code>（方法）</h4>
 <pre><code class="language-cpp">static Int32 CompareUInt64(UInt64 left, UInt64 right) noexcept</code></pre>
 <p>比较两个无符号 64 位整数。</p>
 <ul><li>参数 <code>left</code>：左值。</li><li>参数 <code>right</code>：右值。</li><li>返回：-1、0 或 1。</li></ul>
-<h4 id="variantcomparefastcompareint64uint64方法"><code>VariantCompareFast::CompareInt64UInt64</code>（方法）</h4>
+<h4 id="variantcomparecompareint64uint64方法"><code>VariantCompare::CompareInt64UInt64</code>（方法）</h4>
 <pre><code class="language-cpp">static Int32 CompareInt64UInt64(Int64 left, UInt64 right) noexcept</code></pre>
 <p>安全比较有符号与无符号 64 位整数（负数恒小于非负数）。</p>
 <ul><li>参数 <code>left</code>：有符号左值。</li><li>参数 <code>right</code>：无符号右值。</li><li>返回：-1、0 或 1。</li></ul>
-<h4 id="variantcomparefastcomparedouble方法"><code>VariantCompareFast::CompareDouble</code>（方法）</h4>
+<h4 id="variantcomparecomparedouble方法"><code>VariantCompare::CompareDouble</code>（方法）</h4>
 <pre><code class="language-cpp">static Int32 CompareDouble(double left, double right) noexcept</code></pre>
 <p>比较两个 double（NaN 与任何数视为相等）。</p>
 <ul><li>参数 <code>left</code>：左值。</li><li>参数 <code>right</code>：右值。</li><li>返回：-1、0 或 1。</li></ul>
-<h4 id="variantcomparefastcomparestring方法"><code>VariantCompareFast::CompareString</code>（方法）</h4>
+<h4 id="variantcomparecomparestring方法"><code>VariantCompare::CompareString</code>（方法）</h4>
 <pre><code class="language-cpp">static Int32 CompareString(StringView left, StringView right) noexcept</code></pre>
 <p>按无符号字节字典序比较两个视图。</p>
 <ul><li>参数 <code>left</code>：左视图。</li><li>参数 <code>right</code>：右视图。</li><li>返回：-1、0 或 1。</li></ul>
-<h4 id="variantcomparefastcomparebool方法"><code>VariantCompareFast::CompareBool</code>（方法）</h4>
+<h4 id="variantcomparecomparebool方法"><code>VariantCompare::CompareBool</code>（方法）</h4>
 <pre><code class="language-cpp">static Int32 CompareBool(bool left, bool right) noexcept</code></pre>
 <p>比较两个布尔值（false 小于 true）。</p>
 <ul><li>参数 <code>left</code>：左值。</li><li>参数 <code>right</code>：右值。</li><li>返回：-1、0 或 1。</li></ul>
-<h4 id="varianthashfast类型"><code>VariantHashFast</code>（类型）</h4>
-<pre><code class="language-cpp">class VariantHashFast final {</code></pre>
+<h4 id="varianthash类型"><code>VariantHash</code>（类型）</h4>
+<pre><code class="language-cpp">class VariantHash final {</code></pre>
 <p>动态标量值的稳定哈希计算与混合工具。</p>
-<h4 id="varianthashfastvarianthashfast方法"><code>VariantHashFast::VariantHashFast</code>（方法）</h4>
-<pre><code class="language-cpp">VariantHashFast()</code></pre>
+<h4 id="varianthashvarianthash方法"><code>VariantHash::VariantHash</code>（方法）</h4>
+<pre><code class="language-cpp">VariantHash()</code></pre>
 <p>静态类，禁止实例化。</p>
-<h4 id="varianthashfastcombine方法"><code>VariantHashFast::Combine</code>（方法）</h4>
+<h4 id="varianthashcombine方法"><code>VariantHash::Combine</code>（方法）</h4>
 <pre><code class="language-cpp">static UInt32 Combine(UInt32 seed, UInt32 part) noexcept</code></pre>
 <p>混合两段 32 位值（32 位 finalizer 风格）。</p>
 <ul><li>参数 <code>seed</code>：累积种子。</li><li>参数 <code>part</code>：新加入的 32 位片段。</li><li>返回：混合后的种子。</li></ul>
-<h4 id="varianthashfasthashbool方法"><code>VariantHashFast::HashBool</code>（方法）</h4>
+<h4 id="varianthashhashbool方法"><code>VariantHash::HashBool</code>（方法）</h4>
 <pre><code class="language-cpp">static UInt32 HashBool(bool value) noexcept</code></pre>
 <p>计算布尔值哈希。</p>
 <ul><li>参数 <code>value</code>：布尔值。</li><li>返回：32 位哈希。</li></ul>
-<h4 id="varianthashfasthashint64方法"><code>VariantHashFast::HashInt64</code>（方法）</h4>
+<h4 id="varianthashhashint64方法"><code>VariantHash::HashInt64</code>（方法）</h4>
 <pre><code class="language-cpp">static UInt32 HashInt64(Int64 value) noexcept</code></pre>
 <p>计算有符号 64 位整数哈希。</p>
 <ul><li>参数 <code>value</code>：输入值。</li><li>返回：32 位哈希。</li></ul>
-<h4 id="varianthashfasthashuint64方法"><code>VariantHashFast::HashUInt64</code>（方法）</h4>
+<h4 id="varianthashhashuint64方法"><code>VariantHash::HashUInt64</code>（方法）</h4>
 <pre><code class="language-cpp">static UInt32 HashUInt64(UInt64 value) noexcept</code></pre>
 <p>计算无符号 64 位整数哈希。</p>
 <ul><li>参数 <code>value</code>：输入值。</li><li>返回：32 位哈希。</li></ul>
-<h4 id="varianthashfasthashdouble方法"><code>VariantHashFast::HashDouble</code>（方法）</h4>
+<h4 id="varianthashhashdouble方法"><code>VariantHash::HashDouble</code>（方法）</h4>
 <pre><code class="language-cpp">static UInt32 HashDouble(double value) noexcept</code></pre>
 <p>按 IEEE 754 位模式计算 double 哈希。</p>
 <ul><li>参数 <code>value</code>：输入浮点数。</li><li>返回：32 位哈希。</li></ul>
-<h4 id="varianthashfasthashstring方法"><code>VariantHashFast::HashString</code>（方法）</h4>
+<h4 id="varianthashhashstring方法"><code>VariantHash::HashString</code>（方法）</h4>
 <pre><code class="language-cpp">static UInt32 HashString(StringView text) noexcept</code></pre>
 <p>按字节计算字符串视图哈希。</p>
 <ul><li>参数 <code>text</code>：输入文本。</li><li>返回：32 位哈希。</li></ul>
-<h4 id="varianthashfasthashtagged方法"><code>VariantHashFast::HashTagged</code>（方法）</h4>
+<h4 id="varianthashhashtagged方法"><code>VariantHash::HashTagged</code>（方法）</h4>
 <pre><code class="language-cpp">static UInt32 HashTagged(UInt8 tag, UInt64 bits) noexcept</code></pre>
 <p>把类型标签与 64 位有效负载混合为带类型哈希。</p>
 <ul><li>参数 <code>tag</code>：类型标签。</li><li>参数 <code>bits</code>：类型位模式或负载。</li><li>返回：32 位哈希。</li></ul>
-<h4 id="variantkeyfast类型"><code>VariantKeyFast</code>（类型）</h4>
-<pre><code class="language-cpp">class VariantKeyFast final {</code></pre>
+<h4 id="variantkey类型"><code>VariantKey</code>（类型）</h4>
+<pre><code class="language-cpp">class VariantKey final {</code></pre>
 <p>字符串键到 UInt64 值槽的查找与更新工具。</p>
-<h4 id="variantkeyfastvariantkeyfast方法"><code>VariantKeyFast::VariantKeyFast</code>（方法）</h4>
-<pre><code class="language-cpp">VariantKeyFast()</code></pre>
+<h4 id="variantkeyvariantkey方法"><code>VariantKey::VariantKey</code>（方法）</h4>
+<pre><code class="language-cpp">VariantKey()</code></pre>
 <p>静态类，禁止实例化。</p>
-<h4 id="variantkeyfasthash方法"><code>VariantKeyFast::Hash</code>（方法）</h4>
+<h4 id="variantkeyhash方法"><code>VariantKey::Hash</code>（方法）</h4>
 <pre><code class="language-cpp">static UInt32 Hash(StringView key) noexcept</code></pre>
 <p>计算属性键的 32 位 FNV-1a 哈希。</p>
 <ul><li>参数 <code>key</code>：属性键。</li><li>返回：哈希值。</li></ul>
-<h4 id="variantkeyfastfind方法"><code>VariantKeyFast::Find</code>（方法）</h4>
+<h4 id="variantkeyfind方法"><code>VariantKey::Find</code>（方法）</h4>
 <pre><code class="language-cpp">static SizeType Find(const StringView* keys, const UInt32* hashes, SizeType count, StringView key) noexcept</code></pre>
 <p>按键查找值槽下标。</p>
 <ul><li>参数 <code>keys</code>：键数组。</li><li>参数 <code>hashes</code>：哈希数组。</li><li>参数 <code>count</code>：表项数。</li><li>参数 <code>key</code>：目标键。</li><li>返回：找到返回下标；未找到返回 count。</li></ul>
-<h4 id="variantkeyfasttryget方法"><code>VariantKeyFast::TryGet</code>（方法）</h4>
+<h4 id="variantkeytryget方法"><code>VariantKey::TryGet</code>（方法）</h4>
 <pre><code class="language-cpp">static bool TryGet(const StringView* keys, const UInt32* hashes, const UInt64* values, SizeType count, StringView key, UInt64&amp; value) noexcept</code></pre>
 <p>按键读取值。</p>
 <ul><li>参数 <code>keys</code>：键数组。</li><li>参数 <code>hashes</code>：哈希数组。</li><li>参数 <code>values</code>：值数组。</li><li>参数 <code>count</code>：表项数。</li><li>参数 <code>key</code>：目标键。</li><li>参数 <code>value</code>：成功时写入值。</li><li>返回：找到返回 true；否则返回 false。</li></ul>
-<h4 id="variantkeyfastupsert方法"><code>VariantKeyFast::Upsert</code>（方法）</h4>
+<h4 id="variantkeyupsert方法"><code>VariantKey::Upsert</code>（方法）</h4>
 <pre><code class="language-cpp">static SizeType Upsert(StringView* keys, UInt32* hashes, UInt64* values, SizeType&amp; count, SizeType capacity, StringView key, UInt64 value)</code></pre>
 <p>设置键对应的值；键不存在时尝试追加新项。</p>
 <ul><li>参数 <code>keys</code>：键数组。</li><li>参数 <code>hashes</code>：哈希数组。</li><li>参数 <code>values</code>：值数组。</li><li>参数 <code>count</code>：当前项数，追加成功时加 1。</li><li>参数 <code>capacity</code>：数组容量。</li><li>参数 <code>key</code>：属性键。</li><li>参数 <code>value</code>：待写入值。</li><li>返回：写入下标；表满或参数非法时返回当前 count 且不修改。</li></ul>
-<h4 id="variantkeyfastremoveat方法"><code>VariantKeyFast::RemoveAt</code>（方法）</h4>
+<h4 id="variantkeyremoveat方法"><code>VariantKey::RemoveAt</code>（方法）</h4>
 <pre><code class="language-cpp">static bool RemoveAt(StringView* keys, UInt32* hashes, UInt64* values, SizeType&amp; count, SizeType index) noexcept</code></pre>
 <p>按下标删除键并前移后续元素。</p>
 <ul><li>参数 <code>keys</code>：键数组。</li><li>参数 <code>hashes</code>：哈希数组。</li><li>参数 <code>values</code>：值数组。</li><li>参数 <code>count</code>：当前项数，成功时减 1。</li><li>参数 <code>index</code>：待删除下标。</li><li>返回：下标合法返回 true。</li></ul>
-<h4 id="variantmergefast类型"><code>VariantMergeFast</code>（类型）</h4>
-<pre><code class="language-cpp">class VariantMergeFast final {</code></pre>
+<h4 id="variantmerge类型"><code>VariantMerge</code>（类型）</h4>
+<pre><code class="language-cpp">class VariantMerge final {</code></pre>
 <p>两张升序键值表的交、并、差归并工具。</p>
-<h4 id="variantmergefastvariantmergefast方法"><code>VariantMergeFast::VariantMergeFast</code>（方法）</h4>
-<pre><code class="language-cpp">VariantMergeFast()</code></pre>
+<h4 id="variantmergevariantmerge方法"><code>VariantMerge::VariantMerge</code>（方法）</h4>
+<pre><code class="language-cpp">VariantMerge()</code></pre>
 <p>静态类，禁止实例化。</p>
-<h4 id="variantmergefastcomparekeys方法"><code>VariantMergeFast::CompareKeys</code>（方法）</h4>
+<h4 id="variantmergecomparekeys方法"><code>VariantMerge::CompareKeys</code>（方法）</h4>
 <pre><code class="language-cpp">static Int32 CompareKeys(StringView left, StringView right) noexcept</code></pre>
 <p>比较两个键的字典序。</p>
 <ul><li>参数 <code>left</code>：左键。</li><li>参数 <code>right</code>：右键。</li><li>返回：left 小于 right 返回 -1，大于返回 1，相等返回 0。</li></ul>
-<h4 id="variantmergefastintersect方法"><code>VariantMergeFast::Intersect</code>（方法）</h4>
+<h4 id="variantmergeintersect方法"><code>VariantMerge::Intersect</code>（方法）</h4>
 <pre><code class="language-cpp">static SizeType Intersect( const StringView* keysA, const UInt64* valuesA, SizeType countA, const StringView* keysB, const UInt64* valuesB, SizeType countB, StringView* outKeys, UInt64* outA, UInt64* outB, SizeType capacity) noexcept</code></pre>
 <p>求两张升序表键的交集并输出两侧对应值。</p>
 <ul><li>参数 <code>keysA</code>：左键数组。</li><li>参数 <code>valuesA</code>：左值数组。</li><li>参数 <code>countA</code>：左表长度。</li><li>参数 <code>keysB</code>：右键数组。</li><li>参数 <code>valuesB</code>：右值数组。</li><li>参数 <code>countB</code>：右表长度。</li><li>参数 <code>outKeys</code>：输出键数组。</li><li>参数 <code>outA</code>：输出左值数组。</li><li>参数 <code>outB</code>：输出右值数组。</li><li>参数 <code>capacity</code>：输出容量。</li><li>返回：实际写出的公共项数。</li></ul>
-<h4 id="variantmergefastunion方法"><code>VariantMergeFast::Union</code>（方法）</h4>
+<h4 id="variantmergeunion方法"><code>VariantMerge::Union</code>（方法）</h4>
 <pre><code class="language-cpp">static SizeType Union( const StringView* keysA, const UInt64* valuesA, SizeType countA, const StringView* keysB, const UInt64* valuesB, SizeType countB, StringView* outKeys, UInt64* outValues, SizeType capacity) noexcept</code></pre>
 <p>求两张升序表键的并集（同键取左值）。</p>
 <ul><li>参数 <code>keysA</code>：左键数组。</li><li>参数 <code>valuesA</code>：左值数组。</li><li>参数 <code>countA</code>：左表长度。</li><li>参数 <code>keysB</code>：右键数组。</li><li>参数 <code>valuesB</code>：右值数组。</li><li>参数 <code>countB</code>：右表长度。</li><li>参数 <code>outKeys</code>：输出键数组。</li><li>参数 <code>outValues</code>：输出值数组。</li><li>参数 <code>capacity</code>：输出容量。</li><li>返回：实际写出的项数。</li></ul>
-<h4 id="variantmergefastdifference方法"><code>VariantMergeFast::Difference</code>（方法）</h4>
+<h4 id="variantmergedifference方法"><code>VariantMerge::Difference</code>（方法）</h4>
 <pre><code class="language-cpp">static SizeType Difference( const StringView* keysA, const UInt64* valuesA, SizeType countA, const StringView* keysB, SizeType countB, StringView* outKeys, UInt64* outValues, SizeType capacity) noexcept</code></pre>
 <p>求左表相对于右表的差集（仅保留左表独有键）。</p>
 <ul><li>参数 <code>keysA</code>：左键数组。</li><li>参数 <code>valuesA</code>：左值数组。</li><li>参数 <code>countA</code>：左表长度。</li><li>参数 <code>keysB</code>：右键数组。</li><li>参数 <code>countB</code>：右表长度。</li><li>参数 <code>outKeys</code>：输出键数组。</li><li>参数 <code>outValues</code>：输出左值数组。</li><li>参数 <code>capacity</code>：输出容量。</li><li>返回：实际写出的项数。</li></ul>

@@ -46,9 +46,9 @@
 #include "AtomicSnowflakeId.h"
 #include "Serialization/Serialization.h"
 
-// ---- 合并自 Runtime/DottedVersionFast.h ----
+// ---- 合并自 Runtime/DottedVersion.h ----
 // ============================================================================
-//  ASL/Runtime/DottedVersionFast.h
+//  ASL/Runtime/DottedVersion.h
 //  点分数字版本解析与比较（缺失段视为 0，支持任意段数）
 // ============================================================================
 
@@ -59,11 +59,11 @@
 namespace ASL::Runtime
 {
     /// <summary>点分数字版本（如 1.2.10）的解析与比较。</summary>
-    class DottedVersionFast final
+    class DottedVersion final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        DottedVersionFast() = delete;
+        DottedVersion() = delete;
 
         /// <summary>解析为无符号整数段列表。</summary>
         /// <param name="text">版本文本，每段为非空十进制数字。</param>
@@ -140,9 +140,9 @@ namespace ASL::Runtime
     };
 }  // namespace ASL::Runtime
 
-// ---- 合并自 Runtime/GuidTextFast.h ----
+// ---- 合并自 Runtime/GuidText.h ----
 // ============================================================================
-//  ASL/Runtime/GuidTextFast.h
+//  ASL/Runtime/GuidText.h
 //  GUID/UUID 文本解析与格式化：十六进制查表、可选连字符与花括号
 //
 //  为什么需要它
@@ -159,11 +159,11 @@ namespace ASL::Runtime
 namespace ASL::Runtime
 {
     /// <summary>16 字节 GUID 与文本互转工具。</summary>
-    class GuidTextFast final
+    class GuidText final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        GuidTextFast() = delete;
+        GuidText() = delete;
 
         /// <summary>解析 GUID 文本为 16 字节。</summary>
         /// <param name="text">32 位十六进制文本，可带标准连字符与首尾花括号。</param>
@@ -268,9 +268,9 @@ namespace ASL::Runtime
     };
 }  // namespace ASL::Runtime
 
-// ---- 合并自 Runtime/IdDecodeFast.h ----
+// ---- 合并自 Runtime/IdDecode.h ----
 // ============================================================================
-//  ASL/Runtime/IdDecodeFast.h
+//  ASL/Runtime/IdDecode.h
 //  Snowflake 风格 ID 位域打包与拆解：固定 41/10/12 位布局
 //
 //  为什么需要它
@@ -286,11 +286,11 @@ namespace ASL::Runtime
 namespace ASL::Runtime
 {
     /// <summary>Snowflake 风格 63 位 ID 的打包与拆解工具。</summary>
-    class IdDecodeFast final
+    class IdDecode final
     {
     public:
         /// <summary>静态类，禁止实例化。</summary>
-        IdDecodeFast() = delete;
+        IdDecode() = delete;
 
         /// <summary>按 41/10/12 位布局打包 ID。</summary>
         /// <param name="timestamp">毫秒时间戳（41 位）。</param>
@@ -355,9 +355,9 @@ namespace ASL::Runtime
     };
 }  // namespace ASL::Runtime
 
-// ---- 合并自 Runtime/LockFreeRingFast.h ----
+// ---- 合并自 Runtime/LockFreeRing.h ----
 // ============================================================================
-//  ASL/Runtime/LockFreeRingFast.h
+//  ASL/Runtime/LockFreeRing.h
 //  单生产者单消费者无锁环形队列：acquire/release 游标与定长 UInt64 存储
 //
 //  为什么需要它
@@ -375,11 +375,11 @@ namespace ASL::Runtime
 namespace ASL::Runtime
 {
     /// <summary>单生产者单消费者 UInt64 无锁环形队列。</summary>
-    class LockFreeRingFast final
+    class LockFreeRing final
     {
     public:
         /// <summary>构造未绑定的空队列。</summary>
-        LockFreeRingFast() noexcept = default;
+        LockFreeRing() noexcept = default;
 
         /// <summary>绑定外部数组并重置游标（须在无并发访问时调用）。</summary>
         /// <param name="storage">UInt64 数组。</param>
@@ -461,3 +461,67 @@ namespace ASL::Runtime
         std::atomic<SizeType> tail_{ 0 };
     };
 }  // namespace ASL::Runtime
+
+// ---- 合并自 Runtime/IdHashFast.h（已移除 Fast 后缀）----
+namespace ASL::Runtime
+{
+    /// <summary>顺序 ID 的打散与桶分配。</summary>
+    /// <remarks>
+    /// 自增 ID 的低位规律性强，直接取模会严重偏斜；
+    /// 先做一次乘法混合再取模，可让连续 ID 均匀落到各个桶。
+    /// </remarks>
+    class IdHash final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        IdHash() = delete;
+        /// <summary>混合单个 ID。</summary>
+        /// <param name="id">输入 ID。</param>
+        /// <returns>混合后的值。</returns>
+        [[nodiscard]] static UInt64 Hash(UInt64 id) noexcept
+        {
+            UInt64 value = id * 0x9E3779B97F4A7C15ull;
+            value ^= value >> 29;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 32;
+            return value;
+        }
+        /// <summary>映射到桶下标。</summary>
+        /// <param name="id">输入 ID。</param>
+        /// <param name="bucketCount">桶数。</param>
+        /// <returns>桶下标；桶数为 0 返回 0。</returns>
+        [[nodiscard]] static SizeType Bucket(UInt64 id, SizeType bucketCount) noexcept
+        {
+            if (bucketCount == 0) { return 0; }
+            if ((bucketCount & (bucketCount - 1)) == 0)
+            {
+                return static_cast<SizeType>(Hash(id) & static_cast<UInt64>(bucketCount - 1));
+            }
+            return static_cast<SizeType>(Hash(id) % static_cast<UInt64>(bucketCount));
+        }
+        /// <summary>生成连续的伪随机序列（同一种子可复现）。</summary>
+        /// <param name="seed">种子。</param>
+        /// <param name="count">个数。</param>
+        /// <param name="output">输出数组。</param>
+        /// <returns>写入个数。</returns>
+        static SizeType Sequence(UInt64 seed, SizeType count, UInt64* output) noexcept
+        {
+            if (output == nullptr) { return 0; }
+            UInt64 state = seed;
+            for (SizeType i = 0; i < count; ++i)
+            {
+                state += 0x9E3779B97F4A7C15ull;
+                output[i] = Hash(state);
+            }
+            return count;
+        }
+        /// <summary>把 64 位 ID 折成 32 位（保持低位分布）。</summary>
+        /// <param name="id">输入 ID。</param>
+        /// <returns>32 位值。</returns>
+        [[nodiscard]] static UInt32 Fold(UInt64 id) noexcept
+        {
+            const UInt64 mixed = Hash(id);
+            return static_cast<UInt32>(mixed ^ (mixed >> 32));
+        }
+    };
+}

@@ -631,6 +631,102 @@ namespace ASL::CodeDom
         bool hasHeaderLines;
         /// <summary>每个打开的类各自的成员排版状态：0 无、1 字段、2 其它成员、3 注释。</summary>
         Collections::List<Int32> memberKinds;
+        public:
+        /// <summary>计算片段与分隔符拼接后的总字节数。</summary>
+        /// <param name="parts">片段数组。</param>
+        /// <param name="count">片段个数。</param>
+        /// <param name="separator">片段间分隔符。</param>
+        /// <returns>总字节数；空指针或零片段返回 0。</returns>
+        [[nodiscard]] static SizeType TotalLength(const StringView* parts,
+                                                    SizeType count,
+                                                    StringView separator) noexcept
+        {
+            if (parts == nullptr || count == 0) { return 0; }
+            SizeType total = 0;
+            for (SizeType i = 0; i < count; ++i) { total += parts[i].Length(); }
+            return total + separator.Length() * (count - 1);
+        }
+        /// <summary>把片段按分隔符追加到已有 String（一次预留）。</summary>
+        /// <param name="parts">片段数组。</param>
+        /// <param name="count">片段个数。</param>
+        /// <param name="separator">分隔符。</param>
+        /// <param name="output">目标字符串，保留原有内容。</param>
+        /// <returns>本次追加字节数。</returns>
+        [[nodiscard]] static SizeType AppendParts(const StringView* parts,
+                                                    SizeType count,
+                                                    StringView separator,
+                                                    String& output)
+        {
+            const SizeType added = TotalLength(parts, count, separator);
+            if (added == 0) { return 0; }
+            output.Reserve(output.Length() + added);
+            for (SizeType i = 0; i < count; ++i)
+            {
+                if (i != 0)
+                {
+                    const SizeType separatorLength = separator.Length();
+                    for (SizeType j = 0; j < separatorLength; ++j)
+                    {
+                        output.PushBack(separator[j]);
+                    }
+                }
+                const StringView part = parts[i];
+                for (SizeType j = 0; j < part.Length(); ++j)
+                {
+                    output.PushBack(part[j]);
+                }
+            }
+            return added;
+        }
+        /// <summary>追加带引号并双写内部引号的字面量。</summary>
+        /// <param name="text">原始文本。</param>
+        /// <param name="quote">引用字符。</param>
+        /// <param name="output">目标字符串，保留原有内容。</param>
+        /// <returns>本次追加字节数。</returns>
+        [[nodiscard]] static SizeType AppendQuoted(StringView text, char quote,
+                                                     String& output)
+        {
+            SizeType length = 2;
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
+            {
+                ++length;
+                if (text[i] == quote) { ++length; }
+            }
+            output.Reserve(output.Length() + length);
+            output.PushBack(quote);
+            for (SizeType i = 0; i < text.Length(); ++i)
+            {
+                if (text[i] == quote) { output.PushBack(quote); }
+                output.PushBack(text[i]);
+            }
+            output.PushBack(quote);
+            return length;
+        }
+        /// <summary>追加一行文本与行尾符。</summary>
+        /// <param name="text">行内容。</param>
+        /// <param name="eol">行尾符（如 "\\n" 或 "\\r\\n"）。</param>
+        /// <param name="output">目标字符串，保留原有内容。</param>
+        /// <returns>本次追加字节数。</returns>
+        [[nodiscard]] static SizeType AppendLine(StringView text, StringView eol,
+                                                   String& output)
+        {
+            output.Reserve(output.Length() + text.Length() + eol.Length());
+            SizeType added = 0;
+            const SizeType textLength = text.Length();
+            for (SizeType i = 0; i < textLength; ++i)
+            {
+                output.PushBack(text[i]);
+                ++added;
+            }
+            const SizeType eolLength = eol.Length();
+            for (SizeType i = 0; i < eolLength; ++i)
+            {
+                output.PushBack(eol[i]);
+                ++added;
+            }
+            return added;
+        }
     };
 
     // ========================================================================

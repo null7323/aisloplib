@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crc32::UpdateIso（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Cryptography.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Cryptography.html">Cryptography</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Crc32::UpdateIso</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Cryptography/Hash.h</code> · 第 122 行 · 命名空间 <code>ASL::Cryptography</code></p>
+<h2>签名</h2>
+<pre><code>static UInt32 UpdateIso(UInt32 state, const UInt8* data, SizeType length) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按 4 字节切片更新 CRC-32（IEEE 多项式 0xEDB88320）内部状态。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::UpdateIso(...)</code> 直接调用，无需实例。 返回类型：<code>UInt32</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>state</code></td><td><code>UInt32</code></td><td>当前内部状态（首次传 Init()）。</td></tr><tr><td><code>data</code></td><td><code>const UInt8*</code></td><td>字节起点（length 为 0 时可为空）。</td></tr><tr><td><code>length</code></td><td><code>SizeType</code></td><td>字节数。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UInt32</code></li>
+<li><strong>返回说明</strong>：更新后的内部状态。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Cryptography/Hash.h&quot;
+
+ASL::Cryptography::Crc32::UpdateIso(1, 1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>更新后的内部状态。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Cryptography/method/Crc32_Crc32~5f8d123a47.html">Crc32::Crc32</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Crc32_Reset~0a68980c29.html">Crc32::Reset</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Crc32_Update~16642b590f.html">Crc32::Update</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Crc32_Final~7d4147a8be.html">Crc32::Final</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Crc32_Compute~b5da4c580a.html">Crc32::Compute</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Crc32_Init~654fa47420.html">Crc32::Init</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Crc32_Finalize~37380f052c.html">Crc32::Finalize</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Crc32_UpdateIso~9371f2a33e.html">Crc32::UpdateIso</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Crc32_UpdateCastagnoli~8cb69d84f7.html">Crc32::UpdateCastagnoli</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Crc32_ComputeIso~c4eda7f4d3.html">Crc32::ComputeIso</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Crc32_ComputeCastagnoli~908b66018d.html">Crc32::ComputeCastagnoli</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Crc32_ComputeIso~983dfa38d3.html">Crc32::ComputeIso</a> <span class="badge">方法</span></li><li><a href="../../Cryptography/method/Crc32_UInt32~402aadc9cf.html">Crc32::UInt32</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>
