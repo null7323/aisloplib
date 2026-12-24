@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 150 |
-| 类型 / 别名 | 392 |
-| 方法 / 函数 | 2506 |
+| 头文件 | 156 |
+| 类型 / 别名 | 398 |
+| 方法 / 函数 | 2537 |
 | 字段 | 77 |
 | 枚举值 | 5 |
-| 符号总数 | 2980 |
-| 已文档化 | 2980 |
+| 符号总数 | 3017 |
+| 已文档化 | 3017 |
 
 ## 头文件
 
@@ -32,6 +32,7 @@
 - `ASL/Collections/BitsetCount.h`
 - `ASL/Collections/BitsetKernels.h`
 - `ASL/Collections/BitsetRangeOps.h`
+- `ASL/Collections/BlockBitsetKernels.h`
 - `ASL/Collections/BlockRangeSum.h`
 - `ASL/Collections/BloomFilter.h`
 - `ASL/Collections/BoundedQueue.h`
@@ -53,6 +54,7 @@
 - `ASL/Collections/CuckooFilterLite.h`
 - `ASL/Collections/DaryHeap.h`
 - `ASL/Collections/DedupAdjacentFast.h`
+- `ASL/Collections/DenseQueueKernels.h`
 - `ASL/Collections/Deque.h`
 - `ASL/Collections/Dictionary.h`
 - `ASL/Collections/DisjointSet.h`
@@ -65,6 +67,7 @@
 - `ASL/Collections/FixedCapacityMap.h`
 - `ASL/Collections/FlatMap.h`
 - `ASL/Collections/FlatSet.h`
+- `ASL/Collections/FlatSetKernels.h`
 - `ASL/Collections/FlattenIndex.h`
 - `ASL/Collections/ForwardLinkedList.h`
 - `ASL/Collections/FreeIndexPool.h`
@@ -75,6 +78,7 @@
 - `ASL/Collections/HeapPushPopFast.h`
 - `ASL/Collections/HeapsAndQueues.h`
 - `ASL/Collections/IndexBinaryHeap.h`
+- `ASL/Collections/IndexPoolKernels.h`
 - `ASL/Collections/InsertionSortLite.h`
 - `ASL/Collections/IntMapKernels.h`
 - `ASL/Collections/IntValueIndex.h`
@@ -105,6 +109,7 @@
 - `ASL/Collections/PersistentVector.h`
 - `ASL/Collections/PriorityBucketQueue.h`
 - `ASL/Collections/PriorityQueue.h`
+- `ASL/Collections/PriorityRingKernels.h`
 - `ASL/Collections/Queue.h`
 - `ASL/Collections/RadixHeap.h`
 - `ASL/Collections/RadixTree.h`
@@ -129,6 +134,7 @@
 - `ASL/Collections/SkewHeap.h`
 - `ASL/Collections/SkipList.h`
 - `ASL/Collections/SlidingWindowMin.h`
+- `ASL/Collections/SmallMapKernels.h`
 - `ASL/Collections/SmallMapLinear.h`
 - `ASL/Collections/SmallOrderedSet.h`
 - `ASL/Collections/SortedDictionary.h`
@@ -2635,6 +2641,95 @@ static SizeType CountRange(const UInt8* bits, SizeType bitCount, SizeType from, 
 - 参数 `from`：区间起点（含）。
 - 参数 `to`：区间终点（不含），超出 bitCount 时截断。
 - 返回：置位数量。
+## ASL/Collections/BlockBitsetKernels.h
+
+#### `BlockBitsetKernels`（类型）
+
+```cpp
+class BlockBitsetKernels final {
+```
+
+64 位分块位集批量运算内核内核。
+
+#### `BlockBitsetKernels::BlockBitsetKernels`（方法）
+
+```cpp
+BlockBitsetKernels()
+```
+
+静态类，禁止实例化。
+
+#### `BlockBitsetKernels::Set`（方法）
+
+```cpp
+static void Set(UInt64* words, SizeType bits, SizeType index, bool value) noexcept
+```
+
+设置单个位。
+
+- 参数 `words`：位集字数组。
+- 参数 `bits`：总位数。
+- 参数 `index`：位下标。
+- 参数 `value`：目标值。
+- 返回：无返回值。
+#### `BlockBitsetKernels::Test`（方法）
+
+```cpp
+static bool Test(const UInt64* words, SizeType bits, SizeType index) noexcept
+```
+
+读取单个位。
+
+- 参数 `words`：位集字数组。
+- 参数 `bits`：总位数。
+- 参数 `index`：位下标。
+- 返回：置位返回 true，越界返回 false。
+#### `BlockBitsetKernels::Count`（方法）
+
+```cpp
+static SizeType Count(const UInt64* words, SizeType wordCount) noexcept
+```
+
+统计置位数量。
+
+- 参数 `words`：位集字数组。
+- 参数 `wordCount`：字数量。
+- 返回：置位数。
+#### `BlockBitsetKernels::AndInto`（方法）
+
+```cpp
+static void AndInto(UInt64* target, const UInt64* source, SizeType wordCount) noexcept
+```
+
+按字执行与运算。
+
+- 参数 `target`：目标位集。
+- 参数 `source`：源位集。
+- 参数 `wordCount`：字数量。
+- 返回：无返回值。
+#### `BlockBitsetKernels::OrInto`（方法）
+
+```cpp
+static void OrInto(UInt64* target, const UInt64* source, SizeType wordCount) noexcept
+```
+
+按字执行或运算。
+
+- 参数 `target`：目标位集。
+- 参数 `source`：源位集。
+- 参数 `wordCount`：字数量。
+- 返回：无返回值。
+#### `BlockBitsetKernels::FirstSet`（方法）
+
+```cpp
+static SizeType FirstSet(const UInt64* words, SizeType bits) noexcept
+```
+
+查找首个置位下标。
+
+- 参数 `words`：位集字数组。
+- 参数 `bits`：总位数。
+- 返回：首个置位下标，全零返回 bits。
 ## ASL/Collections/BlockRangeSum.h
 
 #### `BlockRangeSum`（类型）
@@ -6911,6 +7006,81 @@ static SizeType LongestRepeat(const Int32* data, SizeType count) noexcept
 - 参数 `data`：数组。
 - 参数 `count`：元素个数。
 - 返回：最长重复段长度（全不重复返回 1）。
+## ASL/Collections/DenseQueueKernels.h
+
+#### `DenseQueueKernels`（类型）
+
+```cpp
+class DenseQueueKernels final {
+```
+
+定容环形队列批量操作内核内核。
+
+#### `DenseQueueKernels::DenseQueueKernels`（方法）
+
+```cpp
+DenseQueueKernels()
+```
+
+静态类，禁止实例化。
+
+#### `DenseQueueKernels::Push`（方法）
+
+```cpp
+static bool Push(UInt32* buffer, SizeType capacity, SizeType& head, SizeType& count, UInt32 value) noexcept
+```
+
+向环形队列尾端入队。
+
+- 参数 `buffer`：存储数组。
+- 参数 `capacity`：容量。
+- 参数 `head`：队头下标。
+- 参数 `count`：当前元素数。
+- 参数 `value`：入队值。
+- 返回：未满返回 true。
+#### `DenseQueueKernels::Pop`（方法）
+
+```cpp
+static bool Pop(UInt32* buffer, SizeType capacity, SizeType& head, SizeType& count, UInt32& value) noexcept
+```
+
+从队头出队。
+
+- 参数 `buffer`：存储数组。
+- 参数 `capacity`：容量。
+- 参数 `head`：队头下标。
+- 参数 `count`：当前元素数。
+- 参数 `value`：输出值。
+- 返回：非空返回 true。
+#### `DenseQueueKernels::Peek`（方法）
+
+```cpp
+static bool Peek(const UInt32* buffer, SizeType capacity, SizeType head, SizeType count, UInt32& value) noexcept
+```
+
+查看队头元素。
+
+- 参数 `buffer`：存储数组。
+- 参数 `capacity`：容量。
+- 参数 `head`：队头下标。
+- 参数 `count`：当前元素数。
+- 参数 `value`：输出值。
+- 返回：非空返回 true。
+#### `DenseQueueKernels::Drain`（方法）
+
+```cpp
+static SizeType Drain(UInt32* buffer, SizeType capacity, SizeType& head, SizeType& count, UInt32* output, SizeType limit) noexcept
+```
+
+按 FIFO 顺序批量出队。
+
+- 参数 `buffer`：存储数组。
+- 参数 `capacity`：容量。
+- 参数 `head`：队头下标。
+- 参数 `count`：当前元素数。
+- 参数 `output`：输出数组。
+- 参数 `limit`：最大取出数。
+- 返回：实际取出元素数。
 ## ASL/Collections/Deque.h
 
 #### `DequeGeometry`（类型）
@@ -10407,6 +10577,74 @@ bool operator!=(const FlatSet& other) const
 
 - 参数 `other`：被比较集合。
 - 返回：不等时返回 true。
+## ASL/Collections/FlatSetKernels.h
+
+#### `FlatSetKernels`（类型）
+
+```cpp
+class FlatSetKernels final {
+```
+
+有序扁平集合二分操作内核内核。
+
+#### `FlatSetKernels::FlatSetKernels`（方法）
+
+```cpp
+FlatSetKernels()
+```
+
+静态类，禁止实例化。
+
+#### `FlatSetKernels::Contains`（方法）
+
+```cpp
+static bool Contains(const Int32* data, SizeType length, Int32 value) noexcept
+```
+
+二分查找有序数组。
+
+- 参数 `data`：升序数组。
+- 参数 `length`：元素个数。
+- 参数 `value`：目标值。
+- 返回：存在返回 true。
+#### `FlatSetKernels::Insert`（方法）
+
+```cpp
+static bool Insert(Int32* data, SizeType& length, SizeType capacity, Int32 value) noexcept
+```
+
+向有序唯一数组插入元素。
+
+- 参数 `data`：升序数组。
+- 参数 `length`：输入输出元素数。
+- 参数 `capacity`：数组容量。
+- 参数 `value`：待插入值。
+- 返回：插入成功返回 true，重复或满返回 false。
+#### `FlatSetKernels::Erase`（方法）
+
+```cpp
+static bool Erase(Int32* data, SizeType& length, Int32 value) noexcept
+```
+
+从有序数组删除元素。
+
+- 参数 `data`：升序数组。
+- 参数 `length`：输入输出元素数。
+- 参数 `value`：待删除值。
+- 返回：删除成功返回 true。
+#### `FlatSetKernels::IntersectCount`（方法）
+
+```cpp
+static SizeType IntersectCount(const Int32* a, SizeType na, const Int32* b, SizeType nb) noexcept
+```
+
+双指针统计两个有序集合交集大小。
+
+- 参数 `a`：第一组升序数组。
+- 参数 `na`：第一组长度。
+- 参数 `b`：第二组升序数组。
+- 参数 `nb`：第二组长度。
+- 返回：交集元素个数。
 ## ASL/Collections/FlattenIndex.h
 
 #### `FlattenIndex`（类型）
@@ -12659,6 +12897,61 @@ void Clear() noexcept
 清空堆与 id 映射；比较器保持不变，对象可继续使用。
 
 - 说明：positions 一并清空，下一次 Insert 会按需重新扩展到所需 id 槽位。
+## ASL/Collections/IndexPoolKernels.h
+
+#### `IndexPoolKernels`（类型）
+
+```cpp
+class IndexPoolKernels final {
+```
+
+空闲索引池复用内核内核。
+
+#### `IndexPoolKernels::IndexPoolKernels`（方法）
+
+```cpp
+IndexPoolKernels()
+```
+
+静态类，禁止实例化。
+
+#### `IndexPoolKernels::Acquire`（方法）
+
+```cpp
+static bool Acquire(UInt32* freeList, SizeType& freeCount, UInt32& nextFresh, UInt32& index) noexcept
+```
+
+优先复用回收槽位，否则分配新索引。
+
+- 参数 `freeList`：空闲栈数组。
+- 参数 `freeCount`：空闲数量。
+- 参数 `nextFresh`：下一个新索引。
+- 参数 `index`：输出索引。
+- 返回：有可用索引返回 true。
+#### `IndexPoolKernels::Release`（方法）
+
+```cpp
+static bool Release(UInt32* freeList, SizeType& freeCount, SizeType capacity, UInt32 index) noexcept
+```
+
+回收索引到空闲栈。
+
+- 参数 `freeList`：空闲栈数组。
+- 参数 `freeCount`：空闲数量。
+- 参数 `capacity`：空闲栈容量。
+- 参数 `index`：待回收索引。
+- 返回：空闲栈未满返回 true。
+#### `IndexPoolKernels::LiveCount`（方法）
+
+```cpp
+static SizeType LiveCount(UInt32 nextFresh, SizeType freeCount) noexcept
+```
+
+计算当前存活索引数。
+
+- 参数 `nextFresh`：下一个新索引。
+- 参数 `freeCount`：空闲数量。
+- 返回：存活数量。
 ## ASL/Collections/InsertionSortLite.h
 
 #### `InsertionSortLite`（类型）
@@ -16800,6 +17093,74 @@ void Swap(PriorityQueue& other) noexcept
 
 - 参数 `other`：参与比较或合并的另一个对象。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Collections/PriorityRingKernels.h
+
+#### `PriorityRingKernels`（类型）
+
+```cpp
+class PriorityRingKernels final {
+```
+
+定容双端优先堆内核内核。
+
+#### `PriorityRingKernels::PriorityRingKernels`（方法）
+
+```cpp
+PriorityRingKernels()
+```
+
+静态类，禁止实例化。
+
+#### `PriorityRingKernels::PushMax`（方法）
+
+```cpp
+static bool PushMax(Int32* heap, SizeType capacity, SizeType& count, Int32 value) noexcept
+```
+
+向最大堆插入元素。
+
+- 参数 `heap`：堆数组。
+- 参数 `capacity`：容量。
+- 参数 `count`：当前元素数。
+- 参数 `value`：插入值。
+- 返回：未满返回 true。
+#### `PriorityRingKernels::PopMax`（方法）
+
+```cpp
+static bool PopMax(Int32* heap, SizeType& count, Int32& value) noexcept
+```
+
+弹出最大元素。
+
+- 参数 `heap`：堆数组。
+- 参数 `count`：当前元素数。
+- 参数 `value`：输出最大值。
+- 返回：非空返回 true。
+#### `PriorityRingKernels::PushMin`（方法）
+
+```cpp
+static bool PushMin(Int32* heap, SizeType capacity, SizeType& count, Int32 value) noexcept
+```
+
+向最小堆插入元素（值取反存储）。
+
+- 参数 `heap`：堆数组。
+- 参数 `capacity`：容量。
+- 参数 `count`：当前元素数。
+- 参数 `value`：插入值。
+- 返回：未满返回 true。
+#### `PriorityRingKernels::PopMin`（方法）
+
+```cpp
+static bool PopMin(Int32* heap, SizeType& count, Int32& value) noexcept
+```
+
+弹出最小元素。
+
+- 参数 `heap`：堆数组。
+- 参数 `count`：当前元素数。
+- 参数 `value`：输出最小值。
+- 返回：非空返回 true。
 ## ASL/Collections/Queue.h
 
 #### `Queue`（类型）
@@ -19168,6 +19529,77 @@ static SizeType Compute(const Int32* data, SizeType count, SizeType window, Int3
 - 参数 `window`：窗口宽度，需大于 0。
 - 参数 `output`：输出缓冲区，长度为 count - window + 1。
 - 返回：输出窗口最小值个数；参数非法返回 0。
+## ASL/Collections/SmallMapKernels.h
+
+#### `SmallMapKernels`（类型）
+
+```cpp
+class SmallMapKernels final {
+```
+
+定容开放寻址整型映射内核内核。
+
+#### `SmallMapKernels::SmallMapKernels`（方法）
+
+```cpp
+SmallMapKernels()
+```
+
+静态类，禁止实例化。
+
+#### `SmallMapKernels::Mix`（方法）
+
+```cpp
+static UInt64 Mix(UInt64 key) noexcept
+```
+
+整型键雪崩混合。
+
+- 参数 `key`：原始键。
+- 返回：混合值。
+#### `SmallMapKernels::Put`（方法）
+
+```cpp
+static bool Put(UInt64* keys, Int32* values, SizeType capacity, UInt64 key, Int32 value, bool* used = nullptr)
+```
+
+插入或更新键值对（空键用 used 标志判定）。
+
+- 参数 `keys`：键数组。
+- 参数 `values`：值数组。
+- 参数 `capacity`：容量（2 的幂）。
+- 参数 `key`：键。
+- 参数 `value`：值。
+- 参数 `used`：可选占用标记数组。
+- 返回：写入成功返回 true，表满返回 false。
+#### `SmallMapKernels::Get`（方法）
+
+```cpp
+static bool Get(const UInt64* keys, const Int32* values, SizeType capacity, UInt64 key, Int32& value, const bool* used = nullptr) noexcept
+```
+
+查找键对应值。
+
+- 参数 `keys`：键数组。
+- 参数 `values`：值数组。
+- 参数 `capacity`：容量。
+- 参数 `key`：键。
+- 参数 `value`：输出值。
+- 参数 `used`：可选占用标记数组。
+- 返回：找到返回 true。
+#### `SmallMapKernels::Erase`（方法）
+
+```cpp
+static bool Erase(UInt64* keys, SizeType capacity, UInt64 key, bool* used = nullptr) noexcept
+```
+
+删除键（开放寻址回填占位）。
+
+- 参数 `keys`：键数组。
+- 参数 `capacity`：容量。
+- 参数 `key`：键。
+- 参数 `used`：可选占用标记数组。
+- 返回：存在并删除返回 true。
 ## ASL/Collections/SmallMapLinear.h
 
 #### `SmallMapLinear`（类型）

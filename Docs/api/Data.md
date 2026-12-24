@@ -4,22 +4,26 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 35 |
-| 类型 / 别名 | 116 |
-| 方法 / 函数 | 721 |
+| 头文件 | 44 |
+| 类型 / 别名 | 125 |
+| 方法 / 函数 | 756 |
 | 字段 | 70 |
 | 枚举值 | 78 |
-| 符号总数 | 985 |
-| 已文档化 | 985 |
+| 符号总数 | 1029 |
+| 已文档化 | 1029 |
 
 ## 头文件
 
 - `ASL/Data/BinKernels.h`
+- `ASL/Data/BucketStatsKernels.h`
+- `ASL/Data/ChiSquareStats.h`
 - `ASL/Data/ColumnFilter.h`
 - `ASL/Data/ColumnMean.h`
 - `ASL/Data/ColumnMinMax.h`
+- `ASL/Data/ColumnScanKernels.h`
 - `ASL/Data/ColumnStats.h`
 - `ASL/Data/ContentDefinedChunking.h`
+- `ASL/Data/CrossTabCount.h`
 - `ASL/Data/Data.h`
 - `ASL/Data/DataTable.h`
 - `ASL/Data/DataValue.h`
@@ -30,17 +34,21 @@
 - `ASL/Data/MaskRows.h`
 - `ASL/Data/MaskText.h`
 - `ASL/Data/MatrixStatsKernels.h`
+- `ASL/Data/MatrixTransposeKernels.h`
 - `ASL/Data/MostFrequent.h`
+- `ASL/Data/MovingStats.h`
 - `ASL/Data/OneHotEncoder.h`
 - `ASL/Data/OutlierFilter.h`
 - `ASL/Data/PropertyGraph.h`
 - `ASL/Data/QueryBuilder.h`
 - `ASL/Data/RankStats.h`
 - `ASL/Data/ReservoirSampleKernels.h`
+- `ASL/Data/RowCodecsKernels.h`
 - `ASL/Data/RowMaskApply.h`
 - `ASL/Data/RowMean.h`
 - `ASL/Data/RowSum.h`
 - `ASL/Data/RowWindow.h`
+- `ASL/Data/SparseVectorOps.h`
 - `ASL/Data/SqlParser.h`
 - `ASL/Data/SqlTypes.h`
 - `ASL/Data/TableColumnCount.h`
@@ -48,6 +56,7 @@
 - `ASL/Data/TableFilterKernels.h`
 - `ASL/Data/TableTranspose.h`
 - `ASL/Data/VectorOpsKernels.h`
+- `ASL/Data/ZScoreNorm.h`
 - `ASL/Data/Common/DbCommon.h`
 
 ## ASL/Data/BinKernels.h
@@ -131,6 +140,114 @@ static SizeType ZeroBins(SizeType* counts, SizeType bins) noexcept
 - 参数 `counts`：计数数组。
 - 参数 `bins`：桶数量。
 - 返回：清零元素个数。
+## ASL/Data/BucketStatsKernels.h
+
+#### `BucketStatsKernels`（类型）
+
+```cpp
+class BucketStatsKernels final {
+```
+
+等宽分箱直方图与桶统计内核内核。
+
+#### `BucketStatsKernels::BucketStatsKernels`（方法）
+
+```cpp
+BucketStatsKernels()
+```
+
+静态类，禁止实例化。
+
+#### `BucketStatsKernels::Histogram`（方法）
+
+```cpp
+static bool Histogram(const Int32* data, SizeType length, Int32 low, Int32 high, SizeType* counts, SizeType bins)
+```
+
+按 [low,high) 等宽分箱统计。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `low`：下界（含）。
+- 参数 `high`：上界（不含）。
+- 参数 `counts`：输出计数数组。
+- 参数 `bins`：桶数。
+- 返回：参数合法返回 true，越界值被忽略。
+#### `BucketStatsKernels::TopBucket`（方法）
+
+```cpp
+static SizeType TopBucket(const SizeType* counts, SizeType bins) noexcept
+```
+
+返回计数最大的桶下标（并列取靠前）。
+
+- 参数 `counts`：计数数组。
+- 参数 `bins`：桶数。
+- 返回：桶下标，空数组返回 0。
+#### `BucketStatsKernels::BucketMean`（方法）
+
+```cpp
+static double BucketMean(const SizeType* counts, SizeType bins, SizeType bin) noexcept
+```
+
+计算指定桶计数占全部样本的比例。
+
+- 参数 `counts`：计数数组。
+- 参数 `bins`：桶数。
+- 参数 `bin`：目标桶。
+- 返回：占比，总数或下标非法返回 0。
+## ASL/Data/ChiSquareStats.h
+
+#### `ChiSquareStats`（类型）
+
+```cpp
+class ChiSquareStats final {
+```
+
+卡方拟合优度统计量工具内核。
+
+#### `ChiSquareStats::ChiSquareStats`（方法）
+
+```cpp
+ChiSquareStats()
+```
+
+静态类，禁止实例化。
+
+#### `ChiSquareStats::Statistic`（方法）
+
+```cpp
+static bool Statistic(const SizeType* observed, const double* expected, SizeType count, double& chi2)
+```
+
+计算 Σ(O-E)²/E。
+
+- 参数 `observed`：观测频数数组。
+- 参数 `expected`：期望频数数组。
+- 参数 `count`：类别数。
+- 参数 `chi2`：输出卡方统计量。
+- 返回：期望值全为正返回 true。
+#### `ChiSquareStats::UniformExpected`（方法）
+
+```cpp
+static double UniformExpected(const SizeType* observed, SizeType count) noexcept
+```
+
+计算均匀分布下的期望频数（总和为 0 时返回 0）。
+
+- 参数 `observed`：观测频数。
+- 参数 `count`：类别数。
+- 返回：期望频数。
+#### `ChiSquareStats::DegreesOfFreedom`（方法）
+
+```cpp
+static SizeType DegreesOfFreedom(SizeType count) noexcept
+```
+
+计算卡方自由度（count-1）。
+
+- 参数 `count`：类别数。
+- 返回：自由度。
 ## ASL/Data/ColumnFilter.h
 
 #### `ColumnFilter`（类型）
@@ -225,6 +342,66 @@ static SizeType Compute(const Int32* matrix, SizeType rows, SizeType cols, Int32
 - 参数 `mins`：输出每列最小值数组。
 - 参数 `maxs`：输出每列最大值数组。
 - 返回：输出的列数；行数或列数为 0 返回 0。
+## ASL/Data/ColumnScanKernels.h
+
+#### `ColumnScanKernels`（类型）
+
+```cpp
+class ColumnScanKernels final {
+```
+
+行优先表格列扫描统计内核内核。
+
+#### `ColumnScanKernels::ColumnScanKernels`（方法）
+
+```cpp
+ColumnScanKernels()
+```
+
+静态类，禁止实例化。
+
+#### `ColumnScanKernels::SumColumn`（方法）
+
+```cpp
+static Int64 SumColumn(const Int32* table, SizeType rows, SizeType cols, SizeType column) noexcept
+```
+
+对指定列求和。
+
+- 参数 `table`：行优先矩阵。
+- 参数 `rows`：行数。
+- 参数 `cols`：列数。
+- 参数 `column`：目标列。
+- 返回：列和，列越界返回 0。
+#### `ColumnScanKernels::MinMaxColumn`（方法）
+
+```cpp
+static bool MinMaxColumn(const Int32* table, SizeType rows, SizeType cols, SizeType column, Int32& minValue, Int32& maxValue) noexcept
+```
+
+求指定列最小与最大值。
+
+- 参数 `table`：行优先矩阵。
+- 参数 `rows`：行数。
+- 参数 `cols`：列数。
+- 参数 `column`：目标列。
+- 参数 `minValue`：输出最小值。
+- 参数 `maxValue`：输出最大值。
+- 返回：列有效且非空返回 true。
+#### `ColumnScanKernels::CountEqual`（方法）
+
+```cpp
+static SizeType CountEqual(const Int32* table, SizeType rows, SizeType cols, SizeType column, Int32 target) noexcept
+```
+
+统计指定列等于目标值的行数。
+
+- 参数 `table`：行优先矩阵。
+- 参数 `rows`：行数。
+- 参数 `cols`：列数。
+- 参数 `column`：目标列。
+- 参数 `target`：目标值。
+- 返回：命中行数。
 ## ASL/Data/ColumnStats.h
 
 #### `ColumnStatsSummary`（类型）
@@ -415,6 +592,65 @@ void Chunk(const UInt8* data, SizeType size, std::vector<ContentDefinedChunk>& c
 - 参数 `data`：输入字节；空指针视为空输入。
 - 参数 `size`：字节数。
 - 参数 `chunks`：输出块列表（覆盖旧内容）。
+## ASL/Data/CrossTabCount.h
+
+#### `CrossTabCount`（类型）
+
+```cpp
+class CrossTabCount final {
+```
+
+双类别交叉频数统计工具内核。
+
+#### `CrossTabCount::CrossTabCount`（方法）
+
+```cpp
+CrossTabCount()
+```
+
+静态类，禁止实例化。
+
+#### `CrossTabCount::Count`（方法）
+
+```cpp
+static bool Count(const Int32* a, const Int32* b, SizeType length, SizeType rows, SizeType cols, SizeType* table)
+```
+
+统计 (a,b) 组合在二维表中的频数。
+
+- 参数 `a`：第一类数组。
+- 参数 `b`：第二类数组。
+- 参数 `length`：样本数。
+- 参数 `rows`：第一类类别数。
+- 参数 `cols`：第二类类别数。
+- 参数 `table`：输出行优先计数表（先清零）。
+- 返回：类别数合法返回 true。
+#### `CrossTabCount::RowTotal`（方法）
+
+```cpp
+static SizeType RowTotal(const SizeType* table, SizeType rows, SizeType cols, SizeType row) noexcept
+```
+
+求交叉表某行合计。
+
+- 参数 `table`：计数表。
+- 参数 `rows`：行数。
+- 参数 `cols`：列数。
+- 参数 `row`：目标行。
+- 返回：行合计。
+#### `CrossTabCount::ColumnTotal`（方法）
+
+```cpp
+static SizeType ColumnTotal(const SizeType* table, SizeType rows, SizeType cols, SizeType column) noexcept
+```
+
+求交叉表某列合计。
+
+- 参数 `table`：计数表。
+- 参数 `rows`：行数。
+- 参数 `cols`：列数。
+- 参数 `column`：目标列。
+- 返回：列合计。
 ## ASL/Data/Data.h
 
 #### `BoolParseFast`（类型）
@@ -5154,6 +5390,59 @@ static SizeType NormalizeMinMax(const Int32* data, SizeType count, Int32 low, In
 - 参数 `high`：输出上界。
 - 参数 `output`：输出数组。
 - 返回：输出元素个数；空数组返回 0。
+## ASL/Data/MatrixTransposeKernels.h
+
+#### `MatrixTransposeKernels`（类型）
+
+```cpp
+class MatrixTransposeKernels final {
+```
+
+矩阵转置与对称性检查内核内核。
+
+#### `MatrixTransposeKernels::MatrixTransposeKernels`（方法）
+
+```cpp
+MatrixTransposeKernels()
+```
+
+静态类，禁止实例化。
+
+#### `MatrixTransposeKernels::Transpose`（方法）
+
+```cpp
+static void Transpose(const Int32* source, SizeType rows, SizeType cols, Int32* target) noexcept
+```
+
+将行优先矩阵转置写入目标矩阵。
+
+- 参数 `source`：源矩阵。
+- 参数 `rows`：源行数。
+- 参数 `cols`：源列数。
+- 参数 `target`：目标矩阵（cols×rows）。
+- 返回：无返回值。
+#### `MatrixTransposeKernels::IsSymmetricSquare`（方法）
+
+```cpp
+static bool IsSymmetricSquare(const Int32* matrix, SizeType size) noexcept
+```
+
+判断方阵是否对称。
+
+- 参数 `matrix`：输入方阵。
+- 参数 `size`：边长。
+- 返回：对称返回 true。
+#### `MatrixTransposeKernels::DiagonalSum`（方法）
+
+```cpp
+static Int64 DiagonalSum(const Int32* matrix, SizeType size) noexcept
+```
+
+求方阵主对角线之和。
+
+- 参数 `matrix`：输入方阵。
+- 参数 `size`：边长。
+- 返回：对角线之和。
 ## ASL/Data/MostFrequent.h
 
 #### `MostFrequent`（类型）
@@ -5185,6 +5474,65 @@ static bool Find(const Int32* data, SizeType count, Int32& key, SizeType& freque
 - 参数 `key`：输出众数。
 - 参数 `frequency`：输出出现次数。
 - 返回：非空数组返回 true；并列时返回较小的值。
+## ASL/Data/MovingStats.h
+
+#### `MovingStats`（类型）
+
+```cpp
+class MovingStats final {
+```
+
+滑动窗口均值与极值工具内核。
+
+#### `MovingStats::MovingStats`（方法）
+
+```cpp
+MovingStats()
+```
+
+静态类，禁止实例化。
+
+#### `MovingStats::Push`（方法）
+
+```cpp
+static bool Push(Int64* ring, SizeType capacity, SizeType& head, SizeType& count, Int64& sum, Int64 value)
+```
+
+写入样本并维护窗口总和。
+
+- 参数 `ring`：环形缓冲。
+- 参数 `capacity`：容量。
+- 参数 `head`：队头下标。
+- 参数 `count`：当前数量。
+- 参数 `sum`：窗口总和（输入输出）。
+- 参数 `value`：新样本。
+- 返回：容量非零返回 true。
+#### `MovingStats::Mean`（方法）
+
+```cpp
+static double Mean(Int64 sum, SizeType count) noexcept
+```
+
+由窗口总和与数量计算均值。
+
+- 参数 `sum`：窗口总和。
+- 参数 `count`：样本数。
+- 返回：均值。
+#### `MovingStats::MinMax`（方法）
+
+```cpp
+static bool MinMax(const Int64* ring, SizeType capacity, SizeType head, SizeType count, Int64& minValue, Int64& maxValue) noexcept
+```
+
+求窗口内最小与最大值。
+
+- 参数 `ring`：环形缓冲。
+- 参数 `capacity`：容量。
+- 参数 `head`：队头下标。
+- 参数 `count`：样本数。
+- 参数 `minValue`：输出最小值。
+- 参数 `maxValue`：输出最大值。
+- 返回：非空返回 true。
 ## ASL/Data/OneHotEncoder.h
 
 #### `OneHotEncoder`（类型）
@@ -6132,6 +6480,60 @@ static SizeType Shuffle(Int32* data, SizeType count, UInt32 seed) noexcept
 - 参数 `count`：元素个数。
 - 参数 `seed`：随机种子。
 - 返回：处理元素个数。
+## ASL/Data/RowCodecsKernels.h
+
+#### `RowCodecsKernels`（类型）
+
+```cpp
+class RowCodecsKernels final {
+```
+
+行位图打包与解包内核内核。
+
+#### `RowCodecsKernels::RowCodecsKernels`（方法）
+
+```cpp
+RowCodecsKernels()
+```
+
+静态类，禁止实例化。
+
+#### `RowCodecsKernels::PackBits`（方法）
+
+```cpp
+static void PackBits(const UInt8* row, SizeType count, UInt64* words, SizeType wordCount) noexcept
+```
+
+把 0/1 字节行打包为 64 位字。
+
+- 参数 `row`：输入字节行。
+- 参数 `count`：元素个数。
+- 参数 `words`：输出字数组（先清零）。
+- 参数 `wordCount`：字数量。
+- 返回：无返回值。
+#### `RowCodecsKernels::UnpackBits`（方法）
+
+```cpp
+static void UnpackBits(const UInt64* words, SizeType count, UInt8* row) noexcept
+```
+
+把位图还原为 0/1 字节行。
+
+- 参数 `words`：输入字数组。
+- 参数 `count`：元素个数。
+- 参数 `row`：输出字节行。
+- 返回：无返回值。
+#### `RowCodecsKernels::CountPacked`（方法）
+
+```cpp
+static SizeType CountPacked(const UInt64* words, SizeType count) noexcept
+```
+
+统计打包位图中置位数量。
+
+- 参数 `words`：输入字数组。
+- 参数 `count`：有效位数。
+- 返回：置位数。
 ## ASL/Data/RowMaskApply.h
 
 #### `RowMaskApply`（类型）
@@ -6267,6 +6669,68 @@ static void Window(SizeType total, SizeType pageIndex, SizeType pageSize, SizeTy
 - 参数 `pageSize`：每页行数。
 - 参数 `begin`：输出起始行下标。
 - 参数 `count`：输出本页行数；越界页为 0。
+## ASL/Data/SparseVectorOps.h
+
+#### `SparseVectorOps`（类型）
+
+```cpp
+class SparseVectorOps final {
+```
+
+稀疏向量点积与合并工具内核。
+
+#### `SparseVectorOps::SparseVectorOps`（方法）
+
+```cpp
+SparseVectorOps()
+```
+
+静态类，禁止实例化。
+
+#### `SparseVectorOps::DotProduct`（方法）
+
+```cpp
+static Int64 DotProduct(const SizeType* ia, const Int32* va, SizeType na, const SizeType* ib, const Int32* vb, SizeType nb) noexcept
+```
+
+计算两个按下标升序存储的稀疏向量点积。
+
+- 参数 `ia`：第一组下标。
+- 参数 `va`：第一组值。
+- 参数 `na`：第一组非零数。
+- 参数 `ib`：第二组下标。
+- 参数 `vb`：第二组值。
+- 参数 `nb`：第二组非零数。
+- 返回：点积结果。
+#### `SparseVectorOps::Merge`（方法）
+
+```cpp
+static SizeType Merge(const SizeType* ia, const Int32* va, SizeType na, const SizeType* ib, const Int32* vb, SizeType nb, SizeType* outIdx, Int32* outVal, SizeType capacity)
+```
+
+合并两个稀疏向量同下标值相加。
+
+- 参数 `ia`：第一组下标。
+- 参数 `va`：第一组值。
+- 参数 `na`：第一组长度。
+- 参数 `ib`：第二组下标。
+- 参数 `vb`：第二组值。
+- 参数 `nb`：第二组长度。
+- 参数 `outIdx`：输出下标。
+- 参数 `outVal`：输出值。
+- 参数 `capacity`：输出容量。
+- 返回：非零项数，容量不足返回 0。
+#### `SparseVectorOps::SquaredNorm`（方法）
+
+```cpp
+static Int64 SquaredNorm(const Int32* values, SizeType count) noexcept
+```
+
+计算非零值平方和。
+
+- 参数 `values`：值数组。
+- 参数 `count`：长度。
+- 返回：平方和。
 ## ASL/Data/SqlParser.h
 
 #### `SqlStatementKind`（类型）
@@ -8039,6 +8503,49 @@ static SizeType Fill(Int32* data, SizeType count, Int32 value) noexcept
 - 参数 `count`：元素个数。
 - 参数 `value`：填充值。
 - 返回：写入元素个数。
+## ASL/Data/ZScoreNorm.h
+
+#### `ZScoreNorm`（类型）
+
+```cpp
+class ZScoreNorm final {
+```
+
+均值标准差标准化工具内核。
+
+#### `ZScoreNorm::ZScoreNorm`（方法）
+
+```cpp
+ZScoreNorm()
+```
+
+静态类，禁止实例化。
+
+#### `ZScoreNorm::MeanStd`（方法）
+
+```cpp
+static bool MeanStd(const double* data, SizeType length, double& mean, double& stddev) noexcept
+```
+
+计算总体均值与标准差。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `mean`：输出均值。
+- 参数 `stddev`：输出标准差。
+- 返回：非空返回 true。
+#### `ZScoreNorm::Normalize`（方法）
+
+```cpp
+static bool Normalize(const double* data, SizeType length, double* output)
+```
+
+按总体标准差标准化到零均值单位方差。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `output`：输出数组。
+- 返回：标准差非零返回 true。
 ## ASL/Data/Common/DbCommon.h
 
 #### `DbType`（类型）

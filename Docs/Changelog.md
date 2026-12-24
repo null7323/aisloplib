@@ -4,6 +4,35 @@
 
 ## 2026-12-24
 
+### 第 2002-2051 批：五十轮容器格式、协议编解码与工具扩充
+新增 50 个多方法解析/编解码/工具头与配套测试：
+- Formats：`AppleDoubleHeader`、`BplistHeader`、`DebControlParse`、`FatMachOHeader`、`LhaHeader`、`MachoLoadCommand`、`NesRomHeader`、`PeResourceDirectory`、`UdfVolumeDescriptor`、`ZipLocalFileHeader`
+- Text：`CamelCaseSplit`、`LineWrapGreedy`、`TabExpand`、`AsciiArtBar`、`ReadableDuration`、`SqlLikeMatch`、`UnicodeEscapeDecode`
+- Net：`AcceptLanguageParse`、`Ipv6CompressLite`、`HttpViaParse`、`SmtpReplyParse`、`UrlUserInfoSplit`
+- Serialization：`MsgPackHeadDecode`、`JsonPointerEscape`、`Utf32Codec`、`Base45Codec`、`TlvLengthCodec`
+- Data：`CrossTabCount`、`ZScoreNorm`、`ChiSquareStats`、`MovingStats`、`SparseVectorOps`
+- IO：`AtomicTempPath`、`FileSizeFormat`、`DirectoryDepth`、`PathRelativeTo`
+- Runtime：`CpuTimeFormat`、`RetryPolicyLite`、`ParsedArgsLite`
+- Diagnostics：`LogTemplateHash`、`LatencyHistogram`
+- Cryptography：`MurmurFinalizerLite`、`SipRoundLite`、`HmacXorPad`
+- CodeDom：`CppIncludeGraph`、`MacroArgSplit`、`DocTagExtract`；Scripting：`StackFrameLite`、`OpcodeDispatchTable`；Algorithms：`TopKSelection`
+同步接入 `ASL/ASL.h`、`build.sh`、`Docs/Modules.md` 与逐符号网页。
+
+### 第 1952-2001 批：五十轮性能内核与算法优化
+围绕 Text、Algorithms、Collections、Serialization、Data、Net、IO、Runtime、Diagnostics、Cryptography、CodeDom、Formats 新增 50 个多方法性能内核头文件与配套测试：
+- Text：`CharClassKernels`、`LineSliceKernels`、`Utf8ValidateKernels`、`WordScanKernels`、`QuoteScanKernels`、`NumberFormatKernels`、`EscapeScanKernels`、`ColumnLayoutKernels`
+- Algorithms：`KadaneKernels`、`TwoPointerKernels`、`PrefixHashKernels`、`HeapSelectKernels`、`BitTrickKernels`、`RotateKernels`、`RunLengthKernels`、`IntervalKernels`、`GridScanKernels`、`PartitionKernels`
+- Collections：`FlatSetKernels`、`DenseQueueKernels`、`BlockBitsetKernels`、`SmallMapKernels`、`PriorityRingKernels`、`IndexPoolKernels`
+- Serialization：`VarintStreamKernels`、`HexStreamKernels`、`CrcTableKernels`、`JsonTokenKernels`
+- Data：`ColumnScanKernels`、`BucketStatsKernels`、`MatrixTransposeKernels`、`RowCodecsKernels`
+- Net：`HeaderMapKernels`、`UrlDecodeKernels`、`IpPrefixKernels`、`PortListKernels`
+- IO：`PathSplitKernels`、`LineFeedKernels`、`WildcardKernels`、`BufferViewKernels`
+- Runtime：`ClockMathKernels`、`SpinBackoffKernels`、`BitsetPackKernels`
+- Diagnostics：`TallyKernels`、`RollingMetricKernels`
+- Cryptography：`DigestMixKernels`、`Base64StreamKernels`、`XorFoldKernels`
+- CodeDom：`IdentifierScanKernels`；Formats：`MagicScanKernels`
+同步接入 `ASL/ASL.h`、`build.sh`、`Docs/Modules.md` 与逐符号网页。
+
 ### 第 1902-1951 批：五十轮格式、文本、协议与编码扩充
 新增 50 个多方法解析/编解码/工具头与配套测试：
 - Formats：`SquashFsHeader`、`CramfsSuperblock`、`Jffs2Node`、`Lz4BlockHeader`、`ZstdBlockHeader`、`Bzip2StreamHeader`、`XzStreamHeader`、`GzipHeaderParse`、`RpmLeadHeader`、`WimHeader`、`VhdFooter`、`Qcow2Header`、`VmdkHeader`、`Iso9660Pvd`、`Ext4FsSuperblock`、`BtrfsSuperblock`、`NtfsVolumeHeader`、`GptPartitionHeader`

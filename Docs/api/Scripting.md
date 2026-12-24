@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 45 |
-| 类型 / 别名 | 141 |
-| 方法 / 函数 | 673 |
+| 头文件 | 47 |
+| 类型 / 别名 | 143 |
+| 方法 / 函数 | 681 |
 | 字段 | 238 |
 | 枚举值 | 148 |
-| 符号总数 | 1200 |
-| 已文档化 | 1200 |
+| 符号总数 | 1210 |
+| 已文档化 | 1210 |
 
 ## 头文件
 
@@ -36,6 +36,7 @@
 - `ASL/Scripting/NameTable.h`
 - `ASL/Scripting/NativeBinding.h`
 - `ASL/Scripting/NativeInterop.h`
+- `ASL/Scripting/OpcodeDispatchTable.h`
 - `ASL/Scripting/Optimizer.h`
 - `ASL/Scripting/Promise.h`
 - `ASL/Scripting/RegisterAllocator.h`
@@ -57,6 +58,7 @@
 - `ASL/Scripting/ScriptValue.h`
 - `ASL/Scripting/ScriptValueFormatter.h`
 - `ASL/Scripting/Scripting.h`
+- `ASL/Scripting/StackFrameLite.h`
 - `ASL/Scripting/TypedScript.h`
 - `ASL/Scripting/VirtualMachine.h`
 
@@ -4382,6 +4384,62 @@ bool Call(ScriptEngine& engine, ScriptResult& result, Args&&... args) const
 
 类型化调用（实参自动转脚本值）。
 
+## ASL/Scripting/OpcodeDispatchTable.h
+
+#### `OpcodeDispatchTable`（类型）
+
+```cpp
+class OpcodeDispatchTable final {
+```
+
+定容操作码分派表工具内核。
+
+#### `OpcodeDispatchTable::OpcodeDispatchTable`（方法）
+
+```cpp
+OpcodeDispatchTable()
+```
+
+静态类，禁止实例化。
+
+#### `OpcodeDispatchTable::Register`（方法）
+
+```cpp
+static bool Register(UInt32* table, SizeType size, UInt32 opcode, UInt32 target)
+```
+
+注册操作码对应目标地址。
+
+- 参数 `table`：分派表。
+- 参数 `size`：表大小。
+- 参数 `opcode`：操作码。
+- 参数 `target`：目标地址。
+- 返回：下标合法返回 true。
+#### `OpcodeDispatchTable::Dispatch`（方法）
+
+```cpp
+static bool Dispatch(const UInt32* table, SizeType size, UInt32 opcode, UInt32& target) noexcept
+```
+
+查找操作码目标地址。
+
+- 参数 `table`：分派表。
+- 参数 `size`：表大小。
+- 参数 `opcode`：操作码。
+- 参数 `target`：输出目标地址。
+- 返回：存在且已注册返回 true。
+#### `OpcodeDispatchTable::Unregister`（方法）
+
+```cpp
+static bool Unregister(UInt32* table, SizeType size, UInt32 opcode) noexcept
+```
+
+注销操作码。
+
+- 参数 `table`：分派表。
+- 参数 `size`：表大小。
+- 参数 `opcode`：操作码。
+- 返回：下标合法返回 true。
 ## ASL/Scripting/Optimizer.h
 
 #### `ScriptOptimizer`（类型）
@@ -10767,6 +10825,61 @@ static bool RemoveAt(StringView* entries, UInt32* hashes, SizeType& count, SizeT
 - 参数 `count`：当前项数，成功时减 1。
 - 参数 `index`：待删除下标。
 - 返回：下标合法返回 true。
+## ASL/Scripting/StackFrameLite.h
+
+#### `StackFrameLite`（类型）
+
+```cpp
+class StackFrameLite final {
+```
+
+脚本调用栈帧轻量工具内核。
+
+#### `StackFrameLite::StackFrameLite`（方法）
+
+```cpp
+StackFrameLite()
+```
+
+静态类，禁止实例化。
+
+#### `StackFrameLite::Push`（方法）
+
+```cpp
+static bool Push(StringView* frames, SizeType& depth, SizeType capacity, StringView name)
+```
+
+压入调用帧名称。
+
+- 参数 `frames`：栈帧数组。
+- 参数 `depth`：当前深度。
+- 参数 `capacity`：容量。
+- 参数 `name`：帧名称。
+- 返回：未溢出返回 true。
+#### `StackFrameLite::Pop`（方法）
+
+```cpp
+static bool Pop(StringView* frames, SizeType& depth, StringView& name)
+```
+
+弹出栈顶帧。
+
+- 参数 `frames`：栈帧数组。
+- 参数 `depth`：当前深度。
+- 参数 `name`：输出帧名。
+- 返回：栈非空返回 true。
+#### `StackFrameLite::FindDepth`（方法）
+
+```cpp
+static SizeType FindDepth(const StringView* frames, SizeType depth, StringView name) noexcept
+```
+
+从栈顶向下查找同名帧的深度偏移。
+
+- 参数 `frames`：栈帧数组。
+- 参数 `depth`：当前深度。
+- 参数 `name`：目标名称。
+- 返回：距栈顶的帧数，未找到返回 depth。
 ## ASL/Scripting/TypedScript.h
 
 #### `TsType`（类型）

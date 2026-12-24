@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 430 |
-| 类型 / 别名 | 538 |
-| 方法 / 函数 | 2235 |
+| 头文件 | 441 |
+| 类型 / 别名 | 549 |
+| 方法 / 函数 | 2284 |
 | 字段 | 219 |
 | 枚举值 | 19 |
-| 符号总数 | 3011 |
-| 已文档化 | 3011 |
+| 符号总数 | 3071 |
+| 已文档化 | 3071 |
 
 ## 头文件
 
@@ -57,6 +57,7 @@
 - `ASL/Algorithms/BitReverseTable.h`
 - `ASL/Algorithms/BitRotateBlocks.h`
 - `ASL/Algorithms/BitSpreadFast.h`
+- `ASL/Algorithms/BitTrickKernels.h`
 - `ASL/Algorithms/BlockSwapFast.h`
 - `ASL/Algorithms/BoundingBoxScan.h`
 - `ASL/Algorithms/BoxBlurRowFast.h`
@@ -139,11 +140,13 @@
 - `ASL/Algorithms/GrayCode.h`
 - `ASL/Algorithms/GrayDecodeFast.h`
 - `ASL/Algorithms/GrayEncodeFast.h`
+- `ASL/Algorithms/GridScanKernels.h`
 - `ASL/Algorithms/HammingDistanceFast.h`
 - `ASL/Algorithms/HammingSetFast.h`
 - `ASL/Algorithms/HashBlocksFast.h`
 - `ASL/Algorithms/Hashing.h`
 - `ASL/Algorithms/HeapKernels.h`
+- `ASL/Algorithms/HeapSelectKernels.h`
 - `ASL/Algorithms/HeapifyFast.h`
 - `ASL/Algorithms/HeavyLightDecomposition.h`
 - `ASL/Algorithms/HilbertCurve.h`
@@ -155,6 +158,7 @@
 - `ASL/Algorithms/Interleave2Fast.h`
 - `ASL/Algorithms/InterleaveChannelsFast.h`
 - `ASL/Algorithms/InterpolationSearchLite.h`
+- `ASL/Algorithms/IntervalKernels.h`
 - `ASL/Algorithms/IntervalMergeInPlace.h`
 - `ASL/Algorithms/IntervalUnion.h`
 - `ASL/Algorithms/IntroSortLite.h`
@@ -163,6 +167,7 @@
 - `ASL/Algorithms/JaccardBitsFast.h`
 - `ASL/Algorithms/JumpSearchLite.h`
 - `ASL/Algorithms/KShortestPaths.h`
+- `ASL/Algorithms/KadaneKernels.h`
 - `ASL/Algorithms/KthSmallest.h`
 - `ASL/Algorithms/KthSmallestHeap.h`
 - `ASL/Algorithms/LerpBlocks.h`
@@ -247,6 +252,7 @@
 - `ASL/Algorithms/PalindromeCount.h`
 - `ASL/Algorithms/ParityFoldFast.h`
 - `ASL/Algorithms/PartialSortFast.h`
+- `ASL/Algorithms/PartitionKernels.h`
 - `ASL/Algorithms/PatternFillFast.h`
 - `ASL/Algorithms/PcgNextFast.h`
 - `ASL/Algorithms/PeakDetectFast.h`
@@ -255,6 +261,7 @@
 - `ASL/Algorithms/PolynomialAlgorithms.h`
 - `ASL/Algorithms/PolynomialInterpolation.h`
 - `ASL/Algorithms/PopCountTable.h`
+- `ASL/Algorithms/PrefixHashKernels.h`
 - `ASL/Algorithms/PrefixKernels.h`
 - `ASL/Algorithms/PrefixMaxScan.h`
 - `ASL/Algorithms/PrefixMinInPlace.h`
@@ -289,8 +296,10 @@
 - `ASL/Algorithms/RmsFast.h`
 - `ASL/Algorithms/RollingHashFast.h`
 - `ASL/Algorithms/RotateArrayFast.h`
+- `ASL/Algorithms/RotateKernels.h`
 - `ASL/Algorithms/RotateRight.h`
 - `ASL/Algorithms/RunLengthCountFast.h`
+- `ASL/Algorithms/RunLengthKernels.h`
 - `ASL/Algorithms/RunningMaxScan.h`
 - `ASL/Algorithms/SaturatingMath.h`
 - `ASL/Algorithms/ScatterIndicesFast.h`
@@ -356,6 +365,7 @@
 - `ASL/Algorithms/TimSortLite.h`
 - `ASL/Algorithms/TopKHeap.h`
 - `ASL/Algorithms/TopKSelect.h`
+- `ASL/Algorithms/TopKSelection.h`
 - `ASL/Algorithms/TrailingOnesScan.h`
 - `ASL/Algorithms/TravelingSalesman.h`
 - `ASL/Algorithms/TreapMap.h`
@@ -363,6 +373,7 @@
 - `ASL/Algorithms/TriangleAreaFast.h`
 - `ASL/Algorithms/TrieAndKeyValue.h`
 - `ASL/Algorithms/TwoPassPartition.h`
+- `ASL/Algorithms/TwoPointerKernels.h`
 - `ASL/Algorithms/UnionFind.h`
 - `ASL/Algorithms/UnionFindFast.h`
 - `ASL/Algorithms/UniqueInPlace.h`
@@ -5124,6 +5135,84 @@ static UInt32 DepositByte(Byte value, UInt32 mask) noexcept
 - 参数 `value`：输入字节。
 - 参数 `mask`：目标位置掩码。
 - 返回：摊开后的 32 位值。
+## ASL/Algorithms/BitTrickKernels.h
+
+#### `BitTrickKernels`（类型）
+
+```cpp
+class BitTrickKernels final {
+```
+
+64 位位运算基础内核内核。
+
+#### `BitTrickKernels::BitTrickKernels`（方法）
+
+```cpp
+BitTrickKernels()
+```
+
+静态类，禁止实例化。
+
+#### `BitTrickKernels::PopCount64`（方法）
+
+```cpp
+static SizeType PopCount64(UInt64 value) noexcept
+```
+
+统计 64 位整数置位数。
+
+- 参数 `value`：输入值。
+- 返回：置位数。
+#### `BitTrickKernels::TrailingZeros64`（方法）
+
+```cpp
+static SizeType TrailingZeros64(UInt64 value) noexcept
+```
+
+统计末尾连续零位数。
+
+- 参数 `value`：输入值。
+- 返回：零位数，输入为 0 返回 64。
+#### `BitTrickKernels::LeadingZeros64`（方法）
+
+```cpp
+static SizeType LeadingZeros64(UInt64 value) noexcept
+```
+
+统计最高位前连续零位数。
+
+- 参数 `value`：输入值。
+- 返回：零位数，输入为 0 返回 64。
+#### `BitTrickKernels::IsPowerOfTwo64`（方法）
+
+```cpp
+static bool IsPowerOfTwo64(UInt64 value) noexcept
+```
+
+判断是否为 2 的幂。
+
+- 参数 `value`：输入值。
+- 返回：是 2 的幂返回 true。
+#### `BitTrickKernels::NextPowerOfTwo64`（方法）
+
+```cpp
+static UInt64 NextPowerOfTwo64(UInt64 value) noexcept
+```
+
+向上取整到 2 的幂。
+
+- 参数 `value`：输入值。
+- 返回：不小于输入的最小 2 的幂，溢出返回 0。
+#### `BitTrickKernels::ReverseBits32`（方法）
+
+```cpp
+static UInt32 ReverseBits32(UInt32 value) noexcept
+```
+
+反转 32 位整数位序。
+
+- 参数 `value`：输入值。
+- 返回：反转结果。
 ## ASL/Algorithms/BlockSwapFast.h
 
 #### `BlockSwapFast`（类型）
@@ -10884,6 +10973,62 @@ static UInt64 Encode64(UInt64 value) noexcept
 
 - 参数 `value`：二进制数值。
 - 返回：对应的 64 位格雷码。
+## ASL/Algorithms/GridScanKernels.h
+
+#### `GridScanKernels`（类型）
+
+```cpp
+class GridScanKernels final {
+```
+
+二维网格行列汇总与最大子矩形内核内核。
+
+#### `GridScanKernels::GridScanKernels`（方法）
+
+```cpp
+GridScanKernels()
+```
+
+静态类，禁止实例化。
+
+#### `GridScanKernels::RowSums`（方法）
+
+```cpp
+static void RowSums(const Int32* grid, SizeType rows, SizeType cols, Int64* output) noexcept
+```
+
+逐行求和。
+
+- 参数 `grid`：行优先网格。
+- 参数 `rows`：行数。
+- 参数 `cols`：列数。
+- 参数 `output`：输出数组。
+- 返回：无返回值。
+#### `GridScanKernels::ColSums`（方法）
+
+```cpp
+static void ColSums(const Int32* grid, SizeType rows, SizeType cols, Int64* output) noexcept
+```
+
+逐列求和。
+
+- 参数 `grid`：行优先网格。
+- 参数 `rows`：行数。
+- 参数 `cols`：列数。
+- 参数 `output`：输出数组。
+- 返回：无返回值。
+#### `GridScanKernels::MaxSubRect`（方法）
+
+```cpp
+static Int64 MaxSubRect(const Int32* grid, SizeType rows, SizeType cols) noexcept
+```
+
+求最大和子矩形（O(rows²·cols)）。
+
+- 参数 `grid`：行优先网格。
+- 参数 `rows`：行数。
+- 参数 `cols`：列数。
+- 返回：最大子矩形和，空网格返回 0。
 ## ASL/Algorithms/HammingDistanceFast.h
 
 #### `HammingDistanceFast`（类型）
@@ -11355,6 +11500,63 @@ static SizeType TopKMax(const Int32* data, SizeType count, Int32* output, SizeTy
 - 参数 `output`：输出数组。
 - 参数 `k`：需要的元素个数上限。
 - 返回：实际输出个数。
+## ASL/Algorithms/HeapSelectKernels.h
+
+#### `HeapSelectKernels`（类型）
+
+```cpp
+class HeapSelectKernels final {
+```
+
+快速选择与分位数计算内核内核。
+
+#### `HeapSelectKernels::HeapSelectKernels`（方法）
+
+```cpp
+HeapSelectKernels()
+```
+
+静态类，禁止实例化。
+
+#### `HeapSelectKernels::Select`（方法）
+
+```cpp
+static Int32 Select(Int32* scratch, SizeType length, SizeType k)
+```
+
+在可修改副本中就地选择零基第 k 小元素（最大堆维护前 k+1 小）。
+
+- 参数 `scratch`：可修改输入数组。
+- 参数 `length`：元素个数。
+- 参数 `k`：零基序号。
+- 返回：第 k 小元素。
+#### `HeapSelectKernels::KthLargest`（方法）
+
+```cpp
+static bool KthLargest(const Int32* data, SizeType length, SizeType k, Int32* scratch, Int32& result) noexcept
+```
+
+求第 k 大元素（k 从 1 开始）。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `k`：从 1 开始的序号。
+- 参数 `scratch`：长度至少为 length 的临时缓冲。
+- 参数 `result`：输出结果。
+- 返回：参数合法返回 true。
+#### `HeapSelectKernels::Median`（方法）
+
+```cpp
+static bool Median(const Int32* data, SizeType length, Int32* scratch, Int32& result) noexcept
+```
+
+求中位数（偶数长度取较小中位）。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `scratch`：临时缓冲。
+- 参数 `result`：输出结果。
+- 返回：非空返回 true。
 ## ASL/Algorithms/HeapifyFast.h
 
 #### `HeapifyFast`（类型）
@@ -11875,6 +12077,64 @@ static SizeType Guess(const Int32* values, SizeType count, Int32 target) noexcep
 - 参数 `count`：元素个数。
 - 参数 `target`：目标值。
 - 返回：估算下标。
+## ASL/Algorithms/IntervalKernels.h
+
+#### `IntervalKernels`（类型）
+
+```cpp
+class IntervalKernels final {
+```
+
+闭区间合并与覆盖查询内核内核。
+
+#### `IntervalKernels::IntervalKernels`（方法）
+
+```cpp
+IntervalKernels()
+```
+
+静态类，禁止实例化。
+
+#### `IntervalKernels::Merge`（方法）
+
+```cpp
+static SizeType Merge(const Int32* starts, const Int32* ends, SizeType count, Int32* outStarts, Int32* outEnds, SizeType capacity) noexcept
+```
+
+合并重叠或相邻闭区间。
+
+- 参数 `starts`：起点数组。
+- 参数 `ends`：终点数组。
+- 参数 `count`：区间数。
+- 参数 `outStarts`：输出起点。
+- 参数 `outEnds`：输出终点。
+- 参数 `capacity`：输出容量。
+- 返回：合并后数量，容量不足返回 0。
+#### `IntervalKernels::TotalLength`（方法）
+
+```cpp
+static Int64 TotalLength(const Int32* starts, const Int32* ends, SizeType count) noexcept
+```
+
+求已合并闭区间的总覆盖整数点数。
+
+- 参数 `starts`：起点数组。
+- 参数 `ends`：终点数组。
+- 参数 `count`：区间数。
+- 返回：覆盖点数。
+#### `IntervalKernels::Contains`（方法）
+
+```cpp
+static bool Contains(const Int32* starts, const Int32* ends, SizeType count, Int32 point) noexcept
+```
+
+判断点是否落在已合并闭区间内。
+
+- 参数 `starts`：升序起点数组。
+- 参数 `ends`：终点数组。
+- 参数 `count`：区间数。
+- 参数 `point`：查询点。
+- 返回：被覆盖返回 true。
 ## ASL/Algorithms/IntervalMergeInPlace.h
 
 #### `IntervalMergeInPlace`（类型）
@@ -12217,6 +12477,62 @@ static std::vector<KShortestPath> Compute( const std::vector<std::vector<KShorte
 - 参数 `target`：终点。
 - 参数 `k`：路径数。
 - 返回：按代价升序的结果（可能少于 k，若不存在更多路径）。
+## ASL/Algorithms/KadaneKernels.h
+
+#### `KadaneKernels`（类型）
+
+```cpp
+class KadaneKernels final {
+```
+
+最大/最小子段和高性能内核内核。
+
+#### `KadaneKernels::KadaneKernels`（方法）
+
+```cpp
+KadaneKernels()
+```
+
+静态类，禁止实例化。
+
+#### `KadaneKernels::MaxSubarray`（方法）
+
+```cpp
+static bool MaxSubarray(const Int32* data, SizeType length, Int64& best, SizeType& begin, SizeType& end) noexcept
+```
+
+求最大子段和及其闭区间边界。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `best`：输出最大和。
+- 参数 `begin`：输出起始下标。
+- 参数 `end`：输出结束下标。
+- 返回：非空数组返回 true。
+#### `KadaneKernels::MinSubarray`（方法）
+
+```cpp
+static bool MinSubarray(const Int32* data, SizeType length, Int64& best) noexcept
+```
+
+求最小子段和。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `best`：输出最小和。
+- 返回：非空数组返回 true。
+#### `KadaneKernels::MaxCircular`（方法）
+
+```cpp
+static bool MaxCircular(const Int32* data, SizeType length, Int64& best) noexcept
+```
+
+求环形数组最大子段和（至多绕回一次）。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `best`：输出最大和。
+- 返回：非空数组返回 true。
 ## ASL/Algorithms/KthSmallest.h
 
 #### `KthSmallest`（类型）
@@ -16760,6 +17076,57 @@ static SizeType KthIndex(const Int32* values, SizeType count, SizeType nth) noex
 - 参数 `count`：元素个数。
 - 参数 `nth`：序号，从 0 开始。
 - 返回：第一个取到该值的位置；序号越界或参数为空时返回 InvalidIndex。
+## ASL/Algorithms/PartitionKernels.h
+
+#### `PartitionKernels`（类型）
+
+```cpp
+class PartitionKernels final {
+```
+
+原地分区与枢轴切分内核内核。
+
+#### `PartitionKernels::PartitionKernels`（方法）
+
+```cpp
+PartitionKernels()
+```
+
+静态类，禁止实例化。
+
+#### `PartitionKernels::Partition`（方法）
+
+```cpp
+static SizeType Partition(Int32* data, SizeType length)
+```
+
+以末元素为枢轴执行 Lomuto 切分。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 返回：枢轴最终下标，空数组返回 0。
+#### `PartitionKernels::PartitionEvenOdd`（方法）
+
+```cpp
+static SizeType PartitionEvenOdd(Int32* data, SizeType length) noexcept
+```
+
+原地稳定地把偶数移到奇数之前。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 返回：偶数个数。
+#### `PartitionKernels::CountNegativeBeforePositive`（方法）
+
+```cpp
+static SizeType CountNegativeBeforePositive(const Int32* data, SizeType length) noexcept
+```
+
+统计负数与正数相邻逆序对（忽略零）。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 返回：逆序对数量。
 ## ASL/Algorithms/PatternFillFast.h
 
 #### `PatternFillFast`（类型）
@@ -17476,6 +17843,71 @@ static UInt64 SumBytes(const Byte* bytes, SizeType count)
 - 参数 `bytes`：字节数组。
 - 参数 `count`：字节数。
 - 返回：置位总数。
+## ASL/Algorithms/PrefixHashKernels.h
+
+#### `PrefixHashKernels`（类型）
+
+```cpp
+class PrefixHashKernels final {
+```
+
+异或前缀指纹与区间快速比对内核内核。
+
+#### `PrefixHashKernels::PrefixHashKernels`（方法）
+
+```cpp
+PrefixHashKernels()
+```
+
+静态类，禁止实例化。
+
+#### `PrefixHashKernels::ValueHash`（方法）
+
+```cpp
+static UInt64 ValueHash(Int32 value) noexcept
+```
+
+计算单个整数的雪崩指纹。
+
+- 参数 `value`：输入整数。
+- 返回：64 位指纹。
+#### `PrefixHashKernels::Build`（方法）
+
+```cpp
+static void Build(const Int32* data, SizeType length, UInt64* prefix) noexcept
+```
+
+构建异或前缀指纹表。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `prefix`：输出前缀表，长度需为 length+1。
+- 返回：无返回值。
+#### `PrefixHashKernels::RangeHash`（方法）
+
+```cpp
+static UInt64 RangeHash(const UInt64* prefix, SizeType left, SizeType right) noexcept
+```
+
+获取闭开区间 [left,right) 的指纹。
+
+- 参数 `prefix`：前缀表。
+- 参数 `left`：起始下标。
+- 参数 `right`：结束下标。
+- 返回：区间指纹。
+#### `PrefixHashKernels::EqualRanges`（方法）
+
+```cpp
+static bool EqualRanges(const Int32* data, SizeType left, SizeType right, SizeType other) noexcept
+```
+
+逐元素确认两个等长区间是否相等。
+
+- 参数 `data`：输入数组。
+- 参数 `left`：第一段起点。
+- 参数 `right`：第一段终点（不含）。
+- 参数 `other`：第二段起点。
+- 返回：两段相等返回 true。
 ## ASL/Algorithms/PrefixKernels.h
 
 #### `PrefixKernels`（类型）
@@ -19516,6 +19948,72 @@ static bool IsIdentity(const Int32* data, SizeType count, SizeType k) noexcept
 - 参数 `count`：元素个数。
 - 参数 `k`：左移步数。
 - 返回：旋转后是否回到原序（用于自检）。
+## ASL/Algorithms/RotateKernels.h
+
+#### `RotateKernels`（类型）
+
+```cpp
+class RotateKernels final {
+```
+
+三次反转原地旋转内核内核。
+
+#### `RotateKernels::RotateKernels`（方法）
+
+```cpp
+RotateKernels()
+```
+
+静态类，禁止实例化。
+
+#### `RotateKernels::ReverseRange`（方法）
+
+```cpp
+static void ReverseRange(Int32* data, SizeType begin, SizeType end) noexcept
+```
+
+原地反转闭开区间。
+
+- 参数 `data`：输入数组。
+- 参数 `begin`：起始下标。
+- 参数 `end`：结束下标（不含）。
+- 返回：无返回值。
+#### `RotateKernels::RotateLeft`（方法）
+
+```cpp
+static void RotateLeft(Int32* data, SizeType length, SizeType shift) noexcept
+```
+
+原地循环左移。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `shift`：左移位数。
+- 返回：无返回值。
+#### `RotateKernels::RotateRight`（方法）
+
+```cpp
+static void RotateRight(Int32* data, SizeType length, SizeType shift) noexcept
+```
+
+原地循环右移。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `shift`：右移位数。
+- 返回：无返回值。
+#### `RotateKernels::RotateBytesLeft`（方法）
+
+```cpp
+static void RotateBytesLeft(UInt8* data, SizeType length, SizeType shift) noexcept
+```
+
+原地循环左移字节数组。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 参数 `shift`：左移字节数。
+- 返回：无返回值。
 ## ASL/Algorithms/RotateRight.h
 
 #### `RotateRight`（类型）
@@ -19613,6 +20111,63 @@ static SizeType EstimateEncodedSize(const Byte* data, SizeType count) noexcept
 - 参数 `data`：数据。
 - 参数 `count`：字节数。
 - 返回：估算字节数。
+## ASL/Algorithms/RunLengthKernels.h
+
+#### `RunLengthKernels`（类型）
+
+```cpp
+class RunLengthKernels final {
+```
+
+游程编码与解码内核内核。
+
+#### `RunLengthKernels::RunLengthKernels`（方法）
+
+```cpp
+RunLengthKernels()
+```
+
+静态类，禁止实例化。
+
+#### `RunLengthKernels::CountRuns`（方法）
+
+```cpp
+static SizeType CountRuns(const Int32* data, SizeType length) noexcept
+```
+
+统计连续相等段数量。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 返回：游程数。
+#### `RunLengthKernels::Encode`（方法）
+
+```cpp
+static SizeType Encode(const Int32* data, SizeType length, Int32* values, SizeType* counts, SizeType capacity) noexcept
+```
+
+编码为（值，次数）游程对。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `values`：输出值数组。
+- 参数 `counts`：输出次数数组。
+- 参数 `capacity`：输出容量。
+- 返回：游程数，容量不足返回 0。
+#### `RunLengthKernels::Decode`（方法）
+
+```cpp
+static SizeType Decode(const Int32* values, const SizeType* counts, SizeType runs, Int32* output, SizeType capacity) noexcept
+```
+
+解码游程对到输出数组。
+
+- 参数 `values`：值数组。
+- 参数 `counts`：次数数组。
+- 参数 `runs`：游程数。
+- 参数 `output`：输出数组。
+- 参数 `capacity`：输出容量。
+- 返回：写入元素数，容量不足返回 0。
 ## ASL/Algorithms/RunningMaxScan.h
 
 #### `RunningMaxScan`（类型）
@@ -25795,6 +26350,49 @@ static bool Contains(const Int32* output, SizeType filled, Int32 value) noexcept
 - 参数 `filled`：实际写入的个数。
 - 参数 `value`：待查值。
 - 返回：存在返回 true。
+## ASL/Algorithms/TopKSelection.h
+
+#### `TopKSelection`（类型）
+
+```cpp
+class TopKSelection final {
+```
+
+无全排序 Top-K 选择工具内核。
+
+#### `TopKSelection::TopKSelection`（方法）
+
+```cpp
+TopKSelection()
+```
+
+静态类，禁止实例化。
+
+#### `TopKSelection::SelectLargest`（方法）
+
+```cpp
+static SizeType SelectLargest(Int32* data, SizeType length, SizeType k, Int32* output)
+```
+
+原地部分选择前 k 大元素写入输出（降序）。
+
+- 参数 `data`：可修改输入数组。
+- 参数 `length`：元素个数。
+- 参数 `k`：选取数量。
+- 参数 `output`：输出数组（长度至少 k）。
+- 返回：实际写入数量（不超过 length）。
+#### `TopKSelection::KthLargest`（方法）
+
+```cpp
+static Int32 KthLargest(Int32* data, SizeType length, SizeType k) noexcept
+```
+
+求第 k 大元素（k 从 1 开始，允许原地交换）。
+
+- 参数 `data`：可修改输入数组。
+- 参数 `length`：元素个数。
+- 参数 `k`：从 1 开始的序号。
+- 返回：第 k 大元素，参数非法返回 0。
 ## ASL/Algorithms/TrailingOnesScan.h
 
 #### `TrailingOnesScan`（类型）
@@ -26268,6 +26866,72 @@ static bool IsPartitioned(const Int32* data, SizeType count, SizeType split, Int
 - 参数 `split`：分区点。
 - 参数 `threshold`：阈值。
 - 返回：分区正确返回 true。
+## ASL/Algorithms/TwoPointerKernels.h
+
+#### `TwoPointerKernels`（类型）
+
+```cpp
+class TwoPointerKernels final {
+```
+
+有序双指针与原地分区内核内核。
+
+#### `TwoPointerKernels::TwoPointerKernels`（方法）
+
+```cpp
+TwoPointerKernels()
+```
+
+静态类，禁止实例化。
+
+#### `TwoPointerKernels::SumTarget`（方法）
+
+```cpp
+static bool SumTarget(const Int32* data, SizeType length, Int32 target, SizeType& left, SizeType& right) noexcept
+```
+
+在有序数组中查找和等于目标的一对下标。
+
+- 参数 `data`：升序数组。
+- 参数 `length`：元素个数。
+- 参数 `target`：目标和。
+- 参数 `left`：输出左下标。
+- 参数 `right`：输出右下标。
+- 返回：找到返回 true。
+#### `TwoPointerKernels::CountPairs`（方法）
+
+```cpp
+static SizeType CountPairs(const Int32* data, SizeType length, Int32 target) noexcept
+```
+
+统计有序数组中和为目标的下标对数量。
+
+- 参数 `data`：升序数组。
+- 参数 `length`：元素个数。
+- 参数 `target`：目标和。
+- 返回：下标对数量。
+#### `TwoPointerKernels::MaxArea`（方法）
+
+```cpp
+static Int64 MaxArea(const Int32* heights, SizeType length) noexcept
+```
+
+求柱状图两线最大盛水量。
+
+- 参数 `heights`：高度数组。
+- 参数 `length`：元素个数。
+- 返回：最大面积。
+#### `TwoPointerKernels::UniqueInPlace`（方法）
+
+```cpp
+static SizeType UniqueInPlace(Int32* data, SizeType length) noexcept
+```
+
+原地去重有序数组并返回唯一元素个数。
+
+- 参数 `data`：升序数组。
+- 参数 `length`：元素个数。
+- 返回：去重后长度。
 ## ASL/Algorithms/UnionFind.h
 
 #### `UnionFind`（类型）

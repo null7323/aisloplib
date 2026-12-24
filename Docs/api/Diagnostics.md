@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 42 |
-| 类型 / 别名 | 136 |
-| 方法 / 函数 | 617 |
+| 头文件 | 46 |
+| 类型 / 别名 | 140 |
+| 方法 / 函数 | 633 |
 | 字段 | 141 |
 | 枚举值 | 72 |
-| 符号总数 | 966 |
-| 已文档化 | 966 |
+| 符号总数 | 986 |
+| 已文档化 | 986 |
 
 ## 头文件
 
@@ -27,11 +27,13 @@
 - `ASL/Diagnostics/HexDump.h`
 - `ASL/Diagnostics/HistogramBucketIndex.h`
 - `ASL/Diagnostics/HistogramKernels.h`
+- `ASL/Diagnostics/LatencyHistogram.h`
 - `ASL/Diagnostics/LogFormatKernels.h`
 - `ASL/Diagnostics/LogLevelName.h`
 - `ASL/Diagnostics/LogLevelParse.h`
 - `ASL/Diagnostics/LogSampler.h`
 - `ASL/Diagnostics/LogSeverity.h`
+- `ASL/Diagnostics/LogTemplateHash.h`
 - `ASL/Diagnostics/MetricDelta.h`
 - `ASL/Diagnostics/MetricSummary.h`
 - `ASL/Diagnostics/Metrics.h`
@@ -40,6 +42,7 @@
 - `ASL/Diagnostics/Process.h`
 - `ASL/Diagnostics/PrometheusExporter.h`
 - `ASL/Diagnostics/RateFromCounts.h`
+- `ASL/Diagnostics/RollingMetricKernels.h`
 - `ASL/Diagnostics/SampleDownFast.h`
 - `ASL/Diagnostics/SampleSummary.h`
 - `ASL/Diagnostics/SeverityThreshold.h`
@@ -48,6 +51,7 @@
 - `ASL/Diagnostics/Stopwatch.h`
 - `ASL/Diagnostics/StopwatchKernels.h`
 - `ASL/Diagnostics/TagFilter.h`
+- `ASL/Diagnostics/TallyKernels.h`
 - `ASL/Diagnostics/Trace.h`
 - `ASL/Diagnostics/TraceIdFormat.h`
 - `ASL/Diagnostics/Logging/Logging.h`
@@ -2741,6 +2745,59 @@ static SizeType CountAbove(const UInt64* samples, SizeType count, UInt64 thresho
 - 参数 `count`：样本个数。
 - 参数 `threshold`：阈值。
 - 返回：个数。
+## ASL/Diagnostics/LatencyHistogram.h
+
+#### `LatencyHistogram`（类型）
+
+```cpp
+class LatencyHistogram final {
+```
+
+延迟分桶与分位数估算工具内核。
+
+#### `LatencyHistogram::LatencyHistogram`（方法）
+
+```cpp
+LatencyHistogram()
+```
+
+静态类，禁止实例化。
+
+#### `LatencyHistogram::BucketOf`（方法）
+
+```cpp
+static bool BucketOf(UInt64 micros, SizeType& bucket) noexcept
+```
+
+把微秒延迟映射到对数分桶编号。
+
+- 参数 `micros`：延迟微秒数。
+- 参数 `bucket`：输出桶编号。
+- 返回：总能映射返回 true。
+#### `LatencyHistogram::Record`（方法）
+
+```cpp
+static void Record(UInt64 micros, SizeType* counts, SizeType count)
+```
+
+记录一次延迟样本到对应分桶。
+
+- 参数 `micros`：延迟微秒数。
+- 参数 `counts`：分桶计数数组。
+- 参数 `count`：桶数。
+- 返回：无返回值。
+#### `LatencyHistogram::PercentileBucket`（方法）
+
+```cpp
+static SizeType PercentileBucket(const SizeType* counts, SizeType count, UInt32 percent) noexcept
+```
+
+按累计分布求指定百分位所在桶。
+
+- 参数 `counts`：分桶计数。
+- 参数 `count`：桶数。
+- 参数 `percent`：百分位 0..100。
+- 返回：桶编号。
 ## ASL/Diagnostics/LogFormatKernels.h
 
 #### `LogFormatKernels`（类型）
@@ -3019,6 +3076,56 @@ static bool FromInt(Int32 value, LogSeverityLevel& level) noexcept
 - 参数 `value`：整数 0..5。
 - 参数 `level`：输出级别。
 - 返回：范围合法返回 true。
+## ASL/Diagnostics/LogTemplateHash.h
+
+#### `LogTemplateHash`（类型）
+
+```cpp
+class LogTemplateHash final {
+```
+
+日志模板归一化与哈希工具内核。
+
+#### `LogTemplateHash::LogTemplateHash`（方法）
+
+```cpp
+LogTemplateHash()
+```
+
+静态类，禁止实例化。
+
+#### `LogTemplateHash::Normalize`（方法）
+
+```cpp
+static SizeType Normalize(StringView message, String& output)
+```
+
+把连续数字与十六进制串替换为占位标记以生成日志模板。
+
+- 参数 `message`：输入日志文本。
+- 参数 `output`：输出模板（先清空）。
+- 返回：输出字节数。
+#### `LogTemplateHash::Hash`（方法）
+
+```cpp
+static UInt32 Hash(StringView templateText) noexcept
+```
+
+计算模板字符串 FNV-1a 哈希。
+
+- 参数 `templateText`：输入模板。
+- 返回：32 位哈希。
+#### `LogTemplateHash::SameTemplate`（方法）
+
+```cpp
+static bool SameTemplate(StringView a, StringView b) noexcept
+```
+
+判断两条日志是否属于同一模板。
+
+- 参数 `a`：第一条日志。
+- 参数 `b`：第二条日志。
+- 返回：模板相同返回 true。
 ## ASL/Diagnostics/MetricDelta.h
 
 #### `MetricDelta`（类型）
@@ -5158,6 +5265,66 @@ static UInt64 Compute(UInt64 count, UInt64 elapsedMillis)
 - 参数 `count`：完成的事件数。
 - 参数 `elapsedMillis`：经过的毫秒数。
 - 返回：每秒事件数；耗时为 0 返回 0。
+## ASL/Diagnostics/RollingMetricKernels.h
+
+#### `RollingMetricKernels`（类型）
+
+```cpp
+class RollingMetricKernels final {
+```
+
+滑动窗口指标环形缓冲内核内核。
+
+#### `RollingMetricKernels::RollingMetricKernels`（方法）
+
+```cpp
+RollingMetricKernels()
+```
+
+静态类，禁止实例化。
+
+#### `RollingMetricKernels::Push`（方法）
+
+```cpp
+static bool Push(UInt64* ring, SizeType capacity, SizeType& head, SizeType& count, UInt64 value)
+```
+
+向滑动窗口写入样本。
+
+- 参数 `ring`：环形缓冲。
+- 参数 `capacity`：容量。
+- 参数 `head`：队头下标。
+- 参数 `count`：当前数量。
+- 参数 `value`：新样本。
+- 返回：容量非零返回 true。
+#### `RollingMetricKernels::Mean`（方法）
+
+```cpp
+static double Mean(const UInt64* ring, SizeType capacity, SizeType head, SizeType count) noexcept
+```
+
+计算窗口样本均值。
+
+- 参数 `ring`：环形缓冲。
+- 参数 `capacity`：容量。
+- 参数 `head`：队头下标。
+- 参数 `count`：当前数量。
+- 返回：均值，空窗口返回 0。
+#### `RollingMetricKernels::MinMax`（方法）
+
+```cpp
+static bool MinMax(const UInt64* ring, SizeType capacity, SizeType head, SizeType count, UInt64& minValue, UInt64& maxValue) noexcept
+```
+
+求窗口最小与最大值。
+
+- 参数 `ring`：环形缓冲。
+- 参数 `capacity`：容量。
+- 参数 `head`：队头下标。
+- 参数 `count`：当前数量。
+- 参数 `minValue`：输出最小值。
+- 参数 `maxValue`：输出最大值。
+- 返回：非空返回 true。
 ## ASL/Diagnostics/SampleDownFast.h
 
 #### `SampleDownFast`（类型）
@@ -5924,6 +6091,58 @@ static bool Allows(StringView tags, StringView include, StringView exclude)
 - 参数 `include`：包含列表；空表示不限制。
 - 参数 `exclude`：排除列表；命中任一即拒绝。
 - 返回：允许通过返回 true。
+## ASL/Diagnostics/TallyKernels.h
+
+#### `TallyKernels`（类型）
+
+```cpp
+class TallyKernels final {
+```
+
+定容键计数与 Top-K 统计内核内核。
+
+#### `TallyKernels::TallyKernels`（方法）
+
+```cpp
+TallyKernels()
+```
+
+静态类，禁止实例化。
+
+#### `TallyKernels::Record`（方法）
+
+```cpp
+static bool Record(UInt64* counts, SizeType capacity, UInt64 key)
+```
+
+对指定桶计数加一。
+
+- 参数 `counts`：计数数组。
+- 参数 `capacity`：桶容量。
+- 参数 `key`：桶下标。
+- 返回：下标合法返回 true。
+#### `TallyKernels::Total`（方法）
+
+```cpp
+static UInt64 Total(const UInt64* counts, SizeType capacity) noexcept
+```
+
+求所有桶计数之和。
+
+- 参数 `counts`：计数数组。
+- 参数 `capacity`：桶容量。
+- 返回：总计数。
+#### `TallyKernels::TopKey`（方法）
+
+```cpp
+static SizeType TopKey(const UInt64* counts, SizeType capacity) noexcept
+```
+
+返回计数最大的桶下标（并列取靠前）。
+
+- 参数 `counts`：计数数组。
+- 参数 `capacity`：桶容量。
+- 返回：桶下标，空数组返回 0。
 ## ASL/Diagnostics/Trace.h
 
 #### `TraceEventType`（类型）

@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 46 |
-| 类型 / 别名 | 174 |
-| 方法 / 函数 | 491 |
+| 头文件 | 50 |
+| 类型 / 别名 | 178 |
+| 方法 / 函数 | 505 |
 | 字段 | 243 |
 | 枚举值 | 52 |
-| 符号总数 | 960 |
-| 已文档化 | 960 |
+| 符号总数 | 978 |
+| 已文档化 | 978 |
 
 ## 头文件
 
@@ -25,11 +25,14 @@
 - `ASL/CodeDom/Compiler.h`
 - `ASL/CodeDom/CompilerParameters.h`
 - `ASL/CodeDom/ComputeShaderGenerator.h`
+- `ASL/CodeDom/CppIncludeGraph.h`
 - `ASL/CodeDom/DiagnosticParser.h`
 - `ASL/CodeDom/DocCommentWrap.h`
+- `ASL/CodeDom/DocTagExtract.h`
 - `ASL/CodeDom/ExpressionCompiler.h`
 - `ASL/CodeDom/GoEmitter.h`
 - `ASL/CodeDom/GraphQlEmitter.h`
+- `ASL/CodeDom/IdentifierScanKernels.h`
 - `ASL/CodeDom/IdentifierValidate.h`
 - `ASL/CodeDom/IncludeAnalyzer.h`
 - `ASL/CodeDom/IncrementalGenerator.h`
@@ -39,6 +42,7 @@
 - `ASL/CodeDom/JsonSchemaEmitter.h`
 - `ASL/CodeDom/Lexer.h`
 - `ASL/CodeDom/LineNumberDirective.h`
+- `ASL/CodeDom/MacroArgSplit.h`
 - `ASL/CodeDom/MarkdownDocEmitter.h`
 - `ASL/CodeDom/MermaidEmitter.h`
 - `ASL/CodeDom/NamespaceDepth.h`
@@ -4338,6 +4342,49 @@ static String Generate(const ComputeShaderDescriptor& descriptor)
 
 生成完整计算着色器源码。
 
+## ASL/CodeDom/CppIncludeGraph.h
+
+#### `CppIncludeGraph`（类型）
+
+```cpp
+class CppIncludeGraph final {
+```
+
+C++ 头文件引用关系提取工具内核。
+
+#### `CppIncludeGraph::CppIncludeGraph`（方法）
+
+```cpp
+CppIncludeGraph()
+```
+
+静态类，禁止实例化。
+
+#### `CppIncludeGraph::ParseInclude`（方法）
+
+```cpp
+static bool ParseInclude(StringView line, StringView& target, bool& system)
+```
+
+解析 #include 行目标与括号类型。
+
+- 参数 `line`：输入行。
+- 参数 `target`：输出包含路径。
+- 参数 `system`：输出是否为尖括号形式。
+- 返回：是合法 include 行返回 true。
+#### `CppIncludeGraph::Scan`（方法）
+
+```cpp
+static SizeType Scan(StringView text, StringView* targets, bool* systemFlags, SizeType capacity)
+```
+
+提取文本中所有 include 目标。
+
+- 参数 `text`：输入文本。
+- 参数 `targets`：输出目标数组。
+- 参数 `systemFlags`：输出系统头文件标记。
+- 参数 `capacity`：输出容量。
+- 返回：include 数，容量不足返回 0。
 ## ASL/CodeDom/DiagnosticParser.h
 
 #### `DiagnosticSeverity`（类型）
@@ -4583,6 +4630,47 @@ static SizeType Wrap(StringView text, SizeType width, String& output)
 
 - 参数 `text`：输入文本（空白分隔单词）。
 - 参数 `width`：每行最大字符数（含前缀）。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+## ASL/CodeDom/DocTagExtract.h
+
+#### `DocTagExtract`（类型）
+
+```cpp
+class DocTagExtract final {
+```
+
+XML 文档标签值提取工具内核。
+
+#### `DocTagExtract::DocTagExtract`（方法）
+
+```cpp
+DocTagExtract()
+```
+
+静态类，禁止实例化。
+
+#### `DocTagExtract::ExtractTag`（方法）
+
+```cpp
+static bool ExtractTag(StringView line, StringView tag, StringView& value)
+```
+
+提取单行 content 内容。
+
+- 参数 `line`：输入行。
+- 参数 `tag`：标签名。
+- 参数 `value`：输出内容视图。
+- 返回：找到完整标签返回 true。
+#### `DocTagExtract::StripXmlTags`（方法）
+
+```cpp
+static SizeType StripXmlTags(StringView text, String& output)
+```
+
+剥离文本中的 XML 标签并保留正文。
+
+- 参数 `text`：输入文本。
 - 参数 `output`：输出字符串（先清空）。
 - 返回：输出字节数。
 ## ASL/CodeDom/ExpressionCompiler.h
@@ -5200,6 +5288,68 @@ static bool IsValidIdentifier(StringView name) noexcept
 
 - 参数 `name`：标识符文本。
 - 返回：合法返回 true。
+## ASL/CodeDom/IdentifierScanKernels.h
+
+#### `IdentifierScanKernels`（类型）
+
+```cpp
+class IdentifierScanKernels final {
+```
+
+C++ 标识符与关键字扫描内核内核。
+
+#### `IdentifierScanKernels::IdentifierScanKernels`（方法）
+
+```cpp
+IdentifierScanKernels()
+```
+
+静态类，禁止实例化。
+
+#### `IdentifierScanKernels::IsStart`（方法）
+
+```cpp
+static bool IsStart(char ch) noexcept
+```
+
+判断标识符首字符。
+
+- 参数 `ch`：输入字符。
+- 返回：合法返回 true。
+#### `IdentifierScanKernels::IsPart`（方法）
+
+```cpp
+static bool IsPart(char ch) noexcept
+```
+
+判断标识符后续字符。
+
+- 参数 `ch`：输入字符。
+- 返回：合法返回 true。
+#### `IdentifierScanKernels::Scan`（方法）
+
+```cpp
+static SizeType Scan(StringView text, StringView* output, SizeType capacity)
+```
+
+提取文本中所有标识符视图。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出视图数组。
+- 参数 `capacity`：输出容量。
+- 返回：标识符数量，容量不足返回 0。
+#### `IdentifierScanKernels::CountKeywords`（方法）
+
+```cpp
+static SizeType CountKeywords(StringView text, const StringView* keywords, SizeType count)
+```
+
+统计文本中关键字出现次数（精确匹配标识符）。
+
+- 参数 `text`：输入文本。
+- 参数 `keywords`：关键字视图数组。
+- 参数 `count`：关键字数量。
+- 返回：命中次数。
 ## ASL/CodeDom/IdentifierValidate.h
 
 #### `IdentifierValidate`（类型）
@@ -6397,6 +6547,46 @@ static SizeType Format(UInt32 line, StringView file, String& output, char newlin
 - 参数 `output`：输出字符串（先清空）。
 - 参数 `newline`：行尾字符。
 - 返回：输出字节数；文件名非法返回 0。
+## ASL/CodeDom/MacroArgSplit.h
+
+#### `MacroArgSplit`（类型）
+
+```cpp
+class MacroArgSplit final {
+```
+
+宏参数列表拆分工具内核。
+
+#### `MacroArgSplit::MacroArgSplit`（方法）
+
+```cpp
+MacroArgSplit()
+```
+
+静态类，禁止实例化。
+
+#### `MacroArgSplit::Split`（方法）
+
+```cpp
+static SizeType Split(StringView args, StringView* output, SizeType capacity)
+```
+
+按顶层逗号拆分宏实参（忽略括号与引号内逗号）。
+
+- 参数 `args`：参数列表文本。
+- 参数 `output`：输出参数视图数组。
+- 参数 `capacity`：输出容量。
+- 返回：参数个数，括号不配对或容量不足返回 0。
+#### `MacroArgSplit::Count`（方法）
+
+```cpp
+static SizeType Count(StringView args) noexcept
+```
+
+统计宏实参个数。
+
+- 参数 `args`：参数列表文本。
+- 返回：参数个数，非法返回 0。
 ## ASL/CodeDom/MarkdownDocEmitter.h
 
 #### `MarkdownField`（类型）

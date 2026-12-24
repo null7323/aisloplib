@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 46 |
-| 类型 / 别名 | 118 |
-| 方法 / 函数 | 742 |
+| 头文件 | 52 |
+| 类型 / 别名 | 124 |
+| 方法 / 函数 | 766 |
 | 字段 | 18 |
 | 枚举值 | 52 |
-| 符号总数 | 930 |
-| 已文档化 | 930 |
+| 符号总数 | 960 |
+| 已文档化 | 960 |
 
 ## 头文件
 
@@ -18,13 +18,16 @@
 - `ASL/Runtime/Backoff.h`
 - `ASL/Runtime/BackoffDelay.h`
 - `ASL/Runtime/BitfieldKernels.h`
+- `ASL/Runtime/BitsetPackKernels.h`
 - `ASL/Runtime/ByteOrderDetect.h`
 - `ASL/Runtime/ByteOrderText.h`
 - `ASL/Runtime/ByteSwapLite.h`
+- `ASL/Runtime/ClockMathKernels.h`
 - `ASL/Runtime/ClockTickConvert.h`
 - `ASL/Runtime/CompilerServices.h`
 - `ASL/Runtime/Console.h`
 - `ASL/Runtime/Convert.h`
+- `ASL/Runtime/CpuTimeFormat.h`
 - `ASL/Runtime/DurationParseLite.h`
 - `ASL/Runtime/Environment.h`
 - `ASL/Runtime/Exceptions.h`
@@ -41,13 +44,16 @@
 - `ASL/Runtime/Nullable.h`
 - `ASL/Runtime/Object.h`
 - `ASL/Runtime/OperatingSystem.h`
+- `ASL/Runtime/ParsedArgsLite.h`
 - `ASL/Runtime/Random.h`
 - `ASL/Runtime/RangeListParse.h`
+- `ASL/Runtime/RetryPolicyLite.h`
 - `ASL/Runtime/Runtime.h`
 - `ASL/Runtime/RuntimeInformation.h`
 - `ASL/Runtime/SequenceId.h`
 - `ASL/Runtime/Simd.h`
 - `ASL/Runtime/SnowflakeId.h`
+- `ASL/Runtime/SpinBackoffKernels.h`
 - `ASL/Runtime/StringHashCombine.h`
 - `ASL/Runtime/TickConverter.h`
 - `ASL/Runtime/TimeFormatKernels.h`
@@ -336,6 +342,59 @@ static UInt64 Merge(UInt64 a, UInt64 b, UInt64 mask) noexcept
 - 参数 `b`：覆盖值。
 - 参数 `mask`：选择掩码。
 - 返回：合并结果。
+## ASL/Runtime/BitsetPackKernels.h
+
+#### `BitsetPackKernels`（类型）
+
+```cpp
+class BitsetPackKernels final {
+```
+
+布尔数组位图打包内核内核。
+
+#### `BitsetPackKernels::BitsetPackKernels`（方法）
+
+```cpp
+BitsetPackKernels()
+```
+
+静态类，禁止实例化。
+
+#### `BitsetPackKernels::Pack`（方法）
+
+```cpp
+static void Pack(const bool* flags, SizeType count, UInt8* output) noexcept
+```
+
+把布尔数组按低位优先打包为字节。
+
+- 参数 `flags`：布尔数组。
+- 参数 `count`：元素个数。
+- 参数 `output`：输出字节数组，长度至少 (count+7)/8。
+- 返回：无返回值。
+#### `BitsetPackKernels::Unpack`（方法）
+
+```cpp
+static void Unpack(const UInt8* packed, SizeType count, bool* flags) noexcept
+```
+
+把位图还原为布尔数组。
+
+- 参数 `packed`：输入字节数组。
+- 参数 `count`：元素个数。
+- 参数 `flags`：输出布尔数组。
+- 返回：无返回值。
+#### `BitsetPackKernels::CountTrue`（方法）
+
+```cpp
+static SizeType CountTrue(const UInt8* packed, SizeType count) noexcept
+```
+
+统计打包位图中真值数量。
+
+- 参数 `packed`：输入字节数组。
+- 参数 `count`：有效位数。
+- 返回：真值数量。
 ## ASL/Runtime/ByteOrderDetect.h
 
 #### `ByteOrderDetect`（类型）
@@ -532,6 +591,68 @@ static UInt64 Swap64(UInt64 value) noexcept
 
 - 参数 `value`：输入值。
 - 返回：字节交换后的值。
+## ASL/Runtime/ClockMathKernels.h
+
+#### `ClockMathKernels`（类型）
+
+```cpp
+class ClockMathKernels final {
+```
+
+时钟差值与耗时格式化内核内核。
+
+#### `ClockMathKernels::ClockMathKernels`（方法）
+
+```cpp
+ClockMathKernels()
+```
+
+静态类，禁止实例化。
+
+#### `ClockMathKernels::DiffMillis`（方法）
+
+```cpp
+static Int64 DiffMillis(UInt64 later, UInt64 earlier) noexcept
+```
+
+计算两个毫秒时间戳的有符号差值。
+
+- 参数 `later`：较晚时间戳。
+- 参数 `earlier`：较早时间戳。
+- 返回：有符号差值（毫秒）。
+#### `ClockMathKernels::FormatElapsed`（方法）
+
+```cpp
+static SizeType FormatElapsed(UInt64 millis, String& output)
+```
+
+把毫秒耗时格式化为 h:m:s.ms 形式。
+
+- 参数 `millis`：耗时毫秒数。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `ClockMathKernels::NumberPart`（方法）
+
+```cpp
+static void NumberPart(UInt64 value, String& output)
+```
+
+追加不带前导零的数值部分。
+
+- 参数 `value`：数值。
+- 参数 `output`：输出字符串。
+- 返回：无返回值。
+#### `ClockMathKernels::IsWithinDeadline`（方法）
+
+```cpp
+static bool IsWithinDeadline(UInt64 now, UInt64 deadline) noexcept
+```
+
+判断当前时间是否早于或等于截止时间。
+
+- 参数 `now`：当前时间戳。
+- 参数 `deadline`：截止时间戳。
+- 返回：未超时返回 true。
 ## ASL/Runtime/ClockTickConvert.h
 
 #### `ClockTickConvert`（类型）
@@ -2162,6 +2283,47 @@ static bool TryFromHexString(StringView text, Collections::List<Byte>& output) n
 - 参数 `text`：十六进制视图。
 - 参数 `output`：解码结果。
 - 返回：合法时为 true。
+## ASL/Runtime/CpuTimeFormat.h
+
+#### `CpuTimeFormat`（类型）
+
+```cpp
+class CpuTimeFormat final {
+```
+
+CPU 时间片格式化工具内核。
+
+#### `CpuTimeFormat::CpuTimeFormat`（方法）
+
+```cpp
+CpuTimeFormat()
+```
+
+静态类，禁止实例化。
+
+#### `CpuTimeFormat::FormatTicks`（方法）
+
+```cpp
+static SizeType FormatTicks(UInt64 ticks, UInt64 frequency, String& output)
+```
+
+把 CPU tick 换算为秒与小数部分文本。
+
+- 参数 `ticks`：tick 数。
+- 参数 `frequency`：每秒 tick 数。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数，频率为 0 返回 0。
+#### `CpuTimeFormat::ToMilliseconds`（方法）
+
+```cpp
+static UInt64 ToMilliseconds(UInt64 ticks, UInt64 frequency) noexcept
+```
+
+把 CPU tick 转换为毫秒（向下取整）。
+
+- 参数 `ticks`：tick 数。
+- 参数 `frequency`：每秒 tick 数。
+- 返回：毫秒数。
 ## ASL/Runtime/DurationParseLite.h
 
 #### `DurationParseLite`（类型）
@@ -5451,6 +5613,59 @@ static bool IsOSPlatform(const char* platform) noexcept
 
 - 参数 `platform`：其类型与用途由方法签名决定。
 - 返回：条件成立时返回 `true`，否则返回 `false`。
+## ASL/Runtime/ParsedArgsLite.h
+
+#### `ParsedArgsLite`（类型）
+
+```cpp
+class ParsedArgsLite final {
+```
+
+轻量命令行参数解析工具内核。
+
+#### `ParsedArgsLite::ParsedArgsLite`（方法）
+
+```cpp
+ParsedArgsLite()
+```
+
+静态类，禁止实例化。
+
+#### `ParsedArgsLite::StartsWithOption`（方法）
+
+```cpp
+static bool StartsWithOption(StringView arg, StringView option) noexcept
+```
+
+判断参数是否匹配 --name 或 --name= 形式。
+
+- 参数 `arg`：命令行参数。
+- 参数 `option`：选项名（不含前导 --）。
+- 返回：匹配返回 true。
+#### `ParsedArgsLite::OptionValue`（方法）
+
+```cpp
+static bool OptionValue(StringView arg, StringView option, StringView& value) noexcept
+```
+
+提取 --name=value 中的值。
+
+- 参数 `arg`：命令行参数。
+- 参数 `option`：选项名。
+- 参数 `value`：输出值视图。
+- 返回：存在等号形式返回 true。
+#### `ParsedArgsLite::SplitArgs`（方法）
+
+```cpp
+static SizeType SplitArgs(StringView line, String* output, SizeType capacity)
+```
+
+按空白拆分命令行文本并支持双引号。
+
+- 参数 `line`：输入文本。
+- 参数 `output`：输出参数数组。
+- 参数 `capacity`：容量。
+- 返回：参数数量，容量不足或引号未闭合返回 0。
 ## ASL/Runtime/Random.h
 
 #### `Random`（类型）
@@ -5787,6 +6002,60 @@ static UInt64 TotalCount(const Range* ranges, SizeType count) noexcept
 - 参数 `ranges`：区间数组。
 - 参数 `count`：区间数量。
 - 返回：元素总数。
+## ASL/Runtime/RetryPolicyLite.h
+
+#### `RetryPolicyLite`（类型）
+
+```cpp
+class RetryPolicyLite final {
+```
+
+有限次重试策略轻量工具内核。
+
+#### `RetryPolicyLite::RetryPolicyLite`（方法）
+
+```cpp
+RetryPolicyLite()
+```
+
+静态类，禁止实例化。
+
+#### `RetryPolicyLite::ShouldRetry`（方法）
+
+```cpp
+static bool ShouldRetry(UInt32 attempt, UInt32 maxAttempts) noexcept
+```
+
+判断是否允许下一次重试。
+
+- 参数 `attempt`：已尝试次数（从 0 开始）。
+- 参数 `maxAttempts`：最大尝试次数。
+- 返回：可重试返回 true。
+#### `RetryPolicyLite::BackoffMillis`（方法）
+
+```cpp
+static UInt32 BackoffMillis(UInt32 attempt, UInt32 base, UInt32 cap) noexcept
+```
+
+按指数退避计算本次等待毫秒数。
+
+- 参数 `attempt`：已失败次数。
+- 参数 `base`：基准毫秒。
+- 参数 `cap`：上限毫秒。
+- 返回：等待毫秒数。
+#### `RetryPolicyLite::JitteredBackoff`（方法）
+
+```cpp
+static UInt32 JitteredBackoff(UInt32 attempt, UInt32 base, UInt32 cap, UInt32 salt) noexcept
+```
+
+在指数退避上叠加确定性抖动（不超出上限）。
+
+- 参数 `attempt`：已失败次数。
+- 参数 `base`：基准毫秒。
+- 参数 `cap`：上限毫秒。
+- 参数 `salt`：扰动盐。
+- 返回：等待毫秒数。
 ## ASL/Runtime/Runtime.h
 
 #### `DottedVersionFast`（类型）
@@ -7261,6 +7530,58 @@ static String ToText(UInt64 id)
 - 参数 `id`：雪花 ID。
 - 返回：十进制字符串，可直接被 `std::stoull` 还原。
 - 说明：复用 `StringBuilder::Append(UInt64)` 的两位查表转换， 不在本文件里另造一套整数格式化。
+## ASL/Runtime/SpinBackoffKernels.h
+
+#### `SpinBackoffKernels`（类型）
+
+```cpp
+class SpinBackoffKernels final {
+```
+
+指数退避与抖动调度内核内核。
+
+#### `SpinBackoffKernels::SpinBackoffKernels`（方法）
+
+```cpp
+SpinBackoffKernels()
+```
+
+静态类，禁止实例化。
+
+#### `SpinBackoffKernels::DelayForAttempt`（方法）
+
+```cpp
+static UInt32 DelayForAttempt(UInt32 attempt, UInt32 base, UInt32 maximum) noexcept
+```
+
+计算指数退避延迟（2^attempt 增长并封顶）。
+
+- 参数 `attempt`：从 0 开始的尝试次数。
+- 参数 `base`：基准延迟。
+- 参数 `maximum`：最大延迟。
+- 返回：退避毫秒数。
+#### `SpinBackoffKernels::Jitter`（方法）
+
+```cpp
+static UInt32 Jitter(UInt32 value, UInt32 salt) noexcept
+```
+
+基于盐值对延迟添加确定性抖动（±12.5%）。
+
+- 参数 `value`：基础延迟。
+- 参数 `salt`：扰动盐值。
+- 返回：抖动后延迟。
+#### `SpinBackoffKernels::StepsToCap`（方法）
+
+```cpp
+static UInt32 StepsToCap(UInt32 base, UInt32 maximum) noexcept
+```
+
+计算达到封顶所需翻倍次数。
+
+- 参数 `base`：基准延迟。
+- 参数 `maximum`：最大延迟。
+- 返回：翻倍次数。
 ## ASL/Runtime/StringHashCombine.h
 
 #### `StringHashCombine`（类型）

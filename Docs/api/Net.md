@@ -4,16 +4,17 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 125 |
-| 类型 / 别名 | 377 |
-| 方法 / 函数 | 1436 |
+| 头文件 | 134 |
+| 类型 / 别名 | 386 |
+| 方法 / 函数 | 1471 |
 | 字段 | 611 |
 | 枚举值 | 462 |
-| 符号总数 | 2886 |
-| 已文档化 | 2886 |
+| 符号总数 | 2930 |
+| 已文档化 | 2930 |
 
 ## 头文件
 
+- `ASL/Net/AcceptLanguageParse.h`
 - `ASL/Net/CidrBlock.h`
 - `ASL/Net/CoapMessage.h`
 - `ASL/Net/CongestionControlAimd.h`
@@ -24,6 +25,7 @@
 - `ASL/Net/DhcpPacket.h`
 - `ASL/Net/DigestAuth.h`
 - `ASL/Net/DnsCache.h`
+- `ASL/Net/HeaderMapKernels.h`
 - `ASL/Net/HeaderNameLookup.h`
 - `ASL/Net/HostHeaderScan.h`
 - `ASL/Net/HostLabelValidate.h`
@@ -49,12 +51,15 @@
 - `ASL/Net/HttpRouter.h`
 - `ASL/Net/HttpStatusClass.h`
 - `ASL/Net/HttpVersionParse.h`
+- `ASL/Net/HttpViaParse.h`
 - `ASL/Net/IcmpPacket.h`
 - `ASL/Net/Icmpv6Packet.h`
 - `ASL/Net/ImapParser.h`
+- `ASL/Net/IpPrefixKernels.h`
 - `ASL/Net/Ipv4CidrMatch.h`
 - `ASL/Net/Ipv4Kernels.h`
 - `ASL/Net/Ipv6BracketStrip.h`
+- `ASL/Net/Ipv6CompressLite.h`
 - `ASL/Net/IrcMessage.h`
 - `ASL/Net/JsonRpcDispatcher.h`
 - `ASL/Net/MacAddress.h`
@@ -68,6 +73,7 @@
 - `ASL/Net/NetworkProtocols.h`
 - `ASL/Net/NtpPacket.h`
 - `ASL/Net/Pop3Parser.h`
+- `ASL/Net/PortListKernels.h`
 - `ASL/Net/ProxyProtocol.h`
 - `ASL/Net/QpackStatic.h`
 - `ASL/Net/QueryKeyScan.h`
@@ -80,6 +86,7 @@
 - `ASL/Net/RtpPacket.h`
 - `ASL/Net/RttEstimator.h`
 - `ASL/Net/SipMessage.h`
+- `ASL/Net/SmtpReplyParse.h`
 - `ASL/Net/SnmpMessage.h`
 - `ASL/Net/Socks5.h`
 - `ASL/Net/SseWriter.h`
@@ -90,6 +97,7 @@
 - `ASL/Net/TurnMessage.h`
 - `ASL/Net/Uri.h`
 - `ASL/Net/UriBuilder.h`
+- `ASL/Net/UrlDecodeKernels.h`
 - `ASL/Net/UrlHostExtract.h`
 - `ASL/Net/UrlPathNormalize.h`
 - `ASL/Net/UrlPercentDecode.h`
@@ -97,6 +105,7 @@
 - `ASL/Net/UrlQueryHasKey.h`
 - `ASL/Net/UrlScanKernels.h`
 - `ASL/Net/UrlSchemeScan.h`
+- `ASL/Net/UrlUserInfoSplit.h`
 - `ASL/Net/Web.h`
 - `ASL/Net/WebClient.h`
 - `ASL/Net/WebSocketFrame.h`
@@ -140,6 +149,60 @@
 - `Extension/Net/Http/AuthenticationChallenges.h`
 - `Extension/Net/Http/LinkHeader.h`
 
+## ASL/Net/AcceptLanguageParse.h
+
+#### `AcceptLanguageParse`（类型）
+
+```cpp
+class AcceptLanguageParse final {
+```
+
+Accept-Language 质量值解析工具内核。
+
+#### `AcceptLanguageParse::AcceptLanguageParse`（方法）
+
+```cpp
+AcceptLanguageParse()
+```
+
+静态类，禁止实例化。
+
+#### `AcceptLanguageParse::ParseTag`（方法）
+
+```cpp
+static bool ParseTag(StringView tag, StringView& language, double& quality)
+```
+
+解析单个语言标签及 q 权重。
+
+- 参数 `tag`：单个标签文本。
+- 参数 `language`：输出语言标签。
+- 参数 `quality`：输出权重 0..1。
+- 返回：格式合法返回 true。
+#### `AcceptLanguageParse::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView header, StringView* languages, double* qualities, SizeType capacity)
+```
+
+解析完整 Accept-Language 头并按权重不作排序输出。
+
+- 参数 `header`：头值文本。
+- 参数 `languages`：输出语言数组。
+- 参数 `qualities`：输出权重数组。
+- 参数 `capacity`：输出容量。
+- 返回：条目数，格式非法返回 0。
+#### `AcceptLanguageParse::BestIndex`（方法）
+
+```cpp
+static SizeType BestIndex(const double* qualities, SizeType count) noexcept
+```
+
+返回权重最高的条目下标（并列取靠前）。
+
+- 参数 `qualities`：权重数组。
+- 参数 `count`：条目数。
+- 返回：下标。
 ## ASL/Net/CoapMessage.h
 
 #### `CoapType`（类型）
@@ -1204,6 +1267,61 @@ void Clear() noexcept
 
 清空全部条目（含未过期条目）
 
+## ASL/Net/HeaderMapKernels.h
+
+#### `HeaderMapKernels`（类型）
+
+```cpp
+class HeaderMapKernels final {
+```
+
+HTTP 头名大小写不敏感查找内核内核。
+
+#### `HeaderMapKernels::HeaderMapKernels`（方法）
+
+```cpp
+HeaderMapKernels()
+```
+
+静态类，禁止实例化。
+
+#### `HeaderMapKernels::EqualsIgnoreCase`（方法）
+
+```cpp
+static bool EqualsIgnoreCase(StringView a, StringView b) noexcept
+```
+
+ASCII 大小写不敏感比较。
+
+- 参数 `a`：第一段文本。
+- 参数 `b`：第二段文本。
+- 返回：相等返回 true。
+#### `HeaderMapKernels::Find`（方法）
+
+```cpp
+static bool Find(const StringView* names, const StringView* values, SizeType count, StringView key, String& output)
+```
+
+查找首个匹配的头值。
+
+- 参数 `names`：头名数组。
+- 参数 `values`：头值数组。
+- 参数 `count`：头数量。
+- 参数 `key`：目标头名。
+- 参数 `output`：输出头值（先清空）。
+- 返回：找到返回 true。
+#### `HeaderMapKernels::Count`（方法）
+
+```cpp
+static SizeType Count(const StringView* names, SizeType count, StringView key) noexcept
+```
+
+统计同名头出现次数。
+
+- 参数 `names`：头名数组。
+- 参数 `count`：头数量。
+- 参数 `key`：目标头名。
+- 返回：命中次数。
 ## ASL/Net/HeaderNameLookup.h
 
 #### `HeaderNameLookup`（类型）
@@ -3225,6 +3343,47 @@ static bool Parse(StringView version, UInt8& major, UInt8& minor)
 - 参数 `major`：输出主版本号。
 - 参数 `minor`：输出次版本号。
 - 返回：格式合法返回 true。
+## ASL/Net/HttpViaParse.h
+
+#### `HttpViaParse`（类型）
+
+```cpp
+class HttpViaParse final {
+```
+
+HTTP Via 代理链解析工具内核。
+
+#### `HttpViaParse::HttpViaParse`（方法）
+
+```cpp
+HttpViaParse()
+```
+
+静态类，禁止实例化。
+
+#### `HttpViaParse::SplitHop`（方法）
+
+```cpp
+static bool SplitHop(StringView hop, StringView& protocol, StringView& host, StringView& comment)
+```
+
+拆分单个 Via 跳字段。
+
+- 参数 `hop`：单个 hop 文本。
+- 参数 `protocol`：输出协议。
+- 参数 `host`：输出主机标识。
+- 参数 `comment`：输出括号注释。
+- 返回：格式合法返回 true。
+#### `HttpViaParse::CountHops`（方法）
+
+```cpp
+static SizeType CountHops(StringView headerValue)
+```
+
+统计逗号分隔的代理跳数。
+
+- 参数 `headerValue`：Via 头值。
+- 返回：跳数，格式非法返回 0。
 ## ASL/Net/Icmpv6Packet.h
 
 #### `Icmpv6Echo`（类型）
@@ -3513,6 +3672,58 @@ static bool ParseResponse(const std::string& text, ImapResponse& response, SizeT
 
 解析一条响应；失败返回 false 且 response 不变。
 
+## ASL/Net/IpPrefixKernels.h
+
+#### `IpPrefixKernels`（类型）
+
+```cpp
+class IpPrefixKernels final {
+```
+
+IPv4 前缀掩码与归属判定内核内核。
+
+#### `IpPrefixKernels::IpPrefixKernels`（方法）
+
+```cpp
+IpPrefixKernels()
+```
+
+静态类，禁止实例化。
+
+#### `IpPrefixKernels::MaskFor`（方法）
+
+```cpp
+static UInt32 MaskFor(UInt32 prefix) noexcept
+```
+
+生成前缀网络掩码。
+
+- 参数 `prefix`：前缀长度 0..32。
+- 返回：网络掩码，非法前缀返回 0。
+#### `IpPrefixKernels::ParseCidr`（方法）
+
+```cpp
+static bool ParseCidr(StringView text, UInt32& network, UInt32& prefix) noexcept
+```
+
+解析 CIDR 记法为网络号与前缀长度。
+
+- 参数 `text`：输入文本。
+- 参数 `network`：输出网络号。
+- 参数 `prefix`：输出前缀长度。
+- 返回：解析成功返回 true。
+#### `IpPrefixKernels::Contains`（方法）
+
+```cpp
+static bool Contains(UInt32 network, UInt32 prefix, UInt32 address) noexcept
+```
+
+判断地址是否属于规范网络前缀。
+
+- 参数 `network`：网络号。
+- 参数 `prefix`：前缀长度。
+- 参数 `address`：待查地址。
+- 返回：归属返回 true。
 ## ASL/Net/Ipv4CidrMatch.h
 
 #### `Ipv4CidrMatch`（类型）
@@ -3642,6 +3853,56 @@ static bool Extract(StringView host, String& output)
 - 参数 `host`：主机文本。
 - 参数 `output`：输出字符串（先清空）。
 - 返回：输入为合法方括号形式返回 true。
+## ASL/Net/Ipv6CompressLite.h
+
+#### `Ipv6CompressLite`（类型）
+
+```cpp
+class Ipv6CompressLite final {
+```
+
+IPv6 字符串压缩与解析轻量工具内核。
+
+#### `Ipv6CompressLite::Ipv6CompressLite`（方法）
+
+```cpp
+Ipv6CompressLite()
+```
+
+静态类，禁止实例化。
+
+#### `Ipv6CompressLite::Parse`（方法）
+
+```cpp
+static bool Parse(const char* text, UInt16* groups) noexcept
+```
+
+解析 8 组十六进制 IPv6 地址。
+
+- 参数 `text`：输入文本。
+- 参数 `groups`：输出 8 个 16 位组。
+- 返回：格式合法返回 true。
+#### `Ipv6CompressLite::Format`（方法）
+
+```cpp
+static SizeType Format(const UInt16* groups, String& output)
+```
+
+以小写十六进制与冒号格式化 IPv6 地址。
+
+- 参数 `groups`：8 个 16 位组。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `Ipv6CompressLite::IsLoopback`（方法）
+
+```cpp
+static bool IsLoopback(const UInt16* groups) noexcept
+```
+
+判断是否为 ::1 回环地址。
+
+- 参数 `groups`：8 个 16 位组。
+- 返回：是回环返回 true。
 ## ASL/Net/IrcMessage.h
 
 #### `IrcMessage`（类型）
@@ -6676,6 +6937,60 @@ Unix 秒 + 纳秒转 NTP 时间戳。
 - 参数 `nanoseconds`：0..999999999。
 - 参数 `stamp`：输出时间戳。
 - 返回：纳秒越界时返回 false。
+## ASL/Net/PortListKernels.h
+
+#### `PortListKernels`（类型）
+
+```cpp
+class PortListKernels final {
+```
+
+端口列表解析与匹配内核内核。
+
+#### `PortListKernels::PortListKernels`（方法）
+
+```cpp
+PortListKernels()
+```
+
+静态类，禁止实例化。
+
+#### `PortListKernels::Parse`（方法）
+
+```cpp
+static SizeType Parse(StringView text, UInt16* ports, SizeType capacity)
+```
+
+解析逗号分隔端口号及区间（如 80,443,8000-8010）。
+
+- 参数 `text`：输入文本。
+- 参数 `ports`：输出端口数组。
+- 参数 `capacity`：输出容量。
+- 返回：展开后端口数，格式或容量非法返回 0。
+#### `PortListKernels::Contains`（方法）
+
+```cpp
+static bool Contains(const UInt16* ports, SizeType count, UInt16 target) noexcept
+```
+
+判断端口列表中是否包含目标端口。
+
+- 参数 `ports`：端口数组。
+- 参数 `count`：元素数。
+- 参数 `target`：目标端口。
+- 返回：包含返回 true。
+#### `PortListKernels::Format`（方法）
+
+```cpp
+static SizeType Format(const UInt16* ports, SizeType count, String& output)
+```
+
+把端口数组格式化为逗号分隔文本。
+
+- 参数 `ports`：端口数组。
+- 参数 `count`：元素数。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/Net/ProxyProtocol.h
 
 #### `ProxyCommand`（类型）
@@ -8704,6 +9019,56 @@ static std::vector<std::string> FindHeaders( const SipMessage& message, const st
 - 参数 `message`：报文。
 - 参数 `name`：字段名。
 - 返回：按出现顺序排列的值。
+## ASL/Net/SmtpReplyParse.h
+
+#### `SmtpReplyParse`（类型）
+
+```cpp
+class SmtpReplyParse final {
+```
+
+SMTP 回复码与多行文本解析工具内核。
+
+#### `SmtpReplyParse::SmtpReplyParse`（方法）
+
+```cpp
+SmtpReplyParse()
+```
+
+静态类，禁止实例化。
+
+#### `SmtpReplyParse::IsReplyLine`（方法）
+
+```cpp
+static bool IsReplyLine(StringView line, UInt16& code, bool& finalLine)
+```
+
+解析单行 SMTP 回复码。
+
+- 参数 `line`：输入行（不含换行）。
+- 参数 `code`：输出三位状态码。
+- 参数 `finalLine`：输出是否为结束行（空格分隔）。
+- 返回：格式合法返回 true。
+#### `SmtpReplyParse::IsSuccess`（方法）
+
+```cpp
+static bool IsSuccess(UInt16 code) noexcept
+```
+
+判断回复码是否表示成功（2xx）。
+
+- 参数 `code`：状态码。
+- 返回：2xx 返回 true。
+#### `SmtpReplyParse::CountReplies`（方法）
+
+```cpp
+static SizeType CountReplies(StringView text)
+```
+
+统计多行响应中的结束回复数。
+
+- 参数 `text`：输入响应文本。
+- 返回：结束回复数量，格式非法返回 0。
 ## ASL/Net/SnmpMessage.h
 
 #### `SnmpOid`（类型）
@@ -11233,6 +11598,56 @@ SizeType GetHashCode() const noexcept
 获取 `GetHashCode` 对应的值；只读，不改变对象状态。
 
 - 返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。
+## ASL/Net/UrlDecodeKernels.h
+
+#### `UrlDecodeKernels`（类型）
+
+```cpp
+class UrlDecodeKernels final {
+```
+
+URL 组件百分号编解码内核内核。
+
+#### `UrlDecodeKernels::UrlDecodeKernels`（方法）
+
+```cpp
+UrlDecodeKernels()
+```
+
+静态类，禁止实例化。
+
+#### `UrlDecodeKernels::IsUnreserved`（方法）
+
+```cpp
+static bool IsUnreserved(char ch) noexcept
+```
+
+判断 URL 非保留字符。
+
+- 参数 `ch`：待判断字符。
+- 返回：无需编码返回 true。
+#### `UrlDecodeKernels::EncodeComponent`（方法）
+
+```cpp
+static bool EncodeComponent(StringView text, String& output)
+```
+
+按百分号编码非保留字符以外字节。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：始终成功，返回 true。
+#### `UrlDecodeKernels::DecodeComponent`（方法）
+
+```cpp
+static bool DecodeComponent(StringView text, String& output)
+```
+
+解码 URL 百分号序列，加号保留原样。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：序列合法返回 true。
 ## ASL/Net/UrlHostExtract.h
 
 #### `UrlHostExtract`（类型）
@@ -11611,6 +12026,58 @@ static bool SchemeIs(const char* url, SizeType length, const char* scheme) noexc
 - 参数 `length`：长度。
 - 参数 `scheme`：待比较的方案。
 - 返回：相同返回 true。
+## ASL/Net/UrlUserInfoSplit.h
+
+#### `UrlUserInfoSplit`（类型）
+
+```cpp
+class UrlUserInfoSplit final {
+```
+
+URL authority 用户信息拆分工具内核。
+
+#### `UrlUserInfoSplit::UrlUserInfoSplit`（方法）
+
+```cpp
+UrlUserInfoSplit()
+```
+
+静态类，禁止实例化。
+
+#### `UrlUserInfoSplit::Split`（方法）
+
+```cpp
+static void Split(StringView authority, StringView& userInfo, StringView& hostPort)
+```
+
+按最后一个 @ 拆分用户信息与主机端口。
+
+- 参数 `authority`：URL authority 部分。
+- 参数 `userInfo`：输出用户信息视图。
+- 参数 `hostPort`：输出 host:port 视图。
+- 返回：无返回值。
+#### `UrlUserInfoSplit::SplitUserInfo`（方法）
+
+```cpp
+static void SplitUserInfo(StringView userInfo, StringView& user, StringView& password)
+```
+
+按首个冒号拆分用户名与密码。
+
+- 参数 `userInfo`：用户信息文本。
+- 参数 `user`：输出用户名。
+- 参数 `password`：输出密码（无冒号时为空）。
+- 返回：无返回值。
+#### `UrlUserInfoSplit::HasCredentials`（方法）
+
+```cpp
+static bool HasCredentials(StringView authority) noexcept
+```
+
+判断 authority 是否包含用户信息。
+
+- 参数 `authority`：URL authority 部分。
+- 返回：包含 @ 返回 true。
 ## ASL/Net/Web.h
 
 #### `WebUtility`（类型）

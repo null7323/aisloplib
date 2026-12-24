@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 530 |
-| 类型 / 别名 | 1322 |
-| 方法 / 函数 | 2266 |
+| 头文件 | 541 |
+| 类型 / 别名 | 1333 |
+| 方法 / 函数 | 2311 |
 | 字段 | 3379 |
 | 枚举值 | 281 |
-| 符号总数 | 7248 |
-| 已文档化 | 7248 |
+| 符号总数 | 7304 |
+| 已文档化 | 7304 |
 
 ## 头文件
 
@@ -28,6 +28,7 @@
 - `ASL/Formats/ApacheConfig.h`
 - `ASL/Formats/ApeTag.h`
 - `ASL/Formats/ApngChunks.h`
+- `ASL/Formats/AppleDoubleHeader.h`
 - `ASL/Formats/ArArchive.h`
 - `ASL/Formats/Arff.h`
 - `ASL/Formats/ArjHeader.h`
@@ -64,6 +65,7 @@
 - `ASL/Formats/BitcoinAddressCodec.h`
 - `ASL/Formats/BmpHeader.h`
 - `ASL/Formats/BmpImage.h`
+- `ASL/Formats/BplistHeader.h`
 - `ASL/Formats/BrotliStreamHeader.h`
 - `ASL/Formats/Bson.h`
 - `ASL/Formats/BtrfsSuperblock.h`
@@ -108,6 +110,7 @@
 - `ASL/Formats/DataUri.h`
 - `ASL/Formats/Dds.h`
 - `ASL/Formats/DdsHeader.h`
+- `ASL/Formats/DebControlParse.h`
 - `ASL/Formats/DesktopEntry.h`
 - `ASL/Formats/DexHeader.h`
 - `ASL/Formats/Dhcpv4Message.h`
@@ -146,6 +149,7 @@
 - `ASL/Formats/Fasta.h`
 - `ASL/Formats/Fastq.h`
 - `ASL/Formats/FatBootSector.h`
+- `ASL/Formats/FatMachOHeader.h`
 - `ASL/Formats/FenPosition.h`
 - `ASL/Formats/FigiCode.h`
 - `ASL/Formats/FitFile.h`
@@ -257,6 +261,7 @@
 - `ASL/Formats/Ldif.h`
 - `ASL/Formats/LdifChangeRecord.h`
 - `ASL/Formats/LeiCode.h`
+- `ASL/Formats/LhaHeader.h`
 - `ASL/Formats/LinkHeader.h`
 - `ASL/Formats/LnkShortcut.h`
 - `ASL/Formats/LogrotateConf.h`
@@ -269,6 +274,8 @@
 - `ASL/Formats/M3u8.h`
 - `ASL/Formats/MachOFile.h`
 - `ASL/Formats/MachOHeader.h`
+- `ASL/Formats/MachoLoadCommand.h`
+- `ASL/Formats/MagicScanKernels.h`
 - `ASL/Formats/MagnetLink.h`
 - `ASL/Formats/Makefile.h`
 - `ASL/Formats/MakefileTarget.h`
@@ -315,6 +322,7 @@
 - `ASL/Formats/NanoidGen.h`
 - `ASL/Formats/NcbiTaxonLineage.h`
 - `ASL/Formats/NcxToc.h`
+- `ASL/Formats/NesRomHeader.h`
 - `ASL/Formats/NetcdfHeader.h`
 - `ASL/Formats/NetflowV5.h`
 - `ASL/Formats/Netpbm.h`
@@ -362,6 +370,7 @@
 - `ASL/Formats/PdfWriter.h`
 - `ASL/Formats/PdfXref.h`
 - `ASL/Formats/PeHeader.h`
+- `ASL/Formats/PeResourceDirectory.h`
 - `ASL/Formats/PemLabelParse.h`
 - `ASL/Formats/Pgn.h`
 - `ASL/Formats/PgnMoveText.h`
@@ -481,6 +490,7 @@
 - `ASL/Formats/TtmlSubtitles.h`
 - `ASL/Formats/Turtle.h`
 - `ASL/Formats/Ubjson.h`
+- `ASL/Formats/UdfVolumeDescriptor.h`
 - `ASL/Formats/UlidGen.h`
 - `ASL/Formats/UserAgentParse.h`
 - `ASL/Formats/Uuencode.h`
@@ -532,6 +542,7 @@
 - `ASL/Formats/YamlFrontMatter.h`
 - `ASL/Formats/Zip64.h`
 - `ASL/Formats/Zip64Extra.h`
+- `ASL/Formats/ZipLocalFileHeader.h`
 - `ASL/Formats/ZipStore.h`
 - `ASL/Formats/ZstdBlockHeader.h`
 - `ASL/Formats/ZstdFrame.h`
@@ -2172,6 +2183,59 @@ static bool IsAnimated(const ApngInfo& info) noexcept
 
 - 参数 `info`：摘要。
 - 返回：含 acTL 返回 true。
+## ASL/Formats/AppleDoubleHeader.h
+
+#### `AppleDoubleHeader`（类型）
+
+```cpp
+class AppleDoubleHeader final {
+```
+
+AppleDouble 资源分叉头解析内核。
+
+#### `AppleDoubleHeader::AppleDoubleHeader`（方法）
+
+```cpp
+AppleDoubleHeader()
+```
+
+静态类，禁止实例化。
+
+#### `AppleDoubleHeader::Magic`（方法）
+
+```cpp
+static UInt32 Magic() noexcept
+```
+
+返回 AppleDouble 魔数。
+
+- 返回：魔数 0x00051607。
+#### `AppleDoubleHeader::IsValid`（方法）
+
+```cpp
+static bool IsValid(const UInt8* data, SizeType length) noexcept
+```
+
+判断是否为 AppleDouble 头。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：魔数匹配返回 true。
+#### `AppleDoubleHeader::EntryAt`（方法）
+
+```cpp
+static bool EntryAt(const UInt8* data, SizeType length, SizeType index, UInt32& entryId, UInt32& offset, UInt32& size) noexcept
+```
+
+读取指定目录项。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `index`：目录项序号。
+- 参数 `entryId`：输出项 ID。
+- 参数 `offset`：输出偏移。
+- 参数 `size`：输出长度。
+- 返回：目录项存在返回 true。
 ## ASL/Formats/ArArchive.h
 
 #### `ArMember`（类型）
@@ -6330,6 +6394,60 @@ static String Write(const BmpDocument& document)
 
 写出 BMP 字节序列；非法图像返回空串。
 
+## ASL/Formats/BplistHeader.h
+
+#### `BplistHeader`（类型）
+
+```cpp
+class BplistHeader final {
+```
+
+Apple 二进制 plist 头解析内核。
+
+#### `BplistHeader::BplistHeader`（方法）
+
+```cpp
+BplistHeader()
+```
+
+静态类，禁止实例化。
+
+#### `BplistHeader::IsValid`（方法）
+
+```cpp
+static bool IsValid(const UInt8* data, SizeType length) noexcept
+```
+
+检查 bplist00 魔数。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：魔数匹配返回 true。
+#### `BplistHeader::ParseTrailer`（方法）
+
+```cpp
+static bool ParseTrailer(const UInt8* data, SizeType length, UInt8& offsetSize, UInt64& objectCount, UInt64& topObject) noexcept
+```
+
+解析末尾 32 字节 trailer 字段。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `offsetSize`：输出偏移字节宽。
+- 参数 `objectCount`：输出对象数。
+- 参数 `topObject`：输出根对象下标。
+- 返回：解析成功返回 true。
+#### `BplistHeader::ReadBeInt`（方法）
+
+```cpp
+static UInt64 ReadBeInt(const UInt8* data, SizeType width) noexcept
+```
+
+读取大端无符号整数（1..8 字节）。
+
+- 参数 `data`：输入字节。
+- 参数 `width`：字节宽。
+- 返回：读取值，宽度非法返回 0。
 ## ASL/Formats/BrotliStreamHeader.h
 
 #### `BrotliStreamHeader`（类型）
@@ -11352,6 +11470,59 @@ static bool HasMipMaps(const DdsFields& fields) noexcept
 
 - 参数 `fields`：字段。
 - 返回：MipMapCount 大于 1 时返回 true。
+## ASL/Formats/DebControlParse.h
+
+#### `DebControlParse`（类型）
+
+```cpp
+class DebControlParse final {
+```
+
+Debian control 段落字段解析内核。
+
+#### `DebControlParse::DebControlParse`（方法）
+
+```cpp
+DebControlParse()
+```
+
+静态类，禁止实例化。
+
+#### `DebControlParse::IsFieldLine`（方法）
+
+```cpp
+static bool IsFieldLine(StringView line, StringView& key, StringView& value)
+```
+
+解析单行 Key: Value 字段。
+
+- 参数 `line`：输入行。
+- 参数 `key`：输出字段名。
+- 参数 `value`：输出字段值（去前导空白）。
+- 返回：是合法字段行返回 true。
+#### `DebControlParse::IsContinuation`（方法）
+
+```cpp
+static bool IsContinuation(StringView line) noexcept
+```
+
+判断是否为续行（以空格或制表符开头）。
+
+- 参数 `line`：输入行。
+- 返回：为续行返回 true。
+#### `DebControlParse::ParseStanza`（方法）
+
+```cpp
+static SizeType ParseStanza(StringView text, StringView* keys, StringView* values, SizeType capacity)
+```
+
+解析首个 control 段落的字段（忽略续行与空行）。
+
+- 参数 `text`：输入文本。
+- 参数 `keys`：输出字段名数组。
+- 参数 `values`：输出字段值数组。
+- 参数 `capacity`：输出容量。
+- 返回：字段数量，格式或容量非法返回 0。
 ## ASL/Formats/DesktopEntry.h
 
 #### `DesktopEntryField`（类型）
@@ -15838,6 +16009,59 @@ static UInt32 ClusterSize(const FatBootSector& sector) noexcept
 
 - 参数 `sector`：摘要。
 - 返回：字节数。
+## ASL/Formats/FatMachOHeader.h
+
+#### `FatMachOHeader`（类型）
+
+```cpp
+class FatMachOHeader final {
+```
+
+Mach-O Universal 胖二进制头解析内核。
+
+#### `FatMachOHeader::FatMachOHeader`（方法）
+
+```cpp
+FatMachOHeader()
+```
+
+静态类，禁止实例化。
+
+#### `FatMachOHeader::Magic`（方法）
+
+```cpp
+static UInt32 Magic() noexcept
+```
+
+返回 FAT 魔数。
+
+- 返回：魔数 0xCAFEBABE。
+#### `FatMachOHeader::IsValid`（方法）
+
+```cpp
+static bool IsValid(const UInt8* data, SizeType length) noexcept
+```
+
+检查 FAT 魔数与架构表长度。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：合法返回 true。
+#### `FatMachOHeader::ArchAt`（方法）
+
+```cpp
+static bool ArchAt(const UInt8* data, SizeType length, SizeType index, UInt32& cpuType, UInt32& offset, UInt32& size) noexcept
+```
+
+读取指定架构条目。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `index`：条目序号。
+- 参数 `cpuType`：输出 CPU 类型。
+- 参数 `offset`：输出切片偏移。
+- 参数 `size`：输出切片大小。
+- 返回：条目存在返回 true。
 ## ASL/Formats/FenPosition.h
 
 #### `FenFields`（类型）
@@ -29049,6 +29273,60 @@ static String CheckDigits(StringView body)
 
 - 参数 `body`：前 18 位文本。
 - 返回：两位校验数字文本；本体非法时返回空串。
+## ASL/Formats/LhaHeader.h
+
+#### `LhaHeader`（类型）
+
+```cpp
+class LhaHeader final {
+```
+
+LHA/LZH 归档头基础解析内核。
+
+#### `LhaHeader::LhaHeader`（方法）
+
+```cpp
+LhaHeader()
+```
+
+静态类，禁止实例化。
+
+#### `LhaHeader::HeaderSize`（方法）
+
+```cpp
+static SizeType HeaderSize(const UInt8* data, SizeType length) noexcept
+```
+
+读取 LHA 头长度字段。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：头长度，非法返回 0。
+#### `LhaHeader::IsValid`（方法）
+
+```cpp
+static bool IsValid(const UInt8* data, SizeType length) noexcept
+```
+
+校验 LHA 头基本结构。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：合法返回 true。
+#### `LhaHeader::ParseLevel0`（方法）
+
+```cpp
+static bool ParseLevel0(const UInt8* data, SizeType length, UInt32& packedSize, UInt32& originalSize, StringView& name) noexcept
+```
+
+解析 level 0 头文件字段。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `packedSize`：输出压缩大小。
+- 参数 `originalSize`：输出原始大小。
+- 参数 `name`：输出文件名视图。
+- 返回：解析成功返回 true。
 ## ASL/Formats/LinkHeader.h
 
 #### `LinkHeaderInfo`（类型）
@@ -30543,6 +30821,127 @@ static bool IsExecutable(const MachOHeader& header) noexcept
 
 - 参数 `header`：头信息。
 - 返回：MH_EXECUTE(2) 返回 true。
+## ASL/Formats/MachoLoadCommand.h
+
+#### `MachoLoadCommand`（类型）
+
+```cpp
+class MachoLoadCommand final {
+```
+
+Mach-O 加载命令基础解析内核。
+
+#### `MachoLoadCommand::MachoLoadCommand`（方法）
+
+```cpp
+MachoLoadCommand()
+```
+
+静态类，禁止实例化。
+
+#### `MachoLoadCommand::ReadLe32`（方法）
+
+```cpp
+static UInt32 ReadLe32(const UInt8* data, SizeType offset) noexcept
+```
+
+读取小端 32 位值。
+
+- 参数 `data`：输入字节。
+- 参数 `offset`：偏移。
+- 返回：读取值。
+#### `MachoLoadCommand::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType length, UInt32& command, UInt32& size) noexcept
+```
+
+读取加载命令头部。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `command`：输出命令号。
+- 参数 `size`：输出命令总长度。
+- 返回：长度合法返回 true。
+#### `MachoLoadCommand::DylibNameOffset`（方法）
+
+```cpp
+static bool DylibNameOffset(const UInt8* data, SizeType length, UInt32& nameOffset) noexcept
+```
+
+读取 LC_LOAD_DYLIB 名称偏移。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `nameOffset`：输出名称偏移。
+- 返回：命令与长度合法返回 true。
+## ASL/Formats/MagicScanKernels.h
+
+#### `MagicScanKernels`（类型）
+
+```cpp
+class MagicScanKernels final {
+```
+
+文件魔数快速识别内核内核。
+
+#### `MagicScanKernels::MagicScanKernels`（方法）
+
+```cpp
+MagicScanKernels()
+```
+
+静态类，禁止实例化。
+
+#### `MagicScanKernels::MatchAt`（方法）
+
+```cpp
+static bool MatchAt(const UInt8* data, SizeType length, const UInt8* magic, SizeType magicLength, SizeType offset) noexcept
+```
+
+在指定偏移匹配魔数字节序列。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `magic`：魔数字节。
+- 参数 `magicLength`：魔数长度。
+- 参数 `offset`：起始偏移。
+- 返回：匹配返回 true。
+#### `MagicScanKernels::ReadLe16`（方法）
+
+```cpp
+static UInt16 ReadLe16(const UInt8* data, SizeType length, SizeType offset) noexcept
+```
+
+安全读取小端 16 位整数。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `offset`：起始偏移。
+- 返回：读取值，越界返回 0。
+#### `MagicScanKernels::ReadBe32`（方法）
+
+```cpp
+static UInt32 ReadBe32(const UInt8* data, SizeType length, SizeType offset) noexcept
+```
+
+安全读取大端 32 位整数。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `offset`：起始偏移。
+- 返回：读取值，越界返回 0。
+#### `MagicScanKernels::Identify`（方法）
+
+```cpp
+static int Identify(const UInt8* data, SizeType length) noexcept
+```
+
+识别常见容器魔数（1=PNG、2=ZIP、3=GIF、4=PDF、5=WASM、0=未知）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：格式编号或 0。
 ## ASL/Formats/MagnetLink.h
 
 #### `MagnetLink`（类型）
@@ -35658,6 +36057,60 @@ static SizeType CountOccurrences(StringView text, StringView pattern) noexcept
 - 参数 `text`：文本。
 - 参数 `pattern`：子串。
 - 返回：出现次数。
+## ASL/Formats/NesRomHeader.h
+
+#### `NesRomHeader`（类型）
+
+```cpp
+class NesRomHeader final {
+```
+
+iNES 卡带头解析内核。
+
+#### `NesRomHeader::NesRomHeader`（方法）
+
+```cpp
+NesRomHeader()
+```
+
+静态类，禁止实例化。
+
+#### `NesRomHeader::IsValid`（方法）
+
+```cpp
+static bool IsValid(const UInt8* data, SizeType length) noexcept
+```
+
+校验 NES 魔数与长度。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：合法返回 true。
+#### `NesRomHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType length, UInt32& prgBanks, UInt32& chrBanks, UInt8& mapper) noexcept
+```
+
+解析 PRG/CHR 银行数与 mapper 编号。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `prgBanks`：输出 PRG ROM 16KB 银行数。
+- 参数 `chrBanks`：输出 CHR ROM 8KB 银行数。
+- 参数 `mapper`：输出 mapper 编号。
+- 返回：解析成功返回 true。
+#### `NesRomHeader::TotalRomBytes`（方法）
+
+```cpp
+static UInt32 TotalRomBytes(const UInt8* data, SizeType length) noexcept
+```
+
+计算 PRG 与 CHR ROM 总字节数。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：总字节数，头非法返回 0。
 ## ASL/Formats/NetcdfHeader.h
 
 #### `NetcdfHeaderInfo`（类型）
@@ -41931,6 +42384,62 @@ static String Write(const PeDocument& document)
 
 写出 PE 文件；非法文档返回空串。
 
+## ASL/Formats/PeResourceDirectory.h
+
+#### `PeResourceDirectory`（类型）
+
+```cpp
+class PeResourceDirectory final {
+```
+
+PE 资源目录表解析内核。
+
+#### `PeResourceDirectory::PeResourceDirectory`（方法）
+
+```cpp
+PeResourceDirectory()
+```
+
+静态类，禁止实例化。
+
+#### `PeResourceDirectory::ReadLe32`（方法）
+
+```cpp
+static UInt32 ReadLe32(const UInt8* data, SizeType offset) noexcept
+```
+
+读取小端 32 位字段。
+
+- 参数 `data`：输入字节。
+- 参数 `offset`：偏移。
+- 返回：字段值。
+#### `PeResourceDirectory::Counts`（方法）
+
+```cpp
+static bool Counts(const UInt8* data, SizeType length, UInt32& named, UInt32& idEntries) noexcept
+```
+
+读取命名与 ID 条目数。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `named`：输出命名条目数。
+- 参数 `idEntries`：输出 ID 条目数。
+- 返回：长度合法返回 true。
+#### `PeResourceDirectory::EntryAt`（方法）
+
+```cpp
+static bool EntryAt(const UInt8* data, SizeType length, SizeType index, UInt32& nameOrId, UInt32& offsetToData) noexcept
+```
+
+读取指定资源目录条目。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `index`：条目序号。
+- 参数 `nameOrId`：输出名称 RVA 或整数 ID。
+- 参数 `offsetToData`：输出数据/子目录 RVA。
+- 返回：条目存在返回 true。
 ## ASL/Formats/PemLabelParse.h
 
 #### `PemLabelParseInfo`（类型）
@@ -57321,6 +57830,58 @@ static String Write(const UbjsonValue& value)
 
 写出二进制 UBJSON 文档；结构非法时返回空串。
 
+## ASL/Formats/UdfVolumeDescriptor.h
+
+#### `UdfVolumeDescriptor`（类型）
+
+```cpp
+class UdfVolumeDescriptor final {
+```
+
+UDF 卷描述符标签解析内核。
+
+#### `UdfVolumeDescriptor::UdfVolumeDescriptor`（方法）
+
+```cpp
+UdfVolumeDescriptor()
+```
+
+静态类，禁止实例化。
+
+#### `UdfVolumeDescriptor::HasIdentifier`（方法）
+
+```cpp
+static bool HasIdentifier(const UInt8* data, SizeType length, const char* text) noexcept
+```
+
+在偏移 1..5 匹配 UDF 标识符。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `text`：5 字符标识符。
+- 返回：匹配返回 true。
+#### `UdfVolumeDescriptor::TagId`（方法）
+
+```cpp
+static UInt16 TagId(const UInt8* data, SizeType length) noexcept
+```
+
+读取 16 位描述符标签号。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：标签号，长度不足返回 0。
+#### `UdfVolumeDescriptor::IsVolumeDescriptor`（方法）
+
+```cpp
+static bool IsVolumeDescriptor(const UInt8* data, SizeType length) noexcept
+```
+
+判断是否为 NSR02/NSR03 主卷描述符。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：是卷描述符返回 true。
 ## ASL/Formats/UlidGen.h
 
 #### `UlidGenInfo`（类型）
@@ -62713,6 +63274,60 @@ static SizeType Count(const Byte* data, SizeType length) noexcept
 - 参数 `data`：扩展区字节。
 - 参数 `length`：字节数。
 - 返回：字段个数。
+## ASL/Formats/ZipLocalFileHeader.h
+
+#### `ZipLocalFileHeader`（类型）
+
+```cpp
+class ZipLocalFileHeader final {
+```
+
+ZIP 本地文件头解析内核。
+
+#### `ZipLocalFileHeader::ZipLocalFileHeader`（方法）
+
+```cpp
+ZipLocalFileHeader()
+```
+
+静态类，禁止实例化。
+
+#### `ZipLocalFileHeader::Magic`（方法）
+
+```cpp
+static UInt32 Magic() noexcept
+```
+
+返回本地文件头签名。
+
+- 返回：签名 0x04034B50。
+#### `ZipLocalFileHeader::IsValid`（方法）
+
+```cpp
+static bool IsValid(const UInt8* data, SizeType length) noexcept
+```
+
+校验签名与最小长度。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：合法返回 true。
+#### `ZipLocalFileHeader::Parse`（方法）
+
+```cpp
+static bool Parse(const UInt8* data, SizeType length, UInt16& flags, UInt16& method, UInt32& compressedSize, UInt32& uncompressedSize, StringView& name) noexcept
+```
+
+解析标志、压缩方法、大小与文件名。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `flags`：输出通用标志。
+- 参数 `method`：输出压缩方法。
+- 参数 `compressedSize`：输出压缩大小。
+- 参数 `uncompressedSize`：输出原始大小。
+- 参数 `name`：输出文件名视图。
+- 返回：解析成功返回 true。
 ## ASL/Formats/ZipStore.h
 
 #### `ZipEntry`（类型）

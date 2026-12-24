@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 141 |
-| 类型 / 别名 | 283 |
-| 方法 / 函数 | 1165 |
+| 头文件 | 156 |
+| 类型 / 别名 | 298 |
+| 方法 / 函数 | 1223 |
 | 字段 | 221 |
 | 枚举值 | 123 |
-| 符号总数 | 1792 |
-| 已文档化 | 1792 |
+| 符号总数 | 1865 |
+| 已文档化 | 1865 |
 
 ## 头文件
 
@@ -18,6 +18,7 @@
 - `ASL/Text/AhoCorasick.h`
 - `ASL/Text/AlternatingCase.h`
 - `ASL/Text/AnsiText.h`
+- `ASL/Text/AsciiArtBar.h`
 - `ASL/Text/AsciiCaseFold.h`
 - `ASL/Text/AsciiCaseKernels.h`
 - `ASL/Text/AsciiDigitTable.h`
@@ -34,9 +35,12 @@
 - `ASL/Text/BraillePattern.h`
 - `ASL/Text/CaesarCipher.h`
 - `ASL/Text/CaesarRot13.h`
+- `ASL/Text/CamelCaseSplit.h`
 - `ASL/Text/CaseFoldHashFast.h`
+- `ASL/Text/CharClassKernels.h`
 - `ASL/Text/CharFrequencyScan.h`
 - `ASL/Text/CollapseWhitespace.h`
+- `ASL/Text/ColumnLayoutKernels.h`
 - `ASL/Text/CommonPrefixScan.h`
 - `ASL/Text/ContainsIgnoreCase.h`
 - `ASL/Text/CountChar.h`
@@ -50,6 +54,7 @@
 - `ASL/Text/EncodingDetection.h`
 - `ASL/Text/EscapeBackslash.h`
 - `ASL/Text/EscapeCountFast.h`
+- `ASL/Text/EscapeScanKernels.h`
 - `ASL/Text/GlobMatcher.h`
 - `ASL/Text/GraphemeClusters.h`
 - `ASL/Text/HexColor.h`
@@ -66,13 +71,16 @@
 - `ASL/Text/LineIndex.h`
 - `ASL/Text/LineReverse.h`
 - `ASL/Text/LineScanKernels.h`
+- `ASL/Text/LineSliceKernels.h`
 - `ASL/Text/LineStartsScan.h`
+- `ASL/Text/LineWrapGreedy.h`
 - `ASL/Text/MarkdownRenderer.h`
 - `ASL/Text/MorseCode.h`
 - `ASL/Text/MustacheTemplate.h`
 - `ASL/Text/NaturalSort.h`
 - `ASL/Text/NewlineCountScan.h`
 - `ASL/Text/Normalization.h`
+- `ASL/Text/NumberFormatKernels.h`
 - `ASL/Text/NumberScanKernels.h`
 - `ASL/Text/OrdinalFormat.h`
 - `ASL/Text/PadLeft.h`
@@ -84,6 +92,8 @@
 - `ASL/Text/PunctuationStrip.h`
 - `ASL/Text/QuoteAwareSplit.h`
 - `ASL/Text/QuoteScanFast.h`
+- `ASL/Text/QuoteScanKernels.h`
+- `ASL/Text/ReadableDuration.h`
 - `ASL/Text/ReadingTime.h`
 - `ASL/Text/RegularExpressions.h`
 - `ASL/Text/ReverseWords.h`
@@ -100,6 +110,7 @@
 - `ASL/Text/SpaceCollapseScan.h`
 - `ASL/Text/Sparkline.h`
 - `ASL/Text/SprintfFormat.h`
+- `ASL/Text/SqlLikeMatch.h`
 - `ASL/Text/StringAlgorithms.h`
 - `ASL/Text/StringFormat.h`
 - `ASL/Text/StringSimilarity.h`
@@ -108,6 +119,7 @@
 - `ASL/Text/SubsequenceMatch.h`
 - `ASL/Text/SuffixMatchScan.h`
 - `ASL/Text/SwapCase.h`
+- `ASL/Text/TabExpand.h`
 - `ASL/Text/TabExpandFast.h`
 - `ASL/Text/TemplateRenderer.h`
 - `ASL/Text/Text.h`
@@ -123,6 +135,7 @@
 - `ASL/Text/TrimQuotes.h`
 - `ASL/Text/TrimWhitespaceFast.h`
 - `ASL/Text/Unicode.h`
+- `ASL/Text/UnicodeEscapeDecode.h`
 - `ASL/Text/UnicodeString.h`
 - `ASL/Text/UnifiedDiff.h`
 - `ASL/Text/UriParser.h`
@@ -133,12 +146,14 @@
 - `ASL/Text/Utf8Scan.h`
 - `ASL/Text/Utf8ScanKernels.h`
 - `ASL/Text/Utf8ValidateFast.h`
+- `ASL/Text/Utf8ValidateKernels.h`
 - `ASL/Text/WhitespaceKernels.h`
 - `ASL/Text/WhitespaceMaskScan.h`
 - `ASL/Text/WordBoundaryScan.h`
 - `ASL/Text/WordCensor.h`
 - `ASL/Text/WordCountFast.h`
 - `ASL/Text/WordFrequency.h`
+- `ASL/Text/WordScanKernels.h`
 - `ASL/Text/Encodings/WebEncoders.h`
 - `Extension/Text/AhoCorasick.h`
 - `Extension/Text/CaseConverter.h`
@@ -494,6 +509,60 @@ static String Pad(const String& text, SizeType width, WidthAlignment alignment =
 - 参数 `width`：目标列数。
 - 参数 `alignment`：对齐方式。
 - 返回：补齐后的文本；原文本已够宽时原样返回。
+## ASL/Text/AsciiArtBar.h
+
+#### `AsciiArtBar`（类型）
+
+```cpp
+class AsciiArtBar final {
+```
+
+ASCII 进度条与填充条渲染工具内核。
+
+#### `AsciiArtBar::AsciiArtBar`（方法）
+
+```cpp
+AsciiArtBar()
+```
+
+静态类，禁止实例化。
+
+#### `AsciiArtBar::Render`（方法）
+
+```cpp
+static SizeType Render(double ratio, SizeType width, char filled, char empty, String& output)
+```
+
+按比例渲染进度条（不含括号）。
+
+- 参数 `ratio`：比例 0..1。
+- 参数 `width`：条宽度。
+- 参数 `filled`：已填充字符。
+- 参数 `empty`：未填充字符。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `AsciiArtBar::RenderBracketed`（方法）
+
+```cpp
+static SizeType RenderBracketed(double ratio, SizeType width, String& output)
+```
+
+渲染带中括号的进度条。
+
+- 参数 `ratio`：比例 0..1。
+- 参数 `width`：条宽度。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `AsciiArtBar::PercentLength`（方法）
+
+```cpp
+static SizeType PercentLength(UInt32 percent) noexcept
+```
+
+计算百分号标签（0%..100%）字符数。
+
+- 参数 `percent`：百分比（截断到 100）。
+- 返回：字符数。
 ## ASL/Text/AsciiCaseFold.h
 
 #### `AsciiCaseFold`（类型）
@@ -1174,6 +1243,58 @@ static SizeType Apply(StringView text, String& output)
 - 参数 `text`：输入文本。
 - 参数 `output`：输出字符串（先清空）。
 - 返回：输出字节数。
+## ASL/Text/CamelCaseSplit.h
+
+#### `CamelCaseSplit`（类型）
+
+```cpp
+class CamelCaseSplit final {
+```
+
+驼峰命名分词工具内核。
+
+#### `CamelCaseSplit::CamelCaseSplit`（方法）
+
+```cpp
+CamelCaseSplit()
+```
+
+静态类，禁止实例化。
+
+#### `CamelCaseSplit::IsUpper`（方法）
+
+```cpp
+static bool IsUpper(char ch) noexcept
+```
+
+判断大写字母。
+
+- 参数 `ch`：输入字符。
+- 返回：为大写返回 true。
+#### `CamelCaseSplit::Split`（方法）
+
+```cpp
+static SizeType Split(StringView text, String* words, SizeType capacity)
+```
+
+按大小写与数字边界拆分驼峰标识符。
+
+- 参数 `text`：输入文本。
+- 参数 `words`：输出词数组。
+- 参数 `capacity`：输出容量。
+- 返回：词数，容量不足返回 0。
+#### `CamelCaseSplit::JoinLower`（方法）
+
+```cpp
+static SizeType JoinLower(StringView text, char separator, String& output)
+```
+
+拆分后转小写并用分隔符连接。
+
+- 参数 `text`：输入文本。
+- 参数 `separator`：分隔符。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/Text/CaseFoldHashFast.h
 
 #### `CaseFoldHashFast`（类型）
@@ -1229,6 +1350,65 @@ static SizeType FoldedCount(const char* text, SizeType length) noexcept
 - 参数 `text`：字符缓冲。
 - 参数 `length`：字符数。
 - 返回：大写字母个数。
+## ASL/Text/CharClassKernels.h
+
+#### `CharClassKernels`（类型）
+
+```cpp
+class CharClassKernels final {
+```
+
+ASCII 字符分类批量扫描内核内核。
+
+#### `CharClassKernels::CharClassKernels`（方法）
+
+```cpp
+CharClassKernels()
+```
+
+静态类，禁止实例化。
+
+#### `CharClassKernels::IsWhite`（方法）
+
+```cpp
+static bool IsWhite(char ch) noexcept
+```
+
+判断 ASCII 空白字符。
+
+- 参数 `ch`：待判断字符。
+- 返回：为空白返回 true。
+#### `CharClassKernels::IsDigit`（方法）
+
+```cpp
+static bool IsDigit(char ch) noexcept
+```
+
+判断 ASCII 十进制数字。
+
+- 参数 `ch`：待判断字符。
+- 返回：为数字返回 true。
+#### `CharClassKernels::IsHexDigit`（方法）
+
+```cpp
+static bool IsHexDigit(char ch) noexcept
+```
+
+判断 ASCII 十六进制数字。
+
+- 参数 `ch`：待判断字符。
+- 返回：为十六进制数字返回 true。
+#### `CharClassKernels::CountClass`（方法）
+
+```cpp
+static SizeType CountClass(StringView text, UInt32 mask) noexcept
+```
+
+按位掩码统计字符类别数量（1=数字、2=字母、4=空白、8=十六进制）。
+
+- 参数 `text`：输入文本。
+- 参数 `mask`：类别掩码。
+- 返回：命中字符数。
 ## ASL/Text/CharFrequencyScan.h
 
 #### `CharFrequencyScan`（类型）
@@ -1332,6 +1512,60 @@ static SizeType Apply(StringView text, String& output, char replacement = ' ')
 - 参数 `output`：输出字符串（先清空）。
 - 参数 `replacement`：折叠后的替换字符，默认空格。
 - 返回：输出字节数。
+## ASL/Text/ColumnLayoutKernels.h
+
+#### `ColumnLayoutKernels`（类型）
+
+```cpp
+class ColumnLayoutKernels final {
+```
+
+制表分列宽度计算与行排版内核内核。
+
+#### `ColumnLayoutKernels::ColumnLayoutKernels`（方法）
+
+```cpp
+ColumnLayoutKernels()
+```
+
+静态类，禁止实例化。
+
+#### `ColumnLayoutKernels::MeasureWidths`（方法）
+
+```cpp
+static bool MeasureWidths(StringView text, SizeType* widths, SizeType count)
+```
+
+统计每个制表分割列的最大宽度。
+
+- 参数 `text`：输入文本。
+- 参数 `widths`：输出宽度数组（先清零）。
+- 参数 `count`：列数。
+- 返回：列数大于 0 返回 true。
+#### `ColumnLayoutKernels::FormatRow`（方法）
+
+```cpp
+static SizeType FormatRow(const StringView* fields, SizeType count, const SizeType* widths, String& output)
+```
+
+按列宽填充空格排版一行。
+
+- 参数 `fields`：字段视图数组。
+- 参数 `count`：字段数。
+- 参数 `widths`：列宽数组。
+- 参数 `output`：输出字符串（追加）。
+- 返回：追加字符数。
+#### `ColumnLayoutKernels::TotalWidth`（方法）
+
+```cpp
+static SizeType TotalWidth(const SizeType* widths, SizeType count) noexcept
+```
+
+求各列宽之和。
+
+- 参数 `widths`：列宽数组。
+- 参数 `count`：列数。
+- 返回：总宽度。
 ## ASL/Text/CommonPrefixScan.h
 
 #### `CommonPrefixScan`（类型）
@@ -3187,6 +3421,56 @@ static SizeType CountControls(const char* text, SizeType length) noexcept
 - 参数 `text`：字符缓冲。
 - 参数 `length`：字符数。
 - 返回：控制字符个数。
+## ASL/Text/EscapeScanKernels.h
+
+#### `EscapeScanKernels`（类型）
+
+```cpp
+class EscapeScanKernels final {
+```
+
+转义序列扫描与还原内核内核。
+
+#### `EscapeScanKernels::EscapeScanKernels`（方法）
+
+```cpp
+EscapeScanKernels()
+```
+
+静态类，禁止实例化。
+
+#### `EscapeScanKernels::CountEscapes`（方法）
+
+```cpp
+static SizeType CountEscapes(StringView text) noexcept
+```
+
+统计反斜杠转义序列数量。
+
+- 参数 `text`：输入文本。
+- 返回：转义序列数。
+#### `EscapeScanKernels::UnescapeLite`（方法）
+
+```cpp
+static SizeType UnescapeLite(StringView text, String& output)
+```
+
+还原常见转义序列（\n、\t、\r、\\、\"）。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数，结尾孤立反斜杠返回 0。
+#### `EscapeScanKernels::EscapeNonPrintable`（方法）
+
+```cpp
+static SizeType EscapeNonPrintable(StringView text, String& output)
+```
+
+把低于 0x20 的字符转义为 \xNN。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
 ## ASL/Text/GlobMatcher.h
 
 #### `GlobMatcher`（类型）
@@ -4321,6 +4605,69 @@ static SizeType ColumnOf(StringView text, SizeType offset) noexcept
 - 参数 `text`：输入文本。
 - 参数 `offset`：字节偏移。
 - 返回：列号；偏移越界返回 0。
+## ASL/Text/LineSliceKernels.h
+
+#### `LineSliceKernels`（类型）
+
+```cpp
+class LineSliceKernels final {
+```
+
+行边界扫描与切片内核内核。
+
+#### `LineSliceKernels::LineSliceKernels`（方法）
+
+```cpp
+LineSliceKernels()
+```
+
+静态类，禁止实例化。
+
+#### `LineSliceKernels::CountLines`（方法）
+
+```cpp
+static SizeType CountLines(StringView text) noexcept
+```
+
+统计文本行数，末尾换行不额外计行。
+
+- 参数 `text`：输入文本。
+- 返回：行数，空文本返回 0。
+#### `LineSliceKernels::LineBounds`（方法）
+
+```cpp
+static bool LineBounds(StringView text, SizeType index, SizeType& start, SizeType& length) noexcept
+```
+
+查询指定行的起始偏移与长度（不含换行符）。
+
+- 参数 `text`：输入文本。
+- 参数 `index`：零基行号。
+- 参数 `start`：输出起始偏移。
+- 参数 `length`：输出行长度。
+- 返回：行号有效返回 true。
+#### `LineSliceKernels::LineAt`（方法）
+
+```cpp
+static bool LineAt(StringView text, SizeType index, String& output)
+```
+
+提取指定行内容到输出字符串。
+
+- 参数 `text`：输入文本。
+- 参数 `index`：零基行号。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：行号有效返回 true。
+#### `LineSliceKernels::MaxLineLength`（方法）
+
+```cpp
+static SizeType MaxLineLength(StringView text) noexcept
+```
+
+求最长行长度（不含换行符）。
+
+- 参数 `text`：输入文本。
+- 返回：最长行字节数。
 ## ASL/Text/LineStartsScan.h
 
 #### `LineStartsScan`（类型）
@@ -4380,6 +4727,56 @@ static bool LineRange(const SizeType* starts, SizeType lines, SizeType totalLeng
 - 参数 `begin`：输出行起点。
 - 参数 `end`：输出行终点（不含换行符）。
 - 返回：行存在返回 true。
+## ASL/Text/LineWrapGreedy.h
+
+#### `LineWrapGreedy`（类型）
+
+```cpp
+class LineWrapGreedy final {
+```
+
+贪心按词换行排版工具内核。
+
+#### `LineWrapGreedy::LineWrapGreedy`（方法）
+
+```cpp
+LineWrapGreedy()
+```
+
+静态类，禁止实例化。
+
+#### `LineWrapGreedy::IsSpace`（方法）
+
+```cpp
+static bool IsSpace(char ch) noexcept
+```
+
+判断空白字符。
+
+- 参数 `ch`：输入字符。
+- 返回：为空白返回 true。
+#### `LineWrapGreedy::Wrap`（方法）
+
+```cpp
+static SizeType Wrap(StringView text, SizeType maxWidth, String& output)
+```
+
+按最大宽度贪心换行，超长单词整词独占一行。
+
+- 参数 `text`：输入文本。
+- 参数 `maxWidth`：最大行宽（至少 1）。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数，maxWidth 为 0 返回 0。
+#### `LineWrapGreedy::CountLines`（方法）
+
+```cpp
+static SizeType CountLines(StringView text) noexcept
+```
+
+统计输出文本行数。
+
+- 参数 `text`：输入文本。
+- 返回：行数。
 ## ASL/Text/MarkdownRenderer.h
 
 #### `MarkdownRenderer`（类型）
@@ -5892,6 +6289,61 @@ static String CanonicalCaseFold(StringView utf8)
 - 参数 `utf8`：输入文本，UTF-8 字节串。
 - 返回：折叠后的 UTF-8 文本；规范等价且仅大小写不同的文本会得到同一结果。
 - 说明：流程是"规范分解 → 逐码点简单折叠 → 规范重排 → 规范组合"，所以同一个 字符的 NFD 写法与 NFC 写法折叠结果相同——这正是普通 Rune::ToLowerInvariant 做不到的。 这里用的是 CaseFolding.txt 的**简单**折叠，只做 1 对 1 映射：Unicode 有 104 个码点的**完整**折叠是 1 对多（U+00DF ß、U+0130 İ、U+0149、 U+01F0、U+0390、U+03B0、U+0587、U+1E96..U+1E9A、U+1F50 等希腊语 组合、U+1FB2..U+1FFC、U+FB00..U+FB06 与 U+FB13..U+FB17 连字）， 这些在本函数里保持原样，因此 "STRASSE" 与 "straße" **不会**折叠成同一串。 需要完整折叠请先用 NFKC 展开连字，再对 ß、İ 之类做业务层等价替换。 唯一的 1 对多例外是 U+1E9E（大写 ẞ）：按其 CaseFolding.txt 的 S 状态 折成 U+00DF。
+## ASL/Text/NumberFormatKernels.h
+
+#### `NumberFormatKernels`（类型）
+
+```cpp
+class NumberFormatKernels final {
+```
+
+整数快速格式化与分组内核内核。
+
+#### `NumberFormatKernels::NumberFormatKernels`（方法）
+
+```cpp
+NumberFormatKernels()
+```
+
+静态类，禁止实例化。
+
+#### `NumberFormatKernels::FormatUInt`（方法）
+
+```cpp
+static SizeType FormatUInt(UInt64 value, UInt32 base, String& output)
+```
+
+按 2 至 16 进制格式化无符号整数。
+
+- 参数 `value`：待格式化数值。
+- 参数 `base`：进制。
+- 参数 `output`：输出字符串（追加）。
+- 返回：追加字符数，进制非法返回 0。
+#### `NumberFormatKernels::FormatPadded`（方法）
+
+```cpp
+static SizeType FormatPadded(UInt64 value, SizeType width, char pad, String& output)
+```
+
+定宽右对齐格式化十进制整数。
+
+- 参数 `value`：待格式化数值。
+- 参数 `width`：最小宽度。
+- 参数 `pad`：填充字符。
+- 参数 `output`：输出字符串（追加）。
+- 返回：追加字符数。
+#### `NumberFormatKernels::ThousandsGroup`（方法）
+
+```cpp
+static SizeType ThousandsGroup(UInt64 value, char separator, String& output)
+```
+
+按千位分组格式化十进制整数。
+
+- 参数 `value`：待格式化数值。
+- 参数 `separator`：分组分隔符。
+- 参数 `output`：输出字符串（追加）。
+- 返回：追加字符数。
 ## ASL/Text/NumberScanKernels.h
 
 #### `NumberScanKernels`（类型）
@@ -6261,6 +6713,98 @@ static SizeType InnerLength(const char* text, SizeType length, char quote) noexc
 - 参数 `length`：字节数。
 - 参数 `quote`：引号字符。
 - 返回：内部长度；未闭合返回 0。
+## ASL/Text/QuoteScanKernels.h
+
+#### `QuoteScanKernels`（类型）
+
+```cpp
+class QuoteScanKernels final {
+```
+
+引号感知扫描与去引号内核内核。
+
+#### `QuoteScanKernels::QuoteScanKernels`（方法）
+
+```cpp
+QuoteScanKernels()
+```
+
+静态类，禁止实例化。
+
+#### `QuoteScanKernels::FindUnquoted`（方法）
+
+```cpp
+static SizeType FindUnquoted(StringView text, char needle, bool& quoted) noexcept
+```
+
+查找不在引号内的目标字符。
+
+- 参数 `text`：输入文本。
+- 参数 `needle`：目标字符。
+- 参数 `quoted`：输出结尾是否仍处于引号内。
+- 返回：命中下标，未找到时返回文本长度。
+#### `QuoteScanKernels::CountUnquoted`（方法）
+
+```cpp
+static SizeType CountUnquoted(StringView text, char needle) noexcept
+```
+
+统计不在引号内的目标字符数量。
+
+- 参数 `text`：输入文本。
+- 参数 `needle`：目标字符。
+- 返回：命中数量。
+#### `QuoteScanKernels::Unquote`（方法）
+
+```cpp
+static bool Unquote(StringView text, String& output)
+```
+
+移除首尾成对引号并还原转义字符。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：首尾引号匹配返回 true。
+## ASL/Text/ReadableDuration.h
+
+#### `ReadableDuration`（类型）
+
+```cpp
+class ReadableDuration final {
+```
+
+可读时长格式化工具内核。
+
+#### `ReadableDuration::ReadableDuration`（方法）
+
+```cpp
+ReadableDuration()
+```
+
+静态类，禁止实例化。
+
+#### `ReadableDuration::Format`（方法）
+
+```cpp
+static SizeType Format(UInt64 millis, String& output)
+```
+
+把毫秒格式化为由天/时/分/秒组成的紧凑文本。
+
+- 参数 `millis`：时长毫秒数。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `ReadableDuration::ParseUnit`（方法）
+
+```cpp
+static bool ParseUnit(StringView text, UInt64& millis)
+```
+
+解析类似 2d3h4m5s 的紧凑时长文本。
+
+- 参数 `text`：输入文本。
+- 参数 `millis`：输出毫秒数。
+- 返回：格式合法返回 true。
 ## ASL/Text/ReadingTime.h
 
 #### `ReadingTime`（类型）
@@ -7545,6 +8089,36 @@ static SizeType CollapsedLength(const char* data, SizeType length, bool trimEnds
 - 参数 `length`：字节数。
 - 参数 `trimEnds`：是否去掉首尾空白。
 - 返回：折叠后的长度。
+## ASL/Text/SqlLikeMatch.h
+
+#### `SqlLikeMatch`（类型）
+
+```cpp
+class SqlLikeMatch final {
+```
+
+SQL LIKE 模式匹配工具内核。
+
+#### `SqlLikeMatch::SqlLikeMatch`（方法）
+
+```cpp
+SqlLikeMatch()
+```
+
+静态类，禁止实例化。
+
+#### `SqlLikeMatch::Match`（方法）
+
+```cpp
+static bool Match(StringView pattern, StringView text, char escape = '\\') noexcept
+```
+
+匹配 %（任意串）与 _（单字符）模式，支持转义。
+
+- 参数 `pattern`：LIKE 模式。
+- 参数 `text`：待匹配文本。
+- 参数 `escape`：转义字符。
+- 返回：匹配返回 true。
 ## ASL/Text/StringAlgorithms.h
 
 #### `BasicStringAlgorithms`（类型）
@@ -8756,6 +9330,47 @@ static SizeType Apply(StringView text, String& output)
 - 参数 `text`：输入文本。
 - 参数 `output`：输出字符串（先清空）。
 - 返回：输出字节数。
+## ASL/Text/TabExpand.h
+
+#### `TabExpand`（类型）
+
+```cpp
+class TabExpand final {
+```
+
+制表符按停靠位展开工具内核。
+
+#### `TabExpand::TabExpand`（方法）
+
+```cpp
+TabExpand()
+```
+
+静态类，禁止实例化。
+
+#### `TabExpand::Expand`（方法）
+
+```cpp
+static SizeType Expand(StringView text, SizeType tabStop, String& output)
+```
+
+按固定制表宽度展开制表符。
+
+- 参数 `text`：输入文本。
+- 参数 `tabStop`：制表宽度。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数，tabStop 为 0 返回 0。
+#### `TabExpand::VisualColumn`（方法）
+
+```cpp
+static SizeType VisualColumn(StringView text, SizeType tabStop) noexcept
+```
+
+计算展开后的末尾列号。
+
+- 参数 `text`：输入文本。
+- 参数 `tabStop`：制表宽度。
+- 返回：末尾列号。
 ## ASL/Text/TabExpandFast.h
 
 #### `TabExpandFast`（类型）
@@ -13763,6 +14378,46 @@ static SizeType RuneCount(Collections::Span<const Byte> source) noexcept
 
 - 参数 `source`：源对象或源数据。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Text/UnicodeEscapeDecode.h
+
+#### `UnicodeEscapeDecode`（类型）
+
+```cpp
+class UnicodeEscapeDecode final {
+```
+
+JSON \uXXXX 转义序列解码工具内核。
+
+#### `UnicodeEscapeDecode::UnicodeEscapeDecode`（方法）
+
+```cpp
+UnicodeEscapeDecode()
+```
+
+静态类，禁止实例化。
+
+#### `UnicodeEscapeDecode::HexValue`（方法）
+
+```cpp
+static bool HexValue(char ch, UInt32& value) noexcept
+```
+
+解析单个十六进制字符。
+
+- 参数 `ch`：输入字符。
+- 参数 `value`：输出 0..15 值。
+- 返回：合法返回 true。
+#### `UnicodeEscapeDecode::Decode`（方法）
+
+```cpp
+static bool Decode(StringView text, String& output)
+```
+
+把 \uXXXX 与代理对解码为 UTF-8。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：转义序列合法返回 true。
 ## ASL/Text/UnicodeString.h
 
 #### `ReplacementCodePoint`（字段）
@@ -14590,6 +15245,54 @@ static bool DecodeAt(const Byte* data, SizeType length, SizeType index, SizeType
 - 参数 `index`：起始偏移。
 - 参数 `consumed`：输出占用字节数（1..4）。
 - 返回：合法返回 true。
+## ASL/Text/Utf8ValidateKernels.h
+
+#### `Utf8ValidateKernels`（类型）
+
+```cpp
+class Utf8ValidateKernels final {
+```
+
+严格 UTF-8 校验与码点计数内核内核。
+
+#### `Utf8ValidateKernels::Utf8ValidateKernels`（方法）
+
+```cpp
+Utf8ValidateKernels()
+```
+
+静态类，禁止实例化。
+
+#### `Utf8ValidateKernels::FirstInvalid`（方法）
+
+```cpp
+static SizeType FirstInvalid(StringView text) noexcept
+```
+
+定位首个非法 UTF-8 字节位置。
+
+- 参数 `text`：输入文本。
+- 返回：首个非法字节下标，全部合法时返回文本长度。
+#### `Utf8ValidateKernels::Validate`（方法）
+
+```cpp
+static bool Validate(StringView text) noexcept
+```
+
+校验文本是否为严格合法 UTF-8。
+
+- 参数 `text`：输入文本。
+- 返回：合法返回 true。
+#### `Utf8ValidateKernels::CountCodePoints`（方法）
+
+```cpp
+static SizeType CountCodePoints(StringView text) noexcept
+```
+
+统计 UTF-8 码点数量，非法序列返回 0。
+
+- 参数 `text`：输入文本。
+- 返回：码点数或 0。
 ## ASL/Text/WhitespaceKernels.h
 
 #### `WhitespaceKernels`（类型）
@@ -14988,6 +15691,67 @@ static SizeType TopK(StringView text, SizeType k, Collections::List<WordFrequenc
 - 参数 `k`：最大返回数量。
 - 参数 `result`：输出条目列表（先清空）。
 - 返回：实际返回数量。
+## ASL/Text/WordScanKernels.h
+
+#### `WordScanKernels`（类型）
+
+```cpp
+class WordScanKernels final {
+```
+
+ASCII 单词边界扫描内核内核。
+
+#### `WordScanKernels::WordScanKernels`（方法）
+
+```cpp
+WordScanKernels()
+```
+
+静态类，禁止实例化。
+
+#### `WordScanKernels::IsWordChar`（方法）
+
+```cpp
+static bool IsWordChar(char ch) noexcept
+```
+
+判断 ASCII 字母或数字。
+
+- 参数 `ch`：待判断字符。
+- 返回：属于单词字符返回 true。
+#### `WordScanKernels::CountWords`（方法）
+
+```cpp
+static SizeType CountWords(StringView text) noexcept
+```
+
+统计连续单词段数量。
+
+- 参数 `text`：输入文本。
+- 返回：单词数量。
+#### `WordScanKernels::WordBounds`（方法）
+
+```cpp
+static bool WordBounds(StringView text, SizeType index, SizeType& start, SizeType& length) noexcept
+```
+
+获取零基第 index 个单词的边界。
+
+- 参数 `text`：输入文本。
+- 参数 `index`：单词序号。
+- 参数 `start`：输出起始偏移。
+- 参数 `length`：输出长度。
+- 返回：存在该单词返回 true。
+#### `WordScanKernels::LongestWordLength`（方法）
+
+```cpp
+static SizeType LongestWordLength(StringView text) noexcept
+```
+
+求最长单词长度。
+
+- 参数 `text`：输入文本。
+- 返回：最长单词字节数。
 ## ASL/Text/Encodings/WebEncoders.h
 
 #### `TextEncoderSettings`（类型）

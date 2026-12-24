@@ -4,16 +4,17 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 48 |
-| 类型 / 别名 | 95 |
-| 方法 / 函数 | 590 |
+| 头文件 | 57 |
+| 类型 / 别名 | 104 |
+| 方法 / 函数 | 626 |
 | 字段 | 56 |
 | 枚举值 | 32 |
-| 符号总数 | 773 |
-| 已文档化 | 773 |
+| 符号总数 | 818 |
+| 已文档化 | 818 |
 
 ## 头文件
 
+- `ASL/Serialization/Base45Codec.h`
 - `ASL/Serialization/Base62.h`
 - `ASL/Serialization/Base64DecodeTable.h`
 - `ASL/Serialization/Base64Kernels.h`
@@ -22,6 +23,7 @@
 - `ASL/Serialization/BitWriterLite.h`
 - `ASL/Serialization/BoolTextParse.h`
 - `ASL/Serialization/ChecksumKernels.h`
+- `ASL/Serialization/CrcTableKernels.h`
 - `ASL/Serialization/CsvFieldEscape.h`
 - `ASL/Serialization/CsvLineSplit.h`
 - `ASL/Serialization/CsvWriterLite.h`
@@ -29,6 +31,7 @@
 - `ASL/Serialization/HexDumpLine.h`
 - `ASL/Serialization/HexInt.h`
 - `ASL/Serialization/HexParseFast.h`
+- `ASL/Serialization/HexStreamKernels.h`
 - `ASL/Serialization/IntArrayCodec.h`
 - `ASL/Serialization/Json.h`
 - `ASL/Serialization/JsonConverter.h`
@@ -36,19 +39,24 @@
 - `ASL/Serialization/JsonEscapeKernels.h`
 - `ASL/Serialization/JsonPatch.h`
 - `ASL/Serialization/JsonPathLite.h`
+- `ASL/Serialization/JsonPointerEscape.h`
 - `ASL/Serialization/JsonScan.h`
 - `ASL/Serialization/JsonSchema.h`
 - `ASL/Serialization/JsonSerializer.h`
+- `ASL/Serialization/JsonTokenKernels.h`
 - `ASL/Serialization/JsonUnescape.h`
 - `ASL/Serialization/LengthPrefixedString.h`
+- `ASL/Serialization/MsgPackHeadDecode.h`
 - `ASL/Serialization/Protobuf.h`
 - `ASL/Serialization/QuotedPrintableCodec.h`
 - `ASL/Serialization/QuotedStringList.h`
 - `ASL/Serialization/Serialization.h`
 - `ASL/Serialization/TlvEncode.h`
+- `ASL/Serialization/TlvLengthCodec.h`
 - `ASL/Serialization/UInt16BigEndian.h`
 - `ASL/Serialization/UInt32BigEndian.h`
 - `ASL/Serialization/Utf16LeCodec.h`
+- `ASL/Serialization/Utf32Codec.h`
 - `ASL/Serialization/Utf8CodePointWriter.h`
 - `ASL/Serialization/Utf8EncodeTable.h`
 - `ASL/Serialization/Utf8JsonReader.h`
@@ -57,12 +65,75 @@
 - `ASL/Serialization/VarintDecode.h`
 - `ASL/Serialization/VarintKernels.h`
 - `ASL/Serialization/VarintSizeTable.h`
+- `ASL/Serialization/VarintStreamKernels.h`
 - `ASL/Serialization/VarintZigZagFast.h`
 - `ASL/Serialization/XmlEscapeCodec.h`
 - `ASL/Serialization/ZigZagCodec.h`
 - `ASL/Serialization/Json/JsonCanonical.h`
 - `ASL/Serialization/Json/JsonNode.h`
 
+## ASL/Serialization/Base45Codec.h
+
+#### `Base45Codec`（类型）
+
+```cpp
+class Base45Codec final {
+```
+
+Base45 编解码工具（RFC 9285）内核。
+
+#### `Base45Codec::Base45Codec`（方法）
+
+```cpp
+Base45Codec()
+```
+
+静态类，禁止实例化。
+
+#### `Base45Codec::EncodeChar`（方法）
+
+```cpp
+static int EncodeChar(SizeType index) noexcept
+```
+
+返回编码表第 index 个字符。
+
+- 参数 `index`：下标 0..44。
+- 返回：字符值，越界返回 -1。
+#### `Base45Codec::DecodeChar`（方法）
+
+```cpp
+static int DecodeChar(char ch) noexcept
+```
+
+返回字符在 Base45 表中的下标。
+
+- 参数 `ch`：输入字符。
+- 返回：下标 0..44，非法返回 -1。
+#### `Base45Codec::Encode`（方法）
+
+```cpp
+static SizeType Encode(const UInt8* data, SizeType length, char* output)
+```
+
+按 2 字节一组编码为 Base45。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `output`：输出字符缓冲。
+- 返回：输出字符数。
+#### `Base45Codec::Decode`（方法）
+
+```cpp
+static SizeType Decode(const char* text, SizeType length, UInt8* output)
+```
+
+解码 Base45 文本。
+
+- 参数 `text`：输入字符。
+- 参数 `length`：字符数。
+- 参数 `output`：输出字节缓冲。
+- 返回：输出字节数，非法返回 0。
 ## ASL/Serialization/Base62.h
 
 #### `Base62`（类型）
@@ -517,6 +588,60 @@ static UInt8 XorBytes(const UInt8* data, SizeType length) noexcept
 - 参数 `data`：输入字节。
 - 参数 `length`：字节数。
 - 返回：异或结果。
+## ASL/Serialization/CrcTableKernels.h
+
+#### `CrcTableKernels`（类型）
+
+```cpp
+class CrcTableKernels final {
+```
+
+查表驱动 CRC 计算内核内核。
+
+#### `CrcTableKernels::CrcTableKernels`（方法）
+
+```cpp
+CrcTableKernels()
+```
+
+静态类，禁止实例化。
+
+#### `CrcTableKernels::MakeTable`（方法）
+
+```cpp
+static void MakeTable(UInt32* table, UInt32 polynomial) noexcept
+```
+
+生成 256 项标准 CRC 查表。
+
+- 参数 `table`：输出 256 项表。
+- 参数 `polynomial`：反射多项式。
+- 返回：无返回值。
+#### `CrcTableKernels::Compute`（方法）
+
+```cpp
+static UInt32 Compute(const UInt8* data, SizeType length, const UInt32* table) noexcept
+```
+
+计算 CRC32 校验值。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `table`：CRC 查表。
+- 返回：校验值。
+#### `CrcTableKernels::Update`（方法）
+
+```cpp
+static UInt32 Update(UInt32 crc, const UInt8* data, SizeType length, const UInt32* table) noexcept
+```
+
+以未取反的中间 CRC 状态继续累算。
+
+- 参数 `crc`：中间状态。
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `table`：CRC 查表。
+- 返回：新中间状态。
 ## ASL/Serialization/CsvFieldEscape.h
 
 #### `CsvFieldEscape`（类型）
@@ -808,6 +933,59 @@ static bool ParseUInt32(StringView text, UInt32& value) noexcept
 - 参数 `text`：十六进制文本。
 - 参数 `value`：输出值。
 - 返回：成功返回 true。
+## ASL/Serialization/HexStreamKernels.h
+
+#### `HexStreamKernels`（类型）
+
+```cpp
+class HexStreamKernels final {
+```
+
+十六进制流式编解码内核内核。
+
+#### `HexStreamKernels::HexStreamKernels`（方法）
+
+```cpp
+HexStreamKernels()
+```
+
+静态类，禁止实例化。
+
+#### `HexStreamKernels::DecodeNibble`（方法）
+
+```cpp
+static bool DecodeNibble(char ch, UInt8& value) noexcept
+```
+
+解析单个十六进制字符。
+
+- 参数 `ch`：输入字符。
+- 参数 `value`：输出半字节值。
+- 返回：合法返回 true。
+#### `HexStreamKernels::EncodeLower`（方法）
+
+```cpp
+static SizeType EncodeLower(const UInt8* data, SizeType length, char* output) noexcept
+```
+
+编码为小写十六进制字符串。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `output`：输出字符缓冲，长度至少 2*length。
+- 返回：输出字符数。
+#### `HexStreamKernels::Decode`（方法）
+
+```cpp
+static SizeType Decode(const char* text, SizeType length, UInt8* output) noexcept
+```
+
+解码偶数长度十六进制字符串。
+
+- 参数 `text`：输入字符。
+- 参数 `length`：字符数。
+- 参数 `output`：输出字节缓冲。
+- 返回：输出字节数，非法返回 0。
 ## ASL/Serialization/IntArrayCodec.h
 
 #### `IntArrayCodec`（类型）
@@ -3415,6 +3593,58 @@ static bool TryGetInteger(StringView document, StringView path, Int64& output)
 - 参数 `path`：路径（如 $.a.b[0]）。
 - 参数 `output`：输出整数。
 - 返回：路径存在且为整数返回 true。
+## ASL/Serialization/JsonPointerEscape.h
+
+#### `JsonPointerEscape`（类型）
+
+```cpp
+class JsonPointerEscape final {
+```
+
+JSON Pointer 转义与分段工具内核。
+
+#### `JsonPointerEscape::JsonPointerEscape`（方法）
+
+```cpp
+JsonPointerEscape()
+```
+
+静态类，禁止实例化。
+
+#### `JsonPointerEscape::Escape`（方法）
+
+```cpp
+static SizeType Escape(StringView token, String& output)
+```
+
+按 RFC 6901 转义 ~ 与 /。
+
+- 参数 `token`：输入令牌。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `JsonPointerEscape::Unescape`（方法）
+
+```cpp
+static SizeType Unescape(StringView token, String& output)
+```
+
+还原 JSON Pointer 转义序列。
+
+- 参数 `token`：输入令牌。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数，非法转义返回 0。
+#### `JsonPointerEscape::SplitTokens`（方法）
+
+```cpp
+static SizeType SplitTokens(StringView pointer, String* tokens, SizeType capacity)
+```
+
+拆分以 / 开头的 JSON Pointer 令牌。
+
+- 参数 `pointer`：输入指针。
+- 参数 `tokens`：输出令牌数组。
+- 参数 `capacity`：输出容量。
+- 返回：令牌数，格式非法返回 0。
 ## ASL/Serialization/JsonScan.h
 
 #### `JsonScan`（类型）
@@ -3722,6 +3952,57 @@ inline String ToJsonText(const T& object, bool pretty = false)
 - 参数 `object`：其类型与用途由方法签名决定。
 - 参数 `pretty`：其类型与用途由方法签名决定。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Serialization/JsonTokenKernels.h
+
+#### `JsonTokenKernels`（类型）
+
+```cpp
+class JsonTokenKernels final {
+```
+
+JSON 词法快速跳过与计数内核内核。
+
+#### `JsonTokenKernels::JsonTokenKernels`（方法）
+
+```cpp
+JsonTokenKernels()
+```
+
+静态类，禁止实例化。
+
+#### `JsonTokenKernels::SkipString`（方法）
+
+```cpp
+static bool SkipString(StringView text, SizeType& pos) noexcept
+```
+
+跳过一个带引号 JSON 字符串。
+
+- 参数 `text`：输入文本。
+- 参数 `pos`：输入输出位置。
+- 返回：格式合法返回 true。
+#### `JsonTokenKernels::SkipValue`（方法）
+
+```cpp
+static bool SkipValue(StringView text, SizeType& pos, SizeType maxDepth = 64) noexcept
+```
+
+跳过一个完整 JSON 值（含嵌套数组/对象）。
+
+- 参数 `text`：输入文本。
+- 参数 `pos`：输入输出位置。
+- 参数 `maxDepth`：最大嵌套深度。
+- 返回：成功返回 true。
+#### `JsonTokenKernels::CountTopValues`（方法）
+
+```cpp
+static SizeType CountTopValues(StringView text) noexcept
+```
+
+统计顶层 JSON 值数量（数组元素或对象成员值）。
+
+- 参数 `text`：输入文本。
+- 返回：值数量，语法错误返回 0。
 ## ASL/Serialization/JsonUnescape.h
 
 #### `JsonUnescape`（类型）
@@ -3791,6 +4072,48 @@ static bool TryRead(StringView data, StringView& value)
 - 参数 `data`：输入字节视图。
 - 参数 `value`：输出字符串视图。
 - 返回：记录完整返回 true。
+## ASL/Serialization/MsgPackHeadDecode.h
+
+#### `MsgPackHeadDecode`（类型）
+
+```cpp
+class MsgPackHeadDecode final {
+```
+
+MessagePack 头字节解码工具内核。
+
+#### `MsgPackHeadDecode::MsgPackHeadDecode`（方法）
+
+```cpp
+MsgPackHeadDecode()
+```
+
+静态类，禁止实例化。
+
+#### `MsgPackHeadDecode::FormatFamily`（方法）
+
+```cpp
+static UInt8 FormatFamily(UInt8 head) noexcept
+```
+
+提取 MessagePack 格式族高 3 位。
+
+- 参数 `head`：首字节。
+- 返回：格式族编号 0..7。
+#### `MsgPackHeadDecode::DecodeHead`（方法）
+
+```cpp
+static bool DecodeHead(const UInt8* data, SizeType length, UInt8& family, UInt64& value, SizeType& consumed) noexcept
+```
+
+解码首字节及随附整数/长度。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `family`：输出格式族。
+- 参数 `value`：输出负载值。
+- 参数 `consumed`：输出消耗字节数。
+- 返回：数据完整返回 true。
 ## ASL/Serialization/Protobuf.h
 
 #### `WireType`（类型）
@@ -5148,6 +5471,58 @@ static bool TryRead(StringView data, UInt8& tag, StringView& value)
 - 参数 `tag`：输出标签字节。
 - 参数 `value`：输出值视图。
 - 返回：记录完整返回 true。
+## ASL/Serialization/TlvLengthCodec.h
+
+#### `TlvLengthCodec`（类型）
+
+```cpp
+class TlvLengthCodec final {
+```
+
+BER/DER 长度字段编解码工具内核。
+
+#### `TlvLengthCodec::TlvLengthCodec`（方法）
+
+```cpp
+TlvLengthCodec()
+```
+
+静态类，禁止实例化。
+
+#### `TlvLengthCodec::EncodedSize`（方法）
+
+```cpp
+static SizeType EncodedSize(SizeType length) noexcept
+```
+
+计算 DER 长度字段字节数。
+
+- 参数 `length`：内容长度。
+- 返回：长度字段字节数。
+#### `TlvLengthCodec::Encode`（方法）
+
+```cpp
+static SizeType Encode(SizeType length, UInt8* output) noexcept
+```
+
+编码 DER 长度字段。
+
+- 参数 `length`：内容长度。
+- 参数 `output`：输出缓冲（至少 9 字节）。
+- 返回：写入字节数，不支持返回 0。
+#### `TlvLengthCodec::Decode`（方法）
+
+```cpp
+static bool Decode(const UInt8* data, SizeType length, SizeType& value, SizeType& consumed) noexcept
+```
+
+解码 DER 长度字段（拒绝非最短编码）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `value`：输出内容长度。
+- 参数 `consumed`：输出消耗字节数。
+- 返回：合法返回 true。
 ## ASL/Serialization/UInt16BigEndian.h
 
 #### `UInt16BigEndian`（类型）
@@ -5290,6 +5665,59 @@ static bool DecodeBytes(const UInt8* data, SizeType length, String& utf8)
 - 参数 `length`：字节数。
 - 参数 `utf8`：输出字符串（先清空）。
 - 返回：合法返回 true。
+## ASL/Serialization/Utf32Codec.h
+
+#### `Utf32Codec`（类型）
+
+```cpp
+class Utf32Codec final {
+```
+
+UTF-32 与 UTF-8 互转工具内核。
+
+#### `Utf32Codec::Utf32Codec`（方法）
+
+```cpp
+Utf32Codec()
+```
+
+静态类，禁止实例化。
+
+#### `Utf32Codec::EncodeCodePoint`（方法）
+
+```cpp
+static SizeType EncodeCodePoint(UInt32 code, UInt8* output) noexcept
+```
+
+将单个 Unicode 码点编码为 UTF-8。
+
+- 参数 `code`：码点 0..0x10FFFF（不含代理区）。
+- 参数 `output`：输出缓冲（至少 4 字节）。
+- 返回：写入字节数，非法码点返回 0。
+#### `Utf32Codec::DecodeCodePoint`（方法）
+
+```cpp
+static SizeType DecodeCodePoint(const UInt8* data, SizeType length, UInt32& code) noexcept
+```
+
+从 UTF-8 序列解码单个码点。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：可用字节数。
+- 参数 `code`：输出码点。
+- 返回：消耗字节数，非法返回 0。
+#### `Utf32Codec::FromUtf8`（方法）
+
+```cpp
+static bool FromUtf8(StringView text, UInt32* output, SizeType capacity)
+```
+
+把 UTF-8 文本转换为码点数组。
+
+- 参数 `text`：输入 UTF-8 文本。
+- 参数 `output`：输出码点数组。
+- 参数 `capacity`：容量。
+- 返回：转换成功返回 true。
 ## ASL/Serialization/Utf8CodePointWriter.h
 
 #### `Utf8CodePointWriter`（类型）
@@ -6556,6 +6984,58 @@ static SizeType Read(const Byte* input, SizeType count, UInt64& value) noexcept
 - 参数 `count`：可用字节数。
 - 参数 `value`：输出值。
 - 返回：消耗的字节数；数据非法返回 0。
+## ASL/Serialization/VarintStreamKernels.h
+
+#### `VarintStreamKernels`（类型）
+
+```cpp
+class VarintStreamKernels final {
+```
+
+LEB128 可变长整数流式内核内核。
+
+#### `VarintStreamKernels::VarintStreamKernels`（方法）
+
+```cpp
+VarintStreamKernels()
+```
+
+静态类，禁止实例化。
+
+#### `VarintStreamKernels::EncodedSize`（方法）
+
+```cpp
+static SizeType EncodedSize(UInt64 value) noexcept
+```
+
+计算 LEB128 编码字节数。
+
+- 参数 `value`：输入值。
+- 返回：字节数。
+#### `VarintStreamKernels::Encode`（方法）
+
+```cpp
+static SizeType Encode(UInt64 value, UInt8* output, SizeType capacity) noexcept
+```
+
+将无符号整数编码为 LEB128。
+
+- 参数 `value`：输入值。
+- 参数 `output`：输出字节数组。
+- 参数 `capacity`：输出容量。
+- 返回：写入字节数，容量不足返回 0。
+#### `VarintStreamKernels::Decode`（方法）
+
+```cpp
+static SizeType Decode(const UInt8* data, SizeType length, UInt64& value) noexcept
+```
+
+解码 LEB128 整数。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 参数 `value`：输出值。
+- 返回：消耗字节数，非法或截断返回 0。
 ## ASL/Serialization/VarintZigZagFast.h
 
 #### `VarintZigZagFast`（类型）

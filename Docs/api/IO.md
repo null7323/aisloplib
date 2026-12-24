@@ -4,19 +4,22 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 75 |
-| 类型 / 别名 | 237 |
-| 方法 / 函数 | 1154 |
+| 头文件 | 83 |
+| 类型 / 别名 | 245 |
+| 方法 / 函数 | 1183 |
 | 字段 | 144 |
 | 枚举值 | 122 |
-| 符号总数 | 1657 |
-| 已文档化 | 1657 |
+| 符号总数 | 1694 |
+| 已文档化 | 1694 |
 
 ## 头文件
 
 - `ASL/IO/AtomicFile.h`
+- `ASL/IO/AtomicTempPath.h`
+- `ASL/IO/BufferViewKernels.h`
 - `ASL/IO/ByteSizeAlign.h`
 - `ASL/IO/Directory.h`
+- `ASL/IO/DirectoryDepth.h`
 - `ASL/IO/ExtensionLookup.h`
 - `ASL/IO/File.h`
 - `ASL/IO/FileEnums.h`
@@ -26,6 +29,7 @@
 - `ASL/IO/FileNameHashFast.h`
 - `ASL/IO/FileNameOnly.h`
 - `ASL/IO/FileNameStem.h`
+- `ASL/IO/FileSizeFormat.h`
 - `ASL/IO/FileSystem.h`
 - `ASL/IO/FileSystemInfo.h`
 - `ASL/IO/FileSystemWatcher.h`
@@ -34,6 +38,7 @@
 - `ASL/IO/LineEndingKernels.h`
 - `ASL/IO/LineEndingNormalize.h`
 - `ASL/IO/LineEndingStyle.h`
+- `ASL/IO/LineFeedKernels.h`
 - `ASL/IO/LinePrefix.h`
 - `ASL/IO/LineTail.h`
 - `ASL/IO/NumberedLines.h`
@@ -47,9 +52,11 @@
 - `ASL/IO/PathListSplitter.h`
 - `ASL/IO/PathMatchKernels.h`
 - `ASL/IO/PathNormalizeSlashes.h`
+- `ASL/IO/PathRelativeTo.h`
 - `ASL/IO/PathScanKernels.h`
 - `ASL/IO/PathSegmentScan.h`
 - `ASL/IO/PathSegments.h`
+- `ASL/IO/PathSplitKernels.h`
 - `ASL/IO/PathTemplate.h`
 - `ASL/IO/RandomAccess.h`
 - `ASL/IO/Readers.h`
@@ -60,6 +67,7 @@
 - `ASL/IO/TempDirectory.h`
 - `ASL/IO/TempNameGen.h`
 - `ASL/IO/TextReader.h`
+- `ASL/IO/WildcardKernels.h`
 - `ASL/IO/Compression/Compression.h`
 - `ASL/IO/Compression/Deflate.h`
 - `ASL/IO/Compression/DeltaCoding.h`
@@ -252,6 +260,126 @@ static bool WriteAllText(const String& path, const String& text, bool withBom = 
 - 参数 `text`：文本。
 - 参数 `withBom`：是否写 UTF-8 BOM。
 - 返回：成功时 true。
+## ASL/IO/AtomicTempPath.h
+
+#### `AtomicTempPath`（类型）
+
+```cpp
+class AtomicTempPath final {
+```
+
+原子写入临时路径生成工具内核。
+
+#### `AtomicTempPath::AtomicTempPath`（方法）
+
+```cpp
+AtomicTempPath()
+```
+
+静态类，禁止实例化。
+
+#### `AtomicTempPath::ForTarget`（方法）
+
+```cpp
+static SizeType ForTarget(StringView target, String& temporary)
+```
+
+为目标路径生成同目录临时路径（追加 .tmp）。
+
+- 参数 `target`：目标路径。
+- 参数 `temporary`：输出临时路径（先清空）。
+- 返回：输出字节数。
+#### `AtomicTempPath::WithTag`（方法）
+
+```cpp
+static SizeType WithTag(StringView target, UInt64 tag, String& temporary)
+```
+
+生成带十六进制标记的唯一临时路径。
+
+- 参数 `target`：目标路径。
+- 参数 `tag`：标记值。
+- 参数 `temporary`：输出临时路径（先清空）。
+- 返回：输出字节数。
+#### `AtomicTempPath::IsTempName`（方法）
+
+```cpp
+static bool IsTempName(StringView path) noexcept
+```
+
+判断路径是否以 .tmp 结尾。
+
+- 参数 `path`：输入路径。
+- 返回：是临时路径返回 true。
+## ASL/IO/BufferViewKernels.h
+
+#### `BufferViewKernels`（类型）
+
+```cpp
+class BufferViewKernels final {
+```
+
+字节缓冲扫描与区间复制内核内核。
+
+#### `BufferViewKernels::BufferViewKernels`（方法）
+
+```cpp
+BufferViewKernels()
+```
+
+静态类，禁止实例化。
+
+#### `BufferViewKernels::FindByte`（方法）
+
+```cpp
+static SizeType FindByte(const UInt8* data, SizeType length, UInt8 needle) noexcept
+```
+
+查找首个匹配字节。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 参数 `needle`：目标字节。
+- 返回：下标，未找到返回 length。
+#### `BufferViewKernels::FindSequence`（方法）
+
+```cpp
+static SizeType FindSequence(const UInt8* data, SizeType length, const UInt8* needle, SizeType needleLength) noexcept
+```
+
+查找字节子序列。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 参数 `needle`：目标序列。
+- 参数 `needleLength`：目标长度。
+- 返回：起始下标，未找到返回 length。
+#### `BufferViewKernels::CountByte`（方法）
+
+```cpp
+static SizeType CountByte(const UInt8* data, SizeType length, UInt8 needle) noexcept
+```
+
+统计目标字节出现次数。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 参数 `needle`：目标字节。
+- 返回：出现次数。
+#### `BufferViewKernels::CopyRange`（方法）
+
+```cpp
+static SizeType CopyRange(const UInt8* source, SizeType start, SizeType length, UInt8* output, SizeType capacity) noexcept
+```
+
+安全复制字节区间。
+
+- 参数 `source`：源数组。
+- 参数 `start`：起始下标。
+- 参数 `length`：复制长度。
+- 参数 `output`：目标数组。
+- 参数 `capacity`：目标容量。
+- 返回：实际复制字节数，越界返回 0。
 ## ASL/IO/ByteSizeAlign.h
 
 #### `ByteSizeAlign`（类型）
@@ -368,6 +496,45 @@ static void EnumerateFiles(const String& path, const String& pattern, bool recur
 
 递归枚举（深度优先，先文件后子目录）
 
+## ASL/IO/DirectoryDepth.h
+
+#### `DirectoryDepth`（类型）
+
+```cpp
+class DirectoryDepth final {
+```
+
+路径层级深度工具内核。
+
+#### `DirectoryDepth::DirectoryDepth`（方法）
+
+```cpp
+DirectoryDepth()
+```
+
+静态类，禁止实例化。
+
+#### `DirectoryDepth::Of`（方法）
+
+```cpp
+static SizeType Of(StringView path) noexcept
+```
+
+统计路径目录层级数（忽略根斜杠，尾部斜杠计一层）。
+
+- 参数 `path`：输入路径。
+- 返回：层级数。
+#### `DirectoryDepth::IsWithin`（方法）
+
+```cpp
+static bool IsWithin(StringView base, StringView path) noexcept
+```
+
+逐段判断 path 是否位于 base 目录内。
+
+- 参数 `base`：基准目录。
+- 参数 `path`：待查路径。
+- 返回：位于其内返回 true。
 ## ASL/IO/ExtensionLookup.h
 
 #### `ExtensionLookup`（类型）
@@ -1302,6 +1469,35 @@ static SizeType Extract(StringView path, String& output)
 
 - 参数 `path`：输入路径。
 - 参数 `output`：输出主干（先清空）。
+- 返回：输出字节数。
+## ASL/IO/FileSizeFormat.h
+
+#### `FileSizeFormat`（类型）
+
+```cpp
+class FileSizeFormat final {
+```
+
+文件大小可读格式化工具内核。
+
+#### `FileSizeFormat::FileSizeFormat`（方法）
+
+```cpp
+FileSizeFormat()
+```
+
+静态类，禁止实例化。
+
+#### `FileSizeFormat::Format`（方法）
+
+```cpp
+static SizeType Format(UInt64 bytes, String& output)
+```
+
+按 1024 进制格式化为 B/KiB/MiB/GiB。
+
+- 参数 `bytes`：字节数。
+- 参数 `output`：输出字符串（先清空）。
 - 返回：输出字节数。
 ## ASL/IO/FileSystem.h
 
@@ -2695,6 +2891,59 @@ static void Detect(StringView text, LineEndingCounts& counts, String& dominant)
 - 参数 `text`：输入文本。
 - 参数 `counts`：输出计数（先清零）。
 - 参数 `dominant`：输出 "lf"、"crlf"、"cr" 或 "none"。
+## ASL/IO/LineFeedKernels.h
+
+#### `LineFeedKernels`（类型）
+
+```cpp
+class LineFeedKernels final {
+```
+
+换行风格统一与统计内核内核。
+
+#### `LineFeedKernels::LineFeedKernels`（方法）
+
+```cpp
+LineFeedKernels()
+```
+
+静态类，禁止实例化。
+
+#### `LineFeedKernels::ToLf`（方法）
+
+```cpp
+static SizeType ToLf(StringView text, String& output)
+```
+
+将 CRLF 与 CR 统一转换为 LF。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `LineFeedKernels::ToCrLf`（方法）
+
+```cpp
+static SizeType ToCrLf(StringView text, String& output)
+```
+
+将孤立 LF 或 CR 统一转换为 CRLF。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出字符串（先清空）。
+- 返回：输出字节数。
+#### `LineFeedKernels::CountStyles`（方法）
+
+```cpp
+static void CountStyles(StringView text, SizeType& crlf, SizeType& lf, SizeType& cr)
+```
+
+分别统计 CRLF、LF 与 CR 换行数量。
+
+- 参数 `text`：输入文本。
+- 参数 `crlf`：输出 CRLF 数。
+- 参数 `lf`：输出孤立 LF 数。
+- 参数 `cr`：输出孤立 CR 数。
+- 返回：无返回值。
 ## ASL/IO/LinePrefix.h
 
 #### `LinePrefix`（类型）
@@ -3706,6 +3955,36 @@ static SizeType Apply(StringView path, String& output)
 - 参数 `path`：输入路径。
 - 参数 `output`：输出字符串（先清空）。
 - 返回：输出字节数。
+## ASL/IO/PathRelativeTo.h
+
+#### `PathRelativeTo`（类型）
+
+```cpp
+class PathRelativeTo final {
+```
+
+相对路径计算工具内核。
+
+#### `PathRelativeTo::PathRelativeTo`（方法）
+
+```cpp
+PathRelativeTo()
+```
+
+静态类，禁止实例化。
+
+#### `PathRelativeTo::Compute`（方法）
+
+```cpp
+static bool Compute(StringView base, StringView target, String& output)
+```
+
+计算 target 相对于基础目录 base 的相对路径。
+
+- 参数 `base`：基础目录。
+- 参数 `target`：目标路径。
+- 参数 `output`：输出相对路径（先清空）。
+- 返回：参数有效且均能分段返回 true，相同路径输出 .。
 ## ASL/IO/PathScanKernels.h
 
 #### `PathScanKernels`（类型）
@@ -3883,6 +4162,58 @@ static SizeType Split(StringView path, Collections::List<String>& segments)
 - 参数 `path`：路径视图。
 - 参数 `segments`：输出段列表（先清空）。
 - 返回：段数量。
+## ASL/IO/PathSplitKernels.h
+
+#### `PathSplitKernels`（类型）
+
+```cpp
+class PathSplitKernels final {
+```
+
+路径目录名与扩展名拆分内核内核。
+
+#### `PathSplitKernels::PathSplitKernels`（方法）
+
+```cpp
+PathSplitKernels()
+```
+
+静态类，禁止实例化。
+
+#### `PathSplitKernels::SplitNameExt`（方法）
+
+```cpp
+static void SplitNameExt(StringView path, StringView& stem, StringView& ext) noexcept
+```
+
+拆分末尾文件名的主干与扩展名。
+
+- 参数 `path`：输入路径。
+- 参数 `stem`：输出主干视图。
+- 参数 `ext`：输出扩展名视图（含点）。
+- 返回：无返回值。
+#### `PathSplitKernels::SplitDirFile`（方法）
+
+```cpp
+static void SplitDirFile(StringView path, StringView& dir, StringView& file) noexcept
+```
+
+按最后一个斜杠拆分目录与文件名。
+
+- 参数 `path`：输入路径。
+- 参数 `dir`：输出目录视图（含斜杠或为空）。
+- 参数 `file`：输出文件名视图。
+- 返回：无返回值。
+#### `PathSplitKernels::HasTrailingSlash`（方法）
+
+```cpp
+static bool HasTrailingSlash(StringView path) noexcept
+```
+
+判断是否以斜杠结尾。
+
+- 参数 `path`：输入路径。
+- 返回：以斜杠结尾返回 true。
 ## ASL/IO/PathTemplate.h
 
 #### `PathTemplate`（类型）
@@ -6932,6 +7263,66 @@ StreamWriter(Stream&, bool) -> StreamWriter<String>
 - 参数 `arg1`：输入参数 `Stream&`。
 - 参数 `bool`：输入参数 `bool`。
 - 返回：操作结果。
+## ASL/IO/WildcardKernels.h
+
+#### `WildcardKernels`（类型）
+
+```cpp
+class WildcardKernels final {
+```
+
+星号问号通配符匹配内核内核。
+
+#### `WildcardKernels::WildcardKernels`（方法）
+
+```cpp
+WildcardKernels()
+```
+
+静态类，禁止实例化。
+
+#### `WildcardKernels::Match`（方法）
+
+```cpp
+static bool Match(StringView pattern, StringView text) noexcept
+```
+
+匹配 *（任意串）与 ?（单字符）通配符。
+
+- 参数 `pattern`：通配符模式。
+- 参数 `text`：待匹配文本。
+- 返回：匹配返回 true。
+#### `WildcardKernels::FoldAscii`（方法）
+
+```cpp
+static char FoldAscii(char ch) noexcept
+```
+
+ASCII 字符转小写。
+
+- 参数 `ch`：输入字符。
+- 返回：小写字符。
+#### `WildcardKernels::MatchIgnoreCase`（方法）
+
+```cpp
+static bool MatchIgnoreCase(StringView pattern, StringView text) noexcept
+```
+
+忽略 ASCII 大小写的通配符匹配。
+
+- 参数 `pattern`：通配符模式。
+- 参数 `text`：待匹配文本。
+- 返回：匹配返回 true。
+#### `WildcardKernels::HasWildcard`（方法）
+
+```cpp
+static bool HasWildcard(StringView pattern) noexcept
+```
+
+判断模式是否包含通配符。
+
+- 参数 `pattern`：输入模式。
+- 返回：包含 * 或 ? 返回 true。
 ## ASL/IO/Compression/Deflate.h
 
 #### `CompressionLevel`（类型）

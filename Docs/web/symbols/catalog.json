@@ -1,6 +1,6 @@
 {
- "headers": 2599,
- "symbols": 54264,
+ "headers": 2699,
+ "symbols": 54767,
  "items": [
   {
    "t": "AgentClient",
@@ -7733,6 +7733,86 @@
    "d": "把字节的 8 个比特摊到掩码的低 8 个置位位置。"
   },
   {
+   "t": "BitTrickKernels",
+   "n": "BitTrickKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/BitTrickKernels~4638b8d102.html",
+   "d": "64 位位运算基础内核内核。"
+  },
+  {
+   "t": "BitTrickKernels::BitTrickKernels",
+   "n": "BitTrickKernels",
+   "s": "BitTrickKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/BitTrickKernels_BitTrickKernels~2ef0b2796c.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "BitTrickKernels::PopCount64",
+   "n": "PopCount64",
+   "s": "BitTrickKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/BitTrickKernels_PopCount64~aea2cdab77.html",
+   "d": "统计 64 位整数置位数。"
+  },
+  {
+   "t": "BitTrickKernels::TrailingZeros64",
+   "n": "TrailingZeros64",
+   "s": "BitTrickKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/BitTrickKernels_TrailingZeros64~02c3c6b02a.html",
+   "d": "统计末尾连续零位数。"
+  },
+  {
+   "t": "BitTrickKernels::LeadingZeros64",
+   "n": "LeadingZeros64",
+   "s": "BitTrickKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/BitTrickKernels_LeadingZeros64~8043df06c7.html",
+   "d": "统计最高位前连续零位数。"
+  },
+  {
+   "t": "BitTrickKernels::IsPowerOfTwo64",
+   "n": "IsPowerOfTwo64",
+   "s": "BitTrickKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/BitTrickKernels_IsPowerOfTwo64~0c9df02b6a.html",
+   "d": "判断是否为 2 的幂。"
+  },
+  {
+   "t": "BitTrickKernels::NextPowerOfTwo64",
+   "n": "NextPowerOfTwo64",
+   "s": "BitTrickKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/BitTrickKernels_NextPowerOfTwo64~4ec2cd327a.html",
+   "d": "向上取整到 2 的幂。"
+  },
+  {
+   "t": "BitTrickKernels::ReverseBits32",
+   "n": "ReverseBits32",
+   "s": "BitTrickKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/BitTrickKernels_ReverseBits32~06b2806355.html",
+   "d": "反转 32 位整数位序。"
+  },
+  {
    "t": "BlockSwapFast",
    "n": "BlockSwapFast",
    "s": "",
@@ -13343,6 +13423,56 @@
    "d": "把 64 位二进制数编码成格雷码。"
   },
   {
+   "t": "GridScanKernels",
+   "n": "GridScanKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/GridScanKernels~f28232dd13.html",
+   "d": "二维网格行列汇总与最大子矩形内核内核。"
+  },
+  {
+   "t": "GridScanKernels::GridScanKernels",
+   "n": "GridScanKernels",
+   "s": "GridScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/GridScanKernels_GridScanKernels~1859df8ace.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "GridScanKernels::RowSums",
+   "n": "RowSums",
+   "s": "GridScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/GridScanKernels_RowSums~47fdf37de1.html",
+   "d": "逐行求和。"
+  },
+  {
+   "t": "GridScanKernels::ColSums",
+   "n": "ColSums",
+   "s": "GridScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/GridScanKernels_ColSums~6fed0d48e1.html",
+   "d": "逐列求和。"
+  },
+  {
+   "t": "GridScanKernels::MaxSubRect",
+   "n": "MaxSubRect",
+   "s": "GridScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/GridScanKernels_MaxSubRect~18c45365f3.html",
+   "d": "求最大和子矩形（O(rows²·cols)）。"
+  },
+  {
    "t": "HammingDistanceFast",
    "n": "HammingDistanceFast",
    "s": "",
@@ -13801,6 +13931,56 @@
    "m": "Algorithms",
    "h": "Algorithms/method/HeapKernels_TopKMax~1efda74860.html",
    "d": "反复弹出前 k 大元素到输出数组。"
+  },
+  {
+   "t": "HeapSelectKernels",
+   "n": "HeapSelectKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/HeapSelectKernels~fcb776b020.html",
+   "d": "快速选择与分位数计算内核内核。"
+  },
+  {
+   "t": "HeapSelectKernels::HeapSelectKernels",
+   "n": "HeapSelectKernels",
+   "s": "HeapSelectKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/HeapSelectKernels_HeapSelectKernels~d6ea7f91b3.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "HeapSelectKernels::Select",
+   "n": "Select",
+   "s": "HeapSelectKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/HeapSelectKernels_Select~90f39c1dfc.html",
+   "d": "在可修改副本中就地选择零基第 k 小元素（最大堆维护前 k+1 小）。"
+  },
+  {
+   "t": "HeapSelectKernels::KthLargest",
+   "n": "KthLargest",
+   "s": "HeapSelectKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/HeapSelectKernels_KthLargest~4163b3ab58.html",
+   "d": "求第 k 大元素（k 从 1 开始）。"
+  },
+  {
+   "t": "HeapSelectKernels::Median",
+   "n": "Median",
+   "s": "HeapSelectKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/HeapSelectKernels_Median~d403da391a.html",
+   "d": "求中位数（偶数长度取较小中位）。"
   },
   {
    "t": "HeapifyFast",
@@ -14283,6 +14463,56 @@
    "d": "给出目标值按比例估算的首次落点（不保证命中）。"
   },
   {
+   "t": "IntervalKernels",
+   "n": "IntervalKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/IntervalKernels~58a80c7b53.html",
+   "d": "闭区间合并与覆盖查询内核内核。"
+  },
+  {
+   "t": "IntervalKernels::IntervalKernels",
+   "n": "IntervalKernels",
+   "s": "IntervalKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/IntervalKernels_IntervalKernels~4270cc0bb7.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "IntervalKernels::Merge",
+   "n": "Merge",
+   "s": "IntervalKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/IntervalKernels_Merge~9b01eab65b.html",
+   "d": "合并重叠或相邻闭区间。"
+  },
+  {
+   "t": "IntervalKernels::TotalLength",
+   "n": "TotalLength",
+   "s": "IntervalKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/IntervalKernels_TotalLength~62446d90be.html",
+   "d": "求已合并闭区间的总覆盖整数点数。"
+  },
+  {
+   "t": "IntervalKernels::Contains",
+   "n": "Contains",
+   "s": "IntervalKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/IntervalKernels_Contains~9f307cbd74.html",
+   "d": "判断点是否落在已合并闭区间内。"
+  },
+  {
    "t": "IntervalMergeInPlace",
    "n": "IntervalMergeInPlace",
    "s": "",
@@ -14631,6 +14861,56 @@
    "m": "Algorithms",
    "h": "Algorithms/method/KShortestPaths_Compute~3f1e31858b.html",
    "d": "计算 K 条最短无环路径。"
+  },
+  {
+   "t": "KadaneKernels",
+   "n": "KadaneKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/KadaneKernels~9d539ff8e6.html",
+   "d": "最大/最小子段和高性能内核内核。"
+  },
+  {
+   "t": "KadaneKernels::KadaneKernels",
+   "n": "KadaneKernels",
+   "s": "KadaneKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/KadaneKernels_KadaneKernels~0a323b0d38.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "KadaneKernels::MaxSubarray",
+   "n": "MaxSubarray",
+   "s": "KadaneKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/KadaneKernels_MaxSubarray~069700cbc9.html",
+   "d": "求最大子段和及其闭区间边界。"
+  },
+  {
+   "t": "KadaneKernels::MinSubarray",
+   "n": "MinSubarray",
+   "s": "KadaneKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/KadaneKernels_MinSubarray~ff63f56e87.html",
+   "d": "求最小子段和。"
+  },
+  {
+   "t": "KadaneKernels::MaxCircular",
+   "n": "MaxCircular",
+   "s": "KadaneKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/KadaneKernels_MaxCircular~342251b30d.html",
+   "d": "求环形数组最大子段和（至多绕回一次）。"
   },
   {
    "t": "KthSmallest",
@@ -19073,6 +19353,56 @@
    "d": "求第 nth 小的元素所在下标。"
   },
   {
+   "t": "PartitionKernels",
+   "n": "PartitionKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/PartitionKernels~60f9c9f77e.html",
+   "d": "原地分区与枢轴切分内核内核。"
+  },
+  {
+   "t": "PartitionKernels::PartitionKernels",
+   "n": "PartitionKernels",
+   "s": "PartitionKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/PartitionKernels_PartitionKernels~0e8391faad.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "PartitionKernels::Partition",
+   "n": "Partition",
+   "s": "PartitionKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/PartitionKernels_Partition~c219b8c7c6.html",
+   "d": "以末元素为枢轴执行 Lomuto 切分。"
+  },
+  {
+   "t": "PartitionKernels::PartitionEvenOdd",
+   "n": "PartitionEvenOdd",
+   "s": "PartitionKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/PartitionKernels_PartitionEvenOdd~bbea4a0955.html",
+   "d": "原地稳定地把偶数移到奇数之前。"
+  },
+  {
+   "t": "PartitionKernels::CountNegativeBeforePositive",
+   "n": "CountNegativeBeforePositive",
+   "s": "PartitionKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/PartitionKernels_CountNegativeBeforePositive~6e8ab786d1.html",
+   "d": "统计负数与正数相邻逆序对（忽略零）。"
+  },
+  {
    "t": "PatternFillFast",
    "n": "PatternFillFast",
    "s": "",
@@ -19811,6 +20141,66 @@
    "m": "Algorithms",
    "h": "Algorithms/method/PopCountTable_SumBytes~d27b529a04.html",
    "d": "统计字节序列的置位总数（逐字节查表）。"
+  },
+  {
+   "t": "PrefixHashKernels",
+   "n": "PrefixHashKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/PrefixHashKernels~4e5bf0df22.html",
+   "d": "异或前缀指纹与区间快速比对内核内核。"
+  },
+  {
+   "t": "PrefixHashKernels::PrefixHashKernels",
+   "n": "PrefixHashKernels",
+   "s": "PrefixHashKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/PrefixHashKernels_PrefixHashKernels~192275aa7d.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "PrefixHashKernels::ValueHash",
+   "n": "ValueHash",
+   "s": "PrefixHashKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/PrefixHashKernels_ValueHash~5baa7cc7f3.html",
+   "d": "计算单个整数的雪崩指纹。"
+  },
+  {
+   "t": "PrefixHashKernels::Build",
+   "n": "Build",
+   "s": "PrefixHashKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/PrefixHashKernels_Build~126681d5e4.html",
+   "d": "构建异或前缀指纹表。"
+  },
+  {
+   "t": "PrefixHashKernels::RangeHash",
+   "n": "RangeHash",
+   "s": "PrefixHashKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/PrefixHashKernels_RangeHash~28256560e6.html",
+   "d": "获取闭开区间 [left,right) 的指纹。"
+  },
+  {
+   "t": "PrefixHashKernels::EqualRanges",
+   "n": "EqualRanges",
+   "s": "PrefixHashKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/PrefixHashKernels_EqualRanges~a0f1618192.html",
+   "d": "逐元素确认两个等长区间是否相等。"
   },
   {
    "t": "PrefixKernels",
@@ -21743,6 +22133,66 @@
    "d": "判断数组是否为另一个数组的旋转。"
   },
   {
+   "t": "RotateKernels",
+   "n": "RotateKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/RotateKernels~67a6202fa3.html",
+   "d": "三次反转原地旋转内核内核。"
+  },
+  {
+   "t": "RotateKernels::RotateKernels",
+   "n": "RotateKernels",
+   "s": "RotateKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/RotateKernels_RotateKernels~f50879094c.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "RotateKernels::ReverseRange",
+   "n": "ReverseRange",
+   "s": "RotateKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/RotateKernels_ReverseRange~e97fc3217f.html",
+   "d": "原地反转闭开区间。"
+  },
+  {
+   "t": "RotateKernels::RotateLeft",
+   "n": "RotateLeft",
+   "s": "RotateKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/RotateKernels_RotateLeft~11e835617e.html",
+   "d": "原地循环左移。"
+  },
+  {
+   "t": "RotateKernels::RotateRight",
+   "n": "RotateRight",
+   "s": "RotateKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/RotateKernels_RotateRight~038f796341.html",
+   "d": "原地循环右移。"
+  },
+  {
+   "t": "RotateKernels::RotateBytesLeft",
+   "n": "RotateBytesLeft",
+   "s": "RotateKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/RotateKernels_RotateBytesLeft~59dcff0ef7.html",
+   "d": "原地循环左移字节数组。"
+  },
+  {
    "t": "RotateRight",
    "n": "RotateRight",
    "s": "",
@@ -21831,6 +22281,56 @@
    "m": "Algorithms",
    "h": "Algorithms/method/RunLengthCountFast_EstimateEncodedSize~31d3aaae56.html",
    "d": "估算 RLE 编码后的字节数（每段 value+len 两字节）。"
+  },
+  {
+   "t": "RunLengthKernels",
+   "n": "RunLengthKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/RunLengthKernels~a251a40c62.html",
+   "d": "游程编码与解码内核内核。"
+  },
+  {
+   "t": "RunLengthKernels::RunLengthKernels",
+   "n": "RunLengthKernels",
+   "s": "RunLengthKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/RunLengthKernels_RunLengthKernels~d21048f85b.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "RunLengthKernels::CountRuns",
+   "n": "CountRuns",
+   "s": "RunLengthKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/RunLengthKernels_CountRuns~4d33cc53bd.html",
+   "d": "统计连续相等段数量。"
+  },
+  {
+   "t": "RunLengthKernels::Encode",
+   "n": "Encode",
+   "s": "RunLengthKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/RunLengthKernels_Encode~417de7d546.html",
+   "d": "编码为（值，次数）游程对。"
+  },
+  {
+   "t": "RunLengthKernels::Decode",
+   "n": "Decode",
+   "s": "RunLengthKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/RunLengthKernels_Decode~44bf77f66f.html",
+   "d": "解码游程对到输出数组。"
   },
   {
    "t": "RunningMaxScan",
@@ -27953,6 +28453,46 @@
    "d": "判断某个值是否落在已收集结果中。"
   },
   {
+   "t": "TopKSelection",
+   "n": "TopKSelection",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/TopKSelection~5a5dbecd7d.html",
+   "d": "无全排序 Top-K 选择工具内核。"
+  },
+  {
+   "t": "TopKSelection::TopKSelection",
+   "n": "TopKSelection",
+   "s": "TopKSelection",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/TopKSelection_TopKSelection~a0742d7611.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "TopKSelection::SelectLargest",
+   "n": "SelectLargest",
+   "s": "TopKSelection",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/TopKSelection_SelectLargest~8ded6cd6ed.html",
+   "d": "原地部分选择前 k 大元素写入输出（降序）。"
+  },
+  {
+   "t": "TopKSelection::KthLargest",
+   "n": "KthLargest",
+   "s": "TopKSelection",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/TopKSelection_KthLargest~e83bbbf6ed.html",
+   "d": "求第 k 大元素（k 从 1 开始，允许原地交换）。"
+  },
+  {
    "t": "TrailingOnesScan",
    "n": "TrailingOnesScan",
    "s": "",
@@ -28461,6 +29001,66 @@
    "m": "Algorithms",
    "h": "Algorithms/method/TwoPassPartition_IsPartitioned~45d62b9864.html",
    "d": "校验分区结果（小于阈值全部在左侧）。"
+  },
+  {
+   "t": "TwoPointerKernels",
+   "n": "TwoPointerKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Algorithms",
+   "h": "Algorithms/type/TwoPointerKernels~f3feb24528.html",
+   "d": "有序双指针与原地分区内核内核。"
+  },
+  {
+   "t": "TwoPointerKernels::TwoPointerKernels",
+   "n": "TwoPointerKernels",
+   "s": "TwoPointerKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/TwoPointerKernels_TwoPointerKernels~50174bb2dd.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "TwoPointerKernels::SumTarget",
+   "n": "SumTarget",
+   "s": "TwoPointerKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/TwoPointerKernels_SumTarget~f8f6dc3dbf.html",
+   "d": "在有序数组中查找和等于目标的一对下标。"
+  },
+  {
+   "t": "TwoPointerKernels::CountPairs",
+   "n": "CountPairs",
+   "s": "TwoPointerKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/TwoPointerKernels_CountPairs~2646c9c93c.html",
+   "d": "统计有序数组中和为目标的下标对数量。"
+  },
+  {
+   "t": "TwoPointerKernels::MaxArea",
+   "n": "MaxArea",
+   "s": "TwoPointerKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/TwoPointerKernels_MaxArea~88b33bb5bf.html",
+   "d": "求柱状图两线最大盛水量。"
+  },
+  {
+   "t": "TwoPointerKernels::UniqueInPlace",
+   "n": "UniqueInPlace",
+   "s": "TwoPointerKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Algorithms",
+   "h": "Algorithms/method/TwoPointerKernels_UniqueInPlace~d3ba1742bf.html",
+   "d": "原地去重有序数组并返回唯一元素个数。"
   },
   {
    "t": "UnionFind",
@@ -48613,6 +49213,46 @@
    "d": "生成完整计算着色器源码。"
   },
   {
+   "t": "CppIncludeGraph",
+   "n": "CppIncludeGraph",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "CodeDom",
+   "h": "CodeDom/type/CppIncludeGraph~c8ce8c473c.html",
+   "d": "C++ 头文件引用关系提取工具内核。"
+  },
+  {
+   "t": "CppIncludeGraph::CppIncludeGraph",
+   "n": "CppIncludeGraph",
+   "s": "CppIncludeGraph",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/CppIncludeGraph_CppIncludeGraph~c716c2f180.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "CppIncludeGraph::ParseInclude",
+   "n": "ParseInclude",
+   "s": "CppIncludeGraph",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/CppIncludeGraph_ParseInclude~afcb201a62.html",
+   "d": "解析 #include 行目标与括号类型。"
+  },
+  {
+   "t": "CppIncludeGraph::Scan",
+   "n": "Scan",
+   "s": "CppIncludeGraph",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/CppIncludeGraph_Scan~32cef50e0c.html",
+   "d": "提取文本中所有 include 目标。"
+  },
+  {
    "t": "DiagnosticSeverity",
    "n": "DiagnosticSeverity",
    "s": "",
@@ -48881,6 +49521,46 @@
    "m": "CodeDom",
    "h": "CodeDom/method/DocCommentWrap_Wrap~ad2711c130.html",
    "d": "把文本折行为 \"/// \" 前缀的多行注释。"
+  },
+  {
+   "t": "DocTagExtract",
+   "n": "DocTagExtract",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "CodeDom",
+   "h": "CodeDom/type/DocTagExtract~453b9f33b9.html",
+   "d": "XML 文档标签值提取工具内核。"
+  },
+  {
+   "t": "DocTagExtract::DocTagExtract",
+   "n": "DocTagExtract",
+   "s": "DocTagExtract",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/DocTagExtract_DocTagExtract~0f9948ba82.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "DocTagExtract::ExtractTag",
+   "n": "ExtractTag",
+   "s": "DocTagExtract",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/DocTagExtract_ExtractTag~4b153f30f7.html",
+   "d": "提取单行 content 内容。"
+  },
+  {
+   "t": "DocTagExtract::StripXmlTags",
+   "n": "StripXmlTags",
+   "s": "DocTagExtract",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/DocTagExtract_StripXmlTags~4ed4012b9e.html",
+   "d": "剥离文本中的 XML 标签并保留正文。"
   },
   {
    "t": "ExpressionOpCode",
@@ -49591,6 +50271,66 @@
    "m": "CodeDom",
    "h": "CodeDom/method/GraphQlEmitter_IsValidIdentifier~5ba707b932.html",
    "d": "判断是否为合法 GraphQL 标识符（字母或下划线开头）。"
+  },
+  {
+   "t": "IdentifierScanKernels",
+   "n": "IdentifierScanKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "CodeDom",
+   "h": "CodeDom/type/IdentifierScanKernels~7965f5b284.html",
+   "d": "C++ 标识符与关键字扫描内核内核。"
+  },
+  {
+   "t": "IdentifierScanKernels::IdentifierScanKernels",
+   "n": "IdentifierScanKernels",
+   "s": "IdentifierScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/IdentifierScanKernels_IdentifierScanKernels~6af9101f83.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "IdentifierScanKernels::IsStart",
+   "n": "IsStart",
+   "s": "IdentifierScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/IdentifierScanKernels_IsStart~5629b32bf5.html",
+   "d": "判断标识符首字符。"
+  },
+  {
+   "t": "IdentifierScanKernels::IsPart",
+   "n": "IsPart",
+   "s": "IdentifierScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/IdentifierScanKernels_IsPart~701dae5765.html",
+   "d": "判断标识符后续字符。"
+  },
+  {
+   "t": "IdentifierScanKernels::Scan",
+   "n": "Scan",
+   "s": "IdentifierScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/IdentifierScanKernels_Scan~cbd0697dcf.html",
+   "d": "提取文本中所有标识符视图。"
+  },
+  {
+   "t": "IdentifierScanKernels::CountKeywords",
+   "n": "CountKeywords",
+   "s": "IdentifierScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/IdentifierScanKernels_CountKeywords~706c8b304d.html",
+   "d": "统计文本中关键字出现次数（精确匹配标识符）。"
   },
   {
    "t": "IdentifierValidate",
@@ -51021,6 +51761,46 @@
    "m": "CodeDom",
    "h": "CodeDom/method/LineNumberDirective_Format~deb68db122.html",
    "d": "格式化 #line N \"file\" 指令行。"
+  },
+  {
+   "t": "MacroArgSplit",
+   "n": "MacroArgSplit",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "CodeDom",
+   "h": "CodeDom/type/MacroArgSplit~4918e30aa2.html",
+   "d": "宏参数列表拆分工具内核。"
+  },
+  {
+   "t": "MacroArgSplit::MacroArgSplit",
+   "n": "MacroArgSplit",
+   "s": "MacroArgSplit",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/MacroArgSplit_MacroArgSplit~a901a7c02d.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "MacroArgSplit::Split",
+   "n": "Split",
+   "s": "MacroArgSplit",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/MacroArgSplit_Split~dfc103292f.html",
+   "d": "按顶层逗号拆分宏实参（忽略括号与引号内逗号）。"
+  },
+  {
+   "t": "MacroArgSplit::Count",
+   "n": "Count",
+   "s": "MacroArgSplit",
+   "k": "method",
+   "kl": "方法",
+   "m": "CodeDom",
+   "h": "CodeDom/method/MacroArgSplit_Count~d335a2443b.html",
+   "d": "统计宏实参个数。"
   },
   {
    "t": "MarkdownField",
@@ -56283,6 +57063,86 @@
    "d": "统计位图 [from, to) 区间内置位数量。"
   },
   {
+   "t": "BlockBitsetKernels",
+   "n": "BlockBitsetKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Collections",
+   "h": "Collections/type/BlockBitsetKernels~8115178a92.html",
+   "d": "64 位分块位集批量运算内核内核。"
+  },
+  {
+   "t": "BlockBitsetKernels::BlockBitsetKernels",
+   "n": "BlockBitsetKernels",
+   "s": "BlockBitsetKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/BlockBitsetKernels_BlockBitsetKernels~015766994e.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "BlockBitsetKernels::Set",
+   "n": "Set",
+   "s": "BlockBitsetKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/BlockBitsetKernels_Set~090d30d550.html",
+   "d": "设置单个位。"
+  },
+  {
+   "t": "BlockBitsetKernels::Test",
+   "n": "Test",
+   "s": "BlockBitsetKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/BlockBitsetKernels_Test~6f269c9d9b.html",
+   "d": "读取单个位。"
+  },
+  {
+   "t": "BlockBitsetKernels::Count",
+   "n": "Count",
+   "s": "BlockBitsetKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/BlockBitsetKernels_Count~f3ca4f5833.html",
+   "d": "统计置位数量。"
+  },
+  {
+   "t": "BlockBitsetKernels::AndInto",
+   "n": "AndInto",
+   "s": "BlockBitsetKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/BlockBitsetKernels_AndInto~cc4aa6a75b.html",
+   "d": "按字执行与运算。"
+  },
+  {
+   "t": "BlockBitsetKernels::OrInto",
+   "n": "OrInto",
+   "s": "BlockBitsetKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/BlockBitsetKernels_OrInto~0ea4807b0b.html",
+   "d": "按字执行或运算。"
+  },
+  {
+   "t": "BlockBitsetKernels::FirstSet",
+   "n": "FirstSet",
+   "s": "BlockBitsetKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/BlockBitsetKernels_FirstSet~8d8ff67a98.html",
+   "d": "查找首个置位下标。"
+  },
+  {
    "t": "BlockRangeSum",
    "n": "BlockRangeSum",
    "s": "",
@@ -60643,6 +61503,66 @@
    "d": "统计最长重复段长度。"
   },
   {
+   "t": "DenseQueueKernels",
+   "n": "DenseQueueKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Collections",
+   "h": "Collections/type/DenseQueueKernels~03aec98ae3.html",
+   "d": "定容环形队列批量操作内核内核。"
+  },
+  {
+   "t": "DenseQueueKernels::DenseQueueKernels",
+   "n": "DenseQueueKernels",
+   "s": "DenseQueueKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/DenseQueueKernels_DenseQueueKernels~59ee62673f.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "DenseQueueKernels::Push",
+   "n": "Push",
+   "s": "DenseQueueKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/DenseQueueKernels_Push~079f7fd29a.html",
+   "d": "向环形队列尾端入队。"
+  },
+  {
+   "t": "DenseQueueKernels::Pop",
+   "n": "Pop",
+   "s": "DenseQueueKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/DenseQueueKernels_Pop~cd9eefc047.html",
+   "d": "从队头出队。"
+  },
+  {
+   "t": "DenseQueueKernels::Peek",
+   "n": "Peek",
+   "s": "DenseQueueKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/DenseQueueKernels_Peek~2392c60630.html",
+   "d": "查看队头元素。"
+  },
+  {
+   "t": "DenseQueueKernels::Drain",
+   "n": "Drain",
+   "s": "DenseQueueKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/DenseQueueKernels_Drain~f8ef10ba47.html",
+   "d": "按 FIFO 顺序批量出队。"
+  },
+  {
    "t": "DequeGeometry",
    "n": "DequeGeometry",
    "s": "",
@@ -64363,6 +65283,66 @@
    "d": "元素序列不等比较。"
   },
   {
+   "t": "FlatSetKernels",
+   "n": "FlatSetKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Collections",
+   "h": "Collections/type/FlatSetKernels~45d283d772.html",
+   "d": "有序扁平集合二分操作内核内核。"
+  },
+  {
+   "t": "FlatSetKernels::FlatSetKernels",
+   "n": "FlatSetKernels",
+   "s": "FlatSetKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/FlatSetKernels_FlatSetKernels~9706952665.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "FlatSetKernels::Contains",
+   "n": "Contains",
+   "s": "FlatSetKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/FlatSetKernels_Contains~c7394df7a8.html",
+   "d": "二分查找有序数组。"
+  },
+  {
+   "t": "FlatSetKernels::Insert",
+   "n": "Insert",
+   "s": "FlatSetKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/FlatSetKernels_Insert~c051991f90.html",
+   "d": "向有序唯一数组插入元素。"
+  },
+  {
+   "t": "FlatSetKernels::Erase",
+   "n": "Erase",
+   "s": "FlatSetKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/FlatSetKernels_Erase~7e91cdab7b.html",
+   "d": "从有序数组删除元素。"
+  },
+  {
+   "t": "FlatSetKernels::IntersectCount",
+   "n": "IntersectCount",
+   "s": "FlatSetKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/FlatSetKernels_IntersectCount~3be91c5a34.html",
+   "d": "双指针统计两个有序集合交集大小。"
+  },
+  {
    "t": "FlattenIndex",
    "n": "FlattenIndex",
    "s": "",
@@ -66781,6 +67761,56 @@
    "m": "Collections",
    "h": "Collections/method/IndexBinaryHeap_Clear~48d6d297f2.html",
    "d": "清空堆与 id 映射；比较器保持不变，对象可继续使用。"
+  },
+  {
+   "t": "IndexPoolKernels",
+   "n": "IndexPoolKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Collections",
+   "h": "Collections/type/IndexPoolKernels~017244a372.html",
+   "d": "空闲索引池复用内核内核。"
+  },
+  {
+   "t": "IndexPoolKernels::IndexPoolKernels",
+   "n": "IndexPoolKernels",
+   "s": "IndexPoolKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/IndexPoolKernels_IndexPoolKernels~29ae76ae02.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "IndexPoolKernels::Acquire",
+   "n": "Acquire",
+   "s": "IndexPoolKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/IndexPoolKernels_Acquire~2702e62617.html",
+   "d": "优先复用回收槽位，否则分配新索引。"
+  },
+  {
+   "t": "IndexPoolKernels::Release",
+   "n": "Release",
+   "s": "IndexPoolKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/IndexPoolKernels_Release~14007d9338.html",
+   "d": "回收索引到空闲栈。"
+  },
+  {
+   "t": "IndexPoolKernels::LiveCount",
+   "n": "LiveCount",
+   "s": "IndexPoolKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/IndexPoolKernels_LiveCount~ad3002c600.html",
+   "d": "计算当前存活索引数。"
   },
   {
    "t": "InsertionSortLite",
@@ -71093,6 +72123,66 @@
    "d": "提供 `Swap` 相关的功能；具体语义见实现。"
   },
   {
+   "t": "PriorityRingKernels",
+   "n": "PriorityRingKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Collections",
+   "h": "Collections/type/PriorityRingKernels~2358ef218b.html",
+   "d": "定容双端优先堆内核内核。"
+  },
+  {
+   "t": "PriorityRingKernels::PriorityRingKernels",
+   "n": "PriorityRingKernels",
+   "s": "PriorityRingKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/PriorityRingKernels_PriorityRingKernels~ecd9e10161.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "PriorityRingKernels::PushMax",
+   "n": "PushMax",
+   "s": "PriorityRingKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/PriorityRingKernels_PushMax~79f8926b65.html",
+   "d": "向最大堆插入元素。"
+  },
+  {
+   "t": "PriorityRingKernels::PopMax",
+   "n": "PopMax",
+   "s": "PriorityRingKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/PriorityRingKernels_PopMax~f51ba3a384.html",
+   "d": "弹出最大元素。"
+  },
+  {
+   "t": "PriorityRingKernels::PushMin",
+   "n": "PushMin",
+   "s": "PriorityRingKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/PriorityRingKernels_PushMin~201e36045d.html",
+   "d": "向最小堆插入元素（值取反存储）。"
+  },
+  {
+   "t": "PriorityRingKernels::PopMin",
+   "n": "PopMin",
+   "s": "PriorityRingKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/PriorityRingKernels_PopMin~e3f1daa96f.html",
+   "d": "弹出最小元素。"
+  },
+  {
    "t": "Queue",
    "n": "Queue",
    "s": "",
@@ -73451,6 +74541,66 @@
    "m": "Collections",
    "h": "Collections/method/SlidingWindowMin_Compute~a68f083d64.html",
    "d": "用单调队列计算每个定长窗口的最小值。"
+  },
+  {
+   "t": "SmallMapKernels",
+   "n": "SmallMapKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Collections",
+   "h": "Collections/type/SmallMapKernels~38748c6576.html",
+   "d": "定容开放寻址整型映射内核内核。"
+  },
+  {
+   "t": "SmallMapKernels::SmallMapKernels",
+   "n": "SmallMapKernels",
+   "s": "SmallMapKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/SmallMapKernels_SmallMapKernels~c1e7a62666.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "SmallMapKernels::Mix",
+   "n": "Mix",
+   "s": "SmallMapKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/SmallMapKernels_Mix~32db1537f1.html",
+   "d": "整型键雪崩混合。"
+  },
+  {
+   "t": "SmallMapKernels::Put",
+   "n": "Put",
+   "s": "SmallMapKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/SmallMapKernels_Put~5cf0128116.html",
+   "d": "插入或更新键值对（空键用 used 标志判定）。"
+  },
+  {
+   "t": "SmallMapKernels::Get",
+   "n": "Get",
+   "s": "SmallMapKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/SmallMapKernels_Get~002e4540bb.html",
+   "d": "查找键对应值。"
+  },
+  {
+   "t": "SmallMapKernels::Erase",
+   "n": "Erase",
+   "s": "SmallMapKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Collections",
+   "h": "Collections/method/SmallMapKernels_Erase~7dc545671e.html",
+   "d": "删除键（开放寻址回填占位）。"
   },
   {
    "t": "SmallMapLinear",
@@ -106383,6 +107533,66 @@
    "d": "解码 Base45 文本。"
   },
   {
+   "t": "Base64StreamKernels",
+   "n": "Base64StreamKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Cryptography",
+   "h": "Cryptography/type/Base64StreamKernels~7655045c4f.html",
+   "d": "分块 Base64 流式编解码内核内核。"
+  },
+  {
+   "t": "Base64StreamKernels::Base64StreamKernels",
+   "n": "Base64StreamKernels",
+   "s": "Base64StreamKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/Base64StreamKernels_Base64StreamKernels~db6e666f41.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "Base64StreamKernels::EncodedSize",
+   "n": "EncodedSize",
+   "s": "Base64StreamKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/Base64StreamKernels_EncodedSize~0ba1a0a698.html",
+   "d": "计算编码后字符数（含填充）。"
+  },
+  {
+   "t": "Base64StreamKernels::Encode",
+   "n": "Encode",
+   "s": "Base64StreamKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/Base64StreamKernels_Encode~ac4252bdb9.html",
+   "d": "按 3 字节分组编码为标准 Base64。"
+  },
+  {
+   "t": "Base64StreamKernels::DecodeChar",
+   "n": "DecodeChar",
+   "s": "Base64StreamKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/Base64StreamKernels_DecodeChar~ba3d070ead.html",
+   "d": "将 Base64 字符映射到 0..63。"
+  },
+  {
+   "t": "Base64StreamKernels::Decode",
+   "n": "Decode",
+   "s": "Base64StreamKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/Base64StreamKernels_Decode~bf813239fb.html",
+   "d": "解码标准 Base64 文本。"
+  },
+  {
    "t": "Blake2b",
    "n": "Blake2b",
    "s": "",
@@ -108301,6 +109511,56 @@
    "m": "Cryptography",
    "h": "Cryptography/method/Tls13Schedule_EmptyEarlySecret~c4823dc4e7.html",
    "d": "全零的 early secret（没有 PSK 时）"
+  },
+  {
+   "t": "DigestMixKernels",
+   "n": "DigestMixKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Cryptography",
+   "h": "Cryptography/type/DigestMixKernels~6b7178d612.html",
+   "d": "32/64 位雪崩混合与摘要内核内核。"
+  },
+  {
+   "t": "DigestMixKernels::DigestMixKernels",
+   "n": "DigestMixKernels",
+   "s": "DigestMixKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/DigestMixKernels_DigestMixKernels~fb6dba3aec.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "DigestMixKernels::Mix32",
+   "n": "Mix32",
+   "s": "DigestMixKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/DigestMixKernels_Mix32~88cef92972.html",
+   "d": "32 位雪崩混合。"
+  },
+  {
+   "t": "DigestMixKernels::Mix64",
+   "n": "Mix64",
+   "s": "DigestMixKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/DigestMixKernels_Mix64~56e9c98e33.html",
+   "d": "64 位 SplitMix 风格混合。"
+  },
+  {
+   "t": "DigestMixKernels::Avalanche",
+   "n": "Avalanche",
+   "s": "DigestMixKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/DigestMixKernels_Avalanche~28bff81f20.html",
+   "d": "对字节流执行 32 位混合摘要。"
   },
   {
    "t": "Djb2Hash",
@@ -110743,6 +112003,46 @@
    "d": "按 §10.1.2.5 生成 outputLen 字节伪随机输出。"
   },
   {
+   "t": "HmacXorPad",
+   "n": "HmacXorPad",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Cryptography",
+   "h": "Cryptography/type/HmacXorPad~3061ebab95.html",
+   "d": "HMAC 密钥填充与掩码工具内核。"
+  },
+  {
+   "t": "HmacXorPad::HmacXorPad",
+   "n": "HmacXorPad",
+   "s": "HmacXorPad",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/HmacXorPad_HmacXorPad~4d5e127f94.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "HmacXorPad::MakePads",
+   "n": "MakePads",
+   "s": "HmacXorPad",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/HmacXorPad_MakePads~6e12d7a360.html",
+   "d": "按块大小 64 生成 ipad/opad 密钥块。"
+  },
+  {
+   "t": "HmacXorPad::XorWithMask",
+   "n": "XorWithMask",
+   "s": "HmacXorPad",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/HmacXorPad_XorWithMask~d634e9112d.html",
+   "d": "原地按循环掩码异或数据块。"
+  },
+  {
    "t": "HashAlgorithmName",
    "n": "HashAlgorithmName",
    "s": "",
@@ -111291,6 +112591,56 @@
    "m": "Cryptography",
    "h": "Cryptography/method/ModularArithmetic_Inverse~c81b97c404.html",
    "d": "求模逆元（扩展欧几里得，模数需小于 2^63）。"
+  },
+  {
+   "t": "MurmurFinalizerLite",
+   "n": "MurmurFinalizerLite",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Cryptography",
+   "h": "Cryptography/type/MurmurFinalizerLite~b2f41aced7.html",
+   "d": "MurmurHash3 终结混合工具内核。"
+  },
+  {
+   "t": "MurmurFinalizerLite::MurmurFinalizerLite",
+   "n": "MurmurFinalizerLite",
+   "s": "MurmurFinalizerLite",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/MurmurFinalizerLite_MurmurFinalizerLite~d3577fef1b.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "MurmurFinalizerLite::Fmix32",
+   "n": "Fmix32",
+   "s": "MurmurFinalizerLite",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/MurmurFinalizerLite_Fmix32~555eafe426.html",
+   "d": "32 位 Murmur3 终结混合。"
+  },
+  {
+   "t": "MurmurFinalizerLite::Fmix64",
+   "n": "Fmix64",
+   "s": "MurmurFinalizerLite",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/MurmurFinalizerLite_Fmix64~d0228029ac.html",
+   "d": "64 位 Murmur3 终结混合。"
+  },
+  {
+   "t": "MurmurFinalizerLite::HashBytes",
+   "n": "HashBytes",
+   "s": "MurmurFinalizerLite",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/MurmurFinalizerLite_HashBytes~2564caf27b.html",
+   "d": "按 4 字节块计算 Murmur3 风格 32 位摘要。"
   },
   {
    "t": "OtpHashMode",
@@ -114113,6 +115463,46 @@
    "d": "终结并返回 64 位哈希值；不改变对象状态，可重复调用。"
   },
   {
+   "t": "SipRoundLite",
+   "n": "SipRoundLite",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Cryptography",
+   "h": "Cryptography/type/SipRoundLite~165a625def.html",
+   "d": "SipHash 单轮变换工具内核。"
+  },
+  {
+   "t": "SipRoundLite::SipRoundLite",
+   "n": "SipRoundLite",
+   "s": "SipRoundLite",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/SipRoundLite_SipRoundLite~1a332edba3.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "SipRoundLite::SipRound",
+   "n": "SipRound",
+   "s": "SipRoundLite",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/SipRoundLite_SipRound~4254a21a0e.html",
+   "d": "执行一轮 SipHash 状态变换。"
+  },
+  {
+   "t": "SipRoundLite::DigestBlock",
+   "n": "DigestBlock",
+   "s": "SipRoundLite",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/SipRoundLite_DigestBlock~ff29c40e3a.html",
+   "d": "对单个 64 位消息字执行 2+4+2 轮 SipHash。"
+  },
+  {
    "t": "Sm3",
    "n": "Sm3",
    "s": "",
@@ -115453,6 +116843,56 @@
    "d": "按小端序把字节流折叠为 32 位异或校验值，尾部补零。"
   },
   {
+   "t": "XorFoldKernels",
+   "n": "XorFoldKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Cryptography",
+   "h": "Cryptography/type/XorFoldKernels~7b8a926219.html",
+   "d": "异或折叠与流式异或内核内核。"
+  },
+  {
+   "t": "XorFoldKernels::XorFoldKernels",
+   "n": "XorFoldKernels",
+   "s": "XorFoldKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/XorFoldKernels_XorFoldKernels~ee3fd89853.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "XorFoldKernels::Fold32",
+   "n": "Fold32",
+   "s": "XorFoldKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/XorFoldKernels_Fold32~6b6b80ae6b.html",
+   "d": "按 4 字节异或折叠成 32 位值。"
+  },
+  {
+   "t": "XorFoldKernels::XorBuffer",
+   "n": "XorBuffer",
+   "s": "XorFoldKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/XorFoldKernels_XorBuffer~2b0154d637.html",
+   "d": "原地按循环密钥异或缓冲区。"
+  },
+  {
+   "t": "XorFoldKernels::RollingXor",
+   "n": "RollingXor",
+   "s": "XorFoldKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Cryptography",
+   "h": "Cryptography/method/XorFoldKernels_RollingXor~fbc6178bdb.html",
+   "d": "逐字节滚动异或。"
+  },
+  {
    "t": "XorMaskApply",
    "n": "XorMaskApply",
    "s": "",
@@ -115933,6 +117373,106 @@
    "d": "清零桶计数数组。"
   },
   {
+   "t": "BucketStatsKernels",
+   "n": "BucketStatsKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Data",
+   "h": "Data/type/BucketStatsKernels~aaa9487c31.html",
+   "d": "等宽分箱直方图与桶统计内核内核。"
+  },
+  {
+   "t": "BucketStatsKernels::BucketStatsKernels",
+   "n": "BucketStatsKernels",
+   "s": "BucketStatsKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/BucketStatsKernels_BucketStatsKernels~a28dfb478e.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "BucketStatsKernels::Histogram",
+   "n": "Histogram",
+   "s": "BucketStatsKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/BucketStatsKernels_Histogram~6575fde750.html",
+   "d": "按 [low,high) 等宽分箱统计。"
+  },
+  {
+   "t": "BucketStatsKernels::TopBucket",
+   "n": "TopBucket",
+   "s": "BucketStatsKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/BucketStatsKernels_TopBucket~b6181054da.html",
+   "d": "返回计数最大的桶下标（并列取靠前）。"
+  },
+  {
+   "t": "BucketStatsKernels::BucketMean",
+   "n": "BucketMean",
+   "s": "BucketStatsKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/BucketStatsKernels_BucketMean~63ad970ece.html",
+   "d": "计算指定桶计数占全部样本的比例。"
+  },
+  {
+   "t": "ChiSquareStats",
+   "n": "ChiSquareStats",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Data",
+   "h": "Data/type/ChiSquareStats~fb17a067cf.html",
+   "d": "卡方拟合优度统计量工具内核。"
+  },
+  {
+   "t": "ChiSquareStats::ChiSquareStats",
+   "n": "ChiSquareStats",
+   "s": "ChiSquareStats",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/ChiSquareStats_ChiSquareStats~2cdc921986.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "ChiSquareStats::Statistic",
+   "n": "Statistic",
+   "s": "ChiSquareStats",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/ChiSquareStats_Statistic~dd58f2cefb.html",
+   "d": "计算 Σ(O-E)²/E。"
+  },
+  {
+   "t": "ChiSquareStats::UniformExpected",
+   "n": "UniformExpected",
+   "s": "ChiSquareStats",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/ChiSquareStats_UniformExpected~a71da7fe7b.html",
+   "d": "计算均匀分布下的期望频数（总和为 0 时返回 0）。"
+  },
+  {
+   "t": "ChiSquareStats::DegreesOfFreedom",
+   "n": "DegreesOfFreedom",
+   "s": "ChiSquareStats",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/ChiSquareStats_DegreesOfFreedom~cd9a50d76b.html",
+   "d": "计算卡方自由度（count-1）。"
+  },
+  {
    "t": "ColumnFilter",
    "n": "ColumnFilter",
    "s": "",
@@ -116021,6 +117561,56 @@
    "m": "Data",
    "h": "Data/method/ColumnMinMax_Compute~d0d346d819.html",
    "d": "计算行主序矩阵每一列的最小值与最大值。"
+  },
+  {
+   "t": "ColumnScanKernels",
+   "n": "ColumnScanKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Data",
+   "h": "Data/type/ColumnScanKernels~0597943a61.html",
+   "d": "行优先表格列扫描统计内核内核。"
+  },
+  {
+   "t": "ColumnScanKernels::ColumnScanKernels",
+   "n": "ColumnScanKernels",
+   "s": "ColumnScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/ColumnScanKernels_ColumnScanKernels~d75ccc3221.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "ColumnScanKernels::SumColumn",
+   "n": "SumColumn",
+   "s": "ColumnScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/ColumnScanKernels_SumColumn~9f4b32146f.html",
+   "d": "对指定列求和。"
+  },
+  {
+   "t": "ColumnScanKernels::MinMaxColumn",
+   "n": "MinMaxColumn",
+   "s": "ColumnScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/ColumnScanKernels_MinMaxColumn~db2308ec9d.html",
+   "d": "求指定列最小与最大值。"
+  },
+  {
+   "t": "ColumnScanKernels::CountEqual",
+   "n": "CountEqual",
+   "s": "ColumnScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/ColumnScanKernels_CountEqual~26e2baab13.html",
+   "d": "统计指定列等于目标值的行数。"
   },
   {
    "t": "ColumnStatsSummary",
@@ -116241,6 +117831,56 @@
    "m": "Data",
    "h": "Data/method/ContentDefinedChunker_Chunk~b856a8e52e.html",
    "d": "把数据切分为内容定义块。"
+  },
+  {
+   "t": "CrossTabCount",
+   "n": "CrossTabCount",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Data",
+   "h": "Data/type/CrossTabCount~af3398a12d.html",
+   "d": "双类别交叉频数统计工具内核。"
+  },
+  {
+   "t": "CrossTabCount::CrossTabCount",
+   "n": "CrossTabCount",
+   "s": "CrossTabCount",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/CrossTabCount_CrossTabCount~b3819fe73f.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "CrossTabCount::Count",
+   "n": "Count",
+   "s": "CrossTabCount",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/CrossTabCount_Count~04eba29ce1.html",
+   "d": "统计 (a,b) 组合在二维表中的频数。"
+  },
+  {
+   "t": "CrossTabCount::RowTotal",
+   "n": "RowTotal",
+   "s": "CrossTabCount",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/CrossTabCount_RowTotal~82a69f522f.html",
+   "d": "求交叉表某行合计。"
+  },
+  {
+   "t": "CrossTabCount::ColumnTotal",
+   "n": "ColumnTotal",
+   "s": "CrossTabCount",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/CrossTabCount_ColumnTotal~8fdca2bd04.html",
+   "d": "求交叉表某列合计。"
   },
   {
    "t": "BoolParseFast",
@@ -121263,6 +122903,56 @@
    "d": "把数组线性映射到 [low, high] 区间。"
   },
   {
+   "t": "MatrixTransposeKernels",
+   "n": "MatrixTransposeKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Data",
+   "h": "Data/type/MatrixTransposeKernels~8deea79d41.html",
+   "d": "矩阵转置与对称性检查内核内核。"
+  },
+  {
+   "t": "MatrixTransposeKernels::MatrixTransposeKernels",
+   "n": "MatrixTransposeKernels",
+   "s": "MatrixTransposeKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/MatrixTransposeKernels_MatrixTransposeKernels~e1c585bb88.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "MatrixTransposeKernels::Transpose",
+   "n": "Transpose",
+   "s": "MatrixTransposeKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/MatrixTransposeKernels_Transpose~f7eb677b8f.html",
+   "d": "将行优先矩阵转置写入目标矩阵。"
+  },
+  {
+   "t": "MatrixTransposeKernels::IsSymmetricSquare",
+   "n": "IsSymmetricSquare",
+   "s": "MatrixTransposeKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/MatrixTransposeKernels_IsSymmetricSquare~3befed2741.html",
+   "d": "判断方阵是否对称。"
+  },
+  {
+   "t": "MatrixTransposeKernels::DiagonalSum",
+   "n": "DiagonalSum",
+   "s": "MatrixTransposeKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/MatrixTransposeKernels_DiagonalSum~a5affbb129.html",
+   "d": "求方阵主对角线之和。"
+  },
+  {
    "t": "MostFrequent",
    "n": "MostFrequent",
    "s": "",
@@ -121291,6 +122981,56 @@
    "m": "Data",
    "h": "Data/method/MostFrequent_Find~2aecff1828.html",
    "d": "通过排序归并计数求数组中出现次数最多的元素。"
+  },
+  {
+   "t": "MovingStats",
+   "n": "MovingStats",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Data",
+   "h": "Data/type/MovingStats~6850b5bbfd.html",
+   "d": "滑动窗口均值与极值工具内核。"
+  },
+  {
+   "t": "MovingStats::MovingStats",
+   "n": "MovingStats",
+   "s": "MovingStats",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/MovingStats_MovingStats~3c2afb581d.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "MovingStats::Push",
+   "n": "Push",
+   "s": "MovingStats",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/MovingStats_Push~424028c028.html",
+   "d": "写入样本并维护窗口总和。"
+  },
+  {
+   "t": "MovingStats::Mean",
+   "n": "Mean",
+   "s": "MovingStats",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/MovingStats_Mean~f99194d461.html",
+   "d": "由窗口总和与数量计算均值。"
+  },
+  {
+   "t": "MovingStats::MinMax",
+   "n": "MinMax",
+   "s": "MovingStats",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/MovingStats_MinMax~01c569850b.html",
+   "d": "求窗口内最小与最大值。"
   },
   {
    "t": "OneHotEncoder",
@@ -122213,6 +123953,56 @@
    "d": "对数组做确定性 Fisher-Yates 洗牌。"
   },
   {
+   "t": "RowCodecsKernels",
+   "n": "RowCodecsKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Data",
+   "h": "Data/type/RowCodecsKernels~556b051f76.html",
+   "d": "行位图打包与解包内核内核。"
+  },
+  {
+   "t": "RowCodecsKernels::RowCodecsKernels",
+   "n": "RowCodecsKernels",
+   "s": "RowCodecsKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/RowCodecsKernels_RowCodecsKernels~3aa3df8ad3.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "RowCodecsKernels::PackBits",
+   "n": "PackBits",
+   "s": "RowCodecsKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/RowCodecsKernels_PackBits~565b430627.html",
+   "d": "把 0/1 字节行打包为 64 位字。"
+  },
+  {
+   "t": "RowCodecsKernels::UnpackBits",
+   "n": "UnpackBits",
+   "s": "RowCodecsKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/RowCodecsKernels_UnpackBits~18ccd98bcd.html",
+   "d": "把位图还原为 0/1 字节行。"
+  },
+  {
+   "t": "RowCodecsKernels::CountPacked",
+   "n": "CountPacked",
+   "s": "RowCodecsKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/RowCodecsKernels_CountPacked~587d886137.html",
+   "d": "统计打包位图中置位数量。"
+  },
+  {
    "t": "RowMaskApply",
    "n": "RowMaskApply",
    "s": "",
@@ -122341,6 +124131,56 @@
    "m": "Data",
    "h": "Data/method/RowWindow_Window~af8ece1b4a.html",
    "d": "计算指定页的起始行与行数。"
+  },
+  {
+   "t": "SparseVectorOps",
+   "n": "SparseVectorOps",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Data",
+   "h": "Data/type/SparseVectorOps~cfa4297dc1.html",
+   "d": "稀疏向量点积与合并工具内核。"
+  },
+  {
+   "t": "SparseVectorOps::SparseVectorOps",
+   "n": "SparseVectorOps",
+   "s": "SparseVectorOps",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/SparseVectorOps_SparseVectorOps~b53e5e82e7.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "SparseVectorOps::DotProduct",
+   "n": "DotProduct",
+   "s": "SparseVectorOps",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/SparseVectorOps_DotProduct~75a88b6668.html",
+   "d": "计算两个按下标升序存储的稀疏向量点积。"
+  },
+  {
+   "t": "SparseVectorOps::Merge",
+   "n": "Merge",
+   "s": "SparseVectorOps",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/SparseVectorOps_Merge~9966a3f140.html",
+   "d": "合并两个稀疏向量同下标值相加。"
+  },
+  {
+   "t": "SparseVectorOps::SquaredNorm",
+   "n": "SquaredNorm",
+   "s": "SparseVectorOps",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/SparseVectorOps_SquaredNorm~61e26ca033.html",
+   "d": "计算非零值平方和。"
   },
   {
    "t": "SqlStatementKind",
@@ -124261,6 +126101,46 @@
    "m": "Data",
    "h": "Data/method/VectorOpsKernels_Fill~26e81480e5.html",
    "d": "把向量填充为指定值。"
+  },
+  {
+   "t": "ZScoreNorm",
+   "n": "ZScoreNorm",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Data",
+   "h": "Data/type/ZScoreNorm~fc3812b00b.html",
+   "d": "均值标准差标准化工具内核。"
+  },
+  {
+   "t": "ZScoreNorm::ZScoreNorm",
+   "n": "ZScoreNorm",
+   "s": "ZScoreNorm",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/ZScoreNorm_ZScoreNorm~d1bde06d4b.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "ZScoreNorm::MeanStd",
+   "n": "MeanStd",
+   "s": "ZScoreNorm",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/ZScoreNorm_MeanStd~6898cf4234.html",
+   "d": "计算总体均值与标准差。"
+  },
+  {
+   "t": "ZScoreNorm::Normalize",
+   "n": "Normalize",
+   "s": "ZScoreNorm",
+   "k": "method",
+   "kl": "方法",
+   "m": "Data",
+   "h": "Data/method/ZScoreNorm_Normalize~d9705dbaeb.html",
+   "d": "按总体标准差标准化到零均值单位方差。"
   },
   {
    "t": "DbType",
@@ -131763,6 +133643,56 @@
    "d": "统计严格大于阈值的样本个数。"
   },
   {
+   "t": "LatencyHistogram",
+   "n": "LatencyHistogram",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Diagnostics",
+   "h": "Diagnostics/type/LatencyHistogram~f72e82ace1.html",
+   "d": "延迟分桶与分位数估算工具内核。"
+  },
+  {
+   "t": "LatencyHistogram::LatencyHistogram",
+   "n": "LatencyHistogram",
+   "s": "LatencyHistogram",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/LatencyHistogram_LatencyHistogram~e8db73dd21.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "LatencyHistogram::BucketOf",
+   "n": "BucketOf",
+   "s": "LatencyHistogram",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/LatencyHistogram_BucketOf~294fe69356.html",
+   "d": "把微秒延迟映射到对数分桶编号。"
+  },
+  {
+   "t": "LatencyHistogram::Record",
+   "n": "Record",
+   "s": "LatencyHistogram",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/LatencyHistogram_Record~64da45656a.html",
+   "d": "记录一次延迟样本到对应分桶。"
+  },
+  {
+   "t": "LatencyHistogram::PercentileBucket",
+   "n": "PercentileBucket",
+   "s": "LatencyHistogram",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/LatencyHistogram_PercentileBucket~8299b85259.html",
+   "d": "按累计分布求指定百分位所在桶。"
+  },
+  {
    "t": "LogFormatKernels",
    "n": "LogFormatKernels",
    "s": "",
@@ -132051,6 +133981,56 @@
    "m": "Diagnostics",
    "h": "Diagnostics/method/LogSeverity_FromInt~ca8fae000b.html",
    "d": "由整数构造级别。"
+  },
+  {
+   "t": "LogTemplateHash",
+   "n": "LogTemplateHash",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Diagnostics",
+   "h": "Diagnostics/type/LogTemplateHash~d6e66033c2.html",
+   "d": "日志模板归一化与哈希工具内核。"
+  },
+  {
+   "t": "LogTemplateHash::LogTemplateHash",
+   "n": "LogTemplateHash",
+   "s": "LogTemplateHash",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/LogTemplateHash_LogTemplateHash~6c491e312c.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "LogTemplateHash::Normalize",
+   "n": "Normalize",
+   "s": "LogTemplateHash",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/LogTemplateHash_Normalize~2d9288143a.html",
+   "d": "把连续数字与十六进制串替换为占位标记以生成日志模板。"
+  },
+  {
+   "t": "LogTemplateHash::Hash",
+   "n": "Hash",
+   "s": "LogTemplateHash",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/LogTemplateHash_Hash~570006a526.html",
+   "d": "计算模板字符串 FNV-1a 哈希。"
+  },
+  {
+   "t": "LogTemplateHash::SameTemplate",
+   "n": "SameTemplate",
+   "s": "LogTemplateHash",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/LogTemplateHash_SameTemplate~a3565e93e2.html",
+   "d": "判断两条日志是否属于同一模板。"
   },
   {
    "t": "MetricDelta",
@@ -134413,6 +136393,56 @@
    "d": "按计数与耗时毫秒换算每秒速率（整数除法）。"
   },
   {
+   "t": "RollingMetricKernels",
+   "n": "RollingMetricKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Diagnostics",
+   "h": "Diagnostics/type/RollingMetricKernels~f5a48169a4.html",
+   "d": "滑动窗口指标环形缓冲内核内核。"
+  },
+  {
+   "t": "RollingMetricKernels::RollingMetricKernels",
+   "n": "RollingMetricKernels",
+   "s": "RollingMetricKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/RollingMetricKernels_RollingMetricKernels~74281098fc.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "RollingMetricKernels::Push",
+   "n": "Push",
+   "s": "RollingMetricKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/RollingMetricKernels_Push~427786734a.html",
+   "d": "向滑动窗口写入样本。"
+  },
+  {
+   "t": "RollingMetricKernels::Mean",
+   "n": "Mean",
+   "s": "RollingMetricKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/RollingMetricKernels_Mean~f92e1c9934.html",
+   "d": "计算窗口样本均值。"
+  },
+  {
+   "t": "RollingMetricKernels::MinMax",
+   "n": "MinMax",
+   "s": "RollingMetricKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/RollingMetricKernels_MinMax~bbc59e5af3.html",
+   "d": "求窗口最小与最大值。"
+  },
+  {
    "t": "SampleDownFast",
    "n": "SampleDownFast",
    "s": "",
@@ -135231,6 +137261,56 @@
    "m": "Diagnostics",
    "h": "Diagnostics/method/TagFilter_Allows~586c5fce61.html",
    "d": "判断标签列表是否通过过滤。"
+  },
+  {
+   "t": "TallyKernels",
+   "n": "TallyKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Diagnostics",
+   "h": "Diagnostics/type/TallyKernels~9dee4414be.html",
+   "d": "定容键计数与 Top-K 统计内核内核。"
+  },
+  {
+   "t": "TallyKernels::TallyKernels",
+   "n": "TallyKernels",
+   "s": "TallyKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/TallyKernels_TallyKernels~708f27dac4.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "TallyKernels::Record",
+   "n": "Record",
+   "s": "TallyKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/TallyKernels_Record~4f4f091b10.html",
+   "d": "对指定桶计数加一。"
+  },
+  {
+   "t": "TallyKernels::Total",
+   "n": "Total",
+   "s": "TallyKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/TallyKernels_Total~df176270cc.html",
+   "d": "求所有桶计数之和。"
+  },
+  {
+   "t": "TallyKernels::TopKey",
+   "n": "TopKey",
+   "s": "TallyKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Diagnostics",
+   "h": "Diagnostics/method/TallyKernels_TopKey~a6a277c25e.html",
+   "d": "返回计数最大的桶下标（并列取靠前）。"
   },
   {
    "t": "TraceEventType",
@@ -160283,6 +162363,56 @@
    "d": "是否含动画控制块。"
   },
   {
+   "t": "AppleDoubleHeader",
+   "n": "AppleDoubleHeader",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Formats",
+   "h": "Formats/type/AppleDoubleHeader~3dad443712.html",
+   "d": "AppleDouble 资源分叉头解析内核。"
+  },
+  {
+   "t": "AppleDoubleHeader::AppleDoubleHeader",
+   "n": "AppleDoubleHeader",
+   "s": "AppleDoubleHeader",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/AppleDoubleHeader_AppleDoubleHeader~cbd409e186.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "AppleDoubleHeader::Magic",
+   "n": "Magic",
+   "s": "AppleDoubleHeader",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/AppleDoubleHeader_Magic~926086a8da.html",
+   "d": "返回 AppleDouble 魔数。"
+  },
+  {
+   "t": "AppleDoubleHeader::IsValid",
+   "n": "IsValid",
+   "s": "AppleDoubleHeader",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/AppleDoubleHeader_IsValid~9bfd52c606.html",
+   "d": "判断是否为 AppleDouble 头。"
+  },
+  {
+   "t": "AppleDoubleHeader::EntryAt",
+   "n": "EntryAt",
+   "s": "AppleDoubleHeader",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/AppleDoubleHeader_EntryAt~89a0b37a0d.html",
+   "d": "读取指定目录项。"
+  },
+  {
    "t": "ArMember",
    "n": "ArMember",
    "s": "",
@@ -165041,6 +167171,56 @@
    "m": "Formats",
    "h": "Formats/method/BmpImage_Write~5e4df423f4.html",
    "d": "写出 BMP 字节序列；非法图像返回空串。"
+  },
+  {
+   "t": "BplistHeader",
+   "n": "BplistHeader",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Formats",
+   "h": "Formats/type/BplistHeader~c7aec260e4.html",
+   "d": "Apple 二进制 plist 头解析内核。"
+  },
+  {
+   "t": "BplistHeader::BplistHeader",
+   "n": "BplistHeader",
+   "s": "BplistHeader",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/BplistHeader_BplistHeader~b4b7a07af0.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "BplistHeader::IsValid",
+   "n": "IsValid",
+   "s": "BplistHeader",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/BplistHeader_IsValid~b79be466b1.html",
+   "d": "检查 bplist00 魔数。"
+  },
+  {
+   "t": "BplistHeader::ParseTrailer",
+   "n": "ParseTrailer",
+   "s": "BplistHeader",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/BplistHeader_ParseTrailer~2977e5c121.html",
+   "d": "解析末尾 32 字节 trailer 字段。"
+  },
+  {
+   "t": "BplistHeader::ReadBeInt",
+   "n": "ReadBeInt",
+   "s": "BplistHeader",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/BplistHeader_ReadBeInt~45245b7ea0.html",
+   "d": "读取大端无符号整数（1..8 字节）。"
   },
   {
    "t": "BrotliStreamHeader",
@@ -170703,6 +172883,56 @@
    "d": "判断是否声明了 mipmap 链。"
   },
   {
+   "t": "DebControlParse",
+   "n": "DebControlParse",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Formats",
+   "h": "Formats/type/DebControlParse~292b696ce6.html",
+   "d": "Debian control 段落字段解析内核。"
+  },
+  {
+   "t": "DebControlParse::DebControlParse",
+   "n": "DebControlParse",
+   "s": "DebControlParse",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/DebControlParse_DebControlParse~674f4d8d4d.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "DebControlParse::IsFieldLine",
+   "n": "IsFieldLine",
+   "s": "DebControlParse",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/DebControlParse_IsFieldLine~e91d9fcbef.html",
+   "d": "解析单行 Key: Value 字段。"
+  },
+  {
+   "t": "DebControlParse::IsContinuation",
+   "n": "IsContinuation",
+   "s": "DebControlParse",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/DebControlParse_IsContinuation~cc9bdbfe14.html",
+   "d": "判断是否为续行（以空格或制表符开头）。"
+  },
+  {
+   "t": "DebControlParse::ParseStanza",
+   "n": "ParseStanza",
+   "s": "DebControlParse",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/DebControlParse_ParseStanza~47715ca685.html",
+   "d": "解析首个 control 段落的字段（忽略续行与空行）。"
+  },
+  {
    "t": "DesktopEntryField",
    "n": "DesktopEntryField",
    "s": "",
@@ -175871,6 +178101,56 @@
    "m": "Formats",
    "h": "Formats/method/FatBootSectorCodec_ClusterSize~b59548bb95.html",
    "d": "簇大小（字节）。"
+  },
+  {
+   "t": "FatMachOHeader",
+   "n": "FatMachOHeader",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Formats",
+   "h": "Formats/type/FatMachOHeader~8849125cc6.html",
+   "d": "Mach-O Universal 胖二进制头解析内核。"
+  },
+  {
+   "t": "FatMachOHeader::FatMachOHeader",
+   "n": "FatMachOHeader",
+   "s": "FatMachOHeader",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/FatMachOHeader_FatMachOHeader~50df5cfa33.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "FatMachOHeader::Magic",
+   "n": "Magic",
+   "s": "FatMachOHeader",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/FatMachOHeader_Magic~8c40ea8f7a.html",
+   "d": "返回 FAT 魔数。"
+  },
+  {
+   "t": "FatMachOHeader::IsValid",
+   "n": "IsValid",
+   "s": "FatMachOHeader",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/FatMachOHeader_IsValid~a21726afa4.html",
+   "d": "检查 FAT 魔数与架构表长度。"
+  },
+  {
+   "t": "FatMachOHeader::ArchAt",
+   "n": "ArchAt",
+   "s": "FatMachOHeader",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/FatMachOHeader_ArchAt~99fb1a258e.html",
+   "d": "读取指定架构条目。"
   },
   {
    "t": "FenFields",
@@ -190823,6 +193103,56 @@
    "d": "计算 18 位本体对应的两位校验数字。"
   },
   {
+   "t": "LhaHeader",
+   "n": "LhaHeader",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Formats",
+   "h": "Formats/type/LhaHeader~0ef37fb2f1.html",
+   "d": "LHA/LZH 归档头基础解析内核。"
+  },
+  {
+   "t": "LhaHeader::LhaHeader",
+   "n": "LhaHeader",
+   "s": "LhaHeader",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/LhaHeader_LhaHeader~58f82b3391.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "LhaHeader::HeaderSize",
+   "n": "HeaderSize",
+   "s": "LhaHeader",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/LhaHeader_HeaderSize~261b0dfe6e.html",
+   "d": "读取 LHA 头长度字段。"
+  },
+  {
+   "t": "LhaHeader::IsValid",
+   "n": "IsValid",
+   "s": "LhaHeader",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/LhaHeader_IsValid~fe4449a8d4.html",
+   "d": "校验 LHA 头基本结构。"
+  },
+  {
+   "t": "LhaHeader::ParseLevel0",
+   "n": "ParseLevel0",
+   "s": "LhaHeader",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/LhaHeader_ParseLevel0~9ebb305387.html",
+   "d": "解析 level 0 头文件字段。"
+  },
+  {
    "t": "LinkHeaderInfo",
    "n": "LinkHeaderInfo",
    "s": "",
@@ -192561,6 +194891,116 @@
    "m": "Formats",
    "h": "Formats/method/MachOHeaderParser_IsExecutable~ece70ece17.html",
    "d": "判断是否为可执行文件。"
+  },
+  {
+   "t": "MachoLoadCommand",
+   "n": "MachoLoadCommand",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Formats",
+   "h": "Formats/type/MachoLoadCommand~378619036d.html",
+   "d": "Mach-O 加载命令基础解析内核。"
+  },
+  {
+   "t": "MachoLoadCommand::MachoLoadCommand",
+   "n": "MachoLoadCommand",
+   "s": "MachoLoadCommand",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/MachoLoadCommand_MachoLoadCommand~e727c70747.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "MachoLoadCommand::ReadLe32",
+   "n": "ReadLe32",
+   "s": "MachoLoadCommand",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/MachoLoadCommand_ReadLe32~5891c7bc8f.html",
+   "d": "读取小端 32 位值。"
+  },
+  {
+   "t": "MachoLoadCommand::Parse",
+   "n": "Parse",
+   "s": "MachoLoadCommand",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/MachoLoadCommand_Parse~cd48d3f98f.html",
+   "d": "读取加载命令头部。"
+  },
+  {
+   "t": "MachoLoadCommand::DylibNameOffset",
+   "n": "DylibNameOffset",
+   "s": "MachoLoadCommand",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/MachoLoadCommand_DylibNameOffset~1d8aae7064.html",
+   "d": "读取 LC_LOAD_DYLIB 名称偏移。"
+  },
+  {
+   "t": "MagicScanKernels",
+   "n": "MagicScanKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Formats",
+   "h": "Formats/type/MagicScanKernels~9f12d770f5.html",
+   "d": "文件魔数快速识别内核内核。"
+  },
+  {
+   "t": "MagicScanKernels::MagicScanKernels",
+   "n": "MagicScanKernels",
+   "s": "MagicScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/MagicScanKernels_MagicScanKernels~a17c8b961f.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "MagicScanKernels::MatchAt",
+   "n": "MatchAt",
+   "s": "MagicScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/MagicScanKernels_MatchAt~86ca9041b1.html",
+   "d": "在指定偏移匹配魔数字节序列。"
+  },
+  {
+   "t": "MagicScanKernels::ReadLe16",
+   "n": "ReadLe16",
+   "s": "MagicScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/MagicScanKernels_ReadLe16~4f65a19b11.html",
+   "d": "安全读取小端 16 位整数。"
+  },
+  {
+   "t": "MagicScanKernels::ReadBe32",
+   "n": "ReadBe32",
+   "s": "MagicScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/MagicScanKernels_ReadBe32~819d618b28.html",
+   "d": "安全读取大端 32 位整数。"
+  },
+  {
+   "t": "MagicScanKernels::Identify",
+   "n": "Identify",
+   "s": "MagicScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/MagicScanKernels_Identify~06526f423d.html",
+   "d": "识别常见容器魔数（1=PNG、2=ZIP、3=GIF、4=PDF、5=WASM、0=未知）。"
   },
   {
    "t": "MagnetLink",
@@ -198341,6 +200781,56 @@
    "m": "Formats",
    "h": "Formats/method/NcxToc_CountOccurrences~c1140483a3.html",
    "d": "统计子串出现次数。"
+  },
+  {
+   "t": "NesRomHeader",
+   "n": "NesRomHeader",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Formats",
+   "h": "Formats/type/NesRomHeader~3f9704cbc3.html",
+   "d": "iNES 卡带头解析内核。"
+  },
+  {
+   "t": "NesRomHeader::NesRomHeader",
+   "n": "NesRomHeader",
+   "s": "NesRomHeader",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/NesRomHeader_NesRomHeader~ddd7909a00.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "NesRomHeader::IsValid",
+   "n": "IsValid",
+   "s": "NesRomHeader",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/NesRomHeader_IsValid~be2db87c3a.html",
+   "d": "校验 NES 魔数与长度。"
+  },
+  {
+   "t": "NesRomHeader::Parse",
+   "n": "Parse",
+   "s": "NesRomHeader",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/NesRomHeader_Parse~b24334a518.html",
+   "d": "解析 PRG/CHR 银行数与 mapper 编号。"
+  },
+  {
+   "t": "NesRomHeader::TotalRomBytes",
+   "n": "TotalRomBytes",
+   "s": "NesRomHeader",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/NesRomHeader_TotalRomBytes~11b9a89d64.html",
+   "d": "计算 PRG 与 CHR ROM 总字节数。"
   },
   {
    "t": "NetcdfHeaderInfo",
@@ -205541,6 +208031,56 @@
    "m": "Formats",
    "h": "Formats/method/PeHeader_Write~2994bdc491.html",
    "d": "写出 PE 文件；非法文档返回空串。"
+  },
+  {
+   "t": "PeResourceDirectory",
+   "n": "PeResourceDirectory",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Formats",
+   "h": "Formats/type/PeResourceDirectory~57a22c6424.html",
+   "d": "PE 资源目录表解析内核。"
+  },
+  {
+   "t": "PeResourceDirectory::PeResourceDirectory",
+   "n": "PeResourceDirectory",
+   "s": "PeResourceDirectory",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/PeResourceDirectory_PeResourceDirectory~43092fc374.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "PeResourceDirectory::ReadLe32",
+   "n": "ReadLe32",
+   "s": "PeResourceDirectory",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/PeResourceDirectory_ReadLe32~00ee316392.html",
+   "d": "读取小端 32 位字段。"
+  },
+  {
+   "t": "PeResourceDirectory::Counts",
+   "n": "Counts",
+   "s": "PeResourceDirectory",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/PeResourceDirectory_Counts~ca89ded5c9.html",
+   "d": "读取命名与 ID 条目数。"
+  },
+  {
+   "t": "PeResourceDirectory::EntryAt",
+   "n": "EntryAt",
+   "s": "PeResourceDirectory",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/PeResourceDirectory_EntryAt~5d6957000b.html",
+   "d": "读取指定资源目录条目。"
   },
   {
    "t": "PemLabelParseInfo",
@@ -223113,6 +225653,56 @@
    "d": "写出二进制 UBJSON 文档；结构非法时返回空串。"
   },
   {
+   "t": "UdfVolumeDescriptor",
+   "n": "UdfVolumeDescriptor",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Formats",
+   "h": "Formats/type/UdfVolumeDescriptor~bbfd42fb05.html",
+   "d": "UDF 卷描述符标签解析内核。"
+  },
+  {
+   "t": "UdfVolumeDescriptor::UdfVolumeDescriptor",
+   "n": "UdfVolumeDescriptor",
+   "s": "UdfVolumeDescriptor",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/UdfVolumeDescriptor_UdfVolumeDescriptor~709218c3de.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "UdfVolumeDescriptor::HasIdentifier",
+   "n": "HasIdentifier",
+   "s": "UdfVolumeDescriptor",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/UdfVolumeDescriptor_HasIdentifier~8d77baf272.html",
+   "d": "在偏移 1..5 匹配 UDF 标识符。"
+  },
+  {
+   "t": "UdfVolumeDescriptor::TagId",
+   "n": "TagId",
+   "s": "UdfVolumeDescriptor",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/UdfVolumeDescriptor_TagId~eb7f2ebee5.html",
+   "d": "读取 16 位描述符标签号。"
+  },
+  {
+   "t": "UdfVolumeDescriptor::IsVolumeDescriptor",
+   "n": "IsVolumeDescriptor",
+   "s": "UdfVolumeDescriptor",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/UdfVolumeDescriptor_IsVolumeDescriptor~bd8eff9f49.html",
+   "d": "判断是否为 NSR02/NSR03 主卷描述符。"
+  },
+  {
    "t": "UlidGenInfo",
    "n": "UlidGenInfo",
    "s": "",
@@ -229231,6 +231821,56 @@
    "m": "Formats",
    "h": "Formats/method/Zip64ExtraParser_Count~aea92146ca.html",
    "d": "统计扩展字段个数。"
+  },
+  {
+   "t": "ZipLocalFileHeader",
+   "n": "ZipLocalFileHeader",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Formats",
+   "h": "Formats/type/ZipLocalFileHeader~95634848b8.html",
+   "d": "ZIP 本地文件头解析内核。"
+  },
+  {
+   "t": "ZipLocalFileHeader::ZipLocalFileHeader",
+   "n": "ZipLocalFileHeader",
+   "s": "ZipLocalFileHeader",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/ZipLocalFileHeader_ZipLocalFileHeader~108d4779ef.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "ZipLocalFileHeader::Magic",
+   "n": "Magic",
+   "s": "ZipLocalFileHeader",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/ZipLocalFileHeader_Magic~9f76255bb2.html",
+   "d": "返回本地文件头签名。"
+  },
+  {
+   "t": "ZipLocalFileHeader::IsValid",
+   "n": "IsValid",
+   "s": "ZipLocalFileHeader",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/ZipLocalFileHeader_IsValid~16e611d2d4.html",
+   "d": "校验签名与最小长度。"
+  },
+  {
+   "t": "ZipLocalFileHeader::Parse",
+   "n": "Parse",
+   "s": "ZipLocalFileHeader",
+   "k": "method",
+   "kl": "方法",
+   "m": "Formats",
+   "h": "Formats/method/ZipLocalFileHeader_Parse~389e3727fb.html",
+   "d": "解析标志、压缩方法、大小与文件名。"
   },
   {
    "t": "ZipEntry",
@@ -322093,6 +324733,116 @@
    "d": "原子写入文本（UTF-8，可选 BOM）。"
   },
   {
+   "t": "AtomicTempPath",
+   "n": "AtomicTempPath",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "IO",
+   "h": "IO/type/AtomicTempPath~d899a27564.html",
+   "d": "原子写入临时路径生成工具内核。"
+  },
+  {
+   "t": "AtomicTempPath::AtomicTempPath",
+   "n": "AtomicTempPath",
+   "s": "AtomicTempPath",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/AtomicTempPath_AtomicTempPath~dc7f3c0cf6.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "AtomicTempPath::ForTarget",
+   "n": "ForTarget",
+   "s": "AtomicTempPath",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/AtomicTempPath_ForTarget~a5c9ed4839.html",
+   "d": "为目标路径生成同目录临时路径（追加 .tmp）。"
+  },
+  {
+   "t": "AtomicTempPath::WithTag",
+   "n": "WithTag",
+   "s": "AtomicTempPath",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/AtomicTempPath_WithTag~6f7cd925d2.html",
+   "d": "生成带十六进制标记的唯一临时路径。"
+  },
+  {
+   "t": "AtomicTempPath::IsTempName",
+   "n": "IsTempName",
+   "s": "AtomicTempPath",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/AtomicTempPath_IsTempName~ebc39756c6.html",
+   "d": "判断路径是否以 .tmp 结尾。"
+  },
+  {
+   "t": "BufferViewKernels",
+   "n": "BufferViewKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "IO",
+   "h": "IO/type/BufferViewKernels~21956ce2a4.html",
+   "d": "字节缓冲扫描与区间复制内核内核。"
+  },
+  {
+   "t": "BufferViewKernels::BufferViewKernels",
+   "n": "BufferViewKernels",
+   "s": "BufferViewKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/BufferViewKernels_BufferViewKernels~cbbb50052c.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "BufferViewKernels::FindByte",
+   "n": "FindByte",
+   "s": "BufferViewKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/BufferViewKernels_FindByte~449d28475a.html",
+   "d": "查找首个匹配字节。"
+  },
+  {
+   "t": "BufferViewKernels::FindSequence",
+   "n": "FindSequence",
+   "s": "BufferViewKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/BufferViewKernels_FindSequence~b4062783e5.html",
+   "d": "查找字节子序列。"
+  },
+  {
+   "t": "BufferViewKernels::CountByte",
+   "n": "CountByte",
+   "s": "BufferViewKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/BufferViewKernels_CountByte~126cdc092b.html",
+   "d": "统计目标字节出现次数。"
+  },
+  {
+   "t": "BufferViewKernels::CopyRange",
+   "n": "CopyRange",
+   "s": "BufferViewKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/BufferViewKernels_CopyRange~b342202564.html",
+   "d": "安全复制字节区间。"
+  },
+  {
    "t": "ByteSizeAlign",
    "n": "ByteSizeAlign",
    "s": "",
@@ -322211,6 +324961,46 @@
    "m": "IO",
    "h": "IO/method/Directory_EnumerateFiles~8a5f333538.html",
    "d": "递归枚举（深度优先，先文件后子目录）"
+  },
+  {
+   "t": "DirectoryDepth",
+   "n": "DirectoryDepth",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "IO",
+   "h": "IO/type/DirectoryDepth~228d3010cf.html",
+   "d": "路径层级深度工具内核。"
+  },
+  {
+   "t": "DirectoryDepth::DirectoryDepth",
+   "n": "DirectoryDepth",
+   "s": "DirectoryDepth",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/DirectoryDepth_DirectoryDepth~0bee171499.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "DirectoryDepth::Of",
+   "n": "Of",
+   "s": "DirectoryDepth",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/DirectoryDepth_Of~b568180076.html",
+   "d": "统计路径目录层级数（忽略根斜杠，尾部斜杠计一层）。"
+  },
+  {
+   "t": "DirectoryDepth::IsWithin",
+   "n": "IsWithin",
+   "s": "DirectoryDepth",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/DirectoryDepth_IsWithin~5901709c13.html",
+   "d": "逐段判断 path 是否位于 base 目录内。"
   },
   {
    "t": "ExtensionLookup",
@@ -323231,6 +326021,36 @@
    "m": "IO",
    "h": "IO/method/FileNameStem_Extract~b61966bcdc.html",
    "d": "提取路径末段中去掉最后一个扩展名后的主干。"
+  },
+  {
+   "t": "FileSizeFormat",
+   "n": "FileSizeFormat",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "IO",
+   "h": "IO/type/FileSizeFormat~43c0e41eaa.html",
+   "d": "文件大小可读格式化工具内核。"
+  },
+  {
+   "t": "FileSizeFormat::FileSizeFormat",
+   "n": "FileSizeFormat",
+   "s": "FileSizeFormat",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/FileSizeFormat_FileSizeFormat~eb264ac5c3.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "FileSizeFormat::Format",
+   "n": "Format",
+   "s": "FileSizeFormat",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/FileSizeFormat_Format~6c3bdfb3a1.html",
+   "d": "按 1024 进制格式化为 B/KiB/MiB/GiB。"
   },
   {
    "t": "GetLastSystemError",
@@ -324733,6 +327553,56 @@
    "d": "统计行尾并给出主导风格。"
   },
   {
+   "t": "LineFeedKernels",
+   "n": "LineFeedKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "IO",
+   "h": "IO/type/LineFeedKernels~784e3f2a60.html",
+   "d": "换行风格统一与统计内核内核。"
+  },
+  {
+   "t": "LineFeedKernels::LineFeedKernels",
+   "n": "LineFeedKernels",
+   "s": "LineFeedKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/LineFeedKernels_LineFeedKernels~cc249d5c73.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "LineFeedKernels::ToLf",
+   "n": "ToLf",
+   "s": "LineFeedKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/LineFeedKernels_ToLf~08852787bb.html",
+   "d": "将 CRLF 与 CR 统一转换为 LF。"
+  },
+  {
+   "t": "LineFeedKernels::ToCrLf",
+   "n": "ToCrLf",
+   "s": "LineFeedKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/LineFeedKernels_ToCrLf~535c5dad78.html",
+   "d": "将孤立 LF 或 CR 统一转换为 CRLF。"
+  },
+  {
+   "t": "LineFeedKernels::CountStyles",
+   "n": "CountStyles",
+   "s": "LineFeedKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/LineFeedKernels_CountStyles~8a6cca599d.html",
+   "d": "分别统计 CRLF、LF 与 CR 换行数量。"
+  },
+  {
    "t": "LinePrefix",
    "n": "LinePrefix",
    "s": "",
@@ -325743,6 +328613,36 @@
    "d": "把反斜杠统一为正斜杠并折叠重复分隔符。"
   },
   {
+   "t": "PathRelativeTo",
+   "n": "PathRelativeTo",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "IO",
+   "h": "IO/type/PathRelativeTo~eaa3056cd9.html",
+   "d": "相对路径计算工具内核。"
+  },
+  {
+   "t": "PathRelativeTo::PathRelativeTo",
+   "n": "PathRelativeTo",
+   "s": "PathRelativeTo",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/PathRelativeTo_PathRelativeTo~638643e743.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "PathRelativeTo::Compute",
+   "n": "Compute",
+   "s": "PathRelativeTo",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/PathRelativeTo_Compute~d0aa7a0ad9.html",
+   "d": "计算 target 相对于基础目录 base 的相对路径。"
+  },
+  {
    "t": "PathScanKernels",
    "n": "PathScanKernels",
    "s": "",
@@ -325921,6 +328821,56 @@
    "m": "IO",
    "h": "IO/method/PathSegments_Split~92f8946402.html",
    "d": "提取路径中的非空非点段。"
+  },
+  {
+   "t": "PathSplitKernels",
+   "n": "PathSplitKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "IO",
+   "h": "IO/type/PathSplitKernels~d94b047ab0.html",
+   "d": "路径目录名与扩展名拆分内核内核。"
+  },
+  {
+   "t": "PathSplitKernels::PathSplitKernels",
+   "n": "PathSplitKernels",
+   "s": "PathSplitKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/PathSplitKernels_PathSplitKernels~42210d67fb.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "PathSplitKernels::SplitNameExt",
+   "n": "SplitNameExt",
+   "s": "PathSplitKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/PathSplitKernels_SplitNameExt~b61767d3b1.html",
+   "d": "拆分末尾文件名的主干与扩展名。"
+  },
+  {
+   "t": "PathSplitKernels::SplitDirFile",
+   "n": "SplitDirFile",
+   "s": "PathSplitKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/PathSplitKernels_SplitDirFile~0a30e7cea6.html",
+   "d": "按最后一个斜杠拆分目录与文件名。"
+  },
+  {
+   "t": "PathSplitKernels::HasTrailingSlash",
+   "n": "HasTrailingSlash",
+   "s": "PathSplitKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/PathSplitKernels_HasTrailingSlash~c6bd2d0ce5.html",
+   "d": "判断是否以斜杠结尾。"
   },
   {
    "t": "PathTemplate",
@@ -329111,6 +332061,66 @@
    "m": "IO",
    "h": "IO/method/HasCharacterType-HasCharacterType-HasLengthMethod_StreamWriter~8fa8896ba9.html",
    "d": "函数 `StreamWriter`：按参数完成对应操作。"
+  },
+  {
+   "t": "WildcardKernels",
+   "n": "WildcardKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "IO",
+   "h": "IO/type/WildcardKernels~cfd6faa195.html",
+   "d": "星号问号通配符匹配内核内核。"
+  },
+  {
+   "t": "WildcardKernels::WildcardKernels",
+   "n": "WildcardKernels",
+   "s": "WildcardKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/WildcardKernels_WildcardKernels~f866989e1a.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "WildcardKernels::Match",
+   "n": "Match",
+   "s": "WildcardKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/WildcardKernels_Match~dc65c19acc.html",
+   "d": "匹配 *（任意串）与 ?（单字符）通配符。"
+  },
+  {
+   "t": "WildcardKernels::FoldAscii",
+   "n": "FoldAscii",
+   "s": "WildcardKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/WildcardKernels_FoldAscii~88d769b4f9.html",
+   "d": "ASCII 字符转小写。"
+  },
+  {
+   "t": "WildcardKernels::MatchIgnoreCase",
+   "n": "MatchIgnoreCase",
+   "s": "WildcardKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/WildcardKernels_MatchIgnoreCase~781d42ad76.html",
+   "d": "忽略 ASCII 大小写的通配符匹配。"
+  },
+  {
+   "t": "WildcardKernels::HasWildcard",
+   "n": "HasWildcard",
+   "s": "WildcardKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "IO",
+   "h": "IO/method/WildcardKernels_HasWildcard~91f7ddc8f9.html",
+   "d": "判断模式是否包含通配符。"
   },
   {
    "t": "CompressionLevel",
@@ -391613,6 +394623,56 @@
    "d": "按根键简称打开（\"HKCU\" / \"HKLM\" / \"HKCR\" / \"HKU\" / \"HKCC\"）"
   },
   {
+   "t": "AcceptLanguageParse",
+   "n": "AcceptLanguageParse",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Net",
+   "h": "Net/type/AcceptLanguageParse~6ba3be84fa.html",
+   "d": "Accept-Language 质量值解析工具内核。"
+  },
+  {
+   "t": "AcceptLanguageParse::AcceptLanguageParse",
+   "n": "AcceptLanguageParse",
+   "s": "AcceptLanguageParse",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/AcceptLanguageParse_AcceptLanguageParse~1386918801.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "AcceptLanguageParse::ParseTag",
+   "n": "ParseTag",
+   "s": "AcceptLanguageParse",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/AcceptLanguageParse_ParseTag~4d36e62055.html",
+   "d": "解析单个语言标签及 q 权重。"
+  },
+  {
+   "t": "AcceptLanguageParse::Parse",
+   "n": "Parse",
+   "s": "AcceptLanguageParse",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/AcceptLanguageParse_Parse~57e1c59f96.html",
+   "d": "解析完整 Accept-Language 头并按权重不作排序输出。"
+  },
+  {
+   "t": "AcceptLanguageParse::BestIndex",
+   "n": "BestIndex",
+   "s": "AcceptLanguageParse",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/AcceptLanguageParse_BestIndex~45d280c1e1.html",
+   "d": "返回权重最高的条目下标（并列取靠前）。"
+  },
+  {
    "t": "CoapType",
    "n": "CoapType",
    "s": "",
@@ -392801,6 +395861,56 @@
    "m": "Net",
    "h": "Net/method/DnsCache_Clear~f97323b66e.html",
    "d": "清空全部条目（含未过期条目）"
+  },
+  {
+   "t": "HeaderMapKernels",
+   "n": "HeaderMapKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Net",
+   "h": "Net/type/HeaderMapKernels~48e89a3937.html",
+   "d": "HTTP 头名大小写不敏感查找内核内核。"
+  },
+  {
+   "t": "HeaderMapKernels::HeaderMapKernels",
+   "n": "HeaderMapKernels",
+   "s": "HeaderMapKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HeaderMapKernels_HeaderMapKernels~5ab8d2c47f.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "HeaderMapKernels::EqualsIgnoreCase",
+   "n": "EqualsIgnoreCase",
+   "s": "HeaderMapKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HeaderMapKernels_EqualsIgnoreCase~8236585d10.html",
+   "d": "ASCII 大小写不敏感比较。"
+  },
+  {
+   "t": "HeaderMapKernels::Find",
+   "n": "Find",
+   "s": "HeaderMapKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HeaderMapKernels_Find~61aedb8dde.html",
+   "d": "查找首个匹配的头值。"
+  },
+  {
+   "t": "HeaderMapKernels::Count",
+   "n": "Count",
+   "s": "HeaderMapKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HeaderMapKernels_Count~25845b5abf.html",
+   "d": "统计同名头出现次数。"
   },
   {
    "t": "HeaderNameLookup",
@@ -395003,6 +398113,46 @@
    "d": "解析形如 HTTP/1.1 的协议版本串。"
   },
   {
+   "t": "HttpViaParse",
+   "n": "HttpViaParse",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Net",
+   "h": "Net/type/HttpViaParse~21eec944f0.html",
+   "d": "HTTP Via 代理链解析工具内核。"
+  },
+  {
+   "t": "HttpViaParse::HttpViaParse",
+   "n": "HttpViaParse",
+   "s": "HttpViaParse",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HttpViaParse_HttpViaParse~5186b5b715.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "HttpViaParse::SplitHop",
+   "n": "SplitHop",
+   "s": "HttpViaParse",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HttpViaParse_SplitHop~9a68e5c3f5.html",
+   "d": "拆分单个 Via 跳字段。"
+  },
+  {
+   "t": "HttpViaParse::CountHops",
+   "n": "CountHops",
+   "s": "HttpViaParse",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/HttpViaParse_CountHops~6e1b08698b.html",
+   "d": "统计逗号分隔的代理跳数。"
+  },
+  {
    "t": "Icmpv6Echo",
    "n": "Icmpv6Echo",
    "s": "",
@@ -395333,6 +398483,56 @@
    "d": "解析一条响应；失败返回 false 且 response 不变。"
   },
   {
+   "t": "IpPrefixKernels",
+   "n": "IpPrefixKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Net",
+   "h": "Net/type/IpPrefixKernels~4c10e64119.html",
+   "d": "IPv4 前缀掩码与归属判定内核内核。"
+  },
+  {
+   "t": "IpPrefixKernels::IpPrefixKernels",
+   "n": "IpPrefixKernels",
+   "s": "IpPrefixKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/IpPrefixKernels_IpPrefixKernels~b03362186a.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "IpPrefixKernels::MaskFor",
+   "n": "MaskFor",
+   "s": "IpPrefixKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/IpPrefixKernels_MaskFor~9992abaefa.html",
+   "d": "生成前缀网络掩码。"
+  },
+  {
+   "t": "IpPrefixKernels::ParseCidr",
+   "n": "ParseCidr",
+   "s": "IpPrefixKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/IpPrefixKernels_ParseCidr~863f213b87.html",
+   "d": "解析 CIDR 记法为网络号与前缀长度。"
+  },
+  {
+   "t": "IpPrefixKernels::Contains",
+   "n": "Contains",
+   "s": "IpPrefixKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/IpPrefixKernels_Contains~ae71cc257c.html",
+   "d": "判断地址是否属于规范网络前缀。"
+  },
+  {
    "t": "Ipv4CidrMatch",
    "n": "Ipv4CidrMatch",
    "s": "",
@@ -395461,6 +398661,56 @@
    "m": "Net",
    "h": "Net/method/Ipv6BracketStrip_Extract~eea1dff6ca.html",
    "d": "剥离 IPv6 字面量两侧的方括号，非方括号形式原样复制。"
+  },
+  {
+   "t": "Ipv6CompressLite",
+   "n": "Ipv6CompressLite",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Net",
+   "h": "Net/type/Ipv6CompressLite~2dd3a9f10f.html",
+   "d": "IPv6 字符串压缩与解析轻量工具内核。"
+  },
+  {
+   "t": "Ipv6CompressLite::Ipv6CompressLite",
+   "n": "Ipv6CompressLite",
+   "s": "Ipv6CompressLite",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/Ipv6CompressLite_Ipv6CompressLite~764c7b1136.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "Ipv6CompressLite::Parse",
+   "n": "Parse",
+   "s": "Ipv6CompressLite",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/Ipv6CompressLite_Parse~3c6d194e63.html",
+   "d": "解析 8 组十六进制 IPv6 地址。"
+  },
+  {
+   "t": "Ipv6CompressLite::Format",
+   "n": "Format",
+   "s": "Ipv6CompressLite",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/Ipv6CompressLite_Format~a1ed5dde31.html",
+   "d": "以小写十六进制与冒号格式化 IPv6 地址。"
+  },
+  {
+   "t": "Ipv6CompressLite::IsLoopback",
+   "n": "IsLoopback",
+   "s": "Ipv6CompressLite",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/Ipv6CompressLite_IsLoopback~9d5cddb5f1.html",
+   "d": "判断是否为 ::1 回环地址。"
   },
   {
    "t": "IrcMessage",
@@ -398773,6 +402023,56 @@
    "d": "Unix 秒 + 纳秒转 NTP 时间戳。"
   },
   {
+   "t": "PortListKernels",
+   "n": "PortListKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Net",
+   "h": "Net/type/PortListKernels~ceb9619f49.html",
+   "d": "端口列表解析与匹配内核内核。"
+  },
+  {
+   "t": "PortListKernels::PortListKernels",
+   "n": "PortListKernels",
+   "s": "PortListKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/PortListKernels_PortListKernels~ba6b9add93.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "PortListKernels::Parse",
+   "n": "Parse",
+   "s": "PortListKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/PortListKernels_Parse~ad12d7af7a.html",
+   "d": "解析逗号分隔端口号及区间（如 80,443,8000-8010）。"
+  },
+  {
+   "t": "PortListKernels::Contains",
+   "n": "Contains",
+   "s": "PortListKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/PortListKernels_Contains~c18a9aa08f.html",
+   "d": "判断端口列表中是否包含目标端口。"
+  },
+  {
+   "t": "PortListKernels::Format",
+   "n": "Format",
+   "s": "PortListKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/PortListKernels_Format~9a7643fbb9.html",
+   "d": "把端口数组格式化为逗号分隔文本。"
+  },
+  {
    "t": "ProxyCommand",
    "n": "ProxyCommand",
    "s": "",
@@ -401171,6 +404471,56 @@
    "m": "Net",
    "h": "Net/method/SipCodec_FindHeaders~3c53aa344a.html",
    "d": "收集同名头部的全部值（大小写不敏感）。"
+  },
+  {
+   "t": "SmtpReplyParse",
+   "n": "SmtpReplyParse",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Net",
+   "h": "Net/type/SmtpReplyParse~28c6d42676.html",
+   "d": "SMTP 回复码与多行文本解析工具内核。"
+  },
+  {
+   "t": "SmtpReplyParse::SmtpReplyParse",
+   "n": "SmtpReplyParse",
+   "s": "SmtpReplyParse",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/SmtpReplyParse_SmtpReplyParse~49f284c4e6.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "SmtpReplyParse::IsReplyLine",
+   "n": "IsReplyLine",
+   "s": "SmtpReplyParse",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/SmtpReplyParse_IsReplyLine~044ad5e095.html",
+   "d": "解析单行 SMTP 回复码。"
+  },
+  {
+   "t": "SmtpReplyParse::IsSuccess",
+   "n": "IsSuccess",
+   "s": "SmtpReplyParse",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/SmtpReplyParse_IsSuccess~b8224c9ab2.html",
+   "d": "判断回复码是否表示成功（2xx）。"
+  },
+  {
+   "t": "SmtpReplyParse::CountReplies",
+   "n": "CountReplies",
+   "s": "SmtpReplyParse",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/SmtpReplyParse_CountReplies~530b0d5820.html",
+   "d": "统计多行响应中的结束回复数。"
   },
   {
    "t": "SnmpOid",
@@ -404153,6 +407503,56 @@
    "d": "获取 `GetHashCode` 对应的值；只读，不改变对象状态。"
   },
   {
+   "t": "UrlDecodeKernels",
+   "n": "UrlDecodeKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Net",
+   "h": "Net/type/UrlDecodeKernels~cd77d4580c.html",
+   "d": "URL 组件百分号编解码内核内核。"
+  },
+  {
+   "t": "UrlDecodeKernels::UrlDecodeKernels",
+   "n": "UrlDecodeKernels",
+   "s": "UrlDecodeKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/UrlDecodeKernels_UrlDecodeKernels~242c70657e.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "UrlDecodeKernels::IsUnreserved",
+   "n": "IsUnreserved",
+   "s": "UrlDecodeKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/UrlDecodeKernels_IsUnreserved~2e6db89049.html",
+   "d": "判断 URL 非保留字符。"
+  },
+  {
+   "t": "UrlDecodeKernels::EncodeComponent",
+   "n": "EncodeComponent",
+   "s": "UrlDecodeKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/UrlDecodeKernels_EncodeComponent~f11aaa7801.html",
+   "d": "按百分号编码非保留字符以外字节。"
+  },
+  {
+   "t": "UrlDecodeKernels::DecodeComponent",
+   "n": "DecodeComponent",
+   "s": "UrlDecodeKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/UrlDecodeKernels_DecodeComponent~c15957ce48.html",
+   "d": "解码 URL 百分号序列，加号保留原样。"
+  },
+  {
    "t": "UrlHostExtract",
    "n": "UrlHostExtract",
    "s": "",
@@ -404551,6 +407951,56 @@
    "m": "Net",
    "h": "Net/method/UrlSchemeScan_SchemeIs~9cf07815e4.html",
    "d": "判断方案是否为给定值（大小写不敏感）。"
+  },
+  {
+   "t": "UrlUserInfoSplit",
+   "n": "UrlUserInfoSplit",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Net",
+   "h": "Net/type/UrlUserInfoSplit~7a52392edf.html",
+   "d": "URL authority 用户信息拆分工具内核。"
+  },
+  {
+   "t": "UrlUserInfoSplit::UrlUserInfoSplit",
+   "n": "UrlUserInfoSplit",
+   "s": "UrlUserInfoSplit",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/UrlUserInfoSplit_UrlUserInfoSplit~f51238fa7e.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "UrlUserInfoSplit::Split",
+   "n": "Split",
+   "s": "UrlUserInfoSplit",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/UrlUserInfoSplit_Split~fa1bb8b22c.html",
+   "d": "按最后一个 @ 拆分用户信息与主机端口。"
+  },
+  {
+   "t": "UrlUserInfoSplit::SplitUserInfo",
+   "n": "SplitUserInfo",
+   "s": "UrlUserInfoSplit",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/UrlUserInfoSplit_SplitUserInfo~2a067235f8.html",
+   "d": "按首个冒号拆分用户名与密码。"
+  },
+  {
+   "t": "UrlUserInfoSplit::HasCredentials",
+   "n": "HasCredentials",
+   "s": "UrlUserInfoSplit",
+   "k": "method",
+   "kl": "方法",
+   "m": "Net",
+   "h": "Net/method/UrlUserInfoSplit_HasCredentials~ff3fe5249d.html",
+   "d": "判断 authority 是否包含用户信息。"
   },
   {
    "t": "WebUtility",
@@ -453013,6 +456463,56 @@
    "d": "按掩码合并两个值：掩码位取 b，其余取 a。"
   },
   {
+   "t": "BitsetPackKernels",
+   "n": "BitsetPackKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Runtime",
+   "h": "Runtime/type/BitsetPackKernels~7261124e92.html",
+   "d": "布尔数组位图打包内核内核。"
+  },
+  {
+   "t": "BitsetPackKernels::BitsetPackKernels",
+   "n": "BitsetPackKernels",
+   "s": "BitsetPackKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/BitsetPackKernels_BitsetPackKernels~f0b38e9420.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "BitsetPackKernels::Pack",
+   "n": "Pack",
+   "s": "BitsetPackKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/BitsetPackKernels_Pack~942a3f08e7.html",
+   "d": "把布尔数组按低位优先打包为字节。"
+  },
+  {
+   "t": "BitsetPackKernels::Unpack",
+   "n": "Unpack",
+   "s": "BitsetPackKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/BitsetPackKernels_Unpack~f14c26ca87.html",
+   "d": "把位图还原为布尔数组。"
+  },
+  {
+   "t": "BitsetPackKernels::CountTrue",
+   "n": "CountTrue",
+   "s": "BitsetPackKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/BitsetPackKernels_CountTrue~45aa069e3e.html",
+   "d": "统计打包位图中真值数量。"
+  },
+  {
    "t": "ByteOrderDetect",
    "n": "ByteOrderDetect",
    "s": "",
@@ -453211,6 +456711,66 @@
    "m": "Runtime",
    "h": "Runtime/method/ByteSwapLite_Swap64~ef596c070b.html",
    "d": "翻转 64 位整数字节序。"
+  },
+  {
+   "t": "ClockMathKernels",
+   "n": "ClockMathKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Runtime",
+   "h": "Runtime/type/ClockMathKernels~6081f8c655.html",
+   "d": "时钟差值与耗时格式化内核内核。"
+  },
+  {
+   "t": "ClockMathKernels::ClockMathKernels",
+   "n": "ClockMathKernels",
+   "s": "ClockMathKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/ClockMathKernels_ClockMathKernels~283d79ac2e.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "ClockMathKernels::DiffMillis",
+   "n": "DiffMillis",
+   "s": "ClockMathKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/ClockMathKernels_DiffMillis~6b68f053c6.html",
+   "d": "计算两个毫秒时间戳的有符号差值。"
+  },
+  {
+   "t": "ClockMathKernels::FormatElapsed",
+   "n": "FormatElapsed",
+   "s": "ClockMathKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/ClockMathKernels_FormatElapsed~75014e3622.html",
+   "d": "把毫秒耗时格式化为 h:m:s.ms 形式。"
+  },
+  {
+   "t": "ClockMathKernels::NumberPart",
+   "n": "NumberPart",
+   "s": "ClockMathKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/ClockMathKernels_NumberPart~8868420377.html",
+   "d": "追加不带前导零的数值部分。"
+  },
+  {
+   "t": "ClockMathKernels::IsWithinDeadline",
+   "n": "IsWithinDeadline",
+   "s": "ClockMathKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/ClockMathKernels_IsWithinDeadline~c9f88638f9.html",
+   "d": "判断当前时间是否早于或等于截止时间。"
   },
   {
    "t": "ClockTickConvert",
@@ -454821,6 +458381,46 @@
    "m": "Runtime",
    "h": "Runtime/method/Convert_TryFromHexString~4c2a9c2853.html",
    "d": "严格 Hex 解码的 Try 版本（失败时 output 清空）。"
+  },
+  {
+   "t": "CpuTimeFormat",
+   "n": "CpuTimeFormat",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Runtime",
+   "h": "Runtime/type/CpuTimeFormat~85b6209634.html",
+   "d": "CPU 时间片格式化工具内核。"
+  },
+  {
+   "t": "CpuTimeFormat::CpuTimeFormat",
+   "n": "CpuTimeFormat",
+   "s": "CpuTimeFormat",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/CpuTimeFormat_CpuTimeFormat~2f7a86dc45.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "CpuTimeFormat::FormatTicks",
+   "n": "FormatTicks",
+   "s": "CpuTimeFormat",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/CpuTimeFormat_FormatTicks~a8c854e0eb.html",
+   "d": "把 CPU tick 换算为秒与小数部分文本。"
+  },
+  {
+   "t": "CpuTimeFormat::ToMilliseconds",
+   "n": "ToMilliseconds",
+   "s": "CpuTimeFormat",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/CpuTimeFormat_ToMilliseconds~6134fbeaaf.html",
+   "d": "把 CPU tick 转换为毫秒（向下取整）。"
   },
   {
    "t": "DurationParseLite",
@@ -458303,6 +461903,56 @@
    "d": "对应 OperatingSystem.IsOSPlatform(string)"
   },
   {
+   "t": "ParsedArgsLite",
+   "n": "ParsedArgsLite",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Runtime",
+   "h": "Runtime/type/ParsedArgsLite~a215185287.html",
+   "d": "轻量命令行参数解析工具内核。"
+  },
+  {
+   "t": "ParsedArgsLite::ParsedArgsLite",
+   "n": "ParsedArgsLite",
+   "s": "ParsedArgsLite",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/ParsedArgsLite_ParsedArgsLite~a8f6d82054.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "ParsedArgsLite::StartsWithOption",
+   "n": "StartsWithOption",
+   "s": "ParsedArgsLite",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/ParsedArgsLite_StartsWithOption~caceec608e.html",
+   "d": "判断参数是否匹配 --name 或 --name= 形式。"
+  },
+  {
+   "t": "ParsedArgsLite::OptionValue",
+   "n": "OptionValue",
+   "s": "ParsedArgsLite",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/ParsedArgsLite_OptionValue~55d434d731.html",
+   "d": "提取 --name=value 中的值。"
+  },
+  {
+   "t": "ParsedArgsLite::SplitArgs",
+   "n": "SplitArgs",
+   "s": "ParsedArgsLite",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/ParsedArgsLite_SplitArgs~a2775ab3be.html",
+   "d": "按空白拆分命令行文本并支持双引号。"
+  },
+  {
    "t": "Random",
    "n": "Random",
    "s": "",
@@ -458641,6 +462291,56 @@
    "m": "Runtime",
    "h": "Runtime/method/RangeListParse_TotalCount~bb6e892894.html",
    "d": "统计区间覆盖的整数总数。"
+  },
+  {
+   "t": "RetryPolicyLite",
+   "n": "RetryPolicyLite",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Runtime",
+   "h": "Runtime/type/RetryPolicyLite~54de8bb976.html",
+   "d": "有限次重试策略轻量工具内核。"
+  },
+  {
+   "t": "RetryPolicyLite::RetryPolicyLite",
+   "n": "RetryPolicyLite",
+   "s": "RetryPolicyLite",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/RetryPolicyLite_RetryPolicyLite~876fa7b380.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "RetryPolicyLite::ShouldRetry",
+   "n": "ShouldRetry",
+   "s": "RetryPolicyLite",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/RetryPolicyLite_ShouldRetry~43805217bb.html",
+   "d": "判断是否允许下一次重试。"
+  },
+  {
+   "t": "RetryPolicyLite::BackoffMillis",
+   "n": "BackoffMillis",
+   "s": "RetryPolicyLite",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/RetryPolicyLite_BackoffMillis~fadb596ca9.html",
+   "d": "按指数退避计算本次等待毫秒数。"
+  },
+  {
+   "t": "RetryPolicyLite::JitteredBackoff",
+   "n": "JitteredBackoff",
+   "s": "RetryPolicyLite",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/RetryPolicyLite_JitteredBackoff~a753983a5e.html",
+   "d": "在指数退避上叠加确定性抖动（不超出上限）。"
   },
   {
    "t": "DottedVersionFast",
@@ -460201,6 +463901,56 @@
    "m": "Runtime",
    "h": "Runtime/method/SnowflakeId_ToText~fbc44ede1e.html",
    "d": "把 ID 转成十进制文本（日志与断言用）。"
+  },
+  {
+   "t": "SpinBackoffKernels",
+   "n": "SpinBackoffKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Runtime",
+   "h": "Runtime/type/SpinBackoffKernels~90d95543db.html",
+   "d": "指数退避与抖动调度内核内核。"
+  },
+  {
+   "t": "SpinBackoffKernels::SpinBackoffKernels",
+   "n": "SpinBackoffKernels",
+   "s": "SpinBackoffKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/SpinBackoffKernels_SpinBackoffKernels~f7c1fb10be.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "SpinBackoffKernels::DelayForAttempt",
+   "n": "DelayForAttempt",
+   "s": "SpinBackoffKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/SpinBackoffKernels_DelayForAttempt~d84e9e6484.html",
+   "d": "计算指数退避延迟（2^attempt 增长并封顶）。"
+  },
+  {
+   "t": "SpinBackoffKernels::Jitter",
+   "n": "Jitter",
+   "s": "SpinBackoffKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/SpinBackoffKernels_Jitter~ffbf30a277.html",
+   "d": "基于盐值对延迟添加确定性抖动（±12.5%）。"
+  },
+  {
+   "t": "SpinBackoffKernels::StepsToCap",
+   "n": "StepsToCap",
+   "s": "SpinBackoffKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Runtime",
+   "h": "Runtime/method/SpinBackoffKernels_StepsToCap~f43cf4d037.html",
+   "d": "计算达到封顶所需翻倍次数。"
   },
   {
    "t": "StringHashCombine",
@@ -466831,6 +470581,56 @@
    "m": "Scripting",
    "h": "Scripting/method/ScriptCallable_Call~c98d671b9f.html",
    "d": "类型化调用（实参自动转脚本值）。"
+  },
+  {
+   "t": "OpcodeDispatchTable",
+   "n": "OpcodeDispatchTable",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Scripting",
+   "h": "Scripting/type/OpcodeDispatchTable~071bac03a2.html",
+   "d": "定容操作码分派表工具内核。"
+  },
+  {
+   "t": "OpcodeDispatchTable::OpcodeDispatchTable",
+   "n": "OpcodeDispatchTable",
+   "s": "OpcodeDispatchTable",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/OpcodeDispatchTable_OpcodeDispatchTable~4f9140f5e7.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "OpcodeDispatchTable::Register",
+   "n": "Register",
+   "s": "OpcodeDispatchTable",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/OpcodeDispatchTable_Register~8d3aa45114.html",
+   "d": "注册操作码对应目标地址。"
+  },
+  {
+   "t": "OpcodeDispatchTable::Dispatch",
+   "n": "Dispatch",
+   "s": "OpcodeDispatchTable",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/OpcodeDispatchTable_Dispatch~baca8a3ada.html",
+   "d": "查找操作码目标地址。"
+  },
+  {
+   "t": "OpcodeDispatchTable::Unregister",
+   "n": "Unregister",
+   "s": "OpcodeDispatchTable",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/OpcodeDispatchTable_Unregister~31fad9aa9d.html",
+   "d": "注销操作码。"
   },
   {
    "t": "ScriptOptimizer",
@@ -473783,6 +477583,56 @@
    "d": "按下标删除驻留项并前移后续元素。"
   },
   {
+   "t": "StackFrameLite",
+   "n": "StackFrameLite",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Scripting",
+   "h": "Scripting/type/StackFrameLite~4d8b4395da.html",
+   "d": "脚本调用栈帧轻量工具内核。"
+  },
+  {
+   "t": "StackFrameLite::StackFrameLite",
+   "n": "StackFrameLite",
+   "s": "StackFrameLite",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/StackFrameLite_StackFrameLite~a8f5919a2c.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "StackFrameLite::Push",
+   "n": "Push",
+   "s": "StackFrameLite",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/StackFrameLite_Push~615d641c9a.html",
+   "d": "压入调用帧名称。"
+  },
+  {
+   "t": "StackFrameLite::Pop",
+   "n": "Pop",
+   "s": "StackFrameLite",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/StackFrameLite_Pop~181bb9f5cb.html",
+   "d": "弹出栈顶帧。"
+  },
+  {
+   "t": "StackFrameLite::FindDepth",
+   "n": "FindDepth",
+   "s": "StackFrameLite",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/StackFrameLite_FindDepth~e6239e0f3d.html",
+   "d": "从栈顶向下查找同名帧的深度偏移。"
+  },
+  {
    "t": "TsType",
    "n": "TsType",
    "s": "",
@@ -477993,6 +481843,66 @@
    "d": "清空当前对象的全部内容并恢复到初始空状态；对象本身仍可继续使用。"
   },
   {
+   "t": "Base45Codec",
+   "n": "Base45Codec",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Serialization",
+   "h": "Serialization/type/Base45Codec~ce3d28c8d9.html",
+   "d": "Base45 编解码工具（RFC 9285）内核。"
+  },
+  {
+   "t": "Base45Codec::Base45Codec",
+   "n": "Base45Codec",
+   "s": "Base45Codec",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/Base45Codec_Base45Codec~df4e84fb30.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "Base45Codec::EncodeChar",
+   "n": "EncodeChar",
+   "s": "Base45Codec",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/Base45Codec_EncodeChar~8ade897e6f.html",
+   "d": "返回编码表第 index 个字符。"
+  },
+  {
+   "t": "Base45Codec::DecodeChar",
+   "n": "DecodeChar",
+   "s": "Base45Codec",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/Base45Codec_DecodeChar~edb9e04a09.html",
+   "d": "返回字符在 Base45 表中的下标。"
+  },
+  {
+   "t": "Base45Codec::Encode",
+   "n": "Encode",
+   "s": "Base45Codec",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/Base45Codec_Encode~7933b12cb7.html",
+   "d": "按 2 字节一组编码为 Base45。"
+  },
+  {
+   "t": "Base45Codec::Decode",
+   "n": "Decode",
+   "s": "Base45Codec",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/Base45Codec_Decode~e2c9e26537.html",
+   "d": "解码 Base45 文本。"
+  },
+  {
    "t": "Base62",
    "n": "Base62",
    "s": "",
@@ -478433,6 +482343,56 @@
    "d": "计算字节异或值。"
   },
   {
+   "t": "CrcTableKernels",
+   "n": "CrcTableKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Serialization",
+   "h": "Serialization/type/CrcTableKernels~fa109855a4.html",
+   "d": "查表驱动 CRC 计算内核内核。"
+  },
+  {
+   "t": "CrcTableKernels::CrcTableKernels",
+   "n": "CrcTableKernels",
+   "s": "CrcTableKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/CrcTableKernels_CrcTableKernels~bb7fd7a775.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "CrcTableKernels::MakeTable",
+   "n": "MakeTable",
+   "s": "CrcTableKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/CrcTableKernels_MakeTable~a436d52b75.html",
+   "d": "生成 256 项标准 CRC 查表。"
+  },
+  {
+   "t": "CrcTableKernels::Compute",
+   "n": "Compute",
+   "s": "CrcTableKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/CrcTableKernels_Compute~c1414ce010.html",
+   "d": "计算 CRC32 校验值。"
+  },
+  {
+   "t": "CrcTableKernels::Update",
+   "n": "Update",
+   "s": "CrcTableKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/CrcTableKernels_Update~2b443dcdf5.html",
+   "d": "以未取反的中间 CRC 状态继续累算。"
+  },
+  {
    "t": "CsvFieldEscape",
    "n": "CsvFieldEscape",
    "s": "",
@@ -478711,6 +482671,56 @@
    "m": "Serialization",
    "h": "Serialization/method/HexParseFast_ParseUInt32~112fdee415.html",
    "d": "解析 32 位无符号整数。"
+  },
+  {
+   "t": "HexStreamKernels",
+   "n": "HexStreamKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Serialization",
+   "h": "Serialization/type/HexStreamKernels~67561fff7d.html",
+   "d": "十六进制流式编解码内核内核。"
+  },
+  {
+   "t": "HexStreamKernels::HexStreamKernels",
+   "n": "HexStreamKernels",
+   "s": "HexStreamKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/HexStreamKernels_HexStreamKernels~74666baa53.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "HexStreamKernels::DecodeNibble",
+   "n": "DecodeNibble",
+   "s": "HexStreamKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/HexStreamKernels_DecodeNibble~eb767a80aa.html",
+   "d": "解析单个十六进制字符。"
+  },
+  {
+   "t": "HexStreamKernels::EncodeLower",
+   "n": "EncodeLower",
+   "s": "HexStreamKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/HexStreamKernels_EncodeLower~6ad6e11b0e.html",
+   "d": "编码为小写十六进制字符串。"
+  },
+  {
+   "t": "HexStreamKernels::Decode",
+   "n": "Decode",
+   "s": "HexStreamKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/HexStreamKernels_Decode~b3e78a8ccd.html",
+   "d": "解码偶数长度十六进制字符串。"
   },
   {
    "t": "IntArrayCodec",
@@ -481473,6 +485483,56 @@
    "d": "按路径取整数。"
   },
   {
+   "t": "JsonPointerEscape",
+   "n": "JsonPointerEscape",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Serialization",
+   "h": "Serialization/type/JsonPointerEscape~cdc4d79fe0.html",
+   "d": "JSON Pointer 转义与分段工具内核。"
+  },
+  {
+   "t": "JsonPointerEscape::JsonPointerEscape",
+   "n": "JsonPointerEscape",
+   "s": "JsonPointerEscape",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/JsonPointerEscape_JsonPointerEscape~ef4788dd19.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "JsonPointerEscape::Escape",
+   "n": "Escape",
+   "s": "JsonPointerEscape",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/JsonPointerEscape_Escape~e7297c58da.html",
+   "d": "按 RFC 6901 转义 ~ 与 /。"
+  },
+  {
+   "t": "JsonPointerEscape::Unescape",
+   "n": "Unescape",
+   "s": "JsonPointerEscape",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/JsonPointerEscape_Unescape~9d4ca8dd41.html",
+   "d": "还原 JSON Pointer 转义序列。"
+  },
+  {
+   "t": "JsonPointerEscape::SplitTokens",
+   "n": "SplitTokens",
+   "s": "JsonPointerEscape",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/JsonPointerEscape_SplitTokens~2036526e46.html",
+   "d": "拆分以 / 开头的 JSON Pointer 令牌。"
+  },
+  {
    "t": "JsonScan",
    "n": "JsonScan",
    "s": "",
@@ -481783,6 +485843,56 @@
    "d": "结构体 -> JSON 文本"
   },
   {
+   "t": "JsonTokenKernels",
+   "n": "JsonTokenKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Serialization",
+   "h": "Serialization/type/JsonTokenKernels~f67e17405d.html",
+   "d": "JSON 词法快速跳过与计数内核内核。"
+  },
+  {
+   "t": "JsonTokenKernels::JsonTokenKernels",
+   "n": "JsonTokenKernels",
+   "s": "JsonTokenKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/JsonTokenKernels_JsonTokenKernels~f128d6c90d.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "JsonTokenKernels::SkipString",
+   "n": "SkipString",
+   "s": "JsonTokenKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/JsonTokenKernels_SkipString~b4c164314d.html",
+   "d": "跳过一个带引号 JSON 字符串。"
+  },
+  {
+   "t": "JsonTokenKernels::SkipValue",
+   "n": "SkipValue",
+   "s": "JsonTokenKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/JsonTokenKernels_SkipValue~8131ee1e7b.html",
+   "d": "跳过一个完整 JSON 值（含嵌套数组/对象）。"
+  },
+  {
+   "t": "JsonTokenKernels::CountTopValues",
+   "n": "CountTopValues",
+   "s": "JsonTokenKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/JsonTokenKernels_CountTopValues~9d18fc5308.html",
+   "d": "统计顶层 JSON 值数量（数组元素或对象成员值）。"
+  },
+  {
    "t": "JsonUnescape",
    "n": "JsonUnescape",
    "s": "",
@@ -481851,6 +485961,46 @@
    "m": "Serialization",
    "h": "Serialization/method/LengthPrefixedString_TryRead~f5f7420757.html",
    "d": "读取一条长度前缀字符串记录。"
+  },
+  {
+   "t": "MsgPackHeadDecode",
+   "n": "MsgPackHeadDecode",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Serialization",
+   "h": "Serialization/type/MsgPackHeadDecode~813fc8b043.html",
+   "d": "MessagePack 头字节解码工具内核。"
+  },
+  {
+   "t": "MsgPackHeadDecode::MsgPackHeadDecode",
+   "n": "MsgPackHeadDecode",
+   "s": "MsgPackHeadDecode",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/MsgPackHeadDecode_MsgPackHeadDecode~f348e4bfb6.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "MsgPackHeadDecode::FormatFamily",
+   "n": "FormatFamily",
+   "s": "MsgPackHeadDecode",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/MsgPackHeadDecode_FormatFamily~3f23e05a17.html",
+   "d": "提取 MessagePack 格式族高 3 位。"
+  },
+  {
+   "t": "MsgPackHeadDecode::DecodeHead",
+   "n": "DecodeHead",
+   "s": "MsgPackHeadDecode",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/MsgPackHeadDecode_DecodeHead~d96c25b417.html",
+   "d": "解码首字节及随附整数/长度。"
   },
   {
    "t": "WireType",
@@ -483213,6 +487363,56 @@
    "d": "从缓冲区读取一条 TLV 记录。"
   },
   {
+   "t": "TlvLengthCodec",
+   "n": "TlvLengthCodec",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Serialization",
+   "h": "Serialization/type/TlvLengthCodec~54b1e94809.html",
+   "d": "BER/DER 长度字段编解码工具内核。"
+  },
+  {
+   "t": "TlvLengthCodec::TlvLengthCodec",
+   "n": "TlvLengthCodec",
+   "s": "TlvLengthCodec",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/TlvLengthCodec_TlvLengthCodec~f00335a0bc.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "TlvLengthCodec::EncodedSize",
+   "n": "EncodedSize",
+   "s": "TlvLengthCodec",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/TlvLengthCodec_EncodedSize~d5b6dac90e.html",
+   "d": "计算 DER 长度字段字节数。"
+  },
+  {
+   "t": "TlvLengthCodec::Encode",
+   "n": "Encode",
+   "s": "TlvLengthCodec",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/TlvLengthCodec_Encode~bfe900f072.html",
+   "d": "编码 DER 长度字段。"
+  },
+  {
+   "t": "TlvLengthCodec::Decode",
+   "n": "Decode",
+   "s": "TlvLengthCodec",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/TlvLengthCodec_Decode~e9e139f4db.html",
+   "d": "解码 DER 长度字段（拒绝非最短编码）。"
+  },
+  {
    "t": "UInt16BigEndian",
    "n": "UInt16BigEndian",
    "s": "",
@@ -483351,6 +487551,56 @@
    "m": "Serialization",
    "h": "Serialization/method/Utf16LeCodec_DecodeBytes~1e068c4c1f.html",
    "d": "把 UTF-16LE 字节流解码为 UTF-8 文本。"
+  },
+  {
+   "t": "Utf32Codec",
+   "n": "Utf32Codec",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Serialization",
+   "h": "Serialization/type/Utf32Codec~a0ddb8ab01.html",
+   "d": "UTF-32 与 UTF-8 互转工具内核。"
+  },
+  {
+   "t": "Utf32Codec::Utf32Codec",
+   "n": "Utf32Codec",
+   "s": "Utf32Codec",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/Utf32Codec_Utf32Codec~7e635c7767.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "Utf32Codec::EncodeCodePoint",
+   "n": "EncodeCodePoint",
+   "s": "Utf32Codec",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/Utf32Codec_EncodeCodePoint~7e5f6fd1fd.html",
+   "d": "将单个 Unicode 码点编码为 UTF-8。"
+  },
+  {
+   "t": "Utf32Codec::DecodeCodePoint",
+   "n": "DecodeCodePoint",
+   "s": "Utf32Codec",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/Utf32Codec_DecodeCodePoint~9dd3339f9b.html",
+   "d": "从 UTF-8 序列解码单个码点。"
+  },
+  {
+   "t": "Utf32Codec::FromUtf8",
+   "n": "FromUtf8",
+   "s": "Utf32Codec",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/Utf32Codec_FromUtf8~5162f03686.html",
+   "d": "把 UTF-8 文本转换为码点数组。"
   },
   {
    "t": "Utf8CodePointWriter",
@@ -484661,6 +488911,56 @@
    "m": "Serialization",
    "h": "Serialization/method/VarintSizeTable_Read~4f0b481240.html",
    "d": "解码一个值。"
+  },
+  {
+   "t": "VarintStreamKernels",
+   "n": "VarintStreamKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Serialization",
+   "h": "Serialization/type/VarintStreamKernels~f0b681ee0b.html",
+   "d": "LEB128 可变长整数流式内核内核。"
+  },
+  {
+   "t": "VarintStreamKernels::VarintStreamKernels",
+   "n": "VarintStreamKernels",
+   "s": "VarintStreamKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/VarintStreamKernels_VarintStreamKernels~b9fbebdb55.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "VarintStreamKernels::EncodedSize",
+   "n": "EncodedSize",
+   "s": "VarintStreamKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/VarintStreamKernels_EncodedSize~ee8cd1c03a.html",
+   "d": "计算 LEB128 编码字节数。"
+  },
+  {
+   "t": "VarintStreamKernels::Encode",
+   "n": "Encode",
+   "s": "VarintStreamKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/VarintStreamKernels_Encode~c144c53150.html",
+   "d": "将无符号整数编码为 LEB128。"
+  },
+  {
+   "t": "VarintStreamKernels::Decode",
+   "n": "Decode",
+   "s": "VarintStreamKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Serialization",
+   "h": "Serialization/method/VarintStreamKernels_Decode~566c6f138e.html",
+   "d": "解码 LEB128 整数。"
   },
   {
    "t": "VarintZigZagFast",
@@ -495103,6 +499403,56 @@
    "d": "按可见宽度补齐到指定列数（不改变已有 ANSI 样式）。"
   },
   {
+   "t": "AsciiArtBar",
+   "n": "AsciiArtBar",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/AsciiArtBar~284a347133.html",
+   "d": "ASCII 进度条与填充条渲染工具内核。"
+  },
+  {
+   "t": "AsciiArtBar::AsciiArtBar",
+   "n": "AsciiArtBar",
+   "s": "AsciiArtBar",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/AsciiArtBar_AsciiArtBar~ba8bcde171.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "AsciiArtBar::Render",
+   "n": "Render",
+   "s": "AsciiArtBar",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/AsciiArtBar_Render~ad6cd282ef.html",
+   "d": "按比例渲染进度条（不含括号）。"
+  },
+  {
+   "t": "AsciiArtBar::RenderBracketed",
+   "n": "RenderBracketed",
+   "s": "AsciiArtBar",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/AsciiArtBar_RenderBracketed~eec83f811d.html",
+   "d": "渲染带中括号的进度条。"
+  },
+  {
+   "t": "AsciiArtBar::PercentLength",
+   "n": "PercentLength",
+   "s": "AsciiArtBar",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/AsciiArtBar_PercentLength~0bcea0170c.html",
+   "d": "计算百分号标签（0%..100%）字符数。"
+  },
+  {
    "t": "AsciiCaseFold",
    "n": "AsciiCaseFold",
    "s": "",
@@ -495823,6 +500173,56 @@
    "d": "对 ASCII 字母执行 ROT13 变换。"
   },
   {
+   "t": "CamelCaseSplit",
+   "n": "CamelCaseSplit",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/CamelCaseSplit~e45185a2d3.html",
+   "d": "驼峰命名分词工具内核。"
+  },
+  {
+   "t": "CamelCaseSplit::CamelCaseSplit",
+   "n": "CamelCaseSplit",
+   "s": "CamelCaseSplit",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/CamelCaseSplit_CamelCaseSplit~8f847d2675.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "CamelCaseSplit::IsUpper",
+   "n": "IsUpper",
+   "s": "CamelCaseSplit",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/CamelCaseSplit_IsUpper~77bd6391eb.html",
+   "d": "判断大写字母。"
+  },
+  {
+   "t": "CamelCaseSplit::Split",
+   "n": "Split",
+   "s": "CamelCaseSplit",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/CamelCaseSplit_Split~260ecf5a7f.html",
+   "d": "按大小写与数字边界拆分驼峰标识符。"
+  },
+  {
+   "t": "CamelCaseSplit::JoinLower",
+   "n": "JoinLower",
+   "s": "CamelCaseSplit",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/CamelCaseSplit_JoinLower~876e869be9.html",
+   "d": "拆分后转小写并用分隔符连接。"
+  },
+  {
    "t": "CaseFoldHashFast",
    "n": "CaseFoldHashFast",
    "s": "",
@@ -495871,6 +500271,66 @@
    "m": "Text",
    "h": "Text/method/CaseFoldHashFast_FoldedCount~4f8e354c41.html",
    "d": "统计折叠后发生变化的字符个数。"
+  },
+  {
+   "t": "CharClassKernels",
+   "n": "CharClassKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/CharClassKernels~3d0f2155aa.html",
+   "d": "ASCII 字符分类批量扫描内核内核。"
+  },
+  {
+   "t": "CharClassKernels::CharClassKernels",
+   "n": "CharClassKernels",
+   "s": "CharClassKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/CharClassKernels_CharClassKernels~a9eaccd663.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "CharClassKernels::IsWhite",
+   "n": "IsWhite",
+   "s": "CharClassKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/CharClassKernels_IsWhite~2a673b2ba3.html",
+   "d": "判断 ASCII 空白字符。"
+  },
+  {
+   "t": "CharClassKernels::IsDigit",
+   "n": "IsDigit",
+   "s": "CharClassKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/CharClassKernels_IsDigit~4f8041b890.html",
+   "d": "判断 ASCII 十进制数字。"
+  },
+  {
+   "t": "CharClassKernels::IsHexDigit",
+   "n": "IsHexDigit",
+   "s": "CharClassKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/CharClassKernels_IsHexDigit~bc15cb1ba8.html",
+   "d": "判断 ASCII 十六进制数字。"
+  },
+  {
+   "t": "CharClassKernels::CountClass",
+   "n": "CountClass",
+   "s": "CharClassKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/CharClassKernels_CountClass~fffbe55ff1.html",
+   "d": "按位掩码统计字符类别数量（1=数字、2=字母、4=空白、8=十六进制）。"
   },
   {
    "t": "CharFrequencyScan",
@@ -495971,6 +500431,56 @@
    "m": "Text",
    "h": "Text/method/CollapseWhitespace_Apply~a7939398d6.html",
    "d": "把连续 ASCII 空白折叠为单个替换字符并去除首尾空白。"
+  },
+  {
+   "t": "ColumnLayoutKernels",
+   "n": "ColumnLayoutKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/ColumnLayoutKernels~e001ba713d.html",
+   "d": "制表分列宽度计算与行排版内核内核。"
+  },
+  {
+   "t": "ColumnLayoutKernels::ColumnLayoutKernels",
+   "n": "ColumnLayoutKernels",
+   "s": "ColumnLayoutKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/ColumnLayoutKernels_ColumnLayoutKernels~c11885869d.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "ColumnLayoutKernels::MeasureWidths",
+   "n": "MeasureWidths",
+   "s": "ColumnLayoutKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/ColumnLayoutKernels_MeasureWidths~b44c76d72b.html",
+   "d": "统计每个制表分割列的最大宽度。"
+  },
+  {
+   "t": "ColumnLayoutKernels::FormatRow",
+   "n": "FormatRow",
+   "s": "ColumnLayoutKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/ColumnLayoutKernels_FormatRow~9612eb7ab5.html",
+   "d": "按列宽填充空格排版一行。"
+  },
+  {
+   "t": "ColumnLayoutKernels::TotalWidth",
+   "n": "TotalWidth",
+   "s": "ColumnLayoutKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/ColumnLayoutKernels_TotalWidth~b71caaf781.html",
+   "d": "求各列宽之和。"
   },
   {
    "t": "CommonPrefixScan",
@@ -497913,6 +502423,56 @@
    "d": "统计控制字符个数。"
   },
   {
+   "t": "EscapeScanKernels",
+   "n": "EscapeScanKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/EscapeScanKernels~3a0aeb2bee.html",
+   "d": "转义序列扫描与还原内核内核。"
+  },
+  {
+   "t": "EscapeScanKernels::EscapeScanKernels",
+   "n": "EscapeScanKernels",
+   "s": "EscapeScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/EscapeScanKernels_EscapeScanKernels~e25bf7ec5d.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "EscapeScanKernels::CountEscapes",
+   "n": "CountEscapes",
+   "s": "EscapeScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/EscapeScanKernels_CountEscapes~7d6520f49e.html",
+   "d": "统计反斜杠转义序列数量。"
+  },
+  {
+   "t": "EscapeScanKernels::UnescapeLite",
+   "n": "UnescapeLite",
+   "s": "EscapeScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/EscapeScanKernels_UnescapeLite~dc2bae9274.html",
+   "d": "还原常见转义序列（\\n、\\t、\\r、\\\\、\\\"）。"
+  },
+  {
+   "t": "EscapeScanKernels::EscapeNonPrintable",
+   "n": "EscapeNonPrintable",
+   "s": "EscapeScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/EscapeScanKernels_EscapeNonPrintable~6be4a40ab9.html",
+   "d": "把低于 0x20 的字符转义为 \\xNN。"
+  },
+  {
    "t": "GlobMatcher",
    "n": "GlobMatcher",
    "s": "",
@@ -499023,6 +503583,66 @@
    "d": "计算偏移所在行的列号（0 起算，按字节）。"
   },
   {
+   "t": "LineSliceKernels",
+   "n": "LineSliceKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/LineSliceKernels~334833f0fc.html",
+   "d": "行边界扫描与切片内核内核。"
+  },
+  {
+   "t": "LineSliceKernels::LineSliceKernels",
+   "n": "LineSliceKernels",
+   "s": "LineSliceKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/LineSliceKernels_LineSliceKernels~0e707fbdc1.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "LineSliceKernels::CountLines",
+   "n": "CountLines",
+   "s": "LineSliceKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/LineSliceKernels_CountLines~96ff29e454.html",
+   "d": "统计文本行数，末尾换行不额外计行。"
+  },
+  {
+   "t": "LineSliceKernels::LineBounds",
+   "n": "LineBounds",
+   "s": "LineSliceKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/LineSliceKernels_LineBounds~b5d065ec10.html",
+   "d": "查询指定行的起始偏移与长度（不含换行符）。"
+  },
+  {
+   "t": "LineSliceKernels::LineAt",
+   "n": "LineAt",
+   "s": "LineSliceKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/LineSliceKernels_LineAt~21bed76125.html",
+   "d": "提取指定行内容到输出字符串。"
+  },
+  {
+   "t": "LineSliceKernels::MaxLineLength",
+   "n": "MaxLineLength",
+   "s": "LineSliceKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/LineSliceKernels_MaxLineLength~c2180c4b98.html",
+   "d": "求最长行长度（不含换行符）。"
+  },
+  {
    "t": "LineStartsScan",
    "n": "LineStartsScan",
    "s": "",
@@ -499071,6 +503691,56 @@
    "m": "Text",
    "h": "Text/method/LineStartsScan_LineRange~f4edf47d83.html",
    "d": "取指定行的字节范围。"
+  },
+  {
+   "t": "LineWrapGreedy",
+   "n": "LineWrapGreedy",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/LineWrapGreedy~d14da2d0fb.html",
+   "d": "贪心按词换行排版工具内核。"
+  },
+  {
+   "t": "LineWrapGreedy::LineWrapGreedy",
+   "n": "LineWrapGreedy",
+   "s": "LineWrapGreedy",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/LineWrapGreedy_LineWrapGreedy~e4b1ce8720.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "LineWrapGreedy::IsSpace",
+   "n": "IsSpace",
+   "s": "LineWrapGreedy",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/LineWrapGreedy_IsSpace~6e2224fa53.html",
+   "d": "判断空白字符。"
+  },
+  {
+   "t": "LineWrapGreedy::Wrap",
+   "n": "Wrap",
+   "s": "LineWrapGreedy",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/LineWrapGreedy_Wrap~1b9ac3e0c4.html",
+   "d": "按最大宽度贪心换行，超长单词整词独占一行。"
+  },
+  {
+   "t": "LineWrapGreedy::CountLines",
+   "n": "CountLines",
+   "s": "LineWrapGreedy",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/LineWrapGreedy_CountLines~8e5db68929.html",
+   "d": "统计输出文本行数。"
   },
   {
    "t": "MarkdownRenderer",
@@ -500603,6 +505273,56 @@
    "d": "规范化感知的简单大小写折叠，可用于大小写不敏感的去重与搜索。"
   },
   {
+   "t": "NumberFormatKernels",
+   "n": "NumberFormatKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/NumberFormatKernels~0166c001bd.html",
+   "d": "整数快速格式化与分组内核内核。"
+  },
+  {
+   "t": "NumberFormatKernels::NumberFormatKernels",
+   "n": "NumberFormatKernels",
+   "s": "NumberFormatKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/NumberFormatKernels_NumberFormatKernels~fc782e8ff1.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "NumberFormatKernels::FormatUInt",
+   "n": "FormatUInt",
+   "s": "NumberFormatKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/NumberFormatKernels_FormatUInt~405837b004.html",
+   "d": "按 2 至 16 进制格式化无符号整数。"
+  },
+  {
+   "t": "NumberFormatKernels::FormatPadded",
+   "n": "FormatPadded",
+   "s": "NumberFormatKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/NumberFormatKernels_FormatPadded~825cb08347.html",
+   "d": "定宽右对齐格式化十进制整数。"
+  },
+  {
+   "t": "NumberFormatKernels::ThousandsGroup",
+   "n": "ThousandsGroup",
+   "s": "NumberFormatKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/NumberFormatKernels_ThousandsGroup~2146aaeee1.html",
+   "d": "按千位分组格式化十进制整数。"
+  },
+  {
    "t": "NumberScanKernels",
    "n": "NumberScanKernels",
    "s": "",
@@ -500961,6 +505681,96 @@
    "m": "Text",
    "h": "Text/method/QuoteScanFast_InnerLength~a596b2f90b.html",
    "d": "取引号内文本长度（不含引号）。"
+  },
+  {
+   "t": "QuoteScanKernels",
+   "n": "QuoteScanKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/QuoteScanKernels~a4f728d211.html",
+   "d": "引号感知扫描与去引号内核内核。"
+  },
+  {
+   "t": "QuoteScanKernels::QuoteScanKernels",
+   "n": "QuoteScanKernels",
+   "s": "QuoteScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/QuoteScanKernels_QuoteScanKernels~47e8e4d5ea.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "QuoteScanKernels::FindUnquoted",
+   "n": "FindUnquoted",
+   "s": "QuoteScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/QuoteScanKernels_FindUnquoted~2e703cf547.html",
+   "d": "查找不在引号内的目标字符。"
+  },
+  {
+   "t": "QuoteScanKernels::CountUnquoted",
+   "n": "CountUnquoted",
+   "s": "QuoteScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/QuoteScanKernels_CountUnquoted~38090e942e.html",
+   "d": "统计不在引号内的目标字符数量。"
+  },
+  {
+   "t": "QuoteScanKernels::Unquote",
+   "n": "Unquote",
+   "s": "QuoteScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/QuoteScanKernels_Unquote~2ef725142b.html",
+   "d": "移除首尾成对引号并还原转义字符。"
+  },
+  {
+   "t": "ReadableDuration",
+   "n": "ReadableDuration",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/ReadableDuration~949f538ee6.html",
+   "d": "可读时长格式化工具内核。"
+  },
+  {
+   "t": "ReadableDuration::ReadableDuration",
+   "n": "ReadableDuration",
+   "s": "ReadableDuration",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/ReadableDuration_ReadableDuration~1d6bc990a3.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "ReadableDuration::Format",
+   "n": "Format",
+   "s": "ReadableDuration",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/ReadableDuration_Format~4826b92e81.html",
+   "d": "把毫秒格式化为由天/时/分/秒组成的紧凑文本。"
+  },
+  {
+   "t": "ReadableDuration::ParseUnit",
+   "n": "ParseUnit",
+   "s": "ReadableDuration",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/ReadableDuration_ParseUnit~04b7ae10be.html",
+   "d": "解析类似 2d3h4m5s 的紧凑时长文本。"
   },
   {
    "t": "ReadingTime",
@@ -502343,6 +507153,36 @@
    "d": "统计折叠后需要的字节数（不修改输入）。"
   },
   {
+   "t": "SqlLikeMatch",
+   "n": "SqlLikeMatch",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/SqlLikeMatch~e597b032f3.html",
+   "d": "SQL LIKE 模式匹配工具内核。"
+  },
+  {
+   "t": "SqlLikeMatch::SqlLikeMatch",
+   "n": "SqlLikeMatch",
+   "s": "SqlLikeMatch",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/SqlLikeMatch_SqlLikeMatch~9207811d9a.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "SqlLikeMatch::Match",
+   "n": "Match",
+   "s": "SqlLikeMatch",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/SqlLikeMatch_Match~edd8f83402.html",
+   "d": "匹配 %（任意串）与 _（单字符）模式，支持转义。"
+  },
+  {
    "t": "BasicStringAlgorithms",
    "n": "BasicStringAlgorithms",
    "s": "",
@@ -503541,6 +508381,46 @@
    "m": "Text",
    "h": "Text/method/SwapCase_Apply~5521f7380c.html",
    "d": "交换 ASCII 字母的大小写，其他字节保持不变。"
+  },
+  {
+   "t": "TabExpand",
+   "n": "TabExpand",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/TabExpand~3a9d789412.html",
+   "d": "制表符按停靠位展开工具内核。"
+  },
+  {
+   "t": "TabExpand::TabExpand",
+   "n": "TabExpand",
+   "s": "TabExpand",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/TabExpand_TabExpand~2c12dca750.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "TabExpand::Expand",
+   "n": "Expand",
+   "s": "TabExpand",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/TabExpand_Expand~04b3fc456d.html",
+   "d": "按固定制表宽度展开制表符。"
+  },
+  {
+   "t": "TabExpand::VisualColumn",
+   "n": "VisualColumn",
+   "s": "TabExpand",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/TabExpand_VisualColumn~22b31f46a0.html",
+   "d": "计算展开后的末尾列号。"
   },
   {
    "t": "TabExpandFast",
@@ -508803,6 +513683,46 @@
    "d": "统计码点个数（代理对算一个）"
   },
   {
+   "t": "UnicodeEscapeDecode",
+   "n": "UnicodeEscapeDecode",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/UnicodeEscapeDecode~d40eec7dff.html",
+   "d": "JSON \\uXXXX 转义序列解码工具内核。"
+  },
+  {
+   "t": "UnicodeEscapeDecode::UnicodeEscapeDecode",
+   "n": "UnicodeEscapeDecode",
+   "s": "UnicodeEscapeDecode",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/UnicodeEscapeDecode_UnicodeEscapeDecode~55d6fc32b0.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "UnicodeEscapeDecode::HexValue",
+   "n": "HexValue",
+   "s": "UnicodeEscapeDecode",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/UnicodeEscapeDecode_HexValue~3fa0e22ce3.html",
+   "d": "解析单个十六进制字符。"
+  },
+  {
+   "t": "UnicodeEscapeDecode::Decode",
+   "n": "Decode",
+   "s": "UnicodeEscapeDecode",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/UnicodeEscapeDecode_Decode~821ef060fc.html",
+   "d": "把 \\uXXXX 与代理对解码为 UTF-8。"
+  },
+  {
    "t": "ReplacementCodePoint",
    "n": "ReplacementCodePoint",
    "s": "",
@@ -509623,6 +514543,56 @@
    "d": "校验并解出 index 处的码点与占用字节数。"
   },
   {
+   "t": "Utf8ValidateKernels",
+   "n": "Utf8ValidateKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/Utf8ValidateKernels~5dbe5026d8.html",
+   "d": "严格 UTF-8 校验与码点计数内核内核。"
+  },
+  {
+   "t": "Utf8ValidateKernels::Utf8ValidateKernels",
+   "n": "Utf8ValidateKernels",
+   "s": "Utf8ValidateKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/Utf8ValidateKernels_Utf8ValidateKernels~b093d4f717.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "Utf8ValidateKernels::FirstInvalid",
+   "n": "FirstInvalid",
+   "s": "Utf8ValidateKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/Utf8ValidateKernels_FirstInvalid~1df7edc0fa.html",
+   "d": "定位首个非法 UTF-8 字节位置。"
+  },
+  {
+   "t": "Utf8ValidateKernels::Validate",
+   "n": "Validate",
+   "s": "Utf8ValidateKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/Utf8ValidateKernels_Validate~6176e2c077.html",
+   "d": "校验文本是否为严格合法 UTF-8。"
+  },
+  {
+   "t": "Utf8ValidateKernels::CountCodePoints",
+   "n": "CountCodePoints",
+   "s": "Utf8ValidateKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/Utf8ValidateKernels_CountCodePoints~996bceeaaa.html",
+   "d": "统计 UTF-8 码点数量，非法序列返回 0。"
+  },
+  {
    "t": "WhitespaceKernels",
    "n": "WhitespaceKernels",
    "s": "",
@@ -510011,6 +514981,66 @@
    "m": "Text",
    "h": "Text/method/WordFrequency_TopK~34ad95945b.html",
    "d": "统计并取前 k 个高频词。"
+  },
+  {
+   "t": "WordScanKernels",
+   "n": "WordScanKernels",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Text",
+   "h": "Text/type/WordScanKernels~4d4b6d20c3.html",
+   "d": "ASCII 单词边界扫描内核内核。"
+  },
+  {
+   "t": "WordScanKernels::WordScanKernels",
+   "n": "WordScanKernels",
+   "s": "WordScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/WordScanKernels_WordScanKernels~4b8da20cc1.html",
+   "d": "静态类，禁止实例化。"
+  },
+  {
+   "t": "WordScanKernels::IsWordChar",
+   "n": "IsWordChar",
+   "s": "WordScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/WordScanKernels_IsWordChar~1c604d5077.html",
+   "d": "判断 ASCII 字母或数字。"
+  },
+  {
+   "t": "WordScanKernels::CountWords",
+   "n": "CountWords",
+   "s": "WordScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/WordScanKernels_CountWords~3aa21701b3.html",
+   "d": "统计连续单词段数量。"
+  },
+  {
+   "t": "WordScanKernels::WordBounds",
+   "n": "WordBounds",
+   "s": "WordScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/WordScanKernels_WordBounds~c1cb61bfcc.html",
+   "d": "获取零基第 index 个单词的边界。"
+  },
+  {
+   "t": "WordScanKernels::LongestWordLength",
+   "n": "LongestWordLength",
+   "s": "WordScanKernels",
+   "k": "method",
+   "kl": "方法",
+   "m": "Text",
+   "h": "Text/method/WordScanKernels_LongestWordLength~1f471be9f9.html",
+   "d": "求最长单词长度。"
   },
   {
    "t": "TextEncoderSettings",

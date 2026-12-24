@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 65 |
-| 类型 / 别名 | 175 |
-| 方法 / 函数 | 723 |
+| 头文件 | 71 |
+| 类型 / 别名 | 181 |
+| 方法 / 函数 | 746 |
 | 字段 | 152 |
 | 枚举值 | 52 |
-| 符号总数 | 1102 |
-| 已文档化 | 1102 |
+| 符号总数 | 1131 |
+| 已文档化 | 1131 |
 
 ## 头文件
 
@@ -20,6 +20,7 @@
 - `ASL/Cryptography/Base32Crockford.h`
 - `ASL/Cryptography/Base32Kernels.h`
 - `ASL/Cryptography/Base45.h`
+- `ASL/Cryptography/Base64StreamKernels.h`
 - `ASL/Cryptography/Blake2.h`
 - `ASL/Cryptography/Blake3.h`
 - `ASL/Cryptography/ChaCha20Poly1305.h`
@@ -34,6 +35,7 @@
 - `ASL/Cryptography/Cryptography.h`
 - `ASL/Cryptography/CtCompareBytes.h`
 - `ASL/Cryptography/Curves.h`
+- `ASL/Cryptography/DigestMixKernels.h`
 - `ASL/Cryptography/Djb2Hash.h`
 - `ASL/Cryptography/Dsa.h`
 - `ASL/Cryptography/Ecdh.h`
@@ -48,6 +50,7 @@
 - `ASL/Cryptography/HexNibbleDecode.h`
 - `ASL/Cryptography/Hkdf.h`
 - `ASL/Cryptography/HmacDrbg.h`
+- `ASL/Cryptography/HmacXorPad.h`
 - `ASL/Cryptography/IncrementalHash.h`
 - `ASL/Cryptography/JenkinsOneAtATime.h`
 - `ASL/Cryptography/KeyWrap.h`
@@ -55,6 +58,7 @@
 - `ASL/Cryptography/Mix32.h`
 - `ASL/Cryptography/Mix64.h`
 - `ASL/Cryptography/ModularArithmetic.h`
+- `ASL/Cryptography/MurmurFinalizerLite.h`
 - `ASL/Cryptography/OneTimePassword.h`
 - `ASL/Cryptography/Operations.h`
 - `ASL/Cryptography/ParityCheck.h`
@@ -69,12 +73,14 @@
 - `ASL/Cryptography/Sha3.h`
 - `ASL/Cryptography/Sha384.h`
 - `ASL/Cryptography/SipHash.h`
+- `ASL/Cryptography/SipRoundLite.h`
 - `ASL/Cryptography/Sm3Sm4.h`
 - `ASL/Cryptography/Symmetric.h`
 - `ASL/Cryptography/X509Certificate.h`
 - `ASL/Cryptography/X509Verify.h`
 - `ASL/Cryptography/XorBytesFast.h`
 - `ASL/Cryptography/XorFold32.h`
+- `ASL/Cryptography/XorFoldKernels.h`
 - `ASL/Cryptography/XorMaskApply.h`
 - `ASL/Cryptography/XorStreamKernels.h`
 - `ASL/Cryptography/Xoshiro.h`
@@ -1514,6 +1520,69 @@ static bool Decode(const StringView& text, Collections::List<Byte>& output)
 - 参数 `text`：编码文本。
 - 参数 `output`：输出字节；失败时不修改。
 - 返回：长度非法 / 字符越界时 false。
+## ASL/Cryptography/Base64StreamKernels.h
+
+#### `Base64StreamKernels`（类型）
+
+```cpp
+class Base64StreamKernels final {
+```
+
+分块 Base64 流式编解码内核内核。
+
+#### `Base64StreamKernels::Base64StreamKernels`（方法）
+
+```cpp
+Base64StreamKernels()
+```
+
+静态类，禁止实例化。
+
+#### `Base64StreamKernels::EncodedSize`（方法）
+
+```cpp
+static SizeType EncodedSize(SizeType byteCount) noexcept
+```
+
+计算编码后字符数（含填充）。
+
+- 参数 `byteCount`：输入字节数。
+- 返回：输出字符数。
+#### `Base64StreamKernels::Encode`（方法）
+
+```cpp
+static SizeType Encode(const UInt8* input, SizeType length, char* output) noexcept
+```
+
+按 3 字节分组编码为标准 Base64。
+
+- 参数 `input`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `output`：输出缓冲。
+- 返回：输出字符数。
+#### `Base64StreamKernels::DecodeChar`（方法）
+
+```cpp
+static int DecodeChar(char ch) noexcept
+```
+
+将 Base64 字符映射到 0..63。
+
+- 参数 `ch`：输入字符。
+- 返回：映射值，非法返回 -1。
+#### `Base64StreamKernels::Decode`（方法）
+
+```cpp
+static SizeType Decode(const char* text, SizeType length, UInt8* output, SizeType& written) noexcept
+```
+
+解码标准 Base64 文本。
+
+- 参数 `text`：输入文本。
+- 参数 `length`：字符数。
+- 参数 `output`：输出缓冲。
+- 参数 `written`：输出字节数。
+- 返回：消耗字符数，非法返回 0。
 ## ASL/Cryptography/Blake2.h
 
 #### `Blake2b`（类型）
@@ -3383,6 +3452,58 @@ static Collections::List<Byte> EmptyEarlySecret()
 全零的 early secret（没有 PSK 时）
 
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Cryptography/DigestMixKernels.h
+
+#### `DigestMixKernels`（类型）
+
+```cpp
+class DigestMixKernels final {
+```
+
+32/64 位雪崩混合与摘要内核内核。
+
+#### `DigestMixKernels::DigestMixKernels`（方法）
+
+```cpp
+DigestMixKernels()
+```
+
+静态类，禁止实例化。
+
+#### `DigestMixKernels::Mix32`（方法）
+
+```cpp
+static UInt32 Mix32(UInt32 value, UInt32 seed) noexcept
+```
+
+32 位雪崩混合。
+
+- 参数 `value`：输入值。
+- 参数 `seed`：混合种子。
+- 返回：混合结果。
+#### `DigestMixKernels::Mix64`（方法）
+
+```cpp
+static UInt64 Mix64(UInt64 value, UInt64 seed) noexcept
+```
+
+64 位 SplitMix 风格混合。
+
+- 参数 `value`：输入值。
+- 参数 `seed`：混合种子。
+- 返回：混合结果。
+#### `DigestMixKernels::Avalanche`（方法）
+
+```cpp
+static UInt32 Avalanche(const UInt8* data, SizeType length, UInt32 seed = 0u) noexcept
+```
+
+对字节流执行 32 位混合摘要。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `seed`：初始种子。
+- 返回：32 位摘要。
 ## ASL/Cryptography/Djb2Hash.h
 
 #### `Djb2Hash`（类型）
@@ -5783,6 +5904,50 @@ bool Generate(Byte* output, SizeType outputLen, const void* addin = nullptr, Siz
 - 参数 `addinLen`：附加输入字节数。
 - 返回：成功返回 true；未实例化、计数器超过 2^48、请求超长或缓冲为空时返回 false。
 - 说明：生成前后各调用一次 Update(addin)：前者让附加输入影响本次输出，后者是规范要求的 状态后处理，使同一附加输入不会在连续请求间以完全相同的方式重复注入。 所有拒绝分支都放在写 output 之前，保证失败时输出缓冲不被部分覆盖。 V 超过请求长度的部分按规范截断（左取 outputLen 字节）。
+## ASL/Cryptography/HmacXorPad.h
+
+#### `HmacXorPad`（类型）
+
+```cpp
+class HmacXorPad final {
+```
+
+HMAC 密钥填充与掩码工具内核。
+
+#### `HmacXorPad::HmacXorPad`（方法）
+
+```cpp
+HmacXorPad()
+```
+
+静态类，禁止实例化。
+
+#### `HmacXorPad::MakePads`（方法）
+
+```cpp
+static void MakePads(const UInt8* key, SizeType length, UInt8* inner, UInt8* outer) noexcept
+```
+
+按块大小 64 生成 ipad/opad 密钥块。
+
+- 参数 `key`：输入密钥。
+- 参数 `length`：密钥长度。
+- 参数 `inner`：输出 64 字节 ipad 块。
+- 参数 `outer`：输出 64 字节 opad 块。
+- 返回：无返回值。
+#### `HmacXorPad::XorWithMask`（方法）
+
+```cpp
+static void XorWithMask(UInt8* data, SizeType length, const UInt8* mask, SizeType maskLength) noexcept
+```
+
+原地按循环掩码异或数据块。
+
+- 参数 `data`：目标字节。
+- 参数 `length`：字节数。
+- 参数 `mask`：掩码字节。
+- 参数 `maskLength`：掩码长度。
+- 返回：无返回值。
 ## ASL/Cryptography/IncrementalHash.h
 
 #### `HashAlgorithmName`（类型）
@@ -6300,6 +6465,56 @@ static bool Inverse(UInt64 value, UInt64 modulus, UInt64& inverse) noexcept
 - 参数 `modulus`：模数。
 - 参数 `inverse`：输出逆元。
 - 返回：存在逆元返回 true。
+## ASL/Cryptography/MurmurFinalizerLite.h
+
+#### `MurmurFinalizerLite`（类型）
+
+```cpp
+class MurmurFinalizerLite final {
+```
+
+MurmurHash3 终结混合工具内核。
+
+#### `MurmurFinalizerLite::MurmurFinalizerLite`（方法）
+
+```cpp
+MurmurFinalizerLite()
+```
+
+静态类，禁止实例化。
+
+#### `MurmurFinalizerLite::Fmix32`（方法）
+
+```cpp
+static UInt32 Fmix32(UInt32 value) noexcept
+```
+
+32 位 Murmur3 终结混合。
+
+- 参数 `value`：输入值。
+- 返回：混合结果。
+#### `MurmurFinalizerLite::Fmix64`（方法）
+
+```cpp
+static UInt64 Fmix64(UInt64 value) noexcept
+```
+
+64 位 Murmur3 终结混合。
+
+- 参数 `value`：输入值。
+- 返回：混合结果。
+#### `MurmurFinalizerLite::HashBytes`（方法）
+
+```cpp
+static UInt32 HashBytes(const UInt8* data, SizeType length, UInt32 seed = 0u) noexcept
+```
+
+按 4 字节块计算 Murmur3 风格 32 位摘要。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `seed`：初始种子。
+- 返回：32 位摘要。
 ## ASL/Cryptography/OneTimePassword.h
 
 #### `OtpHashMode`（类型）
@@ -9022,6 +9237,49 @@ UInt64 Final() const noexcept
 
 - 返回：64 位哈希值，与 `Compute24` 对同一消息的结果相同。
 - 说明：在状态副本上执行：把残余字节与 `(length & 0xff) << 56` 拼成末块， 做 `v3 ^= b` / 2 轮 SipRound / `v0 ^= b`，再 `v2 ^= 0xff` 并做 4 轮终结，最后返回四个状态字的异或。先复制再终结是为了让 调用方无需"再算一次"就能取到结果，且避免 const 接口修改成员。
+## ASL/Cryptography/SipRoundLite.h
+
+#### `SipRoundLite`（类型）
+
+```cpp
+class SipRoundLite final {
+```
+
+SipHash 单轮变换工具内核。
+
+#### `SipRoundLite::SipRoundLite`（方法）
+
+```cpp
+SipRoundLite()
+```
+
+静态类，禁止实例化。
+
+#### `SipRoundLite::SipRound`（方法）
+
+```cpp
+static void SipRound(UInt64& v0, UInt64& v1, UInt64& v2, UInt64& v3) noexcept
+```
+
+执行一轮 SipHash 状态变换。
+
+- 参数 `v0`：状态字 0（输入输出）。
+- 参数 `v1`：状态字 1（输入输出）。
+- 参数 `v2`：状态字 2（输入输出）。
+- 参数 `v3`：状态字 3（输入输出）。
+- 返回：无返回值。
+#### `SipRoundLite::DigestBlock`（方法）
+
+```cpp
+static UInt64 DigestBlock(UInt64 k0, UInt64 k1, UInt64 word) noexcept
+```
+
+对单个 64 位消息字执行 2+4+2 轮 SipHash。
+
+- 参数 `k0`：密钥字 0。
+- 参数 `k1`：密钥字 1。
+- 参数 `word`：消息字。
+- 返回：64 位摘要。
 ## ASL/Cryptography/Sm3Sm4.h
 
 #### `Sm3`（类型）
@@ -10273,6 +10531,61 @@ static UInt32 Compute(const UInt8* data, SizeType length)
 - 参数 `data`：输入字节数组。
 - 参数 `length`：字节数。
 - 返回：32 位折叠校验值。
+## ASL/Cryptography/XorFoldKernels.h
+
+#### `XorFoldKernels`（类型）
+
+```cpp
+class XorFoldKernels final {
+```
+
+异或折叠与流式异或内核内核。
+
+#### `XorFoldKernels::XorFoldKernels`（方法）
+
+```cpp
+XorFoldKernels()
+```
+
+静态类，禁止实例化。
+
+#### `XorFoldKernels::Fold32`（方法）
+
+```cpp
+static UInt32 Fold32(const UInt8* data, SizeType length, UInt32 seed = 0u) noexcept
+```
+
+按 4 字节异或折叠成 32 位值。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `seed`：初始值。
+- 返回：折叠结果。
+#### `XorFoldKernels::XorBuffer`（方法）
+
+```cpp
+static void XorBuffer(UInt8* target, SizeType length, const UInt8* key, SizeType keyLength) noexcept
+```
+
+原地按循环密钥异或缓冲区。
+
+- 参数 `target`：目标缓冲区。
+- 参数 `length`：字节数。
+- 参数 `key`：密钥字节。
+- 参数 `keyLength`：密钥长度。
+- 返回：无返回值。
+#### `XorFoldKernels::RollingXor`（方法）
+
+```cpp
+static UInt8 RollingXor(const UInt8* data, SizeType length, UInt8 seed) noexcept
+```
+
+逐字节滚动异或。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `seed`：初始字节。
+- 返回：滚动异或结果。
 ## ASL/Cryptography/XorMaskApply.h
 
 #### `XorMaskApply`（类型）

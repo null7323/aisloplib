@@ -4372,3 +4372,303 @@
 
 // ---- 第 1951 批：字节码指令字编解码 ----
 #include "Scripting/BytecodeWord.h"
+
+// ---- 第 2002 批：AppleDouble 资源分叉头解析 ----
+#include "Formats/AppleDoubleHeader.h"
+
+// ---- 第 2003 批：Apple 二进制 plist 头解析 ----
+#include "Formats/BplistHeader.h"
+
+// ---- 第 2004 批：Debian control 段落字段解析 ----
+#include "Formats/DebControlParse.h"
+
+// ---- 第 2005 批：Mach-O Universal 胖二进制头解析 ----
+#include "Formats/FatMachOHeader.h"
+
+// ---- 第 2006 批：LHA/LZH 归档头基础解析 ----
+#include "Formats/LhaHeader.h"
+
+// ---- 第 2007 批：Mach-O 加载命令基础解析 ----
+#include "Formats/MachoLoadCommand.h"
+
+// ---- 第 2008 批：iNES 卡带头解析 ----
+#include "Formats/NesRomHeader.h"
+
+// ---- 第 2009 批：PE 资源目录表解析 ----
+#include "Formats/PeResourceDirectory.h"
+
+// ---- 第 2010 批：UDF 卷描述符标签解析 ----
+#include "Formats/UdfVolumeDescriptor.h"
+
+// ---- 第 2011 批：ZIP 本地文件头解析 ----
+#include "Formats/ZipLocalFileHeader.h"
+
+// ---- 第 2012 批：驼峰命名分词工具 ----
+#include "Text/CamelCaseSplit.h"
+
+// ---- 第 2013 批：贪心按词换行排版工具 ----
+#include "Text/LineWrapGreedy.h"
+
+// ---- 第 2014 批：制表符按停靠位展开工具 ----
+#include "Text/TabExpand.h"
+
+// ---- 第 2015 批：ASCII 进度条与填充条渲染工具 ----
+#include "Text/AsciiArtBar.h"
+
+// ---- 第 2016 批：可读时长格式化工具 ----
+#include "Text/ReadableDuration.h"
+
+// ---- 第 2017 批：SQL LIKE 模式匹配工具 ----
+#include "Text/SqlLikeMatch.h"
+
+// ---- 第 2018 批：JSON \uXXXX 转义序列解码工具 ----
+#include "Text/UnicodeEscapeDecode.h"
+
+// ---- 第 2019 批：HTTP Via 代理链解析工具 ----
+#include "Net/HttpViaParse.h"
+
+// ---- 第 2020 批：SMTP 回复码与多行文本解析工具 ----
+#include "Net/SmtpReplyParse.h"
+
+// ---- 第 2021 批：URL authority 用户信息拆分工具 ----
+#include "Net/UrlUserInfoSplit.h"
+
+// ---- 第 2022 批：Accept-Language 质量值解析工具 ----
+#include "Net/AcceptLanguageParse.h"
+
+// ---- 第 2023 批：IPv6 字符串压缩与解析轻量工具 ----
+#include "Net/Ipv6CompressLite.h"
+
+// ---- 第 2024 批：MessagePack 头字节解码工具 ----
+#include "Serialization/MsgPackHeadDecode.h"
+
+// ---- 第 2025 批：JSON Pointer 转义与分段工具 ----
+#include "Serialization/JsonPointerEscape.h"
+
+// ---- 第 2026 批：UTF-32 与 UTF-8 互转工具 ----
+#include "Serialization/Utf32Codec.h"
+
+// ---- 第 2027 批：Base45 编解码工具（RFC 9285） ----
+#include "Serialization/Base45Codec.h"
+
+// ---- 第 2028 批：BER/DER 长度字段编解码工具 ----
+#include "Serialization/TlvLengthCodec.h"
+
+// ---- 第 2029 批：双类别交叉频数统计工具 ----
+#include "Data/CrossTabCount.h"
+
+// ---- 第 2030 批：均值标准差标准化工具 ----
+#include "Data/ZScoreNorm.h"
+
+// ---- 第 2031 批：卡方拟合优度统计量工具 ----
+#include "Data/ChiSquareStats.h"
+
+// ---- 第 2032 批：滑动窗口均值与极值工具 ----
+#include "Data/MovingStats.h"
+
+// ---- 第 2033 批：稀疏向量点积与合并工具 ----
+#include "Data/SparseVectorOps.h"
+
+// ---- 第 2034 批：原子写入临时路径生成工具 ----
+#include "IO/AtomicTempPath.h"
+
+// ---- 第 2035 批：文件大小可读格式化工具 ----
+#include "IO/FileSizeFormat.h"
+
+// ---- 第 2036 批：路径层级深度工具 ----
+#include "IO/DirectoryDepth.h"
+
+// ---- 第 2037 批：相对路径计算工具 ----
+#include "IO/PathRelativeTo.h"
+
+// ---- 第 2038 批：CPU 时间片格式化工具 ----
+#include "Runtime/CpuTimeFormat.h"
+
+// ---- 第 2039 批：有限次重试策略轻量工具 ----
+#include "Runtime/RetryPolicyLite.h"
+
+// ---- 第 2040 批：轻量命令行参数解析工具 ----
+#include "Runtime/ParsedArgsLite.h"
+
+// ---- 第 2041 批：日志模板归一化与哈希工具 ----
+#include "Diagnostics/LogTemplateHash.h"
+
+// ---- 第 2042 批：延迟分桶与分位数估算工具 ----
+#include "Diagnostics/LatencyHistogram.h"
+
+// ---- 第 2043 批：MurmurHash3 终结混合工具 ----
+#include "Cryptography/MurmurFinalizerLite.h"
+
+// ---- 第 2044 批：SipHash 单轮变换工具 ----
+#include "Cryptography/SipRoundLite.h"
+
+// ---- 第 2045 批：HMAC 密钥填充与掩码工具 ----
+#include "Cryptography/HmacXorPad.h"
+
+// ---- 第 2046 批：C++ 头文件引用关系提取工具 ----
+#include "CodeDom/CppIncludeGraph.h"
+
+// ---- 第 2047 批：宏参数列表拆分工具 ----
+#include "CodeDom/MacroArgSplit.h"
+
+// ---- 第 2048 批：XML 文档标签值提取工具 ----
+#include "CodeDom/DocTagExtract.h"
+
+// ---- 第 2049 批：脚本调用栈帧轻量工具 ----
+#include "Scripting/StackFrameLite.h"
+
+// ---- 第 2050 批：定容操作码分派表工具 ----
+#include "Scripting/OpcodeDispatchTable.h"
+
+// ---- 第 2051 批：无全排序 Top-K 选择工具 ----
+#include "Algorithms/TopKSelection.h"
+
+// ---- 第 1952 批：ASCII 字符分类批量扫描内核 ----
+#include "Text/CharClassKernels.h"
+
+// ---- 第 1953 批：行边界扫描与切片内核 ----
+#include "Text/LineSliceKernels.h"
+
+// ---- 第 1954 批：严格 UTF-8 校验与码点计数内核 ----
+#include "Text/Utf8ValidateKernels.h"
+
+// ---- 第 1955 批：ASCII 单词边界扫描内核 ----
+#include "Text/WordScanKernels.h"
+
+// ---- 第 1956 批：引号感知扫描与去引号内核 ----
+#include "Text/QuoteScanKernels.h"
+
+// ---- 第 1957 批：整数快速格式化与分组内核 ----
+#include "Text/NumberFormatKernels.h"
+
+// ---- 第 1958 批：转义序列扫描与还原内核 ----
+#include "Text/EscapeScanKernels.h"
+
+// ---- 第 1959 批：制表分列宽度计算与行排版内核 ----
+#include "Text/ColumnLayoutKernels.h"
+
+// ---- 第 1960 批：最大/最小子段和高性能内核 ----
+#include "Algorithms/KadaneKernels.h"
+
+// ---- 第 1961 批：有序双指针与原地分区内核 ----
+#include "Algorithms/TwoPointerKernels.h"
+
+// ---- 第 1962 批：异或前缀指纹与区间快速比对内核 ----
+#include "Algorithms/PrefixHashKernels.h"
+
+// ---- 第 1963 批：快速选择与分位数计算内核 ----
+#include "Algorithms/HeapSelectKernels.h"
+
+// ---- 第 1964 批：64 位位运算基础内核 ----
+#include "Algorithms/BitTrickKernels.h"
+
+// ---- 第 1965 批：三次反转原地旋转内核 ----
+#include "Algorithms/RotateKernels.h"
+
+// ---- 第 1966 批：游程编码与解码内核 ----
+#include "Algorithms/RunLengthKernels.h"
+
+// ---- 第 1967 批：闭区间合并与覆盖查询内核 ----
+#include "Algorithms/IntervalKernels.h"
+
+// ---- 第 1968 批：二维网格行列汇总与最大子矩形内核 ----
+#include "Algorithms/GridScanKernels.h"
+
+// ---- 第 1969 批：原地分区与枢轴切分内核 ----
+#include "Algorithms/PartitionKernels.h"
+
+// ---- 第 1970 批：有序扁平集合二分操作内核 ----
+#include "Collections/FlatSetKernels.h"
+
+// ---- 第 1971 批：定容环形队列批量操作内核 ----
+#include "Collections/DenseQueueKernels.h"
+
+// ---- 第 1972 批：64 位分块位集批量运算内核 ----
+#include "Collections/BlockBitsetKernels.h"
+
+// ---- 第 1973 批：定容开放寻址整型映射内核 ----
+#include "Collections/SmallMapKernels.h"
+
+// ---- 第 1974 批：定容双端优先堆内核 ----
+#include "Collections/PriorityRingKernels.h"
+
+// ---- 第 1975 批：空闲索引池复用内核 ----
+#include "Collections/IndexPoolKernels.h"
+
+// ---- 第 1976 批：LEB128 可变长整数流式内核 ----
+#include "Serialization/VarintStreamKernels.h"
+
+// ---- 第 1977 批：十六进制流式编解码内核 ----
+#include "Serialization/HexStreamKernels.h"
+
+// ---- 第 1978 批：查表驱动 CRC 计算内核 ----
+#include "Serialization/CrcTableKernels.h"
+
+// ---- 第 1979 批：JSON 词法快速跳过与计数内核 ----
+#include "Serialization/JsonTokenKernels.h"
+
+// ---- 第 1980 批：行优先表格列扫描统计内核 ----
+#include "Data/ColumnScanKernels.h"
+
+// ---- 第 1981 批：等宽分箱直方图与桶统计内核 ----
+#include "Data/BucketStatsKernels.h"
+
+// ---- 第 1982 批：矩阵转置与对称性检查内核 ----
+#include "Data/MatrixTransposeKernels.h"
+
+// ---- 第 1983 批：行位图打包与解包内核 ----
+#include "Data/RowCodecsKernels.h"
+
+// ---- 第 1984 批：HTTP 头名大小写不敏感查找内核 ----
+#include "Net/HeaderMapKernels.h"
+
+// ---- 第 1985 批：URL 组件百分号编解码内核 ----
+#include "Net/UrlDecodeKernels.h"
+
+// ---- 第 1986 批：IPv4 前缀掩码与归属判定内核 ----
+#include "Net/IpPrefixKernels.h"
+
+// ---- 第 1987 批：端口列表解析与匹配内核 ----
+#include "Net/PortListKernels.h"
+
+// ---- 第 1988 批：路径目录名与扩展名拆分内核 ----
+#include "IO/PathSplitKernels.h"
+
+// ---- 第 1989 批：换行风格统一与统计内核 ----
+#include "IO/LineFeedKernels.h"
+
+// ---- 第 1990 批：星号问号通配符匹配内核 ----
+#include "IO/WildcardKernels.h"
+
+// ---- 第 1991 批：字节缓冲扫描与区间复制内核 ----
+#include "IO/BufferViewKernels.h"
+
+// ---- 第 1992 批：时钟差值与耗时格式化内核 ----
+#include "Runtime/ClockMathKernels.h"
+
+// ---- 第 1993 批：指数退避与抖动调度内核 ----
+#include "Runtime/SpinBackoffKernels.h"
+
+// ---- 第 1994 批：布尔数组位图打包内核 ----
+#include "Runtime/BitsetPackKernels.h"
+
+// ---- 第 1995 批：定容键计数与 Top-K 统计内核 ----
+#include "Diagnostics/TallyKernels.h"
+
+// ---- 第 1996 批：滑动窗口指标环形缓冲内核 ----
+#include "Diagnostics/RollingMetricKernels.h"
+
+// ---- 第 1997 批：32/64 位雪崩混合与摘要内核 ----
+#include "Cryptography/DigestMixKernels.h"
+
+// ---- 第 1998 批：分块 Base64 流式编解码内核 ----
+#include "Cryptography/Base64StreamKernels.h"
+
+// ---- 第 1999 批：异或折叠与流式异或内核 ----
+#include "Cryptography/XorFoldKernels.h"
+
+// ---- 第 2000 批：C++ 标识符与关键字扫描内核 ----
+#include "CodeDom/IdentifierScanKernels.h"
+
+// ---- 第 2001 批：文件魔数快速识别内核 ----
+#include "Formats/MagicScanKernels.h"
