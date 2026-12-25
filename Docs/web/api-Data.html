@@ -97,16 +97,16 @@
     <article><h1 id="asl-api-参考--data">ASL API 参考 · Data</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>46</td></tr>
-<tr><td>类型 / 别名</td><td>127</td></tr>
-<tr><td>方法 / 函数</td><td>764</td></tr>
+<tr><td>头文件</td><td>50</td></tr>
+<tr><td>类型 / 别名</td><td>131</td></tr>
+<tr><td>方法 / 函数</td><td>809</td></tr>
 <tr><td>字段</td><td>70</td></tr>
 <tr><td>枚举值</td><td>78</td></tr>
-<tr><td>符号总数</td><td>1039</td></tr>
-<tr><td>已文档化</td><td>1039</td></tr>
+<tr><td>符号总数</td><td>1088</td></tr>
+<tr><td>已文档化</td><td>1088</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Data/BinKernels.h</code></li><li><code>ASL/Data/BucketStatsKernels.h</code></li><li><code>ASL/Data/ChiSquareStats.h</code></li><li><code>ASL/Data/ColumnFilter.h</code></li><li><code>ASL/Data/ColumnMean.h</code></li><li><code>ASL/Data/ColumnMinMax.h</code></li><li><code>ASL/Data/ColumnScanKernels.h</code></li><li><code>ASL/Data/ColumnStats.h</code></li><li><code>ASL/Data/ContentDefinedChunking.h</code></li><li><code>ASL/Data/CrossTabCount.h</code></li><li><code>ASL/Data/Data.h</code></li><li><code>ASL/Data/DataTable.h</code></li><li><code>ASL/Data/DataValue.h</code></li><li><code>ASL/Data/DatasetSplit.h</code></li><li><code>ASL/Data/DeterministicShuffle.h</code></li><li><code>ASL/Data/GroupIndices.h</code></li><li><code>ASL/Data/HistogramBins.h</code></li><li><code>ASL/Data/MaskRows.h</code></li><li><code>ASL/Data/MaskText.h</code></li><li><code>ASL/Data/MatrixStatsKernels.h</code></li><li><code>ASL/Data/MatrixTransposeKernels.h</code></li><li><code>ASL/Data/MostFrequent.h</code></li><li><code>ASL/Data/MovingStats.h</code></li><li><code>ASL/Data/OneHotEncoder.h</code></li><li><code>ASL/Data/OutlierFilter.h</code></li><li><code>ASL/Data/PropertyGraph.h</code></li><li><code>ASL/Data/QueryBuilder.h</code></li><li><code>ASL/Data/RankStats.h</code></li><li><code>ASL/Data/RankTransform.h</code></li><li><code>ASL/Data/ReservoirSampleKernels.h</code></li><li><code>ASL/Data/RowCodecsKernels.h</code></li><li><code>ASL/Data/RowMaskApply.h</code></li><li><code>ASL/Data/RowMean.h</code></li><li><code>ASL/Data/RowSum.h</code></li><li><code>ASL/Data/RowWindow.h</code></li><li><code>ASL/Data/SparseVectorOps.h</code></li><li><code>ASL/Data/SqlParser.h</code></li><li><code>ASL/Data/SqlTypes.h</code></li><li><code>ASL/Data/TableColumnCount.h</code></li><li><code>ASL/Data/TableDedup.h</code></li><li><code>ASL/Data/TableFilterKernels.h</code></li><li><code>ASL/Data/TableJoinOps.h</code></li><li><code>ASL/Data/TableTranspose.h</code></li><li><code>ASL/Data/VectorOpsKernels.h</code></li><li><code>ASL/Data/ZScoreNorm.h</code></li><li><code>ASL/Data/Common/DbCommon.h</code></li></ul>
+<ul><li><code>ASL/Data/BinKernels.h</code></li><li><code>ASL/Data/BucketStatsKernels.h</code></li><li><code>ASL/Data/ChiSquareStats.h</code></li><li><code>ASL/Data/ColumnAvgLite.h</code></li><li><code>ASL/Data/ColumnFilter.h</code></li><li><code>ASL/Data/ColumnMean.h</code></li><li><code>ASL/Data/ColumnMinMax.h</code></li><li><code>ASL/Data/ColumnRankLite.h</code></li><li><code>ASL/Data/ColumnScanKernels.h</code></li><li><code>ASL/Data/ColumnStats.h</code></li><li><code>ASL/Data/ColumnSumLite.h</code></li><li><code>ASL/Data/ColumnVarLite.h</code></li><li><code>ASL/Data/ContentDefinedChunking.h</code></li><li><code>ASL/Data/CrossTabCount.h</code></li><li><code>ASL/Data/Data.h</code></li><li><code>ASL/Data/DataTable.h</code></li><li><code>ASL/Data/DataValue.h</code></li><li><code>ASL/Data/DatasetSplit.h</code></li><li><code>ASL/Data/DeterministicShuffle.h</code></li><li><code>ASL/Data/GroupIndices.h</code></li><li><code>ASL/Data/HistogramBins.h</code></li><li><code>ASL/Data/MaskRows.h</code></li><li><code>ASL/Data/MaskText.h</code></li><li><code>ASL/Data/MatrixStatsKernels.h</code></li><li><code>ASL/Data/MatrixTransposeKernels.h</code></li><li><code>ASL/Data/MostFrequent.h</code></li><li><code>ASL/Data/MovingStats.h</code></li><li><code>ASL/Data/OneHotEncoder.h</code></li><li><code>ASL/Data/OutlierFilter.h</code></li><li><code>ASL/Data/PropertyGraph.h</code></li><li><code>ASL/Data/QueryBuilder.h</code></li><li><code>ASL/Data/RankStats.h</code></li><li><code>ASL/Data/RankTransform.h</code></li><li><code>ASL/Data/ReservoirSampleKernels.h</code></li><li><code>ASL/Data/RowCodecsKernels.h</code></li><li><code>ASL/Data/RowMaskApply.h</code></li><li><code>ASL/Data/RowMean.h</code></li><li><code>ASL/Data/RowSum.h</code></li><li><code>ASL/Data/RowWindow.h</code></li><li><code>ASL/Data/SparseVectorOps.h</code></li><li><code>ASL/Data/SqlParser.h</code></li><li><code>ASL/Data/SqlTypes.h</code></li><li><code>ASL/Data/TableColumnCount.h</code></li><li><code>ASL/Data/TableDedup.h</code></li><li><code>ASL/Data/TableFilterKernels.h</code></li><li><code>ASL/Data/TableJoinOps.h</code></li><li><code>ASL/Data/TableTranspose.h</code></li><li><code>ASL/Data/VectorOpsKernels.h</code></li><li><code>ASL/Data/ZScoreNorm.h</code></li><li><code>ASL/Data/Common/DbCommon.h</code></li></ul>
 <h2 id="asl-data-binkernelsh">ASL/Data/BinKernels.h</h2>
 <h4 id="binkernels类型"><code>BinKernels</code>（类型）</h4>
 <pre><code class="language-cpp">class BinKernels final {</code></pre>
@@ -134,6 +134,26 @@
 <pre><code class="language-cpp">static SizeType ZeroBins(SizeType* counts, SizeType bins) noexcept</code></pre>
 <p>清零桶计数数组。</p>
 <ul><li>参数 <code>counts</code>：计数数组。</li><li>参数 <code>bins</code>：桶数量。</li><li>返回：清零元素个数。</li></ul>
+<h4 id="binkernelsblmin方法"><code>BinKernels::BlMin</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 BlMin(Int32 left, Int32 right) noexcept</code></pre>
+<p>无分支最小值（算术选择，适合不可预测数据）。</p>
+<ul><li>参数 <code>left</code>：第一个整数。</li><li>参数 <code>right</code>：第二个整数。</li><li>返回：较小者。</li></ul>
+<h4 id="binkernelsblmax方法"><code>BinKernels::BlMax</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 BlMax(Int32 left, Int32 right) noexcept</code></pre>
+<p>无分支最大值（算术选择）。</p>
+<ul><li>参数 <code>left</code>：第一个整数。</li><li>参数 <code>right</code>：第二个整数。</li><li>返回：较大者。</li></ul>
+<h4 id="binkernelsblclamp方法"><code>BinKernels::BlClamp</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 BlClamp(Int32 value, Int32 lower, Int32 upper) noexcept</code></pre>
+<p>无分支区间钳位（lower 不大于 upper）。</p>
+<ul><li>参数 <code>value</code>：待钳位值。</li><li>参数 <code>lower</code>：下界。</li><li>参数 <code>upper</code>：上界。</li><li>返回：钳位结果。</li></ul>
+<h4 id="binkernelsblabs方法"><code>BinKernels::BlAbs</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 BlAbs(Int32 value) noexcept</code></pre>
+<p>无分支绝对值（INT32_MIN 按位返回其本身）。</p>
+<ul><li>参数 <code>value</code>：输入整数。</li><li>返回：绝对值。</li></ul>
+<h4 id="binkernelsblsign方法"><code>BinKernels::BlSign</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 BlSign(Int32 value) noexcept</code></pre>
+<p>无分支符号函数：负数 -1，零 0，正数 1。</p>
+<ul><li>参数 <code>value</code>：输入整数。</li><li>返回：符号值。</li></ul>
 <h2 id="asl-data-bucketstatskernelsh">ASL/Data/BucketStatsKernels.h</h2>
 <h4 id="bucketstatskernels类型"><code>BucketStatsKernels</code>（类型）</h4>
 <pre><code class="language-cpp">class BucketStatsKernels final {</code></pre>
@@ -153,6 +173,26 @@
 <pre><code class="language-cpp">static double BucketMean(const SizeType* counts, SizeType bins, SizeType bin) noexcept</code></pre>
 <p>计算指定桶计数占全部样本的比例。</p>
 <ul><li>参数 <code>counts</code>：计数数组。</li><li>参数 <code>bins</code>：桶数。</li><li>参数 <code>bin</code>：目标桶。</li><li>返回：占比，总数或下标非法返回 0。</li></ul>
+<h4 id="bucketstatskernelslohexdigit方法"><code>BucketStatsKernels::LoHexDigit</code>（方法）</h4>
+<pre><code class="language-cpp">static char LoHexDigit(UInt8 value) noexcept</code></pre>
+<p>查表取 4 位值的十六进制小写字符。</p>
+<ul><li>参数 <code>value</code>：低 4 位有效的值。</li><li>返回：对应十六进制字符。</li></ul>
+<h4 id="bucketstatskernelsfromhexdigit方法"><code>BucketStatsKernels::FromHexDigit</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt8 FromHexDigit(char value) noexcept</code></pre>
+<p>十六进制字符转 4 位值；非法字符返回 255。</p>
+<ul><li>参数 <code>value</code>：十六进制字符。</li><li>返回：0 到 15 的值或 255。</li></ul>
+<h4 id="bucketstatskernelsdecimaldigits方法"><code>BucketStatsKernels::DecimalDigits</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType DecimalDigits(UInt64 value) noexcept</code></pre>
+<p>分支友好的十进制位数计算（按 10 的幂二分）。</p>
+<ul><li>参数 <code>value</code>：无符号整数。</li><li>返回：十进制位数，0 返回 1。</li></ul>
+<h4 id="bucketstatskernelswritedecimal方法"><code>BucketStatsKernels::WriteDecimal</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType WriteDecimal(UInt64 value, char* output, SizeType capacity) noexcept</code></pre>
+<p>把无符号整数写成十进制字节序列（不写结尾空字符）。</p>
+<ul><li>参数 <code>value</code>：无符号整数。</li><li>参数 <code>output</code>：输出缓冲区。</li><li>参数 <code>capacity</code>：缓冲区容量。</li><li>返回：实际写入字符数；容量不足返回 0。</li></ul>
+<h4 id="bucketstatskernelsparsedecimalprefix方法"><code>BucketStatsKernels::ParseDecimalPrefix</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType ParseDecimalPrefix(const char* text, SizeType length, UInt64&amp; value) noexcept</code></pre>
+<p>解析十进制数字前缀，遇到非数字停止。</p>
+<ul><li>参数 <code>text</code>：输入文本。</li><li>参数 <code>length</code>：输入长度。</li><li>参数 <code>value</code>：输出数值。</li><li>返回：消费的字符数。</li></ul>
 <h2 id="asl-data-chisquarestatsh">ASL/Data/ChiSquareStats.h</h2>
 <h4 id="chisquarestats类型"><code>ChiSquareStats</code>（类型）</h4>
 <pre><code class="language-cpp">class ChiSquareStats final {</code></pre>
@@ -172,6 +212,29 @@
 <pre><code class="language-cpp">static SizeType DegreesOfFreedom(SizeType count) noexcept</code></pre>
 <p>计算卡方自由度（count-1）。</p>
 <ul><li>参数 <code>count</code>：类别数。</li><li>返回：自由度。</li></ul>
+<h2 id="asl-data-columnavgliteh">ASL/Data/ColumnAvgLite.h</h2>
+<h4 id="columnavglite类型"><code>ColumnAvgLite</code>（类型）</h4>
+<pre><code class="language-cpp">class ColumnAvgLite final {</code></pre>
+<p>列均值工具。</p>
+<h4 id="columnavglitecolumnavglite方法"><code>ColumnAvgLite::ColumnAvgLite</code>（方法）</h4>
+<pre><code class="language-cpp">ColumnAvgLite()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="columnavglitecompute方法"><code>ColumnAvgLite::Compute</code>（方法）</h4>
+<pre><code class="language-cpp">static double Compute(const double* values, SizeType length) noexcept</code></pre>
+<p>在一维列上计算列均值（单遍或两遍扫描）。</p>
+<ul><li>参数 <code>values</code>：输入列数组。</li><li>参数 <code>length</code>：元素个数。</li><li>返回：计算结果；空列返回 0。</li></ul>
+<h4 id="columnavglitecomputestrided方法"><code>ColumnAvgLite::ComputeStrided</code>（方法）</h4>
+<pre><code class="language-cpp">static double ComputeStrided(const double* values, SizeType length, SizeType stride) noexcept</code></pre>
+<p>按给定步长抽取列元素后计算列均值。</p>
+<ul><li>参数 <code>values</code>：矩阵首地址。</li><li>参数 <code>length</code>：行数。</li><li>参数 <code>stride</code>：行步长，须大于 0。</li><li>返回：计算结果。</li></ul>
+<h4 id="columnavglitemaxindex方法"><code>ColumnAvgLite::MaxIndex</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 MaxIndex(const double* values, SizeType length) noexcept</code></pre>
+<p>返回最大值下标；空列返回 -1。</p>
+<ul><li>参数 <code>values</code>：输入列。</li><li>参数 <code>length</code>：元素个数。</li><li>返回：最大值下标。</li></ul>
+<h4 id="columnavgliteapplyclamp方法"><code>ColumnAvgLite::ApplyClamp</code>（方法）</h4>
+<pre><code class="language-cpp">static void ApplyClamp(double* values, SizeType length, double lower, double upper) noexcept</code></pre>
+<p>原地钳位列值到指定区间。</p>
+<ul><li>参数 <code>values</code>：输入列。</li><li>参数 <code>length</code>：元素个数。</li><li>参数 <code>lower</code>：下界。</li><li>参数 <code>upper</code>：上界。</li><li>返回：无返回值。</li></ul>
 <h2 id="asl-data-columnfilterh">ASL/Data/ColumnFilter.h</h2>
 <h4 id="columnfilter类型"><code>ColumnFilter</code>（类型）</h4>
 <pre><code class="language-cpp">class ColumnFilter final {</code></pre>
@@ -194,6 +257,26 @@
 <pre><code class="language-cpp">static SizeType Compute(const Int32* matrix, SizeType rows, SizeType cols, Int32* means)</code></pre>
 <p>计算行主序矩阵每一列的整数均值（向零截断）。</p>
 <ul><li>参数 <code>matrix</code>：行主序矩阵数据。</li><li>参数 <code>rows</code>：行数。</li><li>参数 <code>cols</code>：列数。</li><li>参数 <code>means</code>：输出每列均值数组，长度至少为 cols。</li><li>返回：输出的列数；rows 为 0 时返回 0。</li></ul>
+<h4 id="columnmeanextractbits方法"><code>ColumnMean::ExtractBits</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 ExtractBits(UInt64 value, SizeType offset, SizeType width) noexcept</code></pre>
+<p>从 64 位字中提取任意位段；width 为 0 返回 0。</p>
+<ul><li>参数 <code>value</code>：源字。</li><li>参数 <code>offset</code>：起始位。</li><li>参数 <code>width</code>：位宽。</li><li>返回：提取的位段值。</li></ul>
+<h4 id="columnmeaninsertbits方法"><code>ColumnMean::InsertBits</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 InsertBits(UInt64 target, UInt64 field, SizeType offset, SizeType width) noexcept</code></pre>
+<p>把位段写入目标字的指定位置（先清零再写入）。</p>
+<ul><li>参数 <code>target</code>：目标字。</li><li>参数 <code>field</code>：待写入位段。</li><li>参数 <code>offset</code>：起始位。</li><li>参数 <code>width</code>：位宽。</li><li>返回：更新后的字。</li></ul>
+<h4 id="columnmeanbitlength方法"><code>ColumnMean::BitLength</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType BitLength(UInt64 value) noexcept</code></pre>
+<p>整数最高置位位置加一（0 返回 0）。</p>
+<ul><li>参数 <code>value</code>：输入无符号整数。</li><li>返回：有效二进制位数。</li></ul>
+<h4 id="columnmeanrounduppow2方法"><code>ColumnMean::RoundUpPow2</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 RoundUpPow2(UInt64 value) noexcept</code></pre>
+<p>向上取整到 2 的幂（不超过 2 的 63 次方）。</p>
+<ul><li>参数 <code>value</code>：输入整数。</li><li>返回：不小于输入的最小 2 的幂。</li></ul>
+<h4 id="columnmeanaligndown方法"><code>ColumnMean::AlignDown</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 AlignDown(UInt64 value, UInt64 alignment) noexcept</code></pre>
+<p>按 2 的幂对齐向下取整；alignment 非 2 的幂时退化为加法取模。</p>
+<ul><li>参数 <code>value</code>：输入值。</li><li>参数 <code>alignment</code>：对齐粒度。</li><li>返回：对齐后的值。</li></ul>
 <h2 id="asl-data-columnminmaxh">ASL/Data/ColumnMinMax.h</h2>
 <h4 id="columnminmax类型"><code>ColumnMinMax</code>（类型）</h4>
 <pre><code class="language-cpp">class ColumnMinMax final {</code></pre>
@@ -205,6 +288,49 @@
 <pre><code class="language-cpp">static SizeType Compute(const Int32* matrix, SizeType rows, SizeType cols, Int32* mins, Int32* maxs)</code></pre>
 <p>计算行主序矩阵每一列的最小值与最大值。</p>
 <ul><li>参数 <code>matrix</code>：行主序矩阵数据。</li><li>参数 <code>rows</code>：行数。</li><li>参数 <code>cols</code>：列数。</li><li>参数 <code>mins</code>：输出每列最小值数组。</li><li>参数 <code>maxs</code>：输出每列最大值数组。</li><li>返回：输出的列数；行数或列数为 0 返回 0。</li></ul>
+<h4 id="columnminmaxhammingdistance方法"><code>ColumnMinMax::HammingDistance</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType HammingDistance(UInt64 left, UInt64 right) noexcept</code></pre>
+<p>两个 64 位字的汉明距离（SWAR 位计数）。</p>
+<ul><li>参数 <code>left</code>：左侧字。</li><li>参数 <code>right</code>：右侧字。</li><li>返回：不同位的个数。</li></ul>
+<h4 id="columnminmaxjaccardbits方法"><code>ColumnMinMax::JaccardBits</code>（方法）</h4>
+<pre><code class="language-cpp">static double JaccardBits(UInt64 left, UInt64 right) noexcept</code></pre>
+<p>两个位集的 Jaccard 相似度（交集除以并集）。</p>
+<ul><li>参数 <code>left</code>：左侧位集。</li><li>参数 <code>right</code>：右侧位集。</li><li>返回：0 到 1 的相似度。</li></ul>
+<h4 id="columnminmaxboundedlevenshteinlite方法"><code>ColumnMinMax::BoundedLevenshteinLite</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType BoundedLevenshteinLite(const char* first, SizeType firstLength, const char* second, SizeType secondLength, SizeType limit) noexcept</code></pre>
+<p>带上限截断的编辑距离（第二串不超过 64 字符，超过上限返回 limit + 1）。</p>
+<ul><li>参数 <code>first</code>：第一串。</li><li>参数 <code>firstLength</code>：第一串长度。</li><li>参数 <code>second</code>：第二串。</li><li>参数 <code>secondLength</code>：第二串长度，须不大于 64。</li><li>参数 <code>limit</code>：距离上限。</li><li>返回：编辑距离；超过上限或未支持长度返回 limit + 1。</li></ul>
+<h4 id="columnminmaxapproxsimilarity方法"><code>ColumnMinMax::ApproxSimilarity</code>（方法）</h4>
+<pre><code class="language-cpp">static double ApproxSimilarity(const char* first, SizeType firstLength, const char* second, SizeType secondLength) noexcept</code></pre>
+<p>基于字节直方图的近似相似度（允许精度损失，线性时间）。</p>
+<ul><li>参数 <code>first</code>：第一串。</li><li>参数 <code>firstLength</code>：第一串长度。</li><li>参数 <code>second</code>：第二串。</li><li>参数 <code>secondLength</code>：第二串长度。</li><li>返回：0 到 1 的相似度。</li></ul>
+<h4 id="columnminmaxcommonprefixlength方法"><code>ColumnMinMax::CommonPrefixLength</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType CommonPrefixLength(const char* first, SizeType firstLength, const char* second, SizeType secondLength) noexcept</code></pre>
+<p>公共前缀长度（每次比较 8 字节块的快速路径）。</p>
+<ul><li>参数 <code>first</code>：第一串。</li><li>参数 <code>firstLength</code>：第一串长度。</li><li>参数 <code>second</code>：第二串。</li><li>参数 <code>secondLength</code>：第二串长度。</li><li>返回：公共前缀字符数。</li></ul>
+<h2 id="asl-data-columnrankliteh">ASL/Data/ColumnRankLite.h</h2>
+<h4 id="columnranklite类型"><code>ColumnRankLite</code>（类型）</h4>
+<pre><code class="language-cpp">class ColumnRankLite final {</code></pre>
+<p>列秩变换工具。</p>
+<h4 id="columnranklitecolumnranklite方法"><code>ColumnRankLite::ColumnRankLite</code>（方法）</h4>
+<pre><code class="language-cpp">ColumnRankLite()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="columnranklitecompute方法"><code>ColumnRankLite::Compute</code>（方法）</h4>
+<pre><code class="language-cpp">static double Compute(const double* values, SizeType length) noexcept</code></pre>
+<p>在一维列上计算列秩变换（单遍或两遍扫描）。</p>
+<ul><li>参数 <code>values</code>：输入列数组。</li><li>参数 <code>length</code>：元素个数。</li><li>返回：计算结果；空列返回 0。</li></ul>
+<h4 id="columnranklitecomputestrided方法"><code>ColumnRankLite::ComputeStrided</code>（方法）</h4>
+<pre><code class="language-cpp">static double ComputeStrided(const double* values, SizeType length, SizeType stride) noexcept</code></pre>
+<p>按给定步长抽取列元素后计算列秩变换。</p>
+<ul><li>参数 <code>values</code>：矩阵首地址。</li><li>参数 <code>length</code>：行数。</li><li>参数 <code>stride</code>：行步长，须大于 0。</li><li>返回：计算结果。</li></ul>
+<h4 id="columnranklitemaxindex方法"><code>ColumnRankLite::MaxIndex</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 MaxIndex(const double* values, SizeType length) noexcept</code></pre>
+<p>返回最大值下标；空列返回 -1。</p>
+<ul><li>参数 <code>values</code>：输入列。</li><li>参数 <code>length</code>：元素个数。</li><li>返回：最大值下标。</li></ul>
+<h4 id="columnrankliteapplyclamp方法"><code>ColumnRankLite::ApplyClamp</code>（方法）</h4>
+<pre><code class="language-cpp">static void ApplyClamp(double* values, SizeType length, double lower, double upper) noexcept</code></pre>
+<p>原地钳位列值到指定区间。</p>
+<ul><li>参数 <code>values</code>：输入列。</li><li>参数 <code>length</code>：元素个数。</li><li>参数 <code>lower</code>：下界。</li><li>参数 <code>upper</code>：上界。</li><li>返回：无返回值。</li></ul>
 <h2 id="asl-data-columnscankernelsh">ASL/Data/ColumnScanKernels.h</h2>
 <h4 id="columnscankernels类型"><code>ColumnScanKernels</code>（类型）</h4>
 <pre><code class="language-cpp">class ColumnScanKernels final {</code></pre>
@@ -253,6 +379,72 @@
 <pre><code class="language-cpp">static ColumnStatsSummary Compute(const Int64* data, SizeType count) noexcept</code></pre>
 <p>计算整数列统计摘要。</p>
 <ul><li>参数 <code>data</code>：整数数组。</li><li>参数 <code>count</code>：元素个数。</li><li>返回：统计摘要；空输入各字段为 0。</li></ul>
+<h4 id="columnstatsmix64方法"><code>ColumnStats::Mix64</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 Mix64(UInt64 value) noexcept</code></pre>
+<p>Murmur3 64 位雪崩混合（无分支、无随机访问）。</p>
+<ul><li>参数 <code>value</code>：输入整数。</li><li>返回：混合后的 64 位值。</li></ul>
+<h4 id="columnstatsmix32方法"><code>ColumnStats::Mix32</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 Mix32(UInt32 value) noexcept</code></pre>
+<p>32 位整数扩位混合（低位分辨率友好）。</p>
+<ul><li>参数 <code>value</code>：输入整数。</li><li>返回：混合后的 64 位值。</li></ul>
+<h4 id="columnstatscombinehash方法"><code>ColumnStats::CombineHash</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 CombineHash(UInt64 seed, UInt64 value) noexcept</code></pre>
+<p>顺序敏感哈希组合（黄金比例混合）。</p>
+<ul><li>参数 <code>seed</code>：已有哈希。</li><li>参数 <code>value</code>：待混入的值。</li><li>返回：组合后的哈希。</li></ul>
+<h4 id="columnstatshashbyteslite方法"><code>ColumnStats::HashBytesLite</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 HashBytesLite(const UInt8* data, SizeType length, UInt64 seed = 0) noexcept</code></pre>
+<p>短字节序列快速非密码学指纹（FNV-1a + 末尾雪崩）。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>length</code>：字节数。</li><li>参数 <code>seed</code>：可选种子。</li><li>返回：64 位指纹；空输入返回种子混合值。</li></ul>
+<h4 id="columnstatshashstringlite方法"><code>ColumnStats::HashStringLite</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 HashStringLite(const char* text) noexcept</code></pre>
+<p>以空字符结尾字符串的快速指纹。</p>
+<ul><li>参数 <code>text</code>：输入 C 字符串，可为 nullptr。</li><li>返回：64 位指纹。</li></ul>
+<h2 id="asl-data-columnsumliteh">ASL/Data/ColumnSumLite.h</h2>
+<h4 id="columnsumlite类型"><code>ColumnSumLite</code>（类型）</h4>
+<pre><code class="language-cpp">class ColumnSumLite final {</code></pre>
+<p>列求和工具。</p>
+<h4 id="columnsumlitecolumnsumlite方法"><code>ColumnSumLite::ColumnSumLite</code>（方法）</h4>
+<pre><code class="language-cpp">ColumnSumLite()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="columnsumlitecompute方法"><code>ColumnSumLite::Compute</code>（方法）</h4>
+<pre><code class="language-cpp">static double Compute(const double* values, SizeType length) noexcept</code></pre>
+<p>在一维列上计算列求和（单遍或两遍扫描）。</p>
+<ul><li>参数 <code>values</code>：输入列数组。</li><li>参数 <code>length</code>：元素个数。</li><li>返回：计算结果；空列返回 0。</li></ul>
+<h4 id="columnsumlitecomputestrided方法"><code>ColumnSumLite::ComputeStrided</code>（方法）</h4>
+<pre><code class="language-cpp">static double ComputeStrided(const double* values, SizeType length, SizeType stride) noexcept</code></pre>
+<p>按给定步长抽取列元素后计算列求和。</p>
+<ul><li>参数 <code>values</code>：矩阵首地址。</li><li>参数 <code>length</code>：行数。</li><li>参数 <code>stride</code>：行步长，须大于 0。</li><li>返回：计算结果。</li></ul>
+<h4 id="columnsumlitemaxindex方法"><code>ColumnSumLite::MaxIndex</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 MaxIndex(const double* values, SizeType length) noexcept</code></pre>
+<p>返回最大值下标；空列返回 -1。</p>
+<ul><li>参数 <code>values</code>：输入列。</li><li>参数 <code>length</code>：元素个数。</li><li>返回：最大值下标。</li></ul>
+<h4 id="columnsumliteapplyclamp方法"><code>ColumnSumLite::ApplyClamp</code>（方法）</h4>
+<pre><code class="language-cpp">static void ApplyClamp(double* values, SizeType length, double lower, double upper) noexcept</code></pre>
+<p>原地钳位列值到指定区间。</p>
+<ul><li>参数 <code>values</code>：输入列。</li><li>参数 <code>length</code>：元素个数。</li><li>参数 <code>lower</code>：下界。</li><li>参数 <code>upper</code>：上界。</li><li>返回：无返回值。</li></ul>
+<h2 id="asl-data-columnvarliteh">ASL/Data/ColumnVarLite.h</h2>
+<h4 id="columnvarlite类型"><code>ColumnVarLite</code>（类型）</h4>
+<pre><code class="language-cpp">class ColumnVarLite final {</code></pre>
+<p>列方差工具。</p>
+<h4 id="columnvarlitecolumnvarlite方法"><code>ColumnVarLite::ColumnVarLite</code>（方法）</h4>
+<pre><code class="language-cpp">ColumnVarLite()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="columnvarlitecompute方法"><code>ColumnVarLite::Compute</code>（方法）</h4>
+<pre><code class="language-cpp">static double Compute(const double* values, SizeType length) noexcept</code></pre>
+<p>在一维列上计算列方差（单遍或两遍扫描）。</p>
+<ul><li>参数 <code>values</code>：输入列数组。</li><li>参数 <code>length</code>：元素个数。</li><li>返回：计算结果；空列返回 0。</li></ul>
+<h4 id="columnvarlitecomputestrided方法"><code>ColumnVarLite::ComputeStrided</code>（方法）</h4>
+<pre><code class="language-cpp">static double ComputeStrided(const double* values, SizeType length, SizeType stride) noexcept</code></pre>
+<p>按给定步长抽取列元素后计算列方差。</p>
+<ul><li>参数 <code>values</code>：矩阵首地址。</li><li>参数 <code>length</code>：行数。</li><li>参数 <code>stride</code>：行步长，须大于 0。</li><li>返回：计算结果。</li></ul>
+<h4 id="columnvarlitemaxindex方法"><code>ColumnVarLite::MaxIndex</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 MaxIndex(const double* values, SizeType length) noexcept</code></pre>
+<p>返回最大值下标；空列返回 -1。</p>
+<ul><li>参数 <code>values</code>：输入列。</li><li>参数 <code>length</code>：元素个数。</li><li>返回：最大值下标。</li></ul>
+<h4 id="columnvarliteapplyclamp方法"><code>ColumnVarLite::ApplyClamp</code>（方法）</h4>
+<pre><code class="language-cpp">static void ApplyClamp(double* values, SizeType length, double lower, double upper) noexcept</code></pre>
+<p>原地钳位列值到指定区间。</p>
+<ul><li>参数 <code>values</code>：输入列。</li><li>参数 <code>length</code>：元素个数。</li><li>参数 <code>lower</code>：下界。</li><li>参数 <code>upper</code>：上界。</li><li>返回：无返回值。</li></ul>
 <h2 id="asl-data-contentdefinedchunkingh">ASL/Data/ContentDefinedChunking.h</h2>
 <h4 id="contentdefinedchunk类型"><code>ContentDefinedChunk</code>（类型）</h4>
 <pre><code class="language-cpp">struct ContentDefinedChunk final {</code></pre>

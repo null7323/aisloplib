@@ -4,6 +4,14 @@
 
 ## 2026-12-25
 
+### 第 2073-2152 批：八十轮基础设施硬件/近似内核优化
+- 不新增任何 `*Fast` 头或类型，向 16 个模块的 80 个既有基础设施类并入 400 个硬件感知或允许精度损失的快速内核方法：SWAR 64 位位运算、近似对数/指数/倒数平方根/欧氏范数、SSE2 字节扫描与比较、无分支选择、查表数字、哈希混合、位段打包、近似相似度/有界编辑距离、前缀差分扫描、Q16.16 定点、轻量伪随机、ASCII 统计、LEB128 变长编解码、Welford 在线统计、逐位校验和与近似量化。
+- 每轮均配比独立参考实现或容差区间的回归测试；所有内核与标准实现在基准与回归中逐项校验。
+
+### 第 2153-2232 批：八十轮大批次扩充
+- 20 个主题 × 4 个变体共 80 个多方法工具头与 320 个方法：Text（词元切分）、Algorithms（位游程、序列算法）、Serialization（多进制、JSON 片段、CSV、变长编码）、Cryptography（指纹）、Data（列统计）、IO（路径）、Net（HTTP 头部）、Imaging/Geometry/Mathematics/Runtime/Diagnostics/Configuration/Buffers/Scripting/Formats 等。
+- 同步接入 `ASL/ASL.h`、`build.sh`、8 个批次测试文件与逐符号网页；全量 debug/release 回归与四项文档门禁通过。
+
 ### 基础设施深度优化（硬件 SIMD + 算法 + 近似方法，基于基准）
 - **字符串切分**：`BasicStringView::Split` / `SplitBulk` 从“每段一次 `Traits::Find`”改为单遍 16/32 字节 SSE2/AVX2 块扫描 + 位图取分隔符，选项分派到泛型 lambda 特化（无选项路径每段直接 `PushBack`）；`SplitAny` 对不超过 8 个分隔符用多候选 `cmpeq` 按位或一次定位全部命中（超过 8 个仍走 256 位位图）。infrabench：Split 8 短字段 85.7 → 76.5 ns（消除了原先比逐字节基线更慢的回退），8×128B 长字段 768.4 → 118.7 ns（6.47x），64×24B 字段 1164.2 → 399.9 ns（2.91x）；SplitAny 双分隔符 2864.3 → 262.2 ns（10.92x），单分隔符 18.13x。
 - **多候选 / 反向查找**：新增 `Detail::FindAnyCharacter` / `FindLastAnyCharacter`（1 字节字符且候选不超过 8 个时走 SSE2/AVX2 多候选比较或 SWAR），接入 `BasicString::IndexOfAny` / `LastIndexOfAny` 与 `MemoryExtensions::IndexOfAny` / `LastIndexOfAny`；`CharTraits::FindLast` 与 `MemoryExtensions::LastIndexOf` 接入 8 字节 SWAR 反向内核。infrabench：IndexOfAny 2/4 候选 10.42x / 6.29x，LastIndexOf(char) 4.54x，LastIndexOfAny 12.59x。同时修复 SWAR 零字节检测（`(x - 0x0101…) & ~x`）在目标字节后紧跟异或结果为 0x01 的字节（如 `"BC"` 查 `'B'`）时的借位误报，统一换为精确的 `~((x & 0x7F…) + 0x7F…) | x)` 形式。

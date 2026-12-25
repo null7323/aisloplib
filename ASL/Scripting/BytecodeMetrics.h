@@ -274,5 +274,59 @@ namespace ASL::Scripting
             }
             return best;
         }
+
+        public:
+        /// <summary>将 8 位通道量化到 16 级近似色阶（损失色深）。</summary>
+        /// <param name="value">输入通道值。</param>
+        /// <returns>量化后的通道值。</returns>
+        [[nodiscard]] static UInt8 Quantize4(UInt8 value) noexcept
+        {
+            const UInt32 q = (static_cast<UInt32>(value) + 8u) / 17u * 17u; return static_cast<UInt8>(q > 255u ? 255u : q);
+        }
+
+        /// <summary>将 8 位通道量化到 32 级近似色阶（损失色深）。</summary>
+        /// <param name="value">输入通道值。</param>
+        /// <returns>量化后的通道值。</returns>
+        [[nodiscard]] static UInt8 Quantize5(UInt8 value) noexcept
+        {
+            const UInt32 q = (static_cast<UInt32>(value) + 4u) / 9u * 9u; return static_cast<UInt8>(q > 255u ? 255u : q);
+        }
+
+        /// <summary>定点近似感知亮度（77R + 150G + 29B 右移 8 位）。</summary>
+        /// <param name="red">红通道。</param>
+        /// <param name="green">绿通道。</param>
+        /// <param name="blue">蓝通道。</param>
+        /// <returns>近似亮度（0 到 255）。</returns>
+        [[nodiscard]] static UInt8 ApproxSrgbLuma(UInt8 red, UInt8 green, UInt8 blue) noexcept
+        {
+            return static_cast<UInt8>((77u * red + 150u * green + 29u * blue) >> 8);
+        }
+
+        /// <summary>无溢出取平均（适合 16 位通道或深度值）。</summary>
+        /// <param name="left">左侧值。</param>
+        /// <param name="right">右侧值。</param>
+        /// <returns>平均值。</returns>
+        [[nodiscard]] static UInt16 BlendHalf(UInt16 left, UInt16 right) noexcept
+        {
+            return static_cast<UInt16>((static_cast<UInt32>(left) + right) >> 1);
+        }
+
+        /// <summary>基于 2 的对数近似分贝值（20*log10(ratio)，约 1e-3 误差）。</summary>
+        /// <param name="ratio">正幅值比。</param>
+        /// <returns>近似分贝值；非正数返回 -300。</returns>
+        [[nodiscard]] static double ApproxDecibel(double ratio) noexcept
+        {
+            if (!(ratio > 0.0)) { return -300.0; }
+            union { double asDouble; UInt64 asBits; } value;
+            value.asDouble = ratio;
+            const int exponent = static_cast<int>((value.asBits >> 52) & 0x7FFull) - 1023;
+            value.asBits = (value.asBits & 0x000FFFFFFFFFFFFFull) | (1023ull << 52);
+            const double m = value.asDouble;
+            const double s = (m - 1.0) / (m + 1.0);
+            const double s2 = s * s;
+            const double log2 = static_cast<double>(exponent) + 2.8853900817779268 * s * (1.0 + s2 / 3.0 + s2 * s2 / 5.0);
+            return 6.020599913279624 * log2;
+        }
+
     };
 }  // namespace ASL::Scripting

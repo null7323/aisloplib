@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 135 |
-| 类型 / 别名 | 387 |
-| 方法 / 函数 | 1480 |
+| 头文件 | 139 |
+| 类型 / 别名 | 391 |
+| 方法 / 函数 | 1525 |
 | 字段 | 611 |
 | 枚举值 | 462 |
-| 符号总数 | 2940 |
-| 已文档化 | 2940 |
+| 符号总数 | 2989 |
+| 已文档化 | 2989 |
 
 ## 头文件
 
@@ -25,8 +25,12 @@
 - `ASL/Net/DhcpPacket.h`
 - `ASL/Net/DigestAuth.h`
 - `ASL/Net/DnsCache.h`
+- `ASL/Net/HeaderCaseNorm.h`
 - `ASL/Net/HeaderMapKernels.h`
 - `ASL/Net/HeaderNameLookup.h`
+- `ASL/Net/HeaderQuality.h`
+- `ASL/Net/HeaderTokenSplit.h`
+- `ASL/Net/HeaderValueTrim.h`
 - `ASL/Net/HostHeaderScan.h`
 - `ASL/Net/HostLabelValidate.h`
 - `ASL/Net/HostPortSplit.h`
@@ -501,6 +505,57 @@ static bool Parse(StringView value, String& mime, String& charset)
 - 参数 `mime`：输出小写媒体类型（先清空）。
 - 参数 `charset`：输出 charset 值；不存在时清空。
 - 返回：存在非空媒体类型返回 true。
+#### `ContentTypeParse::Xorshift64`（方法）
+
+```cpp
+static UInt64 Xorshift64(UInt64& state) noexcept
+```
+
+xorshift64* 伪随机步进（统计近似，非密码学安全）。
+
+- 参数 `state`：原地更新的状态。
+- 返回：64 位伪随机数。
+#### `ContentTypeParse::Pcg32`（方法）
+
+```cpp
+static UInt32 Pcg32(UInt64& state) noexcept
+```
+
+PCG 风格 32 位伪随机步进（线性同余 + 位移输出）。
+
+- 参数 `state`：原地更新的状态。
+- 返回：32 位伪随机数。
+#### `ContentTypeParse::Lcg32`（方法）
+
+```cpp
+static UInt32 Lcg32(UInt32& state) noexcept
+```
+
+快速 32 位线性同余伪随机步进（低位均匀性较弱）。
+
+- 参数 `state`：原地更新的状态。
+- 返回：32 位伪随机数。
+#### `ContentTypeParse::ApproxUniform01`（方法）
+
+```cpp
+static double ApproxUniform01(UInt64& state) noexcept
+```
+
+把 xorshift64* 输出映射到 [0, 1) 区间（精度损失约 2 的 -53 次方）。
+
+- 参数 `state`：原地更新的状态。
+- 返回：近似均匀随机浮点数。
+#### `ContentTypeParse::ApproxRandBelow`（方法）
+
+```cpp
+static UInt32 ApproxRandBelow(UInt64& state, UInt32 bound) noexcept
+```
+
+取模缩放到 [0, bound)（存在取模偏置，适合非严格均匀场景）。
+
+- 参数 `state`：原地更新的状态。
+- 参数 `bound`：上界，须大于 0。
+- 返回：近似均匀的下标。
 ## ASL/Net/CookieList.h
 
 #### `CookieList`（类型）
@@ -677,6 +732,61 @@ static StringView TrimOws(StringView text) noexcept
 
 - 参数 `text`：输入视图。
 - 返回：裁剪后的视图。
+#### `CookieParse::AsciiWhitespaceCount`（方法）
+
+```cpp
+static SizeType AsciiWhitespaceCount(const char* data, SizeType length) noexcept
+```
+
+统计 ASCII 空白字符个数（空格与 0x09 到 0x0D）。
+
+- 参数 `data`：输入文本。
+- 参数 `length`：字符数。
+- 返回：空白个数。
+#### `CookieParse::AsciiDigitCount`（方法）
+
+```cpp
+static SizeType AsciiDigitCount(const char* data, SizeType length) noexcept
+```
+
+统计 ASCII 十进制数字个数。
+
+- 参数 `data`：输入文本。
+- 参数 `length`：字符数。
+- 返回：数字个数。
+#### `CookieParse::AsciiLowerCount`（方法）
+
+```cpp
+static SizeType AsciiLowerCount(const char* data, SizeType length) noexcept
+```
+
+统计 ASCII 小写字母个数。
+
+- 参数 `data`：输入文本。
+- 参数 `length`：字符数。
+- 返回：小写字母个数。
+#### `CookieParse::IsAllAscii`（方法）
+
+```cpp
+static bool IsAllAscii(const char* data, SizeType length) noexcept
+```
+
+判定字节序列是否全部为 ASCII（非 0x80 以上字节）。
+
+- 参数 `data`：输入文本。
+- 参数 `length`：字符数。
+- 返回：全部为 ASCII 返回 true。
+#### `CookieParse::AsciiWordCount`（方法）
+
+```cpp
+static SizeType AsciiWordCount(const char* data, SizeType length) noexcept
+```
+
+按 ASCII 字母数字分段统计词数（连续非字母数字视为分隔）。
+
+- 参数 `data`：输入文本。
+- 参数 `length`：字符数。
+- 返回：词数。
 ## ASL/Net/DhcpPacket.h
 
 #### `DhcpHeaderSize`（字段）
@@ -1325,6 +1435,65 @@ void Clear() noexcept
 
 清空全部条目（含未过期条目）
 
+## ASL/Net/HeaderCaseNorm.h
+
+#### `HeaderCaseNorm`（类型）
+
+```cpp
+class HeaderCaseNorm final {
+```
+
+HTTP 头部名规范化工具。
+
+#### `HeaderCaseNorm::HeaderCaseNorm`（方法）
+
+```cpp
+HeaderCaseNorm()
+```
+
+静态类，禁止实例化。
+
+#### `HeaderCaseNorm::Apply`（方法）
+
+```cpp
+static void Apply(String& name) noexcept
+```
+
+HTTP 头部名规范化（原地修改）。
+
+- 参数 `name`：待处理字符串。
+- 返回：无返回值。
+#### `HeaderCaseNorm::Convert`（方法）
+
+```cpp
+static String Convert(StringView input) noexcept
+```
+
+HTTP 头部名规范化并返回新串。
+
+- 参数 `input`：输入视图。
+- 返回：处理结果。
+#### `HeaderCaseNorm::Equivalent`（方法）
+
+```cpp
+static bool Equivalent(StringView left, StringView right) noexcept
+```
+
+判定两个字符串经处理后的结果是否一致。
+
+- 参数 `left`：左侧文本。
+- 参数 `right`：右侧文本。
+- 返回：一致返回 true。
+#### `HeaderCaseNorm::IsEmpty`（方法）
+
+```cpp
+static bool IsEmpty(StringView input) noexcept
+```
+
+判定文本经裁剪后是否为空。
+
+- 参数 `input`：输入视图。
+- 返回：结果为空返回 true。
 ## ASL/Net/HeaderMapKernels.h
 
 #### `HeaderMapKernels`（类型）
@@ -1380,6 +1549,68 @@ static SizeType Count(const StringView* names, SizeType count, StringView key) n
 - 参数 `count`：头数量。
 - 参数 `key`：目标头名。
 - 返回：命中次数。
+#### `HeaderMapKernels::HammingDistance`（方法）
+
+```cpp
+static SizeType HammingDistance(UInt64 left, UInt64 right) noexcept
+```
+
+两个 64 位字的汉明距离（SWAR 位计数）。
+
+- 参数 `left`：左侧字。
+- 参数 `right`：右侧字。
+- 返回：不同位的个数。
+#### `HeaderMapKernels::JaccardBits`（方法）
+
+```cpp
+static double JaccardBits(UInt64 left, UInt64 right) noexcept
+```
+
+两个位集的 Jaccard 相似度（交集除以并集）。
+
+- 参数 `left`：左侧位集。
+- 参数 `right`：右侧位集。
+- 返回：0 到 1 的相似度。
+#### `HeaderMapKernels::BoundedLevenshteinLite`（方法）
+
+```cpp
+static SizeType BoundedLevenshteinLite(const char* first, SizeType firstLength, const char* second, SizeType secondLength, SizeType limit) noexcept
+```
+
+带上限截断的编辑距离（第二串不超过 64 字符，超过上限返回 limit + 1）。
+
+- 参数 `first`：第一串。
+- 参数 `firstLength`：第一串长度。
+- 参数 `second`：第二串。
+- 参数 `secondLength`：第二串长度，须不大于 64。
+- 参数 `limit`：距离上限。
+- 返回：编辑距离；超过上限或未支持长度返回 limit + 1。
+#### `HeaderMapKernels::ApproxSimilarity`（方法）
+
+```cpp
+static double ApproxSimilarity(const char* first, SizeType firstLength, const char* second, SizeType secondLength) noexcept
+```
+
+基于字节直方图的近似相似度（允许精度损失，线性时间）。
+
+- 参数 `first`：第一串。
+- 参数 `firstLength`：第一串长度。
+- 参数 `second`：第二串。
+- 参数 `secondLength`：第二串长度。
+- 返回：0 到 1 的相似度。
+#### `HeaderMapKernels::CommonPrefixLength`（方法）
+
+```cpp
+static SizeType CommonPrefixLength(const char* first, SizeType firstLength, const char* second, SizeType secondLength) noexcept
+```
+
+公共前缀长度（每次比较 8 字节块的快速路径）。
+
+- 参数 `first`：第一串。
+- 参数 `firstLength`：第一串长度。
+- 参数 `second`：第二串。
+- 参数 `secondLength`：第二串长度。
+- 返回：公共前缀字符数。
 ## ASL/Net/HeaderNameLookup.h
 
 #### `HeaderNameLookup`（类型）
@@ -1556,6 +1787,246 @@ static const char* Name(Field field) noexcept
 
 - 参数 `field`：字段标识。
 - 返回：规范名（静态存储）；未知返回空串。
+#### `HeaderNameLookup::PrefixSum`（方法）
+
+```cpp
+static void PrefixSum(const Int32* data, SizeType length, Int32* output) noexcept
+```
+
+前缀和扫描：output[i] 为 data[0..i] 之和。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `output`：输出数组。
+- 返回：无返回值；length 为 0 时不动作。
+#### `HeaderNameLookup::DiffArray`（方法）
+
+```cpp
+static void DiffArray(const Int32* data, SizeType length, Int32* output) noexcept
+```
+
+一阶差分：output[0] = data[0]，其余为 data[i] - data[i-1]。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `output`：输出数组。
+- 返回：无返回值。
+#### `HeaderNameLookup::RunningMax`（方法）
+
+```cpp
+static void RunningMax(const Int32* data, SizeType length, Int32* output) noexcept
+```
+
+前缀最大值扫描。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `output`：输出数组。
+- 返回：无返回值。
+#### `HeaderNameLookup::RunningMin`（方法）
+
+```cpp
+static void RunningMin(const Int32* data, SizeType length, Int32* output) noexcept
+```
+
+前缀最小值扫描。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `output`：输出数组。
+- 返回：无返回值。
+#### `HeaderNameLookup::RangeSumPrefix`（方法）
+
+```cpp
+static Int32 RangeSumPrefix(const Int32* prefix, SizeType length, SizeType from, SizeType to) noexcept
+```
+
+由前缀和数组求闭区间 [from, to] 的元素和。
+
+- 参数 `prefix`：前缀和数组。
+- 参数 `length`：数组长度。
+- 参数 `from`：起始下标。
+- 参数 `to`：结束下标（含）。
+- 返回：区间和；参数越界返回 0。
+## ASL/Net/HeaderQuality.h
+
+#### `HeaderQuality`（类型）
+
+```cpp
+class HeaderQuality final {
+```
+
+HTTP q 值解析工具。
+
+#### `HeaderQuality::HeaderQuality`（方法）
+
+```cpp
+HeaderQuality()
+```
+
+静态类，禁止实例化。
+
+#### `HeaderQuality::Parse`（方法）
+
+```cpp
+static double Parse(StringView text) noexcept
+```
+
+解析 q 参数值（0 到 1，非法返回 -1）。
+
+- 参数 `text`：输入文本。
+- 返回：质量值或 -1。
+#### `HeaderQuality::IsAcceptable`（方法）
+
+```cpp
+static bool IsAcceptable(StringView text, double threshold) noexcept
+```
+
+判定 q 值是否达到阈值。
+
+- 参数 `text`：输入文本。
+- 参数 `threshold`：阈值。
+- 返回：达到阈值返回 true。
+#### `HeaderQuality::Default`（方法）
+
+```cpp
+static double Default(StringView text) noexcept
+```
+
+无 q 参数时返回默认质量 1.0，否则返回解析值。
+
+- 参数 `text`：输入文本。
+- 返回：质量值。
+#### `HeaderQuality::HasQuality`（方法）
+
+```cpp
+static bool HasQuality(StringView text) noexcept
+```
+
+判定文本是否含 q 参数。
+
+- 参数 `text`：输入文本。
+- 返回：包含 q= 前缀返回 true。
+## ASL/Net/HeaderTokenSplit.h
+
+#### `HeaderTokenSplit`（类型）
+
+```cpp
+class HeaderTokenSplit final {
+```
+
+HTTP 逗号分隔令牌统计工具。
+
+#### `HeaderTokenSplit::HeaderTokenSplit`（方法）
+
+```cpp
+HeaderTokenSplit()
+```
+
+静态类，禁止实例化。
+
+#### `HeaderTokenSplit::Count`（方法）
+
+```cpp
+static SizeType Count(StringView text) noexcept
+```
+
+统计逗号分隔的非空令牌数（忽略首尾空白）。
+
+- 参数 `text`：输入头部值。
+- 返回：令牌个数。
+#### `HeaderTokenSplit::At`（方法）
+
+```cpp
+static StringView At(StringView text, SizeType index) noexcept
+```
+
+取第 index 个非空令牌的裁剪视图。
+
+- 参数 `text`：输入头部值。
+- 参数 `index`：零基序号。
+- 返回：令牌视图；越界返回空视图。
+#### `HeaderTokenSplit::ContainsToken`（方法）
+
+```cpp
+static bool ContainsToken(StringView text, StringView target) noexcept
+```
+
+判定令牌集合中是否含指定令牌（ASCII 大小写不敏感）。
+
+- 参数 `text`：输入头部值。
+- 参数 `target`：目标令牌。
+- 返回：包含返回 true。
+#### `HeaderTokenSplit::Join`（方法）
+
+```cpp
+static String Join(StringView first, StringView second) noexcept
+```
+
+把两个令牌用逗号连接（空白令牌跳过）。
+
+- 参数 `first`：第一令牌。
+- 参数 `second`：第二令牌。
+- 返回：连接结果。
+## ASL/Net/HeaderValueTrim.h
+
+#### `HeaderValueTrim`（类型）
+
+```cpp
+class HeaderValueTrim final {
+```
+
+HTTP 头部值空白裁剪工具。
+
+#### `HeaderValueTrim::HeaderValueTrim`（方法）
+
+```cpp
+HeaderValueTrim()
+```
+
+静态类，禁止实例化。
+
+#### `HeaderValueTrim::Apply`（方法）
+
+```cpp
+static void Apply(String& value) noexcept
+```
+
+HTTP 头部值空白裁剪（原地修改）。
+
+- 参数 `value`：待处理字符串。
+- 返回：无返回值。
+#### `HeaderValueTrim::Convert`（方法）
+
+```cpp
+static String Convert(StringView input) noexcept
+```
+
+HTTP 头部值空白裁剪并返回新串。
+
+- 参数 `input`：输入视图。
+- 返回：处理结果。
+#### `HeaderValueTrim::Equivalent`（方法）
+
+```cpp
+static bool Equivalent(StringView left, StringView right) noexcept
+```
+
+判定两个字符串经处理后的结果是否一致。
+
+- 参数 `left`：左侧文本。
+- 参数 `right`：右侧文本。
+- 返回：一致返回 true。
+#### `HeaderValueTrim::IsEmpty`（方法）
+
+```cpp
+static bool IsEmpty(StringView input) noexcept
+```
+
+判定文本经裁剪后是否为空。
+
+- 参数 `input`：输入视图。
+- 返回：结果为空返回 true。
 ## ASL/Net/HostHeaderScan.h
 
 #### `HostHeaderScan`（类型）
@@ -1597,6 +2068,58 @@ static bool IsLoopback(StringView host) noexcept
 
 - 参数 `host`：主机名。
 - 返回：是回环返回 true。
+#### `HostHeaderScan::FixedFromDouble`（方法）
+
+```cpp
+static Int32 FixedFromDouble(double value) noexcept
+```
+
+把浮点数转为 Q16.16 定点数（截断，损失小数精度）。
+
+- 参数 `value`：浮点值。
+- 返回：定点表示。
+#### `HostHeaderScan::FixedToDouble`（方法）
+
+```cpp
+static double FixedToDouble(Int32 value) noexcept
+```
+
+把 Q16.16 定点数转为浮点数。
+
+- 参数 `value`：定点表示。
+- 返回：浮点值。
+#### `HostHeaderScan::FixedMul`（方法）
+
+```cpp
+static Int32 FixedMul(Int32 left, Int32 right) noexcept
+```
+
+Q16.16 定点乘法（64 位中间量，末端四舍五入）。
+
+- 参数 `left`：左侧定点数。
+- 参数 `right`：右侧定点数。
+- 返回：乘积定点数。
+#### `HostHeaderScan::FixedDiv`（方法）
+
+```cpp
+static Int32 FixedDiv(Int32 left, Int32 right) noexcept
+```
+
+Q16.16 定点除法；除数为 0 返回 0。
+
+- 参数 `left`：被除数。
+- 参数 `right`：除数。
+- 返回：商的定点数。
+#### `HostHeaderScan::FixedSqrt`（方法）
+
+```cpp
+static Int32 FixedSqrt(Int32 value) noexcept
+```
+
+Q16.16 定点平方根近似（整数牛顿迭代，损失低位精度）。
+
+- 参数 `value`：非负定点数。
+- 返回：平方根定点数；负数返回 0。
 ## ASL/Net/HostLabelValidate.h
 
 #### `HostLabelValidate`（类型）

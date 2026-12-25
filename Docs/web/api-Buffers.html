@@ -97,16 +97,16 @@
     <article><h1 id="asl-api-参考--buffers">ASL API 参考 · Buffers</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>28</td></tr>
-<tr><td>类型 / 别名</td><td>67</td></tr>
-<tr><td>方法 / 函数</td><td>541</td></tr>
+<tr><td>头文件</td><td>32</td></tr>
+<tr><td>类型 / 别名</td><td>71</td></tr>
+<tr><td>方法 / 函数</td><td>586</td></tr>
 <tr><td>字段</td><td>19</td></tr>
 <tr><td>枚举值</td><td>6</td></tr>
-<tr><td>符号总数</td><td>633</td></tr>
-<tr><td>已文档化</td><td>633</td></tr>
+<tr><td>符号总数</td><td>682</td></tr>
+<tr><td>已文档化</td><td>682</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Buffers/ArrayBufferWriter.h</code></li><li><code>ASL/Buffers/ArrayPool.h</code></li><li><code>ASL/Buffers/ArrayPoolBufferWriter.h</code></li><li><code>ASL/Buffers/Buffers.h</code></li><li><code>ASL/Buffers/ByteSwapBlocks.h</code></li><li><code>ASL/Buffers/MemRotateBlocks.h</code></li><li><code>ASL/Buffers/MemoryExtensions.h</code></li><li><code>ASL/Buffers/MemoryPool.h</code></li><li><code>ASL/Buffers/OperationStatus.h</code></li><li><code>ASL/Buffers/ScopedBuffer.h</code></li><li><code>ASL/Buffers/SearchValues.h</code></li><li><code>ASL/Buffers/Sequence.h</code></li><li><code>ASL/Buffers/VariableLength.h</code></li><li><code>ASL/Buffers/Binary/Binary.h</code></li><li><code>ASL/Buffers/Binary/BinaryPrimitives.h</code></li><li><code>ASL/Buffers/Binary/BitStream.h</code></li><li><code>ASL/Buffers/Binary/ByteStuffing.h</code></li><li><code>ASL/Buffers/Binary/Endian.h</code></li><li><code>ASL/Buffers/Binary/PrimitiveReaderWriter.h</code></li><li><code>ASL/Buffers/Text/Base16.h</code></li><li><code>ASL/Buffers/Text/Base32.h</code></li><li><code>ASL/Buffers/Text/Base58.h</code></li><li><code>ASL/Buffers/Text/Base64.h</code></li><li><code>ASL/Buffers/Text/Base64Url.h</code></li><li><code>ASL/Buffers/Text/QuotedPrintable.h</code></li><li><code>ASL/Buffers/Text/Text.h</code></li><li><code>ASL/Buffers/Text/Utf8Formatter.h</code></li><li><code>ASL/Buffers/Text/Utf8Parser.h</code></li></ul>
+<ul><li><code>ASL/Buffers/ArrayBufferWriter.h</code></li><li><code>ASL/Buffers/ArrayPool.h</code></li><li><code>ASL/Buffers/ArrayPoolBufferWriter.h</code></li><li><code>ASL/Buffers/Buffers.h</code></li><li><code>ASL/Buffers/ByteHistogramLite.h</code></li><li><code>ASL/Buffers/ByteSwapBlocks.h</code></li><li><code>ASL/Buffers/MemRotateBlocks.h</code></li><li><code>ASL/Buffers/MemoryExtensions.h</code></li><li><code>ASL/Buffers/MemoryPool.h</code></li><li><code>ASL/Buffers/NibbleSwap.h</code></li><li><code>ASL/Buffers/OperationStatus.h</code></li><li><code>ASL/Buffers/RolBytes.h</code></li><li><code>ASL/Buffers/ScopedBuffer.h</code></li><li><code>ASL/Buffers/SearchValues.h</code></li><li><code>ASL/Buffers/Sequence.h</code></li><li><code>ASL/Buffers/VariableLength.h</code></li><li><code>ASL/Buffers/XorMaskBytes.h</code></li><li><code>ASL/Buffers/Binary/Binary.h</code></li><li><code>ASL/Buffers/Binary/BinaryPrimitives.h</code></li><li><code>ASL/Buffers/Binary/BitStream.h</code></li><li><code>ASL/Buffers/Binary/ByteStuffing.h</code></li><li><code>ASL/Buffers/Binary/Endian.h</code></li><li><code>ASL/Buffers/Binary/PrimitiveReaderWriter.h</code></li><li><code>ASL/Buffers/Text/Base16.h</code></li><li><code>ASL/Buffers/Text/Base32.h</code></li><li><code>ASL/Buffers/Text/Base58.h</code></li><li><code>ASL/Buffers/Text/Base64.h</code></li><li><code>ASL/Buffers/Text/Base64Url.h</code></li><li><code>ASL/Buffers/Text/QuotedPrintable.h</code></li><li><code>ASL/Buffers/Text/Text.h</code></li><li><code>ASL/Buffers/Text/Utf8Formatter.h</code></li><li><code>ASL/Buffers/Text/Utf8Parser.h</code></li></ul>
 <h2 id="asl-buffers-arraybufferwriterh">ASL/Buffers/ArrayBufferWriter.h</h2>
 <h4 id="arraybufferwriter类型"><code>ArrayBufferWriter</code>（类型）</h4>
 <pre><code class="language-cpp">class ArrayBufferWriter {</code></pre>
@@ -335,6 +335,26 @@
 <pre><code class="language-cpp">static SizeType SuffixPrefixOverlap(const UInt8* left, SizeType leftLength, const UInt8* right, SizeType rightLength) noexcept</code></pre>
 <p>计算左缓冲后缀与右缓冲前缀的最大重叠长度。</p>
 <ul><li>参数 <code>left</code>：左缓冲。</li><li>参数 <code>leftLength</code>：左字节数。</li><li>参数 <code>right</code>：右缓冲。</li><li>参数 <code>rightLength</code>：右字节数。</li><li>返回：最大重叠字节数；无重叠或空指针返回 0。</li></ul>
+<h4 id="bufferdiffasciiwhitespacecount方法"><code>BufferDiff::AsciiWhitespaceCount</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType AsciiWhitespaceCount(const char* data, SizeType length) noexcept</code></pre>
+<p>统计 ASCII 空白字符个数（空格与 0x09 到 0x0D）。</p>
+<ul><li>参数 <code>data</code>：输入文本。</li><li>参数 <code>length</code>：字符数。</li><li>返回：空白个数。</li></ul>
+<h4 id="bufferdiffasciidigitcount方法"><code>BufferDiff::AsciiDigitCount</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType AsciiDigitCount(const char* data, SizeType length) noexcept</code></pre>
+<p>统计 ASCII 十进制数字个数。</p>
+<ul><li>参数 <code>data</code>：输入文本。</li><li>参数 <code>length</code>：字符数。</li><li>返回：数字个数。</li></ul>
+<h4 id="bufferdiffasciilowercount方法"><code>BufferDiff::AsciiLowerCount</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType AsciiLowerCount(const char* data, SizeType length) noexcept</code></pre>
+<p>统计 ASCII 小写字母个数。</p>
+<ul><li>参数 <code>data</code>：输入文本。</li><li>参数 <code>length</code>：字符数。</li><li>返回：小写字母个数。</li></ul>
+<h4 id="bufferdiffisallascii方法"><code>BufferDiff::IsAllAscii</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsAllAscii(const char* data, SizeType length) noexcept</code></pre>
+<p>判定字节序列是否全部为 ASCII（非 0x80 以上字节）。</p>
+<ul><li>参数 <code>data</code>：输入文本。</li><li>参数 <code>length</code>：字符数。</li><li>返回：全部为 ASCII 返回 true。</li></ul>
+<h4 id="bufferdiffasciiwordcount方法"><code>BufferDiff::AsciiWordCount</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType AsciiWordCount(const char* data, SizeType length) noexcept</code></pre>
+<p>按 ASCII 字母数字分段统计词数（连续非字母数字视为分隔）。</p>
+<ul><li>参数 <code>data</code>：输入文本。</li><li>参数 <code>length</code>：字符数。</li><li>返回：词数。</li></ul>
 <h4 id="bufferrepeat类型"><code>BufferRepeat</code>（类型）</h4>
 <pre><code class="language-cpp">class BufferRepeat final {</code></pre>
 <p>周期缓冲填充与周期长度计算工具。</p>
@@ -391,6 +411,26 @@
 <pre><code class="language-cpp">static SizeType XorInPlace(UInt8* data, SizeType length, UInt8 key) noexcept</code></pre>
 <p>原地用单字节密钥异或缓冲。</p>
 <ul><li>参数 <code>data</code>：字节缓冲。</li><li>参数 <code>length</code>：字节数。</li><li>参数 <code>key</code>：异或密钥。</li><li>返回：处理的字节数；空指针返回 0。</li></ul>
+<h4 id="bytepatternvarintsize方法"><code>BytePattern::VarintSize</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType VarintSize(UInt64 value) noexcept</code></pre>
+<p>LEB128 变长编码所需字节数。</p>
+<ul><li>参数 <code>value</code>：待编码无符号整数。</li><li>返回：字节数（1 到 10）。</li></ul>
+<h4 id="bytepatternvarintencode方法"><code>BytePattern::VarintEncode</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType VarintEncode(UInt64 value, UInt8* output, SizeType capacity) noexcept</code></pre>
+<p>把无符号整数写入 LEB128 变长字节流。</p>
+<ul><li>参数 <code>value</code>：待编码整数。</li><li>参数 <code>output</code>：输出缓冲。</li><li>参数 <code>capacity</code>：缓冲容量。</li><li>返回：写入字节数；容量不足返回 0。</li></ul>
+<h4 id="bytepatternvarintdecode方法"><code>BytePattern::VarintDecode</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType VarintDecode(const UInt8* data, SizeType length, UInt64&amp; value) noexcept</code></pre>
+<p>解码 LEB128 变长无符号整数。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>length</code>：字节数。</li><li>参数 <code>value</code>：输出数值。</li><li>返回：消费字节数；数据不完整返回 0。</li></ul>
+<h4 id="bytepatternsignedvarintencode方法"><code>BytePattern::SignedVarintEncode</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType SignedVarintEncode(Int64 value, UInt8* output, SizeType capacity) noexcept</code></pre>
+<p>ZigZag + LEB128 编码有符号整数。</p>
+<ul><li>参数 <code>value</code>：待编码整数。</li><li>参数 <code>output</code>：输出缓冲。</li><li>参数 <code>capacity</code>：缓冲容量。</li><li>返回：写入字节数；容量不足返回 0。</li></ul>
+<h4 id="bytepatternsignedvarintdecode方法"><code>BytePattern::SignedVarintDecode</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType SignedVarintDecode(const UInt8* data, SizeType length, Int64&amp; value) noexcept</code></pre>
+<p>解码 ZigZag + LEB128 有符号整数。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>length</code>：字节数。</li><li>参数 <code>value</code>：输出数值。</li><li>返回：消费字节数；数据不完整返回 0。</li></ul>
 <h4 id="bytereader类型"><code>ByteReader</code>（类型）</h4>
 <pre><code class="language-cpp">class ByteReader final {</code></pre>
 <p>顺序读取定宽整数的边界安全游标。</p>
@@ -480,6 +520,26 @@
 <pre><code class="language-cpp">static SizeType Swap64Array(UInt64* values, SizeType count) noexcept</code></pre>
 <p>原地翻转 64 位整型数组的每个元素。</p>
 <ul><li>参数 <code>values</code>：数组首地址。</li><li>参数 <code>count</code>：元素个数。</li><li>返回：处理的元素个数；空指针返回 0。</li></ul>
+<h4 id="byteswapwelfordupdate方法"><code>ByteSwap::WelfordUpdate</code>（方法）</h4>
+<pre><code class="language-cpp">static void WelfordUpdate(double&amp; mean, double&amp; m2, SizeType&amp; count, double sample) noexcept</code></pre>
+<p>Welford 单遍在线方差状态更新（数值稳定）。</p>
+<ul><li>参数 <code>mean</code>：当前均值（原地更新）。</li><li>参数 <code>m2</code>：平方差累加（原地更新）。</li><li>参数 <code>count</code>：样本数（原地更新）。</li><li>参数 <code>sample</code>：新样本。</li><li>返回：无返回值。</li></ul>
+<h4 id="byteswapwelfordvariance方法"><code>ByteSwap::WelfordVariance</code>（方法）</h4>
+<pre><code class="language-cpp">static double WelfordVariance(double m2, SizeType count) noexcept</code></pre>
+<p>由 Welford 状态得到样本方差。</p>
+<ul><li>参数 <code>m2</code>：平方差累加。</li><li>参数 <code>count</code>：样本数。</li><li>返回：样本方差；样本不足两个返回 0。</li></ul>
+<h4 id="byteswapapproxquantile方法"><code>ByteSwap::ApproxQuantile</code>（方法）</h4>
+<pre><code class="language-cpp">static double ApproxQuantile(const double* data, SizeType length, double quantile) noexcept</code></pre>
+<p>最近秩分位数近似（要求输入已排序，不做插值）。</p>
+<ul><li>参数 <code>data</code>：已排序数组。</li><li>参数 <code>length</code>：元素个数。</li><li>参数 <code>quantile</code>：分位比例，0 到 1。</li><li>返回：近似分位数；空数组返回 0。</li></ul>
+<h4 id="byteswapstreamingema方法"><code>ByteSwap::StreamingEma</code>（方法）</h4>
+<pre><code class="language-cpp">static double StreamingEma(double&amp; ema, double sample, double alpha) noexcept</code></pre>
+<p>单遍指数移动平均更新（alpha 在 0 到 1 之间）。</p>
+<ul><li>参数 <code>ema</code>：当前 EMA（原地更新）。</li><li>参数 <code>sample</code>：新样本。</li><li>参数 <code>alpha</code>：平滑系数。</li><li>返回：更新后的 EMA。</li></ul>
+<h4 id="byteswapminmaxscan方法"><code>ByteSwap::MinMaxScan</code>（方法）</h4>
+<pre><code class="language-cpp">static void MinMaxScan(const double* data, SizeType length, double&amp; low, double&amp; high) noexcept</code></pre>
+<p>单遍扫描同时给出最小值和最大值。</p>
+<ul><li>参数 <code>data</code>：输入数组。</li><li>参数 <code>length</code>：元素个数。</li><li>参数 <code>low</code>：输出最小值。</li><li>参数 <code>high</code>：输出最大值。</li><li>返回：无返回值；空数组输出 0。</li></ul>
 <h4 id="bytewriter类型"><code>ByteWriter</code>（类型）</h4>
 <pre><code class="language-cpp">class ByteWriter final {</code></pre>
 <p>向字符串追加定宽整数的快速写出工具。</p>
@@ -553,6 +613,26 @@
 <pre><code class="language-cpp">static bool Equal(const Byte* left, const Byte* right, SizeType count) noexcept</code></pre>
 <p>判断两段字节是否完全相同。</p>
 <ul><li>参数 <code>left</code>：左缓冲。</li><li>参数 <code>right</code>：右缓冲。</li><li>参数 <code>count</code>：字节数。</li><li>返回：相同返回 true。</li></ul>
+<h4 id="comparebytescrc32bitwise方法"><code>CompareBytes::Crc32Bitwise</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Crc32Bitwise(const UInt8* data, SizeType length) noexcept</code></pre>
+<p>逐位 CRC-32（反射多项式 0xEDB88320，无查表内存）。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>length</code>：字节数。</li><li>返回：CRC-32 校验值。</li></ul>
+<h4 id="comparebytescrc16bitwise方法"><code>CompareBytes::Crc16Bitwise</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt16 Crc16Bitwise(const UInt8* data, SizeType length) noexcept</code></pre>
+<p>逐位 CRC-16/IBM（反射多项式 0xA001）。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>length</code>：字节数。</li><li>返回：CRC-16 校验值。</li></ul>
+<h4 id="comparebytesadler32lite方法"><code>CompareBytes::Adler32Lite</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Adler32Lite(const UInt8* data, SizeType length) noexcept</code></pre>
+<p>Adler-32 滚动校验（模 65521）。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>length</code>：字节数。</li><li>返回：Adler-32 校验值。</li></ul>
+<h4 id="comparebytesfletcher16lite方法"><code>CompareBytes::Fletcher16Lite</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt16 Fletcher16Lite(const UInt8* data, SizeType length) noexcept</code></pre>
+<p>Fletcher-16 校验（模 255）。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>length</code>：字节数。</li><li>返回：Fletcher-16 校验值。</li></ul>
+<h4 id="comparebytesxor8lite方法"><code>CompareBytes::Xor8Lite</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt8 Xor8Lite(const UInt8* data, SizeType length) noexcept</code></pre>
+<p>8 位异或折叠校验（极简完整性检测）。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>length</code>：字节数。</li><li>返回：异或校验字节。</li></ul>
 <h4 id="copysmall类型"><code>CopySmall</code>（类型）</h4>
 <pre><code class="language-cpp">class CopySmall final {</code></pre>
 <p>小尺寸（1/2/4/8 字节）复制的分派。</p>
@@ -610,6 +690,26 @@
 <pre><code class="language-cpp">static bool Matches(const Byte* data, SizeType count, const Byte* pattern, SizeType patternLength) noexcept</code></pre>
 <p>检查缓冲是否为给定模式的周期重复。</p>
 <ul><li>参数 <code>data</code>：缓冲。</li><li>参数 <code>count</code>：字节数。</li><li>参数 <code>pattern</code>：模式。</li><li>参数 <code>patternLength</code>：模式长度。</li><li>返回：完全匹配返回 true。</li></ul>
+<h4 id="fillpatternquantize4方法"><code>FillPattern::Quantize4</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt8 Quantize4(UInt8 value) noexcept</code></pre>
+<p>将 8 位通道量化到 16 级近似色阶（损失色深）。</p>
+<ul><li>参数 <code>value</code>：输入通道值。</li><li>返回：量化后的通道值。</li></ul>
+<h4 id="fillpatternquantize5方法"><code>FillPattern::Quantize5</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt8 Quantize5(UInt8 value) noexcept</code></pre>
+<p>将 8 位通道量化到 32 级近似色阶（损失色深）。</p>
+<ul><li>参数 <code>value</code>：输入通道值。</li><li>返回：量化后的通道值。</li></ul>
+<h4 id="fillpatternapproxsrgbluma方法"><code>FillPattern::ApproxSrgbLuma</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt8 ApproxSrgbLuma(UInt8 red, UInt8 green, UInt8 blue) noexcept</code></pre>
+<p>定点近似感知亮度（77R + 150G + 29B 右移 8 位）。</p>
+<ul><li>参数 <code>red</code>：红通道。</li><li>参数 <code>green</code>：绿通道。</li><li>参数 <code>blue</code>：蓝通道。</li><li>返回：近似亮度（0 到 255）。</li></ul>
+<h4 id="fillpatternblendhalf方法"><code>FillPattern::BlendHalf</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt16 BlendHalf(UInt16 left, UInt16 right) noexcept</code></pre>
+<p>无溢出取平均（适合 16 位通道或深度值）。</p>
+<ul><li>参数 <code>left</code>：左侧值。</li><li>参数 <code>right</code>：右侧值。</li><li>返回：平均值。</li></ul>
+<h4 id="fillpatternapproxdecibel方法"><code>FillPattern::ApproxDecibel</code>（方法）</h4>
+<pre><code class="language-cpp">static double ApproxDecibel(double ratio) noexcept</code></pre>
+<p>基于 2 的对数近似分贝值（20*log10(ratio)，约 1e-3 误差）。</p>
+<ul><li>参数 <code>ratio</code>：正幅值比。</li><li>返回：近似分贝值；非正数返回 -300。</li></ul>
 <h4 id="packbitsops类型"><code>PackBitsOps</code>（类型）</h4>
 <pre><code class="language-cpp">class PackBitsOps final {</code></pre>
 <p>把 0/1 字节序列打包成位。</p>
@@ -661,6 +761,29 @@
 <pre><code class="language-cpp">static SizeType ZeroMerged(Byte* buffer, SizeType bufferSize, Region* regions, SizeType count) noexcept</code></pre>
 <p>合并相邻/重叠区间后清零。</p>
 <ul><li>参数 <code>buffer</code>：缓冲。</li><li>参数 <code>bufferSize</code>：缓冲总长度。</li><li>参数 <code>regions</code>：区间数组（会被就地排序）。</li><li>参数 <code>count</code>：区间个数。</li><li>返回：实际清零的字节数。</li></ul>
+<h2 id="asl-buffers-bytehistogramliteh">ASL/Buffers/ByteHistogramLite.h</h2>
+<h4 id="bytehistogramlite类型"><code>ByteHistogramLite</code>（类型）</h4>
+<pre><code class="language-cpp">class ByteHistogramLite final {</code></pre>
+<p>字节直方图统计。</p>
+<h4 id="bytehistogramlitebytehistogramlite方法"><code>ByteHistogramLite::ByteHistogramLite</code>（方法）</h4>
+<pre><code class="language-cpp">ByteHistogramLite()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="bytehistogramlitecount方法"><code>ByteHistogramLite::Count</code>（方法）</h4>
+<pre><code class="language-cpp">static void Count(const UInt8* data, SizeType length, SizeType histogram[256]) noexcept</code></pre>
+<p>统计字节频数到 256 项直方图（调用方负责清零）。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>length</code>：字节数。</li><li>参数 <code>histogram</code>：输出直方图。</li><li>返回：无返回值。</li></ul>
+<h4 id="bytehistogramlitedistinct方法"><code>ByteHistogramLite::Distinct</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType Distinct(const UInt8* data, SizeType length) noexcept</code></pre>
+<p>统计不同字节值的个数。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>length</code>：字节数。</li><li>返回：不同字节个数。</li></ul>
+<h4 id="bytehistogramlitemostcommon方法"><code>ByteHistogramLite::MostCommon</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt8 MostCommon(const UInt8* data, SizeType length) noexcept</code></pre>
+<p>返回出现次数最多的字节；相等时取较小值，空输入返回 0。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>length</code>：字节数。</li><li>返回：众数字节。</li></ul>
+<h4 id="bytehistogramlitecountzero方法"><code>ByteHistogramLite::CountZero</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType CountZero(const UInt8* data, SizeType length) noexcept</code></pre>
+<p>统计值为 0 的字节个数。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>length</code>：字节数。</li><li>返回：零字节个数。</li></ul>
 <h2 id="asl-buffers-byteswapblocksh">ASL/Buffers/ByteSwapBlocks.h</h2>
 <h4 id="byteswapblocks类型"><code>ByteSwapBlocks</code>（类型）</h4>
 <pre><code class="language-cpp">class ByteSwapBlocks final {</code></pre>
@@ -935,6 +1058,29 @@
 <h4 id="memorypoolallocatortype别名"><code>MemoryPool::AllocatorType</code>（别名）</h4>
 <pre><code class="language-cpp">using AllocatorType = Allocator</code></pre>
 <p>池的分配器类型</p>
+<h2 id="asl-buffers-nibbleswaph">ASL/Buffers/NibbleSwap.h</h2>
+<h4 id="nibbleswap类型"><code>NibbleSwap</code>（类型）</h4>
+<pre><code class="language-cpp">class NibbleSwap final {</code></pre>
+<p>半字节交换。</p>
+<h4 id="nibbleswapnibbleswap方法"><code>NibbleSwap::NibbleSwap</code>（方法）</h4>
+<pre><code class="language-cpp">NibbleSwap()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="nibbleswapapply方法"><code>NibbleSwap::Apply</code>（方法）</h4>
+<pre><code class="language-cpp">static void Apply(UInt8* data, SizeType length) noexcept</code></pre>
+<p>半字节交换（原地修改）。</p>
+<ul><li>参数 <code>data</code>：输入字节数组。</li><li>参数 <code>length</code>：字节数。</li><li>返回：无返回值。</li></ul>
+<h4 id="nibbleswaptransformbyte方法"><code>NibbleSwap::TransformByte</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt8 TransformByte(UInt8 byte) noexcept</code></pre>
+<p>对单字节施加同一变换。</p>
+<ul><li>参数 <code>byte</code>：输入字节。</li><li>返回：变换结果。</li></ul>
+<h4 id="nibbleswapisinvariant方法"><code>NibbleSwap::IsInvariant</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsInvariant(UInt8 byte) noexcept</code></pre>
+<p>判定单字节变换后是否不变。</p>
+<ul><li>参数 <code>byte</code>：输入字节。</li><li>返回：保持不变返回 true。</li></ul>
+<h4 id="nibbleswaptransformword方法"><code>NibbleSwap::TransformWord</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 TransformWord(UInt64 word) noexcept</code></pre>
+<p>按字节批量施加变换到 64 位字。</p>
+<ul><li>参数 <code>word</code>：输入字。</li><li>返回：变换后的字。</li></ul>
 <h2 id="asl-buffers-operationstatush">ASL/Buffers/OperationStatus.h</h2>
 <h4 id="operationstatus类型"><code>OperationStatus</code>（类型）</h4>
 <pre><code class="language-cpp">enum class OperationStatus : Int32 {</code></pre>
@@ -958,6 +1104,29 @@
 <pre><code class="language-cpp">static inline const char* Name(OperationStatus status) noexcept</code></pre>
 <p>提供 <code>Name</code> 相关的功能；具体语义见实现。</p>
 <ul><li>参数 <code>status</code>：其类型与用途由方法签名决定。</li><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-buffers-rolbytesh">ASL/Buffers/RolBytes.h</h2>
+<h4 id="rolbytes类型"><code>RolBytes</code>（类型）</h4>
+<pre><code class="language-cpp">class RolBytes final {</code></pre>
+<p>字节循环左移。</p>
+<h4 id="rolbytesrolbytes方法"><code>RolBytes::RolBytes</code>（方法）</h4>
+<pre><code class="language-cpp">RolBytes()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="rolbytesapply方法"><code>RolBytes::Apply</code>（方法）</h4>
+<pre><code class="language-cpp">static void Apply(UInt8* data, SizeType length, UInt32 shift) noexcept</code></pre>
+<p>字节循环左移（原地修改）。</p>
+<ul><li>参数 <code>data</code>：输入字节数组。</li><li>参数 <code>length</code>：字节数。</li><li>参数 <code>shift</code>：左移位宽。</li><li>返回：无返回值。</li></ul>
+<h4 id="rolbytestransformbyte方法"><code>RolBytes::TransformByte</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt8 TransformByte(UInt8 byte, UInt32 shift) noexcept</code></pre>
+<p>对单字节施加同一变换。</p>
+<ul><li>参数 <code>byte</code>：输入字节。</li><li>参数 <code>shift</code>：左移位宽。</li><li>返回：变换结果。</li></ul>
+<h4 id="rolbytesisinvariant方法"><code>RolBytes::IsInvariant</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsInvariant(UInt8 byte, UInt32 shift) noexcept</code></pre>
+<p>判定单字节变换后是否不变。</p>
+<ul><li>参数 <code>byte</code>：输入字节。</li><li>参数 <code>mask</code>：变换参数。</li><li>返回：保持不变返回 true。</li></ul>
+<h4 id="rolbytestransformword方法"><code>RolBytes::TransformWord</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 TransformWord(UInt64 word, UInt32 shift) noexcept</code></pre>
+<p>按字节批量施加变换到 64 位字。</p>
+<ul><li>参数 <code>word</code>：输入字。</li><li>参数 <code>mask</code>：变换参数。</li><li>返回：变换后的字。</li></ul>
 <h2 id="asl-buffers-scopedbufferh">ASL/Buffers/ScopedBuffer.h</h2>
 <h4 id="scopedbufferemptybyte字段"><code>ScopedBufferEmptyByte</code>（字段）</h4>
 <pre><code class="language-cpp">inline Byte ScopedBufferEmptyByte</code></pre>
@@ -1522,6 +1691,29 @@
 <pre><code class="language-cpp">static bool TryDecodeFixedLittleEndian(const Byte* data, SizeType length, SizeType width, UInt64&amp; value) noexcept</code></pre>
 <p>从固定宽度小端字段读取整数。</p>
 <ul><li>参数 <code>data</code>：输入起点。</li><li>参数 <code>length</code>：输入可用字节数，必须不小于 。</li><li>参数 <code>width</code>：字段宽度，必须为 1..8。</li><li>参数 <code>value</code>：成功时写入结果；失败时保持原值不变。</li><li>返回：成功返回 true；宽度非法、指针为空或数据不足时返回 false。</li></ul>
+<h2 id="asl-buffers-xormaskbytesh">ASL/Buffers/XorMaskBytes.h</h2>
+<h4 id="xormaskbytes类型"><code>XorMaskBytes</code>（类型）</h4>
+<pre><code class="language-cpp">class XorMaskBytes final {</code></pre>
+<p>字节异或掩码。</p>
+<h4 id="xormaskbytesxormaskbytes方法"><code>XorMaskBytes::XorMaskBytes</code>（方法）</h4>
+<pre><code class="language-cpp">XorMaskBytes()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="xormaskbytesapply方法"><code>XorMaskBytes::Apply</code>（方法）</h4>
+<pre><code class="language-cpp">static void Apply(UInt8* data, SizeType length, UInt8 mask) noexcept</code></pre>
+<p>字节异或掩码（原地修改）。</p>
+<ul><li>参数 <code>data</code>：输入字节数组。</li><li>参数 <code>length</code>：字节数。</li><li>参数 <code>mask</code>：异或掩码。</li><li>返回：无返回值。</li></ul>
+<h4 id="xormaskbytestransformbyte方法"><code>XorMaskBytes::TransformByte</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt8 TransformByte(UInt8 byte , UInt8 mask) noexcept</code></pre>
+<p>对单字节施加同一变换。</p>
+<ul><li>参数 <code>byte</code>：输入字节。</li><li>参数 <code>mask</code>：异或掩码。</li><li>返回：变换结果。</li></ul>
+<h4 id="xormaskbytesisinvariant方法"><code>XorMaskBytes::IsInvariant</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsInvariant(UInt8 byte , UInt8 mask) noexcept</code></pre>
+<p>判定单字节变换后是否不变。</p>
+<ul><li>参数 <code>byte</code>：输入字节。</li><li>参数 <code>mask</code>：变换参数。</li><li>返回：保持不变返回 true。</li></ul>
+<h4 id="xormaskbytestransformword方法"><code>XorMaskBytes::TransformWord</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 TransformWord(UInt64 word , UInt8 mask) noexcept</code></pre>
+<p>按字节批量施加变换到 64 位字。</p>
+<ul><li>参数 <code>word</code>：输入字。</li><li>参数 <code>mask</code>：变换参数。</li><li>返回：变换后的字。</li></ul>
 <h2 id="asl-buffers-binary-binaryprimitivesh">ASL/Buffers/Binary/BinaryPrimitives.h</h2>
 <h4 id="reversebytes方法"><code>ReverseBytes</code>（方法）</h4>
 <pre><code class="language-cpp">inline T ReverseBytes(T value) noexcept</code></pre>

@@ -4,24 +4,28 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 46 |
-| 类型 / 别名 | 127 |
-| 方法 / 函数 | 764 |
+| 头文件 | 50 |
+| 类型 / 别名 | 131 |
+| 方法 / 函数 | 809 |
 | 字段 | 70 |
 | 枚举值 | 78 |
-| 符号总数 | 1039 |
-| 已文档化 | 1039 |
+| 符号总数 | 1088 |
+| 已文档化 | 1088 |
 
 ## 头文件
 
 - `ASL/Data/BinKernels.h`
 - `ASL/Data/BucketStatsKernels.h`
 - `ASL/Data/ChiSquareStats.h`
+- `ASL/Data/ColumnAvgLite.h`
 - `ASL/Data/ColumnFilter.h`
 - `ASL/Data/ColumnMean.h`
 - `ASL/Data/ColumnMinMax.h`
+- `ASL/Data/ColumnRankLite.h`
 - `ASL/Data/ColumnScanKernels.h`
 - `ASL/Data/ColumnStats.h`
+- `ASL/Data/ColumnSumLite.h`
+- `ASL/Data/ColumnVarLite.h`
 - `ASL/Data/ContentDefinedChunking.h`
 - `ASL/Data/CrossTabCount.h`
 - `ASL/Data/Data.h`
@@ -142,6 +146,60 @@ static SizeType ZeroBins(SizeType* counts, SizeType bins) noexcept
 - 参数 `counts`：计数数组。
 - 参数 `bins`：桶数量。
 - 返回：清零元素个数。
+#### `BinKernels::BlMin`（方法）
+
+```cpp
+static Int32 BlMin(Int32 left, Int32 right) noexcept
+```
+
+无分支最小值（算术选择，适合不可预测数据）。
+
+- 参数 `left`：第一个整数。
+- 参数 `right`：第二个整数。
+- 返回：较小者。
+#### `BinKernels::BlMax`（方法）
+
+```cpp
+static Int32 BlMax(Int32 left, Int32 right) noexcept
+```
+
+无分支最大值（算术选择）。
+
+- 参数 `left`：第一个整数。
+- 参数 `right`：第二个整数。
+- 返回：较大者。
+#### `BinKernels::BlClamp`（方法）
+
+```cpp
+static Int32 BlClamp(Int32 value, Int32 lower, Int32 upper) noexcept
+```
+
+无分支区间钳位（lower 不大于 upper）。
+
+- 参数 `value`：待钳位值。
+- 参数 `lower`：下界。
+- 参数 `upper`：上界。
+- 返回：钳位结果。
+#### `BinKernels::BlAbs`（方法）
+
+```cpp
+static Int32 BlAbs(Int32 value) noexcept
+```
+
+无分支绝对值（INT32_MIN 按位返回其本身）。
+
+- 参数 `value`：输入整数。
+- 返回：绝对值。
+#### `BinKernels::BlSign`（方法）
+
+```cpp
+static Int32 BlSign(Int32 value) noexcept
+```
+
+无分支符号函数：负数 -1，零 0，正数 1。
+
+- 参数 `value`：输入整数。
+- 返回：符号值。
 ## ASL/Data/BucketStatsKernels.h
 
 #### `BucketStatsKernels`（类型）
@@ -198,6 +256,60 @@ static double BucketMean(const SizeType* counts, SizeType bins, SizeType bin) no
 - 参数 `bins`：桶数。
 - 参数 `bin`：目标桶。
 - 返回：占比，总数或下标非法返回 0。
+#### `BucketStatsKernels::LoHexDigit`（方法）
+
+```cpp
+static char LoHexDigit(UInt8 value) noexcept
+```
+
+查表取 4 位值的十六进制小写字符。
+
+- 参数 `value`：低 4 位有效的值。
+- 返回：对应十六进制字符。
+#### `BucketStatsKernels::FromHexDigit`（方法）
+
+```cpp
+static UInt8 FromHexDigit(char value) noexcept
+```
+
+十六进制字符转 4 位值；非法字符返回 255。
+
+- 参数 `value`：十六进制字符。
+- 返回：0 到 15 的值或 255。
+#### `BucketStatsKernels::DecimalDigits`（方法）
+
+```cpp
+static SizeType DecimalDigits(UInt64 value) noexcept
+```
+
+分支友好的十进制位数计算（按 10 的幂二分）。
+
+- 参数 `value`：无符号整数。
+- 返回：十进制位数，0 返回 1。
+#### `BucketStatsKernels::WriteDecimal`（方法）
+
+```cpp
+static SizeType WriteDecimal(UInt64 value, char* output, SizeType capacity) noexcept
+```
+
+把无符号整数写成十进制字节序列（不写结尾空字符）。
+
+- 参数 `value`：无符号整数。
+- 参数 `output`：输出缓冲区。
+- 参数 `capacity`：缓冲区容量。
+- 返回：实际写入字符数；容量不足返回 0。
+#### `BucketStatsKernels::ParseDecimalPrefix`（方法）
+
+```cpp
+static SizeType ParseDecimalPrefix(const char* text, SizeType length, UInt64& value) noexcept
+```
+
+解析十进制数字前缀，遇到非数字停止。
+
+- 参数 `text`：输入文本。
+- 参数 `length`：输入长度。
+- 参数 `value`：输出数值。
+- 返回：消费的字符数。
 ## ASL/Data/ChiSquareStats.h
 
 #### `ChiSquareStats`（类型）
@@ -250,6 +362,71 @@ static SizeType DegreesOfFreedom(SizeType count) noexcept
 
 - 参数 `count`：类别数。
 - 返回：自由度。
+## ASL/Data/ColumnAvgLite.h
+
+#### `ColumnAvgLite`（类型）
+
+```cpp
+class ColumnAvgLite final {
+```
+
+列均值工具。
+
+#### `ColumnAvgLite::ColumnAvgLite`（方法）
+
+```cpp
+ColumnAvgLite()
+```
+
+静态类，禁止实例化。
+
+#### `ColumnAvgLite::Compute`（方法）
+
+```cpp
+static double Compute(const double* values, SizeType length) noexcept
+```
+
+在一维列上计算列均值（单遍或两遍扫描）。
+
+- 参数 `values`：输入列数组。
+- 参数 `length`：元素个数。
+- 返回：计算结果；空列返回 0。
+#### `ColumnAvgLite::ComputeStrided`（方法）
+
+```cpp
+static double ComputeStrided(const double* values, SizeType length, SizeType stride) noexcept
+```
+
+按给定步长抽取列元素后计算列均值。
+
+- 参数 `values`：矩阵首地址。
+- 参数 `length`：行数。
+- 参数 `stride`：行步长，须大于 0。
+- 返回：计算结果。
+#### `ColumnAvgLite::MaxIndex`（方法）
+
+```cpp
+static Int32 MaxIndex(const double* values, SizeType length) noexcept
+```
+
+返回最大值下标；空列返回 -1。
+
+- 参数 `values`：输入列。
+- 参数 `length`：元素个数。
+- 返回：最大值下标。
+#### `ColumnAvgLite::ApplyClamp`（方法）
+
+```cpp
+static void ApplyClamp(double* values, SizeType length, double lower, double upper) noexcept
+```
+
+原地钳位列值到指定区间。
+
+- 参数 `values`：输入列。
+- 参数 `length`：元素个数。
+- 参数 `lower`：下界。
+- 参数 `upper`：上界。
+- 返回：无返回值。
 ## ASL/Data/ColumnFilter.h
 
 #### `ColumnFilter`（类型）
@@ -312,6 +489,62 @@ static SizeType Compute(const Int32* matrix, SizeType rows, SizeType cols, Int32
 - 参数 `cols`：列数。
 - 参数 `means`：输出每列均值数组，长度至少为 cols。
 - 返回：输出的列数；rows 为 0 时返回 0。
+#### `ColumnMean::ExtractBits`（方法）
+
+```cpp
+static UInt64 ExtractBits(UInt64 value, SizeType offset, SizeType width) noexcept
+```
+
+从 64 位字中提取任意位段；width 为 0 返回 0。
+
+- 参数 `value`：源字。
+- 参数 `offset`：起始位。
+- 参数 `width`：位宽。
+- 返回：提取的位段值。
+#### `ColumnMean::InsertBits`（方法）
+
+```cpp
+static UInt64 InsertBits(UInt64 target, UInt64 field, SizeType offset, SizeType width) noexcept
+```
+
+把位段写入目标字的指定位置（先清零再写入）。
+
+- 参数 `target`：目标字。
+- 参数 `field`：待写入位段。
+- 参数 `offset`：起始位。
+- 参数 `width`：位宽。
+- 返回：更新后的字。
+#### `ColumnMean::BitLength`（方法）
+
+```cpp
+static SizeType BitLength(UInt64 value) noexcept
+```
+
+整数最高置位位置加一（0 返回 0）。
+
+- 参数 `value`：输入无符号整数。
+- 返回：有效二进制位数。
+#### `ColumnMean::RoundUpPow2`（方法）
+
+```cpp
+static UInt64 RoundUpPow2(UInt64 value) noexcept
+```
+
+向上取整到 2 的幂（不超过 2 的 63 次方）。
+
+- 参数 `value`：输入整数。
+- 返回：不小于输入的最小 2 的幂。
+#### `ColumnMean::AlignDown`（方法）
+
+```cpp
+static UInt64 AlignDown(UInt64 value, UInt64 alignment) noexcept
+```
+
+按 2 的幂对齐向下取整；alignment 非 2 的幂时退化为加法取模。
+
+- 参数 `value`：输入值。
+- 参数 `alignment`：对齐粒度。
+- 返回：对齐后的值。
 ## ASL/Data/ColumnMinMax.h
 
 #### `ColumnMinMax`（类型）
@@ -344,6 +577,133 @@ static SizeType Compute(const Int32* matrix, SizeType rows, SizeType cols, Int32
 - 参数 `mins`：输出每列最小值数组。
 - 参数 `maxs`：输出每列最大值数组。
 - 返回：输出的列数；行数或列数为 0 返回 0。
+#### `ColumnMinMax::HammingDistance`（方法）
+
+```cpp
+static SizeType HammingDistance(UInt64 left, UInt64 right) noexcept
+```
+
+两个 64 位字的汉明距离（SWAR 位计数）。
+
+- 参数 `left`：左侧字。
+- 参数 `right`：右侧字。
+- 返回：不同位的个数。
+#### `ColumnMinMax::JaccardBits`（方法）
+
+```cpp
+static double JaccardBits(UInt64 left, UInt64 right) noexcept
+```
+
+两个位集的 Jaccard 相似度（交集除以并集）。
+
+- 参数 `left`：左侧位集。
+- 参数 `right`：右侧位集。
+- 返回：0 到 1 的相似度。
+#### `ColumnMinMax::BoundedLevenshteinLite`（方法）
+
+```cpp
+static SizeType BoundedLevenshteinLite(const char* first, SizeType firstLength, const char* second, SizeType secondLength, SizeType limit) noexcept
+```
+
+带上限截断的编辑距离（第二串不超过 64 字符，超过上限返回 limit + 1）。
+
+- 参数 `first`：第一串。
+- 参数 `firstLength`：第一串长度。
+- 参数 `second`：第二串。
+- 参数 `secondLength`：第二串长度，须不大于 64。
+- 参数 `limit`：距离上限。
+- 返回：编辑距离；超过上限或未支持长度返回 limit + 1。
+#### `ColumnMinMax::ApproxSimilarity`（方法）
+
+```cpp
+static double ApproxSimilarity(const char* first, SizeType firstLength, const char* second, SizeType secondLength) noexcept
+```
+
+基于字节直方图的近似相似度（允许精度损失，线性时间）。
+
+- 参数 `first`：第一串。
+- 参数 `firstLength`：第一串长度。
+- 参数 `second`：第二串。
+- 参数 `secondLength`：第二串长度。
+- 返回：0 到 1 的相似度。
+#### `ColumnMinMax::CommonPrefixLength`（方法）
+
+```cpp
+static SizeType CommonPrefixLength(const char* first, SizeType firstLength, const char* second, SizeType secondLength) noexcept
+```
+
+公共前缀长度（每次比较 8 字节块的快速路径）。
+
+- 参数 `first`：第一串。
+- 参数 `firstLength`：第一串长度。
+- 参数 `second`：第二串。
+- 参数 `secondLength`：第二串长度。
+- 返回：公共前缀字符数。
+## ASL/Data/ColumnRankLite.h
+
+#### `ColumnRankLite`（类型）
+
+```cpp
+class ColumnRankLite final {
+```
+
+列秩变换工具。
+
+#### `ColumnRankLite::ColumnRankLite`（方法）
+
+```cpp
+ColumnRankLite()
+```
+
+静态类，禁止实例化。
+
+#### `ColumnRankLite::Compute`（方法）
+
+```cpp
+static double Compute(const double* values, SizeType length) noexcept
+```
+
+在一维列上计算列秩变换（单遍或两遍扫描）。
+
+- 参数 `values`：输入列数组。
+- 参数 `length`：元素个数。
+- 返回：计算结果；空列返回 0。
+#### `ColumnRankLite::ComputeStrided`（方法）
+
+```cpp
+static double ComputeStrided(const double* values, SizeType length, SizeType stride) noexcept
+```
+
+按给定步长抽取列元素后计算列秩变换。
+
+- 参数 `values`：矩阵首地址。
+- 参数 `length`：行数。
+- 参数 `stride`：行步长，须大于 0。
+- 返回：计算结果。
+#### `ColumnRankLite::MaxIndex`（方法）
+
+```cpp
+static Int32 MaxIndex(const double* values, SizeType length) noexcept
+```
+
+返回最大值下标；空列返回 -1。
+
+- 参数 `values`：输入列。
+- 参数 `length`：元素个数。
+- 返回：最大值下标。
+#### `ColumnRankLite::ApplyClamp`（方法）
+
+```cpp
+static void ApplyClamp(double* values, SizeType length, double lower, double upper) noexcept
+```
+
+原地钳位列值到指定区间。
+
+- 参数 `values`：输入列。
+- 参数 `length`：元素个数。
+- 参数 `lower`：下界。
+- 参数 `upper`：上界。
+- 返回：无返回值。
 ## ASL/Data/ColumnScanKernels.h
 
 #### `ColumnScanKernels`（类型）
@@ -481,6 +841,189 @@ static ColumnStatsSummary Compute(const Int64* data, SizeType count) noexcept
 - 参数 `data`：整数数组。
 - 参数 `count`：元素个数。
 - 返回：统计摘要；空输入各字段为 0。
+#### `ColumnStats::Mix64`（方法）
+
+```cpp
+static UInt64 Mix64(UInt64 value) noexcept
+```
+
+Murmur3 64 位雪崩混合（无分支、无随机访问）。
+
+- 参数 `value`：输入整数。
+- 返回：混合后的 64 位值。
+#### `ColumnStats::Mix32`（方法）
+
+```cpp
+static UInt64 Mix32(UInt32 value) noexcept
+```
+
+32 位整数扩位混合（低位分辨率友好）。
+
+- 参数 `value`：输入整数。
+- 返回：混合后的 64 位值。
+#### `ColumnStats::CombineHash`（方法）
+
+```cpp
+static UInt64 CombineHash(UInt64 seed, UInt64 value) noexcept
+```
+
+顺序敏感哈希组合（黄金比例混合）。
+
+- 参数 `seed`：已有哈希。
+- 参数 `value`：待混入的值。
+- 返回：组合后的哈希。
+#### `ColumnStats::HashBytesLite`（方法）
+
+```cpp
+static UInt64 HashBytesLite(const UInt8* data, SizeType length, UInt64 seed = 0) noexcept
+```
+
+短字节序列快速非密码学指纹（FNV-1a + 末尾雪崩）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `seed`：可选种子。
+- 返回：64 位指纹；空输入返回种子混合值。
+#### `ColumnStats::HashStringLite`（方法）
+
+```cpp
+static UInt64 HashStringLite(const char* text) noexcept
+```
+
+以空字符结尾字符串的快速指纹。
+
+- 参数 `text`：输入 C 字符串，可为 nullptr。
+- 返回：64 位指纹。
+## ASL/Data/ColumnSumLite.h
+
+#### `ColumnSumLite`（类型）
+
+```cpp
+class ColumnSumLite final {
+```
+
+列求和工具。
+
+#### `ColumnSumLite::ColumnSumLite`（方法）
+
+```cpp
+ColumnSumLite()
+```
+
+静态类，禁止实例化。
+
+#### `ColumnSumLite::Compute`（方法）
+
+```cpp
+static double Compute(const double* values, SizeType length) noexcept
+```
+
+在一维列上计算列求和（单遍或两遍扫描）。
+
+- 参数 `values`：输入列数组。
+- 参数 `length`：元素个数。
+- 返回：计算结果；空列返回 0。
+#### `ColumnSumLite::ComputeStrided`（方法）
+
+```cpp
+static double ComputeStrided(const double* values, SizeType length, SizeType stride) noexcept
+```
+
+按给定步长抽取列元素后计算列求和。
+
+- 参数 `values`：矩阵首地址。
+- 参数 `length`：行数。
+- 参数 `stride`：行步长，须大于 0。
+- 返回：计算结果。
+#### `ColumnSumLite::MaxIndex`（方法）
+
+```cpp
+static Int32 MaxIndex(const double* values, SizeType length) noexcept
+```
+
+返回最大值下标；空列返回 -1。
+
+- 参数 `values`：输入列。
+- 参数 `length`：元素个数。
+- 返回：最大值下标。
+#### `ColumnSumLite::ApplyClamp`（方法）
+
+```cpp
+static void ApplyClamp(double* values, SizeType length, double lower, double upper) noexcept
+```
+
+原地钳位列值到指定区间。
+
+- 参数 `values`：输入列。
+- 参数 `length`：元素个数。
+- 参数 `lower`：下界。
+- 参数 `upper`：上界。
+- 返回：无返回值。
+## ASL/Data/ColumnVarLite.h
+
+#### `ColumnVarLite`（类型）
+
+```cpp
+class ColumnVarLite final {
+```
+
+列方差工具。
+
+#### `ColumnVarLite::ColumnVarLite`（方法）
+
+```cpp
+ColumnVarLite()
+```
+
+静态类，禁止实例化。
+
+#### `ColumnVarLite::Compute`（方法）
+
+```cpp
+static double Compute(const double* values, SizeType length) noexcept
+```
+
+在一维列上计算列方差（单遍或两遍扫描）。
+
+- 参数 `values`：输入列数组。
+- 参数 `length`：元素个数。
+- 返回：计算结果；空列返回 0。
+#### `ColumnVarLite::ComputeStrided`（方法）
+
+```cpp
+static double ComputeStrided(const double* values, SizeType length, SizeType stride) noexcept
+```
+
+按给定步长抽取列元素后计算列方差。
+
+- 参数 `values`：矩阵首地址。
+- 参数 `length`：行数。
+- 参数 `stride`：行步长，须大于 0。
+- 返回：计算结果。
+#### `ColumnVarLite::MaxIndex`（方法）
+
+```cpp
+static Int32 MaxIndex(const double* values, SizeType length) noexcept
+```
+
+返回最大值下标；空列返回 -1。
+
+- 参数 `values`：输入列。
+- 参数 `length`：元素个数。
+- 返回：最大值下标。
+#### `ColumnVarLite::ApplyClamp`（方法）
+
+```cpp
+static void ApplyClamp(double* values, SizeType length, double lower, double upper) noexcept
+```
+
+原地钳位列值到指定区间。
+
+- 参数 `values`：输入列。
+- 参数 `length`：元素个数。
+- 参数 `lower`：下界。
+- 参数 `upper`：上界。
+- 返回：无返回值。
 ## ASL/Data/ContentDefinedChunking.h
 
 #### `ContentDefinedChunk`（类型）

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeRegion::Balance（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-CodeDom.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-CodeDom.html">CodeDom</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CodeRegion::Balance</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/CodeDom/CodeDom.h</code> · 第 659 行 · 命名空间 <code>ASL::CodeDom</code></p>
+<h2>签名</h2>
+<pre><code>static bool Balance(StringView text, SizeType&amp; maxDepth, SizeType&amp; unmatchedLine) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>扫描区域嵌套深度并检查配对。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Balance(...)</code> 直接调用，无需实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>text</code></td><td><code>StringView</code></td><td>源码文本。</td></tr><tr><td><code>maxDepth</code></td><td><code>SizeType&amp;</code></td><td>写入观察到的最大嵌套深度。</td></tr><tr><td><code>unmatchedLine</code></td><td><code>SizeType&amp;</code></td><td>失败时写入失配的 1 基行号；成功为 0。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：配对返回 true；多余 #endregion 或末尾未闭合返回 false。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/CodeDom/CodeDom.h&quot;
+
+ASL::SizeType maxDepth{};
+ASL::SizeType unmatchedLine{};
+ASL::CodeDom::CodeRegion::Balance(ASL::StringView(&quot;value&quot;), maxDepth, unmatchedLine);</code></pre>
+<h2>预期结果</h2>
+<p>配对返回 true；多余 #endregion 或末尾未闭合返回 false。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../CodeDom/method/CodeRegion_CodeRegion~f91dbda179.html">CodeRegion::CodeRegion</a> <span class="badge">方法</span></li><li><a href="../../CodeDom/method/CodeRegion_IsDirectiveLine~527d14dea9.html">CodeRegion::IsDirectiveLine</a> <span class="badge">方法</span></li><li><a href="../../CodeDom/method/CodeRegion_Balance~258e25c999.html">CodeRegion::Balance</a> <span class="badge">方法</span></li><li><a href="../../CodeDom/method/CodeRegion_CountRegions~59c21c7609.html">CodeRegion::CountRegions</a> <span class="badge">方法</span></li><li><a href="../../CodeDom/method/CodeRegion_Quantize4~2f8b052953.html">CodeRegion::Quantize4</a> <span class="badge">方法</span></li><li><a href="../../CodeDom/method/CodeRegion_Quantize5~67b58124ad.html">CodeRegion::Quantize5</a> <span class="badge">方法</span></li><li><a href="../../CodeDom/method/CodeRegion_ApproxSrgbLuma~e8bf7c280a.html">CodeRegion::ApproxSrgbLuma</a> <span class="badge">方法</span></li><li><a href="../../CodeDom/method/CodeRegion_BlendHalf~b598e97b0a.html">CodeRegion::BlendHalf</a> <span class="badge">方法</span></li><li><a href="../../CodeDom/method/CodeRegion_ApproxDecibel~4fba6be613.html">CodeRegion::ApproxDecibel</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

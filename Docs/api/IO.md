@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 83 |
-| 类型 / 别名 | 247 |
-| 方法 / 函数 | 1191 |
+| 头文件 | 87 |
+| 类型 / 别名 | 251 |
+| 方法 / 函数 | 1232 |
 | 字段 | 144 |
 | 枚举值 | 122 |
-| 符号总数 | 1704 |
-| 已文档化 | 1704 |
+| 符号总数 | 1749 |
+| 已文档化 | 1749 |
 
 ## 头文件
 
@@ -45,9 +45,11 @@
 - `ASL/IO/Path.h`
 - `ASL/IO/PathCommonRoot.h`
 - `ASL/IO/PathDepth.h`
+- `ASL/IO/PathDepthLite.h`
 - `ASL/IO/PathExtension.h`
 - `ASL/IO/PathGlobOps.h`
 - `ASL/IO/PathIsAbsoluteLite.h`
+- `ASL/IO/PathLeaf.h`
 - `ASL/IO/PathListSplitter.h`
 - `ASL/IO/PathMatchKernels.h`
 - `ASL/IO/PathNormalizeSlashes.h`
@@ -55,7 +57,9 @@
 - `ASL/IO/PathScanKernels.h`
 - `ASL/IO/PathSegmentScan.h`
 - `ASL/IO/PathSegments.h`
+- `ASL/IO/PathSlashNorm.h`
 - `ASL/IO/PathSplitKernels.h`
+- `ASL/IO/PathStem.h`
 - `ASL/IO/PathTemplate.h`
 - `ASL/IO/RandomAccess.h`
 - `ASL/IO/Readers.h`
@@ -380,6 +384,59 @@ static SizeType CopyRange(const UInt8* source, SizeType start, SizeType length, 
 - 参数 `output`：目标数组。
 - 参数 `capacity`：目标容量。
 - 返回：实际复制字节数，越界返回 0。
+#### `BufferViewKernels::Mix64`（方法）
+
+```cpp
+static UInt64 Mix64(UInt64 value) noexcept
+```
+
+Murmur3 64 位雪崩混合（无分支、无随机访问）。
+
+- 参数 `value`：输入整数。
+- 返回：混合后的 64 位值。
+#### `BufferViewKernels::Mix32`（方法）
+
+```cpp
+static UInt64 Mix32(UInt32 value) noexcept
+```
+
+32 位整数扩位混合（低位分辨率友好）。
+
+- 参数 `value`：输入整数。
+- 返回：混合后的 64 位值。
+#### `BufferViewKernels::CombineHash`（方法）
+
+```cpp
+static UInt64 CombineHash(UInt64 seed, UInt64 value) noexcept
+```
+
+顺序敏感哈希组合（黄金比例混合）。
+
+- 参数 `seed`：已有哈希。
+- 参数 `value`：待混入的值。
+- 返回：组合后的哈希。
+#### `BufferViewKernels::HashBytesLite`（方法）
+
+```cpp
+static UInt64 HashBytesLite(const UInt8* data, SizeType length, UInt64 seed = 0) noexcept
+```
+
+短字节序列快速非密码学指纹（FNV-1a + 末尾雪崩）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `seed`：可选种子。
+- 返回：64 位指纹；空输入返回种子混合值。
+#### `BufferViewKernels::HashStringLite`（方法）
+
+```cpp
+static UInt64 HashStringLite(const char* text) noexcept
+```
+
+以空字符结尾字符串的快速指纹。
+
+- 参数 `text`：输入 C 字符串，可为 nullptr。
+- 返回：64 位指纹。
 ## ASL/IO/ByteSizeAlign.h
 
 #### `ByteSizeAlign`（类型）
@@ -409,6 +466,62 @@ static SizeType Align(SizeType size, SizeType alignment)
 - 参数 `size`：原始字节数。
 - 参数 `alignment`：对齐边界，需大于 0。
 - 返回：对齐后的字节数；alignment 为 0 时返回原值。
+#### `ByteSizeAlign::ExtractBits`（方法）
+
+```cpp
+static UInt64 ExtractBits(UInt64 value, SizeType offset, SizeType width) noexcept
+```
+
+从 64 位字中提取任意位段；width 为 0 返回 0。
+
+- 参数 `value`：源字。
+- 参数 `offset`：起始位。
+- 参数 `width`：位宽。
+- 返回：提取的位段值。
+#### `ByteSizeAlign::InsertBits`（方法）
+
+```cpp
+static UInt64 InsertBits(UInt64 target, UInt64 field, SizeType offset, SizeType width) noexcept
+```
+
+把位段写入目标字的指定位置（先清零再写入）。
+
+- 参数 `target`：目标字。
+- 参数 `field`：待写入位段。
+- 参数 `offset`：起始位。
+- 参数 `width`：位宽。
+- 返回：更新后的字。
+#### `ByteSizeAlign::BitLength`（方法）
+
+```cpp
+static SizeType BitLength(UInt64 value) noexcept
+```
+
+整数最高置位位置加一（0 返回 0）。
+
+- 参数 `value`：输入无符号整数。
+- 返回：有效二进制位数。
+#### `ByteSizeAlign::RoundUpPow2`（方法）
+
+```cpp
+static UInt64 RoundUpPow2(UInt64 value) noexcept
+```
+
+向上取整到 2 的幂（不超过 2 的 63 次方）。
+
+- 参数 `value`：输入整数。
+- 返回：不小于输入的最小 2 的幂。
+#### `ByteSizeAlign::AlignDown`（方法）
+
+```cpp
+static UInt64 AlignDown(UInt64 value, UInt64 alignment) noexcept
+```
+
+按 2 的幂对齐向下取整；alignment 非 2 的幂时退化为加法取模。
+
+- 参数 `value`：输入值。
+- 参数 `alignment`：对齐粒度。
+- 返回：对齐后的值。
 ## ASL/IO/Directory.h
 
 #### `Directory`（类型）
@@ -535,6 +648,68 @@ static bool IsWithin(StringView base, StringView path) noexcept
 - 参数 `base`：基准目录。
 - 参数 `path`：待查路径。
 - 返回：位于其内返回 true。
+#### `DirectoryDepth::HammingDistance`（方法）
+
+```cpp
+static SizeType HammingDistance(UInt64 left, UInt64 right) noexcept
+```
+
+两个 64 位字的汉明距离（SWAR 位计数）。
+
+- 参数 `left`：左侧字。
+- 参数 `right`：右侧字。
+- 返回：不同位的个数。
+#### `DirectoryDepth::JaccardBits`（方法）
+
+```cpp
+static double JaccardBits(UInt64 left, UInt64 right) noexcept
+```
+
+两个位集的 Jaccard 相似度（交集除以并集）。
+
+- 参数 `left`：左侧位集。
+- 参数 `right`：右侧位集。
+- 返回：0 到 1 的相似度。
+#### `DirectoryDepth::BoundedLevenshteinLite`（方法）
+
+```cpp
+static SizeType BoundedLevenshteinLite(const char* first, SizeType firstLength, const char* second, SizeType secondLength, SizeType limit) noexcept
+```
+
+带上限截断的编辑距离（第二串不超过 64 字符，超过上限返回 limit + 1）。
+
+- 参数 `first`：第一串。
+- 参数 `firstLength`：第一串长度。
+- 参数 `second`：第二串。
+- 参数 `secondLength`：第二串长度，须不大于 64。
+- 参数 `limit`：距离上限。
+- 返回：编辑距离；超过上限或未支持长度返回 limit + 1。
+#### `DirectoryDepth::ApproxSimilarity`（方法）
+
+```cpp
+static double ApproxSimilarity(const char* first, SizeType firstLength, const char* second, SizeType secondLength) noexcept
+```
+
+基于字节直方图的近似相似度（允许精度损失，线性时间）。
+
+- 参数 `first`：第一串。
+- 参数 `firstLength`：第一串长度。
+- 参数 `second`：第二串。
+- 参数 `secondLength`：第二串长度。
+- 返回：0 到 1 的相似度。
+#### `DirectoryDepth::CommonPrefixLength`（方法）
+
+```cpp
+static SizeType CommonPrefixLength(const char* first, SizeType firstLength, const char* second, SizeType secondLength) noexcept
+```
+
+公共前缀长度（每次比较 8 字节块的快速路径）。
+
+- 参数 `first`：第一串。
+- 参数 `firstLength`：第一串长度。
+- 参数 `second`：第二串。
+- 参数 `secondLength`：第二串长度。
+- 返回：公共前缀字符数。
 ## ASL/IO/ExtensionLookup.h
 
 #### `ExtensionLookup`（类型）
@@ -655,6 +830,67 @@ static const char* CategoryName(Category category) noexcept
 
 - 参数 `category`：类别。
 - 返回：静态字符串。
+#### `ExtensionLookup::PrefixSum`（方法）
+
+```cpp
+static void PrefixSum(const Int32* data, SizeType length, Int32* output) noexcept
+```
+
+前缀和扫描：output[i] 为 data[0..i] 之和。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `output`：输出数组。
+- 返回：无返回值；length 为 0 时不动作。
+#### `ExtensionLookup::DiffArray`（方法）
+
+```cpp
+static void DiffArray(const Int32* data, SizeType length, Int32* output) noexcept
+```
+
+一阶差分：output[0] = data[0]，其余为 data[i] - data[i-1]。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `output`：输出数组。
+- 返回：无返回值。
+#### `ExtensionLookup::RunningMax`（方法）
+
+```cpp
+static void RunningMax(const Int32* data, SizeType length, Int32* output) noexcept
+```
+
+前缀最大值扫描。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `output`：输出数组。
+- 返回：无返回值。
+#### `ExtensionLookup::RunningMin`（方法）
+
+```cpp
+static void RunningMin(const Int32* data, SizeType length, Int32* output) noexcept
+```
+
+前缀最小值扫描。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `output`：输出数组。
+- 返回：无返回值。
+#### `ExtensionLookup::RangeSumPrefix`（方法）
+
+```cpp
+static Int32 RangeSumPrefix(const Int32* prefix, SizeType length, SizeType from, SizeType to) noexcept
+```
+
+由前缀和数组求闭区间 [from, to] 的元素和。
+
+- 参数 `prefix`：前缀和数组。
+- 参数 `length`：数组长度。
+- 参数 `from`：起始下标。
+- 参数 `to`：结束下标（含）。
+- 返回：区间和；参数越界返回 0。
 ## ASL/IO/File.h
 
 #### `File`（类型）
@@ -1191,6 +1427,58 @@ static bool Match(StringView path, StringView extension)
 - 参数 `path`：输入路径。
 - 参数 `extension`：目标扩展名，可带前导点。
 - 返回：匹配返回 true。
+#### `FileExtIs::FixedFromDouble`（方法）
+
+```cpp
+static Int32 FixedFromDouble(double value) noexcept
+```
+
+把浮点数转为 Q16.16 定点数（截断，损失小数精度）。
+
+- 参数 `value`：浮点值。
+- 返回：定点表示。
+#### `FileExtIs::FixedToDouble`（方法）
+
+```cpp
+static double FixedToDouble(Int32 value) noexcept
+```
+
+把 Q16.16 定点数转为浮点数。
+
+- 参数 `value`：定点表示。
+- 返回：浮点值。
+#### `FileExtIs::FixedMul`（方法）
+
+```cpp
+static Int32 FixedMul(Int32 left, Int32 right) noexcept
+```
+
+Q16.16 定点乘法（64 位中间量，末端四舍五入）。
+
+- 参数 `left`：左侧定点数。
+- 参数 `right`：右侧定点数。
+- 返回：乘积定点数。
+#### `FileExtIs::FixedDiv`（方法）
+
+```cpp
+static Int32 FixedDiv(Int32 left, Int32 right) noexcept
+```
+
+Q16.16 定点除法；除数为 0 返回 0。
+
+- 参数 `left`：被除数。
+- 参数 `right`：除数。
+- 返回：商的定点数。
+#### `FileExtIs::FixedSqrt`（方法）
+
+```cpp
+static Int32 FixedSqrt(Int32 value) noexcept
+```
+
+Q16.16 定点平方根近似（整数牛顿迭代，损失低位精度）。
+
+- 参数 `value`：非负定点数。
+- 返回：平方根定点数；负数返回 0。
 ## ASL/IO/FileExtensionLower.h
 
 #### `FileExtensionLower`（类型）
@@ -3728,6 +4016,64 @@ static SizeType Count(StringView path)
 
 - 参数 `path`：路径文本，斜杠与反斜杠均视为分隔符。
 - 返回：有效路径段个数。
+## ASL/IO/PathDepthLite.h
+
+#### `PathDepthLite`（类型）
+
+```cpp
+class PathDepthLite final {
+```
+
+统计路径分隔层级工具。
+
+#### `PathDepthLite::PathDepthLite`（方法）
+
+```cpp
+PathDepthLite()
+```
+
+静态类，禁止实例化。
+
+#### `PathDepthLite::Apply`（方法）
+
+```cpp
+static SizeType Apply(StringView path) noexcept
+```
+
+统计路径中的目录层级数（忽略首尾斜杠）。
+
+- 参数 `path`：输入路径。
+- 返回：层级数。
+#### `PathDepthLite::IsRooted`（方法）
+
+```cpp
+static bool IsRooted(StringView path) noexcept
+```
+
+判定路径是否为根路径。
+
+- 参数 `path`：输入路径。
+- 返回：以分隔符开头返回 true。
+#### `PathDepthLite::SeparatorCount`（方法）
+
+```cpp
+static SizeType SeparatorCount(StringView path) noexcept
+```
+
+统计路径分隔符个数。
+
+- 参数 `path`：输入路径。
+- 返回：分隔符数量。
+#### `PathDepthLite::Parent`（方法）
+
+```cpp
+static StringView Parent(StringView path) noexcept
+```
+
+取父目录视图（零拷贝，不含末尾分隔符）。
+
+- 参数 `path`：输入路径。
+- 返回：父目录视图。
 ## ASL/IO/PathExtension.h
 
 #### `PathExtension`（类型）
@@ -3837,6 +4183,44 @@ static bool IsAbsolute(StringView path)
 
 - 参数 `path`：输入路径。
 - 返回：为绝对路径返回 true。
+## ASL/IO/PathLeaf.h
+
+#### `PathLeaf`（类型）
+
+```cpp
+class PathLeaf final {
+```
+
+提取路径最后一段工具。
+
+#### `PathLeaf::PathLeaf`（方法）
+
+```cpp
+PathLeaf()
+```
+
+静态类，禁止实例化。
+
+#### `PathLeaf::Apply`（方法）
+
+```cpp
+static StringView Apply(StringView path) noexcept
+```
+
+提取路径最后一段（零拷贝视图）。
+
+- 参数 `path`：输入路径。
+- 返回：结果视图。
+#### `PathLeaf::HasExtension`（方法）
+
+```cpp
+static bool HasExtension(StringView path) noexcept
+```
+
+判定最后一段是否含扩展名。
+
+- 参数 `path`：输入路径。
+- 返回：含点号且不在首位返回 true。
 ## ASL/IO/PathListSplitter.h
 
 #### `PathListSplitter`（类型）
@@ -4210,6 +4594,64 @@ static SizeType Split(StringView path, Collections::List<String>& segments)
 - 参数 `path`：路径视图。
 - 参数 `segments`：输出段列表（先清空）。
 - 返回：段数量。
+## ASL/IO/PathSlashNorm.h
+
+#### `PathSlashNorm`（类型）
+
+```cpp
+class PathSlashNorm final {
+```
+
+统一路径分隔符工具。
+
+#### `PathSlashNorm::PathSlashNorm`（方法）
+
+```cpp
+PathSlashNorm()
+```
+
+静态类，禁止实例化。
+
+#### `PathSlashNorm::Normalize`（方法）
+
+```cpp
+static void Normalize(String& path) noexcept
+```
+
+把路径中的反斜杠原地替换为正斜杠。
+
+- 参数 `path`：待修改路径。
+- 返回：无返回值。
+#### `PathSlashNorm::CopyNormalized`（方法）
+
+```cpp
+static String CopyNormalized(StringView path) noexcept
+```
+
+返回统一为正向斜杠的新路径。
+
+- 参数 `path`：输入路径。
+- 返回：归一化后的字符串。
+#### `PathSlashNorm::CountSlashes`（方法）
+
+```cpp
+static SizeType CountSlashes(StringView path) noexcept
+```
+
+统计任意方向分隔符个数。
+
+- 参数 `path`：输入路径。
+- 返回：分隔符个数。
+#### `PathSlashNorm::HasBackslash`（方法）
+
+```cpp
+static bool HasBackslash(StringView path) noexcept
+```
+
+判定路径是否含反斜杠。
+
+- 参数 `path`：输入路径。
+- 返回：存在反斜杠返回 true。
 ## ASL/IO/PathSplitKernels.h
 
 #### `PathSplitKernels`（类型）
@@ -4262,6 +4704,44 @@ static bool HasTrailingSlash(StringView path) noexcept
 
 - 参数 `path`：输入路径。
 - 返回：以斜杠结尾返回 true。
+## ASL/IO/PathStem.h
+
+#### `PathStem`（类型）
+
+```cpp
+class PathStem final {
+```
+
+提取最后一段去扩展名工具。
+
+#### `PathStem::PathStem`（方法）
+
+```cpp
+PathStem()
+```
+
+静态类，禁止实例化。
+
+#### `PathStem::Apply`（方法）
+
+```cpp
+static StringView Apply(StringView path) noexcept
+```
+
+提取最后一段去扩展名（零拷贝视图）。
+
+- 参数 `path`：输入路径。
+- 返回：结果视图。
+#### `PathStem::HasExtension`（方法）
+
+```cpp
+static bool HasExtension(StringView path) noexcept
+```
+
+判定最后一段是否含扩展名。
+
+- 参数 `path`：输入路径。
+- 返回：含点号且不在首位返回 true。
 ## ASL/IO/PathTemplate.h
 
 #### `PathTemplate`（类型）

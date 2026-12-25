@@ -6,11 +6,11 @@
 |---|---:|
 | 头文件 | 51 |
 | 类型 / 别名 | 178 |
-| 方法 / 函数 | 508 |
+| 方法 / 函数 | 533 |
 | 字段 | 243 |
 | 枚举值 | 52 |
-| 符号总数 | 981 |
-| 已文档化 | 981 |
+| 符号总数 | 1006 |
+| 已文档化 | 1006 |
 
 ## 头文件
 
@@ -901,6 +901,64 @@ static SizeType AppendLine(StringView text, StringView eol, String& output)
 - 参数 `eol`：行尾符（如 "\\n" 或 "\\r\\n"）。
 - 参数 `output`：目标字符串，保留原有内容。
 - 返回：本次追加字节数。
+#### `CodeBuilder::VarintSize`（方法）
+
+```cpp
+static SizeType VarintSize(UInt64 value) noexcept
+```
+
+LEB128 变长编码所需字节数。
+
+- 参数 `value`：待编码无符号整数。
+- 返回：字节数（1 到 10）。
+#### `CodeBuilder::VarintEncode`（方法）
+
+```cpp
+static SizeType VarintEncode(UInt64 value, UInt8* output, SizeType capacity) noexcept
+```
+
+把无符号整数写入 LEB128 变长字节流。
+
+- 参数 `value`：待编码整数。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：缓冲容量。
+- 返回：写入字节数；容量不足返回 0。
+#### `CodeBuilder::VarintDecode`（方法）
+
+```cpp
+static SizeType VarintDecode(const UInt8* data, SizeType length, UInt64& value) noexcept
+```
+
+解码 LEB128 变长无符号整数。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `value`：输出数值。
+- 返回：消费字节数；数据不完整返回 0。
+#### `CodeBuilder::SignedVarintEncode`（方法）
+
+```cpp
+static SizeType SignedVarintEncode(Int64 value, UInt8* output, SizeType capacity) noexcept
+```
+
+ZigZag + LEB128 编码有符号整数。
+
+- 参数 `value`：待编码整数。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：缓冲容量。
+- 返回：写入字节数；容量不足返回 0。
+#### `CodeBuilder::SignedVarintDecode`（方法）
+
+```cpp
+static SizeType SignedVarintDecode(const UInt8* data, SizeType length, Int64& value) noexcept
+```
+
+解码 ZigZag + LEB128 有符号整数。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `value`：输出数值。
+- 返回：消费字节数；数据不完整返回 0。
 #### `IdentifierSanitizer`（类型）
 
 ```cpp
@@ -944,6 +1002,56 @@ static String Unique(const String& base, const Collections::List<String>& existi
 - 参数 `existing`：已占用的名字集合。
 - 返回：未被占用时原样返回，否则依次尝试 `base_2`、`base_3`……直到不冲突；极端情况下（候选耗尽）返回基础名。
 - 说明：例：`Unique("a", { "a", "a_2" })` 得到 `"a_3"`。 只做字面比较，不区分大小写、不做清洗，需要时先调用 `Sanitize`。
+#### `IdentifierSanitizer::SwrBroadcastByte`（方法）
+
+```cpp
+static UInt64 SwrBroadcastByte(UInt8 value) noexcept
+```
+
+把单字节广播到 64 位字（SWAR 乘法，无循环）。
+
+- 参数 `value`：源字节。
+- 返回：8 个相同字节组成的 64 位字。
+#### `IdentifierSanitizer::SwrPopCount`（方法）
+
+```cpp
+static SizeType SwrPopCount(UInt64 value) noexcept
+```
+
+SWAR 并行位计数（无 popcnt 指令依赖，可移植）。
+
+- 参数 `value`：输入 64 位字。
+- 返回：置位个数（0 到 64）。
+#### `IdentifierSanitizer::SwrTrailingZeros`（方法）
+
+```cpp
+static SizeType SwrTrailingZeros(UInt64 value) noexcept
+```
+
+统计最低位连续零的个数；输入为 0 时返回 64。
+
+- 参数 `value`：输入 64 位字。
+- 返回：尾部零位个数。
+#### `IdentifierSanitizer::SwrSwapBytes`（方法）
+
+```cpp
+static UInt64 SwrSwapBytes(UInt64 value) noexcept
+```
+
+SWAR 三阶段字节序反转（无内置 bswap 依赖）。
+
+- 参数 `value`：输入 64 位字。
+- 返回：字节序反转后的字。
+#### `IdentifierSanitizer::SwrMaskLowBits`（方法）
+
+```cpp
+static UInt64 SwrMaskLowBits(UInt32 bits) noexcept
+```
+
+无分支生成低 bits 位全 1 掩码（bits 不小于 64 时返回全 1）。
+
+- 参数 `bits`：掩码位数。
+- 返回：低位连续置位掩码。
 #### `CodeSnippet`（类型）
 
 ```cpp
@@ -1118,6 +1226,67 @@ static void Sanitize(StringView text, String& output, char replacement = '_')
 - 参数 `text`：输入文本。
 - 参数 `output`：输出（调用前清空）。
 - 参数 `replacement`：非法字符替换字符，默认下划线。
+#### `CodeIdentifier::WelfordUpdate`（方法）
+
+```cpp
+static void WelfordUpdate(double& mean, double& m2, SizeType& count, double sample) noexcept
+```
+
+Welford 单遍在线方差状态更新（数值稳定）。
+
+- 参数 `mean`：当前均值（原地更新）。
+- 参数 `m2`：平方差累加（原地更新）。
+- 参数 `count`：样本数（原地更新）。
+- 参数 `sample`：新样本。
+- 返回：无返回值。
+#### `CodeIdentifier::WelfordVariance`（方法）
+
+```cpp
+static double WelfordVariance(double m2, SizeType count) noexcept
+```
+
+由 Welford 状态得到样本方差。
+
+- 参数 `m2`：平方差累加。
+- 参数 `count`：样本数。
+- 返回：样本方差；样本不足两个返回 0。
+#### `CodeIdentifier::ApproxQuantile`（方法）
+
+```cpp
+static double ApproxQuantile(const double* data, SizeType length, double quantile) noexcept
+```
+
+最近秩分位数近似（要求输入已排序，不做插值）。
+
+- 参数 `data`：已排序数组。
+- 参数 `length`：元素个数。
+- 参数 `quantile`：分位比例，0 到 1。
+- 返回：近似分位数；空数组返回 0。
+#### `CodeIdentifier::StreamingEma`（方法）
+
+```cpp
+static double StreamingEma(double& ema, double sample, double alpha) noexcept
+```
+
+单遍指数移动平均更新（alpha 在 0 到 1 之间）。
+
+- 参数 `ema`：当前 EMA（原地更新）。
+- 参数 `sample`：新样本。
+- 参数 `alpha`：平滑系数。
+- 返回：更新后的 EMA。
+#### `CodeIdentifier::MinMaxScan`（方法）
+
+```cpp
+static void MinMaxScan(const double* data, SizeType length, double& low, double& high) noexcept
+```
+
+单遍扫描同时给出最小值和最大值。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `low`：输出最小值。
+- 参数 `high`：输出最大值。
+- 返回：无返回值；空数组输出 0。
 #### `CodeNamespaceOps`（类型）
 
 ```cpp
@@ -1237,6 +1406,59 @@ static SizeType CountRegions(StringView text) noexcept
 
 - 参数 `text`：源码文本。
 - 返回：#region 行数。
+#### `CodeRegion::Quantize4`（方法）
+
+```cpp
+static UInt8 Quantize4(UInt8 value) noexcept
+```
+
+将 8 位通道量化到 16 级近似色阶（损失色深）。
+
+- 参数 `value`：输入通道值。
+- 返回：量化后的通道值。
+#### `CodeRegion::Quantize5`（方法）
+
+```cpp
+static UInt8 Quantize5(UInt8 value) noexcept
+```
+
+将 8 位通道量化到 32 级近似色阶（损失色深）。
+
+- 参数 `value`：输入通道值。
+- 返回：量化后的通道值。
+#### `CodeRegion::ApproxSrgbLuma`（方法）
+
+```cpp
+static UInt8 ApproxSrgbLuma(UInt8 red, UInt8 green, UInt8 blue) noexcept
+```
+
+定点近似感知亮度（77R + 150G + 29B 右移 8 位）。
+
+- 参数 `red`：红通道。
+- 参数 `green`：绿通道。
+- 参数 `blue`：蓝通道。
+- 返回：近似亮度（0 到 255）。
+#### `CodeRegion::BlendHalf`（方法）
+
+```cpp
+static UInt16 BlendHalf(UInt16 left, UInt16 right) noexcept
+```
+
+无溢出取平均（适合 16 位通道或深度值）。
+
+- 参数 `left`：左侧值。
+- 参数 `right`：右侧值。
+- 返回：平均值。
+#### `CodeRegion::ApproxDecibel`（方法）
+
+```cpp
+static double ApproxDecibel(double ratio) noexcept
+```
+
+基于 2 的对数近似分贝值（20*log10(ratio)，约 1e-3 误差）。
+
+- 参数 `ratio`：正幅值比。
+- 返回：近似分贝值；非正数返回 -300。
 #### `CommentStrip`（类型）
 
 ```cpp
@@ -1284,6 +1506,61 @@ static SizeType CountComments(StringView source) noexcept
 
 - 参数 `source`：源码文本。
 - 返回：注释起始个数；字面量内的标记不计入。
+#### `CommentStrip::Crc32Bitwise`（方法）
+
+```cpp
+static UInt32 Crc32Bitwise(const UInt8* data, SizeType length) noexcept
+```
+
+逐位 CRC-32（反射多项式 0xEDB88320，无查表内存）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：CRC-32 校验值。
+#### `CommentStrip::Crc16Bitwise`（方法）
+
+```cpp
+static UInt16 Crc16Bitwise(const UInt8* data, SizeType length) noexcept
+```
+
+逐位 CRC-16/IBM（反射多项式 0xA001）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：CRC-16 校验值。
+#### `CommentStrip::Adler32Lite`（方法）
+
+```cpp
+static UInt32 Adler32Lite(const UInt8* data, SizeType length) noexcept
+```
+
+Adler-32 滚动校验（模 65521）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：Adler-32 校验值。
+#### `CommentStrip::Fletcher16Lite`（方法）
+
+```cpp
+static UInt16 Fletcher16Lite(const UInt8* data, SizeType length) noexcept
+```
+
+Fletcher-16 校验（模 255）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：Fletcher-16 校验值。
+#### `CommentStrip::Xor8Lite`（方法）
+
+```cpp
+static UInt8 Xor8Lite(const UInt8* data, SizeType length) noexcept
+```
+
+8 位异或折叠校验（极简完整性检测）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：异或校验字节。
 #### `DiagnosticFormat`（类型）
 
 ```cpp

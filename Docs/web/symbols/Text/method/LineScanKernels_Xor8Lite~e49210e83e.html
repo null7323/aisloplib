@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LineScanKernels::Xor8Lite（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Text.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Text.html">Text</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>LineScanKernels::Xor8Lite</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Text/LineScanKernels.h</code> · 第 169 行 · 命名空间 <code>ASL::Text</code></p>
+<h2>签名</h2>
+<pre><code>static UInt8 Xor8Lite(const UInt8* data, SizeType length) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>8 位异或折叠校验（极简完整性检测）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Xor8Lite(...)</code> 直接调用，无需实例。 返回类型：<code>UInt8</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>data</code></td><td><code>const UInt8*</code></td><td>输入字节。</td></tr><tr><td><code>length</code></td><td><code>SizeType</code></td><td>字节数。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UInt8</code></li>
+<li><strong>返回说明</strong>：异或校验字节。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Text/LineScanKernels.h&quot;
+
+ASL::Text::LineScanKernels::Xor8Lite(1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>异或校验字节。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Text/method/LineScanKernels_LineScanKernels~0d2bc93a06.html">LineScanKernels::LineScanKernels</a> <span class="badge">方法</span></li><li><a href="../../Text/method/LineScanKernels_CountLines~56ac90c069.html">LineScanKernels::CountLines</a> <span class="badge">方法</span></li><li><a href="../../Text/method/LineScanKernels_FirstLine~62b43ac590.html">LineScanKernels::FirstLine</a> <span class="badge">方法</span></li><li><a href="../../Text/method/LineScanKernels_LastLine~ecc93222fa.html">LineScanKernels::LastLine</a> <span class="badge">方法</span></li><li><a href="../../Text/method/LineScanKernels_CollectStarts~ac0d943efd.html">LineScanKernels::CollectStarts</a> <span class="badge">方法</span></li><li><a href="../../Text/method/LineScanKernels_ColumnOf~05f66aee23.html">LineScanKernels::ColumnOf</a> <span class="badge">方法</span></li><li><a href="../../Text/method/LineScanKernels_Crc32Bitwise~e0aba560d7.html">LineScanKernels::Crc32Bitwise</a> <span class="badge">方法</span></li><li><a href="../../Text/method/LineScanKernels_Crc16Bitwise~b2cf5e09ee.html">LineScanKernels::Crc16Bitwise</a> <span class="badge">方法</span></li><li><a href="../../Text/method/LineScanKernels_Adler32Lite~772e76a9bf.html">LineScanKernels::Adler32Lite</a> <span class="badge">方法</span></li><li><a href="../../Text/method/LineScanKernels_Fletcher16Lite~337f8c2996.html">LineScanKernels::Fletcher16Lite</a> <span class="badge">方法</span></li><li><a href="../../Text/method/LineScanKernels_Xor8Lite~e49210e83e.html">LineScanKernels::Xor8Lite</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

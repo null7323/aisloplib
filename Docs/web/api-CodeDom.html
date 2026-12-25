@@ -99,11 +99,11 @@
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
 <tr><td>头文件</td><td>51</td></tr>
 <tr><td>类型 / 别名</td><td>178</td></tr>
-<tr><td>方法 / 函数</td><td>508</td></tr>
+<tr><td>方法 / 函数</td><td>533</td></tr>
 <tr><td>字段</td><td>243</td></tr>
 <tr><td>枚举值</td><td>52</td></tr>
-<tr><td>符号总数</td><td>981</td></tr>
-<tr><td>已文档化</td><td>981</td></tr>
+<tr><td>符号总数</td><td>1006</td></tr>
+<tr><td>已文档化</td><td>1006</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
 <ul><li><code>ASL/CodeDom/BraceBalanceCheck.h</code></li><li><code>ASL/CodeDom/CHeaderEmitter.h</code></li><li><code>ASL/CodeDom/CSharpAttributeParse.h</code></li><li><code>ASL/CodeDom/CSharpEmitter.h</code></li><li><code>ASL/CodeDom/CamelToSnake.h</code></li><li><code>ASL/CodeDom/CodeBuilder.h</code></li><li><code>ASL/CodeDom/CodeDom.h</code></li><li><code>ASL/CodeDom/CodeFormatter.h</code></li><li><code>ASL/CodeDom/CommentHeaderFormat.h</code></li><li><code>ASL/CodeDom/Compiler.h</code></li><li><code>ASL/CodeDom/CompilerParameters.h</code></li><li><code>ASL/CodeDom/ComputeShaderGenerator.h</code></li><li><code>ASL/CodeDom/CppIncludeGraph.h</code></li><li><code>ASL/CodeDom/DiagnosticParser.h</code></li><li><code>ASL/CodeDom/DocCommentWrap.h</code></li><li><code>ASL/CodeDom/DocTagExtract.h</code></li><li><code>ASL/CodeDom/ExpressionCompiler.h</code></li><li><code>ASL/CodeDom/GoEmitter.h</code></li><li><code>ASL/CodeDom/GraphQlEmitter.h</code></li><li><code>ASL/CodeDom/IdentifierScanKernels.h</code></li><li><code>ASL/CodeDom/IdentifierValidate.h</code></li><li><code>ASL/CodeDom/IncludeAnalyzer.h</code></li><li><code>ASL/CodeDom/IncrementalGenerator.h</code></li><li><code>ASL/CodeDom/IrBuilder.h</code></li><li><code>ASL/CodeDom/IrVerifier.h</code></li><li><code>ASL/CodeDom/JavaEmitter.h</code></li><li><code>ASL/CodeDom/JsonSchemaEmitter.h</code></li><li><code>ASL/CodeDom/Lexer.h</code></li><li><code>ASL/CodeDom/LineNumberDirective.h</code></li><li><code>ASL/CodeDom/MacroArgSplit.h</code></li><li><code>ASL/CodeDom/MarkdownDocEmitter.h</code></li><li><code>ASL/CodeDom/MermaidEmitter.h</code></li><li><code>ASL/CodeDom/NamespaceDepth.h</code></li><li><code>ASL/CodeDom/OpenApiEmitter.h</code></li><li><code>ASL/CodeDom/ParameterStructGenerator.h</code></li><li><code>ASL/CodeDom/Preprocessor.h</code></li><li><code>ASL/CodeDom/PreprocessorDirective.h</code></li><li><code>ASL/CodeDom/ProtoSchemaGenerator.h</code></li><li><code>ASL/CodeDom/PythonEmitter.h</code></li><li><code>ASL/CodeDom/RustEmitter.h</code></li><li><code>ASL/CodeDom/ShaderDiagnostic.h</code></li><li><code>ASL/CodeDom/SourceGenerator.h</code></li><li><code>ASL/CodeDom/SqlDdlGenerator.h</code></li><li><code>ASL/CodeDom/StringLiteral.h</code></li><li><code>ASL/CodeDom/StripLineComment.h</code></li><li><code>ASL/CodeDom/StructuredBufferGenerator.h</code></li><li><code>ASL/CodeDom/TokenScanKernels.h</code></li><li><code>ASL/CodeDom/TypeScriptEmitter.h</code></li><li><code>ASL/CodeDom/UiMarkup.h</code></li><li><code>ASL/CodeDom/UsingDirectiveSort.h</code></li><li><code>ASL/CodeDom/VerbatimStringEscape.h</code></li></ul>
@@ -422,6 +422,26 @@
 <pre><code class="language-cpp">static SizeType AppendLine(StringView text, StringView eol, String&amp; output)</code></pre>
 <p>追加一行文本与行尾符。</p>
 <ul><li>参数 <code>text</code>：行内容。</li><li>参数 <code>eol</code>：行尾符（如 "\\n" 或 "\\r\\n"）。</li><li>参数 <code>output</code>：目标字符串，保留原有内容。</li><li>返回：本次追加字节数。</li></ul>
+<h4 id="codebuildervarintsize方法"><code>CodeBuilder::VarintSize</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType VarintSize(UInt64 value) noexcept</code></pre>
+<p>LEB128 变长编码所需字节数。</p>
+<ul><li>参数 <code>value</code>：待编码无符号整数。</li><li>返回：字节数（1 到 10）。</li></ul>
+<h4 id="codebuildervarintencode方法"><code>CodeBuilder::VarintEncode</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType VarintEncode(UInt64 value, UInt8* output, SizeType capacity) noexcept</code></pre>
+<p>把无符号整数写入 LEB128 变长字节流。</p>
+<ul><li>参数 <code>value</code>：待编码整数。</li><li>参数 <code>output</code>：输出缓冲。</li><li>参数 <code>capacity</code>：缓冲容量。</li><li>返回：写入字节数；容量不足返回 0。</li></ul>
+<h4 id="codebuildervarintdecode方法"><code>CodeBuilder::VarintDecode</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType VarintDecode(const UInt8* data, SizeType length, UInt64&amp; value) noexcept</code></pre>
+<p>解码 LEB128 变长无符号整数。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>length</code>：字节数。</li><li>参数 <code>value</code>：输出数值。</li><li>返回：消费字节数；数据不完整返回 0。</li></ul>
+<h4 id="codebuildersignedvarintencode方法"><code>CodeBuilder::SignedVarintEncode</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType SignedVarintEncode(Int64 value, UInt8* output, SizeType capacity) noexcept</code></pre>
+<p>ZigZag + LEB128 编码有符号整数。</p>
+<ul><li>参数 <code>value</code>：待编码整数。</li><li>参数 <code>output</code>：输出缓冲。</li><li>参数 <code>capacity</code>：缓冲容量。</li><li>返回：写入字节数；容量不足返回 0。</li></ul>
+<h4 id="codebuildersignedvarintdecode方法"><code>CodeBuilder::SignedVarintDecode</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType SignedVarintDecode(const UInt8* data, SizeType length, Int64&amp; value) noexcept</code></pre>
+<p>解码 ZigZag + LEB128 有符号整数。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>length</code>：字节数。</li><li>参数 <code>value</code>：输出数值。</li><li>返回：消费字节数；数据不完整返回 0。</li></ul>
 <h4 id="identifiersanitizer类型"><code>IdentifierSanitizer</code>（类型）</h4>
 <pre><code class="language-cpp">class IdentifierSanitizer final {</code></pre>
 <p>标识符处理：把任意文本清洗成合法标识符、判断关键字、生成不冲突的名字。</p>
@@ -438,6 +458,26 @@
 <pre><code class="language-cpp">static String Unique(const String&amp; base, const Collections::List&lt;String&gt;&amp; existing)</code></pre>
 <p>在已有名字集合中生成不冲突的名字。</p>
 <ul><li>参数 <code>base</code>：基础名；为空时按 <code>_</code> 处理。</li><li>参数 <code>existing</code>：已占用的名字集合。</li><li>返回：未被占用时原样返回，否则依次尝试 <code>base_2</code>、<code>base_3</code>……直到不冲突；极端情况下（候选耗尽）返回基础名。</li><li>说明：例：<code>Unique("a", { "a", "a_2" })</code> 得到 <code>"a_3"</code>。 只做字面比较，不区分大小写、不做清洗，需要时先调用 <code>Sanitize</code>。</li></ul>
+<h4 id="identifiersanitizerswrbroadcastbyte方法"><code>IdentifierSanitizer::SwrBroadcastByte</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 SwrBroadcastByte(UInt8 value) noexcept</code></pre>
+<p>把单字节广播到 64 位字（SWAR 乘法，无循环）。</p>
+<ul><li>参数 <code>value</code>：源字节。</li><li>返回：8 个相同字节组成的 64 位字。</li></ul>
+<h4 id="identifiersanitizerswrpopcount方法"><code>IdentifierSanitizer::SwrPopCount</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType SwrPopCount(UInt64 value) noexcept</code></pre>
+<p>SWAR 并行位计数（无 popcnt 指令依赖，可移植）。</p>
+<ul><li>参数 <code>value</code>：输入 64 位字。</li><li>返回：置位个数（0 到 64）。</li></ul>
+<h4 id="identifiersanitizerswrtrailingzeros方法"><code>IdentifierSanitizer::SwrTrailingZeros</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType SwrTrailingZeros(UInt64 value) noexcept</code></pre>
+<p>统计最低位连续零的个数；输入为 0 时返回 64。</p>
+<ul><li>参数 <code>value</code>：输入 64 位字。</li><li>返回：尾部零位个数。</li></ul>
+<h4 id="identifiersanitizerswrswapbytes方法"><code>IdentifierSanitizer::SwrSwapBytes</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 SwrSwapBytes(UInt64 value) noexcept</code></pre>
+<p>SWAR 三阶段字节序反转（无内置 bswap 依赖）。</p>
+<ul><li>参数 <code>value</code>：输入 64 位字。</li><li>返回：字节序反转后的字。</li></ul>
+<h4 id="identifiersanitizerswrmasklowbits方法"><code>IdentifierSanitizer::SwrMaskLowBits</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 SwrMaskLowBits(UInt32 bits) noexcept</code></pre>
+<p>无分支生成低 bits 位全 1 掩码（bits 不小于 64 时返回全 1）。</p>
+<ul><li>参数 <code>bits</code>：掩码位数。</li><li>返回：低位连续置位掩码。</li></ul>
 <h4 id="codesnippet类型"><code>CodeSnippet</code>（类型）</h4>
 <pre><code class="language-cpp">struct CodeSnippet {</code></pre>
 <p>一段带语言标签的源码文本，可直接转成 Markdown 围栏代码块。</p>
@@ -504,6 +544,26 @@
 <pre><code class="language-cpp">static void Sanitize(StringView text, String&amp; output, char replacement = &#x27;_&#x27;)</code></pre>
 <p>把任意文本净化为合法标识符（非法字符替换为指定字符）。</p>
 <ul><li>参数 <code>text</code>：输入文本。</li><li>参数 <code>output</code>：输出（调用前清空）。</li><li>参数 <code>replacement</code>：非法字符替换字符，默认下划线。</li></ul>
+<h4 id="codeidentifierwelfordupdate方法"><code>CodeIdentifier::WelfordUpdate</code>（方法）</h4>
+<pre><code class="language-cpp">static void WelfordUpdate(double&amp; mean, double&amp; m2, SizeType&amp; count, double sample) noexcept</code></pre>
+<p>Welford 单遍在线方差状态更新（数值稳定）。</p>
+<ul><li>参数 <code>mean</code>：当前均值（原地更新）。</li><li>参数 <code>m2</code>：平方差累加（原地更新）。</li><li>参数 <code>count</code>：样本数（原地更新）。</li><li>参数 <code>sample</code>：新样本。</li><li>返回：无返回值。</li></ul>
+<h4 id="codeidentifierwelfordvariance方法"><code>CodeIdentifier::WelfordVariance</code>（方法）</h4>
+<pre><code class="language-cpp">static double WelfordVariance(double m2, SizeType count) noexcept</code></pre>
+<p>由 Welford 状态得到样本方差。</p>
+<ul><li>参数 <code>m2</code>：平方差累加。</li><li>参数 <code>count</code>：样本数。</li><li>返回：样本方差；样本不足两个返回 0。</li></ul>
+<h4 id="codeidentifierapproxquantile方法"><code>CodeIdentifier::ApproxQuantile</code>（方法）</h4>
+<pre><code class="language-cpp">static double ApproxQuantile(const double* data, SizeType length, double quantile) noexcept</code></pre>
+<p>最近秩分位数近似（要求输入已排序，不做插值）。</p>
+<ul><li>参数 <code>data</code>：已排序数组。</li><li>参数 <code>length</code>：元素个数。</li><li>参数 <code>quantile</code>：分位比例，0 到 1。</li><li>返回：近似分位数；空数组返回 0。</li></ul>
+<h4 id="codeidentifierstreamingema方法"><code>CodeIdentifier::StreamingEma</code>（方法）</h4>
+<pre><code class="language-cpp">static double StreamingEma(double&amp; ema, double sample, double alpha) noexcept</code></pre>
+<p>单遍指数移动平均更新（alpha 在 0 到 1 之间）。</p>
+<ul><li>参数 <code>ema</code>：当前 EMA（原地更新）。</li><li>参数 <code>sample</code>：新样本。</li><li>参数 <code>alpha</code>：平滑系数。</li><li>返回：更新后的 EMA。</li></ul>
+<h4 id="codeidentifierminmaxscan方法"><code>CodeIdentifier::MinMaxScan</code>（方法）</h4>
+<pre><code class="language-cpp">static void MinMaxScan(const double* data, SizeType length, double&amp; low, double&amp; high) noexcept</code></pre>
+<p>单遍扫描同时给出最小值和最大值。</p>
+<ul><li>参数 <code>data</code>：输入数组。</li><li>参数 <code>length</code>：元素个数。</li><li>参数 <code>low</code>：输出最小值。</li><li>参数 <code>high</code>：输出最大值。</li><li>返回：无返回值；空数组输出 0。</li></ul>
 <h4 id="codenamespaceops类型"><code>CodeNamespaceOps</code>（类型）</h4>
 <pre><code class="language-cpp">class CodeNamespaceOps final {</code></pre>
 <p>点分命名空间校验与分段工具。</p>
@@ -548,6 +608,26 @@
 <pre><code class="language-cpp">static SizeType CountRegions(StringView text) noexcept</code></pre>
 <p>统计 #region 指令的总个数（含未闭合）。</p>
 <ul><li>参数 <code>text</code>：源码文本。</li><li>返回：#region 行数。</li></ul>
+<h4 id="coderegionquantize4方法"><code>CodeRegion::Quantize4</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt8 Quantize4(UInt8 value) noexcept</code></pre>
+<p>将 8 位通道量化到 16 级近似色阶（损失色深）。</p>
+<ul><li>参数 <code>value</code>：输入通道值。</li><li>返回：量化后的通道值。</li></ul>
+<h4 id="coderegionquantize5方法"><code>CodeRegion::Quantize5</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt8 Quantize5(UInt8 value) noexcept</code></pre>
+<p>将 8 位通道量化到 32 级近似色阶（损失色深）。</p>
+<ul><li>参数 <code>value</code>：输入通道值。</li><li>返回：量化后的通道值。</li></ul>
+<h4 id="coderegionapproxsrgbluma方法"><code>CodeRegion::ApproxSrgbLuma</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt8 ApproxSrgbLuma(UInt8 red, UInt8 green, UInt8 blue) noexcept</code></pre>
+<p>定点近似感知亮度（77R + 150G + 29B 右移 8 位）。</p>
+<ul><li>参数 <code>red</code>：红通道。</li><li>参数 <code>green</code>：绿通道。</li><li>参数 <code>blue</code>：蓝通道。</li><li>返回：近似亮度（0 到 255）。</li></ul>
+<h4 id="coderegionblendhalf方法"><code>CodeRegion::BlendHalf</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt16 BlendHalf(UInt16 left, UInt16 right) noexcept</code></pre>
+<p>无溢出取平均（适合 16 位通道或深度值）。</p>
+<ul><li>参数 <code>left</code>：左侧值。</li><li>参数 <code>right</code>：右侧值。</li><li>返回：平均值。</li></ul>
+<h4 id="coderegionapproxdecibel方法"><code>CodeRegion::ApproxDecibel</code>（方法）</h4>
+<pre><code class="language-cpp">static double ApproxDecibel(double ratio) noexcept</code></pre>
+<p>基于 2 的对数近似分贝值（20*log10(ratio)，约 1e-3 误差）。</p>
+<ul><li>参数 <code>ratio</code>：正幅值比。</li><li>返回：近似分贝值；非正数返回 -300。</li></ul>
 <h4 id="commentstrip类型"><code>CommentStrip</code>（类型）</h4>
 <pre><code class="language-cpp">class CommentStrip final {</code></pre>
 <p>C/C++ 风格注释剥离、检测与计数工具。</p>
@@ -566,6 +646,26 @@
 <pre><code class="language-cpp">static SizeType CountComments(StringView source) noexcept</code></pre>
 <p>统计源码中注释块的个数（连续 // 行算一个块）。</p>
 <ul><li>参数 <code>source</code>：源码文本。</li><li>返回：注释起始个数；字面量内的标记不计入。</li></ul>
+<h4 id="commentstripcrc32bitwise方法"><code>CommentStrip::Crc32Bitwise</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Crc32Bitwise(const UInt8* data, SizeType length) noexcept</code></pre>
+<p>逐位 CRC-32（反射多项式 0xEDB88320，无查表内存）。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>length</code>：字节数。</li><li>返回：CRC-32 校验值。</li></ul>
+<h4 id="commentstripcrc16bitwise方法"><code>CommentStrip::Crc16Bitwise</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt16 Crc16Bitwise(const UInt8* data, SizeType length) noexcept</code></pre>
+<p>逐位 CRC-16/IBM（反射多项式 0xA001）。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>length</code>：字节数。</li><li>返回：CRC-16 校验值。</li></ul>
+<h4 id="commentstripadler32lite方法"><code>CommentStrip::Adler32Lite</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Adler32Lite(const UInt8* data, SizeType length) noexcept</code></pre>
+<p>Adler-32 滚动校验（模 65521）。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>length</code>：字节数。</li><li>返回：Adler-32 校验值。</li></ul>
+<h4 id="commentstripfletcher16lite方法"><code>CommentStrip::Fletcher16Lite</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt16 Fletcher16Lite(const UInt8* data, SizeType length) noexcept</code></pre>
+<p>Fletcher-16 校验（模 255）。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>length</code>：字节数。</li><li>返回：Fletcher-16 校验值。</li></ul>
+<h4 id="commentstripxor8lite方法"><code>CommentStrip::Xor8Lite</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt8 Xor8Lite(const UInt8* data, SizeType length) noexcept</code></pre>
+<p>8 位异或折叠校验（极简完整性检测）。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>length</code>：字节数。</li><li>返回：异或校验字节。</li></ul>
 <h4 id="diagnosticformat类型"><code>DiagnosticFormat</code>（类型）</h4>
 <pre><code class="language-cpp">class DiagnosticFormat final {</code></pre>
 <p>编译器诊断文本格式化与前缀解析工具。</p>

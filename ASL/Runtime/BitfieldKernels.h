@@ -68,6 +68,76 @@ namespace ASL::Runtime
         {
             return (a & ~mask) | (b & mask);
         }
+
+        public:
+        /// <summary>前缀和扫描：output[i] 为 data[0..i] 之和。</summary>
+        /// <param name="data">输入数组。</param>
+        /// <param name="length">元素个数。</param>
+        /// <param name="output">输出数组。</param>
+        /// <returns>无返回值；length 为 0 时不动作。</returns>
+        static void PrefixSum(const Int32* data, SizeType length, Int32* output) noexcept
+        {
+            if (data == nullptr || output == nullptr) { return; }
+            Int32 running = 0;
+            for (SizeType i = 0; i < length; ++i) { running += data[i]; output[i] = running; }
+        }
+
+        /// <summary>一阶差分：output[0] = data[0]，其余为 data[i] - data[i-1]。</summary>
+        /// <param name="data">输入数组。</param>
+        /// <param name="length">元素个数。</param>
+        /// <param name="output">输出数组。</param>
+        /// <returns>无返回值。</returns>
+        static void DiffArray(const Int32* data, SizeType length, Int32* output) noexcept
+        {
+            if (data == nullptr || output == nullptr || length == 0) { return; }
+            output[0] = data[0];
+            for (SizeType i = 1; i < length; ++i) { output[i] = data[i] - data[i - 1]; }
+        }
+
+        /// <summary>前缀最大值扫描。</summary>
+        /// <param name="data">输入数组。</param>
+        /// <param name="length">元素个数。</param>
+        /// <param name="output">输出数组。</param>
+        /// <returns>无返回值。</returns>
+        static void RunningMax(const Int32* data, SizeType length, Int32* output) noexcept
+        {
+            if (data == nullptr || output == nullptr || length == 0) { return; }
+            Int32 running = data[0];
+            for (SizeType i = 0; i < length; ++i)
+            {
+                if (data[i] > running) { running = data[i]; }
+                output[i] = running;
+            }
+        }
+
+        /// <summary>前缀最小值扫描。</summary>
+        /// <param name="data">输入数组。</param>
+        /// <param name="length">元素个数。</param>
+        /// <param name="output">输出数组。</param>
+        /// <returns>无返回值。</returns>
+        static void RunningMin(const Int32* data, SizeType length, Int32* output) noexcept
+        {
+            if (data == nullptr || output == nullptr || length == 0) { return; }
+            Int32 running = data[0];
+            for (SizeType i = 0; i < length; ++i)
+            {
+                if (data[i] < running) { running = data[i]; }
+                output[i] = running;
+            }
+        }
+
+        /// <summary>由前缀和数组求闭区间 [from, to] 的元素和。</summary>
+        /// <param name="prefix">前缀和数组。</param>
+        /// <param name="length">数组长度。</param>
+        /// <param name="from">起始下标。</param>
+        /// <param name="to">结束下标（含）。</param>
+        /// <returns>区间和；参数越界返回 0。</returns>
+        [[nodiscard]] static Int32 RangeSumPrefix(const Int32* prefix, SizeType length, SizeType from, SizeType to) noexcept
+        {
+            if (prefix == nullptr || from > to || to >= length) { return 0; }
+            return prefix[to] - (from == 0 ? 0 : prefix[from - 1]);
+        }
+
     };
 }
 #endif  // ASL_RUNTIME_BITFIELDKERNELS_H

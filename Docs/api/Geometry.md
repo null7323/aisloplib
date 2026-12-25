@@ -4,23 +4,105 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 6 |
-| 类型 / 别名 | 14 |
-| 方法 / 函数 | 37 |
+| 头文件 | 10 |
+| 类型 / 别名 | 18 |
+| 方法 / 函数 | 57 |
 | 字段 | 23 |
 | 枚举值 | 0 |
-| 符号总数 | 74 |
-| 已文档化 | 74 |
+| 符号总数 | 98 |
+| 已文档化 | 98 |
 
 ## 头文件
 
+- `ASL/Geometry/BboxContains.h`
 - `ASL/Geometry/BezierCurve.h`
+- `ASL/Geometry/ChebyshevDist.h`
 - `ASL/Geometry/ConvexPointContainment.h`
 - `ASL/Geometry/HexGrid.h`
+- `ASL/Geometry/ManhattanDist.h`
 - `ASL/Geometry/MinimumEnclosingBall.h`
+- `ASL/Geometry/PointMidpoint.h`
 - `ASL/Geometry/PolygonClipping.h`
 - `ASL/Geometry/SatCollision.h`
 
+## ASL/Geometry/BboxContains.h
+
+#### `BboxContains`（类型）
+
+```cpp
+class BboxContains final {
+```
+
+矩形包含判定工具。
+
+#### `BboxContains::BboxContains`（方法）
+
+```cpp
+BboxContains()
+```
+
+静态类，禁止实例化。
+
+#### `BboxContains::Contains`（方法）
+
+```cpp
+static bool Contains(Int32 minX, Int32 minY, Int32 maxX, Int32 maxY, Int32 x, Int32 y) noexcept
+```
+
+判定点是否在闭矩形内。
+
+- 参数 `minX`：左边界。
+- 参数 `minY`：上边界。
+- 参数 `maxX`：右边界。
+- 参数 `maxY`：下边界。
+- 参数 `x`：点横坐标。
+- 参数 `y`：点纵坐标。
+- 返回：包含返回 true。
+#### `BboxContains::Area`（方法）
+
+```cpp
+static Int32 Area(Int32 minX, Int32 minY, Int32 maxX, Int32 maxY) noexcept
+```
+
+矩形面积（边界无效返回 0）。
+
+- 参数 `minX`：左边界。
+- 参数 `minY`：上边界。
+- 参数 `maxX`：右边界。
+- 参数 `maxY`：下边界。
+- 返回：面积。
+#### `BboxContains::Overlaps`（方法）
+
+```cpp
+static bool Overlaps(Int32 ax0, Int32 ay0, Int32 ax1, Int32 ay1, Int32 bx0, Int32 by0, Int32 bx1, Int32 by1) noexcept
+```
+
+判定两个闭矩形是否重叠。
+
+- 参数 `ax0`：A 左边界。
+- 参数 `ay0`：A 上边界。
+- 参数 `ax1`：A 右边界。
+- 参数 `ay1`：A 下边界。
+- 参数 `bx0`：B 左边界。
+- 参数 `by0`：B 上边界。
+- 参数 `bx1`：B 右边界。
+- 参数 `by1`：B 下边界。
+- 返回：重叠返回 true。
+#### `BboxContains::Center`（方法）
+
+```cpp
+static void Center(Int32 minX, Int32 minY, Int32 maxX, Int32 maxY, Int32& cx, Int32& cy) noexcept
+```
+
+求矩形中心（整数除法）。
+
+- 参数 `minX`：左边界。
+- 参数 `minY`：上边界。
+- 参数 `maxX`：右边界。
+- 参数 `maxY`：下边界。
+- 参数 `cx`：输出中心横坐标。
+- 参数 `cy`：输出中心纵坐标。
+- 返回：无返回值。
 ## ASL/Geometry/BezierCurve.h
 
 #### `BezierCurve`（类型）
@@ -82,6 +164,77 @@ static Point2I TangentQuadratic(Point2I p0, Point2I p1, Point2I p2, Int32 tNumer
 - 参数 `tNumerator`：t 的分子。
 - 参数 `tDenominator`：t 的分母。
 - 返回：切向量（整数截断）。
+## ASL/Geometry/ChebyshevDist.h
+
+#### `ChebyshevDist`（类型）
+
+```cpp
+class ChebyshevDist final {
+```
+
+切比雪夫距离工具。
+
+#### `ChebyshevDist::ChebyshevDist`（方法）
+
+```cpp
+ChebyshevDist()
+```
+
+静态类，禁止实例化。
+
+#### `ChebyshevDist::Compute`（方法）
+
+```cpp
+static Int32 Compute(Int32 x0, Int32 y0, Int32 x1, Int32 y1) noexcept
+```
+
+切比雪夫距离。
+
+- 参数 `x0`：第一点横坐标。
+- 参数 `y0`：第一点纵坐标。
+- 参数 `x1`：第二点横坐标。
+- 参数 `y1`：第二点纵坐标。
+- 返回：距离值。
+#### `ChebyshevDist::FromOrigin`（方法）
+
+```cpp
+static Int32 FromOrigin(Int32 x, Int32 y) noexcept
+```
+
+点到原点的距离。
+
+- 参数 `x`：横坐标。
+- 参数 `y`：纵坐标。
+- 返回：距离值。
+#### `ChebyshevDist::Within`（方法）
+
+```cpp
+static bool Within(Int32 x0, Int32 y0, Int32 x1, Int32 y1, Int32 radius) noexcept
+```
+
+判定两点距离是否不超过半径。
+
+- 参数 `x0`：第一点横坐标。
+- 参数 `y0`：第一点纵坐标。
+- 参数 `x1`：第二点横坐标。
+- 参数 `y1`：第二点纵坐标。
+- 参数 `radius`：半径。
+- 返回：不超过返回 true。
+#### `ChebyshevDist::SumThree`（方法）
+
+```cpp
+static Int32 SumThree(Int32 x0, Int32 y0, Int32 x1, Int32 y1, Int32 x2, Int32 y2) noexcept
+```
+
+三角形两边距离之和（端点 0 到 1 加 1 到 2）。
+
+- 参数 `x0`：起点横坐标。
+- 参数 `y0`：起点纵坐标。
+- 参数 `x1`：中点横坐标。
+- 参数 `y1`：中点纵坐标。
+- 参数 `x2`：终点横坐标。
+- 参数 `y2`：终点纵坐标。
+- 返回：距离之和。
 ## ASL/Geometry/ConvexPointContainment.h
 
 #### `ConvexPointContainment`（类型）
@@ -369,6 +522,77 @@ static Float64 Perimeter(Float64 size) noexcept
 
 外接圆半径为 size 的正六边形周长：6 · size。
 
+## ASL/Geometry/ManhattanDist.h
+
+#### `ManhattanDist`（类型）
+
+```cpp
+class ManhattanDist final {
+```
+
+曼哈顿距离工具。
+
+#### `ManhattanDist::ManhattanDist`（方法）
+
+```cpp
+ManhattanDist()
+```
+
+静态类，禁止实例化。
+
+#### `ManhattanDist::Compute`（方法）
+
+```cpp
+static Int32 Compute(Int32 x0, Int32 y0, Int32 x1, Int32 y1) noexcept
+```
+
+曼哈顿距离。
+
+- 参数 `x0`：第一点横坐标。
+- 参数 `y0`：第一点纵坐标。
+- 参数 `x1`：第二点横坐标。
+- 参数 `y1`：第二点纵坐标。
+- 返回：距离值。
+#### `ManhattanDist::FromOrigin`（方法）
+
+```cpp
+static Int32 FromOrigin(Int32 x, Int32 y) noexcept
+```
+
+点到原点的距离。
+
+- 参数 `x`：横坐标。
+- 参数 `y`：纵坐标。
+- 返回：距离值。
+#### `ManhattanDist::Within`（方法）
+
+```cpp
+static bool Within(Int32 x0, Int32 y0, Int32 x1, Int32 y1, Int32 radius) noexcept
+```
+
+判定两点距离是否不超过半径。
+
+- 参数 `x0`：第一点横坐标。
+- 参数 `y0`：第一点纵坐标。
+- 参数 `x1`：第二点横坐标。
+- 参数 `y1`：第二点纵坐标。
+- 参数 `radius`：半径。
+- 返回：不超过返回 true。
+#### `ManhattanDist::SumThree`（方法）
+
+```cpp
+static Int32 SumThree(Int32 x0, Int32 y0, Int32 x1, Int32 y1, Int32 x2, Int32 y2) noexcept
+```
+
+三角形两边距离之和（端点 0 到 1 加 1 到 2）。
+
+- 参数 `x0`：起点横坐标。
+- 参数 `y0`：起点纵坐标。
+- 参数 `x1`：中点横坐标。
+- 参数 `y1`：中点纵坐标。
+- 参数 `x2`：终点横坐标。
+- 参数 `y2`：终点纵坐标。
+- 返回：距离之和。
 ## ASL/Geometry/MinimumEnclosingBall.h
 
 #### `EnclosingPoint2`（类型）
@@ -523,6 +747,78 @@ static EnclosingSphere MinimumSphere( std::vector<EnclosingPoint3> points)
 
 最小包围球。
 
+## ASL/Geometry/PointMidpoint.h
+
+#### `PointMidpoint`（类型）
+
+```cpp
+class PointMidpoint final {
+```
+
+二维中点工具。
+
+#### `PointMidpoint::PointMidpoint`（方法）
+
+```cpp
+PointMidpoint()
+```
+
+静态类，禁止实例化。
+
+#### `PointMidpoint::Of`（方法）
+
+```cpp
+static void Of(Int32 x0, Int32 y0, Int32 x1, Int32 y1, Int32& mx, Int32& my) noexcept
+```
+
+求两点中点（整数除法向零截断）。
+
+- 参数 `x0`：第一点横坐标。
+- 参数 `y0`：第一点纵坐标。
+- 参数 `x1`：第二点横坐标。
+- 参数 `y1`：第二点纵坐标。
+- 参数 `mx`：输出中点横坐标。
+- 参数 `my`：输出中点纵坐标。
+- 返回：无返回值。
+#### `PointMidpoint::SquaredDistance`（方法）
+
+```cpp
+static Int32 SquaredDistance(Int32 x0, Int32 y0, Int32 x1, Int32 y1) noexcept
+```
+
+两点间欧氏距离平方（64 位防溢出后截断）。
+
+- 参数 `x0`：第一点横坐标。
+- 参数 `y0`：第一点纵坐标。
+- 参数 `x1`：第二点横坐标。
+- 参数 `y1`：第二点纵坐标。
+- 返回：距离平方。
+#### `PointMidpoint::SameX`（方法）
+
+```cpp
+static bool SameX(Int32 x0, Int32 y0, Int32 x1, Int32 y1) noexcept
+```
+
+判定两点是否共竖线。
+
+- 参数 `x0`：第一点横坐标。
+- 参数 `y0`：第一点纵坐标。
+- 参数 `x1`：第二点横坐标。
+- 参数 `y1`：第二点纵坐标。
+- 返回：横坐标相等返回 true。
+#### `PointMidpoint::SameY`（方法）
+
+```cpp
+static bool SameY(Int32 x0, Int32 y0, Int32 x1, Int32 y1) noexcept
+```
+
+判定两点是否共横线。
+
+- 参数 `x0`：第一点横坐标。
+- 参数 `y0`：第一点纵坐标。
+- 参数 `x1`：第二点横坐标。
+- 参数 `y1`：第二点纵坐标。
+- 返回：纵坐标相等返回 true。
 ## ASL/Geometry/PolygonClipping.h
 
 #### `Point2I`（类型）

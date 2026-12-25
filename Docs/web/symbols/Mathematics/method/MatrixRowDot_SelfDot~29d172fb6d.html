@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MatrixRowDot::SelfDot（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Mathematics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Mathematics.html">Mathematics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>MatrixRowDot::SelfDot</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Mathematics/MatrixRowDot.h</code> · 第 33 行 · 命名空间 <code>ASL::Mathematics</code></p>
+<h2>签名</h2>
+<pre><code>static double SelfDot(const double* data, SizeType cols, SizeType row) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>计算某一行与自身的点积。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::SelfDot(...)</code> 直接调用，无需实例。 返回类型：<code>double</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>data</code></td><td><code>const double*</code></td><td>行主序矩阵。</td></tr><tr><td><code>cols</code></td><td><code>SizeType</code></td><td>列数。</td></tr><tr><td><code>row</code></td><td><code>SizeType</code></td><td>行号。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>double</code></li>
+<li><strong>返回说明</strong>：自点积。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Mathematics/MatrixRowDot.h&quot;
+
+ASL::Mathematics::MatrixRowDot::SelfDot(1.0, 1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>自点积。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Mathematics/method/MatrixRowDot_MatrixRowDot~1784e85da4.html">MatrixRowDot::MatrixRowDot</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/MatrixRowDot_Compute~a0f3f28333.html">MatrixRowDot::Compute</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/MatrixRowDot_SelfDot~29d172fb6d.html">MatrixRowDot::SelfDot</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/MatrixRowDot_DotVector~18c2927978.html">MatrixRowDot::DotVector</a> <span class="badge">方法</span></li><li><a href="../../Mathematics/method/MatrixRowDot_Orthogonal~6c968a4ece.html">MatrixRowDot::Orthogonal</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

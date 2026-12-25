@@ -137,6 +137,71 @@ namespace ASL::Diagnostics
         Float64 value_ = 0.0;
         SizeType count_ = 0;
         SizeType samples_ = 0;
+
+        public:
+        /// <summary>Murmur3 64 位雪崩混合（无分支、无随机访问）。</summary>
+        /// <param name="value">输入整数。</param>
+        /// <returns>混合后的 64 位值。</returns>
+        [[nodiscard]] static UInt64 Mix64(UInt64 value) noexcept
+        {
+            value ^= value >> 33;
+            value *= 0xFF51AFD7ED558CCDull;
+            value ^= value >> 33;
+            value *= 0xC4CEB9FE1A85EC53ull;
+            return value ^ (value >> 33);
+        }
+
+        /// <summary>32 位整数扩位混合（低位分辨率友好）。</summary>
+        /// <param name="value">输入整数。</param>
+        /// <returns>混合后的 64 位值。</returns>
+        [[nodiscard]] static UInt64 Mix32(UInt32 value) noexcept
+        {
+            UInt64 v = static_cast<UInt64>(value) * 0x9E3779B97F4A7C15ull;
+            v = (v ^ (v >> 30)) * 0xBF58476D1CE4E5B9ull;
+            return v ^ (v >> 27);
+        }
+
+        /// <summary>顺序敏感哈希组合（黄金比例混合）。</summary>
+        /// <param name="seed">已有哈希。</param>
+        /// <param name="value">待混入的值。</param>
+        /// <returns>组合后的哈希。</returns>
+        [[nodiscard]] static UInt64 CombineHash(UInt64 seed, UInt64 value) noexcept
+        {
+            return Mix64(seed ^ (value + 0x9E3779B97F4A7C15ull + (seed << 6) + (seed >> 2)));
+        }
+
+        /// <summary>短字节序列快速非密码学指纹（FNV-1a + 末尾雪崩）。</summary>
+        /// <param name="data">输入字节。</param>
+        /// <param name="length">字节数。</param>
+        /// <param name="seed">可选种子。</param>
+        /// <returns>64 位指纹；空输入返回种子混合值。</returns>
+        [[nodiscard]] static UInt64 HashBytesLite(const UInt8* data, SizeType length, UInt64 seed = 0) noexcept
+        {
+            UInt64 hash = seed == 0 ? 0xCBF29CE484222325ull : seed;
+            if (data != nullptr)
+            {
+                for (SizeType i = 0; i < length; ++i)
+                {
+                    hash = (hash ^ static_cast<UInt64>(data[i])) * 0x100000001B3ull;
+                }
+            }
+            return Mix64(hash);
+        }
+
+        /// <summary>以空字符结尾字符串的快速指纹。</summary>
+        /// <param name="text">输入 C 字符串，可为 nullptr。</param>
+        /// <returns>64 位指纹。</returns>
+        [[nodiscard]] static UInt64 HashStringLite(const char* text) noexcept
+        {
+            if (text == nullptr) { return Mix64(0xCBF29CE484222325ull); }
+            UInt64 hash = 0xCBF29CE484222325ull;
+            for (const char* cursor = text; *cursor != '\0'; ++cursor)
+            {
+                hash = (hash ^ static_cast<UInt64>(static_cast<unsigned char>(*cursor))) * 0x100000001B3ull;
+            }
+            return Mix64(hash);
+        }
+
     };
 }  // namespace ASL::Diagnostics
 
@@ -265,6 +330,67 @@ namespace ASL::Diagnostics
         SizeType count_ = 0;
         SizeType head_ = 0;
         UInt64 sum_ = 0;
+
+        public:
+        /// <summary>从 64 位字中提取任意位段；width 为 0 返回 0。</summary>
+        /// <param name="value">源字。</param>
+        /// <param name="offset">起始位。</param>
+        /// <param name="width">位宽。</param>
+        /// <returns>提取的位段值。</returns>
+        [[nodiscard]] static UInt64 ExtractBits(UInt64 value, SizeType offset, SizeType width) noexcept
+        {
+            if (width == 0 || offset >= 64) { return 0; }
+            const UInt64 shifted = value >> offset;
+            const UInt64 mask = width >= 64 - offset ? (~0ull << (64 - offset)) : ((1ull << width) - 1ull);
+            return shifted & mask;
+        }
+
+        /// <summary>把位段写入目标字的指定位置（先清零再写入）。</summary>
+        /// <param name="target">目标字。</param>
+        /// <param name="field">待写入位段。</param>
+        /// <param name="offset">起始位。</param>
+        /// <param name="width">位宽。</param>
+        /// <returns>更新后的字。</returns>
+        [[nodiscard]] static UInt64 InsertBits(UInt64 target, UInt64 field, SizeType offset, SizeType width) noexcept
+        {
+            if (width == 0 || offset >= 64) { return target; }
+            const UInt64 mask = width >= 64 - offset ? (~0ull << (64 - offset)) : ((1ull << width) - 1ull);
+            return (target & ~(mask << offset)) | ((field & mask) << offset);
+        }
+
+        /// <summary>整数最高置位位置加一（0 返回 0）。</summary>
+        /// <param name="value">输入无符号整数。</param>
+        /// <returns>有效二进制位数。</returns>
+        [[nodiscard]] static SizeType BitLength(UInt64 value) noexcept
+        {
+            SizeType bits = 0;
+            while (value != 0) { ++bits; value >>= 1; }
+            return bits;
+        }
+
+        /// <summary>向上取整到 2 的幂（不超过 2 的 63 次方）。</summary>
+        /// <param name="value">输入整数。</param>
+        /// <returns>不小于输入的最小 2 的幂。</returns>
+        [[nodiscard]] static UInt64 RoundUpPow2(UInt64 value) noexcept
+        {
+            if (value <= 1) { return 1; }
+            if (value > (1ull << 63)) { return 1ull << 63; }
+            UInt64 result = 1;
+            while (result < value) { result <<= 1; }
+            return result;
+        }
+
+        /// <summary>按 2 的幂对齐向下取整；alignment 非 2 的幂时退化为加法取模。</summary>
+        /// <param name="value">输入值。</param>
+        /// <param name="alignment">对齐粒度。</param>
+        /// <returns>对齐后的值。</returns>
+        [[nodiscard]] static UInt64 AlignDown(UInt64 value, UInt64 alignment) noexcept
+        {
+            if (alignment == 0) { return value; }
+            if ((alignment & (alignment - 1)) == 0) { return value & ~(alignment - 1); }
+            return value - (value % alignment);
+        }
+
     };
 }  // namespace ASL::Diagnostics
 
@@ -323,6 +449,121 @@ namespace ASL::Diagnostics
             for (SizeType i = 0; i < count; ++i) { sum += samples[i]; }
             return sum / static_cast<double>(count);
         }
+
+        public:
+        /// <summary>两个 64 位字的汉明距离（SWAR 位计数）。</summary>
+        /// <param name="left">左侧字。</param>
+        /// <param name="right">右侧字。</param>
+        /// <returns>不同位的个数。</returns>
+        [[nodiscard]] static SizeType HammingDistance(UInt64 left, UInt64 right) noexcept
+        {
+            UInt64 diff = left ^ right;
+            diff = diff - ((diff >> 1) & 0x5555555555555555ull);
+            diff = (diff & 0x3333333333333333ull) + ((diff >> 2) & 0x3333333333333333ull);
+            diff = (diff + (diff >> 4)) & 0x0F0F0F0F0F0F0F0Full;
+            return static_cast<SizeType>((diff * 0x0101010101010101ull) >> 56);
+        }
+
+        /// <summary>两个位集的 Jaccard 相似度（交集除以并集）。</summary>
+        /// <param name="left">左侧位集。</param>
+        /// <param name="right">右侧位集。</param>
+        /// <returns>0 到 1 的相似度。</returns>
+        [[nodiscard]] static double JaccardBits(UInt64 left, UInt64 right) noexcept
+        {
+            const UInt64 both = left & right;
+            const UInt64 either = left | right;
+            if (either == 0) { return 1.0; }
+            SizeType inter = 0, uni = 0;
+            for (UInt64 v = both; v != 0; v &= v - 1) { ++inter; }
+            for (UInt64 v = either; v != 0; v &= v - 1) { ++uni; }
+            return static_cast<double>(inter) / static_cast<double>(uni);
+        }
+
+        /// <summary>带上限截断的编辑距离（第二串不超过 64 字符，超过上限返回 limit + 1）。</summary>
+        /// <param name="first">第一串。</param>
+        /// <param name="firstLength">第一串长度。</param>
+        /// <param name="second">第二串。</param>
+        /// <param name="secondLength">第二串长度，须不大于 64。</param>
+        /// <param name="limit">距离上限。</param>
+        /// <returns>编辑距离；超过上限或未支持长度返回 limit + 1。</returns>
+        [[nodiscard]] static SizeType BoundedLevenshteinLite(const char* first, SizeType firstLength, const char* second, SizeType secondLength, SizeType limit) noexcept
+        {
+            if (first == nullptr || second == nullptr || secondLength > 64) { return limit + 1; }
+            SizeType previous[65], current[65];
+            for (SizeType j = 0; j <= secondLength; ++j) { previous[j] = j; }
+            for (SizeType i = 1; i <= firstLength; ++i)
+            {
+                current[0] = i;
+                SizeType rowBest = current[0];
+                for (SizeType j = 1; j <= secondLength; ++j)
+                {
+                    const SizeType cost = first[i - 1] == second[j - 1] ? 0u : 1u;
+                    SizeType best = previous[j] + 1;
+                    if (current[j - 1] + 1 < best) { best = current[j - 1] + 1; }
+                    if (previous[j - 1] + cost < best) { best = previous[j - 1] + cost; }
+                    current[j] = best;
+                    if (best < rowBest) { rowBest = best; }
+                }
+                if (rowBest > limit) { return limit + 1; }
+                for (SizeType j = 0; j <= secondLength; ++j) { previous[j] = current[j]; }
+            }
+            return previous[secondLength] > limit ? limit + 1 : previous[secondLength];
+        }
+
+        /// <summary>基于字节直方图的近似相似度（允许精度损失，线性时间）。</summary>
+        /// <param name="first">第一串。</param>
+        /// <param name="firstLength">第一串长度。</param>
+        /// <param name="second">第二串。</param>
+        /// <param name="secondLength">第二串长度。</param>
+        /// <returns>0 到 1 的相似度。</returns>
+        [[nodiscard]] static double ApproxSimilarity(const char* first, SizeType firstLength, const char* second, SizeType secondLength) noexcept
+        {
+            if (first == nullptr || second == nullptr || firstLength == 0 || secondLength == 0) { return 0.0; }
+            SizeType histA[256] = {};
+            SizeType histB[256] = {};
+            for (SizeType i = 0; i < firstLength; ++i)
+            {
+                ++histA[static_cast<unsigned char>(first[i])];
+            }
+            for (SizeType i = 0; i < secondLength; ++i)
+            {
+                ++histB[static_cast<unsigned char>(second[i])];
+            }
+            SizeType distance = 0;
+            for (SizeType i = 0; i < 256; ++i)
+            {
+                distance += histA[i] > histB[i] ? histA[i] - histB[i] : histB[i] - histA[i];
+            }
+            const SizeType scale = firstLength > secondLength ? firstLength : secondLength;
+            return 1.0 - 0.5 * static_cast<double>(distance) / static_cast<double>(scale);
+        }
+
+        /// <summary>公共前缀长度（每次比较 8 字节块的快速路径）。</summary>
+        /// <param name="first">第一串。</param>
+        /// <param name="firstLength">第一串长度。</param>
+        /// <param name="second">第二串。</param>
+        /// <param name="secondLength">第二串长度。</param>
+        /// <returns>公共前缀字符数。</returns>
+        [[nodiscard]] static SizeType CommonPrefixLength(const char* first, SizeType firstLength, const char* second, SizeType secondLength) noexcept
+        {
+            if (first == nullptr || second == nullptr) { return 0; }
+            const SizeType limit = firstLength < secondLength ? firstLength : secondLength;
+            SizeType index = 0;
+            while (index + 8 <= limit)
+            {
+                UInt64 a = 0, b = 0;
+                for (SizeType k = 0; k < 8; ++k)
+                {
+                    a |= static_cast<UInt64>(static_cast<unsigned char>(first[index + k])) << (k * 8);
+                    b |= static_cast<UInt64>(static_cast<unsigned char>(second[index + k])) << (k * 8);
+                }
+                if (a != b) { break; }
+                index += 8;
+            }
+            while (index < limit && first[index] == second[index]) { ++index; }
+            return index;
+        }
+
     };
 }
 

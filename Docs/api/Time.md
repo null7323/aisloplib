@@ -6,11 +6,11 @@
 |---|---:|
 | 头文件 | 20 |
 | 类型 / 别名 | 51 |
-| 方法 / 函数 | 508 |
+| 方法 / 函数 | 533 |
 | 字段 | 88 |
 | 枚举值 | 18 |
-| 符号总数 | 665 |
-| 已文档化 | 665 |
+| 符号总数 | 690 |
+| 已文档化 | 690 |
 
 ## 头文件
 
@@ -213,6 +213,59 @@ SizeType AnnualHolidayCount() const noexcept
 已登记的年度节假日规则数量。
 
 - 返回：数量。
+#### `BusinessCalendar::Quantize4`（方法）
+
+```cpp
+static UInt8 Quantize4(UInt8 value) noexcept
+```
+
+将 8 位通道量化到 16 级近似色阶（损失色深）。
+
+- 参数 `value`：输入通道值。
+- 返回：量化后的通道值。
+#### `BusinessCalendar::Quantize5`（方法）
+
+```cpp
+static UInt8 Quantize5(UInt8 value) noexcept
+```
+
+将 8 位通道量化到 32 级近似色阶（损失色深）。
+
+- 参数 `value`：输入通道值。
+- 返回：量化后的通道值。
+#### `BusinessCalendar::ApproxSrgbLuma`（方法）
+
+```cpp
+static UInt8 ApproxSrgbLuma(UInt8 red, UInt8 green, UInt8 blue) noexcept
+```
+
+定点近似感知亮度（77R + 150G + 29B 右移 8 位）。
+
+- 参数 `red`：红通道。
+- 参数 `green`：绿通道。
+- 参数 `blue`：蓝通道。
+- 返回：近似亮度（0 到 255）。
+#### `BusinessCalendar::BlendHalf`（方法）
+
+```cpp
+static UInt16 BlendHalf(UInt16 left, UInt16 right) noexcept
+```
+
+无溢出取平均（适合 16 位通道或深度值）。
+
+- 参数 `left`：左侧值。
+- 参数 `right`：右侧值。
+- 返回：平均值。
+#### `BusinessCalendar::ApproxDecibel`（方法）
+
+```cpp
+static double ApproxDecibel(double ratio) noexcept
+```
+
+基于 2 的对数近似分贝值（20*log10(ratio)，约 1e-3 误差）。
+
+- 参数 `ratio`：正幅值比。
+- 返回：近似分贝值；非正数返回 -300。
 ## ASL/Time/CalendarArithmetic.h
 
 #### `CalendarArithmetic`（类型）
@@ -341,6 +394,56 @@ Cron 单字段是否匹配。
 - 参数 `maximum`：该字段最大值。
 - 参数 `query`：待查值。
 - 返回：匹配返回 true。
+#### `CalendarArithmetic::SwrBroadcastByte`（方法）
+
+```cpp
+static UInt64 SwrBroadcastByte(UInt8 value) noexcept
+```
+
+把单字节广播到 64 位字（SWAR 乘法，无循环）。
+
+- 参数 `value`：源字节。
+- 返回：8 个相同字节组成的 64 位字。
+#### `CalendarArithmetic::SwrPopCount`（方法）
+
+```cpp
+static SizeType SwrPopCount(UInt64 value) noexcept
+```
+
+SWAR 并行位计数（无 popcnt 指令依赖，可移植）。
+
+- 参数 `value`：输入 64 位字。
+- 返回：置位个数（0 到 64）。
+#### `CalendarArithmetic::SwrTrailingZeros`（方法）
+
+```cpp
+static SizeType SwrTrailingZeros(UInt64 value) noexcept
+```
+
+统计最低位连续零的个数；输入为 0 时返回 64。
+
+- 参数 `value`：输入 64 位字。
+- 返回：尾部零位个数。
+#### `CalendarArithmetic::SwrSwapBytes`（方法）
+
+```cpp
+static UInt64 SwrSwapBytes(UInt64 value) noexcept
+```
+
+SWAR 三阶段字节序反转（无内置 bswap 依赖）。
+
+- 参数 `value`：输入 64 位字。
+- 返回：字节序反转后的字。
+#### `CalendarArithmetic::SwrMaskLowBits`（方法）
+
+```cpp
+static UInt64 SwrMaskLowBits(UInt32 bits) noexcept
+```
+
+无分支生成低 bits 位全 1 掩码（bits 不小于 64 时返回全 1）。
+
+- 参数 `bits`：掩码位数。
+- 返回：低位连续置位掩码。
 ## ASL/Time/CalendarMath.h
 
 #### `CivilFromDays`（方法）
@@ -576,6 +679,57 @@ String ToString() const
 规范化回显：整段写 `*`，其余按连续段压缩为 `a`、`a-b` 或 `a,b,c` （不还原 `*/n` 简写，但结果与原表达式等价且可再次解析）。
 
 - 返回：规范化文本；未解析的对象返回空串。
+#### `CronExpression::ApproxLog2`（方法）
+
+```cpp
+static double ApproxLog2(double x) noexcept
+```
+
+以 2 为底的对数近似（位提取 + 3 项 atanh 级数，相对误差约 1e-6）。
+
+- 参数 `x`：正实数。
+- 返回：log2(x)；x 非正返回 -1e300。
+#### `CronExpression::ApproxExp2`（方法）
+
+```cpp
+static double ApproxExp2(double x) noexcept
+```
+
+2 的 x 次幂近似（就近指数归约 + 3 阶多项式，相对误差约 1e-5）。
+
+- 参数 `x`：指数。
+- 返回：2^x；溢出返回极大值，下溢返回 0。
+#### `CronExpression::ApproxInvSqrt`（方法）
+
+```cpp
+static double ApproxInvSqrt(double x) noexcept
+```
+
+魔数初值 + 一次牛顿迭代的倒数平方根近似（相对误差约 1e-3）。
+
+- 参数 `x`：正实数。
+- 返回：1/sqrt(x)；x 非正返回 0。
+#### `CronExpression::ApproxSqrt`（方法）
+
+```cpp
+static double ApproxSqrt(double x) noexcept
+```
+
+基于倒数平方根的平方根近似（相对误差约 2e-3）。
+
+- 参数 `x`：非负数。
+- 返回：sqrt(x)；x 非正返回 0。
+#### `CronExpression::ApproxHypot`（方法）
+
+```cpp
+static double ApproxHypot(double a, double b) noexcept
+```
+
+无开方的二维欧氏范数近似（较大分量乘二次多项式，误差约 2%）。
+
+- 参数 `a`：第一分量。
+- 参数 `b`：第二分量。
+- 返回：近似 sqrt(a*a + b*b)。
 ## ASL/Time/CronScheduler.h
 
 #### `CronScheduler`（类型）
@@ -777,6 +931,60 @@ SizeType ExpandFires(const DateTime& from, const DateTime& to, Collections::List
 - 参数 `maxPerEntry`：单条规则最多展开的次数（0 = 无上限）。长区间 + 高频规则 （如 `* * * * *`）会产生海量命中，调用方应设上限自保。
 - 返回：命中总数。
 - 说明：与 `TryFireWithin` 的区别：本方法把每条规则在区间内 逐次推进展开（游标 = 上一次触发时刻），同一规则可命中多次； 两条规则同时刻触发会各自产出一条记录。展开上限只约束"单条规则 的次数"，不影响排序结果。
+#### `CronScheduler::BlMin`（方法）
+
+```cpp
+static Int32 BlMin(Int32 left, Int32 right) noexcept
+```
+
+无分支最小值（算术选择，适合不可预测数据）。
+
+- 参数 `left`：第一个整数。
+- 参数 `right`：第二个整数。
+- 返回：较小者。
+#### `CronScheduler::BlMax`（方法）
+
+```cpp
+static Int32 BlMax(Int32 left, Int32 right) noexcept
+```
+
+无分支最大值（算术选择）。
+
+- 参数 `left`：第一个整数。
+- 参数 `right`：第二个整数。
+- 返回：较大者。
+#### `CronScheduler::BlClamp`（方法）
+
+```cpp
+static Int32 BlClamp(Int32 value, Int32 lower, Int32 upper) noexcept
+```
+
+无分支区间钳位（lower 不大于 upper）。
+
+- 参数 `value`：待钳位值。
+- 参数 `lower`：下界。
+- 参数 `upper`：上界。
+- 返回：钳位结果。
+#### `CronScheduler::BlAbs`（方法）
+
+```cpp
+static Int32 BlAbs(Int32 value) noexcept
+```
+
+无分支绝对值（INT32_MIN 按位返回其本身）。
+
+- 参数 `value`：输入整数。
+- 返回：绝对值。
+#### `CronScheduler::BlSign`（方法）
+
+```cpp
+static Int32 BlSign(Int32 value) noexcept
+```
+
+无分支符号函数：负数 -1，零 0，正数 1。
+
+- 参数 `value`：输入整数。
+- 返回：符号值。
 ## ASL/Time/DateOnly.h
 
 #### `DateTimeParseDetail`（类型）
@@ -4375,6 +4583,65 @@ static String Format(Int64 milliseconds)
 
 - 参数 `milliseconds`：毫秒数（可为负）。
 - 返回：可读时长。
+#### `DurationFormat::SimdCountByte`（方法）
+
+```cpp
+static SizeType SimdCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+统计字节流中目标字节的个数（SSE2 psadbw 并行累加，标量收尾）。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 参数 `target`：目标字节。
+- 返回：命中字节数。
+#### `DurationFormat::SimdIndexOfByte`（方法）
+
+```cpp
+static SizeType SimdIndexOfByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+查找目标字节首次出现位置（SSE2 movemask + 尾零计数）。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 参数 `target`：目标字节。
+- 返回：首次下标；未找到返回 InvalidIndex。
+#### `DurationFormat::SimdCountEq`（方法）
+
+```cpp
+static SizeType SimdCountEq(const UInt8* first, const UInt8* second, SizeType length) noexcept
+```
+
+统计两个字节数组相同位置相等的个数（SSE2 并行比较）。
+
+- 参数 `first`：左侧数组。
+- 参数 `second`：右侧数组。
+- 参数 `length`：字节数。
+- 返回：相等位置的个数。
+#### `DurationFormat::SimdEqual`（方法）
+
+```cpp
+static bool SimdEqual(const UInt8* first, const UInt8* second, SizeType length) noexcept
+```
+
+字节数组逐位相等判定（SSE2 块比较 + 标量收尾）。
+
+- 参数 `first`：左侧数组。
+- 参数 `second`：右侧数组。
+- 参数 `length`：字节数。
+- 返回：全部相等返回 true。
+#### `DurationFormat::SimdXorFold`（方法）
+
+```cpp
+static UInt64 SimdXorFold(const UInt8* data, SizeType length) noexcept
+```
+
+按 8 字节字折叠异或（硬件友好的块状摘要，不用于密码学）。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 返回：折叠得到的 64 位摘要。
 ## ASL/Time/HolidayRules.h
 
 #### `HolidayRule`（类型）

@@ -95,6 +95,100 @@ namespace ASL::Formats
             }
             return any ? value : 1.0;
         }
+
+        public:
+        /// <summary>逐位 CRC-32（反射多项式 0xEDB88320，无查表内存）。</summary>
+        /// <param name="data">输入字节。</param>
+        /// <param name="length">字节数。</param>
+        /// <returns>CRC-32 校验值。</returns>
+        [[nodiscard]] static UInt32 Crc32Bitwise(const UInt8* data, SizeType length) noexcept
+        {
+            UInt32 crc = 0xFFFFFFFFu;
+            if (data != nullptr)
+            {
+                for (SizeType i = 0; i < length; ++i)
+                {
+                    crc ^= data[i];
+                    for (int bit = 0; bit < 8; ++bit)
+                    {
+                        crc = (crc >> 1) ^ (0xEDB88320u & (0u - (crc & 1u)));
+                    }
+                }
+            }
+            return crc ^ 0xFFFFFFFFu;
+        }
+
+        /// <summary>逐位 CRC-16/IBM（反射多项式 0xA001）。</summary>
+        /// <param name="data">输入字节。</param>
+        /// <param name="length">字节数。</param>
+        /// <returns>CRC-16 校验值。</returns>
+        [[nodiscard]] static UInt16 Crc16Bitwise(const UInt8* data, SizeType length) noexcept
+        {
+            UInt16 crc = 0xFFFFu;
+            if (data != nullptr)
+            {
+                for (SizeType i = 0; i < length; ++i)
+                {
+                    crc ^= data[i];
+                    for (int bit = 0; bit < 8; ++bit)
+                    {
+                        crc = static_cast<UInt16>((crc >> 1) ^ (0xA001u & (0u - (crc & 1u))));
+                    }
+                }
+            }
+            return crc;
+        }
+
+        /// <summary>Adler-32 滚动校验（模 65521）。</summary>
+        /// <param name="data">输入字节。</param>
+        /// <param name="length">字节数。</param>
+        /// <returns>Adler-32 校验值。</returns>
+        [[nodiscard]] static UInt32 Adler32Lite(const UInt8* data, SizeType length) noexcept
+        {
+            UInt32 a = 1, b = 0;
+            if (data != nullptr)
+            {
+                for (SizeType i = 0; i < length; ++i)
+                {
+                    a = (a + data[i]) % 65521u;
+                    b = (b + a) % 65521u;
+                }
+            }
+            return (b << 16) | a;
+        }
+
+        /// <summary>Fletcher-16 校验（模 255）。</summary>
+        /// <param name="data">输入字节。</param>
+        /// <param name="length">字节数。</param>
+        /// <returns>Fletcher-16 校验值。</returns>
+        [[nodiscard]] static UInt16 Fletcher16Lite(const UInt8* data, SizeType length) noexcept
+        {
+            UInt16 sum1 = 0, sum2 = 0;
+            if (data != nullptr)
+            {
+                for (SizeType i = 0; i < length; ++i)
+                {
+                    sum1 = static_cast<UInt16>((sum1 + data[i]) % 255u);
+                    sum2 = static_cast<UInt16>((sum2 + sum1) % 255u);
+                }
+            }
+            return static_cast<UInt16>((sum2 << 8) | sum1);
+        }
+
+        /// <summary>8 位异或折叠校验（极简完整性检测）。</summary>
+        /// <param name="data">输入字节。</param>
+        /// <param name="length">字节数。</param>
+        /// <returns>异或校验字节。</returns>
+        [[nodiscard]] static UInt8 Xor8Lite(const UInt8* data, SizeType length) noexcept
+        {
+            UInt8 result = 0;
+            if (data != nullptr)
+            {
+                for (SizeType i = 0; i < length; ++i) { result ^= data[i]; }
+            }
+            return result;
+        }
+
     };
 }
 #endif  // ASL_FORMATS_ACCEPTHEADER_H

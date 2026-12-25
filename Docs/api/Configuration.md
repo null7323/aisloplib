@@ -4,25 +4,88 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 8 |
-| 类型 / 别名 | 34 |
-| 方法 / 函数 | 182 |
+| 头文件 | 12 |
+| 类型 / 别名 | 38 |
+| 方法 / 函数 | 202 |
 | 字段 | 28 |
 | 枚举值 | 20 |
-| 符号总数 | 264 |
-| 已文档化 | 264 |
+| 符号总数 | 288 |
+| 已文档化 | 288 |
 
 ## 头文件
 
+- `ASL/Configuration/BoolParseLite.h`
 - `ASL/Configuration/Configuration.h`
 - `ASL/Configuration/ConfigurationBuilder.h`
 - `ASL/Configuration/ConfigurationManager.h`
+- `ASL/Configuration/EnvFlag.h`
 - `ASL/Configuration/FeatureToggle.h`
+- `ASL/Configuration/KeyValueLine.h`
 - `ASL/Configuration/PolicyEvaluator.h`
+- `ASL/Configuration/SectionJoin.h`
 - `Extension/Configuration/ConfigProfile.h`
 - `Extension/Configuration/EnvFile.h`
 - `Extension/Configuration/FeatureFlags.h`
 
+## ASL/Configuration/BoolParseLite.h
+
+#### `BoolParseLite`（类型）
+
+```cpp
+class BoolParseLite final {
+```
+
+布尔文本解析。
+
+#### `BoolParseLite::BoolParseLite`（方法）
+
+```cpp
+BoolParseLite()
+```
+
+静态类，禁止实例化。
+
+#### `BoolParseLite::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, bool& output) noexcept
+```
+
+解析常见布尔文本（1/0、true/false、yes/no、on/off，大小写不敏感）。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出布尔值。
+- 返回：解析成功返回 true。
+#### `BoolParseLite::Enabled`（方法）
+
+```cpp
+static bool Enabled(StringView text) noexcept
+```
+
+解析布尔文本，非法按 false 处理。
+
+- 参数 `text`：输入文本。
+- 返回：开关是否启用。
+#### `BoolParseLite::Disabled`（方法）
+
+```cpp
+static bool Disabled(StringView text) noexcept
+```
+
+判定文本是否显式表示关闭。
+
+- 参数 `text`：输入文本。
+- 返回：显式关闭返回 true。
+#### `BoolParseLite::TrimKey`（方法）
+
+```cpp
+static StringView TrimKey(StringView text) noexcept
+```
+
+去掉等号前的键名两侧空白。
+
+- 参数 `text`：输入文本。
+- 返回：键名视图。
 ## ASL/Configuration/Configuration.h
 
 #### `EnvExpand`（类型）
@@ -1485,6 +1548,65 @@ static void Refresh()
 重新从磁盘读取（修改配置文件后调用）
 
 - 返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。
+## ASL/Configuration/EnvFlag.h
+
+#### `EnvFlag`（类型）
+
+```cpp
+class EnvFlag final {
+```
+
+环境变量布尔开关。
+
+#### `EnvFlag::EnvFlag`（方法）
+
+```cpp
+EnvFlag()
+```
+
+静态类，禁止实例化。
+
+#### `EnvFlag::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, bool& output) noexcept
+```
+
+解析常见布尔文本（1/0、true/false、yes/no、on/off，大小写不敏感）。
+
+- 参数 `text`：输入文本。
+- 参数 `output`：输出布尔值。
+- 返回：解析成功返回 true。
+#### `EnvFlag::Enabled`（方法）
+
+```cpp
+static bool Enabled(StringView text) noexcept
+```
+
+解析布尔文本，非法按 false 处理。
+
+- 参数 `text`：输入文本。
+- 返回：开关是否启用。
+#### `EnvFlag::Disabled`（方法）
+
+```cpp
+static bool Disabled(StringView text) noexcept
+```
+
+判定文本是否显式表示关闭。
+
+- 参数 `text`：输入文本。
+- 返回：显式关闭返回 true。
+#### `EnvFlag::TrimKey`（方法）
+
+```cpp
+static StringView TrimKey(StringView text) noexcept
+```
+
+去掉等号前的键名两侧空白。
+
+- 参数 `text`：输入文本。
+- 返回：键名视图。
 ## ASL/Configuration/FeatureToggle.h
 
 #### `FeatureToggle`（类型）
@@ -1581,6 +1703,67 @@ void Clear() noexcept
 
 清空所有已注册开关。
 
+## ASL/Configuration/KeyValueLine.h
+
+#### `KeyValueLine`（类型）
+
+```cpp
+class KeyValueLine final {
+```
+
+键值行解析。
+
+#### `KeyValueLine::KeyValueLine`（方法）
+
+```cpp
+KeyValueLine()
+```
+
+静态类，禁止实例化。
+
+#### `KeyValueLine::Split`（方法）
+
+```cpp
+static bool Split(StringView line, StringView& key, StringView& value) noexcept
+```
+
+按首个等号切分键值行并裁剪两侧空白。
+
+- 参数 `line`：输入行。
+- 参数 `key`：输出键名。
+- 参数 `value`：输出值。
+- 返回：含等号返回 true。
+#### `KeyValueLine::Join`（方法）
+
+```cpp
+static String Join(StringView key, StringView value) noexcept
+```
+
+拼接 key=value 文本。
+
+- 参数 `key`：键名。
+- 参数 `value`：值文本。
+- 返回：键值行。
+#### `KeyValueLine::IsComment`（方法）
+
+```cpp
+static bool IsComment(StringView line) noexcept
+```
+
+判定行是否为以 # 或 ; 开头的注释（忽略前导空白）。
+
+- 参数 `line`：输入行。
+- 返回：注释行返回 true。
+#### `KeyValueLine::IsSection`（方法）
+
+```cpp
+static bool IsSection(StringView line) noexcept
+```
+
+判定行是否为方括号包裹的节名。
+
+- 参数 `line`：输入行。
+- 返回：节行返回 true。
 ## ASL/Configuration/PolicyEvaluator.h
 
 #### `PolicyEffect`（类型）
@@ -1709,6 +1892,65 @@ void Clear() noexcept
 
 清空全部规则。
 
+## ASL/Configuration/SectionJoin.h
+
+#### `SectionJoin`（类型）
+
+```cpp
+class SectionJoin final {
+```
+
+配置节路径拼接。
+
+#### `SectionJoin::SectionJoin`（方法）
+
+```cpp
+SectionJoin()
+```
+
+静态类，禁止实例化。
+
+#### `SectionJoin::Join`（方法）
+
+```cpp
+static String Join(StringView section, StringView key) noexcept
+```
+
+把节名与键名拼成 section.key 路径。
+
+- 参数 `section`：节名。
+- 参数 `key`：键名。
+- 返回：配置路径。
+#### `SectionJoin::Parent`（方法）
+
+```cpp
+static StringView Parent(StringView path) noexcept
+```
+
+取配置路径父节（最后一个点号之前）。
+
+- 参数 `path`：配置路径。
+- 返回：父节视图。
+#### `SectionJoin::Leaf`（方法）
+
+```cpp
+static StringView Leaf(StringView path) noexcept
+```
+
+取配置路径最后一段。
+
+- 参数 `path`：配置路径。
+- 返回：末段视图。
+#### `SectionJoin::Depth`（方法）
+
+```cpp
+static SizeType Depth(StringView path) noexcept
+```
+
+统计配置路径的点分隔层级（空路径返回 0）。
+
+- 参数 `path`：配置路径。
+- 返回：层级数。
 ## Extension/Configuration/ConfigProfile.h
 
 #### `ConfigLayer`（类型）

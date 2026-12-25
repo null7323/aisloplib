@@ -97,16 +97,16 @@
     <article><h1 id="asl-api-参考--runtime">ASL API 参考 · Runtime</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>53</td></tr>
-<tr><td>类型 / 别名</td><td>126</td></tr>
-<tr><td>方法 / 函数</td><td>773</td></tr>
+<tr><td>头文件</td><td>57</td></tr>
+<tr><td>类型 / 别名</td><td>130</td></tr>
+<tr><td>方法 / 函数</td><td>818</td></tr>
 <tr><td>字段</td><td>18</td></tr>
 <tr><td>枚举值</td><td>52</td></tr>
-<tr><td>符号总数</td><td>969</td></tr>
-<tr><td>已文档化</td><td>969</td></tr>
+<tr><td>符号总数</td><td>1018</td></tr>
+<tr><td>已文档化</td><td>1018</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Runtime/AtomicSnowflakeId.h</code></li><li><code>ASL/Runtime/Backoff.h</code></li><li><code>ASL/Runtime/BackoffDelay.h</code></li><li><code>ASL/Runtime/BitfieldKernels.h</code></li><li><code>ASL/Runtime/BitsetPackKernels.h</code></li><li><code>ASL/Runtime/ByteOrderDetect.h</code></li><li><code>ASL/Runtime/ByteOrderText.h</code></li><li><code>ASL/Runtime/ByteSwapLite.h</code></li><li><code>ASL/Runtime/ClockMathKernels.h</code></li><li><code>ASL/Runtime/ClockTickConvert.h</code></li><li><code>ASL/Runtime/CompilerServices.h</code></li><li><code>ASL/Runtime/Console.h</code></li><li><code>ASL/Runtime/Convert.h</code></li><li><code>ASL/Runtime/CpuTimeFormat.h</code></li><li><code>ASL/Runtime/DurationFormatLite.h</code></li><li><code>ASL/Runtime/DurationParseLite.h</code></li><li><code>ASL/Runtime/Environment.h</code></li><li><code>ASL/Runtime/Exceptions.h</code></li><li><code>ASL/Runtime/FormatMillis.h</code></li><li><code>ASL/Runtime/GarbageCollector.h</code></li><li><code>ASL/Runtime/Guid.h</code></li><li><code>ASL/Runtime/HexTimestamp.h</code></li><li><code>ASL/Runtime/InteropServices.h</code></li><li><code>ASL/Runtime/Lazy.h</code></li><li><code>ASL/Runtime/LeapYearCheck.h</code></li><li><code>ASL/Runtime/Math.h</code></li><li><code>ASL/Runtime/ModuleHost.h</code></li><li><code>ASL/Runtime/Nullable.h</code></li><li><code>ASL/Runtime/Object.h</code></li><li><code>ASL/Runtime/OperatingSystem.h</code></li><li><code>ASL/Runtime/ParsedArgsLite.h</code></li><li><code>ASL/Runtime/Random.h</code></li><li><code>ASL/Runtime/RangeListParse.h</code></li><li><code>ASL/Runtime/RetryPolicyLite.h</code></li><li><code>ASL/Runtime/Runtime.h</code></li><li><code>ASL/Runtime/RuntimeInformation.h</code></li><li><code>ASL/Runtime/SequenceId.h</code></li><li><code>ASL/Runtime/Simd.h</code></li><li><code>ASL/Runtime/SnowflakeId.h</code></li><li><code>ASL/Runtime/SpinBackoffKernels.h</code></li><li><code>ASL/Runtime/StringHashCombine.h</code></li><li><code>ASL/Runtime/TickConverter.h</code></li><li><code>ASL/Runtime/TimeFormatKernels.h</code></li><li><code>ASL/Runtime/TimeSpanText.h</code></li><li><code>ASL/Runtime/TimeZoneInfo.h</code></li><li><code>ASL/Runtime/TimeZoneOffsetParse.h</code></li><li><code>ASL/Runtime/TokenBucket.h</code></li><li><code>ASL/Runtime/VersionCompareLite.h</code></li><li><code>ASL/Runtime/VersionKernels.h</code></li><li><code>ASL/Runtime/VersionRange.h</code></li><li><code>ASL/Runtime/WeakReference.h</code></li><li><code>ASL/Runtime/Loader/AssemblyLoadContext.h</code></li><li><code>ASL/Runtime/Serialization/Serialization.h</code></li></ul>
+<ul><li><code>ASL/Runtime/AtomicSnowflakeId.h</code></li><li><code>ASL/Runtime/Backoff.h</code></li><li><code>ASL/Runtime/BackoffDelay.h</code></li><li><code>ASL/Runtime/BitfieldKernels.h</code></li><li><code>ASL/Runtime/BitsetPackKernels.h</code></li><li><code>ASL/Runtime/ByteOrderDetect.h</code></li><li><code>ASL/Runtime/ByteOrderText.h</code></li><li><code>ASL/Runtime/ByteSwapLite.h</code></li><li><code>ASL/Runtime/ClockMathKernels.h</code></li><li><code>ASL/Runtime/ClockStamp.h</code></li><li><code>ASL/Runtime/ClockTickConvert.h</code></li><li><code>ASL/Runtime/CompilerServices.h</code></li><li><code>ASL/Runtime/Console.h</code></li><li><code>ASL/Runtime/Convert.h</code></li><li><code>ASL/Runtime/CpuTimeFormat.h</code></li><li><code>ASL/Runtime/DurationFormatLite.h</code></li><li><code>ASL/Runtime/DurationParseLite.h</code></li><li><code>ASL/Runtime/DurationSplit.h</code></li><li><code>ASL/Runtime/Environment.h</code></li><li><code>ASL/Runtime/Exceptions.h</code></li><li><code>ASL/Runtime/FormatMillis.h</code></li><li><code>ASL/Runtime/GarbageCollector.h</code></li><li><code>ASL/Runtime/Guid.h</code></li><li><code>ASL/Runtime/HexTimestamp.h</code></li><li><code>ASL/Runtime/InteropServices.h</code></li><li><code>ASL/Runtime/Lazy.h</code></li><li><code>ASL/Runtime/LeapYearCheck.h</code></li><li><code>ASL/Runtime/Math.h</code></li><li><code>ASL/Runtime/MillisFormat.h</code></li><li><code>ASL/Runtime/ModuleHost.h</code></li><li><code>ASL/Runtime/Nullable.h</code></li><li><code>ASL/Runtime/Object.h</code></li><li><code>ASL/Runtime/OperatingSystem.h</code></li><li><code>ASL/Runtime/ParsedArgsLite.h</code></li><li><code>ASL/Runtime/Random.h</code></li><li><code>ASL/Runtime/RangeListParse.h</code></li><li><code>ASL/Runtime/RetryPolicyLite.h</code></li><li><code>ASL/Runtime/Runtime.h</code></li><li><code>ASL/Runtime/RuntimeInformation.h</code></li><li><code>ASL/Runtime/SecondsFormat.h</code></li><li><code>ASL/Runtime/SequenceId.h</code></li><li><code>ASL/Runtime/Simd.h</code></li><li><code>ASL/Runtime/SnowflakeId.h</code></li><li><code>ASL/Runtime/SpinBackoffKernels.h</code></li><li><code>ASL/Runtime/StringHashCombine.h</code></li><li><code>ASL/Runtime/TickConverter.h</code></li><li><code>ASL/Runtime/TimeFormatKernels.h</code></li><li><code>ASL/Runtime/TimeSpanText.h</code></li><li><code>ASL/Runtime/TimeZoneInfo.h</code></li><li><code>ASL/Runtime/TimeZoneOffsetParse.h</code></li><li><code>ASL/Runtime/TokenBucket.h</code></li><li><code>ASL/Runtime/VersionCompareLite.h</code></li><li><code>ASL/Runtime/VersionKernels.h</code></li><li><code>ASL/Runtime/VersionRange.h</code></li><li><code>ASL/Runtime/WeakReference.h</code></li><li><code>ASL/Runtime/Loader/AssemblyLoadContext.h</code></li><li><code>ASL/Runtime/Serialization/Serialization.h</code></li></ul>
 <h2 id="asl-runtime-atomicsnowflakeidh">ASL/Runtime/AtomicSnowflakeId.h</h2>
 <h4 id="atomicsnowflakeid类型"><code>AtomicSnowflakeId</code>（类型）</h4>
 <pre><code class="language-cpp">class AtomicSnowflakeId final {</code></pre>
@@ -211,6 +211,26 @@
 <pre><code class="language-cpp">static UInt64 Merge(UInt64 a, UInt64 b, UInt64 mask) noexcept</code></pre>
 <p>按掩码合并两个值：掩码位取 b，其余取 a。</p>
 <ul><li>参数 <code>a</code>：基础值。</li><li>参数 <code>b</code>：覆盖值。</li><li>参数 <code>mask</code>：选择掩码。</li><li>返回：合并结果。</li></ul>
+<h4 id="bitfieldkernelsprefixsum方法"><code>BitfieldKernels::PrefixSum</code>（方法）</h4>
+<pre><code class="language-cpp">static void PrefixSum(const Int32* data, SizeType length, Int32* output) noexcept</code></pre>
+<p>前缀和扫描：output[i] 为 data[0..i] 之和。</p>
+<ul><li>参数 <code>data</code>：输入数组。</li><li>参数 <code>length</code>：元素个数。</li><li>参数 <code>output</code>：输出数组。</li><li>返回：无返回值；length 为 0 时不动作。</li></ul>
+<h4 id="bitfieldkernelsdiffarray方法"><code>BitfieldKernels::DiffArray</code>（方法）</h4>
+<pre><code class="language-cpp">static void DiffArray(const Int32* data, SizeType length, Int32* output) noexcept</code></pre>
+<p>一阶差分：output[0] = data[0]，其余为 data[i] - data[i-1]。</p>
+<ul><li>参数 <code>data</code>：输入数组。</li><li>参数 <code>length</code>：元素个数。</li><li>参数 <code>output</code>：输出数组。</li><li>返回：无返回值。</li></ul>
+<h4 id="bitfieldkernelsrunningmax方法"><code>BitfieldKernels::RunningMax</code>（方法）</h4>
+<pre><code class="language-cpp">static void RunningMax(const Int32* data, SizeType length, Int32* output) noexcept</code></pre>
+<p>前缀最大值扫描。</p>
+<ul><li>参数 <code>data</code>：输入数组。</li><li>参数 <code>length</code>：元素个数。</li><li>参数 <code>output</code>：输出数组。</li><li>返回：无返回值。</li></ul>
+<h4 id="bitfieldkernelsrunningmin方法"><code>BitfieldKernels::RunningMin</code>（方法）</h4>
+<pre><code class="language-cpp">static void RunningMin(const Int32* data, SizeType length, Int32* output) noexcept</code></pre>
+<p>前缀最小值扫描。</p>
+<ul><li>参数 <code>data</code>：输入数组。</li><li>参数 <code>length</code>：元素个数。</li><li>参数 <code>output</code>：输出数组。</li><li>返回：无返回值。</li></ul>
+<h4 id="bitfieldkernelsrangesumprefix方法"><code>BitfieldKernels::RangeSumPrefix</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 RangeSumPrefix(const Int32* prefix, SizeType length, SizeType from, SizeType to) noexcept</code></pre>
+<p>由前缀和数组求闭区间 [from, to] 的元素和。</p>
+<ul><li>参数 <code>prefix</code>：前缀和数组。</li><li>参数 <code>length</code>：数组长度。</li><li>参数 <code>from</code>：起始下标。</li><li>参数 <code>to</code>：结束下标（含）。</li><li>返回：区间和；参数越界返回 0。</li></ul>
 <h2 id="asl-runtime-bitsetpackkernelsh">ASL/Runtime/BitsetPackKernels.h</h2>
 <h4 id="bitsetpackkernels类型"><code>BitsetPackKernels</code>（类型）</h4>
 <pre><code class="language-cpp">class BitsetPackKernels final {</code></pre>
@@ -230,6 +250,26 @@
 <pre><code class="language-cpp">static SizeType CountTrue(const UInt8* packed, SizeType count) noexcept</code></pre>
 <p>统计打包位图中真值数量。</p>
 <ul><li>参数 <code>packed</code>：输入字节数组。</li><li>参数 <code>count</code>：有效位数。</li><li>返回：真值数量。</li></ul>
+<h4 id="bitsetpackkernelsfixedfromdouble方法"><code>BitsetPackKernels::FixedFromDouble</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 FixedFromDouble(double value) noexcept</code></pre>
+<p>把浮点数转为 Q16.16 定点数（截断，损失小数精度）。</p>
+<ul><li>参数 <code>value</code>：浮点值。</li><li>返回：定点表示。</li></ul>
+<h4 id="bitsetpackkernelsfixedtodouble方法"><code>BitsetPackKernels::FixedToDouble</code>（方法）</h4>
+<pre><code class="language-cpp">static double FixedToDouble(Int32 value) noexcept</code></pre>
+<p>把 Q16.16 定点数转为浮点数。</p>
+<ul><li>参数 <code>value</code>：定点表示。</li><li>返回：浮点值。</li></ul>
+<h4 id="bitsetpackkernelsfixedmul方法"><code>BitsetPackKernels::FixedMul</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 FixedMul(Int32 left, Int32 right) noexcept</code></pre>
+<p>Q16.16 定点乘法（64 位中间量，末端四舍五入）。</p>
+<ul><li>参数 <code>left</code>：左侧定点数。</li><li>参数 <code>right</code>：右侧定点数。</li><li>返回：乘积定点数。</li></ul>
+<h4 id="bitsetpackkernelsfixeddiv方法"><code>BitsetPackKernels::FixedDiv</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 FixedDiv(Int32 left, Int32 right) noexcept</code></pre>
+<p>Q16.16 定点除法；除数为 0 返回 0。</p>
+<ul><li>参数 <code>left</code>：被除数。</li><li>参数 <code>right</code>：除数。</li><li>返回：商的定点数。</li></ul>
+<h4 id="bitsetpackkernelsfixedsqrt方法"><code>BitsetPackKernels::FixedSqrt</code>（方法）</h4>
+<pre><code class="language-cpp">static Int32 FixedSqrt(Int32 value) noexcept</code></pre>
+<p>Q16.16 定点平方根近似（整数牛顿迭代，损失低位精度）。</p>
+<ul><li>参数 <code>value</code>：非负定点数。</li><li>返回：平方根定点数；负数返回 0。</li></ul>
 <h2 id="asl-runtime-byteorderdetecth">ASL/Runtime/ByteOrderDetect.h</h2>
 <h4 id="byteorderdetect类型"><code>ByteOrderDetect</code>（类型）</h4>
 <pre><code class="language-cpp">class ByteOrderDetect final {</code></pre>
@@ -274,6 +314,26 @@
 <pre><code class="language-cpp">static int Classify(const Byte* bytes, SizeType count) noexcept</code></pre>
 <p>从字节序列推测字节序（以 0x0102 为例）。</p>
 <ul><li>参数 <code>bytes</code>：至少 2 字节。</li><li>参数 <code>count</code>：字节数。</li><li>返回：0 未知，1 小端，2 大端。</li></ul>
+<h4 id="byteorderdetectasciiwhitespacecount方法"><code>ByteOrderDetect::AsciiWhitespaceCount</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType AsciiWhitespaceCount(const char* data, SizeType length) noexcept</code></pre>
+<p>统计 ASCII 空白字符个数（空格与 0x09 到 0x0D）。</p>
+<ul><li>参数 <code>data</code>：输入文本。</li><li>参数 <code>length</code>：字符数。</li><li>返回：空白个数。</li></ul>
+<h4 id="byteorderdetectasciidigitcount方法"><code>ByteOrderDetect::AsciiDigitCount</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType AsciiDigitCount(const char* data, SizeType length) noexcept</code></pre>
+<p>统计 ASCII 十进制数字个数。</p>
+<ul><li>参数 <code>data</code>：输入文本。</li><li>参数 <code>length</code>：字符数。</li><li>返回：数字个数。</li></ul>
+<h4 id="byteorderdetectasciilowercount方法"><code>ByteOrderDetect::AsciiLowerCount</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType AsciiLowerCount(const char* data, SizeType length) noexcept</code></pre>
+<p>统计 ASCII 小写字母个数。</p>
+<ul><li>参数 <code>data</code>：输入文本。</li><li>参数 <code>length</code>：字符数。</li><li>返回：小写字母个数。</li></ul>
+<h4 id="byteorderdetectisallascii方法"><code>ByteOrderDetect::IsAllAscii</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsAllAscii(const char* data, SizeType length) noexcept</code></pre>
+<p>判定字节序列是否全部为 ASCII（非 0x80 以上字节）。</p>
+<ul><li>参数 <code>data</code>：输入文本。</li><li>参数 <code>length</code>：字符数。</li><li>返回：全部为 ASCII 返回 true。</li></ul>
+<h4 id="byteorderdetectasciiwordcount方法"><code>ByteOrderDetect::AsciiWordCount</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType AsciiWordCount(const char* data, SizeType length) noexcept</code></pre>
+<p>按 ASCII 字母数字分段统计词数（连续非字母数字视为分隔）。</p>
+<ul><li>参数 <code>data</code>：输入文本。</li><li>参数 <code>length</code>：字符数。</li><li>返回：词数。</li></ul>
 <h2 id="asl-runtime-byteordertexth">ASL/Runtime/ByteOrderText.h</h2>
 <h4 id="byteordertext类型"><code>ByteOrderText</code>（类型）</h4>
 <pre><code class="language-cpp">class ByteOrderText final {</code></pre>
@@ -308,6 +368,26 @@
 <pre><code class="language-cpp">static UInt64 Swap64(UInt64 value) noexcept</code></pre>
 <p>翻转 64 位整数字节序。</p>
 <ul><li>参数 <code>value</code>：输入值。</li><li>返回：字节交换后的值。</li></ul>
+<h4 id="byteswaplitevarintsize方法"><code>ByteSwapLite::VarintSize</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType VarintSize(UInt64 value) noexcept</code></pre>
+<p>LEB128 变长编码所需字节数。</p>
+<ul><li>参数 <code>value</code>：待编码无符号整数。</li><li>返回：字节数（1 到 10）。</li></ul>
+<h4 id="byteswaplitevarintencode方法"><code>ByteSwapLite::VarintEncode</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType VarintEncode(UInt64 value, UInt8* output, SizeType capacity) noexcept</code></pre>
+<p>把无符号整数写入 LEB128 变长字节流。</p>
+<ul><li>参数 <code>value</code>：待编码整数。</li><li>参数 <code>output</code>：输出缓冲。</li><li>参数 <code>capacity</code>：缓冲容量。</li><li>返回：写入字节数；容量不足返回 0。</li></ul>
+<h4 id="byteswaplitevarintdecode方法"><code>ByteSwapLite::VarintDecode</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType VarintDecode(const UInt8* data, SizeType length, UInt64&amp; value) noexcept</code></pre>
+<p>解码 LEB128 变长无符号整数。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>length</code>：字节数。</li><li>参数 <code>value</code>：输出数值。</li><li>返回：消费字节数；数据不完整返回 0。</li></ul>
+<h4 id="byteswaplitesignedvarintencode方法"><code>ByteSwapLite::SignedVarintEncode</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType SignedVarintEncode(Int64 value, UInt8* output, SizeType capacity) noexcept</code></pre>
+<p>ZigZag + LEB128 编码有符号整数。</p>
+<ul><li>参数 <code>value</code>：待编码整数。</li><li>参数 <code>output</code>：输出缓冲。</li><li>参数 <code>capacity</code>：缓冲容量。</li><li>返回：写入字节数；容量不足返回 0。</li></ul>
+<h4 id="byteswaplitesignedvarintdecode方法"><code>ByteSwapLite::SignedVarintDecode</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType SignedVarintDecode(const UInt8* data, SizeType length, Int64&amp; value) noexcept</code></pre>
+<p>解码 ZigZag + LEB128 有符号整数。</p>
+<ul><li>参数 <code>data</code>：输入字节。</li><li>参数 <code>length</code>：字节数。</li><li>参数 <code>value</code>：输出数值。</li><li>返回：消费字节数；数据不完整返回 0。</li></ul>
 <h2 id="asl-runtime-clockmathkernelsh">ASL/Runtime/ClockMathKernels.h</h2>
 <h4 id="clockmathkernels类型"><code>ClockMathKernels</code>（类型）</h4>
 <pre><code class="language-cpp">class ClockMathKernels final {</code></pre>
@@ -331,6 +411,49 @@
 <pre><code class="language-cpp">static bool IsWithinDeadline(UInt64 now, UInt64 deadline) noexcept</code></pre>
 <p>判断当前时间是否早于或等于截止时间。</p>
 <ul><li>参数 <code>now</code>：当前时间戳。</li><li>参数 <code>deadline</code>：截止时间戳。</li><li>返回：未超时返回 true。</li></ul>
+<h4 id="clockmathkernelsxorshift64方法"><code>ClockMathKernels::Xorshift64</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 Xorshift64(UInt64&amp; state) noexcept</code></pre>
+<p>xorshift64* 伪随机步进（统计近似，非密码学安全）。</p>
+<ul><li>参数 <code>state</code>：原地更新的状态。</li><li>返回：64 位伪随机数。</li></ul>
+<h4 id="clockmathkernelspcg32方法"><code>ClockMathKernels::Pcg32</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Pcg32(UInt64&amp; state) noexcept</code></pre>
+<p>PCG 风格 32 位伪随机步进（线性同余 + 位移输出）。</p>
+<ul><li>参数 <code>state</code>：原地更新的状态。</li><li>返回：32 位伪随机数。</li></ul>
+<h4 id="clockmathkernelslcg32方法"><code>ClockMathKernels::Lcg32</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Lcg32(UInt32&amp; state) noexcept</code></pre>
+<p>快速 32 位线性同余伪随机步进（低位均匀性较弱）。</p>
+<ul><li>参数 <code>state</code>：原地更新的状态。</li><li>返回：32 位伪随机数。</li></ul>
+<h4 id="clockmathkernelsapproxuniform01方法"><code>ClockMathKernels::ApproxUniform01</code>（方法）</h4>
+<pre><code class="language-cpp">static double ApproxUniform01(UInt64&amp; state) noexcept</code></pre>
+<p>把 xorshift64* 输出映射到 [0, 1) 区间（精度损失约 2 的 -53 次方）。</p>
+<ul><li>参数 <code>state</code>：原地更新的状态。</li><li>返回：近似均匀随机浮点数。</li></ul>
+<h4 id="clockmathkernelsapproxrandbelow方法"><code>ClockMathKernels::ApproxRandBelow</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 ApproxRandBelow(UInt64&amp; state, UInt32 bound) noexcept</code></pre>
+<p>取模缩放到 [0, bound)（存在取模偏置，适合非严格均匀场景）。</p>
+<ul><li>参数 <code>state</code>：原地更新的状态。</li><li>参数 <code>bound</code>：上界，须大于 0。</li><li>返回：近似均匀的下标。</li></ul>
+<h2 id="asl-runtime-clockstamph">ASL/Runtime/ClockStamp.h</h2>
+<h4 id="clockstamp类型"><code>ClockStamp</code>（类型）</h4>
+<pre><code class="language-cpp">class ClockStamp final {</code></pre>
+<p>时钟时间戳格式。</p>
+<h4 id="clockstampclockstamp方法"><code>ClockStamp::ClockStamp</code>（方法）</h4>
+<pre><code class="language-cpp">ClockStamp()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="clockstampformat方法"><code>ClockStamp::Format</code>（方法）</h4>
+<pre><code class="language-cpp">static String Format(UInt64 value) noexcept</code></pre>
+<p>把数值格式化为以 ts 结尾的时长文本。</p>
+<ul><li>参数 <code>value</code>：数值。</li><li>返回：时长文本。</li></ul>
+<h4 id="clockstampparse方法"><code>ClockStamp::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 Parse(StringView text) noexcept</code></pre>
+<p>解析以 ts 结尾的时长文本；非法返回 0。</p>
+<ul><li>参数 <code>text</code>：输入文本。</li><li>返回：解析数值。</li></ul>
+<h4 id="clockstamptomillis方法"><code>ClockStamp::ToMillis</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 ToMillis(UInt64 value) noexcept</code></pre>
+<p>把本单位的数值换算为毫秒。</p>
+<ul><li>参数 <code>value</code>：本单位的数值。</li><li>返回：毫秒数。</li></ul>
+<h4 id="clockstamptryunit方法"><code>ClockStamp::TryUnit</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryUnit(StringView text) noexcept</code></pre>
+<p>判定文本是否以本单位后缀结尾。</p>
+<ul><li>参数 <code>text</code>：输入文本。</li><li>返回：后缀匹配返回 true。</li></ul>
 <h2 id="asl-runtime-clocktickconverth">ASL/Runtime/ClockTickConvert.h</h2>
 <h4 id="clocktickconvert类型"><code>ClockTickConvert</code>（类型）</h4>
 <pre><code class="language-cpp">class ClockTickConvert final {</code></pre>
@@ -993,6 +1116,29 @@
 <pre><code class="language-cpp">static bool Parse(StringView text, UInt64&amp; millis)</code></pre>
 <p>解析由数字与 h/m/s/ms 单位组成的紧凑时长文本。</p>
 <ul><li>参数 <code>text</code>：时长文本，例如 1h2m3s 或 1500ms。</li><li>参数 <code>millis</code>：输出毫秒数。</li><li>返回：格式合法且无溢出返回 true。</li></ul>
+<h2 id="asl-runtime-durationsplith">ASL/Runtime/DurationSplit.h</h2>
+<h4 id="durationsplit类型"><code>DurationSplit</code>（类型）</h4>
+<pre><code class="language-cpp">class DurationSplit final {</code></pre>
+<p>时长分段。</p>
+<h4 id="durationsplitdurationsplit方法"><code>DurationSplit::DurationSplit</code>（方法）</h4>
+<pre><code class="language-cpp">DurationSplit()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="durationsplitsplit方法"><code>DurationSplit::Split</code>（方法）</h4>
+<pre><code class="language-cpp">static void Split(UInt64 millis, UInt32&amp; hours, UInt32&amp; minutes, UInt32&amp; seconds, UInt32&amp; ms) noexcept</code></pre>
+<p>把毫秒时长拆分为时分秒毫秒。</p>
+<ul><li>参数 <code>millis</code>：输入毫秒。</li><li>参数 <code>hours</code>：输出小时。</li><li>参数 <code>minutes</code>：输出分钟。</li><li>参数 <code>seconds</code>：输出秒。</li><li>参数 <code>ms</code>：输出毫秒。</li><li>返回：无返回值。</li></ul>
+<h4 id="durationsplitfromparts方法"><code>DurationSplit::FromParts</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 FromParts(UInt32 hours, UInt32 minutes, UInt32 seconds, UInt32 ms) noexcept</code></pre>
+<p>由时分秒毫秒组合出总毫秒数。</p>
+<ul><li>参数 <code>hours</code>：小时。</li><li>参数 <code>minutes</code>：分钟。</li><li>参数 <code>seconds</code>：秒。</li><li>参数 <code>ms</code>：毫秒。</li><li>返回：总毫秒数。</li></ul>
+<h4 id="durationsplittotalseconds方法"><code>DurationSplit::TotalSeconds</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 TotalSeconds(UInt64 millis) noexcept</code></pre>
+<p>总秒数（向下取整）。</p>
+<ul><li>参数 <code>millis</code>：输入毫秒。</li><li>返回：总秒数。</li></ul>
+<h4 id="durationsplitiszero方法"><code>DurationSplit::IsZero</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsZero(UInt64 millis) noexcept</code></pre>
+<p>判定时长是否为零。</p>
+<ul><li>参数 <code>millis</code>：输入毫秒。</li><li>返回：为零返回 true。</li></ul>
 <h2 id="asl-runtime-environmenth">ASL/Runtime/Environment.h</h2>
 <h4 id="fromwide方法"><code>FromWide</code>（方法）</h4>
 <pre><code class="language-cpp">inline String FromWide(const wchar_t* text, int length = -1)</code></pre>
@@ -2014,6 +2160,29 @@
 <pre><code class="language-cpp">static UInt32 DaysInMonth(UInt32 year, UInt32 month)</code></pre>
 <p>返回给定年月的天数。</p>
 <ul><li>参数 <code>year</code>：年份。</li><li>参数 <code>month</code>：月份（1-12）。</li><li>返回：天数；月份非法返回 0。</li></ul>
+<h2 id="asl-runtime-millisformath">ASL/Runtime/MillisFormat.h</h2>
+<h4 id="millisformat类型"><code>MillisFormat</code>（类型）</h4>
+<pre><code class="language-cpp">class MillisFormat final {</code></pre>
+<p>毫秒时长格式。</p>
+<h4 id="millisformatmillisformat方法"><code>MillisFormat::MillisFormat</code>（方法）</h4>
+<pre><code class="language-cpp">MillisFormat()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="millisformatformat方法"><code>MillisFormat::Format</code>（方法）</h4>
+<pre><code class="language-cpp">static String Format(UInt64 value) noexcept</code></pre>
+<p>把数值格式化为以 ms 结尾的时长文本。</p>
+<ul><li>参数 <code>value</code>：数值。</li><li>返回：时长文本。</li></ul>
+<h4 id="millisformatparse方法"><code>MillisFormat::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 Parse(StringView text) noexcept</code></pre>
+<p>解析以 ms 结尾的时长文本；非法返回 0。</p>
+<ul><li>参数 <code>text</code>：输入文本。</li><li>返回：解析数值。</li></ul>
+<h4 id="millisformattomillis方法"><code>MillisFormat::ToMillis</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 ToMillis(UInt64 value) noexcept</code></pre>
+<p>把本单位的数值换算为毫秒。</p>
+<ul><li>参数 <code>value</code>：本单位的数值。</li><li>返回：毫秒数。</li></ul>
+<h4 id="millisformattryunit方法"><code>MillisFormat::TryUnit</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryUnit(StringView text) noexcept</code></pre>
+<p>判定文本是否以本单位后缀结尾。</p>
+<ul><li>参数 <code>text</code>：输入文本。</li><li>返回：后缀匹配返回 true。</li></ul>
 <h2 id="asl-runtime-modulehosth">ASL/Runtime/ModuleHost.h</h2>
 <h4 id="modulehost类型"><code>ModuleHost</code>（类型）</h4>
 <pre><code class="language-cpp">class ModuleHost final {</code></pre>
@@ -2640,6 +2809,29 @@
 <h4 id="runtimeruntimeinformation别名"><code>Runtime::RuntimeInformation</code>（别名）</h4>
 <pre><code class="language-cpp">using Runtime::RuntimeInformation</code></pre>
 <p>别名 <code>Runtime::RuntimeInformation</code>：等价于声明中的目标类型。</p>
+<h2 id="asl-runtime-secondsformath">ASL/Runtime/SecondsFormat.h</h2>
+<h4 id="secondsformat类型"><code>SecondsFormat</code>（类型）</h4>
+<pre><code class="language-cpp">class SecondsFormat final {</code></pre>
+<p>秒时长格式。</p>
+<h4 id="secondsformatsecondsformat方法"><code>SecondsFormat::SecondsFormat</code>（方法）</h4>
+<pre><code class="language-cpp">SecondsFormat()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="secondsformatformat方法"><code>SecondsFormat::Format</code>（方法）</h4>
+<pre><code class="language-cpp">static String Format(UInt64 value) noexcept</code></pre>
+<p>把数值格式化为以 s 结尾的时长文本。</p>
+<ul><li>参数 <code>value</code>：数值。</li><li>返回：时长文本。</li></ul>
+<h4 id="secondsformatparse方法"><code>SecondsFormat::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 Parse(StringView text) noexcept</code></pre>
+<p>解析以 s 结尾的时长文本；非法返回 0。</p>
+<ul><li>参数 <code>text</code>：输入文本。</li><li>返回：解析数值。</li></ul>
+<h4 id="secondsformattomillis方法"><code>SecondsFormat::ToMillis</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 ToMillis(UInt64 value) noexcept</code></pre>
+<p>把本单位的数值换算为毫秒。</p>
+<ul><li>参数 <code>value</code>：本单位的数值。</li><li>返回：毫秒数。</li></ul>
+<h4 id="secondsformattryunit方法"><code>SecondsFormat::TryUnit</code>（方法）</h4>
+<pre><code class="language-cpp">static bool TryUnit(StringView text) noexcept</code></pre>
+<p>判定文本是否以本单位后缀结尾。</p>
+<ul><li>参数 <code>text</code>：输入文本。</li><li>返回：后缀匹配返回 true。</li></ul>
 <h2 id="asl-runtime-sequenceidh">ASL/Runtime/SequenceId.h</h2>
 <h4 id="sequenceid类型"><code>SequenceId</code>（类型）</h4>
 <pre><code class="language-cpp">class SequenceId final {</code></pre>

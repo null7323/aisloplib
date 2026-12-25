@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 53 |
-| 类型 / 别名 | 126 |
-| 方法 / 函数 | 773 |
+| 头文件 | 57 |
+| 类型 / 别名 | 130 |
+| 方法 / 函数 | 818 |
 | 字段 | 18 |
 | 枚举值 | 52 |
-| 符号总数 | 969 |
-| 已文档化 | 969 |
+| 符号总数 | 1018 |
+| 已文档化 | 1018 |
 
 ## 头文件
 
@@ -23,6 +23,7 @@
 - `ASL/Runtime/ByteOrderText.h`
 - `ASL/Runtime/ByteSwapLite.h`
 - `ASL/Runtime/ClockMathKernels.h`
+- `ASL/Runtime/ClockStamp.h`
 - `ASL/Runtime/ClockTickConvert.h`
 - `ASL/Runtime/CompilerServices.h`
 - `ASL/Runtime/Console.h`
@@ -30,6 +31,7 @@
 - `ASL/Runtime/CpuTimeFormat.h`
 - `ASL/Runtime/DurationFormatLite.h`
 - `ASL/Runtime/DurationParseLite.h`
+- `ASL/Runtime/DurationSplit.h`
 - `ASL/Runtime/Environment.h`
 - `ASL/Runtime/Exceptions.h`
 - `ASL/Runtime/FormatMillis.h`
@@ -40,6 +42,7 @@
 - `ASL/Runtime/Lazy.h`
 - `ASL/Runtime/LeapYearCheck.h`
 - `ASL/Runtime/Math.h`
+- `ASL/Runtime/MillisFormat.h`
 - `ASL/Runtime/ModuleHost.h`
 - `ASL/Runtime/Nullable.h`
 - `ASL/Runtime/Object.h`
@@ -50,6 +53,7 @@
 - `ASL/Runtime/RetryPolicyLite.h`
 - `ASL/Runtime/Runtime.h`
 - `ASL/Runtime/RuntimeInformation.h`
+- `ASL/Runtime/SecondsFormat.h`
 - `ASL/Runtime/SequenceId.h`
 - `ASL/Runtime/Simd.h`
 - `ASL/Runtime/SnowflakeId.h`
@@ -343,6 +347,67 @@ static UInt64 Merge(UInt64 a, UInt64 b, UInt64 mask) noexcept
 - 参数 `b`：覆盖值。
 - 参数 `mask`：选择掩码。
 - 返回：合并结果。
+#### `BitfieldKernels::PrefixSum`（方法）
+
+```cpp
+static void PrefixSum(const Int32* data, SizeType length, Int32* output) noexcept
+```
+
+前缀和扫描：output[i] 为 data[0..i] 之和。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `output`：输出数组。
+- 返回：无返回值；length 为 0 时不动作。
+#### `BitfieldKernels::DiffArray`（方法）
+
+```cpp
+static void DiffArray(const Int32* data, SizeType length, Int32* output) noexcept
+```
+
+一阶差分：output[0] = data[0]，其余为 data[i] - data[i-1]。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `output`：输出数组。
+- 返回：无返回值。
+#### `BitfieldKernels::RunningMax`（方法）
+
+```cpp
+static void RunningMax(const Int32* data, SizeType length, Int32* output) noexcept
+```
+
+前缀最大值扫描。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `output`：输出数组。
+- 返回：无返回值。
+#### `BitfieldKernels::RunningMin`（方法）
+
+```cpp
+static void RunningMin(const Int32* data, SizeType length, Int32* output) noexcept
+```
+
+前缀最小值扫描。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `output`：输出数组。
+- 返回：无返回值。
+#### `BitfieldKernels::RangeSumPrefix`（方法）
+
+```cpp
+static Int32 RangeSumPrefix(const Int32* prefix, SizeType length, SizeType from, SizeType to) noexcept
+```
+
+由前缀和数组求闭区间 [from, to] 的元素和。
+
+- 参数 `prefix`：前缀和数组。
+- 参数 `length`：数组长度。
+- 参数 `from`：起始下标。
+- 参数 `to`：结束下标（含）。
+- 返回：区间和；参数越界返回 0。
 ## ASL/Runtime/BitsetPackKernels.h
 
 #### `BitsetPackKernels`（类型）
@@ -396,6 +461,58 @@ static SizeType CountTrue(const UInt8* packed, SizeType count) noexcept
 - 参数 `packed`：输入字节数组。
 - 参数 `count`：有效位数。
 - 返回：真值数量。
+#### `BitsetPackKernels::FixedFromDouble`（方法）
+
+```cpp
+static Int32 FixedFromDouble(double value) noexcept
+```
+
+把浮点数转为 Q16.16 定点数（截断，损失小数精度）。
+
+- 参数 `value`：浮点值。
+- 返回：定点表示。
+#### `BitsetPackKernels::FixedToDouble`（方法）
+
+```cpp
+static double FixedToDouble(Int32 value) noexcept
+```
+
+把 Q16.16 定点数转为浮点数。
+
+- 参数 `value`：定点表示。
+- 返回：浮点值。
+#### `BitsetPackKernels::FixedMul`（方法）
+
+```cpp
+static Int32 FixedMul(Int32 left, Int32 right) noexcept
+```
+
+Q16.16 定点乘法（64 位中间量，末端四舍五入）。
+
+- 参数 `left`：左侧定点数。
+- 参数 `right`：右侧定点数。
+- 返回：乘积定点数。
+#### `BitsetPackKernels::FixedDiv`（方法）
+
+```cpp
+static Int32 FixedDiv(Int32 left, Int32 right) noexcept
+```
+
+Q16.16 定点除法；除数为 0 返回 0。
+
+- 参数 `left`：被除数。
+- 参数 `right`：除数。
+- 返回：商的定点数。
+#### `BitsetPackKernels::FixedSqrt`（方法）
+
+```cpp
+static Int32 FixedSqrt(Int32 value) noexcept
+```
+
+Q16.16 定点平方根近似（整数牛顿迭代，损失低位精度）。
+
+- 参数 `value`：非负定点数。
+- 返回：平方根定点数；负数返回 0。
 ## ASL/Runtime/ByteOrderDetect.h
 
 #### `ByteOrderDetect`（类型）
@@ -505,6 +622,61 @@ static int Classify(const Byte* bytes, SizeType count) noexcept
 - 参数 `bytes`：至少 2 字节。
 - 参数 `count`：字节数。
 - 返回：0 未知，1 小端，2 大端。
+#### `ByteOrderDetect::AsciiWhitespaceCount`（方法）
+
+```cpp
+static SizeType AsciiWhitespaceCount(const char* data, SizeType length) noexcept
+```
+
+统计 ASCII 空白字符个数（空格与 0x09 到 0x0D）。
+
+- 参数 `data`：输入文本。
+- 参数 `length`：字符数。
+- 返回：空白个数。
+#### `ByteOrderDetect::AsciiDigitCount`（方法）
+
+```cpp
+static SizeType AsciiDigitCount(const char* data, SizeType length) noexcept
+```
+
+统计 ASCII 十进制数字个数。
+
+- 参数 `data`：输入文本。
+- 参数 `length`：字符数。
+- 返回：数字个数。
+#### `ByteOrderDetect::AsciiLowerCount`（方法）
+
+```cpp
+static SizeType AsciiLowerCount(const char* data, SizeType length) noexcept
+```
+
+统计 ASCII 小写字母个数。
+
+- 参数 `data`：输入文本。
+- 参数 `length`：字符数。
+- 返回：小写字母个数。
+#### `ByteOrderDetect::IsAllAscii`（方法）
+
+```cpp
+static bool IsAllAscii(const char* data, SizeType length) noexcept
+```
+
+判定字节序列是否全部为 ASCII（非 0x80 以上字节）。
+
+- 参数 `data`：输入文本。
+- 参数 `length`：字符数。
+- 返回：全部为 ASCII 返回 true。
+#### `ByteOrderDetect::AsciiWordCount`（方法）
+
+```cpp
+static SizeType AsciiWordCount(const char* data, SizeType length) noexcept
+```
+
+按 ASCII 字母数字分段统计词数（连续非字母数字视为分隔）。
+
+- 参数 `data`：输入文本。
+- 参数 `length`：字符数。
+- 返回：词数。
 ## ASL/Runtime/ByteOrderText.h
 
 #### `ByteOrderText`（类型）
@@ -592,6 +764,64 @@ static UInt64 Swap64(UInt64 value) noexcept
 
 - 参数 `value`：输入值。
 - 返回：字节交换后的值。
+#### `ByteSwapLite::VarintSize`（方法）
+
+```cpp
+static SizeType VarintSize(UInt64 value) noexcept
+```
+
+LEB128 变长编码所需字节数。
+
+- 参数 `value`：待编码无符号整数。
+- 返回：字节数（1 到 10）。
+#### `ByteSwapLite::VarintEncode`（方法）
+
+```cpp
+static SizeType VarintEncode(UInt64 value, UInt8* output, SizeType capacity) noexcept
+```
+
+把无符号整数写入 LEB128 变长字节流。
+
+- 参数 `value`：待编码整数。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：缓冲容量。
+- 返回：写入字节数；容量不足返回 0。
+#### `ByteSwapLite::VarintDecode`（方法）
+
+```cpp
+static SizeType VarintDecode(const UInt8* data, SizeType length, UInt64& value) noexcept
+```
+
+解码 LEB128 变长无符号整数。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `value`：输出数值。
+- 返回：消费字节数；数据不完整返回 0。
+#### `ByteSwapLite::SignedVarintEncode`（方法）
+
+```cpp
+static SizeType SignedVarintEncode(Int64 value, UInt8* output, SizeType capacity) noexcept
+```
+
+ZigZag + LEB128 编码有符号整数。
+
+- 参数 `value`：待编码整数。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：缓冲容量。
+- 返回：写入字节数；容量不足返回 0。
+#### `ByteSwapLite::SignedVarintDecode`（方法）
+
+```cpp
+static SizeType SignedVarintDecode(const UInt8* data, SizeType length, Int64& value) noexcept
+```
+
+解码 ZigZag + LEB128 有符号整数。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `value`：输出数值。
+- 返回：消费字节数；数据不完整返回 0。
 ## ASL/Runtime/ClockMathKernels.h
 
 #### `ClockMathKernels`（类型）
@@ -654,6 +884,115 @@ static bool IsWithinDeadline(UInt64 now, UInt64 deadline) noexcept
 - 参数 `now`：当前时间戳。
 - 参数 `deadline`：截止时间戳。
 - 返回：未超时返回 true。
+#### `ClockMathKernels::Xorshift64`（方法）
+
+```cpp
+static UInt64 Xorshift64(UInt64& state) noexcept
+```
+
+xorshift64* 伪随机步进（统计近似，非密码学安全）。
+
+- 参数 `state`：原地更新的状态。
+- 返回：64 位伪随机数。
+#### `ClockMathKernels::Pcg32`（方法）
+
+```cpp
+static UInt32 Pcg32(UInt64& state) noexcept
+```
+
+PCG 风格 32 位伪随机步进（线性同余 + 位移输出）。
+
+- 参数 `state`：原地更新的状态。
+- 返回：32 位伪随机数。
+#### `ClockMathKernels::Lcg32`（方法）
+
+```cpp
+static UInt32 Lcg32(UInt32& state) noexcept
+```
+
+快速 32 位线性同余伪随机步进（低位均匀性较弱）。
+
+- 参数 `state`：原地更新的状态。
+- 返回：32 位伪随机数。
+#### `ClockMathKernels::ApproxUniform01`（方法）
+
+```cpp
+static double ApproxUniform01(UInt64& state) noexcept
+```
+
+把 xorshift64* 输出映射到 [0, 1) 区间（精度损失约 2 的 -53 次方）。
+
+- 参数 `state`：原地更新的状态。
+- 返回：近似均匀随机浮点数。
+#### `ClockMathKernels::ApproxRandBelow`（方法）
+
+```cpp
+static UInt32 ApproxRandBelow(UInt64& state, UInt32 bound) noexcept
+```
+
+取模缩放到 [0, bound)（存在取模偏置，适合非严格均匀场景）。
+
+- 参数 `state`：原地更新的状态。
+- 参数 `bound`：上界，须大于 0。
+- 返回：近似均匀的下标。
+## ASL/Runtime/ClockStamp.h
+
+#### `ClockStamp`（类型）
+
+```cpp
+class ClockStamp final {
+```
+
+时钟时间戳格式。
+
+#### `ClockStamp::ClockStamp`（方法）
+
+```cpp
+ClockStamp()
+```
+
+静态类，禁止实例化。
+
+#### `ClockStamp::Format`（方法）
+
+```cpp
+static String Format(UInt64 value) noexcept
+```
+
+把数值格式化为以 ts 结尾的时长文本。
+
+- 参数 `value`：数值。
+- 返回：时长文本。
+#### `ClockStamp::Parse`（方法）
+
+```cpp
+static UInt64 Parse(StringView text) noexcept
+```
+
+解析以 ts 结尾的时长文本；非法返回 0。
+
+- 参数 `text`：输入文本。
+- 返回：解析数值。
+#### `ClockStamp::ToMillis`（方法）
+
+```cpp
+static UInt64 ToMillis(UInt64 value) noexcept
+```
+
+把本单位的数值换算为毫秒。
+
+- 参数 `value`：本单位的数值。
+- 返回：毫秒数。
+#### `ClockStamp::TryUnit`（方法）
+
+```cpp
+static bool TryUnit(StringView text) noexcept
+```
+
+判定文本是否以本单位后缀结尾。
+
+- 参数 `text`：输入文本。
+- 返回：后缀匹配返回 true。
 ## ASL/Runtime/ClockTickConvert.h
 
 #### `ClockTickConvert`（类型）
@@ -2404,6 +2743,71 @@ static bool Parse(StringView text, UInt64& millis)
 - 参数 `text`：时长文本，例如 1h2m3s 或 1500ms。
 - 参数 `millis`：输出毫秒数。
 - 返回：格式合法且无溢出返回 true。
+## ASL/Runtime/DurationSplit.h
+
+#### `DurationSplit`（类型）
+
+```cpp
+class DurationSplit final {
+```
+
+时长分段。
+
+#### `DurationSplit::DurationSplit`（方法）
+
+```cpp
+DurationSplit()
+```
+
+静态类，禁止实例化。
+
+#### `DurationSplit::Split`（方法）
+
+```cpp
+static void Split(UInt64 millis, UInt32& hours, UInt32& minutes, UInt32& seconds, UInt32& ms) noexcept
+```
+
+把毫秒时长拆分为时分秒毫秒。
+
+- 参数 `millis`：输入毫秒。
+- 参数 `hours`：输出小时。
+- 参数 `minutes`：输出分钟。
+- 参数 `seconds`：输出秒。
+- 参数 `ms`：输出毫秒。
+- 返回：无返回值。
+#### `DurationSplit::FromParts`（方法）
+
+```cpp
+static UInt64 FromParts(UInt32 hours, UInt32 minutes, UInt32 seconds, UInt32 ms) noexcept
+```
+
+由时分秒毫秒组合出总毫秒数。
+
+- 参数 `hours`：小时。
+- 参数 `minutes`：分钟。
+- 参数 `seconds`：秒。
+- 参数 `ms`：毫秒。
+- 返回：总毫秒数。
+#### `DurationSplit::TotalSeconds`（方法）
+
+```cpp
+static UInt32 TotalSeconds(UInt64 millis) noexcept
+```
+
+总秒数（向下取整）。
+
+- 参数 `millis`：输入毫秒。
+- 返回：总秒数。
+#### `DurationSplit::IsZero`（方法）
+
+```cpp
+static bool IsZero(UInt64 millis) noexcept
+```
+
+判定时长是否为零。
+
+- 参数 `millis`：输入毫秒。
+- 返回：为零返回 true。
 ## ASL/Runtime/Environment.h
 
 #### `FromWide`（方法）
@@ -4963,6 +5367,64 @@ static UInt32 DaysInMonth(UInt32 year, UInt32 month)
 - 参数 `year`：年份。
 - 参数 `month`：月份（1-12）。
 - 返回：天数；月份非法返回 0。
+## ASL/Runtime/MillisFormat.h
+
+#### `MillisFormat`（类型）
+
+```cpp
+class MillisFormat final {
+```
+
+毫秒时长格式。
+
+#### `MillisFormat::MillisFormat`（方法）
+
+```cpp
+MillisFormat()
+```
+
+静态类，禁止实例化。
+
+#### `MillisFormat::Format`（方法）
+
+```cpp
+static String Format(UInt64 value) noexcept
+```
+
+把数值格式化为以 ms 结尾的时长文本。
+
+- 参数 `value`：数值。
+- 返回：时长文本。
+#### `MillisFormat::Parse`（方法）
+
+```cpp
+static UInt64 Parse(StringView text) noexcept
+```
+
+解析以 ms 结尾的时长文本；非法返回 0。
+
+- 参数 `text`：输入文本。
+- 返回：解析数值。
+#### `MillisFormat::ToMillis`（方法）
+
+```cpp
+static UInt64 ToMillis(UInt64 value) noexcept
+```
+
+把本单位的数值换算为毫秒。
+
+- 参数 `value`：本单位的数值。
+- 返回：毫秒数。
+#### `MillisFormat::TryUnit`（方法）
+
+```cpp
+static bool TryUnit(StringView text) noexcept
+```
+
+判定文本是否以本单位后缀结尾。
+
+- 参数 `text`：输入文本。
+- 返回：后缀匹配返回 true。
 ## ASL/Runtime/ModuleHost.h
 
 #### `ModuleHost`（类型）
@@ -6550,6 +7012,64 @@ using Runtime::RuntimeInformation
 
 别名 `Runtime::RuntimeInformation`：等价于声明中的目标类型。
 
+## ASL/Runtime/SecondsFormat.h
+
+#### `SecondsFormat`（类型）
+
+```cpp
+class SecondsFormat final {
+```
+
+秒时长格式。
+
+#### `SecondsFormat::SecondsFormat`（方法）
+
+```cpp
+SecondsFormat()
+```
+
+静态类，禁止实例化。
+
+#### `SecondsFormat::Format`（方法）
+
+```cpp
+static String Format(UInt64 value) noexcept
+```
+
+把数值格式化为以 s 结尾的时长文本。
+
+- 参数 `value`：数值。
+- 返回：时长文本。
+#### `SecondsFormat::Parse`（方法）
+
+```cpp
+static UInt64 Parse(StringView text) noexcept
+```
+
+解析以 s 结尾的时长文本；非法返回 0。
+
+- 参数 `text`：输入文本。
+- 返回：解析数值。
+#### `SecondsFormat::ToMillis`（方法）
+
+```cpp
+static UInt64 ToMillis(UInt64 value) noexcept
+```
+
+把本单位的数值换算为毫秒。
+
+- 参数 `value`：本单位的数值。
+- 返回：毫秒数。
+#### `SecondsFormat::TryUnit`（方法）
+
+```cpp
+static bool TryUnit(StringView text) noexcept
+```
+
+判定文本是否以本单位后缀结尾。
+
+- 参数 `text`：输入文本。
+- 返回：后缀匹配返回 true。
 ## ASL/Runtime/SequenceId.h
 
 #### `SequenceId`（类型）

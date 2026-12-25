@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 28 |
-| 类型 / 别名 | 67 |
-| 方法 / 函数 | 541 |
+| 头文件 | 32 |
+| 类型 / 别名 | 71 |
+| 方法 / 函数 | 586 |
 | 字段 | 19 |
 | 枚举值 | 6 |
-| 符号总数 | 633 |
-| 已文档化 | 633 |
+| 符号总数 | 682 |
+| 已文档化 | 682 |
 
 ## 头文件
 
@@ -18,15 +18,19 @@
 - `ASL/Buffers/ArrayPool.h`
 - `ASL/Buffers/ArrayPoolBufferWriter.h`
 - `ASL/Buffers/Buffers.h`
+- `ASL/Buffers/ByteHistogramLite.h`
 - `ASL/Buffers/ByteSwapBlocks.h`
 - `ASL/Buffers/MemRotateBlocks.h`
 - `ASL/Buffers/MemoryExtensions.h`
 - `ASL/Buffers/MemoryPool.h`
+- `ASL/Buffers/NibbleSwap.h`
 - `ASL/Buffers/OperationStatus.h`
+- `ASL/Buffers/RolBytes.h`
 - `ASL/Buffers/ScopedBuffer.h`
 - `ASL/Buffers/SearchValues.h`
 - `ASL/Buffers/Sequence.h`
 - `ASL/Buffers/VariableLength.h`
+- `ASL/Buffers/XorMaskBytes.h`
 - `ASL/Buffers/Binary/Binary.h`
 - `ASL/Buffers/Binary/BinaryPrimitives.h`
 - `ASL/Buffers/Binary/BitStream.h`
@@ -615,6 +619,61 @@ static SizeType SuffixPrefixOverlap(const UInt8* left, SizeType leftLength, cons
 - 参数 `right`：右缓冲。
 - 参数 `rightLength`：右字节数。
 - 返回：最大重叠字节数；无重叠或空指针返回 0。
+#### `BufferDiff::AsciiWhitespaceCount`（方法）
+
+```cpp
+static SizeType AsciiWhitespaceCount(const char* data, SizeType length) noexcept
+```
+
+统计 ASCII 空白字符个数（空格与 0x09 到 0x0D）。
+
+- 参数 `data`：输入文本。
+- 参数 `length`：字符数。
+- 返回：空白个数。
+#### `BufferDiff::AsciiDigitCount`（方法）
+
+```cpp
+static SizeType AsciiDigitCount(const char* data, SizeType length) noexcept
+```
+
+统计 ASCII 十进制数字个数。
+
+- 参数 `data`：输入文本。
+- 参数 `length`：字符数。
+- 返回：数字个数。
+#### `BufferDiff::AsciiLowerCount`（方法）
+
+```cpp
+static SizeType AsciiLowerCount(const char* data, SizeType length) noexcept
+```
+
+统计 ASCII 小写字母个数。
+
+- 参数 `data`：输入文本。
+- 参数 `length`：字符数。
+- 返回：小写字母个数。
+#### `BufferDiff::IsAllAscii`（方法）
+
+```cpp
+static bool IsAllAscii(const char* data, SizeType length) noexcept
+```
+
+判定字节序列是否全部为 ASCII（非 0x80 以上字节）。
+
+- 参数 `data`：输入文本。
+- 参数 `length`：字符数。
+- 返回：全部为 ASCII 返回 true。
+#### `BufferDiff::AsciiWordCount`（方法）
+
+```cpp
+static SizeType AsciiWordCount(const char* data, SizeType length) noexcept
+```
+
+按 ASCII 字母数字分段统计词数（连续非字母数字视为分隔）。
+
+- 参数 `data`：输入文本。
+- 参数 `length`：字符数。
+- 返回：词数。
 #### `BufferRepeat`（类型）
 
 ```cpp
@@ -780,6 +839,64 @@ static SizeType XorInPlace(UInt8* data, SizeType length, UInt8 key) noexcept
 - 参数 `length`：字节数。
 - 参数 `key`：异或密钥。
 - 返回：处理的字节数；空指针返回 0。
+#### `BytePattern::VarintSize`（方法）
+
+```cpp
+static SizeType VarintSize(UInt64 value) noexcept
+```
+
+LEB128 变长编码所需字节数。
+
+- 参数 `value`：待编码无符号整数。
+- 返回：字节数（1 到 10）。
+#### `BytePattern::VarintEncode`（方法）
+
+```cpp
+static SizeType VarintEncode(UInt64 value, UInt8* output, SizeType capacity) noexcept
+```
+
+把无符号整数写入 LEB128 变长字节流。
+
+- 参数 `value`：待编码整数。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：缓冲容量。
+- 返回：写入字节数；容量不足返回 0。
+#### `BytePattern::VarintDecode`（方法）
+
+```cpp
+static SizeType VarintDecode(const UInt8* data, SizeType length, UInt64& value) noexcept
+```
+
+解码 LEB128 变长无符号整数。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `value`：输出数值。
+- 返回：消费字节数；数据不完整返回 0。
+#### `BytePattern::SignedVarintEncode`（方法）
+
+```cpp
+static SizeType SignedVarintEncode(Int64 value, UInt8* output, SizeType capacity) noexcept
+```
+
+ZigZag + LEB128 编码有符号整数。
+
+- 参数 `value`：待编码整数。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：缓冲容量。
+- 返回：写入字节数；容量不足返回 0。
+#### `BytePattern::SignedVarintDecode`（方法）
+
+```cpp
+static SizeType SignedVarintDecode(const UInt8* data, SizeType length, Int64& value) noexcept
+```
+
+解码 ZigZag + LEB128 有符号整数。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `value`：输出数值。
+- 返回：消费字节数；数据不完整返回 0。
 #### `ByteReader`（类型）
 
 ```cpp
@@ -1019,6 +1136,67 @@ static SizeType Swap64Array(UInt64* values, SizeType count) noexcept
 - 参数 `values`：数组首地址。
 - 参数 `count`：元素个数。
 - 返回：处理的元素个数；空指针返回 0。
+#### `ByteSwap::WelfordUpdate`（方法）
+
+```cpp
+static void WelfordUpdate(double& mean, double& m2, SizeType& count, double sample) noexcept
+```
+
+Welford 单遍在线方差状态更新（数值稳定）。
+
+- 参数 `mean`：当前均值（原地更新）。
+- 参数 `m2`：平方差累加（原地更新）。
+- 参数 `count`：样本数（原地更新）。
+- 参数 `sample`：新样本。
+- 返回：无返回值。
+#### `ByteSwap::WelfordVariance`（方法）
+
+```cpp
+static double WelfordVariance(double m2, SizeType count) noexcept
+```
+
+由 Welford 状态得到样本方差。
+
+- 参数 `m2`：平方差累加。
+- 参数 `count`：样本数。
+- 返回：样本方差；样本不足两个返回 0。
+#### `ByteSwap::ApproxQuantile`（方法）
+
+```cpp
+static double ApproxQuantile(const double* data, SizeType length, double quantile) noexcept
+```
+
+最近秩分位数近似（要求输入已排序，不做插值）。
+
+- 参数 `data`：已排序数组。
+- 参数 `length`：元素个数。
+- 参数 `quantile`：分位比例，0 到 1。
+- 返回：近似分位数；空数组返回 0。
+#### `ByteSwap::StreamingEma`（方法）
+
+```cpp
+static double StreamingEma(double& ema, double sample, double alpha) noexcept
+```
+
+单遍指数移动平均更新（alpha 在 0 到 1 之间）。
+
+- 参数 `ema`：当前 EMA（原地更新）。
+- 参数 `sample`：新样本。
+- 参数 `alpha`：平滑系数。
+- 返回：更新后的 EMA。
+#### `ByteSwap::MinMaxScan`（方法）
+
+```cpp
+static void MinMaxScan(const double* data, SizeType length, double& low, double& high) noexcept
+```
+
+单遍扫描同时给出最小值和最大值。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `low`：输出最小值。
+- 参数 `high`：输出最大值。
+- 返回：无返回值；空数组输出 0。
 #### `ByteWriter`（类型）
 
 ```cpp
@@ -1215,6 +1393,61 @@ static bool Equal(const Byte* left, const Byte* right, SizeType count) noexcept
 - 参数 `right`：右缓冲。
 - 参数 `count`：字节数。
 - 返回：相同返回 true。
+#### `CompareBytes::Crc32Bitwise`（方法）
+
+```cpp
+static UInt32 Crc32Bitwise(const UInt8* data, SizeType length) noexcept
+```
+
+逐位 CRC-32（反射多项式 0xEDB88320，无查表内存）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：CRC-32 校验值。
+#### `CompareBytes::Crc16Bitwise`（方法）
+
+```cpp
+static UInt16 Crc16Bitwise(const UInt8* data, SizeType length) noexcept
+```
+
+逐位 CRC-16/IBM（反射多项式 0xA001）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：CRC-16 校验值。
+#### `CompareBytes::Adler32Lite`（方法）
+
+```cpp
+static UInt32 Adler32Lite(const UInt8* data, SizeType length) noexcept
+```
+
+Adler-32 滚动校验（模 65521）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：Adler-32 校验值。
+#### `CompareBytes::Fletcher16Lite`（方法）
+
+```cpp
+static UInt16 Fletcher16Lite(const UInt8* data, SizeType length) noexcept
+```
+
+Fletcher-16 校验（模 255）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：Fletcher-16 校验值。
+#### `CompareBytes::Xor8Lite`（方法）
+
+```cpp
+static UInt8 Xor8Lite(const UInt8* data, SizeType length) noexcept
+```
+
+8 位异或折叠校验（极简完整性检测）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：异或校验字节。
 #### `CopySmall`（类型）
 
 ```cpp
@@ -1374,6 +1607,59 @@ static bool Matches(const Byte* data, SizeType count, const Byte* pattern, SizeT
 - 参数 `pattern`：模式。
 - 参数 `patternLength`：模式长度。
 - 返回：完全匹配返回 true。
+#### `FillPattern::Quantize4`（方法）
+
+```cpp
+static UInt8 Quantize4(UInt8 value) noexcept
+```
+
+将 8 位通道量化到 16 级近似色阶（损失色深）。
+
+- 参数 `value`：输入通道值。
+- 返回：量化后的通道值。
+#### `FillPattern::Quantize5`（方法）
+
+```cpp
+static UInt8 Quantize5(UInt8 value) noexcept
+```
+
+将 8 位通道量化到 32 级近似色阶（损失色深）。
+
+- 参数 `value`：输入通道值。
+- 返回：量化后的通道值。
+#### `FillPattern::ApproxSrgbLuma`（方法）
+
+```cpp
+static UInt8 ApproxSrgbLuma(UInt8 red, UInt8 green, UInt8 blue) noexcept
+```
+
+定点近似感知亮度（77R + 150G + 29B 右移 8 位）。
+
+- 参数 `red`：红通道。
+- 参数 `green`：绿通道。
+- 参数 `blue`：蓝通道。
+- 返回：近似亮度（0 到 255）。
+#### `FillPattern::BlendHalf`（方法）
+
+```cpp
+static UInt16 BlendHalf(UInt16 left, UInt16 right) noexcept
+```
+
+无溢出取平均（适合 16 位通道或深度值）。
+
+- 参数 `left`：左侧值。
+- 参数 `right`：右侧值。
+- 返回：平均值。
+#### `FillPattern::ApproxDecibel`（方法）
+
+```cpp
+static double ApproxDecibel(double ratio) noexcept
+```
+
+基于 2 的对数近似分贝值（20*log10(ratio)，约 1e-3 误差）。
+
+- 参数 `ratio`：正幅值比。
+- 返回：近似分贝值；非正数返回 -300。
 #### `PackBitsOps`（类型）
 
 ```cpp
@@ -1517,6 +1803,69 @@ static SizeType ZeroMerged(Byte* buffer, SizeType bufferSize, Region* regions, S
 - 参数 `regions`：区间数组（会被就地排序）。
 - 参数 `count`：区间个数。
 - 返回：实际清零的字节数。
+## ASL/Buffers/ByteHistogramLite.h
+
+#### `ByteHistogramLite`（类型）
+
+```cpp
+class ByteHistogramLite final {
+```
+
+字节直方图统计。
+
+#### `ByteHistogramLite::ByteHistogramLite`（方法）
+
+```cpp
+ByteHistogramLite()
+```
+
+静态类，禁止实例化。
+
+#### `ByteHistogramLite::Count`（方法）
+
+```cpp
+static void Count(const UInt8* data, SizeType length, SizeType histogram[256]) noexcept
+```
+
+统计字节频数到 256 项直方图（调用方负责清零）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `histogram`：输出直方图。
+- 返回：无返回值。
+#### `ByteHistogramLite::Distinct`（方法）
+
+```cpp
+static SizeType Distinct(const UInt8* data, SizeType length) noexcept
+```
+
+统计不同字节值的个数。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：不同字节个数。
+#### `ByteHistogramLite::MostCommon`（方法）
+
+```cpp
+static UInt8 MostCommon(const UInt8* data, SizeType length) noexcept
+```
+
+返回出现次数最多的字节；相等时取较小值，空输入返回 0。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：众数字节。
+#### `ByteHistogramLite::CountZero`（方法）
+
+```cpp
+static SizeType CountZero(const UInt8* data, SizeType length) noexcept
+```
+
+统计值为 0 的字节个数。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：零字节个数。
 ## ASL/Buffers/ByteSwapBlocks.h
 
 #### `ByteSwapBlocks`（类型）
@@ -2251,6 +2600,65 @@ using AllocatorType = Allocator
 
 池的分配器类型
 
+## ASL/Buffers/NibbleSwap.h
+
+#### `NibbleSwap`（类型）
+
+```cpp
+class NibbleSwap final {
+```
+
+半字节交换。
+
+#### `NibbleSwap::NibbleSwap`（方法）
+
+```cpp
+NibbleSwap()
+```
+
+静态类，禁止实例化。
+
+#### `NibbleSwap::Apply`（方法）
+
+```cpp
+static void Apply(UInt8* data, SizeType length) noexcept
+```
+
+半字节交换（原地修改）。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 返回：无返回值。
+#### `NibbleSwap::TransformByte`（方法）
+
+```cpp
+static UInt8 TransformByte(UInt8 byte) noexcept
+```
+
+对单字节施加同一变换。
+
+- 参数 `byte`：输入字节。
+- 返回：变换结果。
+#### `NibbleSwap::IsInvariant`（方法）
+
+```cpp
+static bool IsInvariant(UInt8 byte) noexcept
+```
+
+判定单字节变换后是否不变。
+
+- 参数 `byte`：输入字节。
+- 返回：保持不变返回 true。
+#### `NibbleSwap::TransformWord`（方法）
+
+```cpp
+static UInt64 TransformWord(UInt64 word) noexcept
+```
+
+按字节批量施加变换到 64 位字。
+
+- 参数 `word`：输入字。
+- 返回：变换后的字。
 ## ASL/Buffers/OperationStatus.h
 
 #### `OperationStatus`（类型）
@@ -2311,6 +2719,69 @@ static inline const char* Name(OperationStatus status) noexcept
 
 - 参数 `status`：其类型与用途由方法签名决定。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Buffers/RolBytes.h
+
+#### `RolBytes`（类型）
+
+```cpp
+class RolBytes final {
+```
+
+字节循环左移。
+
+#### `RolBytes::RolBytes`（方法）
+
+```cpp
+RolBytes()
+```
+
+静态类，禁止实例化。
+
+#### `RolBytes::Apply`（方法）
+
+```cpp
+static void Apply(UInt8* data, SizeType length, UInt32 shift) noexcept
+```
+
+字节循环左移（原地修改）。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 参数 `shift`：左移位宽。
+- 返回：无返回值。
+#### `RolBytes::TransformByte`（方法）
+
+```cpp
+static UInt8 TransformByte(UInt8 byte, UInt32 shift) noexcept
+```
+
+对单字节施加同一变换。
+
+- 参数 `byte`：输入字节。
+- 参数 `shift`：左移位宽。
+- 返回：变换结果。
+#### `RolBytes::IsInvariant`（方法）
+
+```cpp
+static bool IsInvariant(UInt8 byte, UInt32 shift) noexcept
+```
+
+判定单字节变换后是否不变。
+
+- 参数 `byte`：输入字节。
+- 参数 `mask`：变换参数。
+- 返回：保持不变返回 true。
+#### `RolBytes::TransformWord`（方法）
+
+```cpp
+static UInt64 TransformWord(UInt64 word, UInt32 shift) noexcept
+```
+
+按字节批量施加变换到 64 位字。
+
+- 参数 `word`：输入字。
+- 参数 `mask`：变换参数。
+- 返回：变换后的字。
 ## ASL/Buffers/ScopedBuffer.h
 
 #### `ScopedBufferEmptyByte`（字段）
@@ -3783,6 +4254,69 @@ static bool TryDecodeFixedLittleEndian(const Byte* data, SizeType length, SizeTy
 - 参数 `width`：字段宽度，必须为 1..8。
 - 参数 `value`：成功时写入结果；失败时保持原值不变。
 - 返回：成功返回 true；宽度非法、指针为空或数据不足时返回 false。
+## ASL/Buffers/XorMaskBytes.h
+
+#### `XorMaskBytes`（类型）
+
+```cpp
+class XorMaskBytes final {
+```
+
+字节异或掩码。
+
+#### `XorMaskBytes::XorMaskBytes`（方法）
+
+```cpp
+XorMaskBytes()
+```
+
+静态类，禁止实例化。
+
+#### `XorMaskBytes::Apply`（方法）
+
+```cpp
+static void Apply(UInt8* data, SizeType length, UInt8 mask) noexcept
+```
+
+字节异或掩码（原地修改）。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 参数 `mask`：异或掩码。
+- 返回：无返回值。
+#### `XorMaskBytes::TransformByte`（方法）
+
+```cpp
+static UInt8 TransformByte(UInt8 byte , UInt8 mask) noexcept
+```
+
+对单字节施加同一变换。
+
+- 参数 `byte`：输入字节。
+- 参数 `mask`：异或掩码。
+- 返回：变换结果。
+#### `XorMaskBytes::IsInvariant`（方法）
+
+```cpp
+static bool IsInvariant(UInt8 byte , UInt8 mask) noexcept
+```
+
+判定单字节变换后是否不变。
+
+- 参数 `byte`：输入字节。
+- 参数 `mask`：变换参数。
+- 返回：保持不变返回 true。
+#### `XorMaskBytes::TransformWord`（方法）
+
+```cpp
+static UInt64 TransformWord(UInt64 word , UInt8 mask) noexcept
+```
+
+按字节批量施加变换到 64 位字。
+
+- 参数 `word`：输入字。
+- 参数 `mask`：变换参数。
+- 返回：变换后的字。
 ## ASL/Buffers/Binary/BinaryPrimitives.h
 
 #### `ReverseBytes`（方法）

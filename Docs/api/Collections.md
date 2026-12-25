@@ -6,11 +6,11 @@
 |---|---:|
 | 头文件 | 149 |
 | 类型 / 别名 | 399 |
-| 方法 / 函数 | 2541 |
+| 方法 / 函数 | 2566 |
 | 字段 | 77 |
 | 枚举值 | 5 |
-| 符号总数 | 3022 |
-| 已文档化 | 3022 |
+| 符号总数 | 3047 |
+| 已文档化 | 3047 |
 
 ## 头文件
 
@@ -1756,6 +1756,60 @@ static SizeType Heapify(Int32* data, SizeType count, bool maxHeap = true)
 - 参数 `count`：元素个数。
 - 参数 `maxHeap`：true 为大根堆，false 为小根堆。
 - 返回：堆元素个数；空数组返回 0。
+#### `BinaryHeapOps::BlMin`（方法）
+
+```cpp
+static Int32 BlMin(Int32 left, Int32 right) noexcept
+```
+
+无分支最小值（算术选择，适合不可预测数据）。
+
+- 参数 `left`：第一个整数。
+- 参数 `right`：第二个整数。
+- 返回：较小者。
+#### `BinaryHeapOps::BlMax`（方法）
+
+```cpp
+static Int32 BlMax(Int32 left, Int32 right) noexcept
+```
+
+无分支最大值（算术选择）。
+
+- 参数 `left`：第一个整数。
+- 参数 `right`：第二个整数。
+- 返回：较大者。
+#### `BinaryHeapOps::BlClamp`（方法）
+
+```cpp
+static Int32 BlClamp(Int32 value, Int32 lower, Int32 upper) noexcept
+```
+
+无分支区间钳位（lower 不大于 upper）。
+
+- 参数 `value`：待钳位值。
+- 参数 `lower`：下界。
+- 参数 `upper`：上界。
+- 返回：钳位结果。
+#### `BinaryHeapOps::BlAbs`（方法）
+
+```cpp
+static Int32 BlAbs(Int32 value) noexcept
+```
+
+无分支绝对值（INT32_MIN 按位返回其本身）。
+
+- 参数 `value`：输入整数。
+- 返回：绝对值。
+#### `BinaryHeapOps::BlSign`（方法）
+
+```cpp
+static Int32 BlSign(Int32 value) noexcept
+```
+
+无分支符号函数：负数 -1，零 0，正数 1。
+
+- 参数 `value`：输入整数。
+- 返回：符号值。
 ## ASL/Collections/BinarySearchBounds.h
 
 #### `BinarySearchBounds`（类型）
@@ -1823,6 +1877,60 @@ static bool Contains(const Int32* data, SizeType count, Int32 value) noexcept
 - 参数 `count`：元素个数。
 - 参数 `value`：目标值。
 - 返回：存在返回 true。
+#### `BinarySearchBounds::LoHexDigit`（方法）
+
+```cpp
+static char LoHexDigit(UInt8 value) noexcept
+```
+
+查表取 4 位值的十六进制小写字符。
+
+- 参数 `value`：低 4 位有效的值。
+- 返回：对应十六进制字符。
+#### `BinarySearchBounds::FromHexDigit`（方法）
+
+```cpp
+static UInt8 FromHexDigit(char value) noexcept
+```
+
+十六进制字符转 4 位值；非法字符返回 255。
+
+- 参数 `value`：十六进制字符。
+- 返回：0 到 15 的值或 255。
+#### `BinarySearchBounds::DecimalDigits`（方法）
+
+```cpp
+static SizeType DecimalDigits(UInt64 value) noexcept
+```
+
+分支友好的十进制位数计算（按 10 的幂二分）。
+
+- 参数 `value`：无符号整数。
+- 返回：十进制位数，0 返回 1。
+#### `BinarySearchBounds::WriteDecimal`（方法）
+
+```cpp
+static SizeType WriteDecimal(UInt64 value, char* output, SizeType capacity) noexcept
+```
+
+把无符号整数写成十进制字节序列（不写结尾空字符）。
+
+- 参数 `value`：无符号整数。
+- 参数 `output`：输出缓冲区。
+- 参数 `capacity`：缓冲区容量。
+- 返回：实际写入字符数；容量不足返回 0。
+#### `BinarySearchBounds::ParseDecimalPrefix`（方法）
+
+```cpp
+static SizeType ParseDecimalPrefix(const char* text, SizeType length, UInt64& value) noexcept
+```
+
+解析十进制数字前缀，遇到非数字停止。
+
+- 参数 `text`：输入文本。
+- 参数 `length`：输入长度。
+- 参数 `value`：输出数值。
+- 返回：消费的字符数。
 ## ASL/Collections/BitArray.h
 
 #### `BitArray`（类型）
@@ -2300,6 +2408,57 @@ void SwapColumns(SizeType a, SizeType b)
 
 - 参数 `a`：第一列。
 - 参数 `b`：第二列。
+#### `BitMatrix::ApproxLog2`（方法）
+
+```cpp
+static double ApproxLog2(double x) noexcept
+```
+
+以 2 为底的对数近似（位提取 + 3 项 atanh 级数，相对误差约 1e-6）。
+
+- 参数 `x`：正实数。
+- 返回：log2(x)；x 非正返回 -1e300。
+#### `BitMatrix::ApproxExp2`（方法）
+
+```cpp
+static double ApproxExp2(double x) noexcept
+```
+
+2 的 x 次幂近似（就近指数归约 + 3 阶多项式，相对误差约 1e-5）。
+
+- 参数 `x`：指数。
+- 返回：2^x；溢出返回极大值，下溢返回 0。
+#### `BitMatrix::ApproxInvSqrt`（方法）
+
+```cpp
+static double ApproxInvSqrt(double x) noexcept
+```
+
+魔数初值 + 一次牛顿迭代的倒数平方根近似（相对误差约 1e-3）。
+
+- 参数 `x`：正实数。
+- 返回：1/sqrt(x)；x 非正返回 0。
+#### `BitMatrix::ApproxSqrt`（方法）
+
+```cpp
+static double ApproxSqrt(double x) noexcept
+```
+
+基于倒数平方根的平方根近似（相对误差约 2e-3）。
+
+- 参数 `x`：非负数。
+- 返回：sqrt(x)；x 非正返回 0。
+#### `BitMatrix::ApproxHypot`（方法）
+
+```cpp
+static double ApproxHypot(double a, double b) noexcept
+```
+
+无开方的二维欧氏范数近似（较大分量乘二次多项式，误差约 2%）。
+
+- 参数 `a`：第一分量。
+- 参数 `b`：第二分量。
+- 返回：近似 sqrt(a*a + b*b)。
 ## ASL/Collections/BitsetCount.h
 
 #### `BitsetCount`（类型）
@@ -2329,6 +2488,65 @@ static SizeType Count(const UInt8* bits, SizeType bitCount)
 - 参数 `bits`：位图字节数组。
 - 参数 `bitCount`：有效位数，超出部分忽略。
 - 返回：置位数量。
+#### `BitsetCount::SimdCountByte`（方法）
+
+```cpp
+static SizeType SimdCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+统计字节流中目标字节的个数（SSE2 psadbw 并行累加，标量收尾）。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 参数 `target`：目标字节。
+- 返回：命中字节数。
+#### `BitsetCount::SimdIndexOfByte`（方法）
+
+```cpp
+static SizeType SimdIndexOfByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+查找目标字节首次出现位置（SSE2 movemask + 尾零计数）。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 参数 `target`：目标字节。
+- 返回：首次下标；未找到返回 InvalidIndex。
+#### `BitsetCount::SimdCountEq`（方法）
+
+```cpp
+static SizeType SimdCountEq(const UInt8* first, const UInt8* second, SizeType length) noexcept
+```
+
+统计两个字节数组相同位置相等的个数（SSE2 并行比较）。
+
+- 参数 `first`：左侧数组。
+- 参数 `second`：右侧数组。
+- 参数 `length`：字节数。
+- 返回：相等位置的个数。
+#### `BitsetCount::SimdEqual`（方法）
+
+```cpp
+static bool SimdEqual(const UInt8* first, const UInt8* second, SizeType length) noexcept
+```
+
+字节数组逐位相等判定（SSE2 块比较 + 标量收尾）。
+
+- 参数 `first`：左侧数组。
+- 参数 `second`：右侧数组。
+- 参数 `length`：字节数。
+- 返回：全部相等返回 true。
+#### `BitsetCount::SimdXorFold`（方法）
+
+```cpp
+static UInt64 SimdXorFold(const UInt8* data, SizeType length) noexcept
+```
+
+按 8 字节字折叠异或（硬件友好的块状摘要，不用于密码学）。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 返回：折叠得到的 64 位摘要。
 ## ASL/Collections/BitsetKernels.h
 
 #### `BitsetKernels`（类型）
@@ -2562,6 +2780,59 @@ static SizeType FirstSet(const UInt64* words, SizeType bits) noexcept
 - 参数 `words`：位集字数组。
 - 参数 `bits`：总位数。
 - 返回：首个置位下标，全零返回 bits。
+#### `BlockBitsetKernels::Mix64`（方法）
+
+```cpp
+static UInt64 Mix64(UInt64 value) noexcept
+```
+
+Murmur3 64 位雪崩混合（无分支、无随机访问）。
+
+- 参数 `value`：输入整数。
+- 返回：混合后的 64 位值。
+#### `BlockBitsetKernels::Mix32`（方法）
+
+```cpp
+static UInt64 Mix32(UInt32 value) noexcept
+```
+
+32 位整数扩位混合（低位分辨率友好）。
+
+- 参数 `value`：输入整数。
+- 返回：混合后的 64 位值。
+#### `BlockBitsetKernels::CombineHash`（方法）
+
+```cpp
+static UInt64 CombineHash(UInt64 seed, UInt64 value) noexcept
+```
+
+顺序敏感哈希组合（黄金比例混合）。
+
+- 参数 `seed`：已有哈希。
+- 参数 `value`：待混入的值。
+- 返回：组合后的哈希。
+#### `BlockBitsetKernels::HashBytesLite`（方法）
+
+```cpp
+static UInt64 HashBytesLite(const UInt8* data, SizeType length, UInt64 seed = 0) noexcept
+```
+
+短字节序列快速非密码学指纹（FNV-1a + 末尾雪崩）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `seed`：可选种子。
+- 返回：64 位指纹；空输入返回种子混合值。
+#### `BlockBitsetKernels::HashStringLite`（方法）
+
+```cpp
+static UInt64 HashStringLite(const char* text) noexcept
+```
+
+以空字符结尾字符串的快速指纹。
+
+- 参数 `text`：输入 C 字符串，可为 nullptr。
+- 返回：64 位指纹。
 ## ASL/Collections/BlockRangeSum.h
 
 #### `BlockRangeSum`（类型）

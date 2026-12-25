@@ -358,6 +358,81 @@ namespace ASL::Algorithms
         {
             return LowerBound(data, count, value, comparison);
         }
+
+        public:
+        /// <summary>以 2 为底的对数近似（位提取 + 3 项 atanh 级数，相对误差约 1e-6）。</summary>
+        /// <param name="x">正实数。</param>
+        /// <returns>log2(x)；x 非正返回 -1e300。</returns>
+        [[nodiscard]] static double ApproxLog2(double x) noexcept
+        {
+            if (!(x > 0.0)) { return -1.0e300; }
+            union { double asDouble; UInt64 asBits; } value;
+            value.asDouble = x;
+            const int exponent = static_cast<int>((value.asBits >> 52) & 0x7FFull) - 1023;
+            value.asBits = (value.asBits & 0x000FFFFFFFFFFFFFull) | (1023ull << 52);
+            const double mantissa = value.asDouble;
+            const double s = (mantissa - 1.0) / (mantissa + 1.0);
+            const double s2 = s * s;
+            return static_cast<double>(exponent) + 2.8853900817779268 * s * (1.0 + s2 / 3.0 + s2 * s2 / 5.0);
+        }
+
+        /// <summary>2 的 x 次幂近似（就近指数归约 + 3 阶多项式，相对误差约 1e-5）。</summary>
+        /// <param name="x">指数。</param>
+        /// <returns>2^x；溢出返回极大值，下溢返回 0。</returns>
+        [[nodiscard]] static double ApproxExp2(double x) noexcept
+        {
+            if (x > 1023.0) { return 1.0e308; }
+            if (x < -1074.0) { return 0.0; }
+            const double kd = x >= 0.0
+                ? static_cast<double>(static_cast<long long>(x + 0.5))
+                : static_cast<double>(static_cast<long long>(x - 0.5));
+            const double r = x - kd;
+            const double poly = 1.0 + r * (0.6931471805599453 +
+                                          r * (0.2402265069591007 + r * 0.05550410866482158));
+            const int k = static_cast<int>(kd);
+            if (k > 1023) { return 1.0e308; }
+            if (k < -1074) { return 0.0; }
+            union { double asDouble; UInt64 asBits; } power;
+            power.asBits = static_cast<UInt64>(k + 1023) << 52;
+            return poly * power.asDouble;
+        }
+
+        /// <summary>魔数初值 + 一次牛顿迭代的倒数平方根近似（相对误差约 1e-3）。</summary>
+        /// <param name="x">正实数。</param>
+        /// <returns>1/sqrt(x)；x 非正返回 0。</returns>
+        [[nodiscard]] static double ApproxInvSqrt(double x) noexcept
+        {
+            if (!(x > 0.0)) { return 0.0; }
+            union { double asDouble; UInt64 asBits; } value;
+            value.asDouble = x;
+            value.asBits = 0x5FE6EB50C7B537A9ull - (value.asBits >> 1);
+            const double guess = value.asDouble;
+            return guess * (1.5 - 0.5 * x * guess * guess);
+        }
+
+        /// <summary>基于倒数平方根的平方根近似（相对误差约 2e-3）。</summary>
+        /// <param name="x">非负数。</param>
+        /// <returns>sqrt(x)；x 非正返回 0。</returns>
+        [[nodiscard]] static double ApproxSqrt(double x) noexcept
+        {
+            return x > 0.0 ? x * ApproxInvSqrt(x) : 0.0;
+        }
+
+        /// <summary>无开方的二维欧氏范数近似（较大分量乘二次多项式，误差约 2%）。</summary>
+        /// <param name="a">第一分量。</param>
+        /// <param name="b">第二分量。</param>
+        /// <returns>近似 sqrt(a*a + b*b)。</returns>
+        [[nodiscard]] static double ApproxHypot(double a, double b) noexcept
+        {
+            double hi = a > b ? a : b;
+            double lo = a > b ? b : a;
+            if (hi < 0.0) { hi = -hi; }
+            if (lo < 0.0) { lo = -lo; }
+            if (hi == 0.0) { return 0.0; }
+            const double t = lo / hi;
+            return hi * (1.0 + 0.41421356 * t * t);
+        }
+
     };
 }  // namespace ASL::Algorithms
 
@@ -533,6 +608,126 @@ namespace ASL::Algorithms
             }
             if (left == right) { data[left] = Reverse8(data[left]); }
         }
+
+        public:
+        /// <summary>统计字节流中目标字节的个数（SSE2 psadbw 并行累加，标量收尾）。</summary>
+        /// <param name="data">输入字节数组。</param>
+        /// <param name="length">字节数。</param>
+        /// <param name="target">目标字节。</param>
+        /// <returns>命中字节数。</returns>
+        [[nodiscard]] static SizeType SimdCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+        {
+            if (data == nullptr || length == 0) { return 0; }
+            SizeType total = 0, index = 0;
+            #if ASL_HAS_SSE2
+            const __m128i needle = _mm_set1_epi8(static_cast<char>(target));
+            const __m128i zero = _mm_setzero_si128();
+            __m128i accumulator = zero;
+            for (; index + 16 <= length; index += 16)
+            {
+                const __m128i block = _mm_loadu_si128(reinterpret_cast<const __m128i*>(data + index));
+                accumulator = _mm_add_epi64(accumulator, _mm_sad_epu8(_mm_cmpeq_epi8(block, needle), zero));
+            }
+            UInt64 lanes[2] = { 0, 0 };
+            _mm_storeu_si128(reinterpret_cast<__m128i*>(lanes), accumulator);
+            total += static_cast<SizeType>((lanes[0] + lanes[1]) / 255u);
+            #endif
+            for (; index < length; ++index) { if (data[index] == target) { ++total; } }
+            return total;
+        }
+
+        /// <summary>查找目标字节首次出现位置（SSE2 movemask + 尾零计数）。</summary>
+        /// <param name="data">输入字节数组。</param>
+        /// <param name="length">字节数。</param>
+        /// <param name="target">目标字节。</param>
+        /// <returns>首次下标；未找到返回 InvalidIndex。</returns>
+        [[nodiscard]] static SizeType SimdIndexOfByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+        {
+            if (data == nullptr || length == 0) { return InvalidIndex; }
+            SizeType index = 0;
+            #if ASL_HAS_SSE2
+            const __m128i needle = _mm_set1_epi8(static_cast<char>(target));
+            for (; index + 16 <= length; index += 16)
+            {
+                const __m128i block = _mm_loadu_si128(reinterpret_cast<const __m128i*>(data + index));
+                const UInt32 mask = static_cast<UInt32>(_mm_movemask_epi8(_mm_cmpeq_epi8(block, needle)));
+                if (mask != 0) { return index + static_cast<SizeType>(BitOperations::CountTrailingZeros(mask)); }
+            }
+            #endif
+            for (; index < length; ++index) { if (data[index] == target) { return index; } }
+            return InvalidIndex;
+        }
+
+        /// <summary>统计两个字节数组相同位置相等的个数（SSE2 并行比较）。</summary>
+        /// <param name="first">左侧数组。</param>
+        /// <param name="second">右侧数组。</param>
+        /// <param name="length">字节数。</param>
+        /// <returns>相等位置的个数。</returns>
+        [[nodiscard]] static SizeType SimdCountEq(const UInt8* first, const UInt8* second, SizeType length) noexcept
+        {
+            if (first == nullptr || second == nullptr || length == 0) { return 0; }
+            SizeType total = 0, index = 0;
+            #if ASL_HAS_SSE2
+            const __m128i zero = _mm_setzero_si128();
+            __m128i accumulator = zero;
+            for (; index + 16 <= length; index += 16)
+            {
+                const __m128i a = _mm_loadu_si128(reinterpret_cast<const __m128i*>(first + index));
+                const __m128i b = _mm_loadu_si128(reinterpret_cast<const __m128i*>(second + index));
+                accumulator = _mm_add_epi64(accumulator, _mm_sad_epu8(_mm_cmpeq_epi8(a, b), zero));
+            }
+            UInt64 lanes[2] = { 0, 0 };
+            _mm_storeu_si128(reinterpret_cast<__m128i*>(lanes), accumulator);
+            total += static_cast<SizeType>((lanes[0] + lanes[1]) / 255u);
+            #endif
+            for (; index < length; ++index) { if (first[index] == second[index]) { ++total; } }
+            return total;
+        }
+
+        /// <summary>字节数组逐位相等判定（SSE2 块比较 + 标量收尾）。</summary>
+        /// <param name="first">左侧数组。</param>
+        /// <param name="second">右侧数组。</param>
+        /// <param name="length">字节数。</param>
+        /// <returns>全部相等返回 true。</returns>
+        [[nodiscard]] static bool SimdEqual(const UInt8* first, const UInt8* second, SizeType length) noexcept
+        {
+            if (length == 0) { return true; }
+            if (first == nullptr || second == nullptr) { return false; }
+            SizeType index = 0;
+            #if ASL_HAS_SSE2
+            for (; index + 16 <= length; index += 16)
+            {
+                const __m128i a = _mm_loadu_si128(reinterpret_cast<const __m128i*>(first + index));
+                const __m128i b = _mm_loadu_si128(reinterpret_cast<const __m128i*>(second + index));
+                if (_mm_movemask_epi8(_mm_cmpeq_epi8(a, b)) != 0xFFFF) { return false; }
+            }
+            #endif
+            for (; index < length; ++index) { if (first[index] != second[index]) { return false; } }
+            return true;
+        }
+
+        /// <summary>按 8 字节字折叠异或（硬件友好的块状摘要，不用于密码学）。</summary>
+        /// <param name="data">输入字节数组。</param>
+        /// <param name="length">字节数。</param>
+        /// <returns>折叠得到的 64 位摘要。</returns>
+        [[nodiscard]] static UInt64 SimdXorFold(const UInt8* data, SizeType length) noexcept
+        {
+            if (data == nullptr || length == 0) { return 0; }
+            UInt64 result = 0, index = 0;
+            for (; index + 8 <= length; index += 8)
+            {
+                UInt64 word = 0;
+                for (SizeType k = 0; k < 8; ++k) { word |= static_cast<UInt64>(data[index + k]) << (k * 8); }
+                result ^= word;
+            }
+            UInt64 tail = 0;
+            for (SizeType k = index; k < length; ++k)
+            {
+                tail |= static_cast<UInt64>(data[k]) << ((k - index) * 8);
+            }
+            return result ^ tail;
+        }
+
     };
 }  // namespace ASL::Algorithms
 

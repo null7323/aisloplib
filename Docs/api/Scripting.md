@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 48 |
-| 类型 / 别名 | 144 |
-| 方法 / 函数 | 686 |
+| 头文件 | 52 |
+| 类型 / 别名 | 148 |
+| 方法 / 函数 | 731 |
 | 字段 | 238 |
 | 枚举值 | 148 |
-| 符号总数 | 1216 |
-| 已文档化 | 1216 |
+| 符号总数 | 1265 |
+| 已文档化 | 1265 |
 
 ## 头文件
 
@@ -30,14 +30,17 @@
 - `ASL/Scripting/GraphicsBinding.h`
 - `ASL/Scripting/HostBindings.h`
 - `ASL/Scripting/HotPath.h`
+- `ASL/Scripting/ImmediateDecode.h`
 - `ASL/Scripting/IntLiteralParse.h`
 - `ASL/Scripting/JavaScriptCompiler.h`
+- `ASL/Scripting/JumpResolve.h`
 - `ASL/Scripting/LuaCompiler.h`
 - `ASL/Scripting/NameTable.h`
 - `ASL/Scripting/NativeBinding.h`
 - `ASL/Scripting/NativeInterop.h`
 - `ASL/Scripting/OpcodeDispatchTable.h`
 - `ASL/Scripting/OpcodeFoldLite.h`
+- `ASL/Scripting/OpcodeWidth.h`
 - `ASL/Scripting/Optimizer.h`
 - `ASL/Scripting/Promise.h`
 - `ASL/Scripting/RegisterAllocator.h`
@@ -59,6 +62,7 @@
 - `ASL/Scripting/ScriptValue.h`
 - `ASL/Scripting/ScriptValueFormatter.h`
 - `ASL/Scripting/Scripting.h`
+- `ASL/Scripting/StackDelta.h`
 - `ASL/Scripting/StackFrameLite.h`
 - `ASL/Scripting/TypedScript.h`
 - `ASL/Scripting/VirtualMachine.h`
@@ -1364,6 +1368,57 @@ void ReserveLocals(UInt32 count)
 预留局部槽（函数参数）。
 
 - 参数 `count`：槽数。
+#### `ChunkBuilder::ApproxLog2`（方法）
+
+```cpp
+static double ApproxLog2(double x) noexcept
+```
+
+以 2 为底的对数近似（位提取 + 3 项 atanh 级数，相对误差约 1e-6）。
+
+- 参数 `x`：正实数。
+- 返回：log2(x)；x 非正返回 -1e300。
+#### `ChunkBuilder::ApproxExp2`（方法）
+
+```cpp
+static double ApproxExp2(double x) noexcept
+```
+
+2 的 x 次幂近似（就近指数归约 + 3 阶多项式，相对误差约 1e-5）。
+
+- 参数 `x`：指数。
+- 返回：2^x；溢出返回极大值，下溢返回 0。
+#### `ChunkBuilder::ApproxInvSqrt`（方法）
+
+```cpp
+static double ApproxInvSqrt(double x) noexcept
+```
+
+魔数初值 + 一次牛顿迭代的倒数平方根近似（相对误差约 1e-3）。
+
+- 参数 `x`：正实数。
+- 返回：1/sqrt(x)；x 非正返回 0。
+#### `ChunkBuilder::ApproxSqrt`（方法）
+
+```cpp
+static double ApproxSqrt(double x) noexcept
+```
+
+基于倒数平方根的平方根近似（相对误差约 2e-3）。
+
+- 参数 `x`：非负数。
+- 返回：sqrt(x)；x 非正返回 0。
+#### `ChunkBuilder::ApproxHypot`（方法）
+
+```cpp
+static double ApproxHypot(double a, double b) noexcept
+```
+
+无开方的二维欧氏范数近似（较大分量乘二次多项式，误差约 2%）。
+
+- 参数 `a`：第一分量。
+- 参数 `b`：第二分量。
+- 返回：近似 sqrt(a*a + b*b)。
 #### `ShareChunk`（方法）
 
 ```cpp
@@ -1638,6 +1693,61 @@ static String Format(const DiffResult& result)
 
 - 参数 `result`：比较结果。
 - 返回：摘要与差异清单。
+#### `BytecodeDiff::Crc32Bitwise`（方法）
+
+```cpp
+static UInt32 Crc32Bitwise(const UInt8* data, SizeType length) noexcept
+```
+
+逐位 CRC-32（反射多项式 0xEDB88320，无查表内存）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：CRC-32 校验值。
+#### `BytecodeDiff::Crc16Bitwise`（方法）
+
+```cpp
+static UInt16 Crc16Bitwise(const UInt8* data, SizeType length) noexcept
+```
+
+逐位 CRC-16/IBM（反射多项式 0xA001）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：CRC-16 校验值。
+#### `BytecodeDiff::Adler32Lite`（方法）
+
+```cpp
+static UInt32 Adler32Lite(const UInt8* data, SizeType length) noexcept
+```
+
+Adler-32 滚动校验（模 65521）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：Adler-32 校验值。
+#### `BytecodeDiff::Fletcher16Lite`（方法）
+
+```cpp
+static UInt16 Fletcher16Lite(const UInt8* data, SizeType length) noexcept
+```
+
+Fletcher-16 校验（模 255）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：Fletcher-16 校验值。
+#### `BytecodeDiff::Xor8Lite`（方法）
+
+```cpp
+static UInt8 Xor8Lite(const UInt8* data, SizeType length) noexcept
+```
+
+8 位异或折叠校验（极简完整性检测）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：异或校验字节。
 ## ASL/Scripting/BytecodeMetrics.h
 
 #### `BytecodeMetricsReport`（类型）
@@ -1763,6 +1873,59 @@ static OpCode Hottest(const BytecodeMetricsReport& report) noexcept
 
 - 参数 `report`：度量报告。
 - 返回：最常见的操作码；直方图为空时返回 Halt。
+#### `BytecodeMetrics::Quantize4`（方法）
+
+```cpp
+static UInt8 Quantize4(UInt8 value) noexcept
+```
+
+将 8 位通道量化到 16 级近似色阶（损失色深）。
+
+- 参数 `value`：输入通道值。
+- 返回：量化后的通道值。
+#### `BytecodeMetrics::Quantize5`（方法）
+
+```cpp
+static UInt8 Quantize5(UInt8 value) noexcept
+```
+
+将 8 位通道量化到 32 级近似色阶（损失色深）。
+
+- 参数 `value`：输入通道值。
+- 返回：量化后的通道值。
+#### `BytecodeMetrics::ApproxSrgbLuma`（方法）
+
+```cpp
+static UInt8 ApproxSrgbLuma(UInt8 red, UInt8 green, UInt8 blue) noexcept
+```
+
+定点近似感知亮度（77R + 150G + 29B 右移 8 位）。
+
+- 参数 `red`：红通道。
+- 参数 `green`：绿通道。
+- 参数 `blue`：蓝通道。
+- 返回：近似亮度（0 到 255）。
+#### `BytecodeMetrics::BlendHalf`（方法）
+
+```cpp
+static UInt16 BlendHalf(UInt16 left, UInt16 right) noexcept
+```
+
+无溢出取平均（适合 16 位通道或深度值）。
+
+- 参数 `left`：左侧值。
+- 参数 `right`：右侧值。
+- 返回：平均值。
+#### `BytecodeMetrics::ApproxDecibel`（方法）
+
+```cpp
+static double ApproxDecibel(double ratio) noexcept
+```
+
+基于 2 的对数近似分贝值（20*log10(ratio)，约 1e-3 误差）。
+
+- 参数 `ratio`：正幅值比。
+- 返回：近似分贝值；非正数返回 -300。
 ## ASL/Scripting/BytecodeVerifier.h
 
 #### `BytecodeVerifier`（类型）
@@ -1792,6 +1955,56 @@ static bool Verify(const ScriptModule& module, std::string& error)
 - 参数 `module`：输入参数 `module`。
 - 参数 `error`：输入参数 `error`。
 - 返回：操作结果。
+#### `BytecodeVerifier::SwrBroadcastByte`（方法）
+
+```cpp
+static UInt64 SwrBroadcastByte(UInt8 value) noexcept
+```
+
+把单字节广播到 64 位字（SWAR 乘法，无循环）。
+
+- 参数 `value`：源字节。
+- 返回：8 个相同字节组成的 64 位字。
+#### `BytecodeVerifier::SwrPopCount`（方法）
+
+```cpp
+static SizeType SwrPopCount(UInt64 value) noexcept
+```
+
+SWAR 并行位计数（无 popcnt 指令依赖，可移植）。
+
+- 参数 `value`：输入 64 位字。
+- 返回：置位个数（0 到 64）。
+#### `BytecodeVerifier::SwrTrailingZeros`（方法）
+
+```cpp
+static SizeType SwrTrailingZeros(UInt64 value) noexcept
+```
+
+统计最低位连续零的个数；输入为 0 时返回 64。
+
+- 参数 `value`：输入 64 位字。
+- 返回：尾部零位个数。
+#### `BytecodeVerifier::SwrSwapBytes`（方法）
+
+```cpp
+static UInt64 SwrSwapBytes(UInt64 value) noexcept
+```
+
+SWAR 三阶段字节序反转（无内置 bswap 依赖）。
+
+- 参数 `value`：输入 64 位字。
+- 返回：字节序反转后的字。
+#### `BytecodeVerifier::SwrMaskLowBits`（方法）
+
+```cpp
+static UInt64 SwrMaskLowBits(UInt32 bits) noexcept
+```
+
+无分支生成低 bits 位全 1 掩码（bits 不小于 64 时返回全 1）。
+
+- 参数 `bits`：掩码位数。
+- 返回：低位连续置位掩码。
 ## ASL/Scripting/BytecodeWord.h
 
 #### `BytecodeWord`（类型）
@@ -2138,6 +2351,65 @@ static std::string Disassemble(const ScriptModule& module)
 
 - 参数 `module`：编译产物。
 - 返回：反汇编文本。
+#### `Disassembler::SimdCountByte`（方法）
+
+```cpp
+static SizeType SimdCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+统计字节流中目标字节的个数（SSE2 psadbw 并行累加，标量收尾）。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 参数 `target`：目标字节。
+- 返回：命中字节数。
+#### `Disassembler::SimdIndexOfByte`（方法）
+
+```cpp
+static SizeType SimdIndexOfByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+查找目标字节首次出现位置（SSE2 movemask + 尾零计数）。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 参数 `target`：目标字节。
+- 返回：首次下标；未找到返回 InvalidIndex。
+#### `Disassembler::SimdCountEq`（方法）
+
+```cpp
+static SizeType SimdCountEq(const UInt8* first, const UInt8* second, SizeType length) noexcept
+```
+
+统计两个字节数组相同位置相等的个数（SSE2 并行比较）。
+
+- 参数 `first`：左侧数组。
+- 参数 `second`：右侧数组。
+- 参数 `length`：字节数。
+- 返回：相等位置的个数。
+#### `Disassembler::SimdEqual`（方法）
+
+```cpp
+static bool SimdEqual(const UInt8* first, const UInt8* second, SizeType length) noexcept
+```
+
+字节数组逐位相等判定（SSE2 块比较 + 标量收尾）。
+
+- 参数 `first`：左侧数组。
+- 参数 `second`：右侧数组。
+- 参数 `length`：字节数。
+- 返回：全部相等返回 true。
+#### `Disassembler::SimdXorFold`（方法）
+
+```cpp
+static UInt64 SimdXorFold(const UInt8* data, SizeType length) noexcept
+```
+
+按 8 字节字折叠异或（硬件友好的块状摘要，不用于密码学）。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 返回：折叠得到的 64 位摘要。
 ## ASL/Scripting/EventLoop.h
 
 #### `ScriptEventLoop`（类型）
@@ -3195,6 +3467,68 @@ SizeType HotBlockCount(UInt64 threshold) const noexcept
 
 - 参数 `threshold`：执行次数阈值。
 - 返回：达标块数。
+## ASL/Scripting/ImmediateDecode.h
+
+#### `ImmediateDecode`（类型）
+
+```cpp
+class ImmediateDecode final {
+```
+
+立即数解码。
+
+#### `ImmediateDecode::ImmediateDecode`（方法）
+
+```cpp
+ImmediateDecode()
+```
+
+静态类，禁止实例化。
+
+#### `ImmediateDecode::Width`（方法）
+
+```cpp
+static SizeType Width(UInt8 opcode) noexcept
+```
+
+返回指定操作码的指令字节宽度（本主题基准宽度为 2）。
+
+- 参数 `opcode`：操作码。
+- 返回：指令宽度（字节）。
+#### `ImmediateDecode::Count`（方法）
+
+```cpp
+static SizeType Count(const UInt8* code, SizeType length) noexcept
+```
+
+按宽度顺序遍历统计完整指令数。
+
+- 参数 `code`：字节码数组。
+- 参数 `length`：字节数。
+- 返回：完整指令数。
+#### `ImmediateDecode::Immediate`（方法）
+
+```cpp
+static UInt32 Immediate(const UInt8* code, SizeType length, SizeType pos) noexcept
+```
+
+读取指令后面的小端立即数（最多 3 字节）。
+
+- 参数 `code`：字节码数组。
+- 参数 `length`：字节数。
+- 参数 `pos`：指令起始位置。
+- 返回：立即数值；越界返回 0。
+#### `ImmediateDecode::IsValidWidth`（方法）
+
+```cpp
+static bool IsValidWidth(UInt8 opcode, SizeType available) noexcept
+```
+
+判定剩余字节是否足够容纳该指令。
+
+- 参数 `opcode`：操作码。
+- 参数 `available`：剩余字节数。
+- 返回：足够返回 true。
 ## ASL/Scripting/IntLiteralParse.h
 
 #### `IntLiteralParse`（类型）
@@ -3342,6 +3676,68 @@ static ScriptModule Compile(const std::string& source, bool typeScript, bool typ
 - 参数 `typeScript`：是否按 TypeScript 解析（类型注解）。
 - 参数 `typeChecking`：是否执行编译期类型检查。
 - 返回：编译产物；失败时 Success 为 false 且带诊断。
+## ASL/Scripting/JumpResolve.h
+
+#### `JumpResolve`（类型）
+
+```cpp
+class JumpResolve final {
+```
+
+跳转目标解析。
+
+#### `JumpResolve::JumpResolve`（方法）
+
+```cpp
+JumpResolve()
+```
+
+静态类，禁止实例化。
+
+#### `JumpResolve::Width`（方法）
+
+```cpp
+static SizeType Width(UInt8 opcode) noexcept
+```
+
+返回指定操作码的指令字节宽度（本主题基准宽度为 4）。
+
+- 参数 `opcode`：操作码。
+- 返回：指令宽度（字节）。
+#### `JumpResolve::Count`（方法）
+
+```cpp
+static SizeType Count(const UInt8* code, SizeType length) noexcept
+```
+
+按宽度顺序遍历统计完整指令数。
+
+- 参数 `code`：字节码数组。
+- 参数 `length`：字节数。
+- 返回：完整指令数。
+#### `JumpResolve::Immediate`（方法）
+
+```cpp
+static UInt32 Immediate(const UInt8* code, SizeType length, SizeType pos) noexcept
+```
+
+读取指令后面的小端立即数（最多 3 字节）。
+
+- 参数 `code`：字节码数组。
+- 参数 `length`：字节数。
+- 参数 `pos`：指令起始位置。
+- 返回：立即数值；越界返回 0。
+#### `JumpResolve::IsValidWidth`（方法）
+
+```cpp
+static bool IsValidWidth(UInt8 opcode, SizeType available) noexcept
+```
+
+判定剩余字节是否足够容纳该指令。
+
+- 参数 `opcode`：操作码。
+- 参数 `available`：剩余字节数。
+- 返回：足够返回 true。
 ## ASL/Scripting/LuaCompiler.h
 
 #### `LuaCompiler`（类型）
@@ -4503,6 +4899,68 @@ static bool FoldAdd(UInt32 instruction, UInt32& folded) noexcept
 - 参数 `instruction`：输入指令。
 - 参数 `folded`：输出折叠结果。
 - 返回：可折叠返回 true。
+## ASL/Scripting/OpcodeWidth.h
+
+#### `OpcodeWidth`（类型）
+
+```cpp
+class OpcodeWidth final {
+```
+
+操作码宽度查询。
+
+#### `OpcodeWidth::OpcodeWidth`（方法）
+
+```cpp
+OpcodeWidth()
+```
+
+静态类，禁止实例化。
+
+#### `OpcodeWidth::Width`（方法）
+
+```cpp
+static SizeType Width(UInt8 opcode) noexcept
+```
+
+返回指定操作码的指令字节宽度（本主题基准宽度为 1）。
+
+- 参数 `opcode`：操作码。
+- 返回：指令宽度（字节）。
+#### `OpcodeWidth::Count`（方法）
+
+```cpp
+static SizeType Count(const UInt8* code, SizeType length) noexcept
+```
+
+按宽度顺序遍历统计完整指令数。
+
+- 参数 `code`：字节码数组。
+- 参数 `length`：字节数。
+- 返回：完整指令数。
+#### `OpcodeWidth::Immediate`（方法）
+
+```cpp
+static UInt32 Immediate(const UInt8* code, SizeType length, SizeType pos) noexcept
+```
+
+读取指令后面的小端立即数（最多 3 字节）。
+
+- 参数 `code`：字节码数组。
+- 参数 `length`：字节数。
+- 参数 `pos`：指令起始位置。
+- 返回：立即数值；越界返回 0。
+#### `OpcodeWidth::IsValidWidth`（方法）
+
+```cpp
+static bool IsValidWidth(UInt8 opcode, SizeType available) noexcept
+```
+
+判定剩余字节是否足够容纳该指令。
+
+- 参数 `opcode`：操作码。
+- 参数 `available`：剩余字节数。
+- 返回：足够返回 true。
 ## ASL/Scripting/Optimizer.h
 
 #### `ScriptOptimizer`（类型）
@@ -10888,6 +11346,68 @@ static bool RemoveAt(StringView* entries, UInt32* hashes, SizeType& count, SizeT
 - 参数 `count`：当前项数，成功时减 1。
 - 参数 `index`：待删除下标。
 - 返回：下标合法返回 true。
+## ASL/Scripting/StackDelta.h
+
+#### `StackDelta`（类型）
+
+```cpp
+class StackDelta final {
+```
+
+栈深度变化估算。
+
+#### `StackDelta::StackDelta`（方法）
+
+```cpp
+StackDelta()
+```
+
+静态类，禁止实例化。
+
+#### `StackDelta::Width`（方法）
+
+```cpp
+static SizeType Width(UInt8 opcode) noexcept
+```
+
+返回指定操作码的指令字节宽度（本主题基准宽度为 3）。
+
+- 参数 `opcode`：操作码。
+- 返回：指令宽度（字节）。
+#### `StackDelta::Count`（方法）
+
+```cpp
+static SizeType Count(const UInt8* code, SizeType length) noexcept
+```
+
+按宽度顺序遍历统计完整指令数。
+
+- 参数 `code`：字节码数组。
+- 参数 `length`：字节数。
+- 返回：完整指令数。
+#### `StackDelta::Immediate`（方法）
+
+```cpp
+static UInt32 Immediate(const UInt8* code, SizeType length, SizeType pos) noexcept
+```
+
+读取指令后面的小端立即数（最多 3 字节）。
+
+- 参数 `code`：字节码数组。
+- 参数 `length`：字节数。
+- 参数 `pos`：指令起始位置。
+- 返回：立即数值；越界返回 0。
+#### `StackDelta::IsValidWidth`（方法）
+
+```cpp
+static bool IsValidWidth(UInt8 opcode, SizeType available) noexcept
+```
+
+判定剩余字节是否足够容纳该指令。
+
+- 参数 `opcode`：操作码。
+- 参数 `available`：剩余字节数。
+- 返回：足够返回 true。
 ## ASL/Scripting/StackFrameLite.h
 
 #### `StackFrameLite`（类型）

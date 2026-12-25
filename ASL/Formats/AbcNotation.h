@@ -76,6 +76,74 @@ namespace ASL::Formats
         {
             return !document.Key.IsEmpty();
         }
+
+        public:
+        /// <summary>Welford 单遍在线方差状态更新（数值稳定）。</summary>
+        /// <param name="mean">当前均值（原地更新）。</param>
+        /// <param name="m2">平方差累加（原地更新）。</param>
+        /// <param name="count">样本数（原地更新）。</param>
+        /// <param name="sample">新样本。</param>
+        /// <returns>无返回值。</returns>
+        static void WelfordUpdate(double& mean, double& m2, SizeType& count, double sample) noexcept
+        {
+            ++count;
+            const double delta = sample - mean;
+            mean += delta / static_cast<double>(count);
+            m2 += delta * (sample - mean);
+        }
+
+        /// <summary>由 Welford 状态得到样本方差。</summary>
+        /// <param name="m2">平方差累加。</param>
+        /// <param name="count">样本数。</param>
+        /// <returns>样本方差；样本不足两个返回 0。</returns>
+        [[nodiscard]] static double WelfordVariance(double m2, SizeType count) noexcept
+        {
+            return count < 2 ? 0.0 : m2 / static_cast<double>(count - 1);
+        }
+
+        /// <summary>最近秩分位数近似（要求输入已排序，不做插值）。</summary>
+        /// <param name="data">已排序数组。</param>
+        /// <param name="length">元素个数。</param>
+        /// <param name="quantile">分位比例，0 到 1。</param>
+        /// <returns>近似分位数；空数组返回 0。</returns>
+        [[nodiscard]] static double ApproxQuantile(const double* data, SizeType length, double quantile) noexcept
+        {
+            if (data == nullptr || length == 0) { return 0.0; }
+            if (quantile <= 0.0) { return data[0]; }
+            if (quantile >= 1.0) { return data[length - 1]; }
+            const double rank = quantile * static_cast<double>(length - 1);
+            const SizeType index = static_cast<SizeType>(rank + 0.5);
+            return data[index < length ? index : length - 1];
+        }
+
+        /// <summary>单遍指数移动平均更新（alpha 在 0 到 1 之间）。</summary>
+        /// <param name="ema">当前 EMA（原地更新）。</param>
+        /// <param name="sample">新样本。</param>
+        /// <param name="alpha">平滑系数。</param>
+        /// <returns>更新后的 EMA。</returns>
+        static double StreamingEma(double& ema, double sample, double alpha) noexcept
+        {
+            ema += (sample - ema) * alpha; return ema;
+        }
+
+        /// <summary>单遍扫描同时给出最小值和最大值。</summary>
+        /// <param name="data">输入数组。</param>
+        /// <param name="length">元素个数。</param>
+        /// <param name="low">输出最小值。</param>
+        /// <param name="high">输出最大值。</param>
+        /// <returns>无返回值；空数组输出 0。</returns>
+        static void MinMaxScan(const double* data, SizeType length, double& low, double& high) noexcept
+        {
+            if (data == nullptr || length == 0) { low = 0.0; high = 0.0; return; }
+            double lo = data[0], hi = data[0];
+            for (SizeType i = 1; i < length; ++i)
+            {
+                if (data[i] < lo) { lo = data[i]; }
+                if (data[i] > hi) { hi = data[i]; }
+            }
+            low = lo; high = hi;
+        }
+
     };
 }
 #endif  // ASL_FORMATS_ABCNOTATION_H

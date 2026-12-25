@@ -3326,6 +3326,166 @@ if [ "${MODE}" = "check" ]; then
         "ASL/CodeDom/CSharpAttributeParse.h"
         # 第 2071 批（字节码指令打包与常量折叠工具）
         "ASL/Scripting/OpcodeFoldLite.h"
+        # 第 2153 批（按空格切分与归一化词元）
+        "ASL/Text/SpaceTokenSplit.h"
+        # 第 2154 批（按逗号切分与归一化词元）
+        "ASL/Text/CommaTokenSplit.h"
+        # 第 2155 批（按下划线切分与归一化词元）
+        "ASL/Text/UnderscoreTokenSplit.h"
+        # 第 2156 批（按换行符切分与归一化词元）
+        "ASL/Text/LineTokenSplit.h"
+        # 第 2157 批（64 位零位游程编解码工具）
+        "ASL/Algorithms/ZeroRunCodec.h"
+        # 第 2158 批（64 位一位游程编解码工具）
+        "ASL/Algorithms/OneRunCodec.h"
+        # 第 2159 批（64 位零位游程编解码工具）
+        "ASL/Algorithms/BitRunCompress.h"
+        # 第 2160 批（64 位一位游程编解码工具）
+        "ASL/Algorithms/BitRunDecode.h"
+        # 第 2161 批（2 进制整数文本编解码）
+        "ASL/Serialization/Base2Text.h"
+        # 第 2162 批（8 进制整数文本编解码）
+        "ASL/Serialization/Base8Text.h"
+        # 第 2163 批（16 进制整数文本编解码）
+        "ASL/Serialization/Base16Text.h"
+        # 第 2164 批（36 进制整数文本编解码）
+        "ASL/Serialization/Base36Text.h"
+        # 第 2165 批（FNV-1a 64 位指纹）
+        "ASL/Cryptography/FnvFingerprint.h"
+        # 第 2166 批（DJB2 32 位指纹）
+        "ASL/Cryptography/Djb2Fingerprint.h"
+        # 第 2167 批（SDBM 32 位指纹）
+        "ASL/Cryptography/SdbmFingerprint.h"
+        # 第 2168 批（Jenkins one-at-a-time 指纹）
+        "ASL/Cryptography/JenkinsFingerprint.h"
+        # 第 2169 批（列求和工具）
+        "ASL/Data/ColumnSumLite.h"
+        # 第 2170 批（列均值工具）
+        "ASL/Data/ColumnAvgLite.h"
+        # 第 2171 批（列方差工具）
+        "ASL/Data/ColumnVarLite.h"
+        # 第 2172 批（列秩变换工具）
+        "ASL/Data/ColumnRankLite.h"
+        # 第 2173 批（提取路径最后一段工具）
+        "ASL/IO/PathLeaf.h"
+        # 第 2174 批（提取最后一段去扩展名工具）
+        "ASL/IO/PathStem.h"
+        # 第 2175 批（统计路径分隔层级工具）
+        "ASL/IO/PathDepthLite.h"
+        # 第 2176 批（统一路径分隔符工具）
+        "ASL/IO/PathSlashNorm.h"
+        # 第 2177 批（HTTP 头部名规范化工具）
+        "ASL/Net/HeaderCaseNorm.h"
+        # 第 2178 批（HTTP 头部值空白裁剪工具）
+        "ASL/Net/HeaderValueTrim.h"
+        # 第 2179 批（HTTP 逗号分隔令牌统计工具）
+        "ASL/Net/HeaderTokenSplit.h"
+        # 第 2180 批（HTTP q 值解析工具）
+        "ASL/Net/HeaderQuality.h"
+        # 第 2181 批（JSON 字符串片段解析）
+        "ASL/Serialization/JsonStringSpan.h"
+        # 第 2182 批（JSON 数字片段解析）
+        "ASL/Serialization/JsonNumberSpan.h"
+        # 第 2183 批（JSON 字符串转义）
+        "ASL/Serialization/JsonEscapeLite.h"
+        # 第 2184 批（JSON 字符串反转义）
+        "ASL/Serialization/JsonUnescapeLite.h"
+        # 第 2185 批（CSV 行字段计数）
+        "ASL/Formats/CsvFieldCount.h"
+        # 第 2186 批（CSV 行取字段）
+        "ASL/Formats/CsvFieldAt.h"
+        # 第 2187 批（CSV 引号剥离）
+        "ASL/Formats/CsvQuoteStrip.h"
+        # 第 2188 批（CSV 行拼接）
+        "ASL/Formats/CsvJoinLite.h"
+        # 第 2189 批（RGB 十六进制颜色解析）
+        "ASL/Imaging/RgbHexParse.h"
+        # 第 2190 批（RGB 十六进制颜色格式化）
+        "ASL/Imaging/RgbHexFormat.h"
+        # 第 2191 批（近似色相饱和度计算）
+        "ASL/Imaging/HslApprox.h"
+        # 第 2192 批（RGB 颜色混合）
+        "ASL/Imaging/ColorMixLite.h"
+        # 第 2193 批（曼哈顿距离工具）
+        "ASL/Geometry/ManhattanDist.h"
+        # 第 2194 批（切比雪夫距离工具）
+        "ASL/Geometry/ChebyshevDist.h"
+        # 第 2195 批（二维中点工具）
+        "ASL/Geometry/PointMidpoint.h"
+        # 第 2196 批（矩形包含判定工具）
+        "ASL/Geometry/BboxContains.h"
+        # 第 2197 批（方阵迹工具）
+        "ASL/Mathematics/MatrixTraceLite.h"
+        # 第 2198 批（主对角线提取工具）
+        "ASL/Mathematics/MatrixDiagExtract.h"
+        # 第 2199 批（行点积工具）
+        "ASL/Mathematics/MatrixRowDot.h"
+        # 第 2200 批（矩阵原地缩放工具）
+        "ASL/Mathematics/MatrixScaleInPlace.h"
+        # 第 2201 批（毫秒时长格式）
+        "ASL/Runtime/MillisFormat.h"
+        # 第 2202 批（秒时长格式）
+        "ASL/Runtime/SecondsFormat.h"
+        # 第 2203 批（时钟时间戳格式）
+        "ASL/Runtime/ClockStamp.h"
+        # 第 2204 批（时长分段）
+        "ASL/Runtime/DurationSplit.h"
+        # 第 2205 批（日志行前缀）
+        "ASL/Diagnostics/LogLinePrefix.h"
+        # 第 2206 批（日志级别编码）
+        "ASL/Diagnostics/LogLevelCode.h"
+        # 第 2207 批（日志敏感字段遮蔽）
+        "ASL/Diagnostics/LogRedactLite.h"
+        # 第 2208 批（日志键值提取）
+        "ASL/Diagnostics/LogFieldValue.h"
+        # 第 2209 批（环境变量布尔开关）
+        "ASL/Configuration/EnvFlag.h"
+        # 第 2210 批（键值行解析）
+        "ASL/Configuration/KeyValueLine.h"
+        # 第 2211 批（布尔文本解析）
+        "ASL/Configuration/BoolParseLite.h"
+        # 第 2212 批（配置节路径拼接）
+        "ASL/Configuration/SectionJoin.h"
+        # 第 2213 批（字节异或掩码）
+        "ASL/Buffers/XorMaskBytes.h"
+        # 第 2214 批（字节循环左移）
+        "ASL/Buffers/RolBytes.h"
+        # 第 2215 批（半字节交换）
+        "ASL/Buffers/NibbleSwap.h"
+        # 第 2216 批（字节直方图统计）
+        "ASL/Buffers/ByteHistogramLite.h"
+        # 第 2217 批（无符号 LEB128 往返）
+        "ASL/Serialization/Uleb128RoundTrip.h"
+        # 第 2218 批（有符号 LEB128 往返）
+        "ASL/Serialization/Sleb128RoundTrip.h"
+        # 第 2219 批（ZigZag 有符号映射）
+        "ASL/Serialization/ZigZagCode.h"
+        # 第 2220 批（变长流条目计数）
+        "ASL/Serialization/VarintStreamCount.h"
+        # 第 2221 批（最长递增子序列长度）
+        "ASL/Algorithms/LisLengthLite.h"
+        # 第 2222 批（最大相邻间隔）
+        "ASL/Algorithms/MaxGapLite.h"
+        # 第 2223 批（游程编码）
+        "ASL/Algorithms/RunLengthPairs.h"
+        # 第 2224 批（数组左旋）
+        "ASL/Algorithms/RotateLeftLite.h"
+        # 第 2225 批（操作码宽度查询）
+        "ASL/Scripting/OpcodeWidth.h"
+        # 第 2226 批（立即数解码）
+        "ASL/Scripting/ImmediateDecode.h"
+        # 第 2227 批（栈深度变化估算）
+        "ASL/Scripting/StackDelta.h"
+        # 第 2228 批（跳转目标解析）
+        "ASL/Scripting/JumpResolve.h"
+        # 第 2229 批（双曲正切近似）
+        "ASL/Mathematics/ApproxTanh.h"
+        # 第 2230 批（正弦近似）
+        "ASL/Mathematics/ApproxSinLite.h"
+        # 第 2231 批（余弦近似）
+        "ASL/Mathematics/ApproxCosLite.h"
+        # 第 2232 批（常用对数近似）
+        "ASL/Mathematics/ApproxLog10Lite.h"
     )
     for header in "${MODULE_HEADERS[@]}"; do
         "${CLANG}" "${FLAGS[@]}" -fsyntax-only \

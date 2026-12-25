@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 45 |
-| 类型 / 别名 | 141 |
-| 方法 / 函数 | 637 |
+| 头文件 | 49 |
+| 类型 / 别名 | 145 |
+| 方法 / 函数 | 682 |
 | 字段 | 141 |
 | 枚举值 | 72 |
-| 符号总数 | 991 |
-| 已文档化 | 991 |
+| 符号总数 | 1040 |
+| 已文档化 | 1040 |
 
 ## 头文件
 
@@ -27,9 +27,13 @@
 - `ASL/Diagnostics/HistogramBucketIndex.h`
 - `ASL/Diagnostics/HistogramKernels.h`
 - `ASL/Diagnostics/LatencyHistogram.h`
+- `ASL/Diagnostics/LogFieldValue.h`
 - `ASL/Diagnostics/LogFormatKernels.h`
+- `ASL/Diagnostics/LogLevelCode.h`
 - `ASL/Diagnostics/LogLevelName.h`
 - `ASL/Diagnostics/LogLevelParse.h`
+- `ASL/Diagnostics/LogLinePrefix.h`
+- `ASL/Diagnostics/LogRedactLite.h`
 - `ASL/Diagnostics/LogRedaction.h`
 - `ASL/Diagnostics/LogSampler.h`
 - `ASL/Diagnostics/LogSeverity.h`
@@ -908,6 +912,60 @@ static double Speedup(const BenchmarkResult& baseline, const BenchmarkResult& ca
 - 参数 `baseline`：基准用例结果。
 - 参数 `candidate`：候选用例结果。
 - 返回：加速比（baseline.Median / candidate.Median）。
+#### `BenchmarkRunner::LoHexDigit`（方法）
+
+```cpp
+static char LoHexDigit(UInt8 value) noexcept
+```
+
+查表取 4 位值的十六进制小写字符。
+
+- 参数 `value`：低 4 位有效的值。
+- 返回：对应十六进制字符。
+#### `BenchmarkRunner::FromHexDigit`（方法）
+
+```cpp
+static UInt8 FromHexDigit(char value) noexcept
+```
+
+十六进制字符转 4 位值；非法字符返回 255。
+
+- 参数 `value`：十六进制字符。
+- 返回：0 到 15 的值或 255。
+#### `BenchmarkRunner::DecimalDigits`（方法）
+
+```cpp
+static SizeType DecimalDigits(UInt64 value) noexcept
+```
+
+分支友好的十进制位数计算（按 10 的幂二分）。
+
+- 参数 `value`：无符号整数。
+- 返回：十进制位数，0 返回 1。
+#### `BenchmarkRunner::WriteDecimal`（方法）
+
+```cpp
+static SizeType WriteDecimal(UInt64 value, char* output, SizeType capacity) noexcept
+```
+
+把无符号整数写成十进制字节序列（不写结尾空字符）。
+
+- 参数 `value`：无符号整数。
+- 参数 `output`：输出缓冲区。
+- 参数 `capacity`：缓冲区容量。
+- 返回：实际写入字符数；容量不足返回 0。
+#### `BenchmarkRunner::ParseDecimalPrefix`（方法）
+
+```cpp
+static SizeType ParseDecimalPrefix(const char* text, SizeType length, UInt64& value) noexcept
+```
+
+解析十进制数字前缀，遇到非数字停止。
+
+- 参数 `text`：输入文本。
+- 参数 `length`：输入长度。
+- 参数 `value`：输出数值。
+- 返回：消费的字符数。
 ## ASL/Diagnostics/CodeAnalysis.h
 
 #### `AllowNullAttribute`（类型）
@@ -1856,6 +1914,59 @@ static Float64 Step(Float64 current, Float64 sample, Float64 alpha) noexcept
 - 参数 `sample`：新样本。
 - 参数 `alpha`：平滑系数（越界被钳制）。
 - 返回：更新后的均值。
+#### `EmaMeter::Mix64`（方法）
+
+```cpp
+static UInt64 Mix64(UInt64 value) noexcept
+```
+
+Murmur3 64 位雪崩混合（无分支、无随机访问）。
+
+- 参数 `value`：输入整数。
+- 返回：混合后的 64 位值。
+#### `EmaMeter::Mix32`（方法）
+
+```cpp
+static UInt64 Mix32(UInt32 value) noexcept
+```
+
+32 位整数扩位混合（低位分辨率友好）。
+
+- 参数 `value`：输入整数。
+- 返回：混合后的 64 位值。
+#### `EmaMeter::CombineHash`（方法）
+
+```cpp
+static UInt64 CombineHash(UInt64 seed, UInt64 value) noexcept
+```
+
+顺序敏感哈希组合（黄金比例混合）。
+
+- 参数 `seed`：已有哈希。
+- 参数 `value`：待混入的值。
+- 返回：组合后的哈希。
+#### `EmaMeter::HashBytesLite`（方法）
+
+```cpp
+static UInt64 HashBytesLite(const UInt8* data, SizeType length, UInt64 seed = 0) noexcept
+```
+
+短字节序列快速非密码学指纹（FNV-1a + 末尾雪崩）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `seed`：可选种子。
+- 返回：64 位指纹；空输入返回种子混合值。
+#### `EmaMeter::HashStringLite`（方法）
+
+```cpp
+static UInt64 HashStringLite(const char* text) noexcept
+```
+
+以空字符结尾字符串的快速指纹。
+
+- 参数 `text`：输入 C 字符串，可为 nullptr。
+- 返回：64 位指纹。
 #### `ThroughputStats`（类型）
 
 ```cpp
@@ -1958,6 +2069,62 @@ bool Average(double& value) const noexcept
 
 - 参数 `value`：成功时写入均值。
 - 返回：窗口非空返回 true。
+#### `ThroughputStats::ExtractBits`（方法）
+
+```cpp
+static UInt64 ExtractBits(UInt64 value, SizeType offset, SizeType width) noexcept
+```
+
+从 64 位字中提取任意位段；width 为 0 返回 0。
+
+- 参数 `value`：源字。
+- 参数 `offset`：起始位。
+- 参数 `width`：位宽。
+- 返回：提取的位段值。
+#### `ThroughputStats::InsertBits`（方法）
+
+```cpp
+static UInt64 InsertBits(UInt64 target, UInt64 field, SizeType offset, SizeType width) noexcept
+```
+
+把位段写入目标字的指定位置（先清零再写入）。
+
+- 参数 `target`：目标字。
+- 参数 `field`：待写入位段。
+- 参数 `offset`：起始位。
+- 参数 `width`：位宽。
+- 返回：更新后的字。
+#### `ThroughputStats::BitLength`（方法）
+
+```cpp
+static SizeType BitLength(UInt64 value) noexcept
+```
+
+整数最高置位位置加一（0 返回 0）。
+
+- 参数 `value`：输入无符号整数。
+- 返回：有效二进制位数。
+#### `ThroughputStats::RoundUpPow2`（方法）
+
+```cpp
+static UInt64 RoundUpPow2(UInt64 value) noexcept
+```
+
+向上取整到 2 的幂（不超过 2 的 63 次方）。
+
+- 参数 `value`：输入整数。
+- 返回：不小于输入的最小 2 的幂。
+#### `ThroughputStats::AlignDown`（方法）
+
+```cpp
+static UInt64 AlignDown(UInt64 value, UInt64 alignment) noexcept
+```
+
+按 2 的幂对齐向下取整；alignment 非 2 的幂时退化为加法取模。
+
+- 参数 `value`：输入值。
+- 参数 `alignment`：对齐粒度。
+- 返回：对齐后的值。
 #### `Ewma`（类型）
 
 ```cpp
@@ -2021,6 +2188,68 @@ static double Seed(const double* samples, SizeType count) noexcept
 - 参数 `samples`：样本数组。
 - 参数 `count`：样本数。
 - 返回：初值；空数组返回 0。
+#### `Ewma::HammingDistance`（方法）
+
+```cpp
+static SizeType HammingDistance(UInt64 left, UInt64 right) noexcept
+```
+
+两个 64 位字的汉明距离（SWAR 位计数）。
+
+- 参数 `left`：左侧字。
+- 参数 `right`：右侧字。
+- 返回：不同位的个数。
+#### `Ewma::JaccardBits`（方法）
+
+```cpp
+static double JaccardBits(UInt64 left, UInt64 right) noexcept
+```
+
+两个位集的 Jaccard 相似度（交集除以并集）。
+
+- 参数 `left`：左侧位集。
+- 参数 `right`：右侧位集。
+- 返回：0 到 1 的相似度。
+#### `Ewma::BoundedLevenshteinLite`（方法）
+
+```cpp
+static SizeType BoundedLevenshteinLite(const char* first, SizeType firstLength, const char* second, SizeType secondLength, SizeType limit) noexcept
+```
+
+带上限截断的编辑距离（第二串不超过 64 字符，超过上限返回 limit + 1）。
+
+- 参数 `first`：第一串。
+- 参数 `firstLength`：第一串长度。
+- 参数 `second`：第二串。
+- 参数 `secondLength`：第二串长度，须不大于 64。
+- 参数 `limit`：距离上限。
+- 返回：编辑距离；超过上限或未支持长度返回 limit + 1。
+#### `Ewma::ApproxSimilarity`（方法）
+
+```cpp
+static double ApproxSimilarity(const char* first, SizeType firstLength, const char* second, SizeType secondLength) noexcept
+```
+
+基于字节直方图的近似相似度（允许精度损失，线性时间）。
+
+- 参数 `first`：第一串。
+- 参数 `firstLength`：第一串长度。
+- 参数 `second`：第二串。
+- 参数 `secondLength`：第二串长度。
+- 返回：0 到 1 的相似度。
+#### `Ewma::CommonPrefixLength`（方法）
+
+```cpp
+static SizeType CommonPrefixLength(const char* first, SizeType firstLength, const char* second, SizeType secondLength) noexcept
+```
+
+公共前缀长度（每次比较 8 字节块的快速路径）。
+
+- 参数 `first`：第一串。
+- 参数 `firstLength`：第一串长度。
+- 参数 `second`：第二串。
+- 参数 `secondLength`：第二串长度。
+- 返回：公共前缀字符数。
 #### `SampleDown`（类型）
 
 ```cpp
@@ -2795,6 +3024,67 @@ static SizeType CountAbove(const UInt64* samples, SizeType count, UInt64 thresho
 - 参数 `count`：样本个数。
 - 参数 `threshold`：阈值。
 - 返回：个数。
+#### `HistogramKernels::PrefixSum`（方法）
+
+```cpp
+static void PrefixSum(const Int32* data, SizeType length, Int32* output) noexcept
+```
+
+前缀和扫描：output[i] 为 data[0..i] 之和。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `output`：输出数组。
+- 返回：无返回值；length 为 0 时不动作。
+#### `HistogramKernels::DiffArray`（方法）
+
+```cpp
+static void DiffArray(const Int32* data, SizeType length, Int32* output) noexcept
+```
+
+一阶差分：output[0] = data[0]，其余为 data[i] - data[i-1]。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `output`：输出数组。
+- 返回：无返回值。
+#### `HistogramKernels::RunningMax`（方法）
+
+```cpp
+static void RunningMax(const Int32* data, SizeType length, Int32* output) noexcept
+```
+
+前缀最大值扫描。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `output`：输出数组。
+- 返回：无返回值。
+#### `HistogramKernels::RunningMin`（方法）
+
+```cpp
+static void RunningMin(const Int32* data, SizeType length, Int32* output) noexcept
+```
+
+前缀最小值扫描。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `output`：输出数组。
+- 返回：无返回值。
+#### `HistogramKernels::RangeSumPrefix`（方法）
+
+```cpp
+static Int32 RangeSumPrefix(const Int32* prefix, SizeType length, SizeType from, SizeType to) noexcept
+```
+
+由前缀和数组求闭区间 [from, to] 的元素和。
+
+- 参数 `prefix`：前缀和数组。
+- 参数 `length`：数组长度。
+- 参数 `from`：起始下标。
+- 参数 `to`：结束下标（含）。
+- 返回：区间和；参数越界返回 0。
 ## ASL/Diagnostics/LatencyHistogram.h
 
 #### `LatencyHistogram`（类型）
@@ -2848,6 +3138,67 @@ static SizeType PercentileBucket(const SizeType* counts, SizeType count, UInt32 
 - 参数 `count`：桶数。
 - 参数 `percent`：百分位 0..100。
 - 返回：桶编号。
+## ASL/Diagnostics/LogFieldValue.h
+
+#### `LogFieldValue`（类型）
+
+```cpp
+class LogFieldValue final {
+```
+
+日志键值提取。
+
+#### `LogFieldValue::LogFieldValue`（方法）
+
+```cpp
+LogFieldValue()
+```
+
+静态类，禁止实例化。
+
+#### `LogFieldValue::Find`（方法）
+
+```cpp
+static StringView Find(StringView text, StringView key) noexcept
+```
+
+查找形如 key=value 的字段值（以空白或分号分隔）。
+
+- 参数 `text`：输入文本。
+- 参数 `key`：字段名。
+- 返回：字段值视图；未找到返回空视图。
+#### `LogFieldValue::HasKey`（方法）
+
+```cpp
+static bool HasKey(StringView text, StringView key) noexcept
+```
+
+判定文本是否含指定字段。
+
+- 参数 `text`：输入文本。
+- 参数 `key`：字段名。
+- 返回：存在返回 true。
+#### `LogFieldValue::FieldCount`（方法）
+
+```cpp
+static SizeType FieldCount(StringView text) noexcept
+```
+
+统计包含等号的空白或分号分隔片段数。
+
+- 参数 `text`：输入文本。
+- 返回：字段数。
+#### `LogFieldValue::KeyAt`（方法）
+
+```cpp
+static StringView KeyAt(StringView text, SizeType index) noexcept
+```
+
+取第 index 个含等号片段的键名。
+
+- 参数 `text`：输入文本。
+- 参数 `index`：序号。
+- 返回：键名视图。
 ## ASL/Diagnostics/LogFormatKernels.h
 
 #### `LogFormatKernels`（类型）
@@ -2923,6 +3274,65 @@ static SizeType PadRight(StringView text, SizeType width, char fill, String& out
 - 参数 `fill`：填充字符。
 - 参数 `output`：输出字符串（先清空）。
 - 返回：输出字节数。
+## ASL/Diagnostics/LogLevelCode.h
+
+#### `LogLevelCode`（类型）
+
+```cpp
+class LogLevelCode final {
+```
+
+日志级别编码。
+
+#### `LogLevelCode::LogLevelCode`（方法）
+
+```cpp
+LogLevelCode()
+```
+
+静态类，禁止实例化。
+
+#### `LogLevelCode::Code`（方法）
+
+```cpp
+static Int32 Code(StringView level) noexcept
+```
+
+把常见日志级别映射为数值（Trace=0 到 Fatal=5，未知返回 -1）。
+
+- 参数 `level`：级别名称。
+- 返回：级别编码。
+#### `LogLevelCode::AtLeast`（方法）
+
+```cpp
+static bool AtLeast(StringView level, Int32 minimum) noexcept
+```
+
+判定级别编码不低于阈值。
+
+- 参数 `level`：级别名称。
+- 参数 `minimum`：最低编码。
+- 返回：满足返回 true。
+#### `LogLevelCode::Name`（方法）
+
+```cpp
+static StringView Name(Int32 code) noexcept
+```
+
+数值编码转级别名称；越界返回空视图。
+
+- 参数 `code`：级别编码。
+- 返回：名称视图。
+#### `LogLevelCode::IsError`（方法）
+
+```cpp
+static bool IsError(StringView level) noexcept
+```
+
+判定级别是否为 ERROR 或 FATAL。
+
+- 参数 `level`：级别名称。
+- 返回：错误级别返回 true。
 ## ASL/Diagnostics/LogLevelName.h
 
 #### `LogLevelName`（类型）
@@ -2980,6 +3390,133 @@ static bool Parse(StringView name, UInt8& level)
 - 参数 `name`：级别名称，如 Trace/Debug/Info/Warn/Warning/Error/Fatal。
 - 参数 `level`：输出级别数值（0-5）。
 - 返回：识别成功返回 true。
+## ASL/Diagnostics/LogLinePrefix.h
+
+#### `LogLinePrefix`（类型）
+
+```cpp
+class LogLinePrefix final {
+```
+
+日志行前缀。
+
+#### `LogLinePrefix::LogLinePrefix`（方法）
+
+```cpp
+LogLinePrefix()
+```
+
+静态类，禁止实例化。
+
+#### `LogLinePrefix::Make`（方法）
+
+```cpp
+static String Make(StringView level, StringView tag) noexcept
+```
+
+组合日志前缀 [level] [tag]
+
+- 参数 `level`：级别文本。
+- 参数 `tag`：模块标签。
+- 返回：前缀文本。
+#### `LogLinePrefix::PrefixLength`（方法）
+
+```cpp
+static SizeType PrefixLength(StringView level, StringView tag) noexcept
+```
+
+计算日志前缀长度。
+
+- 参数 `level`：级别文本。
+- 参数 `tag`：模块标签。
+- 返回：前缀字符数。
+#### `LogLinePrefix::Prepend`（方法）
+
+```cpp
+static String Prepend(StringView level, StringView tag, StringView message) noexcept
+```
+
+给消息附加日志前缀。
+
+- 参数 `level`：级别文本。
+- 参数 `tag`：模块标签。
+- 参数 `message`：消息文本。
+- 返回：完整日志行。
+#### `LogLinePrefix::HasLevel`（方法）
+
+```cpp
+static bool HasLevel(StringView line, StringView level) noexcept
+```
+
+判定日志行是否以指定级别开头。
+
+- 参数 `line`：日志行。
+- 参数 `level`：级别文本。
+- 返回：匹配返回 true。
+## ASL/Diagnostics/LogRedactLite.h
+
+#### `LogRedactLite`（类型）
+
+```cpp
+class LogRedactLite final {
+```
+
+日志敏感字段遮蔽。
+
+#### `LogRedactLite::LogRedactLite`（方法）
+
+```cpp
+LogRedactLite()
+```
+
+静态类，禁止实例化。
+
+#### `LogRedactLite::Apply`（方法）
+
+```cpp
+static String Apply(StringView text, StringView secret, char mask) noexcept
+```
+
+把文本中所有出现的敏感串替换为等长遮蔽字符。
+
+- 参数 `text`：输入文本。
+- 参数 `secret`：敏感串。
+- 参数 `mask`：遮蔽字符。
+- 返回：脱敏后的文本。
+#### `LogRedactLite::Contains`（方法）
+
+```cpp
+static bool Contains(StringView text, StringView secret) noexcept
+```
+
+判定文本是否包含敏感串。
+
+- 参数 `text`：输入文本。
+- 参数 `secret`：敏感串。
+- 返回：包含返回 true。
+#### `LogRedactLite::Occurrences`（方法）
+
+```cpp
+static SizeType Occurrences(StringView text, StringView secret) noexcept
+```
+
+统计敏感串非重叠出现次数。
+
+- 参数 `text`：输入文本。
+- 参数 `secret`：敏感串。
+- 返回：出现次数。
+#### `LogRedactLite::MaskTail`（方法）
+
+```cpp
+static String MaskTail(StringView text, SizeType visible, char mask) noexcept
+```
+
+仅保留前 visible 个字符，其余以 mask 遮蔽。
+
+- 参数 `text`：输入文本。
+- 参数 `visible`：可见字符数。
+- 参数 `mask`：遮蔽字符。
+- 返回：遮蔽结果。
 ## ASL/Diagnostics/LogRedaction.h
 
 #### `LogRedaction`（类型）

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EmitterBuffer::Write（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-CodeDom.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-CodeDom.html">CodeDom</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>EmitterBuffer::Write</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/CodeDom/CodeDom.h</code> · 第 1312 行 · 命名空间 <code>ASL::CodeDom</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Write(StringView text) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>追加字符串视图。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>EmitterBuffer</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>text</code></td><td><code>StringView</code></td><td>待写入文本。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：实际写入字符数；未绑定返回 0。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/CodeDom/CodeDom.h&quot;
+
+using ExampleType = ASL::CodeDom::EmitterBuffer;
+ExampleType instance{};
+instance.Write(ASL::StringView(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>实际写入字符数；未绑定返回 0。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../CodeDom/method/EmitterBuffer_EmitterBuffer~20f2172963.html">EmitterBuffer::EmitterBuffer</a> <span class="badge">方法</span></li><li><a href="../../CodeDom/method/EmitterBuffer_Bind~3caf028916.html">EmitterBuffer::Bind</a> <span class="badge">方法</span></li><li><a href="../../CodeDom/method/EmitterBuffer_Clear~cf7f29b743.html">EmitterBuffer::Clear</a> <span class="badge">方法</span></li><li><a href="../../CodeDom/method/EmitterBuffer_Length~b0c69f5d60.html">EmitterBuffer::Length</a> <span class="badge">方法</span></li><li><a href="../../CodeDom/method/EmitterBuffer_Capacity~d2d85fb5ce.html">EmitterBuffer::Capacity</a> <span class="badge">方法</span></li><li><a href="../../CodeDom/method/EmitterBuffer_IsOverflow~2d1c1c1313.html">EmitterBuffer::IsOverflow</a> <span class="badge">方法</span></li><li><a href="../../CodeDom/method/EmitterBuffer_Write~1a5284f300.html">EmitterBuffer::Write</a> <span class="badge">方法</span></li><li><a href="../../CodeDom/method/EmitterBuffer_WriteChar~3e42286db5.html">EmitterBuffer::WriteChar</a> <span class="badge">方法</span></li><li><a href="../../CodeDom/method/EmitterBuffer_WriteIndent~d1b7e68d66.html">EmitterBuffer::WriteIndent</a> <span class="badge">方法</span></li><li><a href="../../CodeDom/method/EmitterBuffer_ToString~d0f82f8ca8.html">EmitterBuffer::ToString</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

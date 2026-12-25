@@ -386,6 +386,67 @@ namespace ASL::Mathematics
             }
             return left;
         }
+
+        public:
+        /// <summary>从 64 位字中提取任意位段；width 为 0 返回 0。</summary>
+        /// <param name="value">源字。</param>
+        /// <param name="offset">起始位。</param>
+        /// <param name="width">位宽。</param>
+        /// <returns>提取的位段值。</returns>
+        [[nodiscard]] static UInt64 ExtractBits(UInt64 value, SizeType offset, SizeType width) noexcept
+        {
+            if (width == 0 || offset >= 64) { return 0; }
+            const UInt64 shifted = value >> offset;
+            const UInt64 mask = width >= 64 - offset ? (~0ull << (64 - offset)) : ((1ull << width) - 1ull);
+            return shifted & mask;
+        }
+
+        /// <summary>把位段写入目标字的指定位置（先清零再写入）。</summary>
+        /// <param name="target">目标字。</param>
+        /// <param name="field">待写入位段。</param>
+        /// <param name="offset">起始位。</param>
+        /// <param name="width">位宽。</param>
+        /// <returns>更新后的字。</returns>
+        [[nodiscard]] static UInt64 InsertBits(UInt64 target, UInt64 field, SizeType offset, SizeType width) noexcept
+        {
+            if (width == 0 || offset >= 64) { return target; }
+            const UInt64 mask = width >= 64 - offset ? (~0ull << (64 - offset)) : ((1ull << width) - 1ull);
+            return (target & ~(mask << offset)) | ((field & mask) << offset);
+        }
+
+        /// <summary>整数最高置位位置加一（0 返回 0）。</summary>
+        /// <param name="value">输入无符号整数。</param>
+        /// <returns>有效二进制位数。</returns>
+        [[nodiscard]] static SizeType BitLength(UInt64 value) noexcept
+        {
+            SizeType bits = 0;
+            while (value != 0) { ++bits; value >>= 1; }
+            return bits;
+        }
+
+        /// <summary>向上取整到 2 的幂（不超过 2 的 63 次方）。</summary>
+        /// <param name="value">输入整数。</param>
+        /// <returns>不小于输入的最小 2 的幂。</returns>
+        [[nodiscard]] static UInt64 RoundUpPow2(UInt64 value) noexcept
+        {
+            if (value <= 1) { return 1; }
+            if (value > (1ull << 63)) { return 1ull << 63; }
+            UInt64 result = 1;
+            while (result < value) { result <<= 1; }
+            return result;
+        }
+
+        /// <summary>按 2 的幂对齐向下取整；alignment 非 2 的幂时退化为加法取模。</summary>
+        /// <param name="value">输入值。</param>
+        /// <param name="alignment">对齐粒度。</param>
+        /// <returns>对齐后的值。</returns>
+        [[nodiscard]] static UInt64 AlignDown(UInt64 value, UInt64 alignment) noexcept
+        {
+            if (alignment == 0) { return value; }
+            if ((alignment & (alignment - 1)) == 0) { return value & ~(alignment - 1); }
+            return value - (value % alignment);
+        }
+
     };
     // ---- 第 373 批追加：组合计数（排列秩、约瑟夫、分拆数、无偏博弈） ----
 
@@ -517,6 +578,76 @@ namespace ASL::Mathematics
             }
             return true;
         }
+
+        public:
+        /// <summary>前缀和扫描：output[i] 为 data[0..i] 之和。</summary>
+        /// <param name="data">输入数组。</param>
+        /// <param name="length">元素个数。</param>
+        /// <param name="output">输出数组。</param>
+        /// <returns>无返回值；length 为 0 时不动作。</returns>
+        static void PrefixSum(const Int32* data, SizeType length, Int32* output) noexcept
+        {
+            if (data == nullptr || output == nullptr) { return; }
+            Int32 running = 0;
+            for (SizeType i = 0; i < length; ++i) { running += data[i]; output[i] = running; }
+        }
+
+        /// <summary>一阶差分：output[0] = data[0]，其余为 data[i] - data[i-1]。</summary>
+        /// <param name="data">输入数组。</param>
+        /// <param name="length">元素个数。</param>
+        /// <param name="output">输出数组。</param>
+        /// <returns>无返回值。</returns>
+        static void DiffArray(const Int32* data, SizeType length, Int32* output) noexcept
+        {
+            if (data == nullptr || output == nullptr || length == 0) { return; }
+            output[0] = data[0];
+            for (SizeType i = 1; i < length; ++i) { output[i] = data[i] - data[i - 1]; }
+        }
+
+        /// <summary>前缀最大值扫描。</summary>
+        /// <param name="data">输入数组。</param>
+        /// <param name="length">元素个数。</param>
+        /// <param name="output">输出数组。</param>
+        /// <returns>无返回值。</returns>
+        static void RunningMax(const Int32* data, SizeType length, Int32* output) noexcept
+        {
+            if (data == nullptr || output == nullptr || length == 0) { return; }
+            Int32 running = data[0];
+            for (SizeType i = 0; i < length; ++i)
+            {
+                if (data[i] > running) { running = data[i]; }
+                output[i] = running;
+            }
+        }
+
+        /// <summary>前缀最小值扫描。</summary>
+        /// <param name="data">输入数组。</param>
+        /// <param name="length">元素个数。</param>
+        /// <param name="output">输出数组。</param>
+        /// <returns>无返回值。</returns>
+        static void RunningMin(const Int32* data, SizeType length, Int32* output) noexcept
+        {
+            if (data == nullptr || output == nullptr || length == 0) { return; }
+            Int32 running = data[0];
+            for (SizeType i = 0; i < length; ++i)
+            {
+                if (data[i] < running) { running = data[i]; }
+                output[i] = running;
+            }
+        }
+
+        /// <summary>由前缀和数组求闭区间 [from, to] 的元素和。</summary>
+        /// <param name="prefix">前缀和数组。</param>
+        /// <param name="length">数组长度。</param>
+        /// <param name="from">起始下标。</param>
+        /// <param name="to">结束下标（含）。</param>
+        /// <returns>区间和；参数越界返回 0。</returns>
+        [[nodiscard]] static Int32 RangeSumPrefix(const Int32* prefix, SizeType length, SizeType from, SizeType to) noexcept
+        {
+            if (prefix == nullptr || from > to || to >= length) { return 0; }
+            return prefix[to] - (from == 0 ? 0 : prefix[from - 1]);
+        }
+
     };
 
     // ========================================================================
@@ -655,6 +786,57 @@ namespace ASL::Mathematics
             }
             return position + 1;
         }
+
+        public:
+        /// <summary>xorshift64* 伪随机步进（统计近似，非密码学安全）。</summary>
+        /// <param name="state">原地更新的状态。</param>
+        /// <returns>64 位伪随机数。</returns>
+        static UInt64 Xorshift64(UInt64& state) noexcept
+        {
+            UInt64 x = state == 0 ? 0x9E3779B97F4A7C15ull : state;
+            x ^= x >> 12;
+            x ^= x << 25;
+            x ^= x >> 27;
+            state = x;
+            return x * 0x2545F4914F6CDD1Dull;
+        }
+
+        /// <summary>PCG 风格 32 位伪随机步进（线性同余 + 位移输出）。</summary>
+        /// <param name="state">原地更新的状态。</param>
+        /// <returns>32 位伪随机数。</returns>
+        static UInt32 Pcg32(UInt64& state) noexcept
+        {
+            state = state * 6364136223846793005ull + 1442695040888963407ull;
+            const UInt32 rotated = static_cast<UInt32>(((state >> 18u) ^ state) >> 27u);
+            const UInt32 shift = static_cast<UInt32>(state >> 59u);
+            return (rotated >> shift) | (rotated << ((32u - shift) & 31u));
+        }
+
+        /// <summary>快速 32 位线性同余伪随机步进（低位均匀性较弱）。</summary>
+        /// <param name="state">原地更新的状态。</param>
+        /// <returns>32 位伪随机数。</returns>
+        static UInt32 Lcg32(UInt32& state) noexcept
+        {
+            state = state * 1664525u + 1013904223u; return state;
+        }
+
+        /// <summary>把 xorshift64* 输出映射到 [0, 1) 区间（精度损失约 2 的 -53 次方）。</summary>
+        /// <param name="state">原地更新的状态。</param>
+        /// <returns>近似均匀随机浮点数。</returns>
+        static double ApproxUniform01(UInt64& state) noexcept
+        {
+            return static_cast<double>(Xorshift64(state) >> 11) * (1.0 / 9007199254740992.0);
+        }
+
+        /// <summary>取模缩放到 [0, bound)（存在取模偏置，适合非严格均匀场景）。</summary>
+        /// <param name="state">原地更新的状态。</param>
+        /// <param name="bound">上界，须大于 0。</param>
+        /// <returns>近似均匀的下标。</returns>
+        static UInt32 ApproxRandBelow(UInt64& state, UInt32 bound) noexcept
+        {
+            return bound == 0 ? 0u : static_cast<UInt32>(Xorshift64(state) % bound);
+        }
+
     };
 
     // ========================================================================
@@ -816,6 +998,57 @@ namespace ASL::Mathematics
             result = (n == 0) ? 1u : (static_cast<UInt64>(1) << (n - 1));
             return true;
         }
+
+        public:
+        /// <summary>把浮点数转为 Q16.16 定点数（截断，损失小数精度）。</summary>
+        /// <param name="value">浮点值。</param>
+        /// <returns>定点表示。</returns>
+        [[nodiscard]] static Int32 FixedFromDouble(double value) noexcept
+        {
+            return static_cast<Int32>(value * 65536.0);
+        }
+
+        /// <summary>把 Q16.16 定点数转为浮点数。</summary>
+        /// <param name="value">定点表示。</param>
+        /// <returns>浮点值。</returns>
+        [[nodiscard]] static double FixedToDouble(Int32 value) noexcept
+        {
+            return static_cast<double>(value) / 65536.0;
+        }
+
+        /// <summary>Q16.16 定点乘法（64 位中间量，末端四舍五入）。</summary>
+        /// <param name="left">左侧定点数。</param>
+        /// <param name="right">右侧定点数。</param>
+        /// <returns>乘积定点数。</returns>
+        [[nodiscard]] static Int32 FixedMul(Int32 left, Int32 right) noexcept
+        {
+            return static_cast<Int32>((static_cast<Int64>(left) * static_cast<Int64>(right) + 32768) >> 16);
+        }
+
+        /// <summary>Q16.16 定点除法；除数为 0 返回 0。</summary>
+        /// <param name="left">被除数。</param>
+        /// <param name="right">除数。</param>
+        /// <returns>商的定点数。</returns>
+        [[nodiscard]] static Int32 FixedDiv(Int32 left, Int32 right) noexcept
+        {
+            return right == 0 ? 0 : static_cast<Int32>((static_cast<Int64>(left) << 16) / right);
+        }
+
+        /// <summary>Q16.16 定点平方根近似（整数牛顿迭代，损失低位精度）。</summary>
+        /// <param name="value">非负定点数。</param>
+        /// <returns>平方根定点数；负数返回 0。</returns>
+        [[nodiscard]] static Int32 FixedSqrt(Int32 value) noexcept
+        {
+            if (value <= 0) { return 0; }
+            Int64 x = static_cast<Int64>(value);
+            Int64 guess = x < 65536 ? 65536 : x;
+            for (int i = 0; i < 12; ++i)
+            {
+                guess = (guess + (static_cast<Int64>(value) << 16) / guess) >> 1;
+            }
+            return static_cast<Int32>(guess);
+        }
+
     };
 
     // ========================================================================

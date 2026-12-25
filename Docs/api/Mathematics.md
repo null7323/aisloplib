@@ -4,16 +4,20 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 103 |
-| 类型 / 别名 | 377 |
-| 方法 / 函数 | 2083 |
+| 头文件 | 111 |
+| 类型 / 别名 | 385 |
+| 方法 / 函数 | 2148 |
 | 字段 | 655 |
 | 枚举值 | 54 |
-| 符号总数 | 3169 |
-| 已文档化 | 3169 |
+| 符号总数 | 3242 |
+| 已文档化 | 3242 |
 
 ## 头文件
 
+- `ASL/Mathematics/ApproxCosLite.h`
+- `ASL/Mathematics/ApproxLog10Lite.h`
+- `ASL/Mathematics/ApproxSinLite.h`
+- `ASL/Mathematics/ApproxTanh.h`
 - `ASL/Mathematics/AutoDiff.h`
 - `ASL/Mathematics/BerlekampMassey.h`
 - `ASL/Mathematics/BigFloat.h`
@@ -65,8 +69,12 @@
 - `ASL/Mathematics/Mathematics.h`
 - `ASL/Mathematics/Matrix.h`
 - `ASL/Mathematics/MatrixDecomposition.h`
+- `ASL/Mathematics/MatrixDiagExtract.h`
 - `ASL/Mathematics/MatrixFunctions.h`
 - `ASL/Mathematics/MatrixProfile.h`
+- `ASL/Mathematics/MatrixRowDot.h`
+- `ASL/Mathematics/MatrixScaleInPlace.h`
+- `ASL/Mathematics/MatrixTraceLite.h`
 - `ASL/Mathematics/MinHash.h`
 - `ASL/Mathematics/ModularArithmetic.h`
 - `ASL/Mathematics/ModularPolynomial.h`
@@ -118,6 +126,258 @@
 - `ASL/Mathematics/TimeSeries.h`
 - `ASL/Mathematics/Triangulation.h`
 
+## ASL/Mathematics/ApproxCosLite.h
+
+#### `ApproxCosLite`（类型）
+
+```cpp
+class ApproxCosLite final {
+```
+
+余弦近似。
+
+#### `ApproxCosLite::ApproxCosLite`（方法）
+
+```cpp
+ApproxCosLite()
+```
+
+静态类，禁止实例化。
+
+#### `ApproxCosLite::Compute`（方法）
+
+```cpp
+static double Compute(double x) noexcept
+```
+
+余弦近似（允许约 1e-3 量级精度损失，适合批量图形/统计计算）。
+
+- 参数 `x`：输入弧度或实数。
+- 返回：近似结果。
+#### `ApproxCosLite::Scaled`（方法）
+
+```cpp
+static double Scaled(double x, double scale) noexcept
+```
+
+对输入先缩放再计算近似值。
+
+- 参数 `x`：输入值。
+- 参数 `scale`：缩放系数。
+- 返回：近似结果。
+#### `ApproxCosLite::Clamped`（方法）
+
+```cpp
+static double Clamped(double x, double lower, double upper) noexcept
+```
+
+计算后将结果钳位到指定区间。
+
+- 参数 `x`：输入值。
+- 参数 `lower`：下界。
+- 参数 `upper`：上界。
+- 返回：钳位后的近似值。
+#### `ApproxCosLite::WithinError`（方法）
+
+```cpp
+static bool WithinError(double x, double expected, double tolerance) noexcept
+```
+
+判定近似结果与参考值的误差是否在容差内。
+
+- 参数 `x`：输入值。
+- 参数 `expected`：参考值。
+- 参数 `tolerance`：容差。
+- 返回：误差可接受返回 true。
+## ASL/Mathematics/ApproxLog10Lite.h
+
+#### `ApproxLog10Lite`（类型）
+
+```cpp
+class ApproxLog10Lite final {
+```
+
+常用对数近似。
+
+#### `ApproxLog10Lite::ApproxLog10Lite`（方法）
+
+```cpp
+ApproxLog10Lite()
+```
+
+静态类，禁止实例化。
+
+#### `ApproxLog10Lite::Compute`（方法）
+
+```cpp
+static double Compute(double x) noexcept
+```
+
+常用对数近似（允许约 1e-3 量级精度损失，适合批量图形/统计计算）。
+
+- 参数 `x`：输入弧度或实数。
+- 返回：近似结果。
+#### `ApproxLog10Lite::Scaled`（方法）
+
+```cpp
+static double Scaled(double x, double scale) noexcept
+```
+
+对输入先缩放再计算近似值。
+
+- 参数 `x`：输入值。
+- 参数 `scale`：缩放系数。
+- 返回：近似结果。
+#### `ApproxLog10Lite::Clamped`（方法）
+
+```cpp
+static double Clamped(double x, double lower, double upper) noexcept
+```
+
+计算后将结果钳位到指定区间。
+
+- 参数 `x`：输入值。
+- 参数 `lower`：下界。
+- 参数 `upper`：上界。
+- 返回：钳位后的近似值。
+#### `ApproxLog10Lite::WithinError`（方法）
+
+```cpp
+static bool WithinError(double x, double expected, double tolerance) noexcept
+```
+
+判定近似结果与参考值的误差是否在容差内。
+
+- 参数 `x`：输入值。
+- 参数 `expected`：参考值。
+- 参数 `tolerance`：容差。
+- 返回：误差可接受返回 true。
+## ASL/Mathematics/ApproxSinLite.h
+
+#### `ApproxSinLite`（类型）
+
+```cpp
+class ApproxSinLite final {
+```
+
+正弦近似。
+
+#### `ApproxSinLite::ApproxSinLite`（方法）
+
+```cpp
+ApproxSinLite()
+```
+
+静态类，禁止实例化。
+
+#### `ApproxSinLite::Compute`（方法）
+
+```cpp
+static double Compute(double x) noexcept
+```
+
+正弦近似（允许约 1e-3 量级精度损失，适合批量图形/统计计算）。
+
+- 参数 `x`：输入弧度或实数。
+- 返回：近似结果。
+#### `ApproxSinLite::Scaled`（方法）
+
+```cpp
+static double Scaled(double x, double scale) noexcept
+```
+
+对输入先缩放再计算近似值。
+
+- 参数 `x`：输入值。
+- 参数 `scale`：缩放系数。
+- 返回：近似结果。
+#### `ApproxSinLite::Clamped`（方法）
+
+```cpp
+static double Clamped(double x, double lower, double upper) noexcept
+```
+
+计算后将结果钳位到指定区间。
+
+- 参数 `x`：输入值。
+- 参数 `lower`：下界。
+- 参数 `upper`：上界。
+- 返回：钳位后的近似值。
+#### `ApproxSinLite::WithinError`（方法）
+
+```cpp
+static bool WithinError(double x, double expected, double tolerance) noexcept
+```
+
+判定近似结果与参考值的误差是否在容差内。
+
+- 参数 `x`：输入值。
+- 参数 `expected`：参考值。
+- 参数 `tolerance`：容差。
+- 返回：误差可接受返回 true。
+## ASL/Mathematics/ApproxTanh.h
+
+#### `ApproxTanh`（类型）
+
+```cpp
+class ApproxTanh final {
+```
+
+双曲正切近似。
+
+#### `ApproxTanh::ApproxTanh`（方法）
+
+```cpp
+ApproxTanh()
+```
+
+静态类，禁止实例化。
+
+#### `ApproxTanh::Compute`（方法）
+
+```cpp
+static double Compute(double x) noexcept
+```
+
+双曲正切近似（允许约 1e-3 量级精度损失，适合批量图形/统计计算）。
+
+- 参数 `x`：输入弧度或实数。
+- 返回：近似结果。
+#### `ApproxTanh::Scaled`（方法）
+
+```cpp
+static double Scaled(double x, double scale) noexcept
+```
+
+对输入先缩放再计算近似值。
+
+- 参数 `x`：输入值。
+- 参数 `scale`：缩放系数。
+- 返回：近似结果。
+#### `ApproxTanh::Clamped`（方法）
+
+```cpp
+static double Clamped(double x, double lower, double upper) noexcept
+```
+
+计算后将结果钳位到指定区间。
+
+- 参数 `x`：输入值。
+- 参数 `lower`：下界。
+- 参数 `upper`：上界。
+- 返回：钳位后的近似值。
+#### `ApproxTanh::WithinError`（方法）
+
+```cpp
+static bool WithinError(double x, double expected, double tolerance) noexcept
+```
+
+判定近似结果与参考值的误差是否在容差内。
+
+- 参数 `x`：输入值。
+- 参数 `expected`：参考值。
+- 参数 `tolerance`：容差。
+- 返回：误差可接受返回 true。
 ## ASL/Mathematics/AutoDiff.h
 
 #### `ReverseTape`（类型）
@@ -3045,6 +3305,68 @@ static UInt64 PowMod(UInt64 base, UInt64 exp, UInt64 mod) noexcept
 - 参数 `exp`：指数。
 - 参数 `mod`：模数。
 - 返回：结果，mod 为 1 返回 0，mod 为 0 返回 0。
+#### `BigModOps::HammingDistance`（方法）
+
+```cpp
+static SizeType HammingDistance(UInt64 left, UInt64 right) noexcept
+```
+
+两个 64 位字的汉明距离（SWAR 位计数）。
+
+- 参数 `left`：左侧字。
+- 参数 `right`：右侧字。
+- 返回：不同位的个数。
+#### `BigModOps::JaccardBits`（方法）
+
+```cpp
+static double JaccardBits(UInt64 left, UInt64 right) noexcept
+```
+
+两个位集的 Jaccard 相似度（交集除以并集）。
+
+- 参数 `left`：左侧位集。
+- 参数 `right`：右侧位集。
+- 返回：0 到 1 的相似度。
+#### `BigModOps::BoundedLevenshteinLite`（方法）
+
+```cpp
+static SizeType BoundedLevenshteinLite(const char* first, SizeType firstLength, const char* second, SizeType secondLength, SizeType limit) noexcept
+```
+
+带上限截断的编辑距离（第二串不超过 64 字符，超过上限返回 limit + 1）。
+
+- 参数 `first`：第一串。
+- 参数 `firstLength`：第一串长度。
+- 参数 `second`：第二串。
+- 参数 `secondLength`：第二串长度，须不大于 64。
+- 参数 `limit`：距离上限。
+- 返回：编辑距离；超过上限或未支持长度返回 limit + 1。
+#### `BigModOps::ApproxSimilarity`（方法）
+
+```cpp
+static double ApproxSimilarity(const char* first, SizeType firstLength, const char* second, SizeType secondLength) noexcept
+```
+
+基于字节直方图的近似相似度（允许精度损失，线性时间）。
+
+- 参数 `first`：第一串。
+- 参数 `firstLength`：第一串长度。
+- 参数 `second`：第二串。
+- 参数 `secondLength`：第二串长度。
+- 返回：0 到 1 的相似度。
+#### `BigModOps::CommonPrefixLength`（方法）
+
+```cpp
+static SizeType CommonPrefixLength(const char* first, SizeType firstLength, const char* second, SizeType secondLength) noexcept
+```
+
+公共前缀长度（每次比较 8 字节块的快速路径）。
+
+- 参数 `first`：第一串。
+- 参数 `firstLength`：第一串长度。
+- 参数 `second`：第二串。
+- 参数 `secondLength`：第二串长度。
+- 返回：公共前缀字符数。
 ## ASL/Mathematics/BoundaryValue.h
 
 #### `BvpPoint`（类型）
@@ -3415,6 +3737,62 @@ static UInt64 Multinomial(const Collections::List<UInt32>& counts)
 
 - 参数 `counts`：各组数量。
 - 返回：多项式系数。
+#### `Combinatorics::ExtractBits`（方法）
+
+```cpp
+static UInt64 ExtractBits(UInt64 value, SizeType offset, SizeType width) noexcept
+```
+
+从 64 位字中提取任意位段；width 为 0 返回 0。
+
+- 参数 `value`：源字。
+- 参数 `offset`：起始位。
+- 参数 `width`：位宽。
+- 返回：提取的位段值。
+#### `Combinatorics::InsertBits`（方法）
+
+```cpp
+static UInt64 InsertBits(UInt64 target, UInt64 field, SizeType offset, SizeType width) noexcept
+```
+
+把位段写入目标字的指定位置（先清零再写入）。
+
+- 参数 `target`：目标字。
+- 参数 `field`：待写入位段。
+- 参数 `offset`：起始位。
+- 参数 `width`：位宽。
+- 返回：更新后的字。
+#### `Combinatorics::BitLength`（方法）
+
+```cpp
+static SizeType BitLength(UInt64 value) noexcept
+```
+
+整数最高置位位置加一（0 返回 0）。
+
+- 参数 `value`：输入无符号整数。
+- 返回：有效二进制位数。
+#### `Combinatorics::RoundUpPow2`（方法）
+
+```cpp
+static UInt64 RoundUpPow2(UInt64 value) noexcept
+```
+
+向上取整到 2 的幂（不超过 2 的 63 次方）。
+
+- 参数 `value`：输入整数。
+- 返回：不小于输入的最小 2 的幂。
+#### `Combinatorics::AlignDown`（方法）
+
+```cpp
+static UInt64 AlignDown(UInt64 value, UInt64 alignment) noexcept
+```
+
+按 2 的幂对齐向下取整；alignment 非 2 的幂时退化为加法取模。
+
+- 参数 `value`：输入值。
+- 参数 `alignment`：对齐粒度。
+- 返回：对齐后的值。
 #### `PermutationRank`（类型）
 
 ```cpp
@@ -3465,6 +3843,67 @@ static bool Unrank(UInt64 rank, UInt32 count, UInt32* permutation) noexcept
 - 参数 `count`：排列长度。
 - 参数 `permutation`：输出排列。
 - 返回：成功返回 true。
+#### `PermutationRank::PrefixSum`（方法）
+
+```cpp
+static void PrefixSum(const Int32* data, SizeType length, Int32* output) noexcept
+```
+
+前缀和扫描：output[i] 为 data[0..i] 之和。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `output`：输出数组。
+- 返回：无返回值；length 为 0 时不动作。
+#### `PermutationRank::DiffArray`（方法）
+
+```cpp
+static void DiffArray(const Int32* data, SizeType length, Int32* output) noexcept
+```
+
+一阶差分：output[0] = data[0]，其余为 data[i] - data[i-1]。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `output`：输出数组。
+- 返回：无返回值。
+#### `PermutationRank::RunningMax`（方法）
+
+```cpp
+static void RunningMax(const Int32* data, SizeType length, Int32* output) noexcept
+```
+
+前缀最大值扫描。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `output`：输出数组。
+- 返回：无返回值。
+#### `PermutationRank::RunningMin`（方法）
+
+```cpp
+static void RunningMin(const Int32* data, SizeType length, Int32* output) noexcept
+```
+
+前缀最小值扫描。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `output`：输出数组。
+- 返回：无返回值。
+#### `PermutationRank::RangeSumPrefix`（方法）
+
+```cpp
+static Int32 RangeSumPrefix(const Int32* prefix, SizeType length, SizeType from, SizeType to) noexcept
+```
+
+由前缀和数组求闭区间 [from, to] 的元素和。
+
+- 参数 `prefix`：前缀和数组。
+- 参数 `length`：数组长度。
+- 参数 `from`：起始下标。
+- 参数 `to`：结束下标（含）。
+- 返回：区间和；参数越界返回 0。
 #### `Josephus`（类型）
 
 ```cpp
@@ -3508,6 +3947,57 @@ static bool EliminationOrder(UInt32 n, UInt32 k, UInt32* order, SizeType capacit
 - 参数 `order`：输出缓冲，长度至少 `n`。
 - 参数 `capacity`：输出缓冲容量。
 - 返回：成功返回 true。
+#### `Josephus::Xorshift64`（方法）
+
+```cpp
+static UInt64 Xorshift64(UInt64& state) noexcept
+```
+
+xorshift64* 伪随机步进（统计近似，非密码学安全）。
+
+- 参数 `state`：原地更新的状态。
+- 返回：64 位伪随机数。
+#### `Josephus::Pcg32`（方法）
+
+```cpp
+static UInt32 Pcg32(UInt64& state) noexcept
+```
+
+PCG 风格 32 位伪随机步进（线性同余 + 位移输出）。
+
+- 参数 `state`：原地更新的状态。
+- 返回：32 位伪随机数。
+#### `Josephus::Lcg32`（方法）
+
+```cpp
+static UInt32 Lcg32(UInt32& state) noexcept
+```
+
+快速 32 位线性同余伪随机步进（低位均匀性较弱）。
+
+- 参数 `state`：原地更新的状态。
+- 返回：32 位伪随机数。
+#### `Josephus::ApproxUniform01`（方法）
+
+```cpp
+static double ApproxUniform01(UInt64& state) noexcept
+```
+
+把 xorshift64* 输出映射到 [0, 1) 区间（精度损失约 2 的 -53 次方）。
+
+- 参数 `state`：原地更新的状态。
+- 返回：近似均匀随机浮点数。
+#### `Josephus::ApproxRandBelow`（方法）
+
+```cpp
+static UInt32 ApproxRandBelow(UInt64& state, UInt32 bound) noexcept
+```
+
+取模缩放到 [0, bound)（存在取模偏置，适合非严格均匀场景）。
+
+- 参数 `state`：原地更新的状态。
+- 参数 `bound`：上界，须大于 0。
+- 返回：近似均匀的下标。
 #### `PartitionNumbers`（类型）
 
 ```cpp
@@ -3569,6 +4059,58 @@ static bool Compositions(UInt32 n, UInt64& result)
 - 参数 `n`：整数。
 - 参数 `result`：输出 1（n=0）或 2^(n-1)。
 - 返回：n ≤ 64 返回 true。
+#### `PartitionNumbers::FixedFromDouble`（方法）
+
+```cpp
+static Int32 FixedFromDouble(double value) noexcept
+```
+
+把浮点数转为 Q16.16 定点数（截断，损失小数精度）。
+
+- 参数 `value`：浮点值。
+- 返回：定点表示。
+#### `PartitionNumbers::FixedToDouble`（方法）
+
+```cpp
+static double FixedToDouble(Int32 value) noexcept
+```
+
+把 Q16.16 定点数转为浮点数。
+
+- 参数 `value`：定点表示。
+- 返回：浮点值。
+#### `PartitionNumbers::FixedMul`（方法）
+
+```cpp
+static Int32 FixedMul(Int32 left, Int32 right) noexcept
+```
+
+Q16.16 定点乘法（64 位中间量，末端四舍五入）。
+
+- 参数 `left`：左侧定点数。
+- 参数 `right`：右侧定点数。
+- 返回：乘积定点数。
+#### `PartitionNumbers::FixedDiv`（方法）
+
+```cpp
+static Int32 FixedDiv(Int32 left, Int32 right) noexcept
+```
+
+Q16.16 定点除法；除数为 0 返回 0。
+
+- 参数 `left`：被除数。
+- 参数 `right`：除数。
+- 返回：商的定点数。
+#### `PartitionNumbers::FixedSqrt`（方法）
+
+```cpp
+static Int32 FixedSqrt(Int32 value) noexcept
+```
+
+Q16.16 定点平方根近似（整数牛顿迭代，损失低位精度）。
+
+- 参数 `value`：非负定点数。
+- 返回：平方根定点数；负数返回 0。
 #### `ImpartialGames`（类型）
 
 ```cpp
@@ -14073,6 +14615,75 @@ static EigenResult<T> JacobiEigen(const Matrix<T>& matrix, SizeType maxSweeps = 
 - 参数 `matrix`：实对称方阵。
 - 参数 `maxSweeps`：最大扫描轮数。
 - 返回：降序特征对。
+## ASL/Mathematics/MatrixDiagExtract.h
+
+#### `MatrixDiagExtract`（类型）
+
+```cpp
+class MatrixDiagExtract final {
+```
+
+主对角线提取工具。
+
+#### `MatrixDiagExtract::MatrixDiagExtract`（方法）
+
+```cpp
+MatrixDiagExtract()
+```
+
+静态类，禁止实例化。
+
+#### `MatrixDiagExtract::Extract`（方法）
+
+```cpp
+static void Extract(const double* data, SizeType rows, SizeType cols, double* output) noexcept
+```
+
+提取主对角线到输出数组（长度取 rows 与 cols 较小值）。
+
+- 参数 `data`：行主序矩阵。
+- 参数 `rows`：行数。
+- 参数 `cols`：列数。
+- 参数 `output`：输出数组。
+- 返回：无返回值。
+#### `MatrixDiagExtract::ExtractRow`（方法）
+
+```cpp
+static void ExtractRow(const double* data, SizeType cols, SizeType row, double* output) noexcept
+```
+
+复制指定行到输出数组。
+
+- 参数 `data`：行主序矩阵。
+- 参数 `cols`：列数。
+- 参数 `row`：行号。
+- 参数 `output`：输出数组。
+- 返回：无返回值。
+#### `MatrixDiagExtract::ExtractCol`（方法）
+
+```cpp
+static void ExtractCol(const double* data, SizeType rows, SizeType cols, SizeType col, double* output) noexcept
+```
+
+复制指定列到输出数组。
+
+- 参数 `data`：行主序矩阵。
+- 参数 `rows`：行数。
+- 参数 `cols`：列数。
+- 参数 `col`：列号。
+- 参数 `output`：输出数组。
+- 返回：无返回值。
+#### `MatrixDiagExtract::DiagonalLength`（方法）
+
+```cpp
+static SizeType DiagonalLength(SizeType rows, SizeType cols) noexcept
+```
+
+主对角线元素个数。
+
+- 参数 `rows`：行数。
+- 参数 `cols`：列数。
+- 返回：对角线长度。
 ## ASL/Mathematics/MatrixFunctions.h
 
 #### `MatrixFunctionResult`（类型）
@@ -14187,6 +14798,202 @@ static MatrixFunctionResult<T> ExpmScaled(const Matrix<T>& matrix, Float64 time)
 - 参数 `time`：标量时间 t。
 - 返回：结果结构体。
 - 说明：直接把 A 的每个元素乘以 t 再走 Expm，比「先 expm 再逐元素求幂」更稳 （后者在 t 很大时会把中间误差指数放大）。t = 0 返回单位阵。
+## ASL/Mathematics/MatrixRowDot.h
+
+#### `MatrixRowDot`（类型）
+
+```cpp
+class MatrixRowDot final {
+```
+
+行点积工具。
+
+#### `MatrixRowDot::MatrixRowDot`（方法）
+
+```cpp
+MatrixRowDot()
+```
+
+静态类，禁止实例化。
+
+#### `MatrixRowDot::Compute`（方法）
+
+```cpp
+static double Compute(const double* data, SizeType cols, SizeType rowA, SizeType rowB) noexcept
+```
+
+计算两行逐元素点积。
+
+- 参数 `data`：行主序矩阵。
+- 参数 `cols`：列数。
+- 参数 `rowA`：第一行。
+- 参数 `rowB`：第二行。
+- 返回：点积结果。
+#### `MatrixRowDot::SelfDot`（方法）
+
+```cpp
+static double SelfDot(const double* data, SizeType cols, SizeType row) noexcept
+```
+
+计算某一行与自身的点积。
+
+- 参数 `data`：行主序矩阵。
+- 参数 `cols`：列数。
+- 参数 `row`：行号。
+- 返回：自点积。
+#### `MatrixRowDot::DotVector`（方法）
+
+```cpp
+static double DotVector(const double* row, const double* vector, SizeType length) noexcept
+```
+
+行向量与独立向量点积。
+
+- 参数 `row`：行向量。
+- 参数 `vector`：独立向量。
+- 参数 `length`：长度。
+- 返回：点积。
+#### `MatrixRowDot::Orthogonal`（方法）
+
+```cpp
+static bool Orthogonal(const double* data, SizeType cols, SizeType rowA, SizeType rowB) noexcept
+```
+
+判定两行是否近似正交（点积绝对值小于 1e-9）。
+
+- 参数 `data`：行主序矩阵。
+- 参数 `cols`：列数。
+- 参数 `rowA`：第一行。
+- 参数 `rowB`：第二行。
+- 返回：正交返回 true。
+## ASL/Mathematics/MatrixScaleInPlace.h
+
+#### `MatrixScaleInPlace`（类型）
+
+```cpp
+class MatrixScaleInPlace final {
+```
+
+矩阵原地缩放工具。
+
+#### `MatrixScaleInPlace::MatrixScaleInPlace`（方法）
+
+```cpp
+MatrixScaleInPlace()
+```
+
+静态类，禁止实例化。
+
+#### `MatrixScaleInPlace::Apply`（方法）
+
+```cpp
+static void Apply(double* data, SizeType count, double factor) noexcept
+```
+
+原地按 factor 缩放矩阵全部元素。
+
+- 参数 `data`：矩阵首地址。
+- 参数 `count`：元素总数。
+- 参数 `factor`：缩放系数。
+- 返回：无返回值。
+#### `MatrixScaleInPlace::ScaleRow`（方法）
+
+```cpp
+static void ScaleRow(double* data, SizeType cols, SizeType row, double factor) noexcept
+```
+
+原地缩放指定行。
+
+- 参数 `data`：行主序矩阵。
+- 参数 `cols`：列数。
+- 参数 `row`：行号。
+- 参数 `factor`：缩放系数。
+- 返回：无返回值。
+#### `MatrixScaleInPlace::Negate`（方法）
+
+```cpp
+static void Negate(double* data, SizeType count) noexcept
+```
+
+原地取反全部元素。
+
+- 参数 `data`：矩阵首地址。
+- 参数 `count`：元素总数。
+- 返回：无返回值。
+#### `MatrixScaleInPlace::Sum`（方法）
+
+```cpp
+static double Sum(const double* data, SizeType count) noexcept
+```
+
+计算矩阵元素总和。
+
+- 参数 `data`：矩阵首地址。
+- 参数 `count`：元素总数。
+- 返回：元素总和。
+## ASL/Mathematics/MatrixTraceLite.h
+
+#### `MatrixTraceLite`（类型）
+
+```cpp
+class MatrixTraceLite final {
+```
+
+方阵迹工具。
+
+#### `MatrixTraceLite::MatrixTraceLite`（方法）
+
+```cpp
+MatrixTraceLite()
+```
+
+静态类，禁止实例化。
+
+#### `MatrixTraceLite::Compute`（方法）
+
+```cpp
+static double Compute(const double* data, SizeType rows, SizeType cols) noexcept
+```
+
+计算方阵主对角线元素之和；非方阵返回 0。
+
+- 参数 `data`：行主序矩阵。
+- 参数 `rows`：行数。
+- 参数 `cols`：列数。
+- 返回：对角线之和。
+#### `MatrixTraceLite::AntiDiagonal`（方法）
+
+```cpp
+static double AntiDiagonal(const double* data, SizeType n) noexcept
+```
+
+计算反对角线元素之和（n 阶方阵）。
+
+- 参数 `data`：行主序矩阵。
+- 参数 `n`：阶数。
+- 返回：反对角线之和。
+#### `MatrixTraceLite::IsSquare`（方法）
+
+```cpp
+static bool IsSquare(SizeType rows, SizeType cols) noexcept
+```
+
+判定行列数是否相等。
+
+- 参数 `rows`：行数。
+- 参数 `cols`：列数。
+- 返回：方阵返回 true。
+#### `MatrixTraceLite::MeanDiagonal`（方法）
+
+```cpp
+static double MeanDiagonal(const double* data, SizeType n) noexcept
+```
+
+主对角线均值；空矩阵返回 0。
+
+- 参数 `data`：行主序矩阵。
+- 参数 `n`：阶数。
+- 返回：对角线均值。
 ## ASL/Mathematics/MinHash.h
 
 #### `DeriveMinHash`（方法）

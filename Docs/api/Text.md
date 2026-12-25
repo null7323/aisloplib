@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 147 |
-| 类型 / 别名 | 299 |
-| 方法 / 函数 | 1230 |
+| 头文件 | 151 |
+| 类型 / 别名 | 303 |
+| 方法 / 函数 | 1279 |
 | 字段 | 221 |
 | 枚举值 | 123 |
-| 符号总数 | 1873 |
-| 已文档化 | 1873 |
+| 符号总数 | 1926 |
+| 已文档化 | 1926 |
 
 ## 头文件
 
@@ -41,6 +41,7 @@
 - `ASL/Text/CodePointOps.h`
 - `ASL/Text/CollapseWhitespace.h`
 - `ASL/Text/ColumnLayoutKernels.h`
+- `ASL/Text/CommaTokenSplit.h`
 - `ASL/Text/CommonPrefixScan.h`
 - `ASL/Text/ContainsIgnoreCase.h`
 - `ASL/Text/CountChar.h`
@@ -71,6 +72,7 @@
 - `ASL/Text/LineScanKernels.h`
 - `ASL/Text/LineSliceKernels.h`
 - `ASL/Text/LineStartsScan.h`
+- `ASL/Text/LineTokenSplit.h`
 - `ASL/Text/LineWrapGreedy.h`
 - `ASL/Text/MarkdownRenderer.h`
 - `ASL/Text/MorseCode.h`
@@ -104,6 +106,7 @@
 - `ASL/Text/SlugifySuite.h`
 - `ASL/Text/SnakeToCamel.h`
 - `ASL/Text/SpaceCollapseScan.h`
+- `ASL/Text/SpaceTokenSplit.h`
 - `ASL/Text/Sparkline.h`
 - `ASL/Text/SprintfFormat.h`
 - `ASL/Text/SqlLikeMatch.h`
@@ -128,6 +131,7 @@
 - `ASL/Text/TomlLite.h`
 - `ASL/Text/Transliteration.h`
 - `ASL/Text/TrimQuotes.h`
+- `ASL/Text/UnderscoreTokenSplit.h`
 - `ASL/Text/Unicode.h`
 - `ASL/Text/UnicodeEscapeDecode.h`
 - `ASL/Text/UnicodeString.h`
@@ -656,6 +660,57 @@ static SizeType FindIgnoreCase(StringView text, StringView pattern) noexcept
 - 参数 `text`：被搜索文本。
 - 参数 `pattern`：模式串。
 - 返回：下标；未找到返回 InvalidIndex。
+#### `AsciiCaseKernels::Xorshift64`（方法）
+
+```cpp
+static UInt64 Xorshift64(UInt64& state) noexcept
+```
+
+xorshift64* 伪随机步进（统计近似，非密码学安全）。
+
+- 参数 `state`：原地更新的状态。
+- 返回：64 位伪随机数。
+#### `AsciiCaseKernels::Pcg32`（方法）
+
+```cpp
+static UInt32 Pcg32(UInt64& state) noexcept
+```
+
+PCG 风格 32 位伪随机步进（线性同余 + 位移输出）。
+
+- 参数 `state`：原地更新的状态。
+- 返回：32 位伪随机数。
+#### `AsciiCaseKernels::Lcg32`（方法）
+
+```cpp
+static UInt32 Lcg32(UInt32& state) noexcept
+```
+
+快速 32 位线性同余伪随机步进（低位均匀性较弱）。
+
+- 参数 `state`：原地更新的状态。
+- 返回：32 位伪随机数。
+#### `AsciiCaseKernels::ApproxUniform01`（方法）
+
+```cpp
+static double ApproxUniform01(UInt64& state) noexcept
+```
+
+把 xorshift64* 输出映射到 [0, 1) 区间（精度损失约 2 的 -53 次方）。
+
+- 参数 `state`：原地更新的状态。
+- 返回：近似均匀随机浮点数。
+#### `AsciiCaseKernels::ApproxRandBelow`（方法）
+
+```cpp
+static UInt32 ApproxRandBelow(UInt64& state, UInt32 bound) noexcept
+```
+
+取模缩放到 [0, bound)（存在取模偏置，适合非严格均匀场景）。
+
+- 参数 `state`：原地更新的状态。
+- 参数 `bound`：上界，须大于 0。
+- 返回：近似均匀的下标。
 ## ASL/Text/AsciiDigitTable.h
 
 #### `AsciiDigitTable`（类型）
@@ -727,6 +782,64 @@ static SizeType CountDigits(StringView text) noexcept
 
 - 参数 `text`：文本。
 - 返回：数字个数。
+#### `AsciiDigitTable::VarintSize`（方法）
+
+```cpp
+static SizeType VarintSize(UInt64 value) noexcept
+```
+
+LEB128 变长编码所需字节数。
+
+- 参数 `value`：待编码无符号整数。
+- 返回：字节数（1 到 10）。
+#### `AsciiDigitTable::VarintEncode`（方法）
+
+```cpp
+static SizeType VarintEncode(UInt64 value, UInt8* output, SizeType capacity) noexcept
+```
+
+把无符号整数写入 LEB128 变长字节流。
+
+- 参数 `value`：待编码整数。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：缓冲容量。
+- 返回：写入字节数；容量不足返回 0。
+#### `AsciiDigitTable::VarintDecode`（方法）
+
+```cpp
+static SizeType VarintDecode(const UInt8* data, SizeType length, UInt64& value) noexcept
+```
+
+解码 LEB128 变长无符号整数。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `value`：输出数值。
+- 返回：消费字节数；数据不完整返回 0。
+#### `AsciiDigitTable::SignedVarintEncode`（方法）
+
+```cpp
+static SizeType SignedVarintEncode(Int64 value, UInt8* output, SizeType capacity) noexcept
+```
+
+ZigZag + LEB128 编码有符号整数。
+
+- 参数 `value`：待编码整数。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：缓冲容量。
+- 返回：写入字节数；容量不足返回 0。
+#### `AsciiDigitTable::SignedVarintDecode`（方法）
+
+```cpp
+static SizeType SignedVarintDecode(const UInt8* data, SizeType length, Int64& value) noexcept
+```
+
+解码 ZigZag + LEB128 有符号整数。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `value`：输出数值。
+- 返回：消费字节数；数据不完整返回 0。
 ## ASL/Text/AsciiLowerTable.h
 
 #### `AsciiLowerTable`（类型）
@@ -805,6 +918,61 @@ static SizeType Count(StringView text)
 
 - 参数 `text`：输入文本。
 - 返回：单词数量。
+#### `AsciiWordCount::AsciiWhitespaceCount`（方法）
+
+```cpp
+static SizeType AsciiWhitespaceCount(const char* data, SizeType length) noexcept
+```
+
+统计 ASCII 空白字符个数（空格与 0x09 到 0x0D）。
+
+- 参数 `data`：输入文本。
+- 参数 `length`：字符数。
+- 返回：空白个数。
+#### `AsciiWordCount::AsciiDigitCount`（方法）
+
+```cpp
+static SizeType AsciiDigitCount(const char* data, SizeType length) noexcept
+```
+
+统计 ASCII 十进制数字个数。
+
+- 参数 `data`：输入文本。
+- 参数 `length`：字符数。
+- 返回：数字个数。
+#### `AsciiWordCount::AsciiLowerCount`（方法）
+
+```cpp
+static SizeType AsciiLowerCount(const char* data, SizeType length) noexcept
+```
+
+统计 ASCII 小写字母个数。
+
+- 参数 `data`：输入文本。
+- 参数 `length`：字符数。
+- 返回：小写字母个数。
+#### `AsciiWordCount::IsAllAscii`（方法）
+
+```cpp
+static bool IsAllAscii(const char* data, SizeType length) noexcept
+```
+
+判定字节序列是否全部为 ASCII（非 0x80 以上字节）。
+
+- 参数 `data`：输入文本。
+- 参数 `length`：字符数。
+- 返回：全部为 ASCII 返回 true。
+#### `AsciiWordCount::AsciiWordCountInfra`（方法）
+
+```cpp
+static SizeType AsciiWordCountInfra(const char* data, SizeType length) noexcept
+```
+
+按 ASCII 字母数字分段统计词数（连续非字母数字视为分隔）。
+
+- 参数 `data`：输入文本。
+- 参数 `length`：字符数。
+- 返回：词数。
 ## ASL/Text/BaseEncoding.h
 
 #### `MakeDecodeTable`（方法）
@@ -1554,6 +1722,75 @@ static SizeType TotalWidth(const SizeType* widths, SizeType count) noexcept
 - 参数 `widths`：列宽数组。
 - 参数 `count`：列数。
 - 返回：总宽度。
+## ASL/Text/CommaTokenSplit.h
+
+#### `CommaTokenSplit`（类型）
+
+```cpp
+class CommaTokenSplit final {
+```
+
+按逗号切分与归一化词元。
+
+#### `CommaTokenSplit::CommaTokenSplit`（方法）
+
+```cpp
+CommaTokenSplit()
+```
+
+静态类，禁止实例化。
+
+#### `CommaTokenSplit::Split`（方法）
+
+```cpp
+static Collections::List<StringView> Split(StringView text) noexcept
+```
+
+按分隔符切分并返回非空词元视图列表（零拷贝）。
+
+- 参数 `text`：输入文本。
+- 返回：词元视图列表。
+#### `CommaTokenSplit::Count`（方法）
+
+```cpp
+static SizeType Count(StringView text) noexcept
+```
+
+统计按分隔符切分后的非空词元个数。
+
+- 参数 `text`：输入文本。
+- 返回：词元个数。
+#### `CommaTokenSplit::First`（方法）
+
+```cpp
+static StringView First(StringView text) noexcept
+```
+
+取首个非空词元；没有时返回空视图。
+
+- 参数 `text`：输入文本。
+- 返回：首个词元视图。
+#### `CommaTokenSplit::Longest`（方法）
+
+```cpp
+static StringView Longest(StringView text) noexcept
+```
+
+取最长的非空词元；长度相同时取最早出现者。
+
+- 参数 `text`：输入文本。
+- 返回：最长词元视图。
+#### `CommaTokenSplit::Normalize`（方法）
+
+```cpp
+static String Normalize(StringView text, char joiner) noexcept
+```
+
+把词元用指定连接符重新拼接。
+
+- 参数 `text`：输入文本。
+- 参数 `joiner`：连接字符。
+- 返回：拼接后的新字符串。
 ## ASL/Text/CommonPrefixScan.h
 
 #### `CommonPrefixScan`（类型）
@@ -3789,6 +4026,67 @@ static int Nibble(char ch) noexcept
 
 - 参数 `ch`：字符。
 - 返回：0-15；非法返回 -1。
+#### `HexKernels::WelfordUpdate`（方法）
+
+```cpp
+static void WelfordUpdate(double& mean, double& m2, SizeType& count, double sample) noexcept
+```
+
+Welford 单遍在线方差状态更新（数值稳定）。
+
+- 参数 `mean`：当前均值（原地更新）。
+- 参数 `m2`：平方差累加（原地更新）。
+- 参数 `count`：样本数（原地更新）。
+- 参数 `sample`：新样本。
+- 返回：无返回值。
+#### `HexKernels::WelfordVariance`（方法）
+
+```cpp
+static double WelfordVariance(double m2, SizeType count) noexcept
+```
+
+由 Welford 状态得到样本方差。
+
+- 参数 `m2`：平方差累加。
+- 参数 `count`：样本数。
+- 返回：样本方差；样本不足两个返回 0。
+#### `HexKernels::ApproxQuantile`（方法）
+
+```cpp
+static double ApproxQuantile(const double* data, SizeType length, double quantile) noexcept
+```
+
+最近秩分位数近似（要求输入已排序，不做插值）。
+
+- 参数 `data`：已排序数组。
+- 参数 `length`：元素个数。
+- 参数 `quantile`：分位比例，0 到 1。
+- 返回：近似分位数；空数组返回 0。
+#### `HexKernels::StreamingEma`（方法）
+
+```cpp
+static double StreamingEma(double& ema, double sample, double alpha) noexcept
+```
+
+单遍指数移动平均更新（alpha 在 0 到 1 之间）。
+
+- 参数 `ema`：当前 EMA（原地更新）。
+- 参数 `sample`：新样本。
+- 参数 `alpha`：平滑系数。
+- 返回：更新后的 EMA。
+#### `HexKernels::MinMaxScan`（方法）
+
+```cpp
+static void MinMaxScan(const double* data, SizeType length, double& low, double& high) noexcept
+```
+
+单遍扫描同时给出最小值和最大值。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `low`：输出最小值。
+- 参数 `high`：输出最大值。
+- 返回：无返回值；空数组输出 0。
 ## ASL/Text/HtmlEntities.h
 
 #### `HtmlEntityOptions`（类型）
@@ -4475,6 +4773,61 @@ static SizeType ColumnOf(StringView text, SizeType offset) noexcept
 - 参数 `text`：输入文本。
 - 参数 `offset`：字节偏移。
 - 返回：列号；偏移越界返回 0。
+#### `LineScanKernels::Crc32Bitwise`（方法）
+
+```cpp
+static UInt32 Crc32Bitwise(const UInt8* data, SizeType length) noexcept
+```
+
+逐位 CRC-32（反射多项式 0xEDB88320，无查表内存）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：CRC-32 校验值。
+#### `LineScanKernels::Crc16Bitwise`（方法）
+
+```cpp
+static UInt16 Crc16Bitwise(const UInt8* data, SizeType length) noexcept
+```
+
+逐位 CRC-16/IBM（反射多项式 0xA001）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：CRC-16 校验值。
+#### `LineScanKernels::Adler32Lite`（方法）
+
+```cpp
+static UInt32 Adler32Lite(const UInt8* data, SizeType length) noexcept
+```
+
+Adler-32 滚动校验（模 65521）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：Adler-32 校验值。
+#### `LineScanKernels::Fletcher16Lite`（方法）
+
+```cpp
+static UInt16 Fletcher16Lite(const UInt8* data, SizeType length) noexcept
+```
+
+Fletcher-16 校验（模 255）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：Fletcher-16 校验值。
+#### `LineScanKernels::Xor8Lite`（方法）
+
+```cpp
+static UInt8 Xor8Lite(const UInt8* data, SizeType length) noexcept
+```
+
+8 位异或折叠校验（极简完整性检测）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：异或校验字节。
 ## ASL/Text/LineSliceKernels.h
 
 #### `LineSliceKernels`（类型）
@@ -4597,6 +4950,75 @@ static bool LineRange(const SizeType* starts, SizeType lines, SizeType totalLeng
 - 参数 `begin`：输出行起点。
 - 参数 `end`：输出行终点（不含换行符）。
 - 返回：行存在返回 true。
+## ASL/Text/LineTokenSplit.h
+
+#### `LineTokenSplit`（类型）
+
+```cpp
+class LineTokenSplit final {
+```
+
+按换行符切分与归一化词元。
+
+#### `LineTokenSplit::LineTokenSplit`（方法）
+
+```cpp
+LineTokenSplit()
+```
+
+静态类，禁止实例化。
+
+#### `LineTokenSplit::Split`（方法）
+
+```cpp
+static Collections::List<StringView> Split(StringView text) noexcept
+```
+
+按分隔符切分并返回非空词元视图列表（零拷贝）。
+
+- 参数 `text`：输入文本。
+- 返回：词元视图列表。
+#### `LineTokenSplit::Count`（方法）
+
+```cpp
+static SizeType Count(StringView text) noexcept
+```
+
+统计按分隔符切分后的非空词元个数。
+
+- 参数 `text`：输入文本。
+- 返回：词元个数。
+#### `LineTokenSplit::First`（方法）
+
+```cpp
+static StringView First(StringView text) noexcept
+```
+
+取首个非空词元；没有时返回空视图。
+
+- 参数 `text`：输入文本。
+- 返回：首个词元视图。
+#### `LineTokenSplit::Longest`（方法）
+
+```cpp
+static StringView Longest(StringView text) noexcept
+```
+
+取最长的非空词元；长度相同时取最早出现者。
+
+- 参数 `text`：输入文本。
+- 返回：最长词元视图。
+#### `LineTokenSplit::Normalize`（方法）
+
+```cpp
+static String Normalize(StringView text, char joiner) noexcept
+```
+
+把词元用指定连接符重新拼接。
+
+- 参数 `text`：输入文本。
+- 参数 `joiner`：连接字符。
+- 返回：拼接后的新字符串。
 ## ASL/Text/LineWrapGreedy.h
 
 #### `LineWrapGreedy`（类型）
@@ -7812,6 +8234,75 @@ static SizeType CollapsedLength(const char* data, SizeType length, bool trimEnds
 - 参数 `length`：字节数。
 - 参数 `trimEnds`：是否去掉首尾空白。
 - 返回：折叠后的长度。
+## ASL/Text/SpaceTokenSplit.h
+
+#### `SpaceTokenSplit`（类型）
+
+```cpp
+class SpaceTokenSplit final {
+```
+
+按空格切分与归一化词元。
+
+#### `SpaceTokenSplit::SpaceTokenSplit`（方法）
+
+```cpp
+SpaceTokenSplit()
+```
+
+静态类，禁止实例化。
+
+#### `SpaceTokenSplit::Split`（方法）
+
+```cpp
+static Collections::List<StringView> Split(StringView text) noexcept
+```
+
+按分隔符切分并返回非空词元视图列表（零拷贝）。
+
+- 参数 `text`：输入文本。
+- 返回：词元视图列表。
+#### `SpaceTokenSplit::Count`（方法）
+
+```cpp
+static SizeType Count(StringView text) noexcept
+```
+
+统计按分隔符切分后的非空词元个数。
+
+- 参数 `text`：输入文本。
+- 返回：词元个数。
+#### `SpaceTokenSplit::First`（方法）
+
+```cpp
+static StringView First(StringView text) noexcept
+```
+
+取首个非空词元；没有时返回空视图。
+
+- 参数 `text`：输入文本。
+- 返回：首个词元视图。
+#### `SpaceTokenSplit::Longest`（方法）
+
+```cpp
+static StringView Longest(StringView text) noexcept
+```
+
+取最长的非空词元；长度相同时取最早出现者。
+
+- 参数 `text`：输入文本。
+- 返回：最长词元视图。
+#### `SpaceTokenSplit::Normalize`（方法）
+
+```cpp
+static String Normalize(StringView text, char joiner) noexcept
+```
+
+把词元用指定连接符重新拼接。
+
+- 参数 `text`：输入文本。
+- 参数 `joiner`：连接字符。
+- 返回：拼接后的新字符串。
 ## ASL/Text/SqlLikeMatch.h
 
 #### `SqlLikeMatch`（类型）
@@ -14259,6 +14750,75 @@ static StringView DeepUnwrap(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：最内层文本视图。
+## ASL/Text/UnderscoreTokenSplit.h
+
+#### `UnderscoreTokenSplit`（类型）
+
+```cpp
+class UnderscoreTokenSplit final {
+```
+
+按下划线切分与归一化词元。
+
+#### `UnderscoreTokenSplit::UnderscoreTokenSplit`（方法）
+
+```cpp
+UnderscoreTokenSplit()
+```
+
+静态类，禁止实例化。
+
+#### `UnderscoreTokenSplit::Split`（方法）
+
+```cpp
+static Collections::List<StringView> Split(StringView text) noexcept
+```
+
+按分隔符切分并返回非空词元视图列表（零拷贝）。
+
+- 参数 `text`：输入文本。
+- 返回：词元视图列表。
+#### `UnderscoreTokenSplit::Count`（方法）
+
+```cpp
+static SizeType Count(StringView text) noexcept
+```
+
+统计按分隔符切分后的非空词元个数。
+
+- 参数 `text`：输入文本。
+- 返回：词元个数。
+#### `UnderscoreTokenSplit::First`（方法）
+
+```cpp
+static StringView First(StringView text) noexcept
+```
+
+取首个非空词元；没有时返回空视图。
+
+- 参数 `text`：输入文本。
+- 返回：首个词元视图。
+#### `UnderscoreTokenSplit::Longest`（方法）
+
+```cpp
+static StringView Longest(StringView text) noexcept
+```
+
+取最长的非空词元；长度相同时取最早出现者。
+
+- 参数 `text`：输入文本。
+- 返回：最长词元视图。
+#### `UnderscoreTokenSplit::Normalize`（方法）
+
+```cpp
+static String Normalize(StringView text, char joiner) noexcept
+```
+
+把词元用指定连接符重新拼接。
+
+- 参数 `text`：输入文本。
+- 参数 `joiner`：连接字符。
+- 返回：拼接后的新字符串。
 ## ASL/Text/Unicode.h
 
 #### `UnicodeRange`（类型）

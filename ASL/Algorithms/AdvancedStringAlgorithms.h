@@ -403,6 +403,58 @@ namespace ASL::Algorithms
             }
             return -1;
         }
+
+        public:
+        /// <summary>把单字节广播到 64 位字（SWAR 乘法，无循环）。</summary>
+        /// <param name="value">源字节。</param>
+        /// <returns>8 个相同字节组成的 64 位字。</returns>
+        [[nodiscard]] static UInt64 SwrBroadcastByte(UInt8 value) noexcept
+        {
+            return 0x0101010101010101ull * static_cast<UInt64>(value);
+        }
+
+        /// <summary>SWAR 并行位计数（无 popcnt 指令依赖，可移植）。</summary>
+        /// <param name="value">输入 64 位字。</param>
+        /// <returns>置位个数（0 到 64）。</returns>
+        [[nodiscard]] static SizeType SwrPopCount(UInt64 value) noexcept
+        {
+            value = value - ((value >> 1) & 0x5555555555555555ull);
+            value = (value & 0x3333333333333333ull) + ((value >> 2) & 0x3333333333333333ull);
+            value = (value + (value >> 4)) & 0x0F0F0F0F0F0F0F0Full;
+            return static_cast<SizeType>((value * 0x0101010101010101ull) >> 56);
+        }
+
+        /// <summary>统计最低位连续零的个数；输入为 0 时返回 64。</summary>
+        /// <param name="value">输入 64 位字。</param>
+        /// <returns>尾部零位个数。</returns>
+        [[nodiscard]] static SizeType SwrTrailingZeros(UInt64 value) noexcept
+        {
+            if (value == 0) { return 64; }
+            SizeType count = 0;
+            while ((value & 1ull) == 0) { value >>= 1; ++count; }
+            return count;
+        }
+
+        /// <summary>SWAR 三阶段字节序反转（无内置 bswap 依赖）。</summary>
+        /// <param name="value">输入 64 位字。</param>
+        /// <returns>字节序反转后的字。</returns>
+        [[nodiscard]] static UInt64 SwrSwapBytes(UInt64 value) noexcept
+        {
+            value = ((value & 0x00FF00FF00FF00FFull) << 8) | ((value >> 8) & 0x00FF00FF00FF00FFull);
+            value = ((value & 0x0000FFFF0000FFFFull) << 16) | ((value >> 16) & 0x0000FFFF0000FFFFull);
+            return (value << 32) | (value >> 32);
+        }
+
+        /// <summary>无分支生成低 bits 位全 1 掩码（bits 不小于 64 时返回全 1）。</summary>
+        /// <param name="bits">掩码位数。</param>
+        /// <returns>低位连续置位掩码。</returns>
+        [[nodiscard]] static UInt64 SwrMaskLowBits(UInt32 bits) noexcept
+        {
+            if (bits == 0) { return 0; }
+            if (bits >= 64) { return ~0ull; }
+            return (1ull << bits) - 1ull;
+        }
+
     };
 
     // ========================================================================
@@ -691,6 +743,82 @@ namespace ASL::Algorithms
             }
             return data;
         }
+
+        public:
+        /// <summary>查表取 4 位值的十六进制小写字符。</summary>
+        /// <param name="value">低 4 位有效的值。</param>
+        /// <returns>对应十六进制字符。</returns>
+        [[nodiscard]] static char LoHexDigit(UInt8 value) noexcept
+        {
+            static constexpr char kDigits[] = "0123456789abcdef"; return kDigits[value & 0x0Fu];
+        }
+
+        /// <summary>十六进制字符转 4 位值；非法字符返回 255。</summary>
+        /// <param name="value">十六进制字符。</param>
+        /// <returns>0 到 15 的值或 255。</returns>
+        [[nodiscard]] static UInt8 FromHexDigit(char value) noexcept
+        {
+            if (value >= '0' && value <= '9') { return static_cast<UInt8>(value - '0'); }
+            if (value >= 'a' && value <= 'f') { return static_cast<UInt8>(value - 'a' + 10); }
+            if (value >= 'A' && value <= 'F') { return static_cast<UInt8>(value - 'A' + 10); }
+            return 255u;
+        }
+
+        /// <summary>分支友好的十进制位数计算（按 10 的幂二分）。</summary>
+        /// <param name="value">无符号整数。</param>
+        /// <returns>十进制位数，0 返回 1。</returns>
+        [[nodiscard]] static SizeType DecimalDigits(UInt64 value) noexcept
+        {
+            if (value < 10ull) { return 1; }
+            SizeType digits = 1;
+            UInt64 threshold = 10ull;
+            while (value >= threshold && threshold <= 10000000000000000000ull / 10ull)
+            {
+                ++digits;
+                threshold *= 10ull;
+            }
+            return digits;
+        }
+
+        /// <summary>把无符号整数写成十进制字节序列（不写结尾空字符）。</summary>
+        /// <param name="value">无符号整数。</param>
+        /// <param name="output">输出缓冲区。</param>
+        /// <param name="capacity">缓冲区容量。</param>
+        /// <returns>实际写入字符数；容量不足返回 0。</returns>
+        [[nodiscard]] static SizeType WriteDecimal(UInt64 value, char* output, SizeType capacity) noexcept
+        {
+            if (output == nullptr || capacity == 0) { return 0; }
+            const SizeType digits = DecimalDigits(value);
+            if (digits > capacity) { return 0; }
+            for (SizeType i = digits; i > 0; --i)
+            {
+                output[i - 1] = static_cast<char>('0' + value % 10ull);
+                value /= 10ull;
+            }
+            return digits;
+        }
+
+        /// <summary>解析十进制数字前缀，遇到非数字停止。</summary>
+        /// <param name="text">输入文本。</param>
+        /// <param name="length">输入长度。</param>
+        /// <param name="value">输出数值。</param>
+        /// <returns>消费的字符数。</returns>
+        [[nodiscard]] static SizeType ParseDecimalPrefix(const char* text, SizeType length, UInt64& value) noexcept
+        {
+            value = 0;
+            if (text == nullptr) { return 0; }
+            SizeType index = 0;
+            for (; index < length; ++index)
+            {
+                const char ch = text[index];
+                if (ch < '0' || ch > '9') { break; }
+                const UInt64 digit = static_cast<UInt64>(ch - '0');
+                if (value > (0xFFFFFFFFFFFFFFFFull - digit) / 10ull) { break; }
+                value = value * 10ull + digit;
+            }
+            return index;
+        }
+
     };
 
 }  // namespace ASL::Algorithms

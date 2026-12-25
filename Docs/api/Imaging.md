@@ -4,23 +4,25 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 25 |
-| 类型 / 别名 | 69 |
-| 方法 / 函数 | 292 |
+| 头文件 | 29 |
+| 类型 / 别名 | 73 |
+| 方法 / 函数 | 312 |
 | 字段 | 189 |
 | 枚举值 | 48 |
-| 符号总数 | 598 |
-| 已文档化 | 598 |
+| 符号总数 | 622 |
+| 已文档化 | 622 |
 
 ## 头文件
 
 - `ASL/Imaging/Analysis.h`
+- `ASL/Imaging/ColorMixLite.h`
 - `ASL/Imaging/Descriptors.h`
 - `ASL/Imaging/Exif.h`
 - `ASL/Imaging/Farbfeld.h`
 - `ASL/Imaging/Features.h`
 - `ASL/Imaging/Geometry.h`
 - `ASL/Imaging/Hdr.h`
+- `ASL/Imaging/HslApprox.h`
 - `ASL/Imaging/Ico.h`
 - `ASL/Imaging/Iff.h`
 - `ASL/Imaging/ImageBuffer.h`
@@ -34,6 +36,8 @@
 - `ASL/Imaging/PngCodec.h`
 - `ASL/Imaging/Processing.h`
 - `ASL/Imaging/Qoi.h`
+- `ASL/Imaging/RgbHexFormat.h`
+- `ASL/Imaging/RgbHexParse.h`
 - `ASL/Imaging/Segmentation.h`
 - `ASL/Imaging/Sgi.h`
 - `ASL/Imaging/Watershed.h`
@@ -363,6 +367,69 @@ inline bool TemplateMatch(const GrayImage& image, const GrayImage& pattern, Size
 - 参数 `bestY`：最佳位置左上角纵坐标。
 - 参数 `bestScore`：最佳得分（-1..1，1 表示完全一致）。
 - 返回：找到可用位置时 true；尺寸非法或模板方差为 0 时 false。
+## ASL/Imaging/ColorMixLite.h
+
+#### `ColorMixLite`（类型）
+
+```cpp
+class ColorMixLite final {
+```
+
+RGB 颜色混合。
+
+#### `ColorMixLite::ColorMixLite`（方法）
+
+```cpp
+ColorMixLite()
+```
+
+静态类，禁止实例化。
+
+#### `ColorMixLite::Channel`（方法）
+
+```cpp
+static UInt8 Channel(UInt8 left, UInt8 right, UInt32 weight) noexcept
+```
+
+按权重混合单通道（weight 为 0 到 256，近似线性插值）。
+
+- 参数 `left`：左侧通道。
+- 参数 `right`：右侧通道。
+- 参数 `weight`：右侧权重，0 到 256。
+- 返回：混合结果。
+#### `ColorMixLite::Packed`（方法）
+
+```cpp
+static UInt32 Packed(UInt32 a, UInt32 b, UInt32 weight) noexcept
+```
+
+混合两个 0xRRGGBB 打包颜色。
+
+- 参数 `a`：左侧颜色。
+- 参数 `b`：右侧颜色。
+- 参数 `weight`：右侧权重，0 到 256。
+- 返回：混合后的打包颜色。
+#### `ColorMixLite::Scale`（方法）
+
+```cpp
+static UInt32 Scale(UInt32 rgb, UInt32 factor) noexcept
+```
+
+按比例缩放打包颜色（factor 为 0 到 256）。
+
+- 参数 `rgb`：打包颜色。
+- 参数 `factor`：缩放系数。
+- 返回：缩放后的颜色。
+#### `ColorMixLite::Invert`（方法）
+
+```cpp
+static UInt32 Invert(UInt32 rgb) noexcept
+```
+
+按位反转 24 位 RGB 颜色。
+
+- 参数 `rgb`：打包颜色。
+- 返回：反色。
 ## ASL/Imaging/Descriptors.h
 
 #### `BriefDescriptor`（类型）
@@ -1858,6 +1925,72 @@ static bool Encode(const HdrImage& image, std::vector<UInt8>& output)
 - 参数 `image`：浮点 RGB 图像。
 - 参数 `output`：输出字节（覆盖旧内容）。
 - 返回：尺寸、浮点与像素数组长度合法时返回 true。
+## ASL/Imaging/HslApprox.h
+
+#### `HslApprox`（类型）
+
+```cpp
+class HslApprox final {
+```
+
+近似色相饱和度计算。
+
+#### `HslApprox::HslApprox`（方法）
+
+```cpp
+HslApprox()
+```
+
+静态类，禁止实例化。
+
+#### `HslApprox::HueApprox`（方法）
+
+```cpp
+static UInt8 HueApprox(UInt8 r, UInt8 g, UInt8 b) noexcept
+```
+
+粗略色相角映射到 0 到 255（允许色相量化误差）。
+
+- 参数 `r`：红通道。
+- 参数 `g`：绿通道。
+- 参数 `b`：蓝通道。
+- 返回：量化色相值。
+#### `HslApprox::SaturationApprox`（方法）
+
+```cpp
+static UInt8 SaturationApprox(UInt8 r, UInt8 g, UInt8 b) noexcept
+```
+
+粗略饱和度（最大值与最小值之差）。
+
+- 参数 `r`：红通道。
+- 参数 `g`：绿通道。
+- 参数 `b`：蓝通道。
+- 返回：0 到 255 的饱和度。
+#### `HslApprox::ValueApprox`（方法）
+
+```cpp
+static UInt8 ValueApprox(UInt8 r, UInt8 g, UInt8 b) noexcept
+```
+
+近似明度（三通道最大值）。
+
+- 参数 `r`：红通道。
+- 参数 `g`：绿通道。
+- 参数 `b`：蓝通道。
+- 返回：明度。
+#### `HslApprox::IsGray`（方法）
+
+```cpp
+static bool IsGray(UInt8 r, UInt8 g, UInt8 b) noexcept
+```
+
+判定三通道是否相等。
+
+- 参数 `r`：红通道。
+- 参数 `g`：绿通道。
+- 参数 `b`：蓝通道。
+- 返回：灰度返回 true。
 ## ASL/Imaging/Ico.h
 
 #### `IcoEntry`（类型）
@@ -4955,6 +5088,128 @@ static bool Decode(const std::vector<UInt8>& bytes, QoiImage& image)
 
 vector 版本。
 
+## ASL/Imaging/RgbHexFormat.h
+
+#### `RgbHexFormat`（类型）
+
+```cpp
+class RgbHexFormat final {
+```
+
+RGB 十六进制颜色格式化。
+
+#### `RgbHexFormat::RgbHexFormat`（方法）
+
+```cpp
+RgbHexFormat()
+```
+
+静态类，禁止实例化。
+
+#### `RgbHexFormat::Format`（方法）
+
+```cpp
+static String Format(UInt8 r, UInt8 g, UInt8 b) noexcept
+```
+
+格式化为带前导 # 的小写 6 位十六进制颜色。
+
+- 参数 `r`：红通道。
+- 参数 `g`：绿通道。
+- 参数 `b`：蓝通道。
+- 返回：颜色文本。
+#### `RgbHexFormat::FormatPacked`（方法）
+
+```cpp
+static String FormatPacked(UInt32 rgb) noexcept
+```
+
+格式化 0xRRGGBB 打包颜色。
+
+- 参数 `rgb`：打包颜色值。
+- 返回：颜色文本。
+#### `RgbHexFormat::EqualsPacked`（方法）
+
+```cpp
+static bool EqualsPacked(UInt32 rgb, StringView text) noexcept
+```
+
+判定打包颜色与文本颜色是否一致。
+
+- 参数 `rgb`：打包颜色。
+- 参数 `text`：颜色文本。
+- 返回：一致返回 true。
+#### `RgbHexFormat::Monochrome`（方法）
+
+```cpp
+static String Monochrome(UInt8 level) noexcept
+```
+
+生成灰度颜色文本。
+
+- 参数 `level`：灰度级别。
+- 返回：颜色文本。
+## ASL/Imaging/RgbHexParse.h
+
+#### `RgbHexParse`（类型）
+
+```cpp
+class RgbHexParse final {
+```
+
+RGB 十六进制颜色解析。
+
+#### `RgbHexParse::RgbHexParse`（方法）
+
+```cpp
+RgbHexParse()
+```
+
+静态类，禁止实例化。
+
+#### `RgbHexParse::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, UInt8& r, UInt8& g, UInt8& b) noexcept
+```
+
+解析 6 位十六进制 RGB 文本（可带前导 #）。
+
+- 参数 `text`：输入文本。
+- 参数 `r`：输出红通道。
+- 参数 `g`：输出绿通道。
+- 参数 `b`：输出蓝通道。
+- 返回：解析成功返回 true。
+#### `RgbHexParse::ToPacked`（方法）
+
+```cpp
+static UInt32 ToPacked(StringView text) noexcept
+```
+
+解析并打包为 0xRRGGBB；失败返回 0。
+
+- 参数 `text`：输入文本。
+- 返回：打包颜色值。
+#### `RgbHexParse::IsValid`（方法）
+
+```cpp
+static bool IsValid(StringView text) noexcept
+```
+
+判定文本是否为合法 6 位 RGB 十六进制颜色。
+
+- 参数 `text`：输入文本。
+- 返回：合法返回 true。
+#### `RgbHexParse::Normalize`（方法）
+
+```cpp
+static String Normalize(StringView text) noexcept
+```
+
+规范化为带 # 的小写 6 位颜色文本；非法返回空串。
+
+- 参数 `text`：输入文本。
+- 返回：规范化文本。
 ## ASL/Imaging/Segmentation.h
 
 #### `OtsuMultiThreshold`（方法）

@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 68 |
-| 类型 / 别名 | 179 |
-| 方法 / 函数 | 747 |
+| 头文件 | 72 |
+| 类型 / 别名 | 183 |
+| 方法 / 函数 | 792 |
 | 字段 | 152 |
 | 枚举值 | 52 |
-| 符号总数 | 1130 |
-| 已文档化 | 1130 |
+| 符号总数 | 1179 |
+| 已文档化 | 1179 |
 
 ## 头文件
 
@@ -35,6 +35,7 @@
 - `ASL/Cryptography/CtCompareBytes.h`
 - `ASL/Cryptography/Curves.h`
 - `ASL/Cryptography/DigestMixKernels.h`
+- `ASL/Cryptography/Djb2Fingerprint.h`
 - `ASL/Cryptography/Djb2Hash.h`
 - `ASL/Cryptography/Dsa.h`
 - `ASL/Cryptography/Ecdh.h`
@@ -43,6 +44,7 @@
 - `ASL/Cryptography/Encoding.h`
 - `ASL/Cryptography/Encoding85.h`
 - `ASL/Cryptography/Fnv1a32.h`
+- `ASL/Cryptography/FnvFingerprint.h`
 - `ASL/Cryptography/Hash.h`
 - `ASL/Cryptography/HashMixKernels.h`
 - `ASL/Cryptography/HexNibbleDecode.h`
@@ -50,6 +52,7 @@
 - `ASL/Cryptography/HmacDrbg.h`
 - `ASL/Cryptography/HmacXorPad.h`
 - `ASL/Cryptography/IncrementalHash.h`
+- `ASL/Cryptography/JenkinsFingerprint.h`
 - `ASL/Cryptography/JenkinsOneAtATime.h`
 - `ASL/Cryptography/KeyWrap.h`
 - `ASL/Cryptography/LuhnCheck.h`
@@ -67,6 +70,7 @@
 - `ASL/Cryptography/RotateBits.h`
 - `ASL/Cryptography/Rsa.h`
 - `ASL/Cryptography/Scrypt.h`
+- `ASL/Cryptography/SdbmFingerprint.h`
 - `ASL/Cryptography/SdbmHash.h`
 - `ASL/Cryptography/Sha3.h`
 - `ASL/Cryptography/Sha384.h`
@@ -1467,6 +1471,59 @@ static bool Validate(const char* text, SizeType length) noexcept
 - 参数 `text`：输入文本。
 - 参数 `length`：字符数。
 - 返回：合法返回 true。
+#### `Base32Kernels::Mix64`（方法）
+
+```cpp
+static UInt64 Mix64(UInt64 value) noexcept
+```
+
+Murmur3 64 位雪崩混合（无分支、无随机访问）。
+
+- 参数 `value`：输入整数。
+- 返回：混合后的 64 位值。
+#### `Base32Kernels::Mix32`（方法）
+
+```cpp
+static UInt64 Mix32(UInt32 value) noexcept
+```
+
+32 位整数扩位混合（低位分辨率友好）。
+
+- 参数 `value`：输入整数。
+- 返回：混合后的 64 位值。
+#### `Base32Kernels::CombineHash`（方法）
+
+```cpp
+static UInt64 CombineHash(UInt64 seed, UInt64 value) noexcept
+```
+
+顺序敏感哈希组合（黄金比例混合）。
+
+- 参数 `seed`：已有哈希。
+- 参数 `value`：待混入的值。
+- 返回：组合后的哈希。
+#### `Base32Kernels::HashBytesLite`（方法）
+
+```cpp
+static UInt64 HashBytesLite(const UInt8* data, SizeType length, UInt64 seed = 0) noexcept
+```
+
+短字节序列快速非密码学指纹（FNV-1a + 末尾雪崩）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `seed`：可选种子。
+- 返回：64 位指纹；空输入返回种子混合值。
+#### `Base32Kernels::HashStringLite`（方法）
+
+```cpp
+static UInt64 HashStringLite(const char* text) noexcept
+```
+
+以空字符结尾字符串的快速指纹。
+
+- 参数 `text`：输入 C 字符串，可为 nullptr。
+- 返回：64 位指纹。
 ## ASL/Cryptography/Base45.h
 
 #### `Base45`（类型）
@@ -1644,6 +1701,62 @@ static SizeType Decode(const char* text, SizeType length, UInt8* output, SizeTyp
 - 参数 `output`：输出缓冲。
 - 参数 `written`：输出字节数。
 - 返回：消耗字符数，非法返回 0。
+#### `Base64StreamKernels::ExtractBits`（方法）
+
+```cpp
+static UInt64 ExtractBits(UInt64 value, SizeType offset, SizeType width) noexcept
+```
+
+从 64 位字中提取任意位段；width 为 0 返回 0。
+
+- 参数 `value`：源字。
+- 参数 `offset`：起始位。
+- 参数 `width`：位宽。
+- 返回：提取的位段值。
+#### `Base64StreamKernels::InsertBits`（方法）
+
+```cpp
+static UInt64 InsertBits(UInt64 target, UInt64 field, SizeType offset, SizeType width) noexcept
+```
+
+把位段写入目标字的指定位置（先清零再写入）。
+
+- 参数 `target`：目标字。
+- 参数 `field`：待写入位段。
+- 参数 `offset`：起始位。
+- 参数 `width`：位宽。
+- 返回：更新后的字。
+#### `Base64StreamKernels::BitLength`（方法）
+
+```cpp
+static SizeType BitLength(UInt64 value) noexcept
+```
+
+整数最高置位位置加一（0 返回 0）。
+
+- 参数 `value`：输入无符号整数。
+- 返回：有效二进制位数。
+#### `Base64StreamKernels::RoundUpPow2`（方法）
+
+```cpp
+static UInt64 RoundUpPow2(UInt64 value) noexcept
+```
+
+向上取整到 2 的幂（不超过 2 的 63 次方）。
+
+- 参数 `value`：输入整数。
+- 返回：不小于输入的最小 2 的幂。
+#### `Base64StreamKernels::AlignDown`（方法）
+
+```cpp
+static UInt64 AlignDown(UInt64 value, UInt64 alignment) noexcept
+```
+
+按 2 的幂对齐向下取整；alignment 非 2 的幂时退化为加法取模。
+
+- 参数 `value`：输入值。
+- 参数 `alignment`：对齐粒度。
+- 返回：对齐后的值。
 ## ASL/Cryptography/Blake2.h
 
 #### `Blake2b`（类型）
@@ -2162,6 +2275,65 @@ static void Zeroize(void* buffer, SizeType length) noexcept
 
 - 参数 `buffer`：目标缓冲。
 - 参数 `length`：字节数。
+#### `ConstantTime::SimdCountByte`（方法）
+
+```cpp
+static SizeType SimdCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+统计字节流中目标字节的个数（SSE2 psadbw 并行累加，标量收尾）。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 参数 `target`：目标字节。
+- 返回：命中字节数。
+#### `ConstantTime::SimdIndexOfByte`（方法）
+
+```cpp
+static SizeType SimdIndexOfByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+查找目标字节首次出现位置（SSE2 movemask + 尾零计数）。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 参数 `target`：目标字节。
+- 返回：首次下标；未找到返回 InvalidIndex。
+#### `ConstantTime::SimdCountEq`（方法）
+
+```cpp
+static SizeType SimdCountEq(const UInt8* first, const UInt8* second, SizeType length) noexcept
+```
+
+统计两个字节数组相同位置相等的个数（SSE2 并行比较）。
+
+- 参数 `first`：左侧数组。
+- 参数 `second`：右侧数组。
+- 参数 `length`：字节数。
+- 返回：相等位置的个数。
+#### `ConstantTime::SimdEqual`（方法）
+
+```cpp
+static bool SimdEqual(const UInt8* first, const UInt8* second, SizeType length) noexcept
+```
+
+字节数组逐位相等判定（SSE2 块比较 + 标量收尾）。
+
+- 参数 `first`：左侧数组。
+- 参数 `second`：右侧数组。
+- 参数 `length`：字节数。
+- 返回：全部相等返回 true。
+#### `ConstantTime::SimdXorFold`（方法）
+
+```cpp
+static UInt64 SimdXorFold(const UInt8* data, SizeType length) noexcept
+```
+
+按 8 字节字折叠异或（硬件友好的块状摘要，不用于密码学）。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 返回：折叠得到的 64 位摘要。
 ## ASL/Cryptography/Crc.h
 
 #### `Crc`（类型）
@@ -2346,6 +2518,60 @@ static Parameters Crc8() noexcept
 CRC-8：poly 0x07，SMBus PEC / 1-Wire / MIFARE 等使用（与 CRC-8/ATM 同参数）。
 
 - 返回：width=8 poly=0x07 init=0x00 refin=false refout=false xorout=0x00 check=0xF4。
+#### `Crc::LoHexDigit`（方法）
+
+```cpp
+static char LoHexDigit(UInt8 value) noexcept
+```
+
+查表取 4 位值的十六进制小写字符。
+
+- 参数 `value`：低 4 位有效的值。
+- 返回：对应十六进制字符。
+#### `Crc::FromHexDigit`（方法）
+
+```cpp
+static UInt8 FromHexDigit(char value) noexcept
+```
+
+十六进制字符转 4 位值；非法字符返回 255。
+
+- 参数 `value`：十六进制字符。
+- 返回：0 到 15 的值或 255。
+#### `Crc::DecimalDigits`（方法）
+
+```cpp
+static SizeType DecimalDigits(UInt64 value) noexcept
+```
+
+分支友好的十进制位数计算（按 10 的幂二分）。
+
+- 参数 `value`：无符号整数。
+- 返回：十进制位数，0 返回 1。
+#### `Crc::WriteDecimal`（方法）
+
+```cpp
+static SizeType WriteDecimal(UInt64 value, char* output, SizeType capacity) noexcept
+```
+
+把无符号整数写成十进制字节序列（不写结尾空字符）。
+
+- 参数 `value`：无符号整数。
+- 参数 `output`：输出缓冲区。
+- 参数 `capacity`：缓冲区容量。
+- 返回：实际写入字符数；容量不足返回 0。
+#### `Crc::ParseDecimalPrefix`（方法）
+
+```cpp
+static SizeType ParseDecimalPrefix(const char* text, SizeType length, UInt64& value) noexcept
+```
+
+解析十进制数字前缀，遇到非数字停止。
+
+- 参数 `text`：输入文本。
+- 参数 `length`：输入长度。
+- 参数 `value`：输出数值。
+- 返回：消费的字符数。
 ## ASL/Cryptography/Crc16.h
 
 #### `Crc16`（类型）
@@ -2408,6 +2634,60 @@ static UInt16 ComputeWithInit(const UInt8* data, SizeType length, UInt16 initial
 - 参数 `length`：字节数。
 - 参数 `initial`：初始 CRC 状态。
 - 返回：CRC 结果。
+#### `Crc16::BlMin`（方法）
+
+```cpp
+static Int32 BlMin(Int32 left, Int32 right) noexcept
+```
+
+无分支最小值（算术选择，适合不可预测数据）。
+
+- 参数 `left`：第一个整数。
+- 参数 `right`：第二个整数。
+- 返回：较小者。
+#### `Crc16::BlMax`（方法）
+
+```cpp
+static Int32 BlMax(Int32 left, Int32 right) noexcept
+```
+
+无分支最大值（算术选择）。
+
+- 参数 `left`：第一个整数。
+- 参数 `right`：第二个整数。
+- 返回：较大者。
+#### `Crc16::BlClamp`（方法）
+
+```cpp
+static Int32 BlClamp(Int32 value, Int32 lower, Int32 upper) noexcept
+```
+
+无分支区间钳位（lower 不大于 upper）。
+
+- 参数 `value`：待钳位值。
+- 参数 `lower`：下界。
+- 参数 `upper`：上界。
+- 返回：钳位结果。
+#### `Crc16::BlAbs`（方法）
+
+```cpp
+static Int32 BlAbs(Int32 value) noexcept
+```
+
+无分支绝对值（INT32_MIN 按位返回其本身）。
+
+- 参数 `value`：输入整数。
+- 返回：绝对值。
+#### `Crc16::BlSign`（方法）
+
+```cpp
+static Int32 BlSign(Int32 value) noexcept
+```
+
+无分支符号函数：负数 -1，零 0，正数 1。
+
+- 参数 `value`：输入整数。
+- 返回：符号值。
 ## ASL/Cryptography/Crc32Combine.h
 
 #### `Crc32Combine`（类型）
@@ -3560,6 +3840,67 @@ static UInt32 Avalanche(const UInt8* data, SizeType length, UInt32 seed = 0u) no
 - 参数 `length`：字节数。
 - 参数 `seed`：初始种子。
 - 返回：32 位摘要。
+## ASL/Cryptography/Djb2Fingerprint.h
+
+#### `Djb2Fingerprint`（类型）
+
+```cpp
+class Djb2Fingerprint final {
+```
+
+DJB2 32 位指纹。
+
+#### `Djb2Fingerprint::Djb2Fingerprint`（方法）
+
+```cpp
+Djb2Fingerprint()
+```
+
+静态类，禁止实例化。
+
+#### `Djb2Fingerprint::Of`（方法）
+
+```cpp
+static UInt32 Of(StringView text) noexcept
+```
+
+计算文本的 DJB2 32 位指纹。
+
+- 参数 `text`：输入文本。
+- 返回：指纹值。
+#### `Djb2Fingerprint::OfBytes`（方法）
+
+```cpp
+static UInt32 OfBytes(const UInt8* data, SizeType length) noexcept
+```
+
+计算字节数组的 DJB2 32 位指纹。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 返回：指纹值。
+#### `Djb2Fingerprint::Combine`（方法）
+
+```cpp
+static UInt32 Combine(UInt32 left, UInt32 right) noexcept
+```
+
+顺序敏感地组合两个指纹。
+
+- 参数 `left`：左侧指纹。
+- 参数 `right`：右侧指纹。
+- 返回：组合指纹。
+#### `Djb2Fingerprint::Equal`（方法）
+
+```cpp
+static bool Equal(StringView left, StringView right) noexcept
+```
+
+先比指纹再逐字节确认（避免把哈希碰撞当成相等）。
+
+- 参数 `left`：左侧文本。
+- 参数 `right`：右侧文本。
+- 返回：内容相等返回 true。
 ## ASL/Cryptography/Djb2Hash.h
 
 #### `Djb2Hash`（类型）
@@ -5030,6 +5371,67 @@ static UInt32 Compute(StringView text)
 
 - 参数 `text`：输入文本。
 - 返回：32 位哈希值。
+## ASL/Cryptography/FnvFingerprint.h
+
+#### `FnvFingerprint`（类型）
+
+```cpp
+class FnvFingerprint final {
+```
+
+FNV-1a 64 位指纹。
+
+#### `FnvFingerprint::FnvFingerprint`（方法）
+
+```cpp
+FnvFingerprint()
+```
+
+静态类，禁止实例化。
+
+#### `FnvFingerprint::Of`（方法）
+
+```cpp
+static UInt32 Of(StringView text) noexcept
+```
+
+计算文本的 FNV-1a 64 位指纹。
+
+- 参数 `text`：输入文本。
+- 返回：指纹值。
+#### `FnvFingerprint::OfBytes`（方法）
+
+```cpp
+static UInt32 OfBytes(const UInt8* data, SizeType length) noexcept
+```
+
+计算字节数组的 FNV-1a 64 位指纹。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 返回：指纹值。
+#### `FnvFingerprint::Combine`（方法）
+
+```cpp
+static UInt32 Combine(UInt32 left, UInt32 right) noexcept
+```
+
+顺序敏感地组合两个指纹。
+
+- 参数 `left`：左侧指纹。
+- 参数 `right`：右侧指纹。
+- 返回：组合指纹。
+#### `FnvFingerprint::Equal`（方法）
+
+```cpp
+static bool Equal(StringView left, StringView right) noexcept
+```
+
+先比指纹再逐字节确认（避免把哈希碰撞当成相等）。
+
+- 参数 `left`：左侧文本。
+- 参数 `right`：右侧文本。
+- 返回：内容相等返回 true。
 ## ASL/Cryptography/Hash.h
 
 #### `Crc32`（类型）
@@ -6227,6 +6629,67 @@ Collections::List<Byte> GetHashAndReset()
 取摘要并把状态复位（下一次 Append 从空开始）——与 .NET 语义一致
 
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Cryptography/JenkinsFingerprint.h
+
+#### `JenkinsFingerprint`（类型）
+
+```cpp
+class JenkinsFingerprint final {
+```
+
+Jenkins one-at-a-time 指纹。
+
+#### `JenkinsFingerprint::JenkinsFingerprint`（方法）
+
+```cpp
+JenkinsFingerprint()
+```
+
+静态类，禁止实例化。
+
+#### `JenkinsFingerprint::Of`（方法）
+
+```cpp
+static UInt32 Of(StringView text) noexcept
+```
+
+计算文本的 Jenkins one-at-a-time 指纹。
+
+- 参数 `text`：输入文本。
+- 返回：指纹值。
+#### `JenkinsFingerprint::OfBytes`（方法）
+
+```cpp
+static UInt32 OfBytes(const UInt8* data, SizeType length) noexcept
+```
+
+计算字节数组的 Jenkins one-at-a-time 指纹。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 返回：指纹值。
+#### `JenkinsFingerprint::Combine`（方法）
+
+```cpp
+static UInt32 Combine(UInt32 left, UInt32 right) noexcept
+```
+
+顺序敏感地组合两个指纹。
+
+- 参数 `left`：左侧指纹。
+- 参数 `right`：右侧指纹。
+- 返回：组合指纹。
+#### `JenkinsFingerprint::Equal`（方法）
+
+```cpp
+static bool Equal(StringView left, StringView right) noexcept
+```
+
+先比指纹再逐字节确认（避免把哈希碰撞当成相等）。
+
+- 参数 `left`：左侧文本。
+- 参数 `right`：右侧文本。
+- 返回：内容相等返回 true。
 ## ASL/Cryptography/JenkinsOneAtATime.h
 
 #### `JenkinsOneAtATime`（类型）
@@ -8766,6 +9229,67 @@ static Collections::List<Byte> Derive(const void* password, SizeType passwordLen
 - 参数 `parallelizationP`：并行化因子 p。
 - 参数 `outputLength`：期望密钥长度（字节）。
 - 返回：长度为 outputLength 的密钥字节。
+## ASL/Cryptography/SdbmFingerprint.h
+
+#### `SdbmFingerprint`（类型）
+
+```cpp
+class SdbmFingerprint final {
+```
+
+SDBM 32 位指纹。
+
+#### `SdbmFingerprint::SdbmFingerprint`（方法）
+
+```cpp
+SdbmFingerprint()
+```
+
+静态类，禁止实例化。
+
+#### `SdbmFingerprint::Of`（方法）
+
+```cpp
+static UInt32 Of(StringView text) noexcept
+```
+
+计算文本的 SDBM 32 位指纹。
+
+- 参数 `text`：输入文本。
+- 返回：指纹值。
+#### `SdbmFingerprint::OfBytes`（方法）
+
+```cpp
+static UInt32 OfBytes(const UInt8* data, SizeType length) noexcept
+```
+
+计算字节数组的 SDBM 32 位指纹。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 返回：指纹值。
+#### `SdbmFingerprint::Combine`（方法）
+
+```cpp
+static UInt32 Combine(UInt32 left, UInt32 right) noexcept
+```
+
+顺序敏感地组合两个指纹。
+
+- 参数 `left`：左侧指纹。
+- 参数 `right`：右侧指纹。
+- 返回：组合指纹。
+#### `SdbmFingerprint::Equal`（方法）
+
+```cpp
+static bool Equal(StringView left, StringView right) noexcept
+```
+
+先比指纹再逐字节确认（避免把哈希碰撞当成相等）。
+
+- 参数 `left`：左侧文本。
+- 参数 `right`：右侧文本。
+- 返回：内容相等返回 true。
 ## ASL/Cryptography/SdbmHash.h
 
 #### `SdbmHash`（类型）

@@ -4,21 +4,25 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 57 |
-| 类型 / 别名 | 106 |
-| 方法 / 函数 | 635 |
+| 头文件 | 69 |
+| 类型 / 别名 | 118 |
+| 方法 / 函数 | 720 |
 | 字段 | 56 |
 | 枚举值 | 32 |
-| 符号总数 | 829 |
-| 已文档化 | 829 |
+| 符号总数 | 926 |
+| 已文档化 | 926 |
 
 ## 头文件
 
+- `ASL/Serialization/Base16Text.h`
+- `ASL/Serialization/Base2Text.h`
+- `ASL/Serialization/Base36Text.h`
 - `ASL/Serialization/Base45Codec.h`
 - `ASL/Serialization/Base62.h`
 - `ASL/Serialization/Base64DecodeTable.h`
 - `ASL/Serialization/Base64Kernels.h`
 - `ASL/Serialization/Base64LineWrap.h`
+- `ASL/Serialization/Base8Text.h`
 - `ASL/Serialization/BinaryPacking.h`
 - `ASL/Serialization/BitFlagText.h`
 - `ASL/Serialization/BitWriterLite.h`
@@ -37,6 +41,8 @@
 - `ASL/Serialization/JsonConverter.h`
 - `ASL/Serialization/JsonDocument.h`
 - `ASL/Serialization/JsonEscapeKernels.h`
+- `ASL/Serialization/JsonEscapeLite.h`
+- `ASL/Serialization/JsonNumberSpan.h`
 - `ASL/Serialization/JsonPatch.h`
 - `ASL/Serialization/JsonPathLite.h`
 - `ASL/Serialization/JsonPathTok.h`
@@ -44,18 +50,22 @@
 - `ASL/Serialization/JsonScan.h`
 - `ASL/Serialization/JsonSchema.h`
 - `ASL/Serialization/JsonSerializer.h`
+- `ASL/Serialization/JsonStringSpan.h`
 - `ASL/Serialization/JsonTokenKernels.h`
 - `ASL/Serialization/JsonUnescape.h`
+- `ASL/Serialization/JsonUnescapeLite.h`
 - `ASL/Serialization/LengthPrefixedString.h`
 - `ASL/Serialization/MsgPackHeadDecode.h`
 - `ASL/Serialization/Protobuf.h`
 - `ASL/Serialization/QuotedPrintableCodec.h`
 - `ASL/Serialization/QuotedStringList.h`
 - `ASL/Serialization/Serialization.h`
+- `ASL/Serialization/Sleb128RoundTrip.h`
 - `ASL/Serialization/TlvEncode.h`
 - `ASL/Serialization/TlvLengthCodec.h`
 - `ASL/Serialization/UInt16BigEndian.h`
 - `ASL/Serialization/UInt32BigEndian.h`
+- `ASL/Serialization/Uleb128RoundTrip.h`
 - `ASL/Serialization/Utf16LeCodec.h`
 - `ASL/Serialization/Utf32Codec.h`
 - `ASL/Serialization/Utf8CodePointWriter.h`
@@ -66,12 +76,197 @@
 - `ASL/Serialization/VarintDecode.h`
 - `ASL/Serialization/VarintKernels.h`
 - `ASL/Serialization/VarintSizeTable.h`
+- `ASL/Serialization/VarintStreamCount.h`
 - `ASL/Serialization/VarintStreamKernels.h`
 - `ASL/Serialization/XmlEscapeCodec.h`
+- `ASL/Serialization/ZigZagCode.h`
 - `ASL/Serialization/ZigZagCodec.h`
 - `ASL/Serialization/Json/JsonCanonical.h`
 - `ASL/Serialization/Json/JsonNode.h`
 
+## ASL/Serialization/Base16Text.h
+
+#### `Base16Text`（类型）
+
+```cpp
+class Base16Text final {
+```
+
+16 进制整数文本编解码。
+
+#### `Base16Text::Base16Text`（方法）
+
+```cpp
+Base16Text()
+```
+
+静态类，禁止实例化。
+
+#### `Base16Text::Encode`（方法）
+
+```cpp
+static SizeType Encode(UInt64 value, char* output, SizeType capacity) noexcept
+```
+
+把无符号整数写成 16 进制小写文本。
+
+- 参数 `value`：输入整数。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：缓冲容量。
+- 返回：写入字符数；容量不足返回 0。
+#### `Base16Text::Decode`（方法）
+
+```cpp
+static bool Decode(StringView text, UInt64& value) noexcept
+```
+
+解析 16 进制文本；空串或非法字符返回 false。
+
+- 参数 `text`：输入文本。
+- 参数 `value`：输出整数。
+- 返回：解析成功返回 true。
+#### `Base16Text::Digits`（方法）
+
+```cpp
+static SizeType Digits(UInt64 value) noexcept
+```
+
+求 16 进制表示所需字符数（0 返回 1）。
+
+- 参数 `value`：输入整数。
+- 返回：字符数。
+#### `Base16Text::IsValid`（方法）
+
+```cpp
+static bool IsValid(StringView text) noexcept
+```
+
+判定文本是否全为合法 16 进制数字。
+
+- 参数 `text`：输入文本。
+- 返回：合法返回 true。
+## ASL/Serialization/Base2Text.h
+
+#### `Base2Text`（类型）
+
+```cpp
+class Base2Text final {
+```
+
+2 进制整数文本编解码。
+
+#### `Base2Text::Base2Text`（方法）
+
+```cpp
+Base2Text()
+```
+
+静态类，禁止实例化。
+
+#### `Base2Text::Encode`（方法）
+
+```cpp
+static SizeType Encode(UInt64 value, char* output, SizeType capacity) noexcept
+```
+
+把无符号整数写成 2 进制小写文本。
+
+- 参数 `value`：输入整数。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：缓冲容量。
+- 返回：写入字符数；容量不足返回 0。
+#### `Base2Text::Decode`（方法）
+
+```cpp
+static bool Decode(StringView text, UInt64& value) noexcept
+```
+
+解析 2 进制文本；空串或非法字符返回 false。
+
+- 参数 `text`：输入文本。
+- 参数 `value`：输出整数。
+- 返回：解析成功返回 true。
+#### `Base2Text::Digits`（方法）
+
+```cpp
+static SizeType Digits(UInt64 value) noexcept
+```
+
+求 2 进制表示所需字符数（0 返回 1）。
+
+- 参数 `value`：输入整数。
+- 返回：字符数。
+#### `Base2Text::IsValid`（方法）
+
+```cpp
+static bool IsValid(StringView text) noexcept
+```
+
+判定文本是否全为合法 2 进制数字。
+
+- 参数 `text`：输入文本。
+- 返回：合法返回 true。
+## ASL/Serialization/Base36Text.h
+
+#### `Base36Text`（类型）
+
+```cpp
+class Base36Text final {
+```
+
+36 进制整数文本编解码。
+
+#### `Base36Text::Base36Text`（方法）
+
+```cpp
+Base36Text()
+```
+
+静态类，禁止实例化。
+
+#### `Base36Text::Encode`（方法）
+
+```cpp
+static SizeType Encode(UInt64 value, char* output, SizeType capacity) noexcept
+```
+
+把无符号整数写成 36 进制小写文本。
+
+- 参数 `value`：输入整数。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：缓冲容量。
+- 返回：写入字符数；容量不足返回 0。
+#### `Base36Text::Decode`（方法）
+
+```cpp
+static bool Decode(StringView text, UInt64& value) noexcept
+```
+
+解析 36 进制文本；空串或非法字符返回 false。
+
+- 参数 `text`：输入文本。
+- 参数 `value`：输出整数。
+- 返回：解析成功返回 true。
+#### `Base36Text::Digits`（方法）
+
+```cpp
+static SizeType Digits(UInt64 value) noexcept
+```
+
+求 36 进制表示所需字符数（0 返回 1）。
+
+- 参数 `value`：输入整数。
+- 返回：字符数。
+#### `Base36Text::IsValid`（方法）
+
+```cpp
+static bool IsValid(StringView text) noexcept
+```
+
+判定文本是否全为合法 36 进制数字。
+
+- 参数 `text`：输入文本。
+- 返回：合法返回 true。
 ## ASL/Serialization/Base45Codec.h
 
 #### `Base45Codec`（类型）
@@ -321,6 +516,58 @@ Base64 解码为字节缓冲区。
 - 参数 `capacity`：输出容量。
 - 参数 `written`：输出字节数（失败清零）。
 - 返回：合法且容量足够返回 true。
+#### `Base64Kernels::FixedFromDouble`（方法）
+
+```cpp
+static Int32 FixedFromDouble(double value) noexcept
+```
+
+把浮点数转为 Q16.16 定点数（截断，损失小数精度）。
+
+- 参数 `value`：浮点值。
+- 返回：定点表示。
+#### `Base64Kernels::FixedToDouble`（方法）
+
+```cpp
+static double FixedToDouble(Int32 value) noexcept
+```
+
+把 Q16.16 定点数转为浮点数。
+
+- 参数 `value`：定点表示。
+- 返回：浮点值。
+#### `Base64Kernels::FixedMul`（方法）
+
+```cpp
+static Int32 FixedMul(Int32 left, Int32 right) noexcept
+```
+
+Q16.16 定点乘法（64 位中间量，末端四舍五入）。
+
+- 参数 `left`：左侧定点数。
+- 参数 `right`：右侧定点数。
+- 返回：乘积定点数。
+#### `Base64Kernels::FixedDiv`（方法）
+
+```cpp
+static Int32 FixedDiv(Int32 left, Int32 right) noexcept
+```
+
+Q16.16 定点除法；除数为 0 返回 0。
+
+- 参数 `left`：被除数。
+- 参数 `right`：除数。
+- 返回：商的定点数。
+#### `Base64Kernels::FixedSqrt`（方法）
+
+```cpp
+static Int32 FixedSqrt(Int32 value) noexcept
+```
+
+Q16.16 定点平方根近似（整数牛顿迭代，损失低位精度）。
+
+- 参数 `value`：非负定点数。
+- 返回：平方根定点数；负数返回 0。
 ## ASL/Serialization/Base64LineWrap.h
 
 #### `Base64LineWrap`（类型）
@@ -364,6 +611,67 @@ static bool Decode(StringView text, Collections::List<UInt8>& output)
 - 参数 `text`：文本。
 - 参数 `output`：输出字节列表（失败时清空）。
 - 返回：成功返回 true。
+## ASL/Serialization/Base8Text.h
+
+#### `Base8Text`（类型）
+
+```cpp
+class Base8Text final {
+```
+
+8 进制整数文本编解码。
+
+#### `Base8Text::Base8Text`（方法）
+
+```cpp
+Base8Text()
+```
+
+静态类，禁止实例化。
+
+#### `Base8Text::Encode`（方法）
+
+```cpp
+static SizeType Encode(UInt64 value, char* output, SizeType capacity) noexcept
+```
+
+把无符号整数写成 8 进制小写文本。
+
+- 参数 `value`：输入整数。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：缓冲容量。
+- 返回：写入字符数；容量不足返回 0。
+#### `Base8Text::Decode`（方法）
+
+```cpp
+static bool Decode(StringView text, UInt64& value) noexcept
+```
+
+解析 8 进制文本；空串或非法字符返回 false。
+
+- 参数 `text`：输入文本。
+- 参数 `value`：输出整数。
+- 返回：解析成功返回 true。
+#### `Base8Text::Digits`（方法）
+
+```cpp
+static SizeType Digits(UInt64 value) noexcept
+```
+
+求 8 进制表示所需字符数（0 返回 1）。
+
+- 参数 `value`：输入整数。
+- 返回：字符数。
+#### `Base8Text::IsValid`（方法）
+
+```cpp
+static bool IsValid(StringView text) noexcept
+```
+
+判定文本是否全为合法 8 进制数字。
+
+- 参数 `text`：输入文本。
+- 返回：合法返回 true。
 ## ASL/Serialization/BinaryPacking.h
 
 #### `BinaryPacking`（类型）
@@ -426,6 +734,64 @@ static SizeType ReadVarint(const UInt8* data, SizeType length, UInt64& value) no
 - 参数 `length`：字节数。
 - 参数 `value`：输出值。
 - 返回：消耗字节数，非法返回 0。
+#### `BinaryPacking::VarintSize`（方法）
+
+```cpp
+static SizeType VarintSize(UInt64 value) noexcept
+```
+
+LEB128 变长编码所需字节数。
+
+- 参数 `value`：待编码无符号整数。
+- 返回：字节数（1 到 10）。
+#### `BinaryPacking::VarintEncode`（方法）
+
+```cpp
+static SizeType VarintEncode(UInt64 value, UInt8* output, SizeType capacity) noexcept
+```
+
+把无符号整数写入 LEB128 变长字节流。
+
+- 参数 `value`：待编码整数。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：缓冲容量。
+- 返回：写入字节数；容量不足返回 0。
+#### `BinaryPacking::VarintDecode`（方法）
+
+```cpp
+static SizeType VarintDecode(const UInt8* data, SizeType length, UInt64& value) noexcept
+```
+
+解码 LEB128 变长无符号整数。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `value`：输出数值。
+- 返回：消费字节数；数据不完整返回 0。
+#### `BinaryPacking::SignedVarintEncode`（方法）
+
+```cpp
+static SizeType SignedVarintEncode(Int64 value, UInt8* output, SizeType capacity) noexcept
+```
+
+ZigZag + LEB128 编码有符号整数。
+
+- 参数 `value`：待编码整数。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：缓冲容量。
+- 返回：写入字节数；容量不足返回 0。
+#### `BinaryPacking::SignedVarintDecode`（方法）
+
+```cpp
+static SizeType SignedVarintDecode(const UInt8* data, SizeType length, Int64& value) noexcept
+```
+
+解码 ZigZag + LEB128 有符号整数。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `value`：输出数值。
+- 返回：消费字节数；数据不完整返回 0。
 ## ASL/Serialization/BitFlagText.h
 
 #### `BitFlagText`（类型）
@@ -547,6 +913,67 @@ void Reset() noexcept
 重置写入位置与溢出标记（不清空缓冲区）。
 
 - 返回：无返回值。
+#### `BitWriterLite::WelfordUpdate`（方法）
+
+```cpp
+static void WelfordUpdate(double& mean, double& m2, SizeType& count, double sample) noexcept
+```
+
+Welford 单遍在线方差状态更新（数值稳定）。
+
+- 参数 `mean`：当前均值（原地更新）。
+- 参数 `m2`：平方差累加（原地更新）。
+- 参数 `count`：样本数（原地更新）。
+- 参数 `sample`：新样本。
+- 返回：无返回值。
+#### `BitWriterLite::WelfordVariance`（方法）
+
+```cpp
+static double WelfordVariance(double m2, SizeType count) noexcept
+```
+
+由 Welford 状态得到样本方差。
+
+- 参数 `m2`：平方差累加。
+- 参数 `count`：样本数。
+- 返回：样本方差；样本不足两个返回 0。
+#### `BitWriterLite::ApproxQuantile`（方法）
+
+```cpp
+static double ApproxQuantile(const double* data, SizeType length, double quantile) noexcept
+```
+
+最近秩分位数近似（要求输入已排序，不做插值）。
+
+- 参数 `data`：已排序数组。
+- 参数 `length`：元素个数。
+- 参数 `quantile`：分位比例，0 到 1。
+- 返回：近似分位数；空数组返回 0。
+#### `BitWriterLite::StreamingEma`（方法）
+
+```cpp
+static double StreamingEma(double& ema, double sample, double alpha) noexcept
+```
+
+单遍指数移动平均更新（alpha 在 0 到 1 之间）。
+
+- 参数 `ema`：当前 EMA（原地更新）。
+- 参数 `sample`：新样本。
+- 参数 `alpha`：平滑系数。
+- 返回：更新后的 EMA。
+#### `BitWriterLite::MinMaxScan`（方法）
+
+```cpp
+static void MinMaxScan(const double* data, SizeType length, double& low, double& high) noexcept
+```
+
+单遍扫描同时给出最小值和最大值。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `low`：输出最小值。
+- 参数 `high`：输出最大值。
+- 返回：无返回值；空数组输出 0。
 ## ASL/Serialization/BoolTextParse.h
 
 #### `BoolTextParse`（类型）
@@ -650,6 +1077,57 @@ static UInt8 XorBytes(const UInt8* data, SizeType length) noexcept
 - 参数 `data`：输入字节。
 - 参数 `length`：字节数。
 - 返回：异或结果。
+#### `ChecksumKernels::Xorshift64`（方法）
+
+```cpp
+static UInt64 Xorshift64(UInt64& state) noexcept
+```
+
+xorshift64* 伪随机步进（统计近似，非密码学安全）。
+
+- 参数 `state`：原地更新的状态。
+- 返回：64 位伪随机数。
+#### `ChecksumKernels::Pcg32`（方法）
+
+```cpp
+static UInt32 Pcg32(UInt64& state) noexcept
+```
+
+PCG 风格 32 位伪随机步进（线性同余 + 位移输出）。
+
+- 参数 `state`：原地更新的状态。
+- 返回：32 位伪随机数。
+#### `ChecksumKernels::Lcg32`（方法）
+
+```cpp
+static UInt32 Lcg32(UInt32& state) noexcept
+```
+
+快速 32 位线性同余伪随机步进（低位均匀性较弱）。
+
+- 参数 `state`：原地更新的状态。
+- 返回：32 位伪随机数。
+#### `ChecksumKernels::ApproxUniform01`（方法）
+
+```cpp
+static double ApproxUniform01(UInt64& state) noexcept
+```
+
+把 xorshift64* 输出映射到 [0, 1) 区间（精度损失约 2 的 -53 次方）。
+
+- 参数 `state`：原地更新的状态。
+- 返回：近似均匀随机浮点数。
+#### `ChecksumKernels::ApproxRandBelow`（方法）
+
+```cpp
+static UInt32 ApproxRandBelow(UInt64& state, UInt32 bound) noexcept
+```
+
+取模缩放到 [0, bound)（存在取模偏置，适合非严格均匀场景）。
+
+- 参数 `state`：原地更新的状态。
+- 参数 `bound`：上界，须大于 0。
+- 返回：近似均匀的下标。
 ## ASL/Serialization/CrcTableKernels.h
 
 #### `CrcTableKernels`（类型）
@@ -704,6 +1182,61 @@ static UInt32 Update(UInt32 crc, const UInt8* data, SizeType length, const UInt3
 - 参数 `length`：字节数。
 - 参数 `table`：CRC 查表。
 - 返回：新中间状态。
+#### `CrcTableKernels::AsciiWhitespaceCount`（方法）
+
+```cpp
+static SizeType AsciiWhitespaceCount(const char* data, SizeType length) noexcept
+```
+
+统计 ASCII 空白字符个数（空格与 0x09 到 0x0D）。
+
+- 参数 `data`：输入文本。
+- 参数 `length`：字符数。
+- 返回：空白个数。
+#### `CrcTableKernels::AsciiDigitCount`（方法）
+
+```cpp
+static SizeType AsciiDigitCount(const char* data, SizeType length) noexcept
+```
+
+统计 ASCII 十进制数字个数。
+
+- 参数 `data`：输入文本。
+- 参数 `length`：字符数。
+- 返回：数字个数。
+#### `CrcTableKernels::AsciiLowerCount`（方法）
+
+```cpp
+static SizeType AsciiLowerCount(const char* data, SizeType length) noexcept
+```
+
+统计 ASCII 小写字母个数。
+
+- 参数 `data`：输入文本。
+- 参数 `length`：字符数。
+- 返回：小写字母个数。
+#### `CrcTableKernels::IsAllAscii`（方法）
+
+```cpp
+static bool IsAllAscii(const char* data, SizeType length) noexcept
+```
+
+判定字节序列是否全部为 ASCII（非 0x80 以上字节）。
+
+- 参数 `data`：输入文本。
+- 参数 `length`：字符数。
+- 返回：全部为 ASCII 返回 true。
+#### `CrcTableKernels::AsciiWordCount`（方法）
+
+```cpp
+static SizeType AsciiWordCount(const char* data, SizeType length) noexcept
+```
+
+按 ASCII 字母数字分段统计词数（连续非字母数字视为分隔）。
+
+- 参数 `data`：输入文本。
+- 参数 `length`：字符数。
+- 返回：词数。
 ## ASL/Serialization/CsvFieldEscape.h
 
 #### `CsvFieldEscape`（类型）
@@ -3240,6 +3773,124 @@ static SizeType EscapeToBuffer(StringView text, char* output, SizeType capacity)
 - 参数 `output`：输出缓冲区。
 - 参数 `capacity`：输出容量。
 - 返回：写入字节数；容量不足返回 0。
+## ASL/Serialization/JsonEscapeLite.h
+
+#### `JsonEscapeLite`（类型）
+
+```cpp
+class JsonEscapeLite final {
+```
+
+JSON 字符串转义。
+
+#### `JsonEscapeLite::JsonEscapeLite`（方法）
+
+```cpp
+JsonEscapeLite()
+```
+
+静态类，禁止实例化。
+
+#### `JsonEscapeLite::Apply`（方法）
+
+```cpp
+static String Apply(StringView text) noexcept
+```
+
+转义双引号、反斜杠与控制字符为标准 JSON 字符串文本（不含外侧引号）。
+
+- 参数 `text`：输入文本。
+- 返回：转义后的文本。
+#### `JsonEscapeLite::EscapedLength`（方法）
+
+```cpp
+static SizeType EscapedLength(StringView text) noexcept
+```
+
+计算转义后长度（不构造结果）。
+
+- 参数 `text`：输入文本。
+- 返回：转义后字符数。
+#### `JsonEscapeLite::NeedsEscape`（方法）
+
+```cpp
+static bool NeedsEscape(StringView text) noexcept
+```
+
+判定文本是否含需要转义的字符。
+
+- 参数 `text`：输入文本。
+- 返回：需要转义返回 true。
+#### `JsonEscapeLite::Quote`（方法）
+
+```cpp
+static String Quote(StringView text) noexcept
+```
+
+转义并包裹外侧双引号。
+
+- 参数 `text`：输入文本。
+- 返回：完整 JSON 字符串字面量。
+## ASL/Serialization/JsonNumberSpan.h
+
+#### `JsonNumberSpan`（类型）
+
+```cpp
+class JsonNumberSpan final {
+```
+
+JSON 数字片段解析。
+
+#### `JsonNumberSpan::JsonNumberSpan`（方法）
+
+```cpp
+JsonNumberSpan()
+```
+
+静态类，禁止实例化。
+
+#### `JsonNumberSpan::Scan`（方法）
+
+```cpp
+static SizeType Scan(StringView text, SizeType start) noexcept
+```
+
+扫描 JSON 数字片段（含负号、小数与指数），返回字符数。
+
+- 参数 `text`：输入文本。
+- 参数 `start`：起始位置。
+- 返回：消费字符数；非法返回 0。
+#### `JsonNumberSpan::Content`（方法）
+
+```cpp
+static StringView Content(StringView text, SizeType start) noexcept
+```
+
+返回数字片段视图。
+
+- 参数 `text`：输入文本。
+- 参数 `start`：起始位置。
+- 返回：数字视图；非法返回空视图。
+#### `JsonNumberSpan::IsNumber`（方法）
+
+```cpp
+static bool IsNumber(StringView text) noexcept
+```
+
+判定整个视图是否为合法 JSON 数字。
+
+- 参数 `text`：输入文本。
+- 返回：合法返回 true。
+#### `JsonNumberSpan::CountNumbers`（方法）
+
+```cpp
+static SizeType CountNumbers(StringView text) noexcept
+```
+
+统计文本中数字片段个数（按空白或分隔符切分候选）。
+
+- 参数 `text`：输入文本。
+- 返回：数字个数。
 ## ASL/Serialization/JsonPatch.h
 
 #### `JsonPatchOperation`（类型）
@@ -4003,6 +4654,67 @@ inline String ToJsonText(const T& object, bool pretty = false)
 - 参数 `object`：其类型与用途由方法签名决定。
 - 参数 `pretty`：其类型与用途由方法签名决定。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Serialization/JsonStringSpan.h
+
+#### `JsonStringSpan`（类型）
+
+```cpp
+class JsonStringSpan final {
+```
+
+JSON 字符串片段解析。
+
+#### `JsonStringSpan::JsonStringSpan`（方法）
+
+```cpp
+JsonStringSpan()
+```
+
+静态类，禁止实例化。
+
+#### `JsonStringSpan::Scan`（方法）
+
+```cpp
+static SizeType Scan(StringView text, SizeType start, SizeType& length) noexcept
+```
+
+从 start 处的双引号开始扫描 JSON 字符串，输出内容长度（不含引号）。
+
+- 参数 `text`：输入文本。
+- 参数 `start`：起始引号位置。
+- 参数 `length`：输出内容长度。
+- 返回：消费的总字符数（含两侧引号）；失败返回 0。
+#### `JsonStringSpan::Content`（方法）
+
+```cpp
+static StringView Content(StringView text, SizeType start) noexcept
+```
+
+返回字符串字面量的内容视图（不含引号）。
+
+- 参数 `text`：输入文本。
+- 参数 `start`：起始引号位置。
+- 返回：内容视图；失败返回空视图。
+#### `JsonStringSpan::CountLiterals`（方法）
+
+```cpp
+static SizeType CountLiterals(StringView text) noexcept
+```
+
+粗略统计完整双引号字面量个数（不校验上下文）。
+
+- 参数 `text`：输入文本。
+- 返回：字面量个数。
+#### `JsonStringSpan::IsQuoted`（方法）
+
+```cpp
+static bool IsQuoted(StringView text) noexcept
+```
+
+判定整个视图是否为一个完整字符串字面量。
+
+- 参数 `text`：输入文本。
+- 返回：完整字面量返回 true。
 ## ASL/Serialization/JsonTokenKernels.h
 
 #### `JsonTokenKernels`（类型）
@@ -4083,6 +4795,64 @@ static bool Decode(StringView input, String& output)
 - 参数 `input`：转义文本。
 - 参数 `output`：输出字符串（先清空；失败时为空）。
 - 返回：全部转义合法返回 true。
+## ASL/Serialization/JsonUnescapeLite.h
+
+#### `JsonUnescapeLite`（类型）
+
+```cpp
+class JsonUnescapeLite final {
+```
+
+JSON 字符串反转义。
+
+#### `JsonUnescapeLite::JsonUnescapeLite`（方法）
+
+```cpp
+JsonUnescapeLite()
+```
+
+静态类，禁止实例化。
+
+#### `JsonUnescapeLite::Apply`（方法）
+
+```cpp
+static String Apply(StringView text) noexcept
+```
+
+反转义常见 JSON 转义序列（不含外侧引号）。
+
+- 参数 `text`：输入文本。
+- 返回：反转义后的文本。
+#### `JsonUnescapeLite::UnescapedLength`（方法）
+
+```cpp
+static SizeType UnescapedLength(StringView text) noexcept
+```
+
+计算反转义后字符数（假定序列合法）。
+
+- 参数 `text`：输入文本。
+- 返回：反转义后长度。
+#### `JsonUnescapeLite::HasEscape`（方法）
+
+```cpp
+static bool HasEscape(StringView text) noexcept
+```
+
+判定文本是否含反斜杠转义。
+
+- 参数 `text`：输入文本。
+- 返回：包含转义返回 true。
+#### `JsonUnescapeLite::Unquote`（方法）
+
+```cpp
+static String Unquote(StringView literal) noexcept
+```
+
+去掉首尾双引号后反转义。
+
+- 参数 `literal`：完整 JSON 字符串字面量。
+- 返回：解码后的文本。
 ## ASL/Serialization/LengthPrefixedString.h
 
 #### `LengthPrefixedString`（类型）
@@ -5611,6 +6381,68 @@ static SizeType SizeOf(Int64 value) noexcept
 
 - 参数 `value`：有符号值。
 - 返回：1-10。
+## ASL/Serialization/Sleb128RoundTrip.h
+
+#### `Sleb128RoundTrip`（类型）
+
+```cpp
+class Sleb128RoundTrip final {
+```
+
+有符号 LEB128 往返。
+
+#### `Sleb128RoundTrip::Sleb128RoundTrip`（方法）
+
+```cpp
+Sleb128RoundTrip()
+```
+
+静态类，禁止实例化。
+
+#### `Sleb128RoundTrip::Encode`（方法）
+
+```cpp
+static SizeType Encode(Int64 value, UInt8* output, SizeType capacity) noexcept
+```
+
+把整数编码为 LEB128 字节流。
+
+- 参数 `value`：输入整数。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：缓冲容量。
+- 返回：写入字节数；容量不足返回 0。
+#### `Sleb128RoundTrip::Decode`（方法）
+
+```cpp
+static SizeType Decode(const UInt8* data, SizeType length, Int64& value) noexcept
+```
+
+解码 LEB128 字节流。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `value`：输出整数。
+- 返回：消费字节数；失败返回 0。
+#### `Sleb128RoundTrip::RoundTrip`（方法）
+
+```cpp
+static bool RoundTrip(Int64 value) noexcept
+```
+
+验证编解码往返一致性（使用栈缓冲）。
+
+- 参数 `value`：输入整数。
+- 返回：往返一致返回 true。
+#### `Sleb128RoundTrip::EncodedSize`（方法）
+
+```cpp
+static SizeType EncodedSize(Int64 value) noexcept
+```
+
+计算编码后字节数。
+
+- 参数 `value`：输入整数。
+- 返回：字节数。
 ## ASL/Serialization/TlvEncode.h
 
 #### `TlvEncode`（类型）
@@ -5783,6 +6615,68 @@ static SizeType Write(UInt32 value, UInt8* data)
 - 参数 `value`：待写出的值。
 - 参数 `data`：至少 4 字节的输出缓冲区。
 - 返回：写出的字节数，固定为 4。
+## ASL/Serialization/Uleb128RoundTrip.h
+
+#### `Uleb128RoundTrip`（类型）
+
+```cpp
+class Uleb128RoundTrip final {
+```
+
+无符号 LEB128 往返。
+
+#### `Uleb128RoundTrip::Uleb128RoundTrip`（方法）
+
+```cpp
+Uleb128RoundTrip()
+```
+
+静态类，禁止实例化。
+
+#### `Uleb128RoundTrip::Encode`（方法）
+
+```cpp
+static SizeType Encode(UInt64 value, UInt8* output, SizeType capacity) noexcept
+```
+
+把整数编码为 LEB128 字节流。
+
+- 参数 `value`：输入整数。
+- 参数 `output`：输出缓冲。
+- 参数 `capacity`：缓冲容量。
+- 返回：写入字节数；容量不足返回 0。
+#### `Uleb128RoundTrip::Decode`（方法）
+
+```cpp
+static SizeType Decode(const UInt8* data, SizeType length, UInt64& value) noexcept
+```
+
+解码 LEB128 字节流。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 参数 `value`：输出整数。
+- 返回：消费字节数；失败返回 0。
+#### `Uleb128RoundTrip::RoundTrip`（方法）
+
+```cpp
+static bool RoundTrip(UInt64 value) noexcept
+```
+
+验证编解码往返一致性（使用栈缓冲）。
+
+- 参数 `value`：输入整数。
+- 返回：往返一致返回 true。
+#### `Uleb128RoundTrip::EncodedSize`（方法）
+
+```cpp
+static SizeType EncodedSize(UInt64 value) noexcept
+```
+
+计算编码后字节数。
+
+- 参数 `value`：输入整数。
+- 返回：字节数。
 ## ASL/Serialization/Utf16LeCodec.h
 
 #### `Utf16LeCodec`（类型）
@@ -7166,6 +8060,69 @@ static SizeType Read(const Byte* input, SizeType count, UInt64& value) noexcept
 - 参数 `count`：可用字节数。
 - 参数 `value`：输出值。
 - 返回：消耗的字节数；数据非法返回 0。
+## ASL/Serialization/VarintStreamCount.h
+
+#### `VarintStreamCount`（类型）
+
+```cpp
+class VarintStreamCount final {
+```
+
+变长流条目计数。
+
+#### `VarintStreamCount::VarintStreamCount`（方法）
+
+```cpp
+VarintStreamCount()
+```
+
+静态类，禁止实例化。
+
+#### `VarintStreamCount::Count`（方法）
+
+```cpp
+static SizeType Count(const UInt8* data, SizeType length) noexcept
+```
+
+统计完整 LEB128 变长条目数。
+
+- 参数 `data`：输入字节流。
+- 参数 `length`：字节数。
+- 返回：完整条目数。
+#### `VarintStreamCount::IsTerminated`（方法）
+
+```cpp
+static bool IsTerminated(const UInt8* data, SizeType length) noexcept
+```
+
+判定字节流是否以完整变长条目结尾。
+
+- 参数 `data`：输入字节流。
+- 参数 `length`：字节数。
+- 返回：完整结束返回 true。
+#### `VarintStreamCount::FirstSize`（方法）
+
+```cpp
+static SizeType FirstSize(const UInt8* data, SizeType length) noexcept
+```
+
+首条目的字节长度；不完整返回 0。
+
+- 参数 `data`：输入字节流。
+- 参数 `length`：字节数。
+- 返回：条目字节数。
+#### `VarintStreamCount::Skip`（方法）
+
+```cpp
+static SizeType Skip(const UInt8* data, SizeType length, SizeType index) noexcept
+```
+
+跳过前 index 个条目后返回偏移；不足返回 length。
+
+- 参数 `data`：输入字节流。
+- 参数 `length`：字节数。
+- 参数 `index`：跳过条目数。
+- 返回：偏移下标。
 ## ASL/Serialization/VarintStreamKernels.h
 
 #### `VarintStreamKernels`（类型）
@@ -7278,6 +8235,64 @@ static bool Unescape(StringView text, String& output)
 - 参数 `text`：输入文本。
 - 参数 `output`：输出字符串（先清空）。
 - 返回：实体合法返回 true；失败清空。
+## ASL/Serialization/ZigZagCode.h
+
+#### `ZigZagCode`（类型）
+
+```cpp
+class ZigZagCode final {
+```
+
+ZigZag 有符号映射。
+
+#### `ZigZagCode::ZigZagCode`（方法）
+
+```cpp
+ZigZagCode()
+```
+
+静态类，禁止实例化。
+
+#### `ZigZagCode::Encode`（方法）
+
+```cpp
+static UInt64 Encode(Int64 value) noexcept
+```
+
+把有符号整数映射为无符号 ZigZag 值。
+
+- 参数 `value`：输入整数。
+- 返回：ZigZag 编码值。
+#### `ZigZagCode::Decode`（方法）
+
+```cpp
+static Int64 Decode(UInt64 value) noexcept
+```
+
+把 ZigZag 值还原为有符号整数。
+
+- 参数 `value`：ZigZag 编码值。
+- 返回：原始整数。
+#### `ZigZagCode::Magnitude`（方法）
+
+```cpp
+static UInt64 Magnitude(Int64 value) noexcept
+```
+
+ZigZag 值的绝对值通道（小负数编码为较小无符号数）。
+
+- 参数 `value`：输入整数。
+- 返回：无符号幅度。
+#### `ZigZagCode::RoundTrip`（方法）
+
+```cpp
+static bool RoundTrip(Int64 value) noexcept
+```
+
+验证编解码往返一致性。
+
+- 参数 `value`：输入整数。
+- 返回：往返一致返回 true。
 ## ASL/Serialization/ZigZagCodec.h
 
 #### `ZigZagCodec`（类型）

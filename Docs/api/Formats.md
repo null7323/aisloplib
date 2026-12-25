@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 541 |
-| 类型 / 别名 | 1333 |
-| 方法 / 函数 | 2311 |
+| 头文件 | 545 |
+| 类型 / 别名 | 1337 |
+| 方法 / 函数 | 2356 |
 | 字段 | 3379 |
 | 枚举值 | 281 |
-| 符号总数 | 7304 |
-| 已文档化 | 7304 |
+| 符号总数 | 7353 |
+| 已文档化 | 7353 |
 
 ## 头文件
 
@@ -102,6 +102,10 @@
 - `ASL/Formats/Csv.h`
 - `ASL/Formats/CsvColumnType.h`
 - `ASL/Formats/CsvDelimiterDetect.h`
+- `ASL/Formats/CsvFieldAt.h`
+- `ASL/Formats/CsvFieldCount.h`
+- `ASL/Formats/CsvJoinLite.h`
+- `ASL/Formats/CsvQuoteStrip.h`
 - `ASL/Formats/CsvRecordCount.h`
 - `ASL/Formats/CueSheet.h`
 - `ASL/Formats/CusipCode.h`
@@ -662,6 +666,67 @@ static bool HasKeyField(const AbcNotationDocument& document) noexcept
 
 - 参数 `document`：摘要。
 - 返回：K: 字段非空返回 true。
+#### `AbcNotation::WelfordUpdate`（方法）
+
+```cpp
+static void WelfordUpdate(double& mean, double& m2, SizeType& count, double sample) noexcept
+```
+
+Welford 单遍在线方差状态更新（数值稳定）。
+
+- 参数 `mean`：当前均值（原地更新）。
+- 参数 `m2`：平方差累加（原地更新）。
+- 参数 `count`：样本数（原地更新）。
+- 参数 `sample`：新样本。
+- 返回：无返回值。
+#### `AbcNotation::WelfordVariance`（方法）
+
+```cpp
+static double WelfordVariance(double m2, SizeType count) noexcept
+```
+
+由 Welford 状态得到样本方差。
+
+- 参数 `m2`：平方差累加。
+- 参数 `count`：样本数。
+- 返回：样本方差；样本不足两个返回 0。
+#### `AbcNotation::ApproxQuantile`（方法）
+
+```cpp
+static double ApproxQuantile(const double* data, SizeType length, double quantile) noexcept
+```
+
+最近秩分位数近似（要求输入已排序，不做插值）。
+
+- 参数 `data`：已排序数组。
+- 参数 `length`：元素个数。
+- 参数 `quantile`：分位比例，0 到 1。
+- 返回：近似分位数；空数组返回 0。
+#### `AbcNotation::StreamingEma`（方法）
+
+```cpp
+static double StreamingEma(double& ema, double sample, double alpha) noexcept
+```
+
+单遍指数移动平均更新（alpha 在 0 到 1 之间）。
+
+- 参数 `ema`：当前 EMA（原地更新）。
+- 参数 `sample`：新样本。
+- 参数 `alpha`：平滑系数。
+- 返回：更新后的 EMA。
+#### `AbcNotation::MinMaxScan`（方法）
+
+```cpp
+static void MinMaxScan(const double* data, SizeType length, double& low, double& high) noexcept
+```
+
+单遍扫描同时给出最小值和最大值。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `low`：输出最小值。
+- 参数 `high`：输出最大值。
+- 返回：无返回值；空数组输出 0。
 ## ASL/Formats/AcceptHeader.h
 
 #### `AcceptHeaderInfo`（类型）
@@ -742,6 +807,61 @@ static Float64 QualityOf(StringView item) noexcept
 
 - 参数 `item`：形如 text/html;q=0.9 的候选。
 - 返回：q 值；缺省返回 1.0。
+#### `AcceptHeader::Crc32Bitwise`（方法）
+
+```cpp
+static UInt32 Crc32Bitwise(const UInt8* data, SizeType length) noexcept
+```
+
+逐位 CRC-32（反射多项式 0xEDB88320，无查表内存）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：CRC-32 校验值。
+#### `AcceptHeader::Crc16Bitwise`（方法）
+
+```cpp
+static UInt16 Crc16Bitwise(const UInt8* data, SizeType length) noexcept
+```
+
+逐位 CRC-16/IBM（反射多项式 0xA001）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：CRC-16 校验值。
+#### `AcceptHeader::Adler32Lite`（方法）
+
+```cpp
+static UInt32 Adler32Lite(const UInt8* data, SizeType length) noexcept
+```
+
+Adler-32 滚动校验（模 65521）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：Adler-32 校验值。
+#### `AcceptHeader::Fletcher16Lite`（方法）
+
+```cpp
+static UInt16 Fletcher16Lite(const UInt8* data, SizeType length) noexcept
+```
+
+Fletcher-16 校验（模 255）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：Fletcher-16 校验值。
+#### `AcceptHeader::Xor8Lite`（方法）
+
+```cpp
+static UInt8 Xor8Lite(const UInt8* data, SizeType length) noexcept
+```
+
+8 位异或折叠校验（极简完整性检测）。
+
+- 参数 `data`：输入字节。
+- 参数 `length`：字节数。
+- 返回：异或校验字节。
 ## ASL/Formats/AdsTxt.h
 
 #### `AdsTxtRecord`（类型）
@@ -978,6 +1098,59 @@ static UInt32 SampleRateOf(UInt8 index) noexcept
 
 - 参数 `index`：索引 0-12。
 - 返回：频率（Hz）；未知返回 0。
+#### `AdtsAac::Quantize4`（方法）
+
+```cpp
+static UInt8 Quantize4(UInt8 value) noexcept
+```
+
+将 8 位通道量化到 16 级近似色阶（损失色深）。
+
+- 参数 `value`：输入通道值。
+- 返回：量化后的通道值。
+#### `AdtsAac::Quantize5`（方法）
+
+```cpp
+static UInt8 Quantize5(UInt8 value) noexcept
+```
+
+将 8 位通道量化到 32 级近似色阶（损失色深）。
+
+- 参数 `value`：输入通道值。
+- 返回：量化后的通道值。
+#### `AdtsAac::ApproxSrgbLuma`（方法）
+
+```cpp
+static UInt8 ApproxSrgbLuma(UInt8 red, UInt8 green, UInt8 blue) noexcept
+```
+
+定点近似感知亮度（77R + 150G + 29B 右移 8 位）。
+
+- 参数 `red`：红通道。
+- 参数 `green`：绿通道。
+- 参数 `blue`：蓝通道。
+- 返回：近似亮度（0 到 255）。
+#### `AdtsAac::BlendHalf`（方法）
+
+```cpp
+static UInt16 BlendHalf(UInt16 left, UInt16 right) noexcept
+```
+
+无溢出取平均（适合 16 位通道或深度值）。
+
+- 参数 `left`：左侧值。
+- 参数 `right`：右侧值。
+- 返回：平均值。
+#### `AdtsAac::ApproxDecibel`（方法）
+
+```cpp
+static double ApproxDecibel(double ratio) noexcept
+```
+
+基于 2 的对数近似分贝值（20*log10(ratio)，约 1e-3 误差）。
+
+- 参数 `ratio`：正幅值比。
+- 返回：近似分贝值；非正数返回 -300。
 ## ASL/Formats/AfmMetrics.h
 
 #### `AfmFontMetrics`（类型）
@@ -1527,6 +1700,57 @@ static bool IsCompressed(const AiffHeaderInfo& info) noexcept
 
 - 参数 `info`：头部字段。
 - 返回：形式类型为 AIFC 返回 true。
+#### `AiffHeader::ApproxLog2`（方法）
+
+```cpp
+static double ApproxLog2(double x) noexcept
+```
+
+以 2 为底的对数近似（位提取 + 3 项 atanh 级数，相对误差约 1e-6）。
+
+- 参数 `x`：正实数。
+- 返回：log2(x)；x 非正返回 -1e300。
+#### `AiffHeader::ApproxExp2`（方法）
+
+```cpp
+static double ApproxExp2(double x) noexcept
+```
+
+2 的 x 次幂近似（就近指数归约 + 3 阶多项式，相对误差约 1e-5）。
+
+- 参数 `x`：指数。
+- 返回：2^x；溢出返回极大值，下溢返回 0。
+#### `AiffHeader::ApproxInvSqrt`（方法）
+
+```cpp
+static double ApproxInvSqrt(double x) noexcept
+```
+
+魔数初值 + 一次牛顿迭代的倒数平方根近似（相对误差约 1e-3）。
+
+- 参数 `x`：正实数。
+- 返回：1/sqrt(x)；x 非正返回 0。
+#### `AiffHeader::ApproxSqrt`（方法）
+
+```cpp
+static double ApproxSqrt(double x) noexcept
+```
+
+基于倒数平方根的平方根近似（相对误差约 2e-3）。
+
+- 参数 `x`：非负数。
+- 返回：sqrt(x)；x 非正返回 0。
+#### `AiffHeader::ApproxHypot`（方法）
+
+```cpp
+static double ApproxHypot(double a, double b) noexcept
+```
+
+无开方的二维欧氏范数近似（较大分量乘二次多项式，误差约 2%）。
+
+- 参数 `a`：第一分量。
+- 参数 `b`：第二分量。
+- 返回：近似 sqrt(a*a + b*b)。
 ## ASL/Formats/AmqpFrame.h
 
 #### `AmqpFrameType`（类型）
@@ -1688,6 +1912,56 @@ static SizeType WriteHeader(AmqpFrameType type, UInt16 channel, UInt32 payloadSi
 - 参数 `output`：输出缓冲（至少 7 字节）。
 - 参数 `capacity`：容量。
 - 返回：写入的字节数。
+#### `AmqpFrameCodec::SwrBroadcastByte`（方法）
+
+```cpp
+static UInt64 SwrBroadcastByte(UInt8 value) noexcept
+```
+
+把单字节广播到 64 位字（SWAR 乘法，无循环）。
+
+- 参数 `value`：源字节。
+- 返回：8 个相同字节组成的 64 位字。
+#### `AmqpFrameCodec::SwrPopCount`（方法）
+
+```cpp
+static SizeType SwrPopCount(UInt64 value) noexcept
+```
+
+SWAR 并行位计数（无 popcnt 指令依赖，可移植）。
+
+- 参数 `value`：输入 64 位字。
+- 返回：置位个数（0 到 64）。
+#### `AmqpFrameCodec::SwrTrailingZeros`（方法）
+
+```cpp
+static SizeType SwrTrailingZeros(UInt64 value) noexcept
+```
+
+统计最低位连续零的个数；输入为 0 时返回 64。
+
+- 参数 `value`：输入 64 位字。
+- 返回：尾部零位个数。
+#### `AmqpFrameCodec::SwrSwapBytes`（方法）
+
+```cpp
+static UInt64 SwrSwapBytes(UInt64 value) noexcept
+```
+
+SWAR 三阶段字节序反转（无内置 bswap 依赖）。
+
+- 参数 `value`：输入 64 位字。
+- 返回：字节序反转后的字。
+#### `AmqpFrameCodec::SwrMaskLowBits`（方法）
+
+```cpp
+static UInt64 SwrMaskLowBits(UInt32 bits) noexcept
+```
+
+无分支生成低 bits 位全 1 掩码（bits 不小于 64 时返回全 1）。
+
+- 参数 `bits`：掩码位数。
+- 返回：低位连续置位掩码。
 ## ASL/Formats/AmqpProtocolHeader.h
 
 #### `AmqpProtocolHeaderInfo`（类型）
@@ -10626,6 +10900,258 @@ static bool Detect(StringView sample, char& delimiter, StringView candidates = S
 - 参数 `delimiter`：输出分隔符。
 - 参数 `candidates`：候选字符集，默认逗号、分号、制表符、竖线。
 - 返回：存在出现次数大于 0 的候选返回 true。
+## ASL/Formats/CsvFieldAt.h
+
+#### `CsvFieldAt`（类型）
+
+```cpp
+class CsvFieldAt final {
+```
+
+CSV 行取字段。
+
+#### `CsvFieldAt::CsvFieldAt`（方法）
+
+```cpp
+CsvFieldAt()
+```
+
+静态类，禁止实例化。
+
+#### `CsvFieldAt::Count`（方法）
+
+```cpp
+static SizeType Count(StringView line, char separator) noexcept
+```
+
+统计 CSV 行字段个数（支持引号内分隔符与双写引号）。
+
+- 参数 `line`：输入行。
+- 参数 `separator`：分隔字符。
+- 返回：字段个数。
+#### `CsvFieldAt::FieldAt`（方法）
+
+```cpp
+static StringView FieldAt(StringView line, SizeType index, char separator) noexcept
+```
+
+取第 index 个字段的原始视图（含包裹引号）。
+
+- 参数 `line`：输入行。
+- 参数 `separator`：分隔字符。
+- 参数 `index`：零基字段序号。
+- 返回：字段视图；越界返回空视图。
+#### `CsvFieldAt::Unquote`（方法）
+
+```cpp
+static String Unquote(StringView field) noexcept
+```
+
+剥离字段外侧双引号并把双写引号还原为单引号。
+
+- 参数 `field`：原始字段视图。
+- 返回：解码后的字段文本。
+#### `CsvFieldAt::DecodeField`（方法）
+
+```cpp
+static String DecodeField(StringView line, SizeType index, char separator) noexcept
+```
+
+取字段并剥离引号。
+
+- 参数 `line`：输入行。
+- 参数 `index`：字段序号。
+- 参数 `separator`：分隔字符。
+- 返回：解码字段文本。
+## ASL/Formats/CsvFieldCount.h
+
+#### `CsvFieldCount`（类型）
+
+```cpp
+class CsvFieldCount final {
+```
+
+CSV 行字段计数。
+
+#### `CsvFieldCount::CsvFieldCount`（方法）
+
+```cpp
+CsvFieldCount()
+```
+
+静态类，禁止实例化。
+
+#### `CsvFieldCount::Count`（方法）
+
+```cpp
+static SizeType Count(StringView line, char separator) noexcept
+```
+
+统计 CSV 行字段个数（支持引号内分隔符与双写引号）。
+
+- 参数 `line`：输入行。
+- 参数 `separator`：分隔字符。
+- 返回：字段个数。
+#### `CsvFieldCount::FieldAt`（方法）
+
+```cpp
+static StringView FieldAt(StringView line, SizeType index, char separator) noexcept
+```
+
+取第 index 个字段的原始视图（含包裹引号）。
+
+- 参数 `line`：输入行。
+- 参数 `separator`：分隔字符。
+- 参数 `index`：零基字段序号。
+- 返回：字段视图；越界返回空视图。
+#### `CsvFieldCount::Unquote`（方法）
+
+```cpp
+static String Unquote(StringView field) noexcept
+```
+
+剥离字段外侧双引号并把双写引号还原为单引号。
+
+- 参数 `field`：原始字段视图。
+- 返回：解码后的字段文本。
+#### `CsvFieldCount::DecodeField`（方法）
+
+```cpp
+static String DecodeField(StringView line, SizeType index, char separator) noexcept
+```
+
+取字段并剥离引号。
+
+- 参数 `line`：输入行。
+- 参数 `index`：字段序号。
+- 参数 `separator`：分隔字符。
+- 返回：解码字段文本。
+## ASL/Formats/CsvJoinLite.h
+
+#### `CsvJoinLite`（类型）
+
+```cpp
+class CsvJoinLite final {
+```
+
+CSV 行拼接。
+
+#### `CsvJoinLite::CsvJoinLite`（方法）
+
+```cpp
+CsvJoinLite()
+```
+
+静态类，禁止实例化。
+
+#### `CsvJoinLite::Join`（方法）
+
+```cpp
+static String Join(const Collections::List<StringView>& fields, char separator) noexcept
+```
+
+把字段视图列表拼成一行 CSV（必要时加引号并双写引号）。
+
+- 参数 `fields`：字段列表。
+- 参数 `separator`：分隔字符。
+- 返回：CSV 行文本。
+#### `CsvJoinLite::JoinTwo`（方法）
+
+```cpp
+static String JoinTwo(StringView first, StringView second, char separator) noexcept
+```
+
+拼接两个字段为 CSV 行。
+
+- 参数 `first`：第一字段。
+- 参数 `second`：第二字段。
+- 参数 `separator`：分隔字符。
+- 返回：CSV 行文本。
+#### `CsvJoinLite::EscapedLength`（方法）
+
+```cpp
+static SizeType EscapedLength(StringView field, char separator) noexcept
+```
+
+计算单个字段写入 CSV 的长度。
+
+- 参数 `field`：输入字段。
+- 参数 `separator`：分隔字符。
+- 返回：转义后长度。
+#### `CsvJoinLite::NeedsQuote`（方法）
+
+```cpp
+static bool NeedsQuote(StringView field, char separator) noexcept
+```
+
+判定字段是否需要引号包裹。
+
+- 参数 `field`：输入字段。
+- 参数 `separator`：分隔字符。
+- 返回：需要引号返回 true。
+## ASL/Formats/CsvQuoteStrip.h
+
+#### `CsvQuoteStrip`（类型）
+
+```cpp
+class CsvQuoteStrip final {
+```
+
+CSV 引号剥离。
+
+#### `CsvQuoteStrip::CsvQuoteStrip`（方法）
+
+```cpp
+CsvQuoteStrip()
+```
+
+静态类，禁止实例化。
+
+#### `CsvQuoteStrip::Count`（方法）
+
+```cpp
+static SizeType Count(StringView line, char separator) noexcept
+```
+
+统计 CSV 行字段个数（支持引号内分隔符与双写引号）。
+
+- 参数 `line`：输入行。
+- 参数 `separator`：分隔字符。
+- 返回：字段个数。
+#### `CsvQuoteStrip::FieldAt`（方法）
+
+```cpp
+static StringView FieldAt(StringView line, SizeType index, char separator) noexcept
+```
+
+取第 index 个字段的原始视图（含包裹引号）。
+
+- 参数 `line`：输入行。
+- 参数 `separator`：分隔字符。
+- 参数 `index`：零基字段序号。
+- 返回：字段视图；越界返回空视图。
+#### `CsvQuoteStrip::Unquote`（方法）
+
+```cpp
+static String Unquote(StringView field) noexcept
+```
+
+剥离字段外侧双引号并把双写引号还原为单引号。
+
+- 参数 `field`：原始字段视图。
+- 返回：解码后的字段文本。
+#### `CsvQuoteStrip::DecodeField`（方法）
+
+```cpp
+static String DecodeField(StringView line, SizeType index, char separator) noexcept
+```
+
+取字段并剥离引号。
+
+- 参数 `line`：输入行。
+- 参数 `index`：字段序号。
+- 参数 `separator`：分隔字符。
+- 返回：解码字段文本。
 ## ASL/Formats/CsvRecordCount.h
 
 #### `CsvRecordCount`（类型）

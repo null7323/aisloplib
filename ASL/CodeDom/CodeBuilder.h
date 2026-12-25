@@ -727,6 +727,83 @@ namespace ASL::CodeDom
             }
             return added;
         }
+
+        public:
+        /// <summary>LEB128 变长编码所需字节数。</summary>
+        /// <param name="value">待编码无符号整数。</param>
+        /// <returns>字节数（1 到 10）。</returns>
+        [[nodiscard]] static SizeType VarintSize(UInt64 value) noexcept
+        {
+            SizeType size = 1;
+            while (value >= 0x80ull) { value >>= 7; ++size; }
+            return size;
+        }
+
+        /// <summary>把无符号整数写入 LEB128 变长字节流。</summary>
+        /// <param name="value">待编码整数。</param>
+        /// <param name="output">输出缓冲。</param>
+        /// <param name="capacity">缓冲容量。</param>
+        /// <returns>写入字节数；容量不足返回 0。</returns>
+        static SizeType VarintEncode(UInt64 value, UInt8* output, SizeType capacity) noexcept
+        {
+            if (output == nullptr || capacity < VarintSize(value)) { return 0; }
+            SizeType written = 0;
+            while (value >= 0x80ull)
+            {
+                output[written++] = static_cast<UInt8>((value & 0x7Full) | 0x80ull);
+                value >>= 7;
+            }
+            output[written++] = static_cast<UInt8>(value);
+            return written;
+        }
+
+        /// <summary>解码 LEB128 变长无符号整数。</summary>
+        /// <param name="data">输入字节。</param>
+        /// <param name="length">字节数。</param>
+        /// <param name="value">输出数值。</param>
+        /// <returns>消费字节数；数据不完整返回 0。</returns>
+        static SizeType VarintDecode(const UInt8* data, SizeType length, UInt64& value) noexcept
+        {
+            value = 0;
+            if (data == nullptr || length == 0) { return 0; }
+            UInt64 result = 0;
+            SizeType shift = 0;
+            for (SizeType i = 0; i < length && i < 10; ++i)
+            {
+                const UInt8 byte = data[i];
+                result |= static_cast<UInt64>(byte & 0x7Fu) << shift;
+                if ((byte & 0x80u) == 0) { value = result; return i + 1; }
+                shift += 7;
+            }
+            return 0;
+        }
+
+        /// <summary>ZigZag + LEB128 编码有符号整数。</summary>
+        /// <param name="value">待编码整数。</param>
+        /// <param name="output">输出缓冲。</param>
+        /// <param name="capacity">缓冲容量。</param>
+        /// <returns>写入字节数；容量不足返回 0。</returns>
+        static SizeType SignedVarintEncode(Int64 value, UInt8* output, SizeType capacity) noexcept
+        {
+            const UInt64 zigzag = (static_cast<UInt64>(value) << 1) ^ static_cast<UInt64>(value >> 63);
+            return VarintEncode(zigzag, output, capacity);
+        }
+
+        /// <summary>解码 ZigZag + LEB128 有符号整数。</summary>
+        /// <param name="data">输入字节。</param>
+        /// <param name="length">字节数。</param>
+        /// <param name="value">输出数值。</param>
+        /// <returns>消费字节数；数据不完整返回 0。</returns>
+        static SizeType SignedVarintDecode(const UInt8* data, SizeType length, Int64& value) noexcept
+        {
+            value = 0;
+            UInt64 zigzag = 0;
+            const SizeType used = VarintDecode(data, length, zigzag);
+            if (used == 0) { return 0; }
+            value = static_cast<Int64>((zigzag >> 1) ^ (~(zigzag & 1ull) + 1ull));
+            return used;
+        }
+
     };
 
     // ========================================================================
@@ -909,6 +986,58 @@ namespace ASL::CodeDom
             "uint", "ulong", "unchecked", "union", "unsafe", "unsigned", "ushort",
             "using", "virtual", "void", "volatile", "wchar_t", "while", "xor", "xor_eq"
         };
+
+        public:
+        /// <summary>把单字节广播到 64 位字（SWAR 乘法，无循环）。</summary>
+        /// <param name="value">源字节。</param>
+        /// <returns>8 个相同字节组成的 64 位字。</returns>
+        [[nodiscard]] static UInt64 SwrBroadcastByte(UInt8 value) noexcept
+        {
+            return 0x0101010101010101ull * static_cast<UInt64>(value);
+        }
+
+        /// <summary>SWAR 并行位计数（无 popcnt 指令依赖，可移植）。</summary>
+        /// <param name="value">输入 64 位字。</param>
+        /// <returns>置位个数（0 到 64）。</returns>
+        [[nodiscard]] static SizeType SwrPopCount(UInt64 value) noexcept
+        {
+            value = value - ((value >> 1) & 0x5555555555555555ull);
+            value = (value & 0x3333333333333333ull) + ((value >> 2) & 0x3333333333333333ull);
+            value = (value + (value >> 4)) & 0x0F0F0F0F0F0F0F0Full;
+            return static_cast<SizeType>((value * 0x0101010101010101ull) >> 56);
+        }
+
+        /// <summary>统计最低位连续零的个数；输入为 0 时返回 64。</summary>
+        /// <param name="value">输入 64 位字。</param>
+        /// <returns>尾部零位个数。</returns>
+        [[nodiscard]] static SizeType SwrTrailingZeros(UInt64 value) noexcept
+        {
+            if (value == 0) { return 64; }
+            SizeType count = 0;
+            while ((value & 1ull) == 0) { value >>= 1; ++count; }
+            return count;
+        }
+
+        /// <summary>SWAR 三阶段字节序反转（无内置 bswap 依赖）。</summary>
+        /// <param name="value">输入 64 位字。</param>
+        /// <returns>字节序反转后的字。</returns>
+        [[nodiscard]] static UInt64 SwrSwapBytes(UInt64 value) noexcept
+        {
+            value = ((value & 0x00FF00FF00FF00FFull) << 8) | ((value >> 8) & 0x00FF00FF00FF00FFull);
+            value = ((value & 0x0000FFFF0000FFFFull) << 16) | ((value >> 16) & 0x0000FFFF0000FFFFull);
+            return (value << 32) | (value >> 32);
+        }
+
+        /// <summary>无分支生成低 bits 位全 1 掩码（bits 不小于 64 时返回全 1）。</summary>
+        /// <param name="bits">掩码位数。</param>
+        /// <returns>低位连续置位掩码。</returns>
+        [[nodiscard]] static UInt64 SwrMaskLowBits(UInt32 bits) noexcept
+        {
+            if (bits == 0) { return 0; }
+            if (bits >= 64) { return ~0ull; }
+            return (1ull << bits) - 1ull;
+        }
+
     };
 
     // ========================================================================

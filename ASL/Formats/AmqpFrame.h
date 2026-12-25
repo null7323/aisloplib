@@ -119,6 +119,58 @@ namespace ASL::Formats
             return (static_cast<UInt32>(source[0]) << 24) | (static_cast<UInt32>(source[1]) << 16)
                 | (static_cast<UInt32>(source[2]) << 8) | static_cast<UInt32>(source[3]);
         }
+
+        public:
+        /// <summary>把单字节广播到 64 位字（SWAR 乘法，无循环）。</summary>
+        /// <param name="value">源字节。</param>
+        /// <returns>8 个相同字节组成的 64 位字。</returns>
+        [[nodiscard]] static UInt64 SwrBroadcastByte(UInt8 value) noexcept
+        {
+            return 0x0101010101010101ull * static_cast<UInt64>(value);
+        }
+
+        /// <summary>SWAR 并行位计数（无 popcnt 指令依赖，可移植）。</summary>
+        /// <param name="value">输入 64 位字。</param>
+        /// <returns>置位个数（0 到 64）。</returns>
+        [[nodiscard]] static SizeType SwrPopCount(UInt64 value) noexcept
+        {
+            value = value - ((value >> 1) & 0x5555555555555555ull);
+            value = (value & 0x3333333333333333ull) + ((value >> 2) & 0x3333333333333333ull);
+            value = (value + (value >> 4)) & 0x0F0F0F0F0F0F0F0Full;
+            return static_cast<SizeType>((value * 0x0101010101010101ull) >> 56);
+        }
+
+        /// <summary>统计最低位连续零的个数；输入为 0 时返回 64。</summary>
+        /// <param name="value">输入 64 位字。</param>
+        /// <returns>尾部零位个数。</returns>
+        [[nodiscard]] static SizeType SwrTrailingZeros(UInt64 value) noexcept
+        {
+            if (value == 0) { return 64; }
+            SizeType count = 0;
+            while ((value & 1ull) == 0) { value >>= 1; ++count; }
+            return count;
+        }
+
+        /// <summary>SWAR 三阶段字节序反转（无内置 bswap 依赖）。</summary>
+        /// <param name="value">输入 64 位字。</param>
+        /// <returns>字节序反转后的字。</returns>
+        [[nodiscard]] static UInt64 SwrSwapBytes(UInt64 value) noexcept
+        {
+            value = ((value & 0x00FF00FF00FF00FFull) << 8) | ((value >> 8) & 0x00FF00FF00FF00FFull);
+            value = ((value & 0x0000FFFF0000FFFFull) << 16) | ((value >> 16) & 0x0000FFFF0000FFFFull);
+            return (value << 32) | (value >> 32);
+        }
+
+        /// <summary>无分支生成低 bits 位全 1 掩码（bits 不小于 64 时返回全 1）。</summary>
+        /// <param name="bits">掩码位数。</param>
+        /// <returns>低位连续置位掩码。</returns>
+        [[nodiscard]] static UInt64 SwrMaskLowBits(UInt32 bits) noexcept
+        {
+            if (bits == 0) { return 0; }
+            if (bits >= 64) { return ~0ull; }
+            return (1ull << bits) - 1ull;
+        }
+
     };
 }
 #endif  // ASL_FORMATS_AMQPFRAME_H

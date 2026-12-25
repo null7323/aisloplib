@@ -97,16 +97,16 @@
     <article><h1 id="asl-api-参考--imaging">ASL API 参考 · Imaging</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>25</td></tr>
-<tr><td>类型 / 别名</td><td>69</td></tr>
-<tr><td>方法 / 函数</td><td>292</td></tr>
+<tr><td>头文件</td><td>29</td></tr>
+<tr><td>类型 / 别名</td><td>73</td></tr>
+<tr><td>方法 / 函数</td><td>312</td></tr>
 <tr><td>字段</td><td>189</td></tr>
 <tr><td>枚举值</td><td>48</td></tr>
-<tr><td>符号总数</td><td>598</td></tr>
-<tr><td>已文档化</td><td>598</td></tr>
+<tr><td>符号总数</td><td>622</td></tr>
+<tr><td>已文档化</td><td>622</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Imaging/Analysis.h</code></li><li><code>ASL/Imaging/Descriptors.h</code></li><li><code>ASL/Imaging/Exif.h</code></li><li><code>ASL/Imaging/Farbfeld.h</code></li><li><code>ASL/Imaging/Features.h</code></li><li><code>ASL/Imaging/Geometry.h</code></li><li><code>ASL/Imaging/Hdr.h</code></li><li><code>ASL/Imaging/Ico.h</code></li><li><code>ASL/Imaging/Iff.h</code></li><li><code>ASL/Imaging/ImageBuffer.h</code></li><li><code>ASL/Imaging/Imaging.h</code></li><li><code>ASL/Imaging/IsoSurface.h</code></li><li><code>ASL/Imaging/Morphology.h</code></li><li><code>ASL/Imaging/Netpbm.h</code></li><li><code>ASL/Imaging/Pam.h</code></li><li><code>ASL/Imaging/Pcx.h</code></li><li><code>ASL/Imaging/Pfm.h</code></li><li><code>ASL/Imaging/PngCodec.h</code></li><li><code>ASL/Imaging/Processing.h</code></li><li><code>ASL/Imaging/Qoi.h</code></li><li><code>ASL/Imaging/Segmentation.h</code></li><li><code>ASL/Imaging/Sgi.h</code></li><li><code>ASL/Imaging/Watershed.h</code></li><li><code>ASL/Imaging/Xmp.h</code></li><li><code>ASL/Imaging/Xwd.h</code></li></ul>
+<ul><li><code>ASL/Imaging/Analysis.h</code></li><li><code>ASL/Imaging/ColorMixLite.h</code></li><li><code>ASL/Imaging/Descriptors.h</code></li><li><code>ASL/Imaging/Exif.h</code></li><li><code>ASL/Imaging/Farbfeld.h</code></li><li><code>ASL/Imaging/Features.h</code></li><li><code>ASL/Imaging/Geometry.h</code></li><li><code>ASL/Imaging/Hdr.h</code></li><li><code>ASL/Imaging/HslApprox.h</code></li><li><code>ASL/Imaging/Ico.h</code></li><li><code>ASL/Imaging/Iff.h</code></li><li><code>ASL/Imaging/ImageBuffer.h</code></li><li><code>ASL/Imaging/Imaging.h</code></li><li><code>ASL/Imaging/IsoSurface.h</code></li><li><code>ASL/Imaging/Morphology.h</code></li><li><code>ASL/Imaging/Netpbm.h</code></li><li><code>ASL/Imaging/Pam.h</code></li><li><code>ASL/Imaging/Pcx.h</code></li><li><code>ASL/Imaging/Pfm.h</code></li><li><code>ASL/Imaging/PngCodec.h</code></li><li><code>ASL/Imaging/Processing.h</code></li><li><code>ASL/Imaging/Qoi.h</code></li><li><code>ASL/Imaging/RgbHexFormat.h</code></li><li><code>ASL/Imaging/RgbHexParse.h</code></li><li><code>ASL/Imaging/Segmentation.h</code></li><li><code>ASL/Imaging/Sgi.h</code></li><li><code>ASL/Imaging/Watershed.h</code></li><li><code>ASL/Imaging/Xmp.h</code></li><li><code>ASL/Imaging/Xwd.h</code></li></ul>
 <h2 id="asl-imaging-analysish">ASL/Imaging/Analysis.h</h2>
 <h4 id="componentstats类型"><code>ComponentStats</code>（类型）</h4>
 <pre><code class="language-cpp">struct ComponentStats final {</code></pre>
@@ -229,6 +229,29 @@
 <pre><code class="language-cpp">inline bool TemplateMatch(const GrayImage&amp; image, const GrayImage&amp; pattern, SizeType&amp; bestX, SizeType&amp; bestY, Float64&amp; bestScore)</code></pre>
 <p>归一化互相关（NCC）模板匹配。</p>
 <ul><li>参数 <code>image</code>：被搜索的图像。</li><li>参数 <code>pattern</code>：模板，尺寸不得大于图像。</li><li>参数 <code>bestX</code>：最佳位置左上角横坐标。</li><li>参数 <code>bestY</code>：最佳位置左上角纵坐标。</li><li>参数 <code>bestScore</code>：最佳得分（-1..1，1 表示完全一致）。</li><li>返回：找到可用位置时 true；尺寸非法或模板方差为 0 时 false。</li></ul>
+<h2 id="asl-imaging-colormixliteh">ASL/Imaging/ColorMixLite.h</h2>
+<h4 id="colormixlite类型"><code>ColorMixLite</code>（类型）</h4>
+<pre><code class="language-cpp">class ColorMixLite final {</code></pre>
+<p>RGB 颜色混合。</p>
+<h4 id="colormixlitecolormixlite方法"><code>ColorMixLite::ColorMixLite</code>（方法）</h4>
+<pre><code class="language-cpp">ColorMixLite()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="colormixlitechannel方法"><code>ColorMixLite::Channel</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt8 Channel(UInt8 left, UInt8 right, UInt32 weight) noexcept</code></pre>
+<p>按权重混合单通道（weight 为 0 到 256，近似线性插值）。</p>
+<ul><li>参数 <code>left</code>：左侧通道。</li><li>参数 <code>right</code>：右侧通道。</li><li>参数 <code>weight</code>：右侧权重，0 到 256。</li><li>返回：混合结果。</li></ul>
+<h4 id="colormixlitepacked方法"><code>ColorMixLite::Packed</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Packed(UInt32 a, UInt32 b, UInt32 weight) noexcept</code></pre>
+<p>混合两个 0xRRGGBB 打包颜色。</p>
+<ul><li>参数 <code>a</code>：左侧颜色。</li><li>参数 <code>b</code>：右侧颜色。</li><li>参数 <code>weight</code>：右侧权重，0 到 256。</li><li>返回：混合后的打包颜色。</li></ul>
+<h4 id="colormixlitescale方法"><code>ColorMixLite::Scale</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Scale(UInt32 rgb, UInt32 factor) noexcept</code></pre>
+<p>按比例缩放打包颜色（factor 为 0 到 256）。</p>
+<ul><li>参数 <code>rgb</code>：打包颜色。</li><li>参数 <code>factor</code>：缩放系数。</li><li>返回：缩放后的颜色。</li></ul>
+<h4 id="colormixliteinvert方法"><code>ColorMixLite::Invert</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 Invert(UInt32 rgb) noexcept</code></pre>
+<p>按位反转 24 位 RGB 颜色。</p>
+<ul><li>参数 <code>rgb</code>：打包颜色。</li><li>返回：反色。</li></ul>
 <h2 id="asl-imaging-descriptorsh">ASL/Imaging/Descriptors.h</h2>
 <h4 id="briefdescriptor类型"><code>BriefDescriptor</code>（类型）</h4>
 <pre><code class="language-cpp">struct BriefDescriptor final {</code></pre>
@@ -771,6 +794,29 @@
 <pre><code class="language-cpp">static bool Encode(const HdrImage&amp; image, std::vector&lt;UInt8&gt;&amp; output)</code></pre>
 <p>编码一个 HDR 图像。</p>
 <ul><li>参数 <code>image</code>：浮点 RGB 图像。</li><li>参数 <code>output</code>：输出字节（覆盖旧内容）。</li><li>返回：尺寸、浮点与像素数组长度合法时返回 true。</li></ul>
+<h2 id="asl-imaging-hslapproxh">ASL/Imaging/HslApprox.h</h2>
+<h4 id="hslapprox类型"><code>HslApprox</code>（类型）</h4>
+<pre><code class="language-cpp">class HslApprox final {</code></pre>
+<p>近似色相饱和度计算。</p>
+<h4 id="hslapproxhslapprox方法"><code>HslApprox::HslApprox</code>（方法）</h4>
+<pre><code class="language-cpp">HslApprox()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="hslapproxhueapprox方法"><code>HslApprox::HueApprox</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt8 HueApprox(UInt8 r, UInt8 g, UInt8 b) noexcept</code></pre>
+<p>粗略色相角映射到 0 到 255（允许色相量化误差）。</p>
+<ul><li>参数 <code>r</code>：红通道。</li><li>参数 <code>g</code>：绿通道。</li><li>参数 <code>b</code>：蓝通道。</li><li>返回：量化色相值。</li></ul>
+<h4 id="hslapproxsaturationapprox方法"><code>HslApprox::SaturationApprox</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt8 SaturationApprox(UInt8 r, UInt8 g, UInt8 b) noexcept</code></pre>
+<p>粗略饱和度（最大值与最小值之差）。</p>
+<ul><li>参数 <code>r</code>：红通道。</li><li>参数 <code>g</code>：绿通道。</li><li>参数 <code>b</code>：蓝通道。</li><li>返回：0 到 255 的饱和度。</li></ul>
+<h4 id="hslapproxvalueapprox方法"><code>HslApprox::ValueApprox</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt8 ValueApprox(UInt8 r, UInt8 g, UInt8 b) noexcept</code></pre>
+<p>近似明度（三通道最大值）。</p>
+<ul><li>参数 <code>r</code>：红通道。</li><li>参数 <code>g</code>：绿通道。</li><li>参数 <code>b</code>：蓝通道。</li><li>返回：明度。</li></ul>
+<h4 id="hslapproxisgray方法"><code>HslApprox::IsGray</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsGray(UInt8 r, UInt8 g, UInt8 b) noexcept</code></pre>
+<p>判定三通道是否相等。</p>
+<ul><li>参数 <code>r</code>：红通道。</li><li>参数 <code>g</code>：绿通道。</li><li>参数 <code>b</code>：蓝通道。</li><li>返回：灰度返回 true。</li></ul>
 <h2 id="asl-imaging-icoh">ASL/Imaging/Ico.h</h2>
 <h4 id="icoentry类型"><code>IcoEntry</code>（类型）</h4>
 <pre><code class="language-cpp">struct IcoEntry final {</code></pre>
@@ -1919,6 +1965,52 @@
 <h4 id="qoicodecdecode方法"><code>QoiCodec::Decode</code>（方法）</h4>
 <pre><code class="language-cpp">static bool Decode(const std::vector&lt;UInt8&gt;&amp; bytes, QoiImage&amp; image)</code></pre>
 <p>vector 版本。</p>
+<h2 id="asl-imaging-rgbhexformath">ASL/Imaging/RgbHexFormat.h</h2>
+<h4 id="rgbhexformat类型"><code>RgbHexFormat</code>（类型）</h4>
+<pre><code class="language-cpp">class RgbHexFormat final {</code></pre>
+<p>RGB 十六进制颜色格式化。</p>
+<h4 id="rgbhexformatrgbhexformat方法"><code>RgbHexFormat::RgbHexFormat</code>（方法）</h4>
+<pre><code class="language-cpp">RgbHexFormat()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="rgbhexformatformat方法"><code>RgbHexFormat::Format</code>（方法）</h4>
+<pre><code class="language-cpp">static String Format(UInt8 r, UInt8 g, UInt8 b) noexcept</code></pre>
+<p>格式化为带前导 # 的小写 6 位十六进制颜色。</p>
+<ul><li>参数 <code>r</code>：红通道。</li><li>参数 <code>g</code>：绿通道。</li><li>参数 <code>b</code>：蓝通道。</li><li>返回：颜色文本。</li></ul>
+<h4 id="rgbhexformatformatpacked方法"><code>RgbHexFormat::FormatPacked</code>（方法）</h4>
+<pre><code class="language-cpp">static String FormatPacked(UInt32 rgb) noexcept</code></pre>
+<p>格式化 0xRRGGBB 打包颜色。</p>
+<ul><li>参数 <code>rgb</code>：打包颜色值。</li><li>返回：颜色文本。</li></ul>
+<h4 id="rgbhexformatequalspacked方法"><code>RgbHexFormat::EqualsPacked</code>（方法）</h4>
+<pre><code class="language-cpp">static bool EqualsPacked(UInt32 rgb, StringView text) noexcept</code></pre>
+<p>判定打包颜色与文本颜色是否一致。</p>
+<ul><li>参数 <code>rgb</code>：打包颜色。</li><li>参数 <code>text</code>：颜色文本。</li><li>返回：一致返回 true。</li></ul>
+<h4 id="rgbhexformatmonochrome方法"><code>RgbHexFormat::Monochrome</code>（方法）</h4>
+<pre><code class="language-cpp">static String Monochrome(UInt8 level) noexcept</code></pre>
+<p>生成灰度颜色文本。</p>
+<ul><li>参数 <code>level</code>：灰度级别。</li><li>返回：颜色文本。</li></ul>
+<h2 id="asl-imaging-rgbhexparseh">ASL/Imaging/RgbHexParse.h</h2>
+<h4 id="rgbhexparse类型"><code>RgbHexParse</code>（类型）</h4>
+<pre><code class="language-cpp">class RgbHexParse final {</code></pre>
+<p>RGB 十六进制颜色解析。</p>
+<h4 id="rgbhexparsergbhexparse方法"><code>RgbHexParse::RgbHexParse</code>（方法）</h4>
+<pre><code class="language-cpp">RgbHexParse()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="rgbhexparseparse方法"><code>RgbHexParse::Parse</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Parse(StringView text, UInt8&amp; r, UInt8&amp; g, UInt8&amp; b) noexcept</code></pre>
+<p>解析 6 位十六进制 RGB 文本（可带前导 #）。</p>
+<ul><li>参数 <code>text</code>：输入文本。</li><li>参数 <code>r</code>：输出红通道。</li><li>参数 <code>g</code>：输出绿通道。</li><li>参数 <code>b</code>：输出蓝通道。</li><li>返回：解析成功返回 true。</li></ul>
+<h4 id="rgbhexparsetopacked方法"><code>RgbHexParse::ToPacked</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 ToPacked(StringView text) noexcept</code></pre>
+<p>解析并打包为 0xRRGGBB；失败返回 0。</p>
+<ul><li>参数 <code>text</code>：输入文本。</li><li>返回：打包颜色值。</li></ul>
+<h4 id="rgbhexparseisvalid方法"><code>RgbHexParse::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsValid(StringView text) noexcept</code></pre>
+<p>判定文本是否为合法 6 位 RGB 十六进制颜色。</p>
+<ul><li>参数 <code>text</code>：输入文本。</li><li>返回：合法返回 true。</li></ul>
+<h4 id="rgbhexparsenormalize方法"><code>RgbHexParse::Normalize</code>（方法）</h4>
+<pre><code class="language-cpp">static String Normalize(StringView text) noexcept</code></pre>
+<p>规范化为带 # 的小写 6 位颜色文本；非法返回空串。</p>
+<ul><li>参数 <code>text</code>：输入文本。</li><li>返回：规范化文本。</li></ul>
 <h2 id="asl-imaging-segmentationh">ASL/Imaging/Segmentation.h</h2>
 <h4 id="otsumultithreshold方法"><code>OtsuMultiThreshold</code>（方法）</h4>
 <pre><code class="language-cpp">inline Collections::List&lt;UInt8&gt; OtsuMultiThreshold(const GrayImage&amp; source, SizeType classes)</code></pre>

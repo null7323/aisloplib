@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 295 |
-| 类型 / 别名 | 549 |
-| 方法 / 函数 | 2288 |
+| 头文件 | 303 |
+| 类型 / 别名 | 557 |
+| 方法 / 函数 | 2353 |
 | 字段 | 219 |
 | 枚举值 | 19 |
-| 符号总数 | 3075 |
-| 已文档化 | 3075 |
+| 符号总数 | 3148 |
+| 已文档化 | 3148 |
 
 ## 头文件
 
@@ -39,6 +39,8 @@
 - `ASL/Algorithms/BitPlaneInsert.h`
 - `ASL/Algorithms/BitReverseTable.h`
 - `ASL/Algorithms/BitRotateBlocks.h`
+- `ASL/Algorithms/BitRunCompress.h`
+- `ASL/Algorithms/BitRunDecode.h`
 - `ASL/Algorithms/BitTrickKernels.h`
 - `ASL/Algorithms/BoundingBoxScan.h`
 - `ASL/Algorithms/BucketHistogram.h`
@@ -113,6 +115,7 @@
 - `ASL/Algorithms/LinearBasis.h`
 - `ASL/Algorithms/LinearSorts.h`
 - `ASL/Algorithms/LinkCutTree.h`
+- `ASL/Algorithms/LisLengthLite.h`
 - `ASL/Algorithms/LocalitySensitive.h`
 - `ASL/Algorithms/LongestRun.h`
 - `ASL/Algorithms/LowerBoundBranchless.h`
@@ -122,6 +125,7 @@
 - `ASL/Algorithms/MatrixSuite.h`
 - `ASL/Algorithms/MatrixTransposeBlocked.h`
 - `ASL/Algorithms/MatrixTransposeInPlace.h`
+- `ASL/Algorithms/MaxGapLite.h`
 - `ASL/Algorithms/MaxProductSubarray.h`
 - `ASL/Algorithms/MaxSubarraySum.h`
 - `ASL/Algorithms/MaximalClique.h`
@@ -156,6 +160,7 @@
 - `ASL/Algorithms/NextPermutation.h`
 - `ASL/Algorithms/NthElementLite.h`
 - `ASL/Algorithms/Octree.h`
+- `ASL/Algorithms/OneRunCodec.h`
 - `ASL/Algorithms/OrderStatisticTree.h`
 - `ASL/Algorithms/PalindromeCount.h`
 - `ASL/Algorithms/PartitionKernels.h`
@@ -186,8 +191,10 @@
 - `ASL/Algorithms/Rgb565ToRgb888.h`
 - `ASL/Algorithms/Rgb888ToRgb565.h`
 - `ASL/Algorithms/RotateKernels.h`
+- `ASL/Algorithms/RotateLeftLite.h`
 - `ASL/Algorithms/RotateRight.h`
 - `ASL/Algorithms/RunLengthKernels.h`
+- `ASL/Algorithms/RunLengthPairs.h`
 - `ASL/Algorithms/RunningMaxScan.h`
 - `ASL/Algorithms/SaturatingMath.h`
 - `ASL/Algorithms/Search.h`
@@ -250,6 +257,7 @@
 - `ASL/Algorithms/ZAlgorithm.h`
 - `ASL/Algorithms/ZOrderMorton.h`
 - `ASL/Algorithms/ZeroCrossingCount.h`
+- `ASL/Algorithms/ZeroRunCodec.h`
 - `ASL/Algorithms/ZobristHash.h`
 - `Extension/Algorithms/ArraySweepClassics.h`
 - `Extension/Algorithms/ArrayTwoPointer.h`
@@ -484,6 +492,56 @@ static Int32 BoyerMooreHorspoolSearch(StringView text, StringView pattern) noexc
 
 Boyer-Moore-Horspool 首次匹配位置。
 
+#### `StringMatching::SwrBroadcastByte`（方法）
+
+```cpp
+static UInt64 SwrBroadcastByte(UInt8 value) noexcept
+```
+
+把单字节广播到 64 位字（SWAR 乘法，无循环）。
+
+- 参数 `value`：源字节。
+- 返回：8 个相同字节组成的 64 位字。
+#### `StringMatching::SwrPopCount`（方法）
+
+```cpp
+static SizeType SwrPopCount(UInt64 value) noexcept
+```
+
+SWAR 并行位计数（无 popcnt 指令依赖，可移植）。
+
+- 参数 `value`：输入 64 位字。
+- 返回：置位个数（0 到 64）。
+#### `StringMatching::SwrTrailingZeros`（方法）
+
+```cpp
+static SizeType SwrTrailingZeros(UInt64 value) noexcept
+```
+
+统计最低位连续零的个数；输入为 0 时返回 64。
+
+- 参数 `value`：输入 64 位字。
+- 返回：尾部零位个数。
+#### `StringMatching::SwrSwapBytes`（方法）
+
+```cpp
+static UInt64 SwrSwapBytes(UInt64 value) noexcept
+```
+
+SWAR 三阶段字节序反转（无内置 bswap 依赖）。
+
+- 参数 `value`：输入 64 位字。
+- 返回：字节序反转后的字。
+#### `StringMatching::SwrMaskLowBits`（方法）
+
+```cpp
+static UInt64 SwrMaskLowBits(UInt32 bits) noexcept
+```
+
+无分支生成低 bits 位全 1 掩码（bits 不小于 64 时返回全 1）。
+
+- 参数 `bits`：掩码位数。
+- 返回：低位连续置位掩码。
 #### `ApproximateMatch`（类型）
 
 ```cpp
@@ -583,6 +641,60 @@ static std::vector<UInt8> Decode(const std::vector<UInt8>& codes)
 
 - 参数 `codes`：MTF 索引序列。
 - 返回：恢复的字节序列。
+#### `MoveToFront::LoHexDigit`（方法）
+
+```cpp
+static char LoHexDigit(UInt8 value) noexcept
+```
+
+查表取 4 位值的十六进制小写字符。
+
+- 参数 `value`：低 4 位有效的值。
+- 返回：对应十六进制字符。
+#### `MoveToFront::FromHexDigit`（方法）
+
+```cpp
+static UInt8 FromHexDigit(char value) noexcept
+```
+
+十六进制字符转 4 位值；非法字符返回 255。
+
+- 参数 `value`：十六进制字符。
+- 返回：0 到 15 的值或 255。
+#### `MoveToFront::DecimalDigits`（方法）
+
+```cpp
+static SizeType DecimalDigits(UInt64 value) noexcept
+```
+
+分支友好的十进制位数计算（按 10 的幂二分）。
+
+- 参数 `value`：无符号整数。
+- 返回：十进制位数，0 返回 1。
+#### `MoveToFront::WriteDecimal`（方法）
+
+```cpp
+static SizeType WriteDecimal(UInt64 value, char* output, SizeType capacity) noexcept
+```
+
+把无符号整数写成十进制字节序列（不写结尾空字符）。
+
+- 参数 `value`：无符号整数。
+- 参数 `output`：输出缓冲区。
+- 参数 `capacity`：缓冲区容量。
+- 返回：实际写入字符数；容量不足返回 0。
+#### `MoveToFront::ParseDecimalPrefix`（方法）
+
+```cpp
+static SizeType ParseDecimalPrefix(const char* text, SizeType length, UInt64& value) noexcept
+```
+
+解析十进制数字前缀，遇到非数字停止。
+
+- 参数 `text`：输入文本。
+- 参数 `length`：输入长度。
+- 参数 `value`：输出数值。
+- 返回：消费的字符数。
 ## ASL/Algorithms/AffineBlocks.h
 
 #### `AffineBlocks`（类型）
@@ -641,6 +753,60 @@ static SizeType ClampRange(Float32* values, SizeType count, Float32 lower, Float
 - 参数 `lower`：区间下界（含）。
 - 参数 `upper`：区间上界（含）。
 - 返回：被夹紧的元素个数；下界大于上界或参数非法时返回 0 且不改写。
+#### `AffineBlocks::BlMin`（方法）
+
+```cpp
+static Int32 BlMin(Int32 left, Int32 right) noexcept
+```
+
+无分支最小值（算术选择，适合不可预测数据）。
+
+- 参数 `left`：第一个整数。
+- 参数 `right`：第二个整数。
+- 返回：较小者。
+#### `AffineBlocks::BlMax`（方法）
+
+```cpp
+static Int32 BlMax(Int32 left, Int32 right) noexcept
+```
+
+无分支最大值（算术选择）。
+
+- 参数 `left`：第一个整数。
+- 参数 `right`：第二个整数。
+- 返回：较大者。
+#### `AffineBlocks::BlClamp`（方法）
+
+```cpp
+static Int32 BlClamp(Int32 value, Int32 lower, Int32 upper) noexcept
+```
+
+无分支区间钳位（lower 不大于 upper）。
+
+- 参数 `value`：待钳位值。
+- 参数 `lower`：下界。
+- 参数 `upper`：上界。
+- 返回：钳位结果。
+#### `AffineBlocks::BlAbs`（方法）
+
+```cpp
+static Int32 BlAbs(Int32 value) noexcept
+```
+
+无分支绝对值（INT32_MIN 按位返回其本身）。
+
+- 参数 `value`：输入整数。
+- 返回：绝对值。
+#### `AffineBlocks::BlSign`（方法）
+
+```cpp
+static Int32 BlSign(Int32 value) noexcept
+```
+
+无分支符号函数：负数 -1，零 0，正数 1。
+
+- 参数 `value`：输入整数。
+- 返回：符号值。
 ## ASL/Algorithms/Algorithm.h
 
 #### `Sequence`（类型）
@@ -1222,6 +1388,57 @@ static SizeType Rank(const T* data, SizeType count, const T& value, TComparison 
 - 类型参数 `T`：元素类型。
 - 类型参数 `TComparison`：元素与目标的比较器。
 - 返回：小于目标值的元素数。
+#### `BinarySearch::ApproxLog2`（方法）
+
+```cpp
+static double ApproxLog2(double x) noexcept
+```
+
+以 2 为底的对数近似（位提取 + 3 项 atanh 级数，相对误差约 1e-6）。
+
+- 参数 `x`：正实数。
+- 返回：log2(x)；x 非正返回 -1e300。
+#### `BinarySearch::ApproxExp2`（方法）
+
+```cpp
+static double ApproxExp2(double x) noexcept
+```
+
+2 的 x 次幂近似（就近指数归约 + 3 阶多项式，相对误差约 1e-5）。
+
+- 参数 `x`：指数。
+- 返回：2^x；溢出返回极大值，下溢返回 0。
+#### `BinarySearch::ApproxInvSqrt`（方法）
+
+```cpp
+static double ApproxInvSqrt(double x) noexcept
+```
+
+魔数初值 + 一次牛顿迭代的倒数平方根近似（相对误差约 1e-3）。
+
+- 参数 `x`：正实数。
+- 返回：1/sqrt(x)；x 非正返回 0。
+#### `BinarySearch::ApproxSqrt`（方法）
+
+```cpp
+static double ApproxSqrt(double x) noexcept
+```
+
+基于倒数平方根的平方根近似（相对误差约 2e-3）。
+
+- 参数 `x`：非负数。
+- 返回：sqrt(x)；x 非正返回 0。
+#### `BinarySearch::ApproxHypot`（方法）
+
+```cpp
+static double ApproxHypot(double a, double b) noexcept
+```
+
+无开方的二维欧氏范数近似（较大分量乘二次多项式，误差约 2%）。
+
+- 参数 `a`：第一分量。
+- 参数 `b`：第二分量。
+- 返回：近似 sqrt(a*a + b*b)。
 #### `BitonicSearch`（类型）
 
 ```cpp
@@ -1338,6 +1555,65 @@ static void ReverseBitsInPlace(UInt8* data, SizeType length) noexcept
 
 - 参数 `data`：字节数组。
 - 参数 `length`：字节数。
+#### `BitReverse::SimdCountByte`（方法）
+
+```cpp
+static SizeType SimdCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+统计字节流中目标字节的个数（SSE2 psadbw 并行累加，标量收尾）。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 参数 `target`：目标字节。
+- 返回：命中字节数。
+#### `BitReverse::SimdIndexOfByte`（方法）
+
+```cpp
+static SizeType SimdIndexOfByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+查找目标字节首次出现位置（SSE2 movemask + 尾零计数）。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 参数 `target`：目标字节。
+- 返回：首次下标；未找到返回 InvalidIndex。
+#### `BitReverse::SimdCountEq`（方法）
+
+```cpp
+static SizeType SimdCountEq(const UInt8* first, const UInt8* second, SizeType length) noexcept
+```
+
+统计两个字节数组相同位置相等的个数（SSE2 并行比较）。
+
+- 参数 `first`：左侧数组。
+- 参数 `second`：右侧数组。
+- 参数 `length`：字节数。
+- 返回：相等位置的个数。
+#### `BitReverse::SimdEqual`（方法）
+
+```cpp
+static bool SimdEqual(const UInt8* first, const UInt8* second, SizeType length) noexcept
+```
+
+字节数组逐位相等判定（SSE2 块比较 + 标量收尾）。
+
+- 参数 `first`：左侧数组。
+- 参数 `second`：右侧数组。
+- 参数 `length`：字节数。
+- 返回：全部相等返回 true。
+#### `BitReverse::SimdXorFold`（方法）
+
+```cpp
+static UInt64 SimdXorFold(const UInt8* data, SizeType length) noexcept
+```
+
+按 8 字节字折叠异或（硬件友好的块状摘要，不用于密码学）。
+
+- 参数 `data`：输入字节数组。
+- 参数 `length`：字节数。
+- 返回：折叠得到的 64 位摘要。
 #### `HullPoint`（类型）
 
 ```cpp
@@ -11949,6 +12225,124 @@ static SizeType RotateArray(UInt32* values, SizeType count, int bits) noexcept
 - 参数 `count`：元素个数。
 - 参数 `bits`：位移位数；正数左移，负数右移。
 - 返回：被改写的元素个数。
+## ASL/Algorithms/BitRunCompress.h
+
+#### `BitRunCompress`（类型）
+
+```cpp
+class BitRunCompress final {
+```
+
+64 位零位游程编解码工具。
+
+#### `BitRunCompress::BitRunCompress`（方法）
+
+```cpp
+BitRunCompress()
+```
+
+静态类，禁止实例化。
+
+#### `BitRunCompress::LeadingRun`（方法）
+
+```cpp
+static SizeType LeadingRun(UInt64 value) noexcept
+```
+
+统计最高位开始的连续零位个数。
+
+- 参数 `value`：输入 64 位字。
+- 返回：连续零位个数（0 到 64）。
+#### `BitRunCompress::TrailingRun`（方法）
+
+```cpp
+static SizeType TrailingRun(UInt64 value) noexcept
+```
+
+统计最低位开始的连续零位个数。
+
+- 参数 `value`：输入 64 位字。
+- 返回：连续零位个数（0 到 64）。
+#### `BitRunCompress::MaxRun`（方法）
+
+```cpp
+static SizeType MaxRun(UInt64 value) noexcept
+```
+
+求 64 位字中最长的连续零位长度。
+
+- 参数 `value`：输入 64 位字。
+- 返回：最长连续长度。
+#### `BitRunCompress::MaskRun`（方法）
+
+```cpp
+static UInt64 MaskRun(SizeType start, SizeType count) noexcept
+```
+
+生成从 start 起 count 位为 零位 的掩码（其余位相反）。
+
+- 参数 `start`：起始位。
+- 参数 `count`：位数。
+- 返回：生成的 64 位掩码。
+## ASL/Algorithms/BitRunDecode.h
+
+#### `BitRunDecode`（类型）
+
+```cpp
+class BitRunDecode final {
+```
+
+64 位一位游程编解码工具。
+
+#### `BitRunDecode::BitRunDecode`（方法）
+
+```cpp
+BitRunDecode()
+```
+
+静态类，禁止实例化。
+
+#### `BitRunDecode::LeadingRun`（方法）
+
+```cpp
+static SizeType LeadingRun(UInt64 value) noexcept
+```
+
+统计最高位开始的连续一位个数。
+
+- 参数 `value`：输入 64 位字。
+- 返回：连续一位个数（0 到 64）。
+#### `BitRunDecode::TrailingRun`（方法）
+
+```cpp
+static SizeType TrailingRun(UInt64 value) noexcept
+```
+
+统计最低位开始的连续一位个数。
+
+- 参数 `value`：输入 64 位字。
+- 返回：连续一位个数（0 到 64）。
+#### `BitRunDecode::MaxRun`（方法）
+
+```cpp
+static SizeType MaxRun(UInt64 value) noexcept
+```
+
+求 64 位字中最长的连续一位长度。
+
+- 参数 `value`：输入 64 位字。
+- 返回：最长连续长度。
+#### `BitRunDecode::MaskRun`（方法）
+
+```cpp
+static UInt64 MaskRun(SizeType start, SizeType count) noexcept
+```
+
+生成从 start 起 count 位为 一位 的掩码（其余位相反）。
+
+- 参数 `start`：起始位。
+- 参数 `count`：位数。
+- 返回：生成的 64 位掩码。
 ## ASL/Algorithms/BitTrickKernels.h
 
 #### `BitTrickKernels`（类型）
@@ -17070,6 +17464,68 @@ Int64 PathSum(Int32 left, Int32 right)
 - 参数 `left`：起点。
 - 参数 `right`：终点。
 - 返回：路径上所有节点 Value 之和；不连通返回 0。
+## ASL/Algorithms/LisLengthLite.h
+
+#### `LisLengthLite`（类型）
+
+```cpp
+class LisLengthLite final {
+```
+
+最长递增子序列长度。
+
+#### `LisLengthLite::LisLengthLite`（方法）
+
+```cpp
+LisLengthLite()
+```
+
+静态类，禁止实例化。
+
+#### `LisLengthLite::Length`（方法）
+
+```cpp
+static SizeType Length(const Int32* data, SizeType length) noexcept
+```
+
+严格递增子序列长度（O(n^2)，无额外分配，长度不超过 128）。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 返回：LIS 长度。
+#### `LisLengthLite::Nondecreasing`（方法）
+
+```cpp
+static SizeType Nondecreasing(const Int32* data, SizeType length) noexcept
+```
+
+非递减子序列长度（允许相等元素）。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 返回：长度。
+#### `LisLengthLite::LongestRun`（方法）
+
+```cpp
+static SizeType LongestRun(const Int32* data, SizeType length) noexcept
+```
+
+最长连续非递减段长度。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 返回：长度。
+#### `LisLengthLite::IsIncreasing`（方法）
+
+```cpp
+static bool IsIncreasing(const Int32* data, SizeType length) noexcept
+```
+
+判定数组是否严格递增。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 返回：严格递增返回 true。
 ## ASL/Algorithms/LocalitySensitive.h
 
 #### `LshStats`（类型）
@@ -17829,6 +18285,69 @@ static bool IsSymmetric(const Float32* matrix, SizeType order, Float32 tolerance
 - 参数 `order`：方阵阶数。
 - 参数 `tolerance`：允许的绝对误差。
 - 返回：所有 matrix[i][j] 与 matrix[j][i] 都在容差内相等时返回 true。
+## ASL/Algorithms/MaxGapLite.h
+
+#### `MaxGapLite`（类型）
+
+```cpp
+class MaxGapLite final {
+```
+
+最大相邻间隔。
+
+#### `MaxGapLite::MaxGapLite`（方法）
+
+```cpp
+MaxGapLite()
+```
+
+静态类，禁止实例化。
+
+#### `MaxGapLite::Compute`（方法）
+
+```cpp
+static Int32 Compute(const Int32* data, SizeType length) noexcept
+```
+
+求有序数组最大相邻差值；长度不足 2 返回 0。
+
+- 参数 `data`：已排序数组。
+- 参数 `length`：元素个数。
+- 返回：最大间隔。
+#### `MaxGapLite::GapCount`（方法）
+
+```cpp
+static SizeType GapCount(const Int32* data, SizeType length, Int32 threshold) noexcept
+```
+
+统计相邻差值超过阈值的次数。
+
+- 参数 `data`：已排序数组。
+- 参数 `length`：元素个数。
+- 参数 `threshold`：阈值。
+- 返回：超过阈值的次数。
+#### `MaxGapLite::IsSorted`（方法）
+
+```cpp
+static bool IsSorted(const Int32* data, SizeType length) noexcept
+```
+
+判定数组是否非递减有序。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 返回：有序返回 true。
+#### `MaxGapLite::MinGap`（方法）
+
+```cpp
+static Int32 MinGap(const Int32* data, SizeType length) noexcept
+```
+
+求有序数组最小相邻差值；长度不足 2 返回 0。
+
+- 参数 `data`：已排序数组。
+- 参数 `length`：元素个数。
+- 返回：最小间隔。
 ## ASL/Algorithms/MaxProductSubarray.h
 
 #### `MaxProductSubarray`（类型）
@@ -19563,6 +20082,65 @@ SizeType PointCount() const noexcept
 已插入点的数量（按用户下标上限计）。
 
 - 返回：点数组长度。
+## ASL/Algorithms/OneRunCodec.h
+
+#### `OneRunCodec`（类型）
+
+```cpp
+class OneRunCodec final {
+```
+
+64 位一位游程编解码工具。
+
+#### `OneRunCodec::OneRunCodec`（方法）
+
+```cpp
+OneRunCodec()
+```
+
+静态类，禁止实例化。
+
+#### `OneRunCodec::LeadingRun`（方法）
+
+```cpp
+static SizeType LeadingRun(UInt64 value) noexcept
+```
+
+统计最高位开始的连续一位个数。
+
+- 参数 `value`：输入 64 位字。
+- 返回：连续一位个数（0 到 64）。
+#### `OneRunCodec::TrailingRun`（方法）
+
+```cpp
+static SizeType TrailingRun(UInt64 value) noexcept
+```
+
+统计最低位开始的连续一位个数。
+
+- 参数 `value`：输入 64 位字。
+- 返回：连续一位个数（0 到 64）。
+#### `OneRunCodec::MaxRun`（方法）
+
+```cpp
+static SizeType MaxRun(UInt64 value) noexcept
+```
+
+求 64 位字中最长的连续一位长度。
+
+- 参数 `value`：输入 64 位字。
+- 返回：最长连续长度。
+#### `OneRunCodec::MaskRun`（方法）
+
+```cpp
+static UInt64 MaskRun(SizeType start, SizeType count) noexcept
+```
+
+生成从 start 起 count 位为 一位 的掩码（其余位相反）。
+
+- 参数 `start`：起始位。
+- 参数 `count`：位数。
+- 返回：生成的 64 位掩码。
 ## ASL/Algorithms/PalindromeCount.h
 
 #### `PalindromeCount`（类型）
@@ -21590,6 +22168,72 @@ static void RotateBytesLeft(UInt8* data, SizeType length, SizeType shift) noexce
 - 参数 `length`：字节数。
 - 参数 `shift`：左移字节数。
 - 返回：无返回值。
+## ASL/Algorithms/RotateLeftLite.h
+
+#### `RotateLeftLite`（类型）
+
+```cpp
+class RotateLeftLite final {
+```
+
+数组左旋。
+
+#### `RotateLeftLite::RotateLeftLite`（方法）
+
+```cpp
+RotateLeftLite()
+```
+
+静态类，禁止实例化。
+
+#### `RotateLeftLite::Apply`（方法）
+
+```cpp
+static void Apply(Int32* data, SizeType length, SizeType shift) noexcept
+```
+
+原地左旋数组（三次反转，O(1) 额外空间）。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `shift`：左移位数。
+- 返回：无返回值。
+#### `RotateLeftLite::At`（方法）
+
+```cpp
+static Int32 At(const Int32* data, SizeType length, SizeType shift, SizeType index) noexcept
+```
+
+不修改数组地读取左旋后的第 index 个元素。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `shift`：左移位数。
+- 参数 `index`：读取下标。
+- 返回：元素值；越界返回 0。
+#### `RotateLeftLite::IsRotation`（方法）
+
+```cpp
+static bool IsRotation(const Int32* left, const Int32* right, SizeType length) noexcept
+```
+
+判定 right 是否为 left 的某个旋转。
+
+- 参数 `left`：原数组。
+- 参数 `right`：候选旋转。
+- 参数 `length`：元素个数。
+- 返回：是旋转返回 true。
+#### `RotateLeftLite::NormalizedShift`（方法）
+
+```cpp
+static SizeType NormalizedShift(SizeType length, SizeType shift) noexcept
+```
+
+把任意移位量规约到 [0, length)。
+
+- 参数 `length`：数组长度。
+- 参数 `shift`：原始移位量。
+- 返回：规约后的移位量。
 ## ASL/Algorithms/RotateRight.h
 
 #### `RotateRight`（类型）
@@ -21677,6 +22321,73 @@ static SizeType Decode(const Int32* values, const SizeType* counts, SizeType run
 - 参数 `output`：输出数组。
 - 参数 `capacity`：输出容量。
 - 返回：写入元素数，容量不足返回 0。
+## ASL/Algorithms/RunLengthPairs.h
+
+#### `RunLengthPairs`（类型）
+
+```cpp
+class RunLengthPairs final {
+```
+
+游程编码。
+
+#### `RunLengthPairs::RunLengthPairs`（方法）
+
+```cpp
+RunLengthPairs()
+```
+
+静态类，禁止实例化。
+
+#### `RunLengthPairs::Encode`（方法）
+
+```cpp
+static SizeType Encode(const Int32* data, SizeType length, Int32* values, SizeType* counts, SizeType capacity) noexcept
+```
+
+把整数数组编码成 (值, 次数) 游程对。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 参数 `values`：输出值数组。
+- 参数 `counts`：输出次数数组。
+- 参数 `capacity`：输出容量。
+- 返回：游程数；容量不足返回 0。
+#### `RunLengthPairs::CountRuns`（方法）
+
+```cpp
+static SizeType CountRuns(const Int32* data, SizeType length) noexcept
+```
+
+统计连续相同元素的游程数。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 返回：游程数。
+#### `RunLengthPairs::Decode`（方法）
+
+```cpp
+static void Decode(const Int32* values, const SizeType* counts, SizeType runs, Int32* output) noexcept
+```
+
+由游程对还原整数数组。
+
+- 参数 `values`：值数组。
+- 参数 `counts`：次数数组。
+- 参数 `runs`：游程数。
+- 参数 `output`：输出数组。
+- 返回：无返回值。
+#### `RunLengthPairs::MaxRun`（方法）
+
+```cpp
+static SizeType MaxRun(const Int32* data, SizeType length) noexcept
+```
+
+最长连续相同元素长度。
+
+- 参数 `data`：输入数组。
+- 参数 `length`：元素个数。
+- 返回：最长游程长度。
 ## ASL/Algorithms/RunningMaxScan.h
 
 #### `RunningMaxScan`（类型）
@@ -27803,6 +28514,65 @@ static SizeType InWindow(const Float32* values, SizeType count, SizeType begin, 
 - 参数 `begin`：窗口起始下标（含）。
 - 参数 `end`：窗口结束下标（不含）。
 - 返回：窗口内的过零次数；窗口非法返回 0。
+## ASL/Algorithms/ZeroRunCodec.h
+
+#### `ZeroRunCodec`（类型）
+
+```cpp
+class ZeroRunCodec final {
+```
+
+64 位零位游程编解码工具。
+
+#### `ZeroRunCodec::ZeroRunCodec`（方法）
+
+```cpp
+ZeroRunCodec()
+```
+
+静态类，禁止实例化。
+
+#### `ZeroRunCodec::LeadingRun`（方法）
+
+```cpp
+static SizeType LeadingRun(UInt64 value) noexcept
+```
+
+统计最高位开始的连续零位个数。
+
+- 参数 `value`：输入 64 位字。
+- 返回：连续零位个数（0 到 64）。
+#### `ZeroRunCodec::TrailingRun`（方法）
+
+```cpp
+static SizeType TrailingRun(UInt64 value) noexcept
+```
+
+统计最低位开始的连续零位个数。
+
+- 参数 `value`：输入 64 位字。
+- 返回：连续零位个数（0 到 64）。
+#### `ZeroRunCodec::MaxRun`（方法）
+
+```cpp
+static SizeType MaxRun(UInt64 value) noexcept
+```
+
+求 64 位字中最长的连续零位长度。
+
+- 参数 `value`：输入 64 位字。
+- 返回：最长连续长度。
+#### `ZeroRunCodec::MaskRun`（方法）
+
+```cpp
+static UInt64 MaskRun(SizeType start, SizeType count) noexcept
+```
+
+生成从 start 起 count 位为 零位 的掩码（其余位相反）。
+
+- 参数 `start`：起始位。
+- 参数 `count`：位数。
+- 返回：生成的 64 位掩码。
 ## Extension/Algorithms/ArraySweepClassics.h
 
 #### `ArraySweepClassics`（类型）

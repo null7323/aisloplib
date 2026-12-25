@@ -162,6 +162,96 @@ namespace ASL::Buffers
             }
             return 0;
         }
+
+        public:
+        /// <summary>统计 ASCII 空白字符个数（空格与 0x09 到 0x0D）。</summary>
+        /// <param name="data">输入文本。</param>
+        /// <param name="length">字符数。</param>
+        /// <returns>空白个数。</returns>
+        [[nodiscard]] static SizeType AsciiWhitespaceCount(const char* data, SizeType length) noexcept
+        {
+            if (data == nullptr) { return 0; }
+            SizeType total = 0;
+            for (SizeType i = 0; i < length; ++i)
+            {
+                const unsigned char c = static_cast<unsigned char>(data[i]);
+                if (c == 0x20u || (c - 0x09u) <= 0x04u) { ++total; }
+            }
+            return total;
+        }
+
+        /// <summary>统计 ASCII 十进制数字个数。</summary>
+        /// <param name="data">输入文本。</param>
+        /// <param name="length">字符数。</param>
+        /// <returns>数字个数。</returns>
+        [[nodiscard]] static SizeType AsciiDigitCount(const char* data, SizeType length) noexcept
+        {
+            if (data == nullptr) { return 0; }
+            SizeType total = 0;
+            for (SizeType i = 0; i < length; ++i)
+            {
+                if (static_cast<unsigned char>(data[i] - '0') <= 9u) { ++total; }
+            }
+            return total;
+        }
+
+        /// <summary>统计 ASCII 小写字母个数。</summary>
+        /// <param name="data">输入文本。</param>
+        /// <param name="length">字符数。</param>
+        /// <returns>小写字母个数。</returns>
+        [[nodiscard]] static SizeType AsciiLowerCount(const char* data, SizeType length) noexcept
+        {
+            if (data == nullptr) { return 0; }
+            SizeType total = 0;
+            for (SizeType i = 0; i < length; ++i)
+            {
+                const unsigned char c = static_cast<unsigned char>(data[i]);
+                if (static_cast<unsigned char>(c - 'a') <= 25u) { ++total; }
+            }
+            return total;
+        }
+
+        /// <summary>判定字节序列是否全部为 ASCII（非 0x80 以上字节）。</summary>
+        /// <param name="data">输入文本。</param>
+        /// <param name="length">字符数。</param>
+        /// <returns>全部为 ASCII 返回 true。</returns>
+        [[nodiscard]] static bool IsAllAscii(const char* data, SizeType length) noexcept
+        {
+            if (data == nullptr) { return true; }
+            SizeType index = 0;
+            #if ASL_HAS_SSE2
+            for (; index + 16 <= length; index += 16)
+            {
+                const __m128i block = _mm_loadu_si128(reinterpret_cast<const __m128i*>(data + index));
+                if (_mm_movemask_epi8(block) != 0) { return false; }
+            }
+            #endif
+            for (; index < length; ++index)
+            {
+                if ((static_cast<unsigned char>(data[index]) & 0x80u) != 0) { return false; }
+            }
+            return true;
+        }
+
+        /// <summary>按 ASCII 字母数字分段统计词数（连续非字母数字视为分隔）。</summary>
+        /// <param name="data">输入文本。</param>
+        /// <param name="length">字符数。</param>
+        /// <returns>词数。</returns>
+        [[nodiscard]] static SizeType AsciiWordCount(const char* data, SizeType length) noexcept
+        {
+            if (data == nullptr || length == 0) { return 0; }
+            SizeType count = 0;
+            bool inWord = false;
+            for (SizeType i = 0; i < length; ++i)
+            {
+                const unsigned char c = static_cast<unsigned char>(data[i]);
+                const bool alnum = (c - '0') <= 9u || (static_cast<unsigned char>((c | 0x20u) - 'a') <= 25u);
+                if (alnum && !inWord) { ++count; }
+                inWord = alnum;
+            }
+            return count;
+        }
+
     };
 }  // namespace ASL::Buffers
 
@@ -421,6 +511,83 @@ namespace ASL::Buffers
             for (SizeType i = 0; i < length; ++i) { data[i] ^= key; }
             return length;
         }
+
+        public:
+        /// <summary>LEB128 变长编码所需字节数。</summary>
+        /// <param name="value">待编码无符号整数。</param>
+        /// <returns>字节数（1 到 10）。</returns>
+        [[nodiscard]] static SizeType VarintSize(UInt64 value) noexcept
+        {
+            SizeType size = 1;
+            while (value >= 0x80ull) { value >>= 7; ++size; }
+            return size;
+        }
+
+        /// <summary>把无符号整数写入 LEB128 变长字节流。</summary>
+        /// <param name="value">待编码整数。</param>
+        /// <param name="output">输出缓冲。</param>
+        /// <param name="capacity">缓冲容量。</param>
+        /// <returns>写入字节数；容量不足返回 0。</returns>
+        static SizeType VarintEncode(UInt64 value, UInt8* output, SizeType capacity) noexcept
+        {
+            if (output == nullptr || capacity < VarintSize(value)) { return 0; }
+            SizeType written = 0;
+            while (value >= 0x80ull)
+            {
+                output[written++] = static_cast<UInt8>((value & 0x7Full) | 0x80ull);
+                value >>= 7;
+            }
+            output[written++] = static_cast<UInt8>(value);
+            return written;
+        }
+
+        /// <summary>解码 LEB128 变长无符号整数。</summary>
+        /// <param name="data">输入字节。</param>
+        /// <param name="length">字节数。</param>
+        /// <param name="value">输出数值。</param>
+        /// <returns>消费字节数；数据不完整返回 0。</returns>
+        static SizeType VarintDecode(const UInt8* data, SizeType length, UInt64& value) noexcept
+        {
+            value = 0;
+            if (data == nullptr || length == 0) { return 0; }
+            UInt64 result = 0;
+            SizeType shift = 0;
+            for (SizeType i = 0; i < length && i < 10; ++i)
+            {
+                const UInt8 byte = data[i];
+                result |= static_cast<UInt64>(byte & 0x7Fu) << shift;
+                if ((byte & 0x80u) == 0) { value = result; return i + 1; }
+                shift += 7;
+            }
+            return 0;
+        }
+
+        /// <summary>ZigZag + LEB128 编码有符号整数。</summary>
+        /// <param name="value">待编码整数。</param>
+        /// <param name="output">输出缓冲。</param>
+        /// <param name="capacity">缓冲容量。</param>
+        /// <returns>写入字节数；容量不足返回 0。</returns>
+        static SizeType SignedVarintEncode(Int64 value, UInt8* output, SizeType capacity) noexcept
+        {
+            const UInt64 zigzag = (static_cast<UInt64>(value) << 1) ^ static_cast<UInt64>(value >> 63);
+            return VarintEncode(zigzag, output, capacity);
+        }
+
+        /// <summary>解码 ZigZag + LEB128 有符号整数。</summary>
+        /// <param name="data">输入字节。</param>
+        /// <param name="length">字节数。</param>
+        /// <param name="value">输出数值。</param>
+        /// <returns>消费字节数；数据不完整返回 0。</returns>
+        static SizeType SignedVarintDecode(const UInt8* data, SizeType length, Int64& value) noexcept
+        {
+            value = 0;
+            UInt64 zigzag = 0;
+            const SizeType used = VarintDecode(data, length, zigzag);
+            if (used == 0) { return 0; }
+            value = static_cast<Int64>((zigzag >> 1) ^ (~(zigzag & 1ull) + 1ull));
+            return used;
+        }
+
     };
 }  // namespace ASL::Buffers
 
@@ -703,6 +870,74 @@ namespace ASL::Buffers
             for (SizeType i = 0; i < count; ++i) { values[i] = Swap64(values[i]); }
             return count;
         }
+
+        public:
+        /// <summary>Welford 单遍在线方差状态更新（数值稳定）。</summary>
+        /// <param name="mean">当前均值（原地更新）。</param>
+        /// <param name="m2">平方差累加（原地更新）。</param>
+        /// <param name="count">样本数（原地更新）。</param>
+        /// <param name="sample">新样本。</param>
+        /// <returns>无返回值。</returns>
+        static void WelfordUpdate(double& mean, double& m2, SizeType& count, double sample) noexcept
+        {
+            ++count;
+            const double delta = sample - mean;
+            mean += delta / static_cast<double>(count);
+            m2 += delta * (sample - mean);
+        }
+
+        /// <summary>由 Welford 状态得到样本方差。</summary>
+        /// <param name="m2">平方差累加。</param>
+        /// <param name="count">样本数。</param>
+        /// <returns>样本方差；样本不足两个返回 0。</returns>
+        [[nodiscard]] static double WelfordVariance(double m2, SizeType count) noexcept
+        {
+            return count < 2 ? 0.0 : m2 / static_cast<double>(count - 1);
+        }
+
+        /// <summary>最近秩分位数近似（要求输入已排序，不做插值）。</summary>
+        /// <param name="data">已排序数组。</param>
+        /// <param name="length">元素个数。</param>
+        /// <param name="quantile">分位比例，0 到 1。</param>
+        /// <returns>近似分位数；空数组返回 0。</returns>
+        [[nodiscard]] static double ApproxQuantile(const double* data, SizeType length, double quantile) noexcept
+        {
+            if (data == nullptr || length == 0) { return 0.0; }
+            if (quantile <= 0.0) { return data[0]; }
+            if (quantile >= 1.0) { return data[length - 1]; }
+            const double rank = quantile * static_cast<double>(length - 1);
+            const SizeType index = static_cast<SizeType>(rank + 0.5);
+            return data[index < length ? index : length - 1];
+        }
+
+        /// <summary>单遍指数移动平均更新（alpha 在 0 到 1 之间）。</summary>
+        /// <param name="ema">当前 EMA（原地更新）。</param>
+        /// <param name="sample">新样本。</param>
+        /// <param name="alpha">平滑系数。</param>
+        /// <returns>更新后的 EMA。</returns>
+        static double StreamingEma(double& ema, double sample, double alpha) noexcept
+        {
+            ema += (sample - ema) * alpha; return ema;
+        }
+
+        /// <summary>单遍扫描同时给出最小值和最大值。</summary>
+        /// <param name="data">输入数组。</param>
+        /// <param name="length">元素个数。</param>
+        /// <param name="low">输出最小值。</param>
+        /// <param name="high">输出最大值。</param>
+        /// <returns>无返回值；空数组输出 0。</returns>
+        static void MinMaxScan(const double* data, SizeType length, double& low, double& high) noexcept
+        {
+            if (data == nullptr || length == 0) { low = 0.0; high = 0.0; return; }
+            double lo = data[0], hi = data[0];
+            for (SizeType i = 1; i < length; ++i)
+            {
+                if (data[i] < lo) { lo = data[i]; }
+                if (data[i] > hi) { hi = data[i]; }
+            }
+            low = lo; high = hi;
+        }
+
     };
 }  // namespace ASL::Buffers
 
@@ -962,6 +1197,100 @@ namespace ASL::Buffers
             }
             return 8;
         }
+
+        public:
+        /// <summary>逐位 CRC-32（反射多项式 0xEDB88320，无查表内存）。</summary>
+        /// <param name="data">输入字节。</param>
+        /// <param name="length">字节数。</param>
+        /// <returns>CRC-32 校验值。</returns>
+        [[nodiscard]] static UInt32 Crc32Bitwise(const UInt8* data, SizeType length) noexcept
+        {
+            UInt32 crc = 0xFFFFFFFFu;
+            if (data != nullptr)
+            {
+                for (SizeType i = 0; i < length; ++i)
+                {
+                    crc ^= data[i];
+                    for (int bit = 0; bit < 8; ++bit)
+                    {
+                        crc = (crc >> 1) ^ (0xEDB88320u & (0u - (crc & 1u)));
+                    }
+                }
+            }
+            return crc ^ 0xFFFFFFFFu;
+        }
+
+        /// <summary>逐位 CRC-16/IBM（反射多项式 0xA001）。</summary>
+        /// <param name="data">输入字节。</param>
+        /// <param name="length">字节数。</param>
+        /// <returns>CRC-16 校验值。</returns>
+        [[nodiscard]] static UInt16 Crc16Bitwise(const UInt8* data, SizeType length) noexcept
+        {
+            UInt16 crc = 0xFFFFu;
+            if (data != nullptr)
+            {
+                for (SizeType i = 0; i < length; ++i)
+                {
+                    crc ^= data[i];
+                    for (int bit = 0; bit < 8; ++bit)
+                    {
+                        crc = static_cast<UInt16>((crc >> 1) ^ (0xA001u & (0u - (crc & 1u))));
+                    }
+                }
+            }
+            return crc;
+        }
+
+        /// <summary>Adler-32 滚动校验（模 65521）。</summary>
+        /// <param name="data">输入字节。</param>
+        /// <param name="length">字节数。</param>
+        /// <returns>Adler-32 校验值。</returns>
+        [[nodiscard]] static UInt32 Adler32Lite(const UInt8* data, SizeType length) noexcept
+        {
+            UInt32 a = 1, b = 0;
+            if (data != nullptr)
+            {
+                for (SizeType i = 0; i < length; ++i)
+                {
+                    a = (a + data[i]) % 65521u;
+                    b = (b + a) % 65521u;
+                }
+            }
+            return (b << 16) | a;
+        }
+
+        /// <summary>Fletcher-16 校验（模 255）。</summary>
+        /// <param name="data">输入字节。</param>
+        /// <param name="length">字节数。</param>
+        /// <returns>Fletcher-16 校验值。</returns>
+        [[nodiscard]] static UInt16 Fletcher16Lite(const UInt8* data, SizeType length) noexcept
+        {
+            UInt16 sum1 = 0, sum2 = 0;
+            if (data != nullptr)
+            {
+                for (SizeType i = 0; i < length; ++i)
+                {
+                    sum1 = static_cast<UInt16>((sum1 + data[i]) % 255u);
+                    sum2 = static_cast<UInt16>((sum2 + sum1) % 255u);
+                }
+            }
+            return static_cast<UInt16>((sum2 << 8) | sum1);
+        }
+
+        /// <summary>8 位异或折叠校验（极简完整性检测）。</summary>
+        /// <param name="data">输入字节。</param>
+        /// <param name="length">字节数。</param>
+        /// <returns>异或校验字节。</returns>
+        [[nodiscard]] static UInt8 Xor8Lite(const UInt8* data, SizeType length) noexcept
+        {
+            UInt8 result = 0;
+            if (data != nullptr)
+            {
+                for (SizeType i = 0; i < length; ++i) { result ^= data[i]; }
+            }
+            return result;
+        }
+
     };
 }
 
@@ -1231,6 +1560,60 @@ namespace ASL::Buffers
             }
             return true;
         }
+
+        public:
+        /// <summary>将 8 位通道量化到 16 级近似色阶（损失色深）。</summary>
+        /// <param name="value">输入通道值。</param>
+        /// <returns>量化后的通道值。</returns>
+        [[nodiscard]] static UInt8 Quantize4(UInt8 value) noexcept
+        {
+            const UInt32 q = (static_cast<UInt32>(value) + 8u) / 17u * 17u; return static_cast<UInt8>(q > 255u ? 255u : q);
+        }
+
+        /// <summary>将 8 位通道量化到 32 级近似色阶（损失色深）。</summary>
+        /// <param name="value">输入通道值。</param>
+        /// <returns>量化后的通道值。</returns>
+        [[nodiscard]] static UInt8 Quantize5(UInt8 value) noexcept
+        {
+            const UInt32 q = (static_cast<UInt32>(value) + 4u) / 9u * 9u; return static_cast<UInt8>(q > 255u ? 255u : q);
+        }
+
+        /// <summary>定点近似感知亮度（77R + 150G + 29B 右移 8 位）。</summary>
+        /// <param name="red">红通道。</param>
+        /// <param name="green">绿通道。</param>
+        /// <param name="blue">蓝通道。</param>
+        /// <returns>近似亮度（0 到 255）。</returns>
+        [[nodiscard]] static UInt8 ApproxSrgbLuma(UInt8 red, UInt8 green, UInt8 blue) noexcept
+        {
+            return static_cast<UInt8>((77u * red + 150u * green + 29u * blue) >> 8);
+        }
+
+        /// <summary>无溢出取平均（适合 16 位通道或深度值）。</summary>
+        /// <param name="left">左侧值。</param>
+        /// <param name="right">右侧值。</param>
+        /// <returns>平均值。</returns>
+        [[nodiscard]] static UInt16 BlendHalf(UInt16 left, UInt16 right) noexcept
+        {
+            return static_cast<UInt16>((static_cast<UInt32>(left) + right) >> 1);
+        }
+
+        /// <summary>基于 2 的对数近似分贝值（20*log10(ratio)，约 1e-3 误差）。</summary>
+        /// <param name="ratio">正幅值比。</param>
+        /// <returns>近似分贝值；非正数返回 -300。</returns>
+        [[nodiscard]] static double ApproxDecibel(double ratio) noexcept
+        {
+            if (!(ratio > 0.0)) { return -300.0; }
+            union { double asDouble; UInt64 asBits; } value;
+            value.asDouble = ratio;
+            const int exponent = static_cast<int>((value.asBits >> 52) & 0x7FFull) - 1023;
+            value.asBits = (value.asBits & 0x000FFFFFFFFFFFFFull) | (1023ull << 52);
+            const double m = value.asDouble;
+            const double s = (m - 1.0) / (m + 1.0);
+            const double s2 = s * s;
+            const double log2 = static_cast<double>(exponent) + 2.8853900817779268 * s * (1.0 + s2 / 3.0 + s2 * s2 / 5.0);
+            return 6.020599913279624 * log2;
+        }
+
     };
 }
 
