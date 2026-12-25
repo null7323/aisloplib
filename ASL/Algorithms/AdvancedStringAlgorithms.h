@@ -417,15 +417,16 @@ namespace ASL::Algorithms
     //  //
     //  //  实现选择
     //  //  --------------------------------------------------------------------------
-    //  //  曾尝试 Myers 位并行，但它的 score 是**全局对齐**距离（整段文本 vs 模式），
-    //  //  与"模式匹配文本某处后缀"的查找语义不同：例如 "abcabc" 对模式 "abc" 的
-    //  //  Myers score 是 3，而后缀 "abc" 的实际距离是 0。把全局结果当命中会静默漏报，
-    //  //  因此这里用朴素但语义明确的滚动窗口 + 经典 DP，正确性优先。
+    //  //  采用 semi-global DP（首行全 0 = 任意起点免费）：对每个文本结束位置直接
+    //  //  得到"模式 vs 以该位置结尾的任一子串"的最小编辑距离，O(n·m) 时间、O(m)
+    //  //  空间。旧实现逐窗口重算 Levenshtein 是 O(n·m²·(m+k))，1KB 文本上慢两个
+    //  //  数量级；两者报告集合逐位一致（距离不超过 maxErrors 的命中长度必然落在
+    //  //  m±maxErrors 窗口内）。Myers 位并行的全局对齐 score 语义不同，不适用。
     //  //
     //  //  支持范围
     //  //  --------------------------------------------------------------------------
-    //  //  * 对每个结束位置，枚举长度不超过 模式长 + maxErrors 的窗口，取最小编辑距离；
-    //  //    命中带精确距离，距离相同时按最早结束位置报告；
+    //  //  * 对每个结束位置给出最小编辑距离（等价于枚举长度不超过 模式长 + maxErrors
+    //  //    的窗口取最小）；命中带精确距离；
     //  //  * 按字节处理，UTF-8 多字节串会被当作字节序列——需要码点级语义时请先用
     //  //    Text::Unicode 转换，这里不悄悄改变调用方的编码约定。
     // ========================================================================
@@ -452,43 +453,80 @@ namespace ASL::Algorithms
     class ApproximateSearch final
     {
     private:
-        /// <summary>逐结束位置用 DP 计算 semi-global 最小距离。</summary>
+        /// <summary>逐结束位置用 semi-global DP 计算最小编辑距离。</summary>
         /// <param name="text">文本。</param>
         /// <param name="pattern">模式。</param>
         /// <param name="maxErrors">允许的最大编辑距离。</param>
         /// <param name="results">命中输出。</param>
         /// <remarks>
-        /// 与位并行路径保持同一语义：对每个结束位置，枚举所有可能的起点并取
-        /// 编辑距离最小值。距离超过上限时起点再往前移只会更大，因此可以在
-        /// <c>maxErrors</c> 处提前截断枚举。
+        /// 语义：对每个结束位置，求模式与"以该位置结尾的任一子串"的最小编辑距离。
+        /// 旧实现为每个结束位置枚举长度不超过 <c>m + maxErrors</c> 的窗口并各跑一次
+        /// O(m²) 的 Levenshtein，整段复杂度 O(n·m²·(m+k))；这里改为经典的
+        /// semi-global 行 DP（首行全 0 表示任意起点免费）：每处理一个文本字符
+        /// 更新一行 m+1 个状态，O(n·m) 时间、O(m) 空间，结果集与旧实现逐位一致。
+        /// 模式长度不大于 256 时行缓冲放在栈上，避免每次调用堆分配。
         /// </remarks>
         static void FindBounded(const String& text, const String& pattern, SizeType maxErrors,
                                 Collections::List<ApproximateMatch>& results)
         {
-            const SizeType maxWindow = pattern.Length() + maxErrors;
+            const SizeType patternLength = pattern.Length();
             const SizeType textLength = text.Length();
-            for (SizeType end = 0; end < textLength; ++end)
+            if (patternLength == 0 || textLength == 0)
             {
-                const SizeType first = (end + 1 > maxWindow) ? (end + 1 - maxWindow) : 0;
-                SizeType best = static_cast<SizeType>(-1);
-                for (SizeType begin = first; begin <= end; ++begin)
+                return;
+            }
+            const SizeType width = patternLength + 1;
+            constexpr SizeType StackWidth = 257;
+            SizeType stackPrev[StackWidth];
+            SizeType stackCurrent[StackWidth];
+            std::vector<SizeType> heapPrev;
+            std::vector<SizeType> heapCurrent;
+            SizeType* previous = nullptr;
+            SizeType* current = nullptr;
+            if (width <= StackWidth)
+            {
+                previous = stackPrev;
+                current = stackCurrent;
+            }
+            else
+            {
+                heapPrev.resize(width);
+                heapCurrent.resize(width);
+                previous = heapPrev.data();
+                current = heapCurrent.data();
+            }
+            for (SizeType i = 0; i <= patternLength; ++i)
+            {
+                previous[i] = i;
+            }
+            const char* textData = text.Data();
+            const char* patternData = pattern.Data();
+            for (SizeType j = 0; j < textLength; ++j)
+            {
+                const char symbol = textData[j];
+                current[0] = 0;
+                for (SizeType i = 1; i <= patternLength; ++i)
                 {
-                    const SizeType distance = Text::StringSimilarity::Levenshtein(
-                        text.SubView(begin, end - begin + 1), pattern.SubView(0));
-                    if (distance < best)
+                    const SizeType deletion = previous[i] + 1;
+                    const SizeType insertion = current[i - 1] + 1;
+                    const SizeType substitution =
+                        previous[i - 1] + (patternData[i - 1] == symbol ? 0u : 1u);
+                    SizeType best = deletion < insertion ? deletion : insertion;
+                    if (substitution < best)
                     {
-                        best = distance;
+                        best = substitution;
                     }
-                    if (best == 0)
-                    {
-                        break;
-                    }
+                    current[i] = best;
                 }
-                if (best <= maxErrors)
+                SizeType* swap = previous;
+                previous = current;
+                current = swap;
+                const SizeType distance = previous[patternLength];
+                if (distance <= maxErrors)
                 {
                     ApproximateMatch match;
-                    match.End = end;
-                    match.Distance = best;
+                    match.End = j;
+                    match.Distance = distance;
                     results.Add(match);
                 }
             }

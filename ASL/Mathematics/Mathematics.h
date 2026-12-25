@@ -23,6 +23,7 @@
 #include "../String.h"
 #include "../Core/Types.h"
 #include "../Collections/List.h"
+#include <limits>
 
 #include "BigFloat.h"
 #include "BigInt.h"
@@ -277,17 +278,91 @@ namespace ASL::Mathematics
             if (x > 709.0) { return 1.0e308; }
             if (x < -745.0) { return 0.0; }
             const double scaled = x * InvLn2;
-            double k = scaled >= 0.0 ? static_cast<double>(static_cast<long long>(scaled))
-                                     : static_cast<double>(static_cast<long long>(scaled) - 1);
+            // 就近取整（而非向下取整）：保证 |r| <= ln2/2，7 阶多项式误差降到 1e-8 内。
+            const double k = scaled >= 0.0
+                ? static_cast<double>(static_cast<long long>(scaled + 0.5))
+                : static_cast<double>(static_cast<long long>(scaled - 0.5));
             const double remainder = x - k * Ln2;
-            double term = 1.0;
-            double sum = 1.0;
-            for (int n = 1; n <= 12; ++n)
+            // 7 阶 Estrin 求值：|r| <= ln2/2，截断误差约 r^8/8! < 3e-9。
+            // 与 Horner 的串行依赖链不同，四个奇偶对并行求值，关键路径短一半，
+            // 且不含原逐项实现里的 12 次除法。
+            const double r2 = remainder * remainder;
+            const double r4 = r2 * r2;
+            const double p01 = 1.0 + remainder;
+            const double p23 = 0.5 + remainder * (1.0 / 6.0);
+            const double p45 = (1.0 / 24.0) + remainder * (1.0 / 120.0);
+            const double p67 = (1.0 / 720.0) + remainder * (1.0 / 5040.0);
+            const double low = p01 + r2 * p23;
+            const double high = p45 + r2 * p67;
+            return ScaleByPowerOfTwo(low + r4 * high, static_cast<int>(k));
+        }
+        /// <summary>2^x 近似。</summary>
+        /// <param name="x">指数。</param>
+        /// <returns>2^x；溢出返回极大值，下溢返回 0。</returns>
+        [[nodiscard]] static double Exp2(double x) noexcept
+        {
+            return Exp(x * Ln2);
+        }
+        /// <summary>自然对数近似（相对误差约 1e-9）。</summary>
+        /// <param name="x">正实数。</param>
+        /// <returns>ln(x)；x 不大于 0 时返回 -inf。</returns>
+        /// <remarks>
+        /// 位提取指数并在 [sqrt(0.5), sqrt(2)] 归一化，再用 atanh 级数
+        /// ln(m) = 2s(1 + s²/3 + s⁴/5 + …)；|s| 不超过 0.172，取到 s⁸/9 即可达约 1e-9。
+        /// </remarks>
+        [[nodiscard]] static double Log(double x) noexcept
+        {
+            if (!(x > 0.0))
             {
-                term *= remainder / static_cast<double>(n);
-                sum += term;
+                return -std::numeric_limits<double>::infinity();
             }
-            return ScaleByPowerOfTwo(sum, static_cast<int>(k));
+            if (x == 1.0)
+            {
+                return 0.0;
+            }
+            union
+            {
+                double asDouble;
+                UInt64 asBits;
+            } value;
+            value.asDouble = x;
+            int exponent = static_cast<int>((value.asBits >> 52) & 0x7FFull) - 1023;
+            value.asBits = (value.asBits & 0x000FFFFFFFFFFFFFull) | (1023ull << 52);
+            double mantissa = value.asDouble;
+            if (mantissa > 1.4142135623730951)
+            {
+                mantissa *= 0.5;
+                ++exponent;
+            }
+            const double s = (mantissa - 1.0) / (mantissa + 1.0);
+            const double s2 = s * s;
+            // 5 项 atanh 级数（到 s^9/9）：|s| <= 0.172，截断误差约 7e-10。
+            double poly = 1.0 / 9.0;
+            poly = poly * s2 + 1.0 / 7.0;
+            poly = poly * s2 + 1.0 / 5.0;
+            poly = poly * s2 + 1.0 / 3.0;
+            poly = poly * s2 + 1.0;
+            return 2.0 * s * poly + static_cast<double>(exponent) * Ln2;
+        }
+        /// <summary>实数幂近似 base^exponent（相对误差约 1e-8 量级）。</summary>
+        /// <param name="base">底数；应为正数。</param>
+        /// <param name="exponent">指数。</param>
+        /// <returns>base^exponent；底数为负返回 NaN，底数为 0 按指数返回 0 / 1 / +inf。</returns>
+        [[nodiscard]] static double Pow(double base, double exponent) noexcept
+        {
+            if (!(base > 0.0))
+            {
+                if (base == 0.0)
+                {
+                    if (exponent > 0.0) { return 0.0; }
+                    if (exponent == 0.0) { return 1.0; }
+                    return std::numeric_limits<double>::infinity();
+                }
+                return std::numeric_limits<double>::quiet_NaN();
+            }
+            if (exponent == 0.0) { return 1.0; }
+            if (exponent == 1.0) { return base; }
+            return Exp(exponent * Log(base));
         }
         /// <summary>e^(-x) 近似（用于衰减因子）。</summary>
         /// <param name="x">正数。</param>

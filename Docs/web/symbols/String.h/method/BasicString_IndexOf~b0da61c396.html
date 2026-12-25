@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BasicString::IndexOf（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-String.h.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-String.h.html">String.h</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>BasicString::IndexOf</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/String.h</code> · 第 3139 行 · 命名空间 <code>ASL</code></p>
+<h2>签名</h2>
+<pre><code>SizeType IndexOf(const CharT* pattern, SizeType start) const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>同上，裸指针版本（不构造临时 String）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>BasicString</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>pattern</code></td><td><code>const CharT*</code></td><td>待查找子串。</td></tr><tr><td><code>start</code></td><td><code>SizeType</code></td><td>起始下标。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：下标；未找到返回 <code>InvalidIndex</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/String.h&quot;
+
+using ExampleType = ASL::BasicString;
+ExampleType instance{};
+instance.IndexOf(nullptr, 1);</code></pre>
+<h2>预期结果</h2>
+<p>下标；未找到返回 <code>InvalidIndex</code>。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../String.h/alias/BasicString_CharacterType~e522c81497.html">BasicString::CharacterType</a> <span class="badge">别名</span></li><li><a href="../../String.h/alias/BasicString_TraitsType~7ea90775ec.html">BasicString::TraitsType</a> <span class="badge">别名</span></li><li><a href="../../String.h/alias/BasicString_Iterator~19fbc5f5a3.html">BasicString::Iterator</a> <span class="badge">别名</span></li><li><a href="../../String.h/alias/BasicString_ConstIterator~6f3c03c891.html">BasicString::ConstIterator</a> <span class="badge">别名</span></li><li><a href="../../String.h/alias/BasicString_ViewType~5861079de9.html">BasicString::ViewType</a> <span class="badge">别名</span></li><li><a href="../../String.h/method/BasicString_BasicString~8e59734e73.html">BasicString::BasicString</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_BasicString~85396e962d.html">BasicString::BasicString</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_BasicString~ed53b612cb.html">BasicString::BasicString</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_BasicString~7938ef570d.html">BasicString::BasicString</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_BasicString~d429b6cde8.html">BasicString::BasicString</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_BasicString~f8f2427ec7.html">BasicString::BasicString</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_BasicString~7fba9bcff7.html">BasicString::BasicString</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_BasicString~e899e9af47.html">BasicString::BasicString</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_BasicString~8604f646b9.html">BasicString::BasicString</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_operator~49beb55cb9.html">BasicString::operator</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_operator~ae8c289ed7.html">BasicString::operator</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_-BasicString~86c5dcbd1f.html">BasicString::~BasicString</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_FromStd~7ac6e589bf.html">BasicString::FromStd</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_Build~a81790b3d9.html">BasicString::Build</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_Data~834efecbdb.html">BasicString::Data</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_CStr~cce9c49a6c.html">BasicString::CStr</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_MutableData~1cfe8445b6.html">BasicString::MutableData</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_View~c56055a5ea.html">BasicString::View</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_ViewType~249270999c.html">BasicString::ViewType</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_Length~0f5ec03541.html">BasicString::Length</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_IsEmpty~8fa3acc29b.html">BasicString::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_At~48f5d144e8.html">BasicString::At</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_operator~fbb7454db9.html">BasicString::operator</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_operator~ebad215d97.html">BasicString::operator</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_Begin~affb4886e7.html">BasicString::Begin</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_Begin~1046d1efec.html">BasicString::Begin</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_End~ab5db973b5.html">BasicString::End</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_End~c0d699e269.html">BasicString::End</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_ToStdString~b0599e9260.html">BasicString::ToStdString</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_SharedCount~304895ada5.html">BasicString::SharedCount</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_SubString~392859ca5d.html">BasicString::SubString</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_SubView~6b8ce3cefd.html">BasicString::SubView</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_Capacity~4cd6efc025.html">BasicString::Capacity</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_IsInlineStorage~5c9854763f.html">BasicString::IsInlineStorage</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/BasicString_Reserve~a83c0688bf.html">BasicString::Reserve</a> <span class="badge">方法</span></li><li class="muted">… 另有 148 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

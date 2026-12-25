@@ -7,8 +7,8 @@
 |---|---:|
 | 模块 | 60 |
 | 头文件 | 2526 |
-| 符号总数 | 54849 |
-| 已文档化 | 54849 |
+| 符号总数 | 54854 |
+| 已文档化 | 54854 |
 | 覆盖率 | 100.00% |
 
 ## 模块索引
@@ -48,7 +48,7 @@
 | [Internal](api-Internal.md) | 1 | 0 | 0 | 0 | 0 | 100.00% |
 | [Linq](api-Linq.md) | 4 | 21 | 182 | 11 | 239 | 100.00% |
 | [MachineLearning](api-MachineLearning.md) | 29 | 82 | 287 | 106 | 506 | 100.00% |
-| [Mathematics](api-Mathematics.md) | 103 | 377 | 2080 | 655 | 3166 | 100.00% |
+| [Mathematics](api-Mathematics.md) | 103 | 377 | 2083 | 655 | 3169 | 100.00% |
 | [Media](api-Media.md) | 4 | 17 | 76 | 19 | 120 | 100.00% |
 | [Memory](api-Memory.md) | 14 | 93 | 444 | 106 | 643 | 100.00% |
 | [Microsoft](api-Microsoft.md) | 1 | 3 | 35 | 0 | 45 | 100.00% |
@@ -66,7 +66,7 @@
 | [Serialization](api-Serialization.md) | 57 | 106 | 635 | 56 | 829 | 100.00% |
 | [ServiceProcess](api-ServiceProcess.md) | 2 | 11 | 35 | 12 | 81 | 100.00% |
 | [SignalProcessing](api-SignalProcessing.md) | 15 | 54 | 163 | 192 | 444 | 100.00% |
-| [String.h](api-String.h.md) | 1 | 50 | 328 | 2 | 380 | 100.00% |
+| [String.h](api-String.h.md) | 1 | 50 | 330 | 2 | 382 | 100.00% |
 | [Text](api-Text.md) | 147 | 299 | 1230 | 221 | 1873 | 100.00% |
 | [Threading](api-Threading.md) | 32 | 121 | 717 | 68 | 911 | 100.00% |
 | [Time](api-Time.md) | 20 | 51 | 508 | 88 | 665 | 100.00% |

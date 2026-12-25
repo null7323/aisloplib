@@ -335,10 +335,10 @@
       "module": "Mathematics",
       "headers": 103,
       "types": 377,
-      "methods": 2080,
+      "methods": 2083,
       "fields": 655,
-      "symbols": 3166,
-      "documented": 3166,
+      "symbols": 3169,
+      "documented": 3169,
       "undocumented": 0
     },
     {
@@ -515,10 +515,10 @@
       "module": "String.h",
       "headers": 1,
       "types": 50,
-      "methods": 328,
+      "methods": 330,
       "fields": 2,
-      "symbols": 380,
-      "documented": 380,
+      "symbols": 382,
+      "documented": 382,
       "undocumented": 0
     },
     {

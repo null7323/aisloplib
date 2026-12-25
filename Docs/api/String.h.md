@@ -6,11 +6,11 @@
 |---|---:|
 | 头文件 | 1 |
 | 类型 / 别名 | 50 |
-| 方法 / 函数 | 328 |
+| 方法 / 函数 | 330 |
 | 字段 | 2 |
 | 枚举值 | 0 |
-| 符号总数 | 380 |
-| 已文档化 | 380 |
+| 符号总数 | 382 |
+| 已文档化 | 382 |
 
 ## 头文件
 
@@ -42,6 +42,34 @@ inline const CharT* FindLastCharacter(const CharT* text, SizeType count, CharT t
 - 参数 `count`：字符数。
 - 参数 `target`：目标字符。
 - 返回：最后一个匹配位置；未找到返回 nullptr。
+#### `FindAnyCharacter`（方法）
+
+```cpp
+inline const CharT* FindAnyCharacter(const CharT* text, SizeType count, const CharT* targets, SizeType targetCount) noexcept
+```
+
+在 [text, text + count) 中查找任一目标字符（多候选小集合）。
+
+- 参数 `text`：待搜索的字符缓冲区首地址，可为 nullptr。
+- 参数 `count`：要搜索的字符数；为 0 时返回 nullptr。
+- 参数 `targets`：目标字符数组，可为 nullptr。
+- 参数 `targetCount`：目标字符个数；为 0 时返回 nullptr。
+- 返回：首个命中任一目标的指针；未找到返回 nullptr。
+- 说明：1 字节字符且候选数不大于 8 时走 SSE2/AVX2：每块把各候选的 cmpeq 结果按位或后取 movemask，一次定位多个候选的命中位置； 候选更多时退回逐字符逐候选的标量双重循环。
+#### `FindLastAnyCharacter`（方法）
+
+```cpp
+inline const CharT* FindLastAnyCharacter(const CharT* text, SizeType count, const CharT* targets, SizeType targetCount) noexcept
+```
+
+从尾部向前查找任一目标字符（多候选小集合）。
+
+- 参数 `text`：待搜索的字符缓冲区首地址，可为 nullptr。
+- 参数 `count`：要搜索的字符数；为 0 时返回 nullptr。
+- 参数 `targets`：目标字符数组，可为 nullptr。
+- 参数 `targetCount`：目标字符个数；为 0 时返回 nullptr。
+- 返回：最后一个命中任一目标的指针；未找到返回 nullptr。
+- 说明：1 字节字符且候选数不大于 8 时从尾部按 16/32 字节块比较， 用最高位定位块内最后命中；其余情况走标量反向双重循环。
 #### `DigitPairTable`（类型）
 
 ```cpp
@@ -758,7 +786,7 @@ Collections::List<BasicStringView> SplitBulk( CharT separator, StringSplitOption
 - 参数 `separator`：分隔字符。
 - 参数 `options`：拆分选项。
 - 返回：片段视图列表。
-- 说明：与 `Split(CharT, StringSplitOptions)` 语义完全一致。 取舍：逐段调用 memchr，字段很长时比单遍逐字节扫描快数倍；字段很短时 每次调用的固定开销更高，应优先用普通 Split。基准见 infrabench。
+- 说明：与 `Split(CharT, StringSplitOptions)` 语义完全一致。 实现统一为单遍 SIMD 块扫描，短字段与长字段由同一路径覆盖， 不再需要分别选用 Split / SplitBulk。基准见 infrabench 与 hotbench。
 #### `BasicStringView::Split`（方法）
 
 ```cpp
@@ -1734,7 +1762,7 @@ SizeType IndexOfAny(const CharT* values, SizeType valueCount) const noexcept
 - 参数 `values`：候选字符数组。
 - 参数 `valueCount`：候选字符个数。
 - 返回：下标；没有命中返回 InvalidIndex。
-- 说明：候选集只有 1 个时退回 IndexOf（那是 SIMD / memchr 路径）； 多候选时是双重循环——试过 256 字节查找表，建表成本让它在实际 字符串长度上更慢（与 MemoryExtensions::IndexOfAny 的结论一致）。
+- 说明：候选集只有 1 个时退回 IndexOf（那是 SIMD / memchr 路径）； 多候选且为 1 字节字符时走 SSE2/AVX2 多候选比较（候选数不大于 8）， 其余宽度或大候选集退回逐字符双重循环。
 #### `BasicString::IndexOfAny`（方法）
 
 ```cpp

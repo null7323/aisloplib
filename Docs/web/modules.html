@@ -154,7 +154,7 @@
 <h2 id="api-参考">API 参考</h2>
 <p>本地文档生成工具扫描全部头文件（<code>ASL/</code> 与 <code>Extension/</code>）的 XML 注释， 为每个类型、方法、自由函数、公开字段与枚举值生成条目（摘要、参数、返回值、说明），输出：</p>
 <ul><li><a href="ApiReference.html">API 参考总索引</a>：模块/头文件/符号数量与文档覆盖率；</li><li><code>api/&lt;模块&gt;.md</code>：每个模块一页（上方“API 参考”分组内可直接浏览）；</li><li><code>api/undocumented.md</code>：尚未补充 XML 注释的符号清单（持续收敛）。</li></ul>
-<p>文档覆盖率目前为 <strong>100%</strong>（54 849 个符号全部已文档化）；<code>build.sh check</code> 以 <code>--max-undocumented=0</code> 作为硬闸口，新增公共符号必须同时补上 XML 注释。</p>
+<p>文档覆盖率目前为 <strong>100%</strong>（54 854 个符号全部已文档化）；<code>build.sh check</code> 以 <code>--max-undocumented=0</code> 作为硬闸口，新增公共符号必须同时补上 XML 注释。</p>
 <h2 id="常用入口">常用入口</h2>
 <ul><li><code>ASL/ASL.h</code>：全量聚合头（编译期开销最大，适合示例/工具）。</li><li><code>ASL/Core/Core.h</code>、<code>ASL/Mathematics/Mathematics.h</code> 等分域聚合头：按需包含，前端时间显著更低。</li><li><code>ASL/Gui/GuiXaml.h</code>：GUI + XAML 一站式入口。</li></ul>
 <h2 id="依赖方向">依赖方向</h2>

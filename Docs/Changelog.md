@@ -2,6 +2,15 @@
 
 本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。
 
+## 2026-12-25
+
+### 基础设施深度优化（硬件 SIMD + 算法 + 近似方法，基于基准）
+- **字符串切分**：`BasicStringView::Split` / `SplitBulk` 从“每段一次 `Traits::Find`”改为单遍 16/32 字节 SSE2/AVX2 块扫描 + 位图取分隔符，选项分派到泛型 lambda 特化（无选项路径每段直接 `PushBack`）；`SplitAny` 对不超过 8 个分隔符用多候选 `cmpeq` 按位或一次定位全部命中（超过 8 个仍走 256 位位图）。infrabench：Split 8 短字段 85.7 → 76.5 ns（消除了原先比逐字节基线更慢的回退），8×128B 长字段 768.4 → 118.7 ns（6.47x），64×24B 字段 1164.2 → 399.9 ns（2.91x）；SplitAny 双分隔符 2864.3 → 262.2 ns（10.92x），单分隔符 18.13x。
+- **多候选 / 反向查找**：新增 `Detail::FindAnyCharacter` / `FindLastAnyCharacter`（1 字节字符且候选不超过 8 个时走 SSE2/AVX2 多候选比较或 SWAR），接入 `BasicString::IndexOfAny` / `LastIndexOfAny` 与 `MemoryExtensions::IndexOfAny` / `LastIndexOfAny`；`CharTraits::FindLast` 与 `MemoryExtensions::LastIndexOf` 接入 8 字节 SWAR 反向内核。infrabench：IndexOfAny 2/4 候选 10.42x / 6.29x，LastIndexOf(char) 4.54x，LastIndexOfAny 12.59x。同时修复 SWAR 零字节检测（`(x - 0x0101…) & ~x`）在目标字节后紧跟异或结果为 0x01 的字节（如 `"BC"` 查 `'B'`）时的借位误报，统一换为精确的 `~((x & 0x7F…) + 0x7F…) | x)` 形式。
+- **近似搜索 `ApproximateSearch`**：逐结束位置枚举窗口重算 Levenshtein（O(n·m²·(m+k))）改为 semi-global 行 DP（首行全 0 表示任意起点免费，O(n·m) 时间、O(m) 空间，模式不超过 256 字节时使用栈上行缓冲），报告集合与旧实现逐项一致；infrabench 2KB 文本 / 8 字节模式 / k=2：1666.8 us → 18.7 us（89.0x）。
+- **近似数学 `ExpApprox`**：`Exp` 由 12 项逐项泰勒（每项一次除法）改为 |r| ≤ ln2/2 就近归约 + 7 阶 Estrin 多项式（误差上限约 2.6e-9），12.0~16.6 ns → 6.1~6.4 ns（约 1.9~2.7x）；新增 `Exp2`、`Log`（位提取 + atanh 级数，误差约 2.3e-10，4.78 ns，快于 `std::log` 1.21x）与 `Pow`（`Log`×`Exp`，误差约 7.0e-9，16.65 ns，与 `std::pow` 14.99 ns 同量级）。
+- **基准与验证**：扩展 `bench/ASL_InfraBenchmark.cpp`（切分、多候选/反向查找、近似搜索对拍与耗时），新增 `bench/ASL_ApproxBenchmark.cpp` 与 `./build.sh approxbench` 模式。全量 debug 与 release 回归均 92,453 checks、12 个既有环境相关 IO/临时目录失败（字符串 .NET 差分 5760 条全过），新增回归用例 1,339 checks 全过；文档门禁全过：2,526 头、54,854 符号 100% 已文档化、逐符号网页 54,854 页无缺失。
+
 ## 2026-12-24
 
 ### Fast 后缀清理、模块头合并与基础设施优化

@@ -6,11 +6,11 @@
 |---|---:|
 | 头文件 | 103 |
 | 类型 / 别名 | 377 |
-| 方法 / 函数 | 2080 |
+| 方法 / 函数 | 2083 |
 | 字段 | 655 |
 | 枚举值 | 54 |
-| 符号总数 | 3166 |
-| 已文档化 | 3166 |
+| 符号总数 | 3169 |
+| 已文档化 | 3169 |
 
 ## 头文件
 
@@ -13082,6 +13082,38 @@ e^x 近似。
 
 - 参数 `x`：指数。
 - 返回：e^x；下溢返回 0，上溢返回极大值。
+#### `ExpApprox::Exp2`（方法）
+
+```cpp
+static double Exp2(double x) noexcept
+```
+
+2^x 近似。
+
+- 参数 `x`：指数。
+- 返回：2^x；溢出返回极大值，下溢返回 0。
+#### `ExpApprox::Log`（方法）
+
+```cpp
+static double Log(double x) noexcept
+```
+
+自然对数近似（相对误差约 1e-9）。
+
+- 参数 `x`：正实数。
+- 返回：ln(x)；x 不大于 0 时返回 -inf。
+- 说明：位提取指数并在 [sqrt(0.5), sqrt(2)] 归一化，再用 atanh 级数 ln(m) = 2s(1 + s²/3 + s⁴/5 + …)；|s| 不超过 0.172，取到 s⁸/9 即可达约 1e-9。
+#### `ExpApprox::Pow`（方法）
+
+```cpp
+static double Pow(double base, double exponent) noexcept
+```
+
+实数幂近似 base^exponent（相对误差约 1e-8 量级）。
+
+- 参数 `base`：底数；应为正数。
+- 参数 `exponent`：指数。
+- 返回：base^exponent；底数为负返回 NaN，底数为 0 按指数返回 0 / 1 / +inf。
 #### `ExpApprox::ExpNeg`（方法）
 
 ```cpp

@@ -115,14 +115,24 @@ namespace ASL
         /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
         [[nodiscard]] static SizeType LastIndexOf(Collections::Span<T> span, RemoveCv<T> value) noexcept
         {
-            for (SizeType i = span.Count(); i > 0; --i)
+            if constexpr (sizeof(T) == 1 && std::is_integral<RemoveCv<T>>::value)
             {
-                if (span[i - 1] == value)
-                {
-                    return i - 1;
-                }
+                const T* found = ASL::Detail::FindLastCharacter(span.Data(), span.Count(), value);
+                return (found == nullptr)
+                    ? InvalidIndex
+                    : static_cast<SizeType>(found - span.Data());
             }
-            return InvalidIndex;
+            else
+            {
+                for (SizeType i = span.Count(); i > 0; --i)
+                {
+                    if (span[i - 1] == value)
+                    {
+                        return i - 1;
+                    }
+                }
+                return InvalidIndex;
+            }
         }
 
         /// <summary>
@@ -149,18 +159,28 @@ namespace ASL
             {
                 return IndexOf(span, values[0]);
             }
-
-            for (SizeType i = 0; i < span.Count(); ++i)
+            if constexpr (sizeof(T) == 1 && std::is_integral<RemoveCv<T>>::value)
             {
-                for (SizeType j = 0; j < values.Count(); ++j)
+                const T* found = ASL::Detail::FindAnyCharacter(span.Data(), span.Count(),
+                                                               values.Data(), values.Count());
+                return (found == nullptr)
+                    ? InvalidIndex
+                    : static_cast<SizeType>(found - span.Data());
+            }
+            else
+            {
+                for (SizeType i = 0; i < span.Count(); ++i)
                 {
-                    if (span[i] == values[j])
+                    for (SizeType j = 0; j < values.Count(); ++j)
                     {
-                        return i;
+                        if (span[i] == values[j])
+                        {
+                            return i;
+                        }
                     }
                 }
+                return InvalidIndex;
             }
-            return InvalidIndex;
         }
 
         template <typename T>
@@ -459,17 +479,28 @@ namespace ASL
             {
                 return LastIndexOf(span, values[0]);
             }
-            for (SizeType i = span.Count(); i > 0; --i)
+            if constexpr (sizeof(T) == 1 && std::is_integral<RemoveCv<T>>::value)
             {
-                for (SizeType j = 0; j < values.Count(); ++j)
+                const T* found = ASL::Detail::FindLastAnyCharacter(span.Data(), span.Count(),
+                                                                   values.Data(), values.Count());
+                return (found == nullptr)
+                    ? InvalidIndex
+                    : static_cast<SizeType>(found - span.Data());
+            }
+            else
+            {
+                for (SizeType i = span.Count(); i > 0; --i)
                 {
-                    if (span[i - 1] == values[j])
+                    for (SizeType j = 0; j < values.Count(); ++j)
                     {
-                        return i - 1;
+                        if (span[i - 1] == values[j])
+                        {
+                            return i - 1;
+                        }
                     }
                 }
+                return InvalidIndex;
             }
-            return InvalidIndex;
         }
 
         /// <summary>是否含有 values 中任一元素（对应 ContainsAny）</summary>

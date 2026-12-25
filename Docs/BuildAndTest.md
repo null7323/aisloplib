@@ -21,6 +21,8 @@
 ./build.sh stringbench  # String/SSO/Builder 基准
 ./build.sh listbench    # List 前向区间构造
 ./build.sh emitbench    # ILGenerator 去重基准
+./build.sh infrabench   # 基础设施微基准（切分 / 多候选查找 / 近似搜索 / 自然序 / 数字转文本）
+./build.sh approxbench  # 近似数学基准（Exp / Log / Pow / Exp2 对拍与测速）
 ./build.sh rgbench      # RenderGraphCompiler 冷暖编译
 ./build.sh matrixautobench
 ./build.sh sortbench
