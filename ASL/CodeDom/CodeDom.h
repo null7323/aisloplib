@@ -2550,6 +2550,7 @@ namespace ASL::CodeDom
 
 #include "../Core/Types.h"
 #include "../String.h"
+#include "CodeTextPerfKernels.h"
 
 namespace ASL::CodeDom
 {

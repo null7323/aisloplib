@@ -4483,3 +4483,4 @@
 #include "Buffers/BufferPerfKernels.h"
 #include "Caching/CacheKeyPerfKernels.h"
 #include "Channels/ChannelPerfKernels.h"
+#include "CodeDom/CodeTextPerfKernels.h"
