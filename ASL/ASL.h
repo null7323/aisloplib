@@ -4501,3 +4501,4 @@
 #include "Graphics/GpuBufferPerfKernels.h"
 #include "Gui/LayoutPerfKernels.h"
 #include "Hardware/CpuBitsPerfKernels.h"
+#include "IO/StreamScanPerfKernels.h"

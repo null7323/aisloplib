@@ -550,6 +550,7 @@ namespace ASL::IO
 #include "../Core/Types.h"
 #include "../String.h"
 #include "../Collections/List.h"
+#include "StreamScanPerfKernels.h"
 
 namespace ASL::IO
 {
