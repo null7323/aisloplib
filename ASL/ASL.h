@@ -4478,3 +4478,4 @@
 // ---- 第 2232 批：常用对数近似 ----
 #include "Mathematics/ApproxLog10Lite.h"
 #include "Agent/ToolArgKernels.h"
+#include "Algorithms/SequencePerfKernels.h"

@@ -3964,6 +3964,7 @@ namespace ASL::Algorithms
 #include "../String.h"
 
 #include <vector>
+#include "SequencePerfKernels.h"
 
 namespace ASL::Algorithms
 {
