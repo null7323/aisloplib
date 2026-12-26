@@ -1319,6 +1319,7 @@ namespace ASL::Data
 
 #include "../Core/Types.h"
 #include "../String.h"
+#include "ColumnPerfKernels.h"
 
 namespace ASL::Data
 {

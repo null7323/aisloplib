@@ -4490,3 +4490,4 @@
 #include "Configuration/ConfigKeyPerfKernels.h"
 #include "Core/BitCorePerfKernels.h"
 #include "Cryptography/DigestPerfKernels.h"
+#include "Data/ColumnPerfKernels.h"
