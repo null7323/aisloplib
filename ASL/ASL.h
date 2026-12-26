@@ -4517,3 +4517,4 @@
 #include "Reactive/EventPerfKernels.h"
 #include "Reflection/MetadataPerfKernels.h"
 #include "Resources/ResourceKeyPerfKernels.h"
+#include "ReverseEngineering/BinaryPatternPerfKernels.h"

@@ -59,3 +59,4 @@
 #include "ElfSections.h"
 #include "MachOSections.h"
 #include "PeSections.h"
+#include "BinaryPatternPerfKernels.h"
