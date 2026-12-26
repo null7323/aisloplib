@@ -35,6 +35,7 @@
 #include <mutex>
 #include <thread>
 #include <utility>
+#include "PropertyPerfKernels.h"
 
 namespace ASL::ComponentModel
 {

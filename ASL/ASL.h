@@ -4485,3 +4485,4 @@
 #include "Channels/ChannelPerfKernels.h"
 #include "CodeDom/CodeTextPerfKernels.h"
 #include "Collections/BitsetPerfKernels.h"
+#include "ComponentModel/PropertyPerfKernels.h"
