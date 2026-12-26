@@ -4530,3 +4530,4 @@
 #include "Timers/TimerWheelPerfKernels.h"
 #include "Transactions/WalPerfKernels.h"
 #include "WebUi/MarkupPerfKernels.h"
+#include "Xml/MarkupScanPerfKernels.h"

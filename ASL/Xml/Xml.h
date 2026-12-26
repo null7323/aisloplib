@@ -40,3 +40,4 @@
 #include "Schema/XmlSchema.h"
 #include "Serialization/XmlSerializer.h"
 #include "Xsl/XslCompiledTransform.h"
+#include "MarkupScanPerfKernels.h"
