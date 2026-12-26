@@ -4844,6 +4844,7 @@ namespace ASL::Text
 
 #include "../Core/Types.h"
 #include "../String.h"
+#include "Utf8PerfKernels.h"
 
 namespace ASL::Text
 {

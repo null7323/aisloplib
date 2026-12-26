@@ -4524,3 +4524,4 @@
 #include "Serialization/WirePerfKernels.h"
 #include "ServiceProcess/ServicePerfKernels.h"
 #include "SignalProcessing/DspPerfKernels.h"
+#include "Text/Utf8PerfKernels.h"
