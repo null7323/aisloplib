@@ -83,6 +83,7 @@
 #include "CountSketch.h"
 #include "ImpartialGames.h"
 #include "MatrixProfile.h"
+#include "MathKernelPerfKernels.h"
 
 // ---- 合并自 Mathematics/ClampArrayFast.h（已移除 Fast 后缀）----
 namespace ASL::Mathematics
