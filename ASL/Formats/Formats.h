@@ -220,6 +220,7 @@
 // ============================================================================
 
 #include "../Core/Types.h"
+#include "HeaderScanPerfKernels.h"
 
 namespace ASL::Formats
 {

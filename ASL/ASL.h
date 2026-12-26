@@ -4495,3 +4495,4 @@
 #include "Drawing/RasterPerfKernels.h"
 #include "Dynamic/VariantPerfKernels.h"
 #include "Emulation/DecodePerfKernels.h"
+#include "Formats/HeaderScanPerfKernels.h"
