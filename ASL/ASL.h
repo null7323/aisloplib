@@ -4504,3 +4504,4 @@
 #include "IO/StreamScanPerfKernels.h"
 #include "Imaging/PixelRowPerfKernels.h"
 #include "Internal/InternalBitsPerfKernels.h"
+#include "Linq/QueryPerfKernels.h"
