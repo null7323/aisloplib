@@ -3,6 +3,7 @@
 ASL（AISlopLibrary）是一套 **C++20 header-only** 基础库：54 个分域目录、
 `ASL/` 与 `Extension/` 合计 2661 个头文件（`ASL/` 2531 个，`ASL/Formats` 含 538 个头，覆盖 184 种独立格式与聚合头），
 覆盖容器、文本、并发、IO、网络、图形、GUI、脚本 VM、动态值查询、多语言代码生成、数值与机器学习。
+核心类型与方法（`BasicString`/视图/`StringBuilder` 的 1/2/4 字节字符全宽度、`MemoryExtensions`、`BitsetCount`、`Encoding`、`SimdLite`、矩阵内核及 54 个模块内核）均提供 AVX2 32 字节内核；默认可移植构建在支持 AVX2 的 CPU 上运行期自动分派，不支持时退回 SSE2/标量。
 它不依赖 GC、不引入运行时反射框架，接口风格在 C++ 习惯与 .NET/Boost 命名之间取平衡。
 
 许可证：**MITNC-1.0（MIT + No Claude License）**：排除 Anthropic、Claude 及相关主体；其他主体可依 MIT 条款使用、修改、分发（含联网检索用途）。详见仓库根目录 `LICENSE`。
@@ -60,7 +61,7 @@ python Docs/build_site.py        # 生成 Docs/web 静态站点
 | [Modules.md](Modules.md) | 60 个 API 模块的职责与头文件数 |
 | [逐符号目录](web/symbols/index.html) | 每个类型/方法/字段独立网页：语义、参数、示例与预期结果 |
 | [Gui.md](Gui.md) | 控件、布局、XAML、主题、绑定、输入、渲染 |
-| [Scripting.md](Scripting.md) | JS/TS/Lua/Brainfuck 前端、字节码 VM、WASM、宿主互操作 |
+| [Scripting.md](Scripting.md) | JS/TS/Lua/Python/Brainfuck 前端、字节码 VM、WASM、宿主互操作 |
 | [WebUi.md](WebUi.md) | 用 ASL 编写 WebUI 程序：HTML 生成、控件、路由与 HTTP 桥接 |
 | [Extensions.md](Extensions.md) | Extension 扩展层与 Agent↔Scripting/Text/Formats 联动 |
 | [BuildAndTest.md](BuildAndTest.md) | 构建模式、测试筛选、验证基线、已知失败 |

@@ -37,6 +37,430 @@ namespace ASL
 {
     namespace Detail
     {
+
+        // --------------------------------------------------------------------
+        //  AVX2 内核（1/2/4 字节字符全覆盖）
+        //  编译时 -mavx2 直接内联；默认构建下作为 target("avx2") 函数存在，
+        //  仅在 Detail::RuntimeHasAvx2() 为真且数据量足够时调用。
+        // --------------------------------------------------------------------
+        template <typename CharT>
+        ASL_AVX2_TARGET
+        /// <summary>AVX2 单字符首次查找内核（32 字节步进，覆盖 1/2/4 字节字符）。</summary>
+        /// <param name="text">字符缓冲区首地址。</param>
+        /// <param name="count">字符数。</param>
+        /// <param name="target">目标字符。</param>
+        /// <returns>首个匹配位置；未找到返回 nullptr。</returns>
+        [[nodiscard]] inline const CharT* FindCharacterAvx2(const CharT* text, SizeType count, CharT target) noexcept
+        {
+            SizeType index = 0;
+            if constexpr (sizeof(CharT) == 1)
+            {
+                const __m256i needle = _mm256_set1_epi8(static_cast<char>(target));
+                for (; index + 32 <= count; index += 32)
+                {
+                    const __m256i block = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(text + index));
+                    const UInt32 mask = static_cast<UInt32>(
+                        _mm256_movemask_epi8(_mm256_cmpeq_epi8(block, needle)));
+                    if (mask != 0)
+                    {
+                        return text + index + static_cast<SizeType>(BitOperations::CountTrailingZeros(mask));
+                    }
+                }
+            }
+            else if constexpr (sizeof(CharT) == 2)
+            {
+                const __m256i needle = _mm256_set1_epi16(static_cast<short>(static_cast<UInt16>(target)));
+                for (; index + 16 <= count; index += 16)
+                {
+                    const __m256i block = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(text + index));
+                    const UInt32 mask = static_cast<UInt32>(
+                        _mm256_movemask_epi8(_mm256_cmpeq_epi16(block, needle)));
+                    if (mask != 0)
+                    {
+                        return text + index +
+                               static_cast<SizeType>(BitOperations::CountTrailingZeros(mask) / 2);
+                    }
+                }
+            }
+            else if constexpr (sizeof(CharT) == 4)
+            {
+                const __m256i needle = _mm256_set1_epi32(static_cast<int>(static_cast<UInt32>(target)));
+                for (; index + 8 <= count; index += 8)
+                {
+                    const __m256i block = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(text + index));
+                    const UInt32 mask = static_cast<UInt32>(_mm256_movemask_ps(
+                        _mm256_castsi256_ps(_mm256_cmpeq_epi32(block, needle))));
+                    if (mask != 0)
+                    {
+                        return text + index + static_cast<SizeType>(BitOperations::CountTrailingZeros(mask));
+                    }
+                }
+            }
+            for (; index < count; ++index)
+            {
+                if (text[index] == target)
+                {
+                    return text + index;
+                }
+            }
+            return nullptr;
+        }
+
+        template <typename CharT>
+        ASL_AVX2_TARGET
+        /// <summary>AVX2 从尾部向前查找字符的内核。</summary>
+        /// <param name="text">字符缓冲区首地址。</param>
+        /// <param name="count">字符数。</param>
+        /// <param name="target">目标字符。</param>
+        /// <returns>最后一个匹配位置；未找到返回 nullptr。</returns>
+        [[nodiscard]] inline const CharT* FindLastCharacterAvx2(const CharT* text, SizeType count, CharT target) noexcept
+        {
+            SizeType index = count;
+            if constexpr (sizeof(CharT) == 1)
+            {
+                const __m256i needle = _mm256_set1_epi8(static_cast<char>(target));
+                while (index >= 32)
+                {
+                    const __m256i block = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(text + index - 32));
+                    const UInt32 mask = static_cast<UInt32>(
+                        _mm256_movemask_epi8(_mm256_cmpeq_epi8(block, needle)));
+                    if (mask != 0)
+                    {
+                        const int bit = 31 - BitOperations::CountLeadingZeros(mask);
+                        return text + index - 32 + static_cast<SizeType>(bit);
+                    }
+                    index -= 32;
+                }
+            }
+            else if constexpr (sizeof(CharT) == 2)
+            {
+                const __m256i needle = _mm256_set1_epi16(static_cast<short>(static_cast<UInt16>(target)));
+                while (index >= 16)
+                {
+                    const __m256i block = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(text + index - 16));
+                    const UInt32 mask = static_cast<UInt32>(
+                        _mm256_movemask_epi8(_mm256_cmpeq_epi16(block, needle)));
+                    if (mask != 0)
+                    {
+                        const int bit = (31 - BitOperations::CountLeadingZeros(mask)) / 2;
+                        return text + index - 16 + static_cast<SizeType>(bit);
+                    }
+                    index -= 16;
+                }
+            }
+            else if constexpr (sizeof(CharT) == 4)
+            {
+                const __m256i needle = _mm256_set1_epi32(static_cast<int>(static_cast<UInt32>(target)));
+                while (index >= 8)
+                {
+                    const __m256i block = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(text + index - 8));
+                    const UInt32 mask = static_cast<UInt32>(_mm256_movemask_ps(
+                        _mm256_castsi256_ps(_mm256_cmpeq_epi32(block, needle))));
+                    if (mask != 0)
+                    {
+                        const int bit = 31 - BitOperations::CountLeadingZeros(mask);
+                        return text + index - 8 + static_cast<SizeType>(bit);
+                    }
+                    index -= 8;
+                }
+            }
+            while (index > 0)
+            {
+                --index;
+                if (text[index] == target)
+                {
+                    return text + index;
+                }
+            }
+            return nullptr;
+        }
+
+        template <typename CharT>
+        ASL_AVX2_TARGET
+        /// <summary>AVX2 多候选首次查找内核（最多 8 个候选，覆盖 1/2/4 字节字符）。</summary>
+        /// <param name="text">字符缓冲区首地址。</param>
+        /// <param name="count">字符数。</param>
+        /// <param name="targets">候选字符数组。</param>
+        /// <param name="targetCount">候选个数（1..8）。</param>
+        /// <returns>首个命中任一候选的位置；未找到返回 nullptr。</returns>
+        [[nodiscard]] inline const CharT* FindAnyCharacterAvx2(const CharT* text, SizeType count,
+                                                               const CharT* targets,
+                                                               SizeType targetCount) noexcept
+        {
+            SizeType index = 0;
+            if constexpr (sizeof(CharT) == 1)
+            {
+                __m256i needles[8];
+                for (SizeType t = 0; t < targetCount; ++t)
+                {
+                    needles[t] = _mm256_set1_epi8(static_cast<char>(targets[t]));
+                }
+                for (; index + 32 <= count; index += 32)
+                {
+                    const __m256i block = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(text + index));
+                    __m256i equal = _mm256_cmpeq_epi8(block, needles[0]);
+                    for (SizeType t = 1; t < targetCount; ++t)
+                    {
+                        equal = _mm256_or_si256(equal, _mm256_cmpeq_epi8(block, needles[t]));
+                    }
+                    const UInt32 mask = static_cast<UInt32>(_mm256_movemask_epi8(equal));
+                    if (mask != 0)
+                    {
+                        return text + index + static_cast<SizeType>(BitOperations::CountTrailingZeros(mask));
+                    }
+                }
+            }
+            else if constexpr (sizeof(CharT) == 2)
+            {
+                __m256i needles[8];
+                for (SizeType t = 0; t < targetCount; ++t)
+                {
+                    needles[t] = _mm256_set1_epi16(static_cast<short>(static_cast<UInt16>(targets[t])));
+                }
+                for (; index + 16 <= count; index += 16)
+                {
+                    const __m256i block = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(text + index));
+                    __m256i equal = _mm256_cmpeq_epi16(block, needles[0]);
+                    for (SizeType t = 1; t < targetCount; ++t)
+                    {
+                        equal = _mm256_or_si256(equal, _mm256_cmpeq_epi16(block, needles[t]));
+                    }
+                    const UInt32 mask = static_cast<UInt32>(_mm256_movemask_epi8(equal));
+                    if (mask != 0)
+                    {
+                        return text + index +
+                               static_cast<SizeType>(BitOperations::CountTrailingZeros(mask) / 2);
+                    }
+                }
+            }
+            else if constexpr (sizeof(CharT) == 4)
+            {
+                __m256i needles[8];
+                for (SizeType t = 0; t < targetCount; ++t)
+                {
+                    needles[t] = _mm256_set1_epi32(static_cast<int>(static_cast<UInt32>(targets[t])));
+                }
+                for (; index + 8 <= count; index += 8)
+                {
+                    const __m256i block = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(text + index));
+                    __m256i equal = _mm256_cmpeq_epi32(block, needles[0]);
+                    for (SizeType t = 1; t < targetCount; ++t)
+                    {
+                        equal = _mm256_or_si256(equal, _mm256_cmpeq_epi32(block, needles[t]));
+                    }
+                    const UInt32 mask = static_cast<UInt32>(
+                        _mm256_movemask_ps(_mm256_castsi256_ps(equal)));
+                    if (mask != 0)
+                    {
+                        return text + index + static_cast<SizeType>(BitOperations::CountTrailingZeros(mask));
+                    }
+                }
+            }
+            for (; index < count; ++index)
+            {
+                for (SizeType t = 0; t < targetCount; ++t)
+                {
+                    if (text[index] == targets[t])
+                    {
+                        return text + index;
+                    }
+                }
+            }
+            return nullptr;
+        }
+
+        template <typename CharT>
+        ASL_AVX2_TARGET
+        /// <summary>AVX2 多候选反向查找内核（最多 8 个候选，覆盖 1/2/4 字节字符）。</summary>
+        /// <param name="text">字符缓冲区首地址。</param>
+        /// <param name="count">字符数。</param>
+        /// <param name="targets">候选字符数组。</param>
+        /// <param name="targetCount">候选个数（1..8）。</param>
+        /// <returns>最后一个命中任一候选的位置；未找到返回 nullptr。</returns>
+        [[nodiscard]] inline const CharT* FindLastAnyCharacterAvx2(const CharT* text, SizeType count,
+                                                                   const CharT* targets,
+                                                                   SizeType targetCount) noexcept
+        {
+            SizeType index = count;
+            if constexpr (sizeof(CharT) == 1)
+            {
+                __m256i needles[8];
+                for (SizeType t = 0; t < targetCount; ++t)
+                {
+                    needles[t] = _mm256_set1_epi8(static_cast<char>(targets[t]));
+                }
+                while (index >= 32)
+                {
+                    const __m256i block = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(text + index - 32));
+                    __m256i equal = _mm256_cmpeq_epi8(block, needles[0]);
+                    for (SizeType t = 1; t < targetCount; ++t)
+                    {
+                        equal = _mm256_or_si256(equal, _mm256_cmpeq_epi8(block, needles[t]));
+                    }
+                    const UInt32 mask = static_cast<UInt32>(_mm256_movemask_epi8(equal));
+                    if (mask != 0)
+                    {
+                        const int bit = 31 - BitOperations::CountLeadingZeros(mask);
+                        return text + index - 32 + static_cast<SizeType>(bit);
+                    }
+                    index -= 32;
+                }
+            }
+            else if constexpr (sizeof(CharT) == 2)
+            {
+                __m256i needles[8];
+                for (SizeType t = 0; t < targetCount; ++t)
+                {
+                    needles[t] = _mm256_set1_epi16(static_cast<short>(static_cast<UInt16>(targets[t])));
+                }
+                while (index >= 16)
+                {
+                    const __m256i block = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(text + index - 16));
+                    __m256i equal = _mm256_cmpeq_epi16(block, needles[0]);
+                    for (SizeType t = 1; t < targetCount; ++t)
+                    {
+                        equal = _mm256_or_si256(equal, _mm256_cmpeq_epi16(block, needles[t]));
+                    }
+                    const UInt32 mask = static_cast<UInt32>(_mm256_movemask_epi8(equal));
+                    if (mask != 0)
+                    {
+                        const int bit = (31 - BitOperations::CountLeadingZeros(mask)) / 2;
+                        return text + index - 16 + static_cast<SizeType>(bit);
+                    }
+                    index -= 16;
+                }
+            }
+            else if constexpr (sizeof(CharT) == 4)
+            {
+                __m256i needles[8];
+                for (SizeType t = 0; t < targetCount; ++t)
+                {
+                    needles[t] = _mm256_set1_epi32(static_cast<int>(static_cast<UInt32>(targets[t])));
+                }
+                while (index >= 8)
+                {
+                    const __m256i block = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(text + index - 8));
+                    __m256i equal = _mm256_cmpeq_epi32(block, needles[0]);
+                    for (SizeType t = 1; t < targetCount; ++t)
+                    {
+                        equal = _mm256_or_si256(equal, _mm256_cmpeq_epi32(block, needles[t]));
+                    }
+                    const UInt32 mask = static_cast<UInt32>(
+                        _mm256_movemask_ps(_mm256_castsi256_ps(equal)));
+                    if (mask != 0)
+                    {
+                        const int bit = 31 - BitOperations::CountLeadingZeros(mask);
+                        return text + index - 8 + static_cast<SizeType>(bit);
+                    }
+                    index -= 8;
+                }
+            }
+            while (index > 0)
+            {
+                --index;
+                for (SizeType t = 0; t < targetCount; ++t)
+                {
+                    if (text[index] == targets[t])
+                    {
+                        return text + index;
+                    }
+                }
+            }
+            return nullptr;
+        }
+
+        template <typename CharT>
+        ASL_AVX2_TARGET
+        /// <summary>AVX2 ASCII 大小写折叠内核（覆盖 1/2/4 字节字符，仅改 ASCII 字母）。</summary>
+        /// <param name="destination">输出缓冲区（可与 source 相同）。</param>
+        /// <param name="source">源字符缓冲区。</param>
+        /// <param name="count">字符数。</param>
+        /// <param name="toUpper">true 转大写、false 转小写。</param>
+        inline void LowerUpperAsciiAvx2(CharT* destination, const CharT* source, SizeType count,
+                                        bool toUpper) noexcept
+        {
+            SizeType index = 0;
+            if constexpr (sizeof(CharT) == 1)
+            {
+                const __m256i lowerBound = _mm256_set1_epi8(static_cast<char>(toUpper ? 'a' - 1 : 'A' - 1));
+                const __m256i upperBound = _mm256_set1_epi8(static_cast<char>(toUpper ? 'z' + 1 : 'Z' + 1));
+                const __m256i delta = _mm256_set1_epi8(32);
+                auto* out = reinterpret_cast<char*>(destination);
+                const auto* in = reinterpret_cast<const char*>(source);
+                for (; index + 32 <= count; index += 32)
+                {
+                    const __m256i block = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(in + index));
+                    const __m256i above = _mm256_cmpgt_epi8(block, lowerBound);
+                    const __m256i below = _mm256_cmpgt_epi8(upperBound, block);
+                    const __m256i mask = _mm256_and_si256(above, below);
+                    const __m256i shifted = toUpper
+                        ? _mm256_sub_epi8(block, _mm256_and_si256(mask, delta))
+                        : _mm256_add_epi8(block, _mm256_and_si256(mask, delta));
+                    _mm256_storeu_si256(reinterpret_cast<__m256i*>(out + index), shifted);
+                }
+            }
+            else if constexpr (sizeof(CharT) == 2)
+            {
+                const __m256i lowerBound = _mm256_set1_epi16(static_cast<short>(toUpper ? 'a' - 1 : 'A' - 1));
+                const __m256i upperBound = _mm256_set1_epi16(static_cast<short>(toUpper ? 'z' + 1 : 'Z' + 1));
+                const __m256i delta = _mm256_set1_epi16(32);
+                for (; index + 16 <= count; index += 16)
+                {
+                    const __m256i block = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(source + index));
+                    const __m256i above = _mm256_cmpgt_epi16(block, lowerBound);
+                    const __m256i below = _mm256_cmpgt_epi16(upperBound, block);
+                    const __m256i mask = _mm256_and_si256(above, below);
+                    const __m256i shifted = toUpper
+                        ? _mm256_sub_epi16(block, _mm256_and_si256(mask, delta))
+                        : _mm256_add_epi16(block, _mm256_and_si256(mask, delta));
+                    _mm256_storeu_si256(reinterpret_cast<__m256i*>(destination + index), shifted);
+                }
+            }
+            else if constexpr (sizeof(CharT) == 4)
+            {
+                const __m256i lowerBound = _mm256_set1_epi32(toUpper ? 'a' - 1 : 'A' - 1);
+                const __m256i upperBound = _mm256_set1_epi32(toUpper ? 'z' + 1 : 'Z' + 1);
+                const __m256i delta = _mm256_set1_epi32(32);
+                for (; index + 8 <= count; index += 8)
+                {
+                    const __m256i block = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(source + index));
+                    const __m256i above = _mm256_cmpgt_epi32(block, lowerBound);
+                    const __m256i below = _mm256_cmpgt_epi32(upperBound, block);
+                    const __m256i mask = _mm256_and_si256(above, below);
+                    const __m256i shifted = toUpper
+                        ? _mm256_sub_epi32(block, _mm256_and_si256(mask, delta))
+                        : _mm256_add_epi32(block, _mm256_and_si256(mask, delta));
+                    _mm256_storeu_si256(reinterpret_cast<__m256i*>(destination + index), shifted);
+                }
+            }
+            for (; index < count; ++index)
+            {
+                const UInt32 code = static_cast<UInt32>(
+                    static_cast<std::make_unsigned_t<CharT>>(source[index]));
+                if (toUpper)
+                {
+                    destination[index] = static_cast<CharT>((code >= 'a' && code <= 'z') ? code - 32 : code);
+                }
+                else
+                {
+                    destination[index] = static_cast<CharT>((code >= 'A' && code <= 'Z') ? code + 32 : code);
+                }
+            }
+        }
         template <typename CharT>
         /// <summary>
         /// 在 [text, text + count) 中查找一个字符。
@@ -59,57 +483,19 @@ namespace ASL
                 return nullptr;
             }
 
+#if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+            if constexpr (sizeof(CharT) == 1 || sizeof(CharT) == 2 || sizeof(CharT) == 4)
+            {
 #if ASL_HAS_AVX2
-            if constexpr (sizeof(CharT) == 1 || sizeof(CharT) == 2)
-            {
-                SizeType bytes = count * sizeof(CharT);
-                const char* cursor = reinterpret_cast<const char*>(text);
-
-                while (bytes >= 32)
+                return FindCharacterAvx2(text, count, target);
+#else
+                if (count * sizeof(CharT) >= 32 && RuntimeHasAvx2())
                 {
-                    __m256i block = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(cursor));
-                    int mask = 0;
-
-                    if constexpr (sizeof(CharT) == 1)
-                    {
-                        __m256i needle = _mm256_set1_epi8(static_cast<char>(target));
-                        mask = _mm256_movemask_epi8(_mm256_cmpeq_epi8(block, needle));
-                    }
-                    else
-                    {
-                        __m256i needle = _mm256_set1_epi16(static_cast<short>(target));
-                        mask = _mm256_movemask_epi8(_mm256_cmpeq_epi16(block, needle));
-                    }
-
-                    if (mask != 0)
-                    {
-                        int byteOffset = BitOperations::CountTrailingZeros(static_cast<UInt32>(mask));
-                        return reinterpret_cast<const CharT*>(cursor + byteOffset);
-                    }
-                    cursor += 32;
-                    bytes -= 32;
+                    return FindCharacterAvx2(text, count, target);
                 }
-
-                text = reinterpret_cast<const CharT*>(cursor);
-                count = bytes / sizeof(CharT);
-            }
-#elif ASL_HAS_SSE2
-            // 没有编译期 AVX2 时，**大缓冲区**交给 memchr：ucrt/glibc 里它是
-            // 运行时分派的 AVX2 实现，512 字节以上比这里的 16 字节 SSE2 快约 1.4 倍。
-            // 但小缓冲区必须自己扫：memchr 的函数调用 + 运行时分派固定要 ~4 ns，
-            // 而 17 字节的键在 String 里遍地都是（实测 IndexOf 4.06 ns 对 0.90 ns，
-            // 4.5 倍）。阈值取 256 字节：实测 288 字节两侧已基本持平。
-            if constexpr (sizeof(CharT) == 1)
-            {
-                if (count > 256)
-                {
-                    const void* found = std::memchr(
-                        text, static_cast<int>(static_cast<unsigned char>(target)), count);
-                    return static_cast<const CharT*>(found);
-                }
+#endif
             }
 #endif
-
 #if ASL_HAS_SSE2
             if constexpr (sizeof(CharT) == 1)
             {
@@ -195,6 +581,19 @@ namespace ASL
             {
                 return nullptr;
             }
+#if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+            if constexpr (sizeof(CharT) == 1 || sizeof(CharT) == 2 || sizeof(CharT) == 4)
+            {
+#if ASL_HAS_AVX2
+                return FindLastCharacterAvx2(text, count, target);
+#else
+                if (count * sizeof(CharT) >= 32 && RuntimeHasAvx2())
+                {
+                    return FindLastCharacterAvx2(text, count, target);
+                }
+#endif
+            }
+#endif
             if constexpr (sizeof(CharT) == 1)
             {
                 const UInt8 needle = static_cast<UInt8>(target);
@@ -278,6 +677,22 @@ namespace ASL
             {
                 return FindCharacter(text, count, targets[0]);
             }
+#if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+            if constexpr (sizeof(CharT) == 1 || sizeof(CharT) == 2 || sizeof(CharT) == 4)
+            {
+                if (targetCount <= 8)
+                {
+#if ASL_HAS_AVX2
+                    return FindAnyCharacterAvx2(text, count, targets, targetCount);
+#else
+                    if (count * sizeof(CharT) >= 32 && RuntimeHasAvx2())
+                    {
+                        return FindAnyCharacterAvx2(text, count, targets, targetCount);
+                    }
+#endif
+                }
+            }
+#endif
             if constexpr (sizeof(CharT) == 1)
             {
                 if (targetCount <= 8)
@@ -380,6 +795,22 @@ namespace ASL
             {
                 return FindLastCharacter(text, count, targets[0]);
             }
+#if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+            if constexpr (sizeof(CharT) == 1 || sizeof(CharT) == 2 || sizeof(CharT) == 4)
+            {
+                if (targetCount <= 8)
+                {
+#if ASL_HAS_AVX2
+                    return FindLastAnyCharacterAvx2(text, count, targets, targetCount);
+#else
+                    if (count * sizeof(CharT) >= 32 && RuntimeHasAvx2())
+                    {
+                        return FindLastAnyCharacterAvx2(text, count, targets, targetCount);
+                    }
+#endif
+                }
+            }
+#endif
             if constexpr (sizeof(CharT) == 1)
             {
                 if (targetCount <= 8)
@@ -497,6 +928,24 @@ namespace ASL
         /// <remarks>无返回值；1 字节字符走 AVX2/SSE2 批量路径，宽字符走标量循环。</remarks>
         inline void LowerUpperAscii(CharT* destination, const CharT* source, SizeType count, bool toUpper) noexcept
         {
+#if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+            if constexpr (sizeof(CharT) == 1 || sizeof(CharT) == 2 || sizeof(CharT) == 4)
+            {
+                if (count != 0)
+                {
+#if ASL_HAS_AVX2
+                    LowerUpperAsciiAvx2(destination, source, count, toUpper);
+                    return;
+#else
+                    if (count * sizeof(CharT) >= 32 && RuntimeHasAvx2())
+                    {
+                        LowerUpperAsciiAvx2(destination, source, count, toUpper);
+                        return;
+                    }
+#endif
+                }
+            }
+#endif
             if constexpr (sizeof(CharT) != 1)
             {
                 for (SizeType i = 0; i < count; ++i)
@@ -517,27 +966,7 @@ namespace ASL
             else
             {
                 SizeType index = 0;
-#if ASL_HAS_AVX2
-                const __m256i lowerBound = _mm256_set1_epi8(static_cast<char>(toUpper ? 'a' - 1 : 'A' - 1));
-                const __m256i upperBound = _mm256_set1_epi8(static_cast<char>(toUpper ? 'z' + 1 : 'Z' + 1));
-                const __m256i delta = _mm256_set1_epi8(32);
-                auto* out = reinterpret_cast<char*>(destination);
-                const auto* in = reinterpret_cast<const char*>(source);
-
-                for (; index + 32 <= count; index += 32)
-                {
-                    const __m256i block = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(in + index));
-                    // (c > bound-1) && (bound+1 > c) —— 有符号比较，>=0x80 的字节是负数，
-                    // 天然落在区间外，不会被误改
-                    const __m256i above = _mm256_cmpgt_epi8(block, lowerBound);
-                    const __m256i below = _mm256_cmpgt_epi8(upperBound, block);
-                    const __m256i mask = _mm256_and_si256(above, below);
-                    const __m256i shifted = toUpper
-                        ? _mm256_sub_epi8(block, _mm256_and_si256(mask, delta))
-                        : _mm256_add_epi8(block, _mm256_and_si256(mask, delta));
-                    _mm256_storeu_si256(reinterpret_cast<__m256i*>(out + index), shifted);
-                }
-#elif ASL_HAS_SSE2
+#if ASL_HAS_SSE2
                 // 没有 -mavx2 时的 16 字节路径：SSE2 是 x86-64 基线，永远可用。
                 // 8 MB 缓冲实测比逐字节快 1.9 倍（19.6 → 37 GB/s），
                 // 而默认构建脚本恰好看不到 AVX2 分支。
@@ -575,6 +1004,207 @@ namespace ASL
                 }
             }
         }
+
+#if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+        template <typename CharT, typename Emit>
+        ASL_AVX2_TARGET
+        /// <summary>AVX2 单分隔符整块扫描内核（覆盖 1/2/4 字节字符）。</summary>
+        /// <param name="data">待切分字符缓冲区。</param>
+        /// <param name="length">字符数。</param>
+        /// <param name="separator">分隔字符。</param>
+        /// <param name="emit">片段的回调（起止下标）。</param>
+        inline void ScanSplitAvx2(const CharT* data, SizeType length, CharT separator,
+                                  Emit&& emit) noexcept
+        {
+            SizeType index = 0;
+            SizeType start = 0;
+            if constexpr (sizeof(CharT) == 1)
+            {
+                const __m256i needle = _mm256_set1_epi8(static_cast<char>(separator));
+                for (; index + 32 <= length; index += 32)
+                {
+                    const __m256i block = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(data + index));
+                    UInt32 mask = static_cast<UInt32>(
+                        _mm256_movemask_epi8(_mm256_cmpeq_epi8(block, needle)));
+                    while (mask != 0)
+                    {
+                        const SizeType position = index +
+                            static_cast<SizeType>(BitOperations::CountTrailingZeros(mask));
+                        emit(start, position);
+                        start = position + 1;
+                        mask &= mask - 1;
+                    }
+                }
+            }
+            else if constexpr (sizeof(CharT) == 2)
+            {
+                const __m256i needle = _mm256_set1_epi16(
+                    static_cast<short>(static_cast<UInt16>(separator)));
+                for (; index + 16 <= length; index += 16)
+                {
+                    const __m256i block = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(data + index));
+                    UInt32 mask = static_cast<UInt32>(
+                        _mm256_movemask_epi8(_mm256_cmpeq_epi16(block, needle)));
+                    while (mask != 0)
+                    {
+                        const SizeType bit = static_cast<SizeType>(
+                            BitOperations::CountTrailingZeros(mask) / 2);
+                        const SizeType position = index + bit;
+                        emit(start, position);
+                        start = position + 1;
+                        mask &= ~(3u << (bit * 2));
+                    }
+                }
+            }
+            else if constexpr (sizeof(CharT) == 4)
+            {
+                const __m256i needle = _mm256_set1_epi32(
+                    static_cast<int>(static_cast<UInt32>(separator)));
+                for (; index + 8 <= length; index += 8)
+                {
+                    const __m256i block = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(data + index));
+                    UInt32 mask = static_cast<UInt32>(_mm256_movemask_ps(
+                        _mm256_castsi256_ps(_mm256_cmpeq_epi32(block, needle))));
+                    while (mask != 0)
+                    {
+                        const SizeType position = index +
+                            static_cast<SizeType>(BitOperations::CountTrailingZeros(mask));
+                        emit(start, position);
+                        start = position + 1;
+                        mask &= mask - 1;
+                    }
+                }
+            }
+            for (; index < length; ++index)
+            {
+                if (data[index] == separator)
+                {
+                    emit(start, index);
+                    start = index + 1;
+                }
+            }
+            emit(start, length);
+        }
+
+        template <typename CharT, typename Emit>
+        ASL_AVX2_TARGET
+        /// <summary>AVX2 多分隔符整块扫描内核（最多 8 个候选，覆盖 1/2/4 字节字符）。</summary>
+        /// <param name="data">待切分字符缓冲区。</param>
+        /// <param name="length">字符数。</param>
+        /// <param name="separators">候选分隔字符数组。</param>
+        /// <param name="separatorCount">候选个数（1..8）。</param>
+        /// <param name="emit">片段的回调（起止下标）。</param>
+        inline void ScanSplitAnyAvx2(const CharT* data, SizeType length,
+                                     const CharT* separators, SizeType separatorCount,
+                                     Emit&& emit) noexcept
+        {
+            SizeType index = 0;
+            SizeType start = 0;
+            if constexpr (sizeof(CharT) == 1)
+            {
+                __m256i needles[8];
+                for (SizeType t = 0; t < separatorCount; ++t)
+                {
+                    needles[t] = _mm256_set1_epi8(static_cast<char>(separators[t]));
+                }
+                for (; index + 32 <= length; index += 32)
+                {
+                    const __m256i block = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(data + index));
+                    __m256i equal = _mm256_cmpeq_epi8(block, needles[0]);
+                    for (SizeType t = 1; t < separatorCount; ++t)
+                    {
+                        equal = _mm256_or_si256(equal, _mm256_cmpeq_epi8(block, needles[t]));
+                    }
+                    UInt32 mask = static_cast<UInt32>(_mm256_movemask_epi8(equal));
+                    while (mask != 0)
+                    {
+                        const SizeType position = index +
+                            static_cast<SizeType>(BitOperations::CountTrailingZeros(mask));
+                        emit(start, position);
+                        start = position + 1;
+                        mask &= mask - 1;
+                    }
+                }
+            }
+            else if constexpr (sizeof(CharT) == 2)
+            {
+                __m256i needles[8];
+                for (SizeType t = 0; t < separatorCount; ++t)
+                {
+                    needles[t] = _mm256_set1_epi16(static_cast<short>(static_cast<UInt16>(separators[t])));
+                }
+                for (; index + 16 <= length; index += 16)
+                {
+                    const __m256i block = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(data + index));
+                    __m256i equal = _mm256_cmpeq_epi16(block, needles[0]);
+                    for (SizeType t = 1; t < separatorCount; ++t)
+                    {
+                        equal = _mm256_or_si256(equal, _mm256_cmpeq_epi16(block, needles[t]));
+                    }
+                    UInt32 mask = static_cast<UInt32>(_mm256_movemask_epi8(equal));
+                    while (mask != 0)
+                    {
+                        const SizeType bit = static_cast<SizeType>(
+                            BitOperations::CountTrailingZeros(mask) / 2);
+                        const SizeType position = index + bit;
+                        emit(start, position);
+                        start = position + 1;
+                        mask &= ~(3u << (bit * 2));
+                    }
+                }
+            }
+            else if constexpr (sizeof(CharT) == 4)
+            {
+                __m256i needles[8];
+                for (SizeType t = 0; t < separatorCount; ++t)
+                {
+                    needles[t] = _mm256_set1_epi32(static_cast<int>(static_cast<UInt32>(separators[t])));
+                }
+                for (; index + 8 <= length; index += 8)
+                {
+                    const __m256i block = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(data + index));
+                    __m256i equal = _mm256_cmpeq_epi32(block, needles[0]);
+                    for (SizeType t = 1; t < separatorCount; ++t)
+                    {
+                        equal = _mm256_or_si256(equal, _mm256_cmpeq_epi32(block, needles[t]));
+                    }
+                    UInt32 mask = static_cast<UInt32>(_mm256_movemask_ps(_mm256_castsi256_ps(equal)));
+                    while (mask != 0)
+                    {
+                        const SizeType position = index +
+                            static_cast<SizeType>(BitOperations::CountTrailingZeros(mask));
+                        emit(start, position);
+                        start = position + 1;
+                        mask &= mask - 1;
+                    }
+                }
+            }
+            for (; index < length; ++index)
+            {
+                bool hit = false;
+                for (SizeType t = 0; t < separatorCount; ++t)
+                {
+                    if (data[index] == separators[t])
+                    {
+                        hit = true;
+                        break;
+                    }
+                }
+                if (hit)
+                {
+                    emit(start, index);
+                    start = index + 1;
+                }
+            }
+            emit(start, length);
+        }
+#endif
     }  // namespace Detail
 
     // ========================================================================
@@ -1337,30 +1967,27 @@ namespace ASL
             // 每段直接 PushBack（不做任何选项分支），带选项时才走裁剪/去空。
             auto scan = [&](auto&& emit)
             {
+#if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+                if constexpr (sizeof(CharT) == 1 || sizeof(CharT) == 2 || sizeof(CharT) == 4)
+                {
+#if ASL_HAS_AVX2
+                    Detail::ScanSplitAvx2(viewData, viewLength, separator, emit);
+                    return;
+#else
+                    if (viewLength * sizeof(CharT) >= 32 && Detail::RuntimeHasAvx2())
+                    {
+                        Detail::ScanSplitAvx2(viewData, viewLength, separator, emit);
+                        return;
+                    }
+#endif
+                }
+#endif
                 if constexpr (sizeof(CharT) == 1)
                 {
                     const char* bytes = reinterpret_cast<const char*>(viewData);
                     SizeType index = 0;
                     SizeType start = 0;
-#if ASL_HAS_AVX2
-                    const __m256i needle = _mm256_set1_epi8(static_cast<char>(separator));
-                    while (index + 32 <= viewLength)
-                    {
-                        const __m256i block = _mm256_loadu_si256(
-                            reinterpret_cast<const __m256i*>(bytes + index));
-                        UInt32 mask = static_cast<UInt32>(
-                            _mm256_movemask_epi8(_mm256_cmpeq_epi8(block, needle)));
-                        while (mask != 0)
-                        {
-                            const SizeType position = index +
-                                static_cast<SizeType>(BitOperations::CountTrailingZeros(mask));
-                            emit(start, position);
-                            start = position + 1;
-                            mask &= mask - 1;
-                        }
-                        index += 32;
-                    }
-#elif ASL_HAS_SSE2
+#if ASL_HAS_SSE2
                     const __m128i needle = _mm_set1_epi8(static_cast<char>(separator));
                     while (index + 16 <= viewLength)
                     {
@@ -1528,45 +2155,36 @@ namespace ASL
 
             auto scan = [&](auto&& emit)
             {
+#if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+                if constexpr (sizeof(CharT) == 1 || sizeof(CharT) == 2 || sizeof(CharT) == 4)
+                {
+                    const SizeType avxSeparatorCount = separators.Length();
+                    if (avxSeparatorCount <= 8)
+                    {
+#if ASL_HAS_AVX2
+                        Detail::ScanSplitAnyAvx2(viewData, viewLength, separators.Data(),
+                                                 avxSeparatorCount, emit);
+                        return;
+#else
+                        if (viewLength * sizeof(CharT) >= 32 && Detail::RuntimeHasAvx2())
+                        {
+                            Detail::ScanSplitAnyAvx2(viewData, viewLength, separators.Data(),
+                                                     avxSeparatorCount, emit);
+                            return;
+                        }
+#endif
+                    }
+                }
+#endif
                 if constexpr (sizeof(CharT) == 1)
                 {
                     const SizeType separatorCount = separators.Length();
                     if (separatorCount <= 8)
                     {
-                        // 少量分隔符走 SIMD 多候选比较：每块把各候选的 cmpeq 按位或，
-                        // 一次 movemask 得到所有分隔符位置；相比逐字节位图测试，
-                        // 2 分隔符 / 1KB 从 1697 ns 降到 ~400 ns 量级。
                         const char* bytes = reinterpret_cast<const char*>(viewData);
                         SizeType index = 0;
                         SizeType start = 0;
-#if ASL_HAS_AVX2
-                        __m256i needles[8];
-                        for (SizeType t = 0; t < separatorCount; ++t)
-                        {
-                            needles[t] = _mm256_set1_epi8(static_cast<char>(separators[t]));
-                        }
-                        while (index + 32 <= viewLength)
-                        {
-                            const __m256i block = _mm256_loadu_si256(
-                                reinterpret_cast<const __m256i*>(bytes + index));
-                            __m256i equal = _mm256_cmpeq_epi8(block, needles[0]);
-                            for (SizeType t = 1; t < separatorCount; ++t)
-                            {
-                                equal = _mm256_or_si256(equal,
-                                                        _mm256_cmpeq_epi8(block, needles[t]));
-                            }
-                            UInt32 mask = static_cast<UInt32>(_mm256_movemask_epi8(equal));
-                            while (mask != 0)
-                            {
-                                const SizeType position = index +
-                                    static_cast<SizeType>(BitOperations::CountTrailingZeros(mask));
-                                emit(start, position);
-                                start = position + 1;
-                                mask &= mask - 1;
-                            }
-                            index += 32;
-                        }
-#elif ASL_HAS_SSE2
+#if ASL_HAS_SSE2
                         __m128i needles[8];
                         for (SizeType t = 0; t < separatorCount; ++t)
                         {
@@ -1695,9 +2313,11 @@ namespace ASL
                                      trimEntries, removeEmpty);
                     break;
                 }
-                SizeType position = start;
-                while (position < viewLength && viewData[position] != separator) { ++position; }
-                const bool found = position < viewLength;
+                const CharT* foundPtr = Traits::Find(viewData + start, viewLength - start, separator);
+                const SizeType position = (foundPtr == nullptr)
+                    ? viewLength
+                    : static_cast<SizeType>(foundPtr - viewData);
+                const bool found = foundPtr != nullptr;
                 AppendSplitPiece(parts, BasicStringView(viewData + start, position - start),
                                  trimEntries, removeEmpty);
                 if (!found) { break; }

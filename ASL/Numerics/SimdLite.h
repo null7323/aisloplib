@@ -39,6 +39,244 @@
 
 namespace ASL::Numerics
 {
+
+#if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+    ASL_AVX2_TARGET
+    /// <summary>AVX2 逐元素 float32 加法内核（8 路）。</summary>
+    /// <param name="a">左操作数数组。</param>
+    /// <param name="b">右操作数数组。</param>
+    /// <param name="output">输出数组。</param>
+    /// <param name="count">元素个数。</param>
+    inline void SimdLiteAddF32Avx2(const Float32* a, const Float32* b, Float32* output, SizeType count) noexcept
+    {
+        SizeType i = 0;
+        for (; i + 8 <= count; i += 8)
+        {
+            _mm256_storeu_ps(output + i, _mm256_add_ps(_mm256_loadu_ps(a + i), _mm256_loadu_ps(b + i)));
+        }
+        for (; i < count; ++i) { output[i] = a[i] + b[i]; }
+    }
+
+    ASL_AVX2_TARGET
+    /// <summary>AVX2 逐元素 float32 乘法内核（8 路）。</summary>
+    /// <param name="a">左操作数数组。</param>
+    /// <param name="b">右操作数数组。</param>
+    /// <param name="output">输出数组。</param>
+    /// <param name="count">元素个数。</param>
+    inline void SimdLiteMulF32Avx2(const Float32* a, const Float32* b, Float32* output, SizeType count) noexcept
+    {
+        SizeType i = 0;
+        for (; i + 8 <= count; i += 8)
+        {
+            _mm256_storeu_ps(output + i, _mm256_mul_ps(_mm256_loadu_ps(a + i), _mm256_loadu_ps(b + i)));
+        }
+        for (; i < count; ++i) { output[i] = a[i] * b[i]; }
+    }
+
+    ASL_AVX2_TARGET
+    /// <summary>AVX2 float32 缩放内核（8 路）。</summary>
+    /// <param name="input">输入数组。</param>
+    /// <param name="factor">缩放系数。</param>
+    /// <param name="output">输出数组。</param>
+    /// <param name="count">元素个数。</param>
+    inline void SimdLiteScaleF32Avx2(const Float32* input, Float32 factor, Float32* output, SizeType count) noexcept
+    {
+        SizeType i = 0;
+        const __m256 scale = _mm256_set1_ps(factor);
+        for (; i + 8 <= count; i += 8)
+        {
+            _mm256_storeu_ps(output + i, _mm256_mul_ps(_mm256_loadu_ps(input + i), scale));
+        }
+        for (; i < count; ++i) { output[i] = input[i] * factor; }
+    }
+
+    ASL_AVX2_TARGET
+    /// <summary>AVX2 AXPY：y = y + alpha * x（8 路）。</summary>
+    /// <param name="x">输入数组。</param>
+    /// <param name="alpha">乘数。</param>
+    /// <param name="y">就地累加数组。</param>
+    /// <param name="count">元素个数。</param>
+    inline void SimdLiteAxpyF32Avx2(const Float32* x, Float32 alpha, Float32* y, SizeType count) noexcept
+    {
+        SizeType i = 0;
+        const __m256 scale = _mm256_set1_ps(alpha);
+        for (; i + 8 <= count; i += 8)
+        {
+            const __m256 product = _mm256_mul_ps(_mm256_loadu_ps(x + i), scale);
+            _mm256_storeu_ps(y + i, _mm256_add_ps(_mm256_loadu_ps(y + i), product));
+        }
+        for (; i < count; ++i) { y[i] += alpha * x[i]; }
+    }
+
+    ASL_AVX2_TARGET
+    /// <summary>AVX2 float32 点积内核（8 路）。</summary>
+    /// <param name="a">左操作数数组。</param>
+    /// <param name="b">右操作数数组。</param>
+    /// <param name="count">元素个数。</param>
+    /// <returns>点积结果。</returns>
+    inline Float32 SimdLiteDotF32Avx2(const Float32* a, const Float32* b, SizeType count) noexcept
+    {
+        SizeType i = 0;
+        __m256 accumulator = _mm256_setzero_ps();
+        for (; i + 8 <= count; i += 8)
+        {
+            accumulator = _mm256_add_ps(accumulator,
+                _mm256_mul_ps(_mm256_loadu_ps(a + i), _mm256_loadu_ps(b + i)));
+        }
+        Float32 lanes[8];
+        _mm256_storeu_ps(lanes, accumulator);
+        Float32 total = ((lanes[0] + lanes[1]) + (lanes[2] + lanes[3])) +
+                        ((lanes[4] + lanes[5]) + (lanes[6] + lanes[7]));
+        for (; i < count; ++i) { total += a[i] * b[i]; }
+        return total;
+    }
+
+    ASL_AVX2_TARGET
+    /// <summary>AVX2 float32 求和内核（8 路）。</summary>
+    /// <param name="values">输入数组。</param>
+    /// <param name="count">元素个数。</param>
+    /// <returns>元素总和。</returns>
+    inline Float32 SimdLiteSumF32Avx2(const Float32* values, SizeType count) noexcept
+    {
+        SizeType i = 0;
+        __m256 accumulator = _mm256_setzero_ps();
+        for (; i + 8 <= count; i += 8)
+        {
+            accumulator = _mm256_add_ps(accumulator, _mm256_loadu_ps(values + i));
+        }
+        Float32 lanes[8];
+        _mm256_storeu_ps(lanes, accumulator);
+        Float32 total = ((lanes[0] + lanes[1]) + (lanes[2] + lanes[3])) +
+                        ((lanes[4] + lanes[5]) + (lanes[6] + lanes[7]));
+        for (; i < count; ++i) { total += values[i]; }
+        return total;
+    }
+
+    ASL_AVX2_TARGET
+    /// <summary>AVX2 float32 最小值内核（8 路）。</summary>
+    /// <param name="values">输入数组。</param>
+    /// <param name="count">元素个数。</param>
+    /// <param name="fallback">空输入返回值。</param>
+    /// <returns>最小值。</returns>
+    inline Float32 SimdLiteMinF32Avx2(const Float32* values, SizeType count, Float32 fallback) noexcept
+    {
+        if (count < 8)
+        {
+            Float32 small = values[0];
+            for (SizeType k = 1; k < count; ++k) { if (values[k] < small) { small = values[k]; } }
+            return small;
+        }
+        __m256 accumulator = _mm256_loadu_ps(values);
+        SizeType i = 8;
+        for (; i + 8 <= count; i += 8)
+        {
+            accumulator = _mm256_min_ps(accumulator, _mm256_loadu_ps(values + i));
+        }
+        Float32 lanes[8];
+        _mm256_storeu_ps(lanes, accumulator);
+        Float32 result = lanes[0];
+        for (int lane = 1; lane < 8; ++lane)
+        {
+            if (lanes[lane] < result) { result = lanes[lane]; }
+        }
+        for (; i < count; ++i)
+        {
+            if (values[i] < result) { result = values[i]; }
+        }
+        return result;
+    }
+
+    ASL_AVX2_TARGET
+    /// <summary>AVX2 float32 最大值内核（8 路）。</summary>
+    /// <param name="values">输入数组。</param>
+    /// <param name="count">元素个数。</param>
+    /// <param name="fallback">空输入返回值。</param>
+    /// <returns>最大值。</returns>
+    inline Float32 SimdLiteMaxF32Avx2(const Float32* values, SizeType count, Float32 fallback) noexcept
+    {
+        if (count < 8)
+        {
+            Float32 small = values[0];
+            for (SizeType k = 1; k < count; ++k) { if (values[k] > small) { small = values[k]; } }
+            return small;
+        }
+        __m256 accumulator = _mm256_loadu_ps(values);
+        SizeType i = 8;
+        for (; i + 8 <= count; i += 8)
+        {
+            accumulator = _mm256_max_ps(accumulator, _mm256_loadu_ps(values + i));
+        }
+        Float32 lanes[8];
+        _mm256_storeu_ps(lanes, accumulator);
+        Float32 result = lanes[0];
+        for (int lane = 1; lane < 8; ++lane)
+        {
+            if (lanes[lane] > result) { result = lanes[lane]; }
+        }
+        for (; i < count; ++i)
+        {
+            if (values[i] > result) { result = values[i]; }
+        }
+        return result;
+    }
+
+    ASL_AVX2_TARGET
+    /// <summary>AVX2 float32 逐元素开方内核（8 路）。</summary>
+    /// <param name="input">输入数组。</param>
+    /// <param name="output">输出数组。</param>
+    /// <param name="count">元素个数。</param>
+    inline void SimdLiteSqrtF32Avx2(const Float32* input, Float32* output, SizeType count) noexcept
+    {
+        SizeType i = 0;
+        for (; i + 8 <= count; i += 8)
+        {
+            _mm256_storeu_ps(output + i, _mm256_sqrt_ps(_mm256_loadu_ps(input + i)));
+        }
+        for (; i < count; ++i)
+        {
+            output[i] = static_cast<Float32>(std::sqrt(static_cast<Float64>(input[i])));
+        }
+    }
+
+    ASL_AVX2_TARGET
+    /// <summary>AVX2 float64 逐元素加法内核（4 路）。</summary>
+    /// <param name="a">左操作数数组。</param>
+    /// <param name="b">右操作数数组。</param>
+    /// <param name="output">输出数组。</param>
+    /// <param name="count">元素个数。</param>
+    inline void SimdLiteAddF64Avx2(const Float64* a, const Float64* b, Float64* output, SizeType count) noexcept
+    {
+        SizeType i = 0;
+        for (; i + 4 <= count; i += 4)
+        {
+            _mm256_storeu_pd(output + i, _mm256_add_pd(_mm256_loadu_pd(a + i), _mm256_loadu_pd(b + i)));
+        }
+        for (; i < count; ++i) { output[i] = a[i] + b[i]; }
+    }
+
+    ASL_AVX2_TARGET
+    /// <summary>AVX2 float64 点积内核（4 路）。</summary>
+    /// <param name="a">左操作数数组。</param>
+    /// <param name="b">右操作数数组。</param>
+    /// <param name="count">元素个数。</param>
+    /// <returns>点积结果。</returns>
+    inline Float64 SimdLiteDotF64Avx2(const Float64* a, const Float64* b, SizeType count) noexcept
+    {
+        SizeType i = 0;
+        __m256d accumulator = _mm256_setzero_pd();
+        for (; i + 4 <= count; i += 4)
+        {
+            accumulator = _mm256_add_pd(accumulator,
+                _mm256_mul_pd(_mm256_loadu_pd(a + i), _mm256_loadu_pd(b + i)));
+        }
+        Float64 lanes[4];
+        _mm256_storeu_pd(lanes, accumulator);
+        Float64 total = (lanes[0] + lanes[1]) + (lanes[2] + lanes[3]);
+        for (; i < count; ++i) { total += a[i] * b[i]; }
+        return total;
+    }
+#endif
+
     /// <summary>轻量 SIMD 内核（SSE2 + 标量回退）。</summary>
     class SimdKernels final
     {
@@ -64,6 +302,16 @@ namespace ASL::Numerics
             {
                 return;
             }
+#if ASL_HAS_AVX2
+            SimdLiteAddF32Avx2(a, b, output, count);
+            return;
+#elif ASL_HAS_RUNTIME_AVX2
+            if (count >= 8 && ::ASL::Detail::RuntimeHasAvx2())
+            {
+                SimdLiteAddF32Avx2(a, b, output, count);
+                return;
+            }
+#endif
             SizeType i = 0;
 #ifdef ASL_SIMD_HAS_SSE2
             for (; i + 4 <= count; i += 4)
@@ -87,6 +335,16 @@ namespace ASL::Numerics
             {
                 return;
             }
+#if ASL_HAS_AVX2
+            SimdLiteMulF32Avx2(a, b, output, count);
+            return;
+#elif ASL_HAS_RUNTIME_AVX2
+            if (count >= 8 && ::ASL::Detail::RuntimeHasAvx2())
+            {
+                SimdLiteMulF32Avx2(a, b, output, count);
+                return;
+            }
+#endif
             SizeType i = 0;
 #ifdef ASL_SIMD_HAS_SSE2
             for (; i + 4 <= count; i += 4)
@@ -110,6 +368,16 @@ namespace ASL::Numerics
             {
                 return;
             }
+#if ASL_HAS_AVX2
+            SimdLiteScaleF32Avx2(input, factor, output, count);
+            return;
+#elif ASL_HAS_RUNTIME_AVX2
+            if (count >= 8 && ::ASL::Detail::RuntimeHasAvx2())
+            {
+                SimdLiteScaleF32Avx2(input, factor, output, count);
+                return;
+            }
+#endif
             SizeType i = 0;
 #ifdef ASL_SIMD_HAS_SSE2
             const __m128 vf = _mm_set1_ps(factor);
@@ -132,6 +400,16 @@ namespace ASL::Numerics
             {
                 return;
             }
+#if ASL_HAS_AVX2
+            SimdLiteAxpyF32Avx2(x, alpha, y, count);
+            return;
+#elif ASL_HAS_RUNTIME_AVX2
+            if (count >= 8 && ::ASL::Detail::RuntimeHasAvx2())
+            {
+                SimdLiteAxpyF32Avx2(x, alpha, y, count);
+                return;
+            }
+#endif
             SizeType i = 0;
 #ifdef ASL_SIMD_HAS_SSE2
             const __m128 va = _mm_set1_ps(alpha);
@@ -157,6 +435,14 @@ namespace ASL::Numerics
             }
             SizeType i = 0;
             Float32 total = 0.0f;
+#if ASL_HAS_AVX2
+            return SimdLiteDotF32Avx2(a, b, count);
+#elif ASL_HAS_RUNTIME_AVX2
+            if (count >= 8 && ::ASL::Detail::RuntimeHasAvx2())
+            {
+                return SimdLiteDotF32Avx2(a, b, count);
+            }
+#endif
 #ifdef ASL_SIMD_HAS_SSE2
             __m128 accumulator = _mm_setzero_ps();
             for (; i + 4 <= count; i += 4)
@@ -184,6 +470,14 @@ namespace ASL::Numerics
             }
             SizeType i = 0;
             Float32 total = 0.0f;
+#if ASL_HAS_AVX2
+            return SimdLiteSumF32Avx2(values, count);
+#elif ASL_HAS_RUNTIME_AVX2
+            if (count >= 8 && ::ASL::Detail::RuntimeHasAvx2())
+            {
+                return SimdLiteSumF32Avx2(values, count);
+            }
+#endif
 #ifdef ASL_SIMD_HAS_SSE2
             __m128 accumulator = _mm_setzero_ps();
             for (; i + 4 <= count; i += 4)
@@ -211,6 +505,14 @@ namespace ASL::Numerics
             }
             SizeType i = 0;
             Float32 result = values[0];
+#if ASL_HAS_AVX2
+            return SimdLiteMinF32Avx2(values, count, fallback);
+#elif ASL_HAS_RUNTIME_AVX2
+            if (count >= 8 && ::ASL::Detail::RuntimeHasAvx2())
+            {
+                return SimdLiteMinF32Avx2(values, count, fallback);
+            }
+#endif
 #ifdef ASL_SIMD_HAS_SSE2
             if (count >= 4)
             {
@@ -246,6 +548,14 @@ namespace ASL::Numerics
             }
             SizeType i = 0;
             Float32 result = values[0];
+#if ASL_HAS_AVX2
+            return SimdLiteMaxF32Avx2(values, count, fallback);
+#elif ASL_HAS_RUNTIME_AVX2
+            if (count >= 8 && ::ASL::Detail::RuntimeHasAvx2())
+            {
+                return SimdLiteMaxF32Avx2(values, count, fallback);
+            }
+#endif
 #ifdef ASL_SIMD_HAS_SSE2
             if (count >= 4)
             {
@@ -278,6 +588,16 @@ namespace ASL::Numerics
             {
                 return;
             }
+#if ASL_HAS_AVX2
+            SimdLiteSqrtF32Avx2(input, output, count);
+            return;
+#elif ASL_HAS_RUNTIME_AVX2
+            if (count >= 8 && ::ASL::Detail::RuntimeHasAvx2())
+            {
+                SimdLiteSqrtF32Avx2(input, output, count);
+                return;
+            }
+#endif
             SizeType i = 0;
 #ifdef ASL_SIMD_HAS_SSE2
             for (; i + 4 <= count; i += 4)
@@ -299,6 +619,16 @@ namespace ASL::Numerics
             {
                 return;
             }
+#if ASL_HAS_AVX2
+            SimdLiteAddF64Avx2(a, b, output, count);
+            return;
+#elif ASL_HAS_RUNTIME_AVX2
+            if (count >= 4 && ::ASL::Detail::RuntimeHasAvx2())
+            {
+                SimdLiteAddF64Avx2(a, b, output, count);
+                return;
+            }
+#endif
             SizeType i = 0;
 #ifdef ASL_SIMD_HAS_SSE2
             for (; i + 2 <= count; i += 2)
@@ -324,6 +654,14 @@ namespace ASL::Numerics
             }
             SizeType i = 0;
             Float64 total = 0.0;
+#if ASL_HAS_AVX2
+            return SimdLiteDotF64Avx2(a, b, count);
+#elif ASL_HAS_RUNTIME_AVX2
+            if (count >= 4 && ::ASL::Detail::RuntimeHasAvx2())
+            {
+                return SimdLiteDotF64Avx2(a, b, count);
+            }
+#endif
 #ifdef ASL_SIMD_HAS_SSE2
             __m128d accumulator = _mm_setzero_pd();
             for (; i + 2 <= count; i += 2)

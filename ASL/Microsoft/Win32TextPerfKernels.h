@@ -7,7 +7,6 @@
 // ============================================================================
 
 #include "../Core/Types.h"
-#include "../String.h"
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -44,7 +43,7 @@ namespace ASL::Microsoft
             return true;
         }
 
-        /// <summary>单遍统计 ASCII 数字/大写/小写/空白数量（256 位分类表，对比多趟分支遍历）。</summary>
+        /// <summary>单遍统计 ASCII 数字/大写/小写/空白数量（AVX2 32 字节比较，对比多趟分支遍历）。</summary>
         /// <param name="data">输入字节缓冲区。</param>
         /// <param name="length">缓冲区长度。</param>
         /// <param name="classes">4 项输出计数。</param>
@@ -52,6 +51,59 @@ namespace ASL::Microsoft
         static void Win32TextPerfKernelsCountAsciiClasses(const UInt8* data, SizeType length, SizeType* classes) noexcept
         {
             if (classes == nullptr) { return; }
+            #if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+            if (data != nullptr && length >= 32)
+            {
+                auto avx2Impl = [&]() ASL_AVX2_TARGET
+                {
+                    SizeType digits = 0, upper = 0, lower = 0, spaces = 0;
+                    const __m256i dLo = _mm256_set1_epi8(static_cast<char>('0' - 1));
+                    const __m256i dHi = _mm256_set1_epi8(static_cast<char>('9' + 1));
+                    const __m256i uLo = _mm256_set1_epi8(static_cast<char>('A' - 1));
+                    const __m256i uHi = _mm256_set1_epi8(static_cast<char>('Z' + 1));
+                    const __m256i lLo = _mm256_set1_epi8(static_cast<char>('a' - 1));
+                    const __m256i lHi = _mm256_set1_epi8(static_cast<char>('z' + 1));
+                    const __m256i sp = _mm256_set1_epi8(32);
+                    const __m256i tab = _mm256_set1_epi8(9);
+                    const __m256i lf = _mm256_set1_epi8(10);
+                    const __m256i cr = _mm256_set1_epi8(13);
+                    SizeType i = 0;
+                    for (; i + 32 <= length; i += 32)
+                    {
+                        const __m256i b = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(data + i));
+                        const __m256i dm = _mm256_and_si256(_mm256_cmpgt_epi8(b, dLo), _mm256_cmpgt_epi8(dHi, b));
+                        const __m256i um = _mm256_and_si256(_mm256_cmpgt_epi8(b, uLo), _mm256_cmpgt_epi8(uHi, b));
+                        const __m256i lm = _mm256_and_si256(_mm256_cmpgt_epi8(b, lLo), _mm256_cmpgt_epi8(lHi, b));
+                        const __m256i sm = _mm256_or_si256(
+                            _mm256_or_si256(_mm256_cmpeq_epi8(b, sp), _mm256_cmpeq_epi8(b, tab)),
+                            _mm256_or_si256(_mm256_cmpeq_epi8(b, lf), _mm256_cmpeq_epi8(b, cr)));
+                        digits += static_cast<SizeType>(BitOperations::PopCount(
+                            static_cast<UInt32>(_mm256_movemask_epi8(dm))));
+                        upper += static_cast<SizeType>(BitOperations::PopCount(
+                            static_cast<UInt32>(_mm256_movemask_epi8(um))));
+                        lower += static_cast<SizeType>(BitOperations::PopCount(
+                            static_cast<UInt32>(_mm256_movemask_epi8(lm))));
+                        spaces += static_cast<SizeType>(BitOperations::PopCount(
+                            static_cast<UInt32>(_mm256_movemask_epi8(sm))));
+                    }
+                    for (; i < length; ++i)
+                    {
+                        const UInt8 c = data[i];
+                        digits += (c >= '0' && c <= '9') ? 1u : 0u;
+                        upper += (c >= 'A' && c <= 'Z') ? 1u : 0u;
+                        lower += (c >= 'a' && c <= 'z') ? 1u : 0u;
+                        spaces += (c == 32 || c == 9 || c == 10 || c == 13) ? 1u : 0u;
+                    }
+                    classes[0] = digits; classes[1] = upper; classes[2] = lower; classes[3] = spaces;
+                };
+            #if ASL_HAS_AVX2
+                avx2Impl();
+                return;
+            #else
+                if (::ASL::Detail::RuntimeHasAvx2()) { avx2Impl(); return; }
+            #endif
+            }
+            #endif
             SizeType digits = 0, upper = 0, lower = 0, spaces = 0;
             if (data != nullptr)
             {
@@ -67,30 +119,6 @@ namespace ASL::Microsoft
                 const __m128i tab = _mm_set1_epi8(9);
                 const __m128i lf = _mm_set1_epi8(10);
                 const __m128i cr = _mm_set1_epi8(13);
-                for (; i + 64 <= length; i += 64)
-                {
-                    UInt64 dm64 = 0, um64 = 0, lm64 = 0, sm64 = 0;
-                    for (int blk = 0; blk < 4; ++blk)
-                    {
-                        const __m128i b = _mm_loadu_si128(
-                            reinterpret_cast<const __m128i*>(data + i + blk * 16));
-                        const __m128i dm = _mm_and_si128(_mm_cmpgt_epi8(b, dLo), _mm_cmpgt_epi8(dHi, b));
-                        const __m128i um = _mm_and_si128(_mm_cmpgt_epi8(b, uLo), _mm_cmpgt_epi8(uHi, b));
-                        const __m128i lm = _mm_and_si128(_mm_cmpgt_epi8(b, lLo), _mm_cmpgt_epi8(lHi, b));
-                        const __m128i sm = _mm_or_si128(
-                            _mm_or_si128(_mm_cmpeq_epi8(b, sp), _mm_cmpeq_epi8(b, tab)),
-                            _mm_or_si128(_mm_cmpeq_epi8(b, lf), _mm_cmpeq_epi8(b, cr)));
-                        const int shift = blk * 16;
-                        dm64 |= static_cast<UInt64>(static_cast<UInt32>(_mm_movemask_epi8(dm))) << shift;
-                        um64 |= static_cast<UInt64>(static_cast<UInt32>(_mm_movemask_epi8(um))) << shift;
-                        lm64 |= static_cast<UInt64>(static_cast<UInt32>(_mm_movemask_epi8(lm))) << shift;
-                        sm64 |= static_cast<UInt64>(static_cast<UInt32>(_mm_movemask_epi8(sm))) << shift;
-                    }
-                    digits += static_cast<SizeType>(BitOperations::PopCount(dm64));
-                    upper += static_cast<SizeType>(BitOperations::PopCount(um64));
-                    lower += static_cast<SizeType>(BitOperations::PopCount(lm64));
-                    spaces += static_cast<SizeType>(BitOperations::PopCount(sm64));
-                }
                 for (; i + 16 <= length; i += 16)
                 {
                     const __m128i b = _mm_loadu_si128(reinterpret_cast<const __m128i*>(data + i));
@@ -122,7 +150,7 @@ namespace ASL::Microsoft
             classes[0] = digits; classes[1] = upper; classes[2] = lower; classes[3] = spaces;
         }
 
-        /// <summary>在字节流中定位首个属于候选集合的位置（4 字位图，无内循环）。</summary>
+        /// <summary>在字节流中定位首个属于候选集合的位置（AVX2 双半字节查表 / SSE2 多候选 / 位图兜底）。</summary>
         /// <param name="data">输入字节缓冲区。</param>
         /// <param name="length">缓冲区长度。</param>
         /// <param name="candidates">候选字节集合。</param>
@@ -131,6 +159,57 @@ namespace ASL::Microsoft
         [[nodiscard]] static SizeType Win32TextPerfKernelsFindFirstInSet(const UInt8* data, SizeType length, const UInt8* candidates, SizeType count) noexcept
         {
             if (data == nullptr || length == 0 || candidates == nullptr || count == 0) { return length; }
+            #if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+            if (count <= 8 && length >= 128)
+            {
+                auto avx2Impl = [&]() ASL_AVX2_TARGET -> SizeType
+                {
+                    alignas(16) UInt8 lowTable[16] = {};
+                    alignas(16) UInt8 highTable[16] = {};
+                    for (SizeType k = 0; k < count; ++k)
+                    {
+                        const UInt8 c = candidates[k];
+                        const UInt8 bit = static_cast<UInt8>(1u << k);
+                        lowTable[c & 15] |= bit;
+                        highTable[c >> 4] |= bit;
+                    }
+                    const __m256i lowLut = _mm256_broadcastsi128_si256(
+                        _mm_load_si128(reinterpret_cast<const __m128i*>(lowTable)));
+                    const __m256i highLut = _mm256_broadcastsi128_si256(
+                        _mm_load_si128(reinterpret_cast<const __m128i*>(highTable)));
+                    const __m256i lowMask = _mm256_set1_epi8(0x0F);
+                    const __m256i zero = _mm256_setzero_si256();
+                    SizeType i = 0;
+                    for (; i + 32 <= length; i += 32)
+                    {
+                        const __m256i block = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(data + i));
+                        const __m256i low = _mm256_and_si256(block, lowMask);
+                        const __m256i high = _mm256_and_si256(_mm256_srli_epi16(block, 4), lowMask);
+                        const __m256i matched = _mm256_and_si256(
+                            _mm256_shuffle_epi8(lowLut, low), _mm256_shuffle_epi8(highLut, high));
+                        const UInt32 mask = ~static_cast<UInt32>(
+                            _mm256_movemask_epi8(_mm256_cmpeq_epi8(matched, zero)));
+                        if (mask != 0)
+                        {
+                            return i + static_cast<SizeType>(BitOperations::CountTrailingZeros(mask));
+                        }
+                    }
+                    for (; i < length; ++i)
+                    {
+                        for (SizeType k = 0; k < count; ++k)
+                        {
+                            if (data[i] == candidates[k]) { return i; }
+                        }
+                    }
+                    return length;
+                };
+            #if ASL_HAS_AVX2
+                return avx2Impl();
+            #else
+                if (::ASL::Detail::RuntimeHasAvx2()) { return avx2Impl(); }
+            #endif
+            }
+            #endif
             #if defined(__SSE2__) || defined(_M_X64)
             if (count <= 8)
             {

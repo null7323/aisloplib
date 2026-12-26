@@ -7,7 +7,6 @@
 // ============================================================================
 
 #include "../Core/Types.h"
-#include "../String.h"
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -44,7 +43,7 @@ namespace ASL::ComponentModel
             return true;
         }
 
-        /// <summary>64 位块哈希（8 字节块读取 + 黄金比例混合，对比逐字节 FNV-1a）。</summary>
+        /// <summary>64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。</summary>
         /// <param name="data">输入字节序列。</param>
         /// <param name="length">字节个数。</param>
         /// <param name="seed">初始种子。</param>
@@ -52,9 +51,70 @@ namespace ASL::ComponentModel
         [[nodiscard]] static UInt64 PropertyPerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
         {
             UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
-            SizeType i = 0;
             if (data != nullptr)
             {
+                SizeType i = 0;
+            #if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+                if (length >= 32)
+                {
+                    auto avx2Impl = [&]() ASL_AVX2_TARGET -> UInt64
+                    {
+                        __m256i lanes = _mm256_setzero_si256();
+                        const __m256i cLow = _mm256_set1_epi64x(0xBF58476D1CE4E5B9ull & 0xFFFFFFFFull);
+                        const __m256i cHigh = _mm256_set1_epi64x(0xBF58476D1CE4E5B9ull >> 32);
+                        SizeType k = 0;
+                        for (; k + 32 <= length; k += 32)
+                        {
+                            const __m256i block = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(data + k));
+                            lanes = _mm256_xor_si256(lanes, block);
+                            const __m256i p00 = _mm256_mul_epu32(lanes, cLow);
+                            const __m256i p01 = _mm256_mul_epu32(lanes, cHigh);
+                            const __m256i p10 = _mm256_mul_epu32(_mm256_srli_epi64(lanes, 32), cLow);
+                            lanes = _mm256_add_epi64(p00, _mm256_slli_epi64(_mm256_add_epi64(p01, p10), 32));
+                            lanes = _mm256_xor_si256(lanes, _mm256_srli_epi64(lanes, 31));
+                        }
+                        UInt64 laneValues[4];
+                        _mm256_storeu_si256(reinterpret_cast<__m256i*>(laneValues), lanes);
+                        UInt64 hh = h ^ laneValues[0] ^ laneValues[1] ^ laneValues[2] ^ laneValues[3];
+                        for (; k + 8 <= length; k += 8)
+                        {
+                            UInt64 word;
+                            std::memcpy(&word, data + k, 8);
+                            hh ^= word;
+                            hh *= 0xBF58476D1CE4E5B9ull;
+                            hh ^= hh >> 31;
+                        }
+                        for (; k < length; ++k)
+                        {
+                            hh ^= static_cast<UInt64>(data[k]);
+                            hh *= 0x94D049BB133111EBull;
+                        }
+                        hh ^= hh >> 33;
+                        hh *= 0xFF51AFD7ED558CCDull;
+                        hh ^= hh >> 33;
+                        return hh;
+                    };
+            #if ASL_HAS_AVX2
+                    return avx2Impl();
+            #else
+                    if (::ASL::Detail::RuntimeHasAvx2()) { return avx2Impl(); }
+            #endif
+                }
+            #endif
+                UInt64 lanes[4] = {0, 0, 0, 0};
+                for (; i + 32 <= length; i += 32)
+                {
+                    for (int lane = 0; lane < 4; ++lane)
+                    {
+                        UInt64 word;
+                        std::memcpy(&word, data + i + lane * 8, 8);
+                        UInt64 value = lanes[lane] ^ word;
+                        value *= 0xBF58476D1CE4E5B9ull;
+                        value ^= value >> 31;
+                        lanes[lane] = value;
+                    }
+                }
+                h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
                 for (; i + 8 <= length; i += 8)
                 {
                     UInt64 word;

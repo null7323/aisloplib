@@ -33,6 +33,8 @@
 // ============================================================================
 
 #include "../Core/Types.h"
+#include "../String.h"
+#include "Deflate.h"
 
 #include <cstring>
 #include <vector>

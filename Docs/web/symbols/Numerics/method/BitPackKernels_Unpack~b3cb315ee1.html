@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BitPackKernels::Unpack（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Numerics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Numerics.html">Numerics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>BitPackKernels::Unpack</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Numerics/LinearAlgebraKernels.h</code> · 第 1156 行 · 命名空间 <code>ASL::Numerics</code></p>
+<h2>签名</h2>
+<pre><code>static void Unpack(const unsigned char* data, SizeType count, UInt32 bits, UInt32* output) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>解包：按 LSB-first 还原 count 项。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Unpack(...)</code> 直接调用，无需实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>data</code></td><td><code>const unsigned char*</code></td><td>参数 data 的含义与约束见语义说明。</td></tr><tr><td><code>count</code></td><td><code>SizeType</code></td><td>参数 count 的含义与约束见语义说明。</td></tr><tr><td><code>bits</code></td><td><code>UInt32</code></td><td>参数 bits 的含义与约束见语义说明。</td></tr><tr><td><code>output</code></td><td><code>UInt32*</code></td><td>参数 output 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Numerics/LinearAlgebraKernels.h&quot;
+
+ASL::Numerics::BitPackKernels::Unpack(&quot;value&quot;, 1, 1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Numerics/method/BitPackKernels_BitPackKernels~1ad49c77e7.html">BitPackKernels::BitPackKernels</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/BitPackKernels_PackedBytes~c51ee0aec5.html">BitPackKernels::PackedBytes</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/BitPackKernels_Pack~0f309e539a.html">BitPackKernels::Pack</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/BitPackKernels_Unpack~b3cb315ee1.html">BitPackKernels::Unpack</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/BitPackKernels_PopCount~778c84fbcd.html">BitPackKernels::PopCount</a> <span class="badge">方法</span></li><li><a href="../../Numerics/method/BitPackKernels_Rank~e26e395c64.html">BitPackKernels::Rank</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

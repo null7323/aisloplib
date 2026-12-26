@@ -25,6 +25,351 @@
 
 namespace ASL
 {
+
+    namespace Detail
+    {
+#if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+        template <typename T>
+        ASL_AVX2_TARGET
+        /// <summary>AVX2 统计元素值出现次数（1/2/4 字节整数，32 字节块）。</summary>
+        /// <param name="data">输入数组首地址。</param>
+        /// <param name="count">元素个数。</param>
+        /// <param name="value">目标值。</param>
+        /// <returns>相等元素个数。</returns>
+        inline SizeType CountValueAvx2(const T* data, SizeType count, T value) noexcept
+        {
+            SizeType total = 0;
+            SizeType index = 0;
+            if constexpr (sizeof(T) == 1)
+            {
+                const __m256i needle = _mm256_set1_epi8(static_cast<char>(value));
+                while (index + 32 <= count)
+                {
+                    const __m256i block = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(data + index));
+                    total += static_cast<SizeType>(BitOperations::PopCount(
+                        static_cast<UInt32>(_mm256_movemask_epi8(_mm256_cmpeq_epi8(block, needle)))));
+                    index += 32;
+                }
+            }
+            else if constexpr (sizeof(T) == 2)
+            {
+                const __m256i needle = _mm256_set1_epi16(static_cast<short>(static_cast<UInt16>(value)));
+                while (index + 16 <= count)
+                {
+                    const __m256i block = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(data + index));
+                    total += static_cast<SizeType>(BitOperations::PopCount(
+                        static_cast<UInt32>(_mm256_movemask_epi8(_mm256_cmpeq_epi16(block, needle)))) / 2);
+                    index += 16;
+                }
+            }
+            else if constexpr (sizeof(T) == 4)
+            {
+                const __m256i needle = _mm256_set1_epi32(static_cast<int>(static_cast<UInt32>(value)));
+                while (index + 8 <= count)
+                {
+                    const __m256i block = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(data + index));
+                    total += static_cast<SizeType>(BitOperations::PopCount(
+                        static_cast<UInt32>(_mm256_movemask_ps(
+                            _mm256_castsi256_ps(_mm256_cmpeq_epi32(block, needle))))));
+                    index += 8;
+                }
+            }
+            for (; index < count; ++index)
+            {
+                if (data[index] == value) { ++total; }
+            }
+            return total;
+        }
+
+        template <typename T>
+        ASL_AVX2_TARGET
+        /// <summary>AVX2 查找首个不等于给定值的元素下标。</summary>
+        /// <param name="data">输入数组首地址。</param>
+        /// <param name="count">元素个数。</param>
+        /// <param name="value">被排除的值。</param>
+        /// <returns>首个不同元素下标；全部相等返回 InvalidIndex。</returns>
+        inline SizeType FirstNotEqualAvx2(const T* data, SizeType count, T value) noexcept
+        {
+            SizeType index = 0;
+            if constexpr (sizeof(T) == 1)
+            {
+                const __m256i needle = _mm256_set1_epi8(static_cast<char>(value));
+                while (index + 32 <= count)
+                {
+                    const __m256i block = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(data + index));
+                    const UInt32 mask = static_cast<UInt32>(
+                        _mm256_movemask_epi8(_mm256_cmpeq_epi8(block, needle)));
+                    if (mask != 0xFFFFFFFFu)
+                    {
+                        return index + static_cast<SizeType>(
+                            BitOperations::CountTrailingZeros(~mask));
+                    }
+                    index += 32;
+                }
+            }
+            else if constexpr (sizeof(T) == 2)
+            {
+                const __m256i needle = _mm256_set1_epi16(static_cast<short>(static_cast<UInt16>(value)));
+                while (index + 16 <= count)
+                {
+                    const __m256i block = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(data + index));
+                    const UInt32 mask = static_cast<UInt32>(
+                        _mm256_movemask_epi8(_mm256_cmpeq_epi16(block, needle)));
+                    if (mask != 0xFFFFFFFFu)
+                    {
+                        return index + static_cast<SizeType>(
+                            BitOperations::CountTrailingZeros(~mask) / 2);
+                    }
+                    index += 16;
+                }
+            }
+            else if constexpr (sizeof(T) == 4)
+            {
+                const __m256i needle = _mm256_set1_epi32(static_cast<int>(static_cast<UInt32>(value)));
+                while (index + 8 <= count)
+                {
+                    const __m256i block = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(data + index));
+                    const UInt32 mask = static_cast<UInt32>(_mm256_movemask_ps(
+                        _mm256_castsi256_ps(_mm256_cmpeq_epi32(block, needle))));
+                    if (mask != 0xFFu)
+                    {
+                        return index + static_cast<SizeType>(
+                            BitOperations::CountTrailingZeros(~mask & 0xFFu));
+                    }
+                    index += 8;
+                }
+            }
+            for (; index < count; ++index)
+            {
+                if (!(data[index] == value))
+                {
+                    return index;
+                }
+            }
+            return InvalidIndex;
+        }
+
+        template <typename T>
+        ASL_AVX2_TARGET
+        /// <summary>AVX2 查找两段序列首个不同元素的下标（1/2/4 字节整数）。</summary>
+        /// <param name="left">左侧数组首地址。</param>
+        /// <param name="right">右侧数组首地址。</param>
+        /// <param name="count">比较的元素个数。</param>
+        /// <returns>首个不同下标；全部相等返回 count。</returns>
+        inline SizeType FirstDifferenceAvx2(const T* left, const T* right, SizeType count) noexcept
+        {
+            SizeType index = 0;
+            if constexpr (sizeof(T) == 1)
+            {
+                while (index + 32 <= count)
+                {
+                    const __m256i a = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(left + index));
+                    const __m256i b = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(right + index));
+                    const UInt32 mask = static_cast<UInt32>(
+                        _mm256_movemask_epi8(_mm256_cmpeq_epi8(a, b)));
+                    if (mask != 0xFFFFFFFFu)
+                    {
+                        return index + static_cast<SizeType>(
+                            BitOperations::CountTrailingZeros(~mask));
+                    }
+                    index += 32;
+                }
+            }
+            else if constexpr (sizeof(T) == 2)
+            {
+                while (index + 16 <= count)
+                {
+                    const __m256i a = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(left + index));
+                    const __m256i b = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(right + index));
+                    const UInt32 mask = static_cast<UInt32>(
+                        _mm256_movemask_epi8(_mm256_cmpeq_epi16(a, b)));
+                    if (mask != 0xFFFFFFFFu)
+                    {
+                        return index + static_cast<SizeType>(
+                            BitOperations::CountTrailingZeros(~mask) / 2);
+                    }
+                    index += 16;
+                }
+            }
+            else if constexpr (sizeof(T) == 4)
+            {
+                while (index + 8 <= count)
+                {
+                    const __m256i a = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(left + index));
+                    const __m256i b = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(right + index));
+                    const UInt32 mask = static_cast<UInt32>(_mm256_movemask_ps(
+                        _mm256_castsi256_ps(_mm256_cmpeq_epi32(a, b))));
+                    if (mask != 0xFFu)
+                    {
+                        return index + static_cast<SizeType>(
+                            BitOperations::CountTrailingZeros(~mask & 0xFFu));
+                    }
+                    index += 8;
+                }
+            }
+            for (; index < count; ++index)
+            {
+                if (!(left[index] == right[index]))
+                {
+                    return index;
+                }
+            }
+            return count;
+        }
+
+        template <typename T>
+        ASL_AVX2_TARGET
+        /// <summary>AVX2 统计两个序列从尾端对齐的相同元素个数（1/2/4 字节整数）。</summary>
+        /// <param name="left">左侧数组首地址。</param>
+        /// <param name="right">右侧数组首地址。</param>
+        /// <param name="count">比较的元素个数。</param>
+        /// <returns>尾部相同元素个数。</returns>
+        inline SizeType CommonSuffixAvx2(const T* left, const T* right, SizeType count) noexcept
+        {
+            SizeType matched = 0;
+            if constexpr (sizeof(T) == 1)
+            {
+                while (count - matched >= 32)
+                {
+                    const SizeType offset = count - matched - 32;
+                    const __m256i a = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(left + offset));
+                    const __m256i b = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(right + offset));
+                    const UInt32 mask = static_cast<UInt32>(
+                        _mm256_movemask_epi8(_mm256_cmpeq_epi8(a, b)));
+                    if (mask != 0xFFFFFFFFu)
+                    {
+                        return matched + static_cast<SizeType>(
+                            BitOperations::CountLeadingZeros(~mask));
+                    }
+                    matched += 32;
+                }
+            }
+            else if constexpr (sizeof(T) == 2)
+            {
+                while (count - matched >= 16)
+                {
+                    const SizeType offset = count - matched - 16;
+                    const __m256i a = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(left + offset));
+                    const __m256i b = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(right + offset));
+                    const UInt32 mask = static_cast<UInt32>(
+                        _mm256_movemask_epi8(_mm256_cmpeq_epi16(a, b)));
+                    if (mask != 0xFFFFFFFFu)
+                    {
+                        const int leading = BitOperations::CountLeadingZeros(~mask);
+                        return matched + static_cast<SizeType>(15 - (31 - leading) / 2);
+                    }
+                    matched += 16;
+                }
+            }
+            else if constexpr (sizeof(T) == 4)
+            {
+                while (count - matched >= 8)
+                {
+                    const SizeType offset = count - matched - 8;
+                    const __m256i a = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(left + offset));
+                    const __m256i b = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(right + offset));
+                    const UInt32 mask = static_cast<UInt32>(_mm256_movemask_ps(
+                        _mm256_castsi256_ps(_mm256_cmpeq_epi32(a, b))));
+                    if (mask != 0xFFu)
+                    {
+                        return matched + static_cast<SizeType>(
+                            BitOperations::CountLeadingZeros(~mask & 0xFFu) - 24);
+                    }
+                    matched += 8;
+                }
+            }
+            while (matched < count &&
+                   left[count - 1 - matched] == right[count - 1 - matched])
+            {
+                ++matched;
+            }
+            return matched;
+        }
+
+        template <typename T>
+        ASL_AVX2_TARGET
+        /// <summary>AVX2 原地把等于旧值的元素替换为新值（1/2/4 字节整数）。</summary>
+        /// <param name="data">可写数组首地址。</param>
+        /// <param name="count">元素个数。</param>
+        /// <param name="oldValue">被替换的值。</param>
+        /// <param name="newValue">替换后的值。</param>
+        inline void ReplaceValueAvx2(T* data, SizeType count, T oldValue, T newValue) noexcept
+        {
+            SizeType index = 0;
+            if constexpr (sizeof(T) == 1)
+            {
+                const __m256i oldVec = _mm256_set1_epi8(static_cast<char>(oldValue));
+                const __m256i newVec = _mm256_set1_epi8(static_cast<char>(newValue));
+                while (index + 32 <= count)
+                {
+                    const __m256i block = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(data + index));
+                    const __m256i equal = _mm256_cmpeq_epi8(block, oldVec);
+                    _mm256_storeu_si256(
+                        reinterpret_cast<__m256i*>(data + index),
+                        _mm256_blendv_epi8(block, newVec, equal));
+                    index += 32;
+                }
+            }
+            else if constexpr (sizeof(T) == 2)
+            {
+                const __m256i oldVec = _mm256_set1_epi16(static_cast<short>(static_cast<UInt16>(oldValue)));
+                const __m256i newVec = _mm256_set1_epi16(static_cast<short>(static_cast<UInt16>(newValue)));
+                while (index + 16 <= count)
+                {
+                    const __m256i block = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(data + index));
+                    const __m256i equal = _mm256_cmpeq_epi16(block, oldVec);
+                    _mm256_storeu_si256(
+                        reinterpret_cast<__m256i*>(data + index),
+                        _mm256_blendv_epi8(block, newVec, equal));
+                    index += 16;
+                }
+            }
+            else if constexpr (sizeof(T) == 4)
+            {
+                const __m256i oldVec = _mm256_set1_epi32(static_cast<int>(static_cast<UInt32>(oldValue)));
+                const __m256i newVec = _mm256_set1_epi32(static_cast<int>(static_cast<UInt32>(newValue)));
+                while (index + 8 <= count)
+                {
+                    const __m256i block = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(data + index));
+                    const __m256i equal = _mm256_cmpeq_epi32(block, oldVec);
+                    _mm256_storeu_si256(
+                        reinterpret_cast<__m256i*>(data + index),
+                        _mm256_blendv_epi8(block, newVec, equal));
+                    index += 8;
+                }
+            }
+            for (; index < count; ++index)
+            {
+                if (data[index] == oldValue)
+                {
+                    data[index] = newValue;
+                }
+            }
+        }
+#endif
+    }  // namespace Detail
+
     /// <summary>类型 <c>MemoryExtensions</c>：职责与用法见下列公开成员。</summary>
     class MemoryExtensions
     {
@@ -80,20 +425,18 @@ namespace ASL
         /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
         [[nodiscard]] static SizeType IndexOf(Collections::Span<T> span, RemoveCv<T> value) noexcept
         {
-            if constexpr (sizeof(T) == 1 && std::is_integral<RemoveCv<T>>::value)
+            if constexpr ((sizeof(T) == 1 || sizeof(T) == 2 || sizeof(T) == 4) &&
+                          std::is_integral<RemoveCv<T>>::value)
             {
                 if (span.IsEmpty())
                 {
                     return InvalidIndex;
                 }
-                const void* found = std::memchr(span.Data(),
-                                                static_cast<int>(static_cast<unsigned char>(value)),
-                                                span.Count());
-                if (found == nullptr)
-                {
-                    return InvalidIndex;
-                }
-                return static_cast<SizeType>(static_cast<const T*>(found) - span.Data());
+                const RemoveCv<T>* found = Detail::FindCharacter<RemoveCv<T>>(
+                    span.Data(), span.Count(), value);
+                return (found == nullptr)
+                    ? InvalidIndex
+                    : static_cast<SizeType>(found - span.Data());
             }
             else
             {
@@ -115,9 +458,11 @@ namespace ASL
         /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
         [[nodiscard]] static SizeType LastIndexOf(Collections::Span<T> span, RemoveCv<T> value) noexcept
         {
-            if constexpr (sizeof(T) == 1 && std::is_integral<RemoveCv<T>>::value)
+            if constexpr ((sizeof(T) == 1 || sizeof(T) == 2 || sizeof(T) == 4) &&
+                          std::is_integral<RemoveCv<T>>::value)
             {
-                const T* found = ASL::Detail::FindLastCharacter(span.Data(), span.Count(), value);
+                const RemoveCv<T>* found = ASL::Detail::FindLastCharacter<RemoveCv<T>>(
+                    span.Data(), span.Count(), value);
                 return (found == nullptr)
                     ? InvalidIndex
                     : static_cast<SizeType>(found - span.Data());
@@ -159,10 +504,11 @@ namespace ASL
             {
                 return IndexOf(span, values[0]);
             }
-            if constexpr (sizeof(T) == 1 && std::is_integral<RemoveCv<T>>::value)
+            if constexpr ((sizeof(T) == 1 || sizeof(T) == 2 || sizeof(T) == 4) &&
+                          std::is_integral<RemoveCv<T>>::value)
             {
-                const T* found = ASL::Detail::FindAnyCharacter(span.Data(), span.Count(),
-                                                               values.Data(), values.Count());
+                const RemoveCv<T>* found = ASL::Detail::FindAnyCharacter<RemoveCv<T>>(
+                    span.Data(), span.Count(), values.Data(), values.Count());
                 return (found == nullptr)
                     ? InvalidIndex
                     : static_cast<SizeType>(found - span.Data());
@@ -200,6 +546,20 @@ namespace ASL
         /// <returns>返回计数、长度或容量；空对象返回 0。</returns>
         [[nodiscard]] static SizeType Count(Collections::Span<T> span, RemoveCv<T> value) noexcept
         {
+#if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+            if constexpr ((sizeof(T) == 1 || sizeof(T) == 2 || sizeof(T) == 4) &&
+                          std::is_integral<RemoveCv<T>>::value)
+            {
+#if ASL_HAS_AVX2
+                return Detail::CountValueAvx2<RemoveCv<T>>(span.Data(), span.Count(), value);
+#else
+                if (span.Count() * sizeof(T) >= 32 && Detail::RuntimeHasAvx2())
+                {
+                    return Detail::CountValueAvx2<RemoveCv<T>>(span.Data(), span.Count(), value);
+                }
+#endif
+            }
+#endif
             SizeType total = 0;
             SizeType index = 0;
             if constexpr (sizeof(T) == 1 && std::is_integral<RemoveCv<T>>::value)
@@ -267,6 +627,20 @@ namespace ASL
         /// <returns>返回计数、长度或容量；空对象返回 0。</returns>
         [[nodiscard]] static SizeType IndexOfAnyExcept(Collections::Span<T> span, RemoveCv<T> value) noexcept
         {
+#if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+            if constexpr ((sizeof(T) == 1 || sizeof(T) == 2 || sizeof(T) == 4) &&
+                          std::is_integral<RemoveCv<T>>::value)
+            {
+#if ASL_HAS_AVX2
+                return Detail::FirstNotEqualAvx2<RemoveCv<T>>(span.Data(), span.Count(), value);
+#else
+                if (span.Count() * sizeof(T) >= 32 && Detail::RuntimeHasAvx2())
+                {
+                    return Detail::FirstNotEqualAvx2<RemoveCv<T>>(span.Data(), span.Count(), value);
+                }
+#endif
+            }
+#endif
             // 1 字节类型block 化：SSE2 下 16 字节一块 pcmpeqb，掩码全 1 说明
             // 整块都等于 value、直接跳过；否则 ctz 取反掩码定位第一个"不等"。
             // 无 SSE2 时退回 8 字节字 XOR（整字为 0 则整块相等）。
@@ -430,6 +804,27 @@ namespace ASL
                             RemoveCv<T> oldValue,
                             RemoveCv<T> newValue) noexcept
         {
+#if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+            if constexpr ((sizeof(T) == 1 || sizeof(T) == 2 || sizeof(T) == 4) &&
+                          std::is_integral<RemoveCv<T>>::value)
+            {
+#if ASL_HAS_AVX2
+                if (span.Count() != 0)
+                {
+                    Detail::ReplaceValueAvx2<RemoveCv<T>>(
+                        span.Data(), span.Count(), oldValue, newValue);
+                    return;
+                }
+#else
+                if (span.Count() * sizeof(T) >= 32 && Detail::RuntimeHasAvx2())
+                {
+                    Detail::ReplaceValueAvx2<RemoveCv<T>>(
+                        span.Data(), span.Count(), oldValue, newValue);
+                    return;
+                }
+#endif
+            }
+#endif
             for (SizeType i = 0; i < span.Count(); ++i)
             {
                 if (span[i] == oldValue)
@@ -479,10 +874,11 @@ namespace ASL
             {
                 return LastIndexOf(span, values[0]);
             }
-            if constexpr (sizeof(T) == 1 && std::is_integral<RemoveCv<T>>::value)
+            if constexpr ((sizeof(T) == 1 || sizeof(T) == 2 || sizeof(T) == 4) &&
+                          std::is_integral<RemoveCv<T>>::value)
             {
-                const T* found = ASL::Detail::FindLastAnyCharacter(span.Data(), span.Count(),
-                                                                   values.Data(), values.Count());
+                const RemoveCv<T>* found = ASL::Detail::FindLastAnyCharacter<RemoveCv<T>>(
+                    span.Data(), span.Count(), values.Data(), values.Count());
                 return (found == nullptr)
                     ? InvalidIndex
                     : static_cast<SizeType>(found - span.Data());
@@ -526,6 +922,25 @@ namespace ASL
             {
                 return false;
             }
+#if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+            if constexpr ((sizeof(T) == 1 || sizeof(T) == 2 || sizeof(T) == 4) &&
+                          std::is_integral<RemoveCv<T>>::value)
+            {
+#if ASL_HAS_AVX2
+                if (left.Count() != 0)
+                {
+                    return Detail::FirstDifferenceAvx2<RemoveCv<T>>(
+                               left.Data(), right.Data(), left.Count()) == left.Count();
+                }
+#else
+                if (left.Count() * sizeof(T) >= 32 && Detail::RuntimeHasAvx2())
+                {
+                    return Detail::FirstDifferenceAvx2<RemoveCv<T>>(
+                               left.Data(), right.Data(), left.Count()) == left.Count();
+                }
+#endif
+            }
+#endif
             // 单字节整数交给 memcmp：那是 16/32 字节并行的比较，8 MB 上
             // 比可向量化的逐元素循环还快 2~3 倍（7.0 → 20 GB/s）
             if constexpr (sizeof(T) == 1 && std::is_integral<RemoveCv<T>>::value)
@@ -567,6 +982,20 @@ namespace ASL
         {
             const SizeType common = (left.Count() < right.Count()) ? left.Count() : right.Count();
             SizeType index = 0;
+#if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+            if constexpr ((sizeof(T) == 1 || sizeof(T) == 2 || sizeof(T) == 4) &&
+                          std::is_integral<RemoveCv<T>>::value)
+            {
+#if ASL_HAS_AVX2
+                return Detail::FirstDifferenceAvx2<RemoveCv<T>>(left.Data(), right.Data(), common);
+#else
+                if (common * sizeof(T) >= 32 && Detail::RuntimeHasAvx2())
+                {
+                    return Detail::FirstDifferenceAvx2<RemoveCv<T>>(left.Data(), right.Data(), common);
+                }
+#endif
+            }
+#endif
             if constexpr (sizeof(T) == 1 && std::is_integral<RemoveCv<T>>::value)
             {
 #if ASL_HAS_SSE2
@@ -617,6 +1046,20 @@ namespace ASL
         {
             const SizeType common = (left.Count() < right.Count()) ? left.Count() : right.Count();
             SizeType matched = 0;
+#if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+            if constexpr ((sizeof(T) == 1 || sizeof(T) == 2 || sizeof(T) == 4) &&
+                          std::is_integral<RemoveCv<T>>::value)
+            {
+#if ASL_HAS_AVX2
+                return Detail::CommonSuffixAvx2<RemoveCv<T>>(left.Data(), right.Data(), common);
+#else
+                if (common * sizeof(T) >= 32 && Detail::RuntimeHasAvx2())
+                {
+                    return Detail::CommonSuffixAvx2<RemoveCv<T>>(left.Data(), right.Data(), common);
+                }
+#endif
+            }
+#endif
             while (matched < common &&
                    left[left.Count() - 1 - matched] == right[right.Count() - 1 - matched])
             {
@@ -649,6 +1092,35 @@ namespace ASL
                                                     Collections::Span<T> right) noexcept
         {
             SizeType common = (left.Count() < right.Count()) ? left.Count() : right.Count();
+#if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+            if constexpr ((sizeof(T) == 1 || sizeof(T) == 2 || sizeof(T) == 4) &&
+                          std::is_integral<RemoveCv<T>>::value)
+            {
+                bool checked = false;
+                SizeType diffIndex = common;
+#if ASL_HAS_AVX2
+                checked = true;
+                diffIndex = Detail::FirstDifferenceAvx2<RemoveCv<T>>(
+                    left.Data(), right.Data(), common);
+#else
+                if (common * sizeof(T) >= 32 && Detail::RuntimeHasAvx2())
+                {
+                    checked = true;
+                    diffIndex = Detail::FirstDifferenceAvx2<RemoveCv<T>>(
+                        left.Data(), right.Data(), common);
+                }
+#endif
+                if (checked)
+                {
+                    if (diffIndex < common)
+                    {
+                        return left[diffIndex] < right[diffIndex] ? -1 : 1;
+                    }
+                    if (left.Count() == right.Count()) { return 0; }
+                    return left.Count() < right.Count() ? -1 : 1;
+                }
+            }
+#endif
             for (SizeType i = 0; i < common; ++i)
             {
                 if (left[i] < right[i])
@@ -679,6 +1151,30 @@ namespace ASL
             {
                 return false;
             }
+#if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+            if constexpr ((sizeof(T) == 1 || sizeof(T) == 2 || sizeof(T) == 4) &&
+                          std::is_integral<RemoveCv<T>>::value)
+            {
+                const SizeType prefixCount = prefix.Count();
+                if (prefixCount != 0)
+                {
+#if ASL_HAS_AVX2
+                    return Detail::FirstDifferenceAvx2<RemoveCv<T>>(
+                               span.Data(), prefix.Data(), prefixCount) == prefixCount;
+#else
+                    if (prefixCount * sizeof(T) >= 32 && Detail::RuntimeHasAvx2())
+                    {
+                        return Detail::FirstDifferenceAvx2<RemoveCv<T>>(
+                                   span.Data(), prefix.Data(), prefixCount) == prefixCount;
+                    }
+#endif
+                }
+                else
+                {
+                    return true;
+                }
+            }
+#endif
             for (SizeType i = 0; i < prefix.Count(); ++i)
             {
                 if (!(span[i] == prefix[i]))
@@ -702,6 +1198,30 @@ namespace ASL
                 return false;
             }
             SizeType offset = span.Count() - suffix.Count();
+#if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+            if constexpr ((sizeof(T) == 1 || sizeof(T) == 2 || sizeof(T) == 4) &&
+                          std::is_integral<RemoveCv<T>>::value)
+            {
+                const SizeType suffixCount = suffix.Count();
+                if (suffixCount != 0)
+                {
+#if ASL_HAS_AVX2
+                    return Detail::FirstDifferenceAvx2<RemoveCv<T>>(
+                               span.Data() + offset, suffix.Data(), suffixCount) == suffixCount;
+#else
+                    if (suffixCount * sizeof(T) >= 32 && Detail::RuntimeHasAvx2())
+                    {
+                        return Detail::FirstDifferenceAvx2<RemoveCv<T>>(
+                                   span.Data() + offset, suffix.Data(), suffixCount) == suffixCount;
+                    }
+#endif
+                }
+                else
+                {
+                    return true;
+                }
+            }
+#endif
             for (SizeType i = 0; i < suffix.Count(); ++i)
             {
                 if (!(span[offset + i] == suffix[i]))

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Endian（类型）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Core.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Core.html">Core</a> ›
+<span class="badge">类型</span></nav>
+<h1><code>Endian</code> <span class="badge">类型</span></h1>
+<p class="muted">头文件 <code>ASL/Core/Types.h</code> · 第 369 行 · 命名空间 <code>ASL</code></p>
+<h2>签名</h2>
+<pre><code>enum class Endian : UInt8 {</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>类型 <code>Endian</code>：职责与用法见下列公开成员。</p><h3>要点</h3><p>类型种类：枚举类型；定义于 <code>ASL/Core/Types.h</code> 第 369 行。 成员规模：当前头文件内该作用域共收录 352 个公开成员。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Core/Types.h&quot;
+
+// 类型：类型 `Endian`：职责与用法见下列公开成员。
+using ExampleType = ASL::Endian;
+ExampleType value{};</code></pre>
+<h2>预期结果</h2>
+<p>声明该类型后即可按 &lt;summary&gt; 与成员说明使用；构造与失败行为见构造函数及方法约束。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Core/type/BitCorePerfKernels~5f9dad4cb8.html">BitCorePerfKernels</a> <span class="badge">类型</span></li><li><a href="../../Core/method/MakeBitFieldMask~b0d02e5e05.html">MakeBitFieldMask</a> <span class="badge">方法</span></li><li><a href="../../Core/method/IsBitRangeValid~b403026b60.html">IsBitRangeValid</a> <span class="badge">方法</span></li><li><a href="../../Core/method/ReadBitsLsb0~b0083549db.html">ReadBitsLsb0</a> <span class="badge">方法</span></li><li><a href="../../Core/method/WriteBitsLsb0~89e9bc4c1e.html">WriteBitsLsb0</a> <span class="badge">方法</span></li><li><a href="../../Core/method/ReadBitsMsb0~f8da1c0bf1.html">ReadBitsMsb0</a> <span class="badge">方法</span></li><li><a href="../../Core/method/WriteBitsMsb0~a0b0f5e697.html">WriteBitsMsb0</a> <span class="badge">方法</span></li><li><a href="../../Core/type/BitField~741e85c857.html">BitField</a> <span class="badge">类型</span></li><li><a href="../../Core/type/BitFieldView~125642152e.html">BitFieldView</a> <span class="badge">类型</span></li><li><a href="../../Core/type/StringComparison~dcaa2187c4.html">StringComparison</a> <span class="badge">类型</span></li><li><a href="../../Core/enumvalue/CurrentCulture~8d9dbcd9c1.html">CurrentCulture</a> <span class="badge">枚举值</span></li><li><a href="../../Core/enumvalue/CurrentCultureIgnoreCase~31cfd614ef.html">CurrentCultureIgnoreCase</a> <span class="badge">枚举值</span></li><li><a href="../../Core/enumvalue/InvariantCulture~5079d4083c.html">InvariantCulture</a> <span class="badge">枚举值</span></li><li><a href="../../Core/enumvalue/InvariantCultureIgnoreCase~3b0e2cb3e2.html">InvariantCultureIgnoreCase</a> <span class="badge">枚举值</span></li><li><a href="../../Core/enumvalue/Ordinal~4892145714.html">Ordinal</a> <span class="badge">枚举值</span></li><li><a href="../../Core/enumvalue/OrdinalIgnoreCase~cee2a4bca8.html">OrdinalIgnoreCase</a> <span class="badge">枚举值</span></li><li><a href="../../Core/type/StringSplitOptions~26665b4b8b.html">StringSplitOptions</a> <span class="badge">类型</span></li><li><a href="../../Core/enumvalue/None~1bed00556a.html">None</a> <span class="badge">枚举值</span></li><li><a href="../../Core/enumvalue/RemoveEmptyEntries~5ce7986c89.html">RemoveEmptyEntries</a> <span class="badge">枚举值</span></li><li><a href="../../Core/enumvalue/TrimEntries~65d2601f7c.html">TrimEntries</a> <span class="badge">枚举值</span></li><li><a href="../../Core/method/HasFlag~e4bb1de8aa.html">HasFlag</a> <span class="badge">方法</span></li><li><a href="../../Core/method/operator~ffe92dc577.html">operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/IsIgnoreCase~58b9980a91.html">IsIgnoreCase</a> <span class="badge">方法</span></li><li><a href="../../Core/method/FoldAsciiCase~91ed93ae43.html">FoldAsciiCase</a> <span class="badge">方法</span></li><li><a href="../../Core/type/TypeTag~cacddfcf2b.html">TypeTag</a> <span class="badge">类型</span></li><li><a href="../../Core/method/TypeToken~a2fa82614f.html">TypeToken</a> <span class="badge">方法</span></li><li><a href="../../Core/type/TypeId~af9d9fbff0.html">TypeId</a> <span class="badge">类型</span></li><li><a href="../../Core/type/HashCode~dc27b96d20.html">HashCode</a> <span class="badge">类型</span></li><li><a href="../../Core/type/CpuFeatures~d927974ea6.html">CpuFeatures</a> <span class="badge">类型</span></li><li><a href="../../Core/method/sizeof~678ac9f034.html">sizeof</a> <span class="badge">方法</span></li><li><a href="../../Core/type/SignatureOf~d998e3a4ae.html">SignatureOf</a> <span class="badge">类型</span></li><li><a href="../../Core/type/SignatureOf~d801855b2f.html">SignatureOf</a> <span class="badge">类型</span></li><li><a href="../../Core/type/SignatureOf~525db4d0e6.html">SignatureOf</a> <span class="badge">类型</span></li><li><a href="../../Core/type/SignatureOf~d43a7d3498.html">SignatureOf</a> <span class="badge">类型</span></li><li><a href="../../Core/type/SignatureOf~4b73fa9228.html">SignatureOf</a> <span class="badge">类型</span></li><li><a href="../../Core/type/SignatureOf~c0f55d180c.html">SignatureOf</a> <span class="badge">类型</span></li><li><a href="../../Core/type/SignatureOf~3da7976607.html">SignatureOf</a> <span class="badge">类型</span></li><li><a href="../../Core/type/SignatureOf~709c7feb36.html">SignatureOf</a> <span class="badge">类型</span></li><li><a href="../../Core/type/SignatureOfFunctor~a42b7bb66e.html">SignatureOfFunctor</a> <span class="badge">类型</span></li><li><a href="../../Core/type/DeducedSignature~8663b8ed60.html">DeducedSignature</a> <span class="badge">类型</span></li><li class="muted">… 另有 312 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

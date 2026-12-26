@@ -4,6 +4,17 @@
 
 ## 2026-12-26
 
+### AVX2 全类型/全方法深度优化（默认可移植构建运行期自动分派）
+
+- **运行期 AVX2 设施**：`ASL/Core/Types.h` 新增 `ASL_HAS_RUNTIME_AVX2` / `ASL_AVX2_TARGET` / `Detail::RuntimeHasAvx2()`（CPUID 最大叶、AVX/OSXSAVE、XCR0 的 XMM/YMM 状态与叶 7 AVX2 位检查，结果缓存）。默认构建仍不传 `-mavx2`：clang/GCC x86 上 AVX2 内核以函数级 `target("avx2")` 生成，调用点仅在 CPU/OS 支持时进入，否则退回 SSE2/标量；`ASL_SIMD=avx2` 仍可全量编译期内联，新增 `ASL_DISABLE_AVX2` 用于回退路径验证；MSVC 保持 `-mavx2` 编译期路径。
+- **String 全宽度覆盖**：`FindCharacter` / `FindLastCharacter` / `FindAnyCharacter` / `FindLastAnyCharacter` / `LowerUpperAscii` / `Split`（单分隔符与多分隔符）对 1/2/4 字节字符（`char` / `char16_t` / `char32_t` / `wchar_t`）全部新增 AVX2 32 字节路径并向 SSE2/标量回退；短输入仍走 SSE2，避免运行期分支与调用开销。
+- **MemoryExtensions 全部 SIMD 方法**：`IndexOf` / `LastIndexOf` / `IndexOfAny` / `LastIndexOfAny` 扩展至 1/2/4 字节整数宽度；`Count` / `IndexOfAnyExcept` / `CommonPrefixLength` / `CommonSuffixLength` / `SequenceEqual` / `SequenceCompareTo` / `StartsWith` / `EndsWith` / `Replace` 全部新增 AVX2 内核（32 字节比较、前缀/后缀公共长度、blend 替换）与运行期分派。
+- **BitsetCount / Encoding / SimdLite / 矩阵内核**：`BitsetCount` 的 `Count` 改为 64 位字 + AVX2 半字节查表（`SimdCountByte` / `SimdIndexOfByte` / `SimdCountEq` / `SimdEqual` / `SimdXorFold` 均加 AVX2）；`Encoding` 6 个 ASCII 扫描/扩宽/压缩函数加入 AVX2 32 字节路径（新增 `NarrowAsciiFromUtf16Avx2`）；`SimdLite` 11 个 F32/F64 内核（Add/Mul/Scale/Axpy/Dot/Sum/Min/Max/Sqrt/AddF64/DotF64）全部 AVX2 8 路/4 路；`LinearAlgebraKernels` 的 `SimdMultiply` / `SimdMultiplyF64` / `MultiplyAxpy` 加运行期 AVX2 分派。
+- **54 个模块内核（162 方法）**：升级 `tools/gen_module_perf.py` 生成器并重新生成全部内核头、测试与基准：`CountByte` 32/64 字节比较 + 掩码位计数（约 18–20x）、`FindFirstInSet` 双半字节 LUT 成员判定（1.9–2.1x，4096B 约 245 ns）、`EncodeHex` AVX2 nibble shuffle（664–733x）、`Hash64` 4 路 64 位向量混合（约 13.4x）、`PopCountWords` 半字节查表（约 54x）、`CountAsciiClasses` 32 字节分类（约 12x）、`BlockedMatMul4` 4 路矩阵分块（约 3x）；`SlidingSum` / `PrefixSum` / `ParseUInt32` 等串行依赖或 ≤10 位解析的内核实测 AVX2 反而慢于标量，保留更快的标量/SSE2 实现。
+- **验证**：新增模块内核 335 项检查在「运行期 AVX2 / `ASL_DISABLE_AVX2` / `-mavx2`」三条路径全部通过；String/MemoryExtensions 三套路径探针通过；全量 debug/release 93,553 checks，仅 6 项既有 IO 临时目录失败；`./build.sh check` 全部模块头自包含通过。修复 `ASL/Memory/ArenaBitsPerfKernels.h` 与 `ASL/Compression/IntegerCodecs.h` 的隐式依赖，使 `ASL/Dynamic/Dynamic.h`、`Simple8b.h` 可独立包含。
+- **总 Benchmark**：`Docs/Benchmarks/REPORT.md` 刷新（默认构建自动 AVX2）：54 模块 162 内核加速比中位数 **13.28x**（原 6.11x）、平均 **153.10x**、最小 **1.22x**、最大 **2118.55x**，162/162 ≥1.00x。基础设施：`SplitAny` 单/双分隔符 38.75x / 19.04x、`Split` 64 字段 3.34x、`LastIndexOf` 6.61x、`IndexOfAny` 5.79x / 2.17x、`LastIndexOfAny` 4.04x；近似数学 `Exp` 4.31 ns（std 5.01 ns）、`Log` 4.43 ns（std 5.19 ns）、`Pow` 1.08x。文档门禁：XML 68,662 块 / 非法 0、2,661 头、56,046 符号 100% 已文档化、逐符号网页 56,046 页缺失 0。
+
+
 ### 第 2234–2287 批：54 个模块逐模块深度性能优化与总 Benchmark 报告
 - 每一批次针对一个顶层模块的真实热路径，新增一组硬件/算法感知内核（共 54 组、162 个方法，无 `*Fast` 后缀），覆盖 13 类优化手法：8 字节 SWAR 零字节检测计数、256 位候选位图扫描、16 项查表十六进制编码、8 字节块 64 位雪崩哈希、O(n) 滑动窗口累加、SWAR 位计数、De Bruijn 尾部零计数、Estrin 树形多项式、零分配整数解析、指数折半倒数平方根、O(n) 运行前缀和、4×4 寄存器分块矩阵乘、单遍 SSE2 ASCII 分类统计。
 - 每项均配独立同语义参考实现逐项对拍；`bench/ASL_ModulePerfBenchmark.cpp` 与 `./build.sh moduleperfbench` 输出 A/B 基准 TSV；`./tools/bench_all.sh` 汇总 6 套基准生成 [总 Benchmark 报告](Benchmarks/REPORT.md)：54 模块 / 162 内核，加速比中位数 6.11x、平均 115.59x、最高 2067.33x，162/162 项达到 ≥1.00x（首轮报告后按弱项复测修正，见下节）。

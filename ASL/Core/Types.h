@@ -91,14 +91,33 @@
 // ----------------------------------------------------------------------------
 // 指令集 / 内建能力探测
 // ----------------------------------------------------------------------------
-#if defined(__AVX2__)
+#if defined(__AVX2__) && !defined(ASL_DISABLE_AVX2)
     #define ASL_HAS_AVX2 1
 #else
     #define ASL_HAS_AVX2 0
 #endif
 
-#if ASL_HAS_AVX2
+// 运行期 AVX2 分派（clang / GCC 的 x86 目标支持函数级 target 属性）：
+//   编译时未加 -mavx2（默认可移植构建）且编译器支持 target("avx2") 时，
+//   头文件里的 AVX2 内核仍会被编译成独立函数；调用点先经 RuntimeHasAvx2()
+//   查询（一次 CPUID 缓存结果），只有当前 CPU 与操作系统都支持 AVX2 才进入。
+//   生成的可执行文件在只有 SSE2 的机器上仍然安全（永不执行 AVX2 指令）。
+//   MSVC 没有 target 属性，保持「-mavx2 编译才启用」的编译期路径。
+#if !ASL_HAS_AVX2 && !defined(ASL_DISABLE_AVX2) &&                             \
+    (ASL_COMPILER_CLANG || ASL_COMPILER_GCC) &&                                \
+    (defined(__x86_64__) || defined(__i386__) || defined(_M_X64) || defined(_M_IX86))
+    #define ASL_HAS_RUNTIME_AVX2 1
+    #define ASL_AVX2_TARGET __attribute__((target("avx2")))
+#else
+    #define ASL_HAS_RUNTIME_AVX2 0
+    #define ASL_AVX2_TARGET
+#endif
+
+#if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
     #include <immintrin.h>
+#endif
+#if ASL_HAS_RUNTIME_AVX2 && defined(_MSC_VER)
+    #include <intrin.h>
 #endif
 
 // SSE2 是 x86-64 的基线指令集：即使没开 -mavx2，16 字节比较/移位也永远可用。
@@ -112,7 +131,7 @@
     #define ASL_HAS_SSE2 0
 #endif
 
-#if ASL_HAS_SSE2 && !ASL_HAS_AVX2
+#if ASL_HAS_SSE2 && !(ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2)
     #include <emmintrin.h>
 #endif
 
@@ -167,6 +186,63 @@
 
 namespace ASL
 {
+    namespace Detail
+    {
+        /// <summary>
+        /// 运行期探测当前 CPU 与操作系统是否允许执行 AVX2 指令（结果只计算一次）。
+        /// </summary>
+        /// <remarks>
+        /// 检查顺序：CPUID 最大叶、AVX/OSXSAVE 位、XCR0 对 XMM/YMM 状态的保存、
+        /// 叶 7 的 AVX2 位。即使在未启用 -mavx2 的默认可移植构建里也能安全判断，
+        /// 用于把 AVX2 内核限制在真正支持的机器上执行。
+        /// </remarks>
+        /// <returns>支持 AVX2 时返回 true；否则返回 false。</returns>
+        inline bool RuntimeHasAvx2() noexcept
+        {
+#if ASL_HAS_RUNTIME_AVX2
+            static const bool supported = []() noexcept
+            {
+                int registers[4] = { 0, 0, 0, 0 };
+#if defined(_MSC_VER)
+                __cpuidex(registers, 0, 0);
+                const int maximumLeaf = registers[0];
+                if (maximumLeaf < 1) { return false; }
+                __cpuidex(registers, 1, 0);
+                const bool osxsave = (registers[2] & (1 << 27)) != 0;
+                const bool avx = (registers[2] & (1 << 28)) != 0;
+                if (!osxsave || !avx) { return false; }
+                if ((_xgetbv(0) & 0x6) != 0x6) { return false; }
+                if (maximumLeaf < 7) { return false; }
+                __cpuidex(registers, 7, 0);
+                return (registers[1] & (1 << 5)) != 0;
+#else
+                unsigned int eax = 0;
+                unsigned int ebx = 0;
+                unsigned int ecx = 0;
+                unsigned int edx = 0;
+                if (__get_cpuid_count(0, 0, &eax, &ebx, &ecx, &edx) == 0) { return false; }
+                const unsigned int maximumLeaf = eax;
+                if (maximumLeaf < 1) { return false; }
+                if (__get_cpuid_count(1, 0, &eax, &ebx, &ecx, &edx) == 0) { return false; }
+                const bool osxsave = (ecx & (1u << 27)) != 0;
+                const bool avx = (ecx & (1u << 28)) != 0;
+                if (!osxsave || !avx) { return false; }
+                unsigned int xcr0Low = 0;
+                unsigned int xcr0High = 0;
+                __asm__ __volatile__("xgetbv" : "=a"(xcr0Low), "=d"(xcr0High) : "c"(0));
+                if ((xcr0Low & 0x6u) != 0x6u) { return false; }
+                if (maximumLeaf < 7) { return false; }
+                if (__get_cpuid_count(7, 0, &eax, &ebx, &ecx, &edx) == 0) { return false; }
+                return (ebx & (1u << 5)) != 0;
+#endif
+            }();
+            return supported;
+#else
+            return ASL_HAS_AVX2 != 0;
+#endif
+        }
+    }  // namespace Detail
+
     // ------------------------------------------------------------------------
     // 固定宽度整数别名（对外暴露，PascalCase）
     // ------------------------------------------------------------------------

@@ -291,6 +291,185 @@ namespace ASL::Text
     //  上界取输入长度：一个输入字节最多产出一个 UTF-16 单元，永远不会溢出。
     // ========================================================================
 
+
+#if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+    ASL_AVX2_TARGET
+    /// <summary>AVX2 查找第一个非 ASCII 字节（32 字节块）。</summary>
+    /// <param name="data">输入缓冲区首地址。</param>
+    /// <param name="start">起始下标。</param>
+    /// <param name="length">输入总长度。</param>
+    /// <returns>第一个高位为 1 的字节下标；全部为 ASCII 时返回 length。</returns>
+    static inline SizeType FindFirstNonAsciiAvx2(const char* data, SizeType start, SizeType length) noexcept
+    {
+        SizeType index = start;
+        for (; index + 32 <= length; index += 32)
+        {
+            const __m256i block = _mm256_loadu_si256(
+                reinterpret_cast<const __m256i*>(data + index));
+            if (static_cast<UInt32>(_mm256_movemask_epi8(block)) != 0xFFFFFFFFu)
+            {
+                break;
+            }
+        }
+        for (; index + 16 <= length; index += 16)
+        {
+            const __m128i block = _mm_loadu_si128(
+                reinterpret_cast<const __m128i*>(data + index));
+            if (static_cast<UInt32>(_mm_movemask_epi8(block)) != 0xFFFFu)
+            {
+                break;
+            }
+        }
+        while (index < length && static_cast<unsigned char>(data[index]) < 0x80)
+        {
+            ++index;
+        }
+        return index;
+    }
+
+    ASL_AVX2_TARGET
+    /// <summary>AVX2 把 ASCII 字节零扩展成 UTF-16 单元（32 字节块）。</summary>
+    /// <param name="source">ASCII 源。</param>
+    /// <param name="destination">输出缓冲区。</param>
+    /// <param name="count">字节数。</param>
+    static inline void WidenAsciiToUtf16Avx2(const char* source, char16_t* destination, SizeType count) noexcept
+    {
+        SizeType index = 0;
+        for (; index + 32 <= count; index += 32)
+        {
+            const __m128i low = _mm_loadu_si128(
+                reinterpret_cast<const __m128i*>(source + index));
+            const __m128i high = _mm_loadu_si128(
+                reinterpret_cast<const __m128i*>(source + index + 16));
+            _mm256_storeu_si256(reinterpret_cast<__m256i*>(destination + index),
+                                _mm256_cvtepu8_epi16(low));
+            _mm256_storeu_si256(reinterpret_cast<__m256i*>(destination + index + 16),
+                                _mm256_cvtepu8_epi16(high));
+        }
+        for (; index + 16 <= count; index += 16)
+        {
+            const __m128i block = _mm_loadu_si128(
+                reinterpret_cast<const __m128i*>(source + index));
+            _mm256_storeu_si256(reinterpret_cast<__m256i*>(destination + index),
+                                _mm256_cvtepu8_epi16(block));
+        }
+        for (; index < count; ++index)
+        {
+            destination[index] = static_cast<char16_t>(static_cast<unsigned char>(source[index]));
+        }
+    }
+
+    ASL_AVX2_TARGET
+    /// <summary>AVX2 把 ASCII 字节零扩展成 UTF-32 码点。</summary>
+    /// <param name="source">ASCII 源。</param>
+    /// <param name="destination">输出缓冲区。</param>
+    /// <param name="count">字节数。</param>
+    static inline void WidenAsciiToUtf32Avx2(const char* source, char32_t* destination, SizeType count) noexcept
+    {
+        SizeType index = 0;
+        for (; index + 16 <= count; index += 16)
+        {
+            const __m128i block = _mm_loadu_si128(
+                reinterpret_cast<const __m128i*>(source + index));
+            _mm256_storeu_si256(reinterpret_cast<__m256i*>(destination + index),
+                                _mm256_cvtepu8_epi32(block));
+            _mm256_storeu_si256(reinterpret_cast<__m256i*>(destination + index + 8),
+                                _mm256_cvtepu8_epi32(_mm_srli_si128(block, 8)));
+        }
+        for (; index < count; ++index)
+        {
+            destination[index] = static_cast<char32_t>(static_cast<unsigned char>(source[index]));
+        }
+    }
+
+    ASL_AVX2_TARGET
+    /// <summary>AVX2 把 ASCII UTF-16 单元零扩展成 UTF-32 码点。</summary>
+    /// <param name="source">ASCII 源。</param>
+    /// <param name="destination">输出缓冲区。</param>
+    /// <param name="count">单元数。</param>
+    static inline void WidenAsciiUtf16ToUtf32Avx2(const char16_t* source, char32_t* destination,
+                                                 SizeType count) noexcept
+    {
+        SizeType index = 0;
+        for (; index + 8 <= count; index += 8)
+        {
+            const __m128i block = _mm_loadu_si128(
+                reinterpret_cast<const __m128i*>(source + index));
+            _mm256_storeu_si256(reinterpret_cast<__m256i*>(destination + index),
+                                _mm256_cvtepu16_epi32(block));
+        }
+        for (; index < count; ++index)
+        {
+            destination[index] = static_cast<char32_t>(source[index]);
+        }
+    }
+
+    ASL_AVX2_TARGET
+    /// <summary>AVX2 查找第一个非 ASCII 的 UTF-16 单元（16 单元块）。</summary>
+    /// <param name="data">输入缓冲区首地址。</param>
+    /// <param name="start">起始下标。</param>
+    /// <param name="length">输入单元数。</param>
+    /// <returns>第一个大于等于 0x80 的单元下标。</returns>
+    static inline SizeType FindFirstNonAsciiUtf16Avx2(const char16_t* data, SizeType start,
+                                                      SizeType length) noexcept
+    {
+        SizeType index = start;
+        const __m256i limit = _mm256_set1_epi16(0x7F);
+        const __m256i zero = _mm256_setzero_si256();
+        for (; index + 16 <= length; index += 16)
+        {
+            const __m256i block = _mm256_loadu_si256(
+                reinterpret_cast<const __m256i*>(data + index));
+            const __m256i ASCII = _mm256_cmpeq_epi16(_mm256_subs_epu16(block, limit), zero);
+            if (static_cast<UInt32>(_mm256_movemask_epi8(ASCII)) != 0xFFFFFFFFu)
+            {
+                break;
+            }
+        }
+        const __m128i limit128 = _mm_set1_epi16(0x7F);
+        const __m128i zero128 = _mm_setzero_si128();
+        for (; index + 8 <= length; index += 8)
+        {
+            const __m128i block = _mm_loadu_si128(
+                reinterpret_cast<const __m128i*>(data + index));
+            const __m128i ASCII = _mm_cmpeq_epi16(_mm_subs_epu16(block, limit128), zero128);
+            if (static_cast<UInt32>(_mm_movemask_epi8(ASCII)) != 0xFFFFu)
+            {
+                break;
+            }
+        }
+        while (index < length && data[index] < 0x80)
+        {
+            ++index;
+        }
+        return index;
+    }
+
+    ASL_AVX2_TARGET
+    /// <summary>AVX2 把 ASCII UTF-16 单元压成单字节（16 单元块）。</summary>
+    /// <param name="source">ASCII 源。</param>
+    /// <param name="destination">输出缓冲区。</param>
+    /// <param name="count">单元数。</param>
+    static inline void NarrowAsciiFromUtf16Avx2(const char16_t* source, char* destination,
+                                                SizeType count) noexcept
+    {
+        SizeType index = 0;
+        for (; index + 16 <= count; index += 16)
+        {
+            const __m128i low = _mm_loadu_si128(
+                reinterpret_cast<const __m128i*>(source + index));
+            const __m128i high = _mm_loadu_si128(
+                reinterpret_cast<const __m128i*>(source + index + 8));
+            const __m128i packed = _mm_packus_epi16(low, high);
+            _mm_storeu_si128(reinterpret_cast<__m128i*>(destination + index), packed);
+        }
+        for (; index < count; ++index)
+        {
+            destination[index] = static_cast<char>(source[index]);
+        }
+    }
+#endif
+
     /// <summary>找到 [start, length) 中第一个非 ASCII 字节的位置（全部为 ASCII 时返回 length）。</summary>
     /// <param name="data">输入缓冲区首地址。</param>
     /// <param name="start">起始下标。</param>
@@ -300,14 +479,11 @@ namespace ASL::Text
     {
         SizeType index = start;
 #if ASL_HAS_AVX2
-        for (; index + 32 <= length; index += 32)
+        return FindFirstNonAsciiAvx2(data, start, length);
+#elif ASL_HAS_RUNTIME_AVX2
+        if (length - start >= 32 && ::ASL::Detail::RuntimeHasAvx2())
         {
-            const __m256i block = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(data + index));
-            // movemask 全 1 表示 32 个字节的最高位都是 0，即全是 ASCII。
-            if (static_cast<UInt32>(_mm256_movemask_epi8(block)) != 0xFFFFFFFFu)
-            {
-                break;
-            }
+            return FindFirstNonAsciiAvx2(data, start, length);
         }
 #endif
 #if ASL_HAS_SSE2
@@ -338,11 +514,13 @@ namespace ASL::Text
     {
         SizeType index = 0;
 #if ASL_HAS_AVX2
-        for (; index + 16 <= count; index += 16)
+        WidenAsciiToUtf16Avx2(source, destination, count);
+        return;
+#elif ASL_HAS_RUNTIME_AVX2
+        if (count >= 16 && ::ASL::Detail::RuntimeHasAvx2())
         {
-            const __m128i block = _mm_loadu_si128(reinterpret_cast<const __m128i*>(source + index));
-            _mm256_storeu_si256(reinterpret_cast<__m256i*>(destination + index),
-                                _mm256_cvtepu8_epi16(block));
+            WidenAsciiToUtf16Avx2(source, destination, count);
+            return;
         }
 #endif
 #if ASL_HAS_SSE2
@@ -370,15 +548,13 @@ namespace ASL::Text
     {
         SizeType index = 0;
 #if ASL_HAS_AVX2
-        for (; index + 16 <= count; index += 16)
+        WidenAsciiToUtf32Avx2(source, destination, count);
+        return;
+#elif ASL_HAS_RUNTIME_AVX2
+        if (count >= 16 && ::ASL::Detail::RuntimeHasAvx2())
         {
-            const __m128i block = _mm_loadu_si128(reinterpret_cast<const __m128i*>(source + index));
-            // 低 8 字节与高 8 字节各自零扩展成 8 个 32 位码点
-            _mm256_storeu_si256(reinterpret_cast<__m256i*>(destination + index),
-                                _mm256_cvtepu8_epi32(block));
-            _mm256_storeu_si256(
-                reinterpret_cast<__m256i*>(destination + index + 8),
-                _mm256_cvtepu8_epi32(_mm_srli_si128(block, 8)));
+            WidenAsciiToUtf32Avx2(source, destination, count);
+            return;
         }
 #endif
 #if ASL_HAS_SSE2
@@ -412,11 +588,13 @@ namespace ASL::Text
     {
         SizeType index = 0;
 #if ASL_HAS_AVX2
-        for (; index + 8 <= count; index += 8)
+        WidenAsciiUtf16ToUtf32Avx2(source, destination, count);
+        return;
+#elif ASL_HAS_RUNTIME_AVX2
+        if (count >= 8 && ::ASL::Detail::RuntimeHasAvx2())
         {
-            const __m128i block = _mm_loadu_si128(reinterpret_cast<const __m128i*>(source + index));
-            _mm256_storeu_si256(reinterpret_cast<__m256i*>(destination + index),
-                                _mm256_cvtepu16_epi32(block));
+            WidenAsciiUtf16ToUtf32Avx2(source, destination, count);
+            return;
         }
 #endif
 #if ASL_HAS_SSE2
@@ -445,18 +623,11 @@ namespace ASL::Text
     {
         SizeType index = start;
 #if ASL_HAS_AVX2
+        return FindFirstNonAsciiUtf16Avx2(data, start, length);
+#elif ASL_HAS_RUNTIME_AVX2
+        if (length - start >= 16 && ::ASL::Detail::RuntimeHasAvx2())
         {
-            const __m256i limit = _mm256_set1_epi16(0x7F);
-            const __m256i zero = _mm256_setzero_si256();
-            for (; index + 16 <= length; index += 16)
-            {
-                const __m256i block = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(data + index));
-                const __m256i ASCII = _mm256_cmpeq_epi16(_mm256_subs_epu16(block, limit), zero);
-                if (static_cast<UInt32>(_mm256_movemask_epi8(ASCII)) != 0xFFFFFFFFu)
-                {
-                    break;
-                }
-            }
+            return FindFirstNonAsciiUtf16Avx2(data, start, length);
         }
 #endif
 #if ASL_HAS_SSE2
@@ -487,6 +658,16 @@ namespace ASL::Text
     static inline void NarrowAsciiFromUtf16(const char16_t* source, char* destination, SizeType count) noexcept
     {
         SizeType index = 0;
+#if ASL_HAS_AVX2
+        NarrowAsciiFromUtf16Avx2(source, destination, count);
+        return;
+#elif ASL_HAS_RUNTIME_AVX2
+        if (count >= 16 && ::ASL::Detail::RuntimeHasAvx2())
+        {
+            NarrowAsciiFromUtf16Avx2(source, destination, count);
+            return;
+        }
+#endif
 #if ASL_HAS_SSE2
         for (; index + 8 <= count; index += 8)
         {

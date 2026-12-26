@@ -7,7 +7,6 @@
 // ============================================================================
 
 #include "../Core/Types.h"
-#include "../String.h"
 #include <cmath>
 #include <cstdio>
 #include <cstring>

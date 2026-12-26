@@ -115,21 +115,32 @@ inline UInt64 ToolArgKernelsHash64Oracle(const UInt8* data, SizeType length, UIn
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }
@@ -192,21 +203,32 @@ inline UInt64 GenomePerfKernelsHash64Oracle(const UInt8* data, SizeType length, 
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }
@@ -255,21 +277,32 @@ inline UInt64 BufferPerfKernelsHash64Oracle(const UInt8* data, SizeType length, 
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }
@@ -296,21 +329,32 @@ inline UInt64 CacheKeyPerfKernelsHash64Oracle(const UInt8* data, SizeType length
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }
@@ -373,21 +417,32 @@ inline UInt64 ChannelPerfKernelsHash64Oracle(const UInt8* data, SizeType length,
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }
@@ -467,21 +522,32 @@ inline UInt64 BitsetPerfKernelsHash64Oracle(const UInt8* data, SizeType length, 
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }
@@ -520,21 +586,32 @@ inline UInt64 PropertyPerfKernelsHash64Oracle(const UInt8* data, SizeType length
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }
@@ -596,21 +673,32 @@ inline UInt64 ConfigKeyPerfKernelsHash64Oracle(const UInt8* data, SizeType lengt
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }
@@ -686,21 +774,32 @@ inline UInt64 DigestPerfKernelsHash64Oracle(const UInt8* data, SizeType length, 
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }
@@ -768,21 +867,32 @@ inline UInt64 ColumnPerfKernelsHash64Oracle(const UInt8* data, SizeType length, 
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }
@@ -826,21 +936,32 @@ inline UInt64 MetricPerfKernelsHash64Oracle(const UInt8* data, SizeType length, 
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }
@@ -899,21 +1020,32 @@ inline UInt64 VariantPerfKernelsHash64Oracle(const UInt8* data, SizeType length,
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }
@@ -963,21 +1095,32 @@ inline UInt64 DecodePerfKernelsHash64Oracle(const UInt8* data, SizeType length, 
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }
@@ -1092,21 +1235,32 @@ inline UInt64 LocaleTextPerfKernelsHash64Oracle(const UInt8* data, SizeType leng
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }
@@ -1154,21 +1308,32 @@ inline UInt64 GpuBufferPerfKernelsHash64Oracle(const UInt8* data, SizeType lengt
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }
@@ -1322,21 +1487,32 @@ inline UInt64 InternalBitsPerfKernelsHash64Oracle(const UInt8* data, SizeType le
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }
@@ -1387,21 +1563,32 @@ inline UInt64 QueryPerfKernelsHash64Oracle(const UInt8* data, SizeType length, U
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }
@@ -1526,21 +1713,32 @@ inline UInt64 ArenaBitsPerfKernelsHash64Oracle(const UInt8* data, SizeType lengt
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }
@@ -1626,21 +1824,32 @@ inline UInt64 PacketScanPerfKernelsHash64Oracle(const UInt8* data, SizeType leng
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }
@@ -1679,21 +1888,32 @@ inline UInt64 ProtocolPerfKernelsHash64Oracle(const UInt8* data, SizeType length
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }
@@ -1790,21 +2010,32 @@ inline UInt64 SysInfoPerfKernelsHash64Oracle(const UInt8* data, SizeType length,
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }
@@ -1848,21 +2079,32 @@ inline UInt64 EventPerfKernelsHash64Oracle(const UInt8* data, SizeType length, U
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }
@@ -1889,21 +2131,32 @@ inline UInt64 MetadataPerfKernelsHash64Oracle(const UInt8* data, SizeType length
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }
@@ -1948,21 +2201,32 @@ inline UInt64 ResourceKeyPerfKernelsHash64Oracle(const UInt8* data, SizeType len
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }
@@ -2053,21 +2317,32 @@ inline UInt64 RuntimeBitsPerfKernelsHash64Oracle(const UInt8* data, SizeType len
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }
@@ -2106,21 +2381,32 @@ inline UInt64 BytecodePerfKernelsHash64Oracle(const UInt8* data, SizeType length
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }
@@ -2166,21 +2452,32 @@ inline UInt64 AclScanPerfKernelsHash64Oracle(const UInt8* data, SizeType length,
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }
@@ -2243,21 +2540,32 @@ inline UInt64 WirePerfKernelsHash64Oracle(const UInt8* data, SizeType length, UI
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }
@@ -2310,21 +2618,32 @@ inline UInt64 ServicePerfKernelsHash64Oracle(const UInt8* data, SizeType length,
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }
@@ -2453,21 +2772,32 @@ inline UInt64 CalendarPerfKernelsHash64Oracle(const UInt8* data, SizeType length
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }
@@ -2537,21 +2867,32 @@ inline UInt64 WalPerfKernelsHash64Oracle(const UInt8* data, SizeType length, UIn
 UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
 if (data != nullptr)
 {
-    for (SizeType i = 0; i < length; ++i)
+    UInt64 lanes[4] = {0, 0, 0, 0};
+    SizeType i = 0;
+    for (; i + 32 <= length; i += 32)
     {
-        UInt64 word = 0;
-        for (SizeType k = 0; k < 8 && i + k < length; ++k)
+        for (int lane = 0; lane < 4; ++lane)
         {
-            word |= static_cast<UInt64>(data[i + k]) << (8 * k);
+            UInt64 word;
+            std::memcpy(&word, data + i + lane * 8, 8);
+            UInt64 value = lanes[lane] ^ word;
+            value *= 0xBF58476D1CE4E5B9ull;
+            value ^= value >> 31;
+            lanes[lane] = value;
         }
+    }
+    h ^= lanes[0] ^ lanes[1] ^ lanes[2] ^ lanes[3];
+    for (; i + 8 <= length; i += 8)
+    {
+        UInt64 word;
+        std::memcpy(&word, data + i, 8);
         h ^= word;
         h *= 0xBF58476D1CE4E5B9ull;
         h ^= h >> 31;
-        i += 7;
     }
-    for (SizeType i2 = length - (length % 8); i2 < length; ++i2)
+    for (; i < length; ++i)
     {
-        h ^= static_cast<UInt64>(data[i2]);
+        h ^= static_cast<UInt64>(data[i]);
         h *= 0x94D049BB133111EBull;
     }
 }

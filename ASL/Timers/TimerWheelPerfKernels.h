@@ -7,7 +7,6 @@
 // ============================================================================
 
 #include "../Core/Types.h"
-#include "../String.h"
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -39,13 +38,53 @@ namespace ASL::Timers
             return table[((value & (~value + 1ull)) * 0x03F79D71B4CB0A89ull) >> 58];
         }
 
-        /// <summary>批量 64 位字置位统计（SWAR 并行加法，对比逐位循环）。</summary>
+        /// <summary>批量 64 位字置位统计（AVX2 半字节查表 + SWAR 兜底，对比逐位循环）。</summary>
         /// <param name="words">64 位字数组。</param>
         /// <param name="count">字个数。</param>
         /// <returns>置位总数。</returns>
         [[nodiscard]] static SizeType TimerWheelPerfKernelsPopCountWords(const UInt64* words, SizeType count) noexcept
         {
             if (words == nullptr || count == 0) { return 0; }
+            #if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+            {
+                auto avx2Impl = [&]() ASL_AVX2_TARGET -> SizeType
+                {
+                    const __m256i lut = _mm256_setr_epi8(
+                        0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4,
+                        0, 1, 1, 2, 1, 2, 2, 3, 1, 2, 2, 3, 2, 3, 3, 4);
+                    const __m256i lowMask = _mm256_set1_epi8(0x0F);
+                    const __m256i zero = _mm256_setzero_si256();
+                    __m256i accumulator = zero;
+                    SizeType i = 0;
+                    for (; i + 4 <= count; i += 4)
+                    {
+                        const __m256i block = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(words + i));
+                        const __m256i low = _mm256_and_si256(block, lowMask);
+                        const __m256i high = _mm256_and_si256(_mm256_srli_epi16(block, 4), lowMask);
+                        const __m256i bits = _mm256_add_epi8(
+                            _mm256_shuffle_epi8(lut, low), _mm256_shuffle_epi8(lut, high));
+                        accumulator = _mm256_add_epi64(accumulator, _mm256_sad_epu8(bits, zero));
+                    }
+                    UInt64 lanes[4];
+                    _mm256_storeu_si256(reinterpret_cast<__m256i*>(lanes), accumulator);
+                    SizeType total = static_cast<SizeType>(lanes[0] + lanes[1] + lanes[2] + lanes[3]);
+                    for (; i < count; ++i)
+                    {
+                        UInt64 v = words[i];
+                        v -= (v >> 1) & 0x5555555555555555ull;
+                        v = (v & 0x3333333333333333ull) + ((v >> 2) & 0x3333333333333333ull);
+                        v = (v + (v >> 4)) & 0x0F0F0F0F0F0F0F0Full;
+                        total += static_cast<SizeType>((v * 0x0101010101010101ull) >> 56);
+                    }
+                    return total;
+                };
+            #if ASL_HAS_AVX2
+                return avx2Impl();
+            #else
+                if (count >= 4 && ::ASL::Detail::RuntimeHasAvx2()) { return avx2Impl(); }
+            #endif
+            }
+            #endif
             SizeType total = 0;
             for (SizeType i = 0; i < count; ++i)
             {

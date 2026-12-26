@@ -16,6 +16,7 @@
 // ============================================================================
 
 #include "../Collections/List.h"
+#include "../String.h"
 #include "../Core/CpuFeatures.h"
 #include "../Core/Types.h"
 #include "../Core/Utility.h"

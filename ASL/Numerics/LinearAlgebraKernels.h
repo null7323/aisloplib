@@ -150,6 +150,34 @@ namespace ASL::Numerics
             {
                 return;
             }
+#if ASL_HAS_RUNTIME_AVX2
+            if (n >= 8 && ::ASL::Detail::RuntimeHasAvx2())
+            {
+                auto avx2Impl = [&]() ASL_AVX2_TARGET
+                {
+                    for (SizeType i = 0; i < m; ++i)
+                    {
+                        Float32* resultRow = output + i * n;
+                        for (SizeType inner = 0; inner < k; ++inner)
+                        {
+                            const Float32 scale = a[i * k + inner];
+                            const Float32* bRow = b + inner * n;
+                            SizeType j = 0;
+                            const __m256 vectorScale = _mm256_set1_ps(scale);
+                            for (; j + 8 <= n; j += 8)
+                            {
+                                const __m256 product = _mm256_mul_ps(vectorScale, _mm256_loadu_ps(bRow + j));
+                                _mm256_storeu_ps(resultRow + j,
+                                    _mm256_add_ps(_mm256_loadu_ps(resultRow + j), product));
+                            }
+                            for (; j < n; ++j) { resultRow[j] += scale * bRow[j]; }
+                        }
+                    }
+                };
+                avx2Impl();
+                return;
+            }
+#endif
             for (SizeType i = 0; i < m; ++i)
             {
                 Float32* resultRow = output + i * n;
@@ -194,6 +222,34 @@ namespace ASL::Numerics
                 return;
             }
             std::memset(output, 0, sizeof(Float64) * m * n);
+#if ASL_HAS_RUNTIME_AVX2
+            if (n >= 4 && ::ASL::Detail::RuntimeHasAvx2())
+            {
+                auto avx2Impl = [&]() ASL_AVX2_TARGET
+                {
+                    for (SizeType i = 0; i < m; ++i)
+                    {
+                        Float64* resultRow = output + i * n;
+                        for (SizeType inner = 0; inner < k; ++inner)
+                        {
+                            const Float64 scale = a[i * k + inner];
+                            const Float64* bRow = b + inner * n;
+                            SizeType j = 0;
+                            const __m256d vectorScale = _mm256_set1_pd(scale);
+                            for (; j + 4 <= n; j += 4)
+                            {
+                                const __m256d product = _mm256_mul_pd(vectorScale, _mm256_loadu_pd(bRow + j));
+                                _mm256_storeu_pd(resultRow + j,
+                                    _mm256_add_pd(_mm256_loadu_pd(resultRow + j), product));
+                            }
+                            for (; j < n; ++j) { resultRow[j] += scale * bRow[j]; }
+                        }
+                    }
+                };
+                avx2Impl();
+                return;
+            }
+#endif
             for (SizeType i = 0; i < m; ++i)
             {
                 Float64* resultRow = output + i * n;
@@ -323,6 +379,36 @@ namespace ASL::Numerics
                                   SizeType m, SizeType k, SizeType n) noexcept
         {
             if (a == nullptr || b == nullptr || c == nullptr) { return; }
+#if ASL_HAS_RUNTIME_AVX2
+            if (n >= 8 && ::ASL::Detail::RuntimeHasAvx2())
+            {
+                auto avx2Impl = [&]() ASL_AVX2_TARGET
+                {
+                    for (SizeType i = 0; i < m; ++i)
+                    {
+                        Float32* row = c + i * n;
+                        for (SizeType j = 0; j < n; ++j) { row[j] = 0.0f; }
+                        for (SizeType p = 0; p < k; ++p)
+                        {
+                            const Float32 factor = a[i * k + p];
+                            const Float32* source = b + p * n;
+                            SizeType j = 0;
+                            const __m256 scale = _mm256_set1_ps(factor);
+                            for (; j + 8 <= n; j += 8)
+                            {
+                                const __m256 target = _mm256_loadu_ps(row + j);
+                                const __m256 source8 = _mm256_loadu_ps(source + j);
+                                _mm256_storeu_ps(row + j,
+                                    _mm256_add_ps(target, _mm256_mul_ps(source8, scale)));
+                            }
+                            for (; j < n; ++j) { row[j] += source[j] * factor; }
+                        }
+                    }
+                };
+                avx2Impl();
+                return;
+            }
+#endif
             for (SizeType i = 0; i < m; ++i)
             {
                 Float32* row = c + i * n;

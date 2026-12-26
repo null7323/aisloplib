@@ -38,11 +38,21 @@
 | `ASL_TEST_ONLY=245,246` | 只跑名字含 245 或 246 的用例（子串匹配、逗号分隔） |
 | `ASL_TEST_SKIP=Net` | 跳过名字含 Net 的用例 |
 | `ASL_TEST_TIMING=1` | 打印最慢的 12 个小节 |
-| `ASL_SIMD=avx2` / `native` | 加 `-mavx2` / `-march=native`（产物可移植性自负） |
+| `ASL_SIMD=avx2` / `native` | 编译期强制加 `-mavx2` / `-march=native`（全部 AVX2 内核内联展开；产物可移植性自负） |
+| `ASL_DISABLE_AVX2=1` | 强制关闭 AVX2（含运行期分派），用于验证 SSE2/标量回退路径 |
 | `ASL_ENABLE_PLATFORM_BINDINGS=0` | 关闭全部平台绑定模块 |
 | `ASL_ENABLE_DRAWING=0` / `ASL_ENABLE_MEDIA=0` | 单独关闭绘图/媒体 |
 
 > 注意：历史变量前缀 `XCL_*` 已随全库更名改为 `ASL_*`；旧脚本请同步修改。
+>
+> **AVX2 运行期分派**：默认构建仍是 x86-64 可移植基线（不传 `-mavx2`），但
+> `ASL/Core/Types.h` 在 clang/GCC x86 目标上启用 `ASL_HAS_RUNTIME_AVX2`：头文件中的
+> AVX2 32 字节内核以 `__attribute__((target("avx2")))` 单独生成，调用点用
+> `Detail::RuntimeHasAvx2()`（CPUID + XCR0 检查，结果缓存）判断，只有当前 CPU 与
+> 操作系统都支持 AVX2 时才执行；不支持时自动退回 SSE2 16 字节或标量。同一份可执行文件
+> 可在老机器上安全运行，在新机器上自动获得 AVX2 路径；`ASL_SIMD=avx2` 则让全部内核
+> 编译期内联，`ASL_DISABLE_AVX2=1` 用于测试回退路径。MSVC 不支持函数级 target 属性，
+> 保持「-mavx2 编译才启用」的编译期路径。
 
 ## 4. 测试组织
 
@@ -55,11 +65,11 @@
 
 | 项目 | 期望 |
 |---|---|
-| `./build.sh check` | 638 个模块头自包含通过；XML 块数约 4.4 万，`invalid=0` |
-| `./build.sh release` | 约 55.2 万检查、12 项既有 IO 临时目录失败、零警告 |
-| `./build.sh debug` | 同上 |
+| `./build.sh check` | 全部模块头自包含通过；XML 块 68,662 / `invalid=0` |
+| `./build.sh release` | 93,553 项检查、6 项既有 IO 临时目录失败、新增轮次零失败 |
+| `./build.sh debug` | 同上（93,553 checks / 6 项既有 IO 失败） |
 
-12 项 IO 失败来自测试环境对临时目录/隔离存储的删除限制，**非回归**；
+6 项 IO 失败来自测试环境对临时目录/隔离存储的删除限制，**非回归**；
 判断回归时只看非 IO 失败是否增加。
 
 ## 6. 新增用例的最小步骤

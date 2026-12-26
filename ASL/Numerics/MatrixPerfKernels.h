@@ -7,7 +7,6 @@
 // ============================================================================
 
 #include "../Core/Types.h"
-#include "../String.h"
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -25,7 +24,7 @@ namespace ASL::Numerics
         /// <summary>静态类，禁止实例化。</summary>
         MatrixPerfKernels() = delete;
 
-        /// <summary>4x4 分块矩阵乘加（寄存器累加 + SSE2 双通道，对比朴素三重循环）。</summary>
+        /// <summary>4x4 分块矩阵乘加（寄存器累加 + AVX2 4 路，对比朴素三重循环）。</summary>
         /// <param name="a">左矩阵（row-major，维度 n×n）。</param>
         /// <param name="b">右矩阵（row-major，维度 n×n）。</param>
         /// <param name="out">结果矩阵（row-major，维度 n×n）。</param>
@@ -34,6 +33,48 @@ namespace ASL::Numerics
         static void MatrixPerfKernelsBlockedMatMul4(const double* a, const double* b, double* out, SizeType n) noexcept
         {
             if (a == nullptr || b == nullptr || out == nullptr) { return; }
+            #if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+            if (n >= 4)
+            {
+                auto avx2Impl = [&]() ASL_AVX2_TARGET
+                {
+                    for (SizeType i = 0; i < n; i += 4)
+                    {
+                        for (SizeType j = 0; j < n; j += 4)
+                        {
+                            __m256d c0 = _mm256_setzero_pd();
+                            __m256d c1 = _mm256_setzero_pd();
+                            __m256d c2 = _mm256_setzero_pd();
+                            __m256d c3 = _mm256_setzero_pd();
+                            const double* a0 = a + (i + 0) * n;
+                            const double* a1 = a + (i + 1) * n;
+                            const double* a2 = a + (i + 2) * n;
+                            const double* a3 = a + (i + 3) * n;
+                            const double* bRow = b + j;
+                            for (SizeType k = 0; k < n; ++k)
+                            {
+                                const __m256d bv = _mm256_loadu_pd(bRow);
+                                c0 = _mm256_add_pd(c0, _mm256_mul_pd(_mm256_set1_pd(a0[k]), bv));
+                                c1 = _mm256_add_pd(c1, _mm256_mul_pd(_mm256_set1_pd(a1[k]), bv));
+                                c2 = _mm256_add_pd(c2, _mm256_mul_pd(_mm256_set1_pd(a2[k]), bv));
+                                c3 = _mm256_add_pd(c3, _mm256_mul_pd(_mm256_set1_pd(a3[k]), bv));
+                                bRow += n;
+                            }
+                            _mm256_storeu_pd(out + (i + 0) * n + j, c0);
+                            _mm256_storeu_pd(out + (i + 1) * n + j, c1);
+                            _mm256_storeu_pd(out + (i + 2) * n + j, c2);
+                            _mm256_storeu_pd(out + (i + 3) * n + j, c3);
+                        }
+                    }
+                };
+            #if ASL_HAS_AVX2
+                avx2Impl();
+                return;
+            #else
+                if (::ASL::Detail::RuntimeHasAvx2()) { avx2Impl(); return; }
+            #endif
+            }
+            #endif
             #if defined(__SSE2__) || defined(_M_X64)
             for (SizeType i = 0; i < n; i += 4)
             {

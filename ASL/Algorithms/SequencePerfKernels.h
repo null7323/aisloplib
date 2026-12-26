@@ -7,7 +7,6 @@
 // ============================================================================
 
 #include "../Core/Types.h"
-#include "../String.h"
 #include <cmath>
 #include <cstdio>
 #include <cstring>
@@ -62,7 +61,7 @@ namespace ASL::Algorithms
             return table[((value & (~value + 1ull)) * 0x03F79D71B4CB0A89ull) >> 58];
         }
 
-        /// <summary>统计缓冲区中目标字节出现次数（8 字节 SWAR 零字节检测，无分支）。</summary>
+        /// <summary>统计缓冲区中目标字节出现次数（AVX2 32 字节比较 + SWAR 兜底，无分支）。</summary>
         /// <param name="data">输入字节缓冲区。</param>
         /// <param name="length">缓冲区长度。</param>
         /// <param name="target">目标字节。</param>
@@ -70,6 +69,37 @@ namespace ASL::Algorithms
         [[nodiscard]] static SizeType SequencePerfKernelsCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept
         {
             if (data == nullptr || length == 0) { return 0; }
+            #if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+            {
+                auto avx2Impl = [&]() ASL_AVX2_TARGET -> SizeType
+                {
+                    const __m256i needle = _mm256_set1_epi8(static_cast<char>(target));
+                    SizeType count = 0;
+                    SizeType index = 0;
+                    for (; index + 64 <= length; index += 64)
+                    {
+                        const __m256i b0 = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(data + index));
+                        const __m256i b1 = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(data + index + 32));
+                        const UInt32 m0 = static_cast<UInt32>(_mm256_movemask_epi8(_mm256_cmpeq_epi8(b0, needle)));
+                        const UInt32 m1 = static_cast<UInt32>(_mm256_movemask_epi8(_mm256_cmpeq_epi8(b1, needle)));
+                        count += static_cast<SizeType>(BitOperations::PopCount(m0) + BitOperations::PopCount(m1));
+                    }
+                    for (; index + 32 <= length; index += 32)
+                    {
+                        const __m256i block = _mm256_loadu_si256(reinterpret_cast<const __m256i*>(data + index));
+                        count += static_cast<SizeType>(BitOperations::PopCount(
+                            static_cast<UInt32>(_mm256_movemask_epi8(_mm256_cmpeq_epi8(block, needle)))));
+                    }
+                    for (; index < length; ++index) { count += data[index] == target ? 1u : 0u; }
+                    return count;
+                };
+            #if ASL_HAS_AVX2
+                return avx2Impl();
+            #else
+                if (length >= 32 && ::ASL::Detail::RuntimeHasAvx2()) { return avx2Impl(); }
+            #endif
+            }
+            #endif
             const UInt64 broadcast = 0x0101010101010101ull * static_cast<UInt64>(target);
             const UInt64 sevens = 0x7F7F7F7F7F7F7F7Full;
             const UInt64 high = 0x8080808080808080ull;

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChannelPerfKernels::ChannelPerfKernelsTrailingZeros64（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Channels.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Channels.html">Channels</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ChannelPerfKernels::ChannelPerfKernelsTrailingZeros64</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Channels/ChannelPerfKernels.h</code> · 第 87 行 · 命名空间 <code>ASL::Channels</code></p>
+<h2>签名</h2>
+<pre><code>static int ChannelPerfKernelsTrailingZeros64(UInt64 value) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>64 位尾部零计数（De Bruijn 乘法查表，O(1) 无循环）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::ChannelPerfKernelsTrailingZeros64(...)</code> 直接调用，无需实例。 返回类型：<code>int</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>UInt64</code></td><td>输入 64 位字。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>int</code></li>
+<li><strong>返回说明</strong>：尾部连续零位个数；输入 0 返回 64。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Channels/ChannelPerfKernels.h&quot;
+
+ASL::Channels::ChannelPerfKernels::ChannelPerfKernelsTrailingZeros64(1);</code></pre>
+<h2>预期结果</h2>
+<p>尾部连续零位个数；输入 0 返回 64。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Channels/method/ChannelPerfKernels_ChannelPerfKernels~836d094701.html">ChannelPerfKernels::ChannelPerfKernels</a> <span class="badge">方法</span></li><li><a href="../../Channels/method/ChannelPerfKernels_ChannelPerfKernelsCountByte~d1bd546014.html">ChannelPerfKernels::ChannelPerfKernelsCountByte</a> <span class="badge">方法</span></li><li><a href="../../Channels/method/ChannelPerfKernels_ChannelPerfKernelsTrailingZeros64~1532af9578.html">ChannelPerfKernels::ChannelPerfKernelsTrailingZeros64</a> <span class="badge">方法</span></li><li><a href="../../Channels/method/ChannelPerfKernels_ChannelPerfKernelsHash64~398f9fa13a.html">ChannelPerfKernels::ChannelPerfKernelsHash64</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>
