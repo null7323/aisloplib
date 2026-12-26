@@ -18,3 +18,4 @@
 #include "GeneticCode.h"
 #include "Sequence.h"
 #include "Phylogenetics.h"
+#include "GenomePerfKernels.h"

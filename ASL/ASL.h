@@ -4479,3 +4479,4 @@
 #include "Mathematics/ApproxLog10Lite.h"
 #include "Agent/ToolArgKernels.h"
 #include "Algorithms/SequencePerfKernels.h"
+#include "Bioinformatics/GenomePerfKernels.h"
