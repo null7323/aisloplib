@@ -55,3 +55,4 @@
 #include "RiscV/Rv32Dominance.h"
 #include "ProcessScheduler.h"
 #include "Chip8.h"
+#include "DecodePerfKernels.h"
