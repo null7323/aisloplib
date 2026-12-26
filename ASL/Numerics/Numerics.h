@@ -31,3 +31,4 @@
 #include "Complex.h"
 #include "FixedPoint.h"
 #include "Geometry.h"
+#include "MatrixPerfKernels.h"

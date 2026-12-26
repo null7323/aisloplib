@@ -4512,3 +4512,4 @@
 #include "Microsoft/Win32TextPerfKernels.h"
 #include "Net/PacketScanPerfKernels.h"
 #include "Network/ProtocolPerfKernels.h"
+#include "Numerics/MatrixPerfKernels.h"
