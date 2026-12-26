@@ -23,4 +23,5 @@
     #include "Windows/WindowsApi.h"
     #include "Windows/InputDevices.h"
     #include "Windows/Windowing.h"
+#include "SysInfoPerfKernels.h"
 #endif
