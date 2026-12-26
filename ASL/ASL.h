@@ -4505,3 +4505,4 @@
 #include "Imaging/PixelRowPerfKernels.h"
 #include "Internal/InternalBitsPerfKernels.h"
 #include "Linq/QueryPerfKernels.h"
+#include "MachineLearning/TensorPerfKernels.h"

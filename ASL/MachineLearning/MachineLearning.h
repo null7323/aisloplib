@@ -71,3 +71,4 @@
 #include "Bandits.h"
 #include "HnswIndex.h"
 #include "GaussianMixture.h"
+#include "TensorPerfKernels.h"
