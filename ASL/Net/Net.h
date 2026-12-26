@@ -2261,6 +2261,7 @@ namespace ASL::Net
 #include "../Core/Types.h"
 #include "../Collections/List.h"
 #include "../String.h"
+#include "PacketScanPerfKernels.h"
 
 namespace ASL::Net
 {

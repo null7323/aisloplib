@@ -4510,3 +4510,4 @@
 #include "Media/AudioSamplePerfKernels.h"
 #include "Memory/ArenaBitsPerfKernels.h"
 #include "Microsoft/Win32TextPerfKernels.h"
+#include "Net/PacketScanPerfKernels.h"
