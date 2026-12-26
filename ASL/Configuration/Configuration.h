@@ -340,6 +340,7 @@ namespace ASL::Configuration
 
 #include "../Core/Types.h"
 #include "../String.h"
+#include "ConfigKeyPerfKernels.h"
 
 namespace ASL::Configuration
 {

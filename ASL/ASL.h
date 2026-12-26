@@ -4487,3 +4487,4 @@
 #include "Collections/BitsetPerfKernels.h"
 #include "ComponentModel/PropertyPerfKernels.h"
 #include "Compression/CodecPerfKernels.h"
+#include "Configuration/ConfigKeyPerfKernels.h"
