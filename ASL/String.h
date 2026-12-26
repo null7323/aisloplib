@@ -1321,6 +1321,12 @@ namespace ASL
             Collections::List<BasicStringView> parts;
             const bool trimEntries = HasFlag(options, StringSplitOptions::TrimEntries);
             const bool removeEmpty = HasFlag(options, StringSplitOptions::RemoveEmptyEntries);
+            // 轻量容量预估：长文本按平均 64 字节一个字段预留，避免 8→16→32→64
+            // 的多次 2 倍扩容；短文本不预留（List 默认容量 8 已容纳常见 8 字段）。
+            if (viewLength > 256)
+            {
+                parts.Reserve(viewLength / 64);
+            }
 
             // 单遍整块扫描：每 16/32 字节做一次 SIMD 比较，命中位图里按位
             // 取出所有分隔符位置。旧实现每段调一次 Traits::Find，短字段
@@ -1946,48 +1952,63 @@ namespace ASL
         using ViewType = BasicStringView<CharT, Traits>;
 
         /// <summary>
-        /// 内联缓冲容量：与 std::string 同为「两个指针减一个字节」的预算。
+        /// 内联缓冲容量：与容量字段共用同一块 24 字节存储（无额外对象体积）。
         /// </summary>
         /// <remarks>
-        /// <c>char</c> 在 64 位下是 15，<c>char16_t</c>/<c>wchar_t</c> 是 7，
-        /// <c>char32_t</c> 是 3。空串与短串完全不需要堆分配。
+        /// 容量字段与内联缓冲放在 union 里，对象仍是 3 个机器字 + 24 字节：
+        /// 64 位下 <c>char</c> 是 23，<c>char16_t</c>/<c>wchar_t</c> 是 11，
+        /// <c>char32_t</c> 是 5。17 字符键、18~22 字符的浮点文本等常见
+        /// 字符串因此不再堆分配；堆模式才读写 <c>storage.textCapacity</c>。
         /// </remarks>
         static constexpr SizeType InlineCapacity =
-            ((2 * sizeof(void*) - 1) / sizeof(CharT)) > 0
-                ? ((2 * sizeof(void*) - 1) / sizeof(CharT)) : 1;
+            ((3 * sizeof(void*) - 1) / sizeof(CharT)) > 0
+                ? ((3 * sizeof(void*) - 1) / sizeof(CharT)) : 1;
 
     private:
         // 存储模型：自持、可变、恒以 '\0' 结尾。
-        //   characters 永远指向有效缓冲（inlineBuffer 或堆），不再有 nullptr 状态；
-        //   是否为堆缓冲由 `characters != inlineBuffer` 判定。
+        //   characters 永远指向有效缓冲（storage.inlineBuffer 或堆），不再有 nullptr 状态；
+        //   是否为堆缓冲由 `characters != storage.inlineBuffer` 判定。
         //   拷贝 = 深拷贝（值语义），移动 = 窃取或内联搬运。
         /// <summary>指向当前字符缓冲的指针，恒指向内联缓冲或堆缓冲，不会为 nullptr。</summary>
         CharT* characters;
         /// <summary>当前字符数，不含结尾的空字符。</summary>
         SizeType textLength;
-        /// <summary>当前缓冲区可容纳的字符数，不含结尾空字符。</summary>
-        SizeType textCapacity;
-        CharT inlineBuffer[InlineCapacity + 1];
+        /// <summary>容量字段（仅堆模式有效）与内联缓冲共享 24 字节存储。</summary>
+        union CompactStorage
+        {
+            /// <summary>堆模式下的字符容量（不含结尾空字符）；内联模式下此成员不可读。</summary>
+            SizeType textCapacity;
+            /// <summary>内联模式下的就地字符缓冲。</summary>
+            CharT inlineBuffer[InlineCapacity + 1];
+        };
+        /// <summary>容量字段或内联缓冲（同一块存储，按当前是否内联区分）。</summary>
+        CompactStorage storage;
 
         /// <summary>当前是否使用内联缓冲。</summary>
         /// <returns>使用内联缓冲时为 true。</returns>
-        [[nodiscard]] bool IsInline() const noexcept { return characters == inlineBuffer; }
+        [[nodiscard]] bool IsInline() const noexcept { return characters == storage.inlineBuffer; }
+
+        /// <summary>当前有效容量：内联模式返回 InlineCapacity，堆模式返回容量字段。</summary>
+        /// <returns>可容纳的字符数（不含结尾空字符）。</returns>
+        [[nodiscard]] SizeType CurrentCapacity() const noexcept
+        {
+            return characters == storage.inlineBuffer ? InlineCapacity : storage.textCapacity;
+        }
 
         /// <summary>重置为空串（指回内联缓冲）。不释放堆内存，调用方负责先释放。</summary>
         /// <remarks>无返回值；重置后 characters 指回内联缓冲，Length 为 0。</remarks>
         void ResetToEmpty() noexcept
         {
-            characters = inlineBuffer;
+            characters = storage.inlineBuffer;
             textLength = 0;
-            textCapacity = InlineCapacity;
-            inlineBuffer[0] = CharT(0);
+            storage.inlineBuffer[0] = CharT(0);
         }
 
         /// <summary>释放自持的堆缓冲（若有）。</summary>
         /// <remarks>无返回值；仅当 characters 指向堆缓冲时释放，内联缓冲不受影响。</remarks>
         void ReleaseHeap() noexcept
         {
-            if (characters != nullptr && characters != inlineBuffer)
+            if (characters != nullptr && characters != storage.inlineBuffer)
             {
                 delete[] characters;
             }
@@ -2006,11 +2027,11 @@ namespace ASL
         /// <remarks>无返回值；容量已足够时直接返回，否则按 2 倍增长重新分配并复制原有内容。</remarks>
         void EnsureCapacity(SizeType required)
         {
-            if (required <= textCapacity)
+            if (required <= CurrentCapacity())
             {
                 return;
             }
-            SizeType newCapacity = textCapacity;
+            SizeType newCapacity = CurrentCapacity();
             while (newCapacity < required)
             {
                 newCapacity = newCapacity * 2 + 8;
@@ -2026,7 +2047,37 @@ namespace ASL
             fresh[textLength] = CharT(0);
             ReleaseHeap();
             characters = fresh;
-            textCapacity = newCapacity;
+            storage.textCapacity = newCapacity;
+        }
+
+        /// <summary>Append 的慢路径：容量不足或与自身缓冲重叠（保证热路径可内联）。</summary>
+        /// <param name="text">源字符指针（非空且 length 大于 0）。</param>
+        /// <param name="length">追加字符数。</param>
+        /// <param name="required">追加后的目标长度。</param>
+        /// <returns>自身引用。</returns>
+        BasicString& AppendSlow(const CharT* text, SizeType length, SizeType required)
+        {
+            const bool overlaps = text >= characters && text < characters + textLength;
+            if (overlaps)
+            {
+                // 自追加：先拷到临时缓冲，再扩容写入，否则扩容会释放源。
+                CharT* temporary = new CharT[length];
+                std::memcpy(static_cast<void*>(temporary), static_cast<const void*>(text),
+                            length * sizeof(CharT));
+                EnsureCapacity(required);
+                std::memcpy(static_cast<void*>(characters + textLength),
+                            static_cast<const void*>(temporary), length * sizeof(CharT));
+                delete[] temporary;
+            }
+            else
+            {
+                EnsureCapacity(required);
+                std::memcpy(static_cast<void*>(characters + textLength),
+                            static_cast<const void*>(text), length * sizeof(CharT));
+            }
+            textLength = required;
+            characters[textLength] = CharT(0);
+            return *this;
         }
 
         /// <summary>
@@ -2044,12 +2095,12 @@ namespace ASL
             if (length <= InlineCapacity)
             {
                 result.textLength = length;
-                result.inlineBuffer[length] = CharT(0);
+                result.storage.inlineBuffer[length] = CharT(0);
                 return result;
             }
             result.characters = new CharT[length + 1];
             result.textLength = length;
-            result.textCapacity = length;
+            result.storage.textCapacity = length;
             result.characters[length] = CharT(0);
             return result;
         }
@@ -2099,10 +2150,9 @@ namespace ASL
         /// <param name="count">重复次数。</param>
         void FillWith(CharT value, SizeType count) noexcept
         {
-            characters = inlineBuffer;
-            textCapacity = InlineCapacity;
+            characters = storage.inlineBuffer;
             textLength = 0;
-            inlineBuffer[0] = CharT(0);
+            storage.inlineBuffer[0] = CharT(0);
             if (count == 0)
             {
                 return;
@@ -2111,14 +2161,14 @@ namespace ASL
             {
                 for (SizeType i = 0; i < count; ++i)
                 {
-                    inlineBuffer[i] = value;
+                    storage.inlineBuffer[i] = value;
                 }
                 textLength = count;
-                inlineBuffer[count] = CharT(0);
+                storage.inlineBuffer[count] = CharT(0);
                 return;
             }
             characters = new CharT[count + 1];
-            textCapacity = count;
+            storage.textCapacity = count;
             if constexpr (sizeof(CharT) == 1)
             {
                 std::memset(static_cast<void*>(characters),
@@ -2232,12 +2282,12 @@ namespace ASL
             {
                 if (length != 0)
                 {
-                    std::memcpy(static_cast<void*>(inlineBuffer),
+                    std::memcpy(static_cast<void*>(storage.inlineBuffer),
                                 static_cast<const void*>(text),
                                 length * sizeof(CharT));
                 }
                 textLength = length;
-                inlineBuffer[length] = CharT(0);
+                storage.inlineBuffer[length] = CharT(0);
                 return;
             }
             AssignRange(text, length);
@@ -2281,25 +2331,24 @@ namespace ASL
         /// </remarks>
         BasicString(const CharT* text, SizeType length)
         {
-            characters = inlineBuffer;
-            textCapacity = InlineCapacity;
+            characters = storage.inlineBuffer;
             if (text == nullptr || length == 0)
             {
                 textLength = 0;
-                inlineBuffer[0] = CharT(0);
+                storage.inlineBuffer[0] = CharT(0);
                 return;
             }
             if (length <= InlineCapacity)
             {
-                std::memcpy(static_cast<void*>(inlineBuffer),
+                std::memcpy(static_cast<void*>(storage.inlineBuffer),
                             static_cast<const void*>(text),
                             length * sizeof(CharT));
                 textLength = length;
-                inlineBuffer[length] = CharT(0);
+                storage.inlineBuffer[length] = CharT(0);
                 return;
             }
             characters = new CharT[length + 1];
-            textCapacity = length;
+            storage.textCapacity = length;
             std::memcpy(static_cast<void*>(characters),
                         static_cast<const void*>(text),
                         length * sizeof(CharT));
@@ -2331,9 +2380,8 @@ namespace ASL
         /// <param name="view">源视图，可为空。</param>
         /// <remarks>无返回值；显式构造，按视图内容深拷贝。</remarks>
         explicit BasicString(ViewType view)
+            : BasicString(view.Data(), view.Length())
         {
-            ResetToEmpty();
-            AssignRange(view.Data(), view.Length());
         }
 
         /// <summary>
@@ -2343,8 +2391,29 @@ namespace ASL
         /// <remarks>无返回值；构造完成后两者各自持有独立缓冲，互不影响。</remarks>
         BasicString(const BasicString& other)
         {
-            ResetToEmpty();
-            AssignRange(other.characters, other.textLength);
+            // 拷贝构造目标必为空串：按长度一次到位分配，省掉 AssignRange 里的
+            // 自重叠判定与 EnsureCapacity 的倍增计算（ToString / 拷贝热路径）。
+            const SizeType length = other.textLength;
+            if (length <= InlineCapacity)
+            {
+                characters = storage.inlineBuffer;
+                textLength = length;
+                if (length != 0)
+                {
+                    std::memcpy(static_cast<void*>(storage.inlineBuffer),
+                                static_cast<const void*>(other.characters),
+                                length * sizeof(CharT));
+                }
+                storage.inlineBuffer[length] = CharT(0);
+                return;
+            }
+            characters = new CharT[length + 1];
+            textLength = length;
+            storage.textCapacity = length;
+            std::memcpy(static_cast<void*>(characters),
+                        static_cast<const void*>(other.characters),
+                        length * sizeof(CharT));
+            characters[length] = CharT(0);
         }
 
         /// <summary>移动构造：窃取堆缓冲；内联串则搬运内容，源串变为空串</summary>
@@ -2352,11 +2421,11 @@ namespace ASL
         /// <remarks>noexcept，无返回值；移动后 other 仍可正常使用。</remarks>
         BasicString(BasicString&& other) noexcept
         {
-            if (other.characters != other.inlineBuffer)
+            if (other.characters != other.storage.inlineBuffer)
             {
                 characters = other.characters;
                 textLength = other.textLength;
-                textCapacity = other.textCapacity;
+                storage.textCapacity = other.storage.textCapacity;
                 other.ResetToEmpty();
             }
             else
@@ -2364,8 +2433,8 @@ namespace ASL
                 ResetToEmpty();
                 if (other.textLength != 0)
                 {
-                    std::memcpy(static_cast<void*>(inlineBuffer),
-                                static_cast<const void*>(other.inlineBuffer),
+                    std::memcpy(static_cast<void*>(storage.inlineBuffer),
+                                static_cast<const void*>(other.storage.inlineBuffer),
                                 (other.textLength + 1) * sizeof(CharT));
                     textLength = other.textLength;
                 }
@@ -2393,11 +2462,11 @@ namespace ASL
             if (this != &other)
             {
                 ReleaseHeap();
-                if (other.characters != other.inlineBuffer)
+                if (other.characters != other.storage.inlineBuffer)
                 {
                     characters = other.characters;
                     textLength = other.textLength;
-                    textCapacity = other.textCapacity;
+                    storage.textCapacity = other.storage.textCapacity;
                     other.ResetToEmpty();
                 }
                 else
@@ -2405,8 +2474,8 @@ namespace ASL
                     ResetToEmpty();
                     if (other.textLength != 0)
                     {
-                        std::memcpy(static_cast<void*>(inlineBuffer),
-                                    static_cast<const void*>(other.inlineBuffer),
+                        std::memcpy(static_cast<void*>(storage.inlineBuffer),
+                                    static_cast<const void*>(other.storage.inlineBuffer),
                                     (other.textLength + 1) * sizeof(CharT));
                         textLength = other.textLength;
                     }
@@ -2631,11 +2700,11 @@ namespace ASL
 
         /// <summary>当前已分配的字符容量（不含结尾 '\0'）。</summary>
         /// <returns>可容纳的字符数，恒不小于 Length()。</returns>
-        [[nodiscard]] SizeType Capacity() const noexcept { return textCapacity; }
+        [[nodiscard]] SizeType Capacity() const noexcept { return CurrentCapacity(); }
 
         /// <summary>是否正在使用内联缓冲（诊断用：确认短串没有堆分配）。</summary>
         /// <returns>characters 指向内联缓冲时返回 true。</returns>
-        [[nodiscard]] bool IsInlineStorage() const noexcept { return characters == inlineBuffer; }
+        [[nodiscard]] bool IsInlineStorage() const noexcept { return characters == storage.inlineBuffer; }
 
         /// <summary>预留容量，避免后续追加反复重分配。</summary>
         /// <param name="capacity">期望的字符容量；不大于当前容量时不动作。</param>
@@ -2688,7 +2757,20 @@ namespace ASL
         /// <summary>追加一个字符。</summary>
         /// <param name="value">要追加的字符。</param>
         /// <remarks>无返回值；必要时扩容，追加后重新写入结尾空字符。</remarks>
-        void PushBack(CharT value)
+        ASL_FORCEINLINE void PushBack(CharT value)
+        {
+            if (textLength < CurrentCapacity())
+            {
+                characters[textLength++] = value;
+                characters[textLength] = CharT(0);
+                return;
+            }
+            PushBackSlow(value);
+        }
+
+        /// <summary>PushBack 的慢路径：容量不足时扩容后再写入。</summary>
+        /// <param name="value">要追加的字符。</param>
+        void PushBackSlow(CharT value)
         {
             EnsureCapacity(textLength + 1);
             characters[textLength++] = value;
@@ -2699,16 +2781,17 @@ namespace ASL
         /// <param name="text">源起始位置。</param>
         /// <param name="length">字符数。</param>
         /// <returns>自身引用。</returns>
-        BasicString& Append(const CharT* text, SizeType length)
+        ASL_FORCEINLINE BasicString& Append(const CharT* text, SizeType length)
         {
             if (text == nullptr || length == 0)
             {
                 return *this;
             }
             const SizeType required = textLength + length;
-            // 快速路径：容量够且不与自身缓冲重叠时直接写，省掉一次分支嵌套。
-            // 追加的典型用法（StringBuilder、日志拼接）几乎都落在这条路径上。
-            if (required <= textCapacity && (text < characters || text >= characters + textLength))
+            // 热路径强制内联：容量够且不与自身缓冲重叠时直接写。
+            // 慢路径独立成函数，避免整个 Append 因体积过大被编译器放弃内联
+            // （每次追加 25 条序言/尾声指令，1000 次追加约多 2.5 us）。
+            if (required <= CurrentCapacity() && (text < characters || text >= characters + textLength))
             {
                 std::memcpy(static_cast<void*>(characters + textLength),
                             static_cast<const void*>(text), length * sizeof(CharT));
@@ -2716,27 +2799,7 @@ namespace ASL
                 characters[textLength] = CharT(0);
                 return *this;
             }
-            const bool overlaps = text >= characters && text < characters + textLength;
-            if (overlaps)
-            {
-                // 自追加：先拷到临时缓冲，再扩容写入，否则扩容会释放源。
-                CharT* temporary = new CharT[length];
-                std::memcpy(static_cast<void*>(temporary), static_cast<const void*>(text),
-                            length * sizeof(CharT));
-                EnsureCapacity(required);
-                std::memcpy(static_cast<void*>(characters + textLength),
-                            static_cast<const void*>(temporary), length * sizeof(CharT));
-                delete[] temporary;
-            }
-            else
-            {
-                EnsureCapacity(required);
-                std::memcpy(static_cast<void*>(characters + textLength),
-                            static_cast<const void*>(text), length * sizeof(CharT));
-            }
-            textLength = required;
-            characters[textLength] = CharT(0);
-            return *this;
+            return AppendSlow(text, length, required);
         }
 
         /// <summary>追加 C 字符串。</summary>
@@ -2830,22 +2893,21 @@ namespace ASL
         /// <remarks>无返回值；容量已恰好或不足时直接返回，否则重新分配并复制。</remarks>
         void ShrinkToFit()
         {
-            if (characters == inlineBuffer)
+            if (characters == storage.inlineBuffer)
             {
                 return;
             }
             if (textLength <= InlineCapacity)
             {
                 CharT* old = characters;
-                std::memcpy(static_cast<void*>(inlineBuffer),
+                std::memcpy(static_cast<void*>(storage.inlineBuffer),
                             static_cast<const void*>(old),
                             (textLength + 1) * sizeof(CharT));
-                characters = inlineBuffer;
-                textCapacity = InlineCapacity;
+                characters = storage.inlineBuffer;
                 delete[] old;
                 return;
             }
-            if (textCapacity <= textLength)
+            if (CurrentCapacity() <= textLength)
             {
                 return;
             }
@@ -2855,7 +2917,7 @@ namespace ASL
                         (textLength + 1) * sizeof(CharT));
             delete[] characters;
             characters = fresh;
-            textCapacity = textLength;
+            storage.textCapacity = textLength;
         }
 
         /// <summary>交换两个字符串的内容。</summary>

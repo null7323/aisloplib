@@ -274,35 +274,43 @@ namespace ASL::Mathematics
         /// <summary>e^x 近似。</summary>
         /// <param name="x">指数。</param>
         /// <returns>e^x；下溢返回 0，上溢返回极大值。</returns>
+        /// <remarks>
+        /// 使用 magic-number 就近取整（无分支）把 x 归一化到 |r| &lt;= ln2/2，
+        /// 再用 7 阶 Estrin 多项式并行求值，最后把整数指数直接加到 double 的
+        /// 指数位域（一次整数加法替代乘法缩放）。相对误差约 2.6e-9。
+        /// </remarks>
         [[nodiscard]] static double Exp(double x) noexcept
         {
+            if (!(x > -708.0)) { return x > 709.0 ? 1.0e308 : 0.0; }
             if (x > 709.0) { return 1.0e308; }
-            if (x < -745.0) { return 0.0; }
-            const double scaled = x * InvLn2;
-            // 就近取整（而非向下取整）：保证 |r| <= ln2/2，7 阶多项式误差降到 1e-8 内。
-            const double k = scaled >= 0.0
-                ? static_cast<double>(static_cast<long long>(scaled + 0.5))
-                : static_cast<double>(static_cast<long long>(scaled - 0.5));
-            const double remainder = x - k * Ln2;
-            // 7 阶 Estrin 求值：|r| <= ln2/2，截断误差约 r^8/8! < 3e-9。
-            // 与 Horner 的串行依赖链不同，四个奇偶对并行求值，关键路径短一半，
-            // 且不含原逐项实现里的 12 次除法。
-            const double r2 = remainder * remainder;
-            const double r4 = r2 * r2;
-            const double p01 = 1.0 + remainder;
-            const double p23 = 0.5 + remainder * (1.0 / 6.0);
-            const double p45 = (1.0 / 24.0) + remainder * (1.0 / 120.0);
-            const double p67 = (1.0 / 720.0) + remainder * (1.0 / 5040.0);
-            const double low = p01 + r2 * p23;
-            const double high = p45 + r2 * p67;
-            return ScaleByPowerOfTwo(low + r4 * high, static_cast<int>(k));
+            union
+            {
+                double asDouble;
+                UInt64 asBits;
+            } rounded;
+            rounded.asDouble = x * InvLn2 + RoundMagic;
+            const Int32 k = static_cast<Int32>(static_cast<UInt32>(rounded.asBits));
+            const double remainder = x - (rounded.asDouble - RoundMagic) * Ln2;
+            return ScaleByPowerOfTwoBits(ExpPoly(remainder), k);
         }
         /// <summary>2^x 近似。</summary>
         /// <param name="x">指数。</param>
         /// <returns>2^x；溢出返回极大值，下溢返回 0。</returns>
+        /// <remarks>直接由 x 取整得到指数位与 |r| &lt;= 1/2 的小数部分，免去与 ln2 的往返换算。</remarks>
         [[nodiscard]] static double Exp2(double x) noexcept
         {
-            return Exp(x * Ln2);
+            if (!(x > -1021.0)) { return x > 1024.0 ? 1.0e308 : 0.0; }
+            // k=1024 已超出可表示的二进制指数域，极端区间回退到标准库保持精确。
+            if (x > 1023.0) { return std::exp2(x); }
+            union
+            {
+                double asDouble;
+                UInt64 asBits;
+            } rounded;
+            rounded.asDouble = x + RoundMagic;
+            const Int32 k = static_cast<Int32>(static_cast<UInt32>(rounded.asBits));
+            const double remainder = (x - (rounded.asDouble - RoundMagic)) * Ln2;
+            return ScaleByPowerOfTwoBits(ExpPoly(remainder), k);
         }
         /// <summary>自然对数近似（相对误差约 1e-9）。</summary>
         /// <param name="x">正实数。</param>
@@ -388,6 +396,35 @@ namespace ASL::Mathematics
         static constexpr double Ln2 = 0.69314718055994530942;
         /// <summary>1/ln2。</summary>
         static constexpr double InvLn2 = 1.44269504088896340736;
+        /// <summary>magic 常数 1.5 * 2^52：与有限浮点数相加时低 32 位直接是就近取整后的整数。</summary>
+        static constexpr double RoundMagic = 6755399441055744.0;
+        /// <summary>e^r 的 7 阶 Estrin 多项式（|r| &lt;= ln2/2），截断误差约 2.6e-9。</summary>
+        /// <param name="r">已归约的余数。</param>
+        /// <returns>e^r 近似值，落在 [0.707, 1.414]。</returns>
+        [[nodiscard]] static double ExpPoly(double r) noexcept
+        {
+            const double r2 = r * r;
+            const double r4 = r2 * r2;
+            const double low = (1.0 + r) + r2 * (0.5 + r * (1.0 / 6.0));
+            const double high = ((1.0 / 24.0) + r * (1.0 / 120.0))
+                              + r2 * ((1.0 / 720.0) + r * (1.0 / 5040.0));
+            return low + r4 * high;
+        }
+        /// <summary>把 2^k 直接加到数值的 double 指数位（k 需在 [-1022, 1023]）。</summary>
+        /// <param name="value">已归一化到 [0.707, 1.414] 的尾数因子。</param>
+        /// <param name="exponent">二进制指数。</param>
+        /// <returns>value * 2^exponent。</returns>
+        [[nodiscard]] static double ScaleByPowerOfTwoBits(double value, Int32 exponent) noexcept
+        {
+            union
+            {
+                double asDouble;
+                UInt64 asBits;
+            } rep;
+            rep.asDouble = value;
+            rep.asBits += static_cast<UInt64>(exponent) << 52;
+            return rep.asDouble;
+        }
         /// <summary>乘 2 的整数次幂。</summary>
         /// <param name="value">底数。</param>
         /// <param name="exponent">指数。</param>

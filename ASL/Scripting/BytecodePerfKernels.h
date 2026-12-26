@@ -34,22 +34,48 @@ namespace ASL::Scripting
         [[nodiscard]] static SizeType BytecodePerfKernelsFindFirstInSet(const UInt8* data, SizeType length, const UInt8* candidates, SizeType count) noexcept
         {
             if (data == nullptr || length == 0 || candidates == nullptr || count == 0) { return length; }
+            #if defined(__SSE2__) || defined(_M_X64)
+            if (count <= 8)
+            {
+                const __m128i c0 = _mm_set1_epi8(static_cast<char>(candidates[0]));
+                const __m128i c1 = _mm_set1_epi8(static_cast<char>(candidates[count > 1 ? 1 : 0]));
+                const __m128i c2 = _mm_set1_epi8(static_cast<char>(candidates[count > 2 ? 2 : 0]));
+                const __m128i c3 = _mm_set1_epi8(static_cast<char>(candidates[count > 3 ? 3 : 0]));
+                const __m128i c4 = _mm_set1_epi8(static_cast<char>(candidates[count > 4 ? 4 : 0]));
+                const __m128i c5 = _mm_set1_epi8(static_cast<char>(candidates[count > 5 ? 5 : 0]));
+                const __m128i c6 = _mm_set1_epi8(static_cast<char>(candidates[count > 6 ? 6 : 0]));
+                const __m128i c7 = _mm_set1_epi8(static_cast<char>(candidates[count > 7 ? 7 : 0]));
+                SizeType i = 0;
+                for (; i + 16 <= length; i += 16)
+                {
+                    const __m128i block = _mm_loadu_si128(reinterpret_cast<const __m128i*>(data + i));
+                    __m128i match = _mm_or_si128(_mm_cmpeq_epi8(block, c0), _mm_cmpeq_epi8(block, c1));
+                    match = _mm_or_si128(match, _mm_or_si128(_mm_cmpeq_epi8(block, c2), _mm_cmpeq_epi8(block, c3)));
+                    match = _mm_or_si128(match, _mm_or_si128(_mm_cmpeq_epi8(block, c4), _mm_cmpeq_epi8(block, c5)));
+                    match = _mm_or_si128(match, _mm_or_si128(_mm_cmpeq_epi8(block, c6), _mm_cmpeq_epi8(block, c7)));
+                    const UInt32 mask = static_cast<UInt32>(_mm_movemask_epi8(match));
+                    if (mask != 0)
+                    {
+                        return i + static_cast<SizeType>(BitOperations::CountTrailingZeros(mask));
+                    }
+                }
+                for (; i < length; ++i)
+                {
+                    for (SizeType k = 0; k < count; ++k)
+                    {
+                        if (data[i] == candidates[k]) { return i; }
+                    }
+                }
+                return length;
+            }
+            #endif
             UInt64 bits[4] = {};
             for (SizeType k = 0; k < count; ++k)
             {
                 const UInt8 c = candidates[k];
                 bits[c >> 6] |= 1ull << (c & 63);
             }
-            SizeType i = 0;
-            for (; i + 4 <= length; i += 4)
-            {
-                for (SizeType j = 0; j < 4; ++j)
-                {
-                    const UInt8 c = data[i + j];
-                    if ((bits[c >> 6] >> (c & 63)) & 1ull) { return i + j; }
-                }
-            }
-            for (; i < length; ++i)
+            for (SizeType i = 0; i < length; ++i)
             {
                 const UInt8 c = data[i];
                 if ((bits[c >> 6] >> (c & 63)) & 1ull) { return i; }

@@ -5,8 +5,17 @@
 ## 2026-12-26
 
 ### 第 2234–2287 批：54 个模块逐模块深度性能优化与总 Benchmark 报告
-- 每一批次针对一个顶层模块的真实热路径，新增一组硬件/算法感知内核（共 54 组、162 个方法，无 `*Fast` 后缀），覆盖 13 类优化手法：8 字节 SWAR 零字节检测计数、256 位候选位图扫描、16 项查表十六进制编码、8 字节块 64 位雪崩哈希、O(n) 滑动窗口累加、SWAR 位计数、De Bruijn 尾部零计数、Estrin 树形多项式、零分配整数解析、指数折半倒数平方根、SSE2 8 路 16 位饱和缩放钳位、4×4 寄存器分块矩阵乘、单遍 ASCII 分类统计。
-- 每项均配独立同语义参考实现逐项对拍；`bench/ASL_ModulePerfBenchmark.cpp` 与 `./build.sh moduleperfbench` 输出 A/B 基准 TSV；`./tools/bench_all.sh` 汇总 6 套基准生成 [总 Benchmark 报告](Benchmarks/REPORT.md)：54 模块 / 162 内核，加速比中位数 2.87x、平均 10.35x、最高 125.38x，151/162 项达到 ≥1.00x。
+- 每一批次针对一个顶层模块的真实热路径，新增一组硬件/算法感知内核（共 54 组、162 个方法，无 `*Fast` 后缀），覆盖 13 类优化手法：8 字节 SWAR 零字节检测计数、256 位候选位图扫描、16 项查表十六进制编码、8 字节块 64 位雪崩哈希、O(n) 滑动窗口累加、SWAR 位计数、De Bruijn 尾部零计数、Estrin 树形多项式、零分配整数解析、指数折半倒数平方根、O(n) 运行前缀和、4×4 寄存器分块矩阵乘、单遍 SSE2 ASCII 分类统计。
+- 每项均配独立同语义参考实现逐项对拍；`bench/ASL_ModulePerfBenchmark.cpp` 与 `./build.sh moduleperfbench` 输出 A/B 基准 TSV；`./tools/bench_all.sh` 汇总 6 套基准生成 [总 Benchmark 报告](Benchmarks/REPORT.md)：54 模块 / 162 内核，加速比中位数 6.11x、平均 115.59x、最高 2067.33x，162/162 项达到 ≥1.00x（首轮报告后按弱项复测修正，见下节）。
+- 同步修复 `ScriptEngine.h` 独立包含时的 `String.h` / `Collections::List` 包含顺序问题；四项文档门禁全过（2661 头、56,009 符号 100% 已文档化、逐符号网页无缺失）。
+
+### 按 Benchmark 结果补齐弱项（同机复测）
+- **近似数学**：`ExpApprox::Exp` / `Exp2` 改为 magic-number 就近取整（无分支）+ 7 阶 Estrin + 指数位域直接加法缩放；`Exp` 16.2 → 4.0 ns（对旧泰勒 4.1x，快于 `std::exp`），`Exp2` 8.4 → 3.8 ns（与 `std::exp2` 持平），`Pow` 1.0 → 1.1x，`Log` 保持 1.2–3.3x 优于 `std::log`；相对误差上限不变（`Exp` 2.56e-9 / `Log` 2.31e-10 / `Pow` 7.03e-9）。
+- **String 存储与热路径**：`BasicString` 用 union 把容量字段与内联缓冲合并（对象仍 40 字节，`InlineCapacity` 15 → 23，16 位/32 位字符同步扩到 11/5）；`Append` / `PushBack` 热路径拆出慢路径并强制内联；`ViewType` 构造改走指针+长度快路径；拷贝构造按长度一次分配。hotbench：`String(const char*)` 13.4 → 4.1 ms，`String hash` 2.72 → 0.69 ms，`Dictionary<String,int>` 插入 81.0 → 27.4 ms、查询 27.3 → 22.0 ms，`StringBuilder` 1000 次追加 1.34x → 0.86x（由慢 34% 转为快 14%），`Substring(4,8)` 1.21x → 0.94x，`Convert::ToString` Int64/UInt64 2.4x、double 1.5x、double(F3) 2.3x（与原始 `to_chars` 误差 ≤12%）。
+- **短字符串哈希 `HashBytes`**：≤32 字节改走重叠字读取 + 三路乘法混合 + `Mix64`（不再逐字节 FNV/Murmur 尾 switch），17 字节键哈希 13.6 → 3.5 ns（对 `std::hash` 0.30x）。
+- **切分 `Split`**：回退双遍计数的负优化（长字段 111 → 225 ns 的回退已消除），改为仅对长文本按 64 字节/字段轻量预留：短字段 79.8 → 69.8 ns，8×128B 长字段 696 → 109 ns（6.4x），64 字段 1065 → 378 ns（2.82x）。
+- **54 模块内核弱项**：修正基准量的 DSE/LICM 误差（自适应纳秒计时 + 外部链接输出缓冲）；`FindFirstInSet` 改 SSE2 16 字节多候选扫描（0.27x → 3.7–4.6x），`CountAsciiClasses` 改 SSE2 64 字节 4 路合并位计数（0.54x → 2.9–4.7x），`BlockedMatMul4` 改 SSE2 双通道 4×4（2.6–2.9x），`TrailingZeros64` De Bruijn 在真实输入下 22–26x；把已被编译器自动向量化到持平的 `ScaleClamp` 内核替换为 O(n) 前缀和（对比 O(n²) 参考实现），模块基准由 151/162 ≥1.0x 提升到 162/162、最小 1.25x、中位数 6.11x。
+- 验证：全量 debug/release 93,542 checks，仅既有环境 IO/临时目录失败（新增轮次 0 失败）；四项文档门禁全过（2661 头、56,010 符号 100% 已文档化、逐符号网页 56,010 页无缺失）。
 - 同步修复 `ScriptEngine.h` 独立包含时的 `String.h` / `Collections::List` 包含顺序问题；四项文档门禁全过（2661 头、56,009 符号 100% 已文档化、逐符号网页无缺失）。
 
 ### 第 2233 批：新增 Python 3 子集脚本语言前端

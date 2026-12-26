@@ -204,12 +204,66 @@ namespace ASL
             {
                 return Implementation::Mix64(seed);
             }
-            if (length <= 16)
+            if (length <= 32)
             {
-                return Fnv1a64(data, length, seed == 0 ? 0xCBF29CE484222325ull : seed);
+                return HashSmall(static_cast<const unsigned char*>(data), length, seed);
             }
             return MurmurHash64(data, length, seed);
         }
+
+        // ------------------------------------------------------------------------
+        // 小对象快速路径（<= 32 字节）：重叠字读取 + 三路乘法混合，最终 Mix64。
+        // 避免 FNV 的逐字节串行依赖，也避免 Murmur 在 17~32 字节时仍走完整
+        // 尾部 switch。长度编入初值，1~3 字节按首/中/尾三字节折叠。
+        // ------------------------------------------------------------------------
+    private:
+        /// <summary>不超过 32 字节输入的快速内容哈希（雪崩性与 Murmur 同量级）。</summary>
+        /// <param name="bytes">输入字节地址。</param>
+        /// <param name="length">字节数（1..32）。</param>
+        /// <param name="seed">初始种子。</param>
+        /// <returns>混合后的 64 位哈希。</returns>
+        [[nodiscard]] static inline UInt64 HashSmall(const unsigned char* bytes,
+                                                    SizeType length,
+                                                    UInt64 seed) noexcept
+        {
+            const UInt64 secret = seed ^ (static_cast<UInt64>(length) * GoldenRatio64);
+            UInt64 a = 0;
+            UInt64 b = 0;
+            UInt64 c = 0;
+            UInt64 d = 0;
+            if (length >= 16)
+            {
+                a = Implementation::ReadUnaligned64(bytes);
+                b = Implementation::ReadUnaligned64(bytes + 8);
+                c = Implementation::ReadUnaligned64(bytes + length - 16);
+                d = Implementation::ReadUnaligned64(bytes + length - 8);
+            }
+            else if (length >= 8)
+            {
+                a = Implementation::ReadUnaligned64(bytes);
+                b = Implementation::ReadUnaligned64(bytes + length - 8);
+                c = static_cast<UInt64>(Implementation::ReadUnaligned32(bytes)) << 32;
+                d = Implementation::ReadUnaligned32(bytes + length - 4);
+            }
+            else if (length >= 4)
+            {
+                a = Implementation::ReadUnaligned32(bytes);
+                b = Implementation::ReadUnaligned32(bytes + length - 4);
+            }
+            else
+            {
+                a = static_cast<UInt64>(bytes[0])
+                  | (static_cast<UInt64>(bytes[length >> 1]) << 8)
+                  | (static_cast<UInt64>(bytes[length - 1]) << 16);
+            }
+            UInt64 hash = secret ^ a;
+            hash ^= (b + 0x9E3779B97F4A7C15ull) * 0xBF58476D1CE4E5B9ull;
+            hash ^= (c + 0x94D049BB133111EBull) * 0x94D049BB133111EBull;
+            hash ^= (d + 0x517CC1B727220A95ull) * 0xFF51AFD7ED558CCDull;
+            return Implementation::Mix64(hash);
+        }
+
+    public:
 
         // ------------------------------------------------------------------------
         // 哈希组合

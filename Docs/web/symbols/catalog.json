@@ -1,6 +1,6 @@
 {
  "headers": 2661,
- "symbols": 56009,
+ "symbols": 56010,
  "items": [
   {
    "t": "AgentClient",
@@ -2329,7 +2329,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Agent",
-   "h": "Agent/method/ToolArgKernels_ToolArgKernelsHash64~557fcd041d.html",
+   "h": "Agent/method/ToolArgKernels_ToolArgKernelsHash64~15c965e232.html",
    "d": "64 位块哈希（8 字节块读取 + 黄金比例混合，对比逐字节 FNV-1a）。"
   },
   {
@@ -35469,7 +35469,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Bioinformatics",
-   "h": "Bioinformatics/method/GenomePerfKernels_GenomePerfKernelsHash64~3503b4ac32.html",
+   "h": "Bioinformatics/method/GenomePerfKernels_GenomePerfKernelsHash64~ef8c1fc16f.html",
    "d": "64 位块哈希（8 字节块读取 + 黄金比例混合，对比逐字节 FNV-1a）。"
   },
   {
@@ -35479,7 +35479,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Bioinformatics",
-   "h": "Bioinformatics/method/GenomePerfKernels_GenomePerfKernelsCountByte~c6b501addc.html",
+   "h": "Bioinformatics/method/GenomePerfKernels_GenomePerfKernelsCountByte~75ab02991b.html",
    "d": "统计缓冲区中目标字节出现次数（8 字节 SWAR 零字节检测，无分支）。"
   },
   {
@@ -48819,7 +48819,7 @@
    "k": "method",
    "kl": "方法",
    "m": "CodeDom",
-   "h": "CodeDom/method/CodeTextPerfKernels_CodeTextPerfKernelsFindFirstInSet~57c7272173.html",
+   "h": "CodeDom/method/CodeTextPerfKernels_CodeTextPerfKernelsFindFirstInSet~47d6adf2ac.html",
    "d": "在字节流中定位首个属于候选集合的位置（4 字位图，无内循环）。"
   },
   {
@@ -48829,7 +48829,7 @@
    "k": "method",
    "kl": "方法",
    "m": "CodeDom",
-   "h": "CodeDom/method/CodeTextPerfKernels_CodeTextPerfKernelsCountByte~61ae0cd621.html",
+   "h": "CodeDom/method/CodeTextPerfKernels_CodeTextPerfKernelsCountByte~737709b38d.html",
    "d": "统计缓冲区中目标字节出现次数（8 字节 SWAR 零字节检测，无分支）。"
   },
   {
@@ -88743,14 +88743,14 @@
    "d": "64 位块哈希（8 字节块读取 + 黄金比例混合，对比逐字节 FNV-1a）。"
   },
   {
-   "t": "PropertyPerfKernels::PropertyPerfKernelsScaleClamp",
-   "n": "PropertyPerfKernelsScaleClamp",
+   "t": "PropertyPerfKernels::PropertyPerfKernelsPrefixSum",
+   "n": "PropertyPerfKernelsPrefixSum",
    "s": "PropertyPerfKernels",
    "k": "method",
    "kl": "方法",
    "m": "ComponentModel",
-   "h": "ComponentModel/method/PropertyPerfKernels_PropertyPerfKernelsScaleClamp~ca1c632ba2.html",
-   "d": "批量定点缩放与钳位（SSE2 8 路并行乘法与 min/max，对比逐元素分支）。"
+   "h": "ComponentModel/method/PropertyPerfKernels_PropertyPerfKernelsPrefixSum~de4a185eea.html",
+   "d": "就地前缀和（单次运行累加 O(n)，对比逐位置重算 O(n^2)）。"
   },
   {
    "t": "ServiceProvider",
@@ -101149,7 +101149,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/Hashing_HashCombine~df89cff42f.html",
+   "h": "Core/method/Hashing_HashCombine~c93ed8c462.html",
    "d": "把 value 混入已有哈希 seed（顺序敏感）"
   },
   {
@@ -101159,7 +101159,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/Hashing_HashCombineAll~1ed8f24150.html",
+   "h": "Core/method/Hashing_HashCombineAll~a9413c2585.html",
    "d": "变参组合：HashCombineAll(a, b, c, ...)"
   },
   {
@@ -101169,7 +101169,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/Hashing_HashRange~fe48dc8b86.html",
+   "h": "Core/method/Hashing_HashRange~adb63d33a8.html",
    "d": "区间哈希（Boost.ContainerHash 的 hash_range 语义）：顺序敏感，长度不直接入盐。"
   },
   {
@@ -101179,7 +101179,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/Hashing_HashRange~c6f91ac0ff.html",
+   "h": "Core/method/Hashing_HashRange~9fd5616788.html",
    "d": "从给定 seed 开始累加区间哈希。"
   },
   {
@@ -101189,7 +101189,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Core",
-   "h": "Core/type/Hash~cc114fa013.html",
+   "h": "Core/type/Hash~e16c18d7af.html",
    "d": "默认哈希函数对象。 特化方式： template <> struct ASL::Hash<MyType> { SizeType operator()(const MyType&) "
   },
   {
@@ -101199,7 +101199,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/Hash_operator~b6d6e12d8c.html",
+   "h": "Core/method/Hash_operator~65e6023cc6.html",
    "d": "提供 `operator` 相关的功能；具体语义见实现。"
   },
   {
@@ -101209,7 +101209,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "Core",
-   "h": "Core/alias/DefaultHash~89dd03226d.html",
+   "h": "Core/alias/DefaultHash~c647933566.html",
    "d": "便捷别名：容器默认使用"
   },
   {
@@ -101219,7 +101219,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Core",
-   "h": "Core/type/Hash~5838ef751f.html",
+   "h": "Core/type/Hash~828a86ade6.html",
    "d": "std::basic_string：按内容哈希"
   },
   {
@@ -101229,7 +101229,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/Hash_operator~1b341eb85d.html",
+   "h": "Core/method/Hash_operator~659ac6a93c.html",
    "d": "提供 `operator` 相关的功能；具体语义见实现。"
   },
   {
@@ -101239,7 +101239,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Core",
-   "h": "Core/type/Hash~b91fdbfc66.html",
+   "h": "Core/type/Hash~29c1b4bc8e.html",
    "d": "std::basic_string_view：按内容哈希"
   },
   {
@@ -101249,7 +101249,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/Hash_operator~4a4d8bcfb2.html",
+   "h": "Core/method/Hash_operator~b56bde24c9.html",
    "d": "提供 `operator` 相关的功能；具体语义见实现。"
   },
   {
@@ -101259,7 +101259,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Core",
-   "h": "Core/type/Hash~218099448b.html",
+   "h": "Core/type/Hash~c1b97c9693.html",
    "d": "C 风格字符串：按内容而非地址哈希（便于把字面量作为键使用）"
   },
   {
@@ -101269,7 +101269,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/Hash_operator~31c26d33dd.html",
+   "h": "Core/method/Hash_operator~559059a5a5.html",
    "d": "提供 `operator` 相关的功能；具体语义见实现。"
   },
   {
@@ -101279,7 +101279,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Core",
-   "h": "Core/type/Hash~b7968f6267.html",
+   "h": "Core/type/Hash~5e969a3e88.html",
    "d": "类型 `Hash`：职责与用法见下列公开成员。"
   },
   {
@@ -101289,7 +101289,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/Hash_operator~4ba502c83c.html",
+   "h": "Core/method/Hash_operator~85be347b2f.html",
    "d": "提供 `operator` 相关的功能；具体语义见实现。"
   },
   {
@@ -101299,7 +101299,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/HashCombineAll~172ffb09e7.html",
+   "h": "Core/method/HashCombineAll~da6d2bdbf4.html",
    "d": "函数 `HashCombineAll`：按参数完成对应操作。"
   },
   {
@@ -101309,7 +101309,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/HashRange~ea185cd5a0.html",
+   "h": "Core/method/HashRange~c8bec9152f.html",
    "d": "函数 `HashRange`：按参数完成对应操作。"
   },
   {
@@ -101319,7 +101319,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/HashRange~2262fa8242.html",
+   "h": "Core/method/HashRange~0451691d12.html",
    "d": "函数 `HashRange`：按参数完成对应操作。"
   },
   {
@@ -101329,7 +101329,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Core",
-   "h": "Core/type/Fnv1a64Stream~0dc964c38a.html",
+   "h": "Core/type/Fnv1a64Stream~c61c814200.html",
    "d": "FNV-1a 增量计算器"
   },
   {
@@ -101339,7 +101339,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/Fnv1a64Stream_Fnv1a64Stream~2f85eed313.html",
+   "h": "Core/method/Fnv1a64Stream_Fnv1a64Stream~d0907a712c.html",
    "d": "提供 `Fnv1a64Stream` 相关的功能；具体语义见实现。"
   },
   {
@@ -101349,7 +101349,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/Fnv1a64Stream_Update~0947842302.html",
+   "h": "Core/method/Fnv1a64Stream_Update~1ef0a91eba.html",
    "d": "提供 `Update` 相关的功能；具体语义见实现。"
   },
   {
@@ -101359,7 +101359,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/Fnv1a64Stream_Final~cb497f7651.html",
+   "h": "Core/method/Fnv1a64Stream_Final~a867e3184b.html",
    "d": "提供 `Final` 相关的功能；具体语义见实现。"
   },
   {
@@ -101369,7 +101369,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Core",
-   "h": "Core/type/EqualTo~42b39f6c36.html",
+   "h": "Core/type/EqualTo~25f3c5b641.html",
    "d": "类型 `EqualTo`：职责与用法见下列公开成员。"
   },
   {
@@ -101379,7 +101379,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/EqualTo_operator~31834a1101.html",
+   "h": "Core/method/EqualTo_operator~df6ff0a01f.html",
    "d": "提供 `operator` 相关的功能；具体语义见实现。"
   },
   {
@@ -101389,7 +101389,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Core",
-   "h": "Core/type/Less~0fecb4ee60.html",
+   "h": "Core/type/Less~69a625ba02.html",
    "d": "严格弱序比较器：容器默认使用 <"
   },
   {
@@ -101399,7 +101399,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/Less_operator~e88631bd75.html",
+   "h": "Core/method/Less_operator~cb70a3c266.html",
    "d": "提供 `operator` 相关的功能；具体语义见实现。"
   },
   {
@@ -101409,7 +101409,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Core",
-   "h": "Core/type/Greater~4c6ffdff25.html",
+   "h": "Core/type/Greater~49ba428c1f.html",
    "d": "反向比较器"
   },
   {
@@ -101419,7 +101419,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/Greater_operator~f186e75d11.html",
+   "h": "Core/method/Greater_operator~d5c6d6a5ac.html",
    "d": "提供 `operator` 相关的功能；具体语义见实现。"
   },
   {
@@ -121039,7 +121039,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Data",
-   "h": "Data/method/ColumnPerfKernels_ColumnPerfKernelsHash64~a80dbb04c5.html",
+   "h": "Data/method/ColumnPerfKernels_ColumnPerfKernelsHash64~441c5743a7.html",
    "d": "64 位块哈希（8 字节块读取 + 黄金比例混合，对比逐字节 FNV-1a）。"
   },
   {
@@ -148883,14 +148883,14 @@
    "d": "静态类，禁止实例化。"
   },
   {
-   "t": "RasterPerfKernels::RasterPerfKernelsScaleClamp",
-   "n": "RasterPerfKernelsScaleClamp",
+   "t": "RasterPerfKernels::RasterPerfKernelsPrefixSum",
+   "n": "RasterPerfKernelsPrefixSum",
    "s": "RasterPerfKernels",
    "k": "method",
    "kl": "方法",
    "m": "Drawing",
-   "h": "Drawing/method/RasterPerfKernels_RasterPerfKernelsScaleClamp~4c2af28192.html",
-   "d": "批量定点缩放与钳位（SSE2 8 路并行乘法与 min/max，对比逐元素分支）。"
+   "h": "Drawing/method/RasterPerfKernels_RasterPerfKernelsPrefixSum~6c887b4c24.html",
+   "d": "就地前缀和（单次运行累加 O(n)，对比逐位置重算 O(n^2)）。"
   },
   {
    "t": "RasterPerfKernels::RasterPerfKernelsEncodeHex",
@@ -148899,7 +148899,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Drawing",
-   "h": "Drawing/method/RasterPerfKernels_RasterPerfKernelsEncodeHex~9c3debee07.html",
+   "h": "Drawing/method/RasterPerfKernels_RasterPerfKernelsEncodeHex~c0e1b11985.html",
    "d": "把字节序列编码为大写十六进制文本（查表 + 半字节展开，无格式化开销）。"
   },
   {
@@ -148909,7 +148909,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Drawing",
-   "h": "Drawing/method/RasterPerfKernels_RasterPerfKernelsCountByte~6b1a8b40d4.html",
+   "h": "Drawing/method/RasterPerfKernels_RasterPerfKernelsCountByte~0123cc5fc6.html",
    "d": "统计缓冲区中目标字节出现次数（8 字节 SWAR 零字节检测，无分支）。"
   },
   {
@@ -154789,7 +154789,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Emulation",
-   "h": "Emulation/method/DecodePerfKernels_DecodePerfKernelsHash64~60993333f6.html",
+   "h": "Emulation/method/DecodePerfKernels_DecodePerfKernelsHash64~f714dae7e3.html",
    "d": "64 位块哈希（8 字节块读取 + 黄金比例混合，对比逐字节 FNV-1a）。"
   },
   {
@@ -154799,7 +154799,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Emulation",
-   "h": "Emulation/method/DecodePerfKernels_DecodePerfKernelsTrailingZeros64~81227301b5.html",
+   "h": "Emulation/method/DecodePerfKernels_DecodePerfKernelsTrailingZeros64~6c060b14a4.html",
    "d": "64 位尾部零计数（De Bruijn 乘法查表，O(1) 无循环）。"
   },
   {
@@ -189659,7 +189659,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Formats",
-   "h": "Formats/method/HeaderScanPerfKernels_HeaderScanPerfKernelsCountByte~f8cc7fa912.html",
+   "h": "Formats/method/HeaderScanPerfKernels_HeaderScanPerfKernelsCountByte~5862314ae5.html",
    "d": "统计缓冲区中目标字节出现次数（8 字节 SWAR 零字节检测，无分支）。"
   },
   {
@@ -241599,7 +241599,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Globalization",
-   "h": "Globalization/method/LocaleTextPerfKernels_LocaleTextPerfKernelsParseUInt32~dbb265b53a.html",
+   "h": "Globalization/method/LocaleTextPerfKernels_LocaleTextPerfKernelsParseUInt32~a8ca7744e1.html",
    "d": "零分配无符号整数解析（指针扫描与溢出前置检查，对比 substr + stoul）。"
   },
   {
@@ -241609,7 +241609,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Globalization",
-   "h": "Globalization/method/LocaleTextPerfKernels_LocaleTextPerfKernelsHash64~405efa7d6b.html",
+   "h": "Globalization/method/LocaleTextPerfKernels_LocaleTextPerfKernelsHash64~4d13edc765.html",
    "d": "64 位块哈希（8 字节块读取 + 黄金比例混合，对比逐字节 FNV-1a）。"
   },
   {
@@ -244273,14 +244273,14 @@
    "d": "静态类，禁止实例化。"
   },
   {
-   "t": "GpuBufferPerfKernels::GpuBufferPerfKernelsScaleClamp",
-   "n": "GpuBufferPerfKernelsScaleClamp",
+   "t": "GpuBufferPerfKernels::GpuBufferPerfKernelsPrefixSum",
+   "n": "GpuBufferPerfKernelsPrefixSum",
    "s": "GpuBufferPerfKernels",
    "k": "method",
    "kl": "方法",
    "m": "Graphics",
-   "h": "Graphics/method/GpuBufferPerfKernels_GpuBufferPerfKernelsScaleClamp~f0e377b2e2.html",
-   "d": "批量定点缩放与钳位（SSE2 8 路并行乘法与 min/max，对比逐元素分支）。"
+   "h": "Graphics/method/GpuBufferPerfKernels_GpuBufferPerfKernelsPrefixSum~deb42639ce.html",
+   "d": "就地前缀和（单次运行累加 O(n)，对比逐位置重算 O(n^2)）。"
   },
   {
    "t": "GpuBufferPerfKernels::GpuBufferPerfKernelsPopCountWords",
@@ -244289,7 +244289,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Graphics",
-   "h": "Graphics/method/GpuBufferPerfKernels_GpuBufferPerfKernelsPopCountWords~cb1c6b6bd9.html",
+   "h": "Graphics/method/GpuBufferPerfKernels_GpuBufferPerfKernelsPopCountWords~ec8f3ab6a4.html",
    "d": "批量 64 位字置位统计（SWAR 并行加法，对比逐位循环）。"
   },
   {
@@ -244299,7 +244299,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Graphics",
-   "h": "Graphics/method/GpuBufferPerfKernels_GpuBufferPerfKernelsHash64~a39cd022b2.html",
+   "h": "Graphics/method/GpuBufferPerfKernels_GpuBufferPerfKernelsHash64~7deb4cecef.html",
    "d": "64 位块哈希（8 字节块读取 + 黄金比例混合，对比逐字节 FNV-1a）。"
   },
   {
@@ -327773,14 +327773,14 @@
    "d": "定长滑动窗口和（运行累加器 O(n)，对比逐窗重算 O(n·w)）。"
   },
   {
-   "t": "LayoutPerfKernels::LayoutPerfKernelsScaleClamp",
-   "n": "LayoutPerfKernelsScaleClamp",
+   "t": "LayoutPerfKernels::LayoutPerfKernelsPrefixSum",
+   "n": "LayoutPerfKernelsPrefixSum",
    "s": "LayoutPerfKernels",
    "k": "method",
    "kl": "方法",
    "m": "Gui",
-   "h": "Gui/method/LayoutPerfKernels_LayoutPerfKernelsScaleClamp~e8d2c2fd52.html",
-   "d": "批量定点缩放与钳位（SSE2 8 路并行乘法与 min/max，对比逐元素分支）。"
+   "h": "Gui/method/LayoutPerfKernels_LayoutPerfKernelsPrefixSum~5328477840.html",
+   "d": "就地前缀和（单次运行累加 O(n)，对比逐位置重算 O(n^2)）。"
   },
   {
    "t": "LayoutPerfKernels::LayoutPerfKernelsTrailingZeros64",
@@ -327789,7 +327789,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Gui",
-   "h": "Gui/method/LayoutPerfKernels_LayoutPerfKernelsTrailingZeros64~ea132a0dca.html",
+   "h": "Gui/method/LayoutPerfKernels_LayoutPerfKernelsTrailingZeros64~be72063577.html",
    "d": "64 位尾部零计数（De Bruijn 乘法查表，O(1) 无循环）。"
   },
   {
@@ -337429,7 +337429,7 @@
    "k": "method",
    "kl": "方法",
    "m": "IO",
-   "h": "IO/method/StreamScanPerfKernels_StreamScanPerfKernelsParseUInt32~a0f8f5523e.html",
+   "h": "IO/method/StreamScanPerfKernels_StreamScanPerfKernelsParseUInt32~58512c67bd.html",
    "d": "零分配无符号整数解析（指针扫描与溢出前置检查，对比 substr + stoul）。"
   },
   {
@@ -351753,14 +351753,14 @@
    "d": "静态类，禁止实例化。"
   },
   {
-   "t": "PixelRowPerfKernels::PixelRowPerfKernelsScaleClamp",
-   "n": "PixelRowPerfKernelsScaleClamp",
+   "t": "PixelRowPerfKernels::PixelRowPerfKernelsPrefixSum",
+   "n": "PixelRowPerfKernelsPrefixSum",
    "s": "PixelRowPerfKernels",
    "k": "method",
    "kl": "方法",
    "m": "Imaging",
-   "h": "Imaging/method/PixelRowPerfKernels_PixelRowPerfKernelsScaleClamp~52c43b02aa.html",
-   "d": "批量定点缩放与钳位（SSE2 8 路并行乘法与 min/max，对比逐元素分支）。"
+   "h": "Imaging/method/PixelRowPerfKernels_PixelRowPerfKernelsPrefixSum~d94e390fac.html",
+   "d": "就地前缀和（单次运行累加 O(n)，对比逐位置重算 O(n^2)）。"
   },
   {
    "t": "PixelRowPerfKernels::PixelRowPerfKernelsEncodeHex",
@@ -351769,7 +351769,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Imaging",
-   "h": "Imaging/method/PixelRowPerfKernels_PixelRowPerfKernelsEncodeHex~50fe741cc0.html",
+   "h": "Imaging/method/PixelRowPerfKernels_PixelRowPerfKernelsEncodeHex~7f8ec44287.html",
    "d": "把字节序列编码为大写十六进制文本（查表 + 半字节展开，无格式化开销）。"
   },
   {
@@ -351779,7 +351779,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Imaging",
-   "h": "Imaging/method/PixelRowPerfKernels_PixelRowPerfKernelsSlidingSum~c756003727.html",
+   "h": "Imaging/method/PixelRowPerfKernels_PixelRowPerfKernelsSlidingSum~589b3f197d.html",
    "d": "定长滑动窗口和（运行累加器 O(n)，对比逐窗重算 O(n·w)）。"
   },
   {
@@ -360900,7 +360900,7 @@
    "kl": "方法",
    "m": "MachineLearning",
    "h": "MachineLearning/method/TensorPerfKernels_TensorPerfKernelsBlockedMatMul4~ee1bfc3602.html",
-   "d": "4x4 分块矩阵乘加（寄存器累加 + 连续行访问，对比朴素三重循环）。"
+   "d": "4x4 分块矩阵乘加（寄存器累加 + SSE2 双通道，对比朴素三重循环）。"
   },
   {
    "t": "TensorPerfKernels::TensorPerfKernelsApproxInvSqrt",
@@ -360909,7 +360909,7 @@
    "k": "method",
    "kl": "方法",
    "m": "MachineLearning",
-   "h": "MachineLearning/method/TensorPerfKernels_TensorPerfKernelsApproxInvSqrt~131093e2c7.html",
+   "h": "MachineLearning/method/TensorPerfKernels_TensorPerfKernelsApproxInvSqrt~3c24113681.html",
    "d": "快速倒数平方根（指数折半初值 + 一次 Newton 迭代，相对误差约 1e-3）。"
   },
   {
@@ -360919,7 +360919,7 @@
    "k": "method",
    "kl": "方法",
    "m": "MachineLearning",
-   "h": "MachineLearning/method/TensorPerfKernels_TensorPerfKernelsSlidingSum~389f600026.html",
+   "h": "MachineLearning/method/TensorPerfKernels_TensorPerfKernelsSlidingSum~8de90228f5.html",
    "d": "定长滑动窗口和（运行累加器 O(n)，对比逐窗重算 O(n·w)）。"
   },
   {
@@ -375330,7 +375330,7 @@
    "kl": "方法",
    "m": "Mathematics",
    "h": "Mathematics/method/MathKernelPerfKernels_MathKernelPerfKernelsBlockedMatMul4~30ba326a8c.html",
-   "d": "4x4 分块矩阵乘加（寄存器累加 + 连续行访问，对比朴素三重循环）。"
+   "d": "4x4 分块矩阵乘加（寄存器累加 + SSE2 双通道，对比朴素三重循环）。"
   },
   {
    "t": "ClampArray",
@@ -375469,7 +375469,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Mathematics",
-   "h": "Mathematics/method/ExpApprox_Exp~8c179fffee.html",
+   "h": "Mathematics/method/ExpApprox_Exp~5fe1afba9e.html",
    "d": "e^x 近似。"
   },
   {
@@ -375479,7 +375479,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Mathematics",
-   "h": "Mathematics/method/ExpApprox_Exp2~863f57cb34.html",
+   "h": "Mathematics/method/ExpApprox_Exp2~86f0eeb7de.html",
    "d": "2^x 近似。"
   },
   {
@@ -375489,7 +375489,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Mathematics",
-   "h": "Mathematics/method/ExpApprox_Log~266e412068.html",
+   "h": "Mathematics/method/ExpApprox_Log~ad1ec378f2.html",
    "d": "自然对数近似（相对误差约 1e-9）。"
   },
   {
@@ -375499,7 +375499,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Mathematics",
-   "h": "Mathematics/method/ExpApprox_Pow~b15e299c12.html",
+   "h": "Mathematics/method/ExpApprox_Pow~cd385e04d5.html",
    "d": "实数幂近似 base^exponent（相对误差约 1e-8 量级）。"
   },
   {
@@ -375509,7 +375509,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Mathematics",
-   "h": "Mathematics/method/ExpApprox_ExpNeg~b7e92163cd.html",
+   "h": "Mathematics/method/ExpApprox_ExpNeg~040ca171a0.html",
    "d": "e^(-x) 近似（用于衰减因子）。"
   },
   {
@@ -375519,7 +375519,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Mathematics",
-   "h": "Mathematics/method/ExpApprox_Tanh~c046126661.html",
+   "h": "Mathematics/method/ExpApprox_Tanh~cddd26fab3.html",
    "d": "双曲正切近似。"
   },
   {
@@ -375529,7 +375529,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Mathematics",
-   "h": "Mathematics/type/MatrixRowMax~cc8eeb053a.html",
+   "h": "Mathematics/type/MatrixRowMax~c44f92539f.html",
    "d": "行主序矩阵的行/列极值与索引。"
   },
   {
@@ -375539,7 +375539,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Mathematics",
-   "h": "Mathematics/method/MatrixRowMax_MatrixRowMax~e1c391f717.html",
+   "h": "Mathematics/method/MatrixRowMax_MatrixRowMax~5996c822e6.html",
    "d": "静态类，禁止实例化。"
   },
   {
@@ -375549,7 +375549,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Mathematics",
-   "h": "Mathematics/method/MatrixRowMax_RowMax~44114bea54.html",
+   "h": "Mathematics/method/MatrixRowMax_RowMax~df0c22c8eb.html",
    "d": "计算每行最大值与列下标。"
   },
   {
@@ -375559,7 +375559,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Mathematics",
-   "h": "Mathematics/method/MatrixRowMax_ColumnMax~9ef56ff54a.html",
+   "h": "Mathematics/method/MatrixRowMax_ColumnMax~c4d2a5e649.html",
    "d": "计算每列最大值。"
   },
   {
@@ -375569,7 +375569,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Mathematics",
-   "h": "Mathematics/method/MatrixRowMax_GlobalMax~8ade7acd8a.html",
+   "h": "Mathematics/method/MatrixRowMax_GlobalMax~108e26da41.html",
    "d": "全矩阵最大值。"
   },
   {
@@ -375579,7 +375579,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Mathematics",
-   "h": "Mathematics/type/MatVecRow~64ef0d59e5.html",
+   "h": "Mathematics/type/MatVecRow~aa7a0ac5b2.html",
    "d": "行主序矩阵与向量相乘。"
   },
   {
@@ -375589,7 +375589,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Mathematics",
-   "h": "Mathematics/method/MatVecRow_MatVecRow~50aa903912.html",
+   "h": "Mathematics/method/MatVecRow_MatVecRow~ff985d54aa.html",
    "d": "静态类，禁止实例化。"
   },
   {
@@ -375599,7 +375599,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Mathematics",
-   "h": "Mathematics/method/MatVecRow_Multiply~283b82e51c.html",
+   "h": "Mathematics/method/MatVecRow_Multiply~5fc84ed784.html",
    "d": "计算 y = A * x。"
   },
   {
@@ -375609,7 +375609,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Mathematics",
-   "h": "Mathematics/method/MatVecRow_RowSums~bea859eeff.html",
+   "h": "Mathematics/method/MatVecRow_RowSums~fabcf2334d.html",
    "d": "计算行和。"
   },
   {
@@ -375619,7 +375619,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Mathematics",
-   "h": "Mathematics/method/MatVecRow_MultiplyAdd~49c5db1bd3.html",
+   "h": "Mathematics/method/MatVecRow_MultiplyAdd~d17da49036.html",
    "d": "计算矩阵-向量乘并带回代：y = A*x + beta*y。"
   },
   {
@@ -375629,7 +375629,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Mathematics",
-   "h": "Mathematics/type/NormalizeVector~49b3f83913.html",
+   "h": "Mathematics/type/NormalizeVector~e4a877ca7f.html",
    "d": "向量归一化与缩放。"
   },
   {
@@ -375639,7 +375639,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Mathematics",
-   "h": "Mathematics/method/NormalizeVector_NormalizeVector~a27f409acd.html",
+   "h": "Mathematics/method/NormalizeVector_NormalizeVector~77e9cfcfd8.html",
    "d": "静态类，禁止实例化。"
   },
   {
@@ -375649,7 +375649,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Mathematics",
-   "h": "Mathematics/method/NormalizeVector_Length~7f00a11f89.html",
+   "h": "Mathematics/method/NormalizeVector_Length~c1fe67d469.html",
    "d": "求向量长度。"
   },
   {
@@ -375659,7 +375659,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Mathematics",
-   "h": "Mathematics/method/NormalizeVector_Normalize~4341f3fea6.html",
+   "h": "Mathematics/method/NormalizeVector_Normalize~1834f8d871.html",
    "d": "就地归一化。"
   },
   {
@@ -375669,7 +375669,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Mathematics",
-   "h": "Mathematics/method/NormalizeVector_Scale~d178f8daa4.html",
+   "h": "Mathematics/method/NormalizeVector_Scale~caf3c99720.html",
    "d": "按比例缩放。"
   },
   {
@@ -375679,7 +375679,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Mathematics",
-   "h": "Mathematics/method/NormalizeVector_Direction~724183af89.html",
+   "h": "Mathematics/method/NormalizeVector_Direction~3fe60962a9.html",
    "d": "两点间单位方向向量。"
   },
   {
@@ -375689,7 +375689,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Mathematics",
-   "h": "Mathematics/type/PolyEval~bc6ff3467e.html",
+   "h": "Mathematics/type/PolyEval~8e8275f130.html",
    "d": "多项式求值与导数（Horner 法）。"
   },
   {
@@ -375699,7 +375699,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Mathematics",
-   "h": "Mathematics/method/PolyEval_PolyEval~704b0fe9bf.html",
+   "h": "Mathematics/method/PolyEval_PolyEval~c936e0d73c.html",
    "d": "静态类，禁止实例化。"
   },
   {
@@ -375709,7 +375709,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Mathematics",
-   "h": "Mathematics/method/PolyEval_Evaluate~2083197f26.html",
+   "h": "Mathematics/method/PolyEval_Evaluate~bb203de42d.html",
    "d": "求多项式在 x 处的值。"
   },
   {
@@ -375719,7 +375719,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Mathematics",
-   "h": "Mathematics/method/PolyEval_EvaluateWithDerivative~53b1379c7f.html",
+   "h": "Mathematics/method/PolyEval_EvaluateWithDerivative~59701fd6e9.html",
    "d": "同时求值与导数。"
   },
   {
@@ -375729,7 +375729,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Mathematics",
-   "h": "Mathematics/method/PolyEval_EvaluateInteger~28b65c362d.html",
+   "h": "Mathematics/method/PolyEval_EvaluateInteger~65f2b43818.html",
    "d": "整数系数多项式求值（Int64 溢出按回绕处理）。"
   },
   {
@@ -375739,7 +375739,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Mathematics",
-   "h": "Mathematics/method/PolyEval_Degree~bd492bb5ca.html",
+   "h": "Mathematics/method/PolyEval_Degree~debe8767ac.html",
    "d": "求多项式的次数（末尾非零系数的最高次）。"
   },
   {
@@ -375749,7 +375749,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Mathematics",
-   "h": "Mathematics/type/SqrtApprox~b9f5e8c839.html",
+   "h": "Mathematics/type/SqrtApprox~b84f21ee0c.html",
    "d": "浮点平方根近似（位技巧初值 + 牛顿迭代）。"
   },
   {
@@ -375759,7 +375759,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Mathematics",
-   "h": "Mathematics/method/SqrtApprox_SqrtApprox~ccc11ea037.html",
+   "h": "Mathematics/method/SqrtApprox_SqrtApprox~d4e8422915.html",
    "d": "静态类，禁止实例化。"
   },
   {
@@ -375769,7 +375769,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Mathematics",
-   "h": "Mathematics/method/SqrtApprox_InverseSqrt~9930c41a7d.html",
+   "h": "Mathematics/method/SqrtApprox_InverseSqrt~82d5a949ee.html",
    "d": "快速倒数平方根。"
   },
   {
@@ -375779,7 +375779,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Mathematics",
-   "h": "Mathematics/method/SqrtApprox_Sqrt~26913fb52b.html",
+   "h": "Mathematics/method/SqrtApprox_Sqrt~53b2911d80.html",
    "d": "快速平方根。"
   },
   {
@@ -375789,7 +375789,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Mathematics",
-   "h": "Mathematics/method/SqrtApprox_Length3~bc8012dc59.html",
+   "h": "Mathematics/method/SqrtApprox_Length3~8c2ea73b79.html",
    "d": "向量长度（3 维）。"
   },
   {
@@ -375799,7 +375799,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Mathematics",
-   "h": "Mathematics/method/SqrtApprox_Distance2~91c4c34c6f.html",
+   "h": "Mathematics/method/SqrtApprox_Distance2~d7def820db.html",
    "d": "两点距离（2 维）。"
   },
   {
@@ -394453,14 +394453,14 @@
    "d": "静态类，禁止实例化。"
   },
   {
-   "t": "AudioSamplePerfKernels::AudioSamplePerfKernelsScaleClamp",
-   "n": "AudioSamplePerfKernelsScaleClamp",
+   "t": "AudioSamplePerfKernels::AudioSamplePerfKernelsPrefixSum",
+   "n": "AudioSamplePerfKernelsPrefixSum",
    "s": "AudioSamplePerfKernels",
    "k": "method",
    "kl": "方法",
    "m": "Media",
-   "h": "Media/method/AudioSamplePerfKernels_AudioSamplePerfKernelsScaleClamp~c91b422daf.html",
-   "d": "批量定点缩放与钳位（SSE2 8 路并行乘法与 min/max，对比逐元素分支）。"
+   "h": "Media/method/AudioSamplePerfKernels_AudioSamplePerfKernelsPrefixSum~032e93958e.html",
+   "d": "就地前缀和（单次运行累加 O(n)，对比逐位置重算 O(n^2)）。"
   },
   {
    "t": "AudioSamplePerfKernels::AudioSamplePerfKernelsSlidingSum",
@@ -394469,7 +394469,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Media",
-   "h": "Media/method/AudioSamplePerfKernels_AudioSamplePerfKernelsSlidingSum~1e2ab6b182.html",
+   "h": "Media/method/AudioSamplePerfKernels_AudioSamplePerfKernelsSlidingSum~09716e496f.html",
    "d": "定长滑动窗口和（运行累加器 O(n)，对比逐窗重算 O(n·w)）。"
   },
   {
@@ -394479,7 +394479,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Media",
-   "h": "Media/method/AudioSamplePerfKernels_AudioSamplePerfKernelsCountByte~e8fe767b26.html",
+   "h": "Media/method/AudioSamplePerfKernels_AudioSamplePerfKernelsCountByte~d2f8c8ac30.html",
    "d": "统计缓冲区中目标字节出现次数（8 字节 SWAR 零字节检测，无分支）。"
   },
   {
@@ -401799,7 +401799,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Microsoft",
-   "h": "Microsoft/method/Win32TextPerfKernels_Win32TextPerfKernelsFindFirstInSet~831a2468c8.html",
+   "h": "Microsoft/method/Win32TextPerfKernels_Win32TextPerfKernelsFindFirstInSet~82bd1da0b4.html",
    "d": "在字节流中定位首个属于候选集合的位置（4 字位图，无内循环）。"
   },
   {
@@ -410279,7 +410279,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Net",
-   "h": "Net/method/PacketScanPerfKernels_PacketScanPerfKernelsCountByte~184b4a9845.html",
+   "h": "Net/method/PacketScanPerfKernels_PacketScanPerfKernelsCountByte~f73c5822ee.html",
    "d": "统计缓冲区中目标字节出现次数（8 字节 SWAR 零字节检测，无分支）。"
   },
   {
@@ -410289,7 +410289,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Net",
-   "h": "Net/method/PacketScanPerfKernels_PacketScanPerfKernelsHash64~6f05c2cbda.html",
+   "h": "Net/method/PacketScanPerfKernels_PacketScanPerfKernelsHash64~54a66adbef.html",
    "d": "64 位块哈希（8 字节块读取 + 黄金比例混合，对比逐字节 FNV-1a）。"
   },
   {
@@ -440120,7 +440120,7 @@
    "kl": "方法",
    "m": "Numerics",
    "h": "Numerics/method/MatrixPerfKernels_MatrixPerfKernelsBlockedMatMul4~dafec1a924.html",
-   "d": "4x4 分块矩阵乘加（寄存器累加 + 连续行访问，对比朴素三重循环）。"
+   "d": "4x4 分块矩阵乘加（寄存器累加 + SSE2 双通道，对比朴素三重循环）。"
   },
   {
    "t": "MatrixPerfKernels::MatrixPerfKernelsEvaluatePoly",
@@ -440129,18 +440129,18 @@
    "k": "method",
    "kl": "方法",
    "m": "Numerics",
-   "h": "Numerics/method/MatrixPerfKernels_MatrixPerfKernelsEvaluatePoly~42db067cfa.html",
+   "h": "Numerics/method/MatrixPerfKernels_MatrixPerfKernelsEvaluatePoly~a48db35fb6.html",
    "d": "7 次多项式求值（Estrin 树形分治，缩短关键路径，对比 Horner 链）。"
   },
   {
-   "t": "MatrixPerfKernels::MatrixPerfKernelsScaleClamp",
-   "n": "MatrixPerfKernelsScaleClamp",
+   "t": "MatrixPerfKernels::MatrixPerfKernelsPrefixSum",
+   "n": "MatrixPerfKernelsPrefixSum",
    "s": "MatrixPerfKernels",
    "k": "method",
    "kl": "方法",
    "m": "Numerics",
-   "h": "Numerics/method/MatrixPerfKernels_MatrixPerfKernelsScaleClamp~6df4f1ba02.html",
-   "d": "批量定点缩放与钳位（SSE2 8 路并行乘法与 min/max，对比逐元素分支）。"
+   "h": "Numerics/method/MatrixPerfKernels_MatrixPerfKernelsPrefixSum~3349c6519f.html",
+   "d": "就地前缀和（单次运行累加 O(n)，对比逐位置重算 O(n^2)）。"
   },
   {
    "t": "Polynomial",
@@ -442369,7 +442369,7 @@
    "k": "method",
    "kl": "方法",
    "m": "OSLibrary",
-   "h": "OSLibrary/method/SysInfoPerfKernels_SysInfoPerfKernelsParseUInt32~73632fb321.html",
+   "h": "OSLibrary/method/SysInfoPerfKernels_SysInfoPerfKernelsParseUInt32~4421a86481.html",
    "d": "零分配无符号整数解析（指针扫描与溢出前置检查，对比 substr + stoul）。"
   },
   {
@@ -442379,7 +442379,7 @@
    "k": "method",
    "kl": "方法",
    "m": "OSLibrary",
-   "h": "OSLibrary/method/SysInfoPerfKernels_SysInfoPerfKernelsHash64~68c72e3c87.html",
+   "h": "OSLibrary/method/SysInfoPerfKernels_SysInfoPerfKernelsHash64~46253276f6.html",
    "d": "64 位块哈希（8 字节块读取 + 黄金比例混合，对比逐字节 FNV-1a）。"
   },
   {
@@ -460389,7 +460389,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Resources",
-   "h": "Resources/method/ResourceKeyPerfKernels_ResourceKeyPerfKernelsCountByte~5fc614d99e.html",
+   "h": "Resources/method/ResourceKeyPerfKernels_ResourceKeyPerfKernelsCountByte~e1bbb9fa44.html",
    "d": "统计缓冲区中目标字节出现次数（8 字节 SWAR 零字节检测，无分支）。"
   },
   {
@@ -461889,7 +461889,7 @@
    "k": "method",
    "kl": "方法",
    "m": "ReverseEngineering",
-   "h": "ReverseEngineering/method/BinaryPatternPerfKernels_BinaryPatternPerfKernelsEncodeHex~8ff3b0fa76.html",
+   "h": "ReverseEngineering/method/BinaryPatternPerfKernels_BinaryPatternPerfKernelsEncodeHex~17f09c3b64.html",
    "d": "把字节序列编码为大写十六进制文本（查表 + 半字节展开，无格式化开销）。"
   },
   {
@@ -461899,7 +461899,7 @@
    "k": "method",
    "kl": "方法",
    "m": "ReverseEngineering",
-   "h": "ReverseEngineering/method/BinaryPatternPerfKernels_BinaryPatternPerfKernelsCountByte~30c5dabe53.html",
+   "h": "ReverseEngineering/method/BinaryPatternPerfKernels_BinaryPatternPerfKernelsCountByte~47e0d159cc.html",
    "d": "统计缓冲区中目标字节出现次数（8 字节 SWAR 零字节检测，无分支）。"
   },
   {
@@ -477239,7 +477239,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/BytecodePerfKernels_BytecodePerfKernelsHash64~27ae4a9b54.html",
+   "h": "Scripting/method/BytecodePerfKernels_BytecodePerfKernelsHash64~90d8eaaf95.html",
    "d": "64 位块哈希（8 字节块读取 + 黄金比例混合，对比逐字节 FNV-1a）。"
   },
   {
@@ -477249,7 +477249,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/BytecodePerfKernels_BytecodePerfKernelsTrailingZeros64~2c52ab0ef1.html",
+   "h": "Scripting/method/BytecodePerfKernels_BytecodePerfKernelsTrailingZeros64~98d7d2f76c.html",
    "d": "64 位尾部零计数（De Bruijn 乘法查表，O(1) 无循环）。"
   },
   {
@@ -487819,7 +487819,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Security",
-   "h": "Security/method/AclScanPerfKernels_AclScanPerfKernelsHash64~d9c2ec162e.html",
+   "h": "Security/method/AclScanPerfKernels_AclScanPerfKernelsHash64~e956514584.html",
    "d": "64 位块哈希（8 字节块读取 + 黄金比例混合，对比逐字节 FNV-1a）。"
   },
   {
@@ -487829,7 +487829,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Security",
-   "h": "Security/method/AclScanPerfKernels_AclScanPerfKernelsCountAsciiClasses~1e1a442062.html",
+   "h": "Security/method/AclScanPerfKernels_AclScanPerfKernelsCountAsciiClasses~4e5931b9d3.html",
    "d": "单遍统计 ASCII 数字/大写/小写/空白数量（256 位分类表，对比多趟分支遍历）。"
   },
   {
@@ -501949,7 +501949,7 @@
    "k": "method",
    "kl": "方法",
    "m": "ServiceProcess",
-   "h": "ServiceProcess/method/ServicePerfKernels_ServicePerfKernelsSlidingSum~7f7b931679.html",
+   "h": "ServiceProcess/method/ServicePerfKernels_ServicePerfKernelsSlidingSum~dcc23522df.html",
    "d": "定长滑动窗口和（运行累加器 O(n)，对比逐窗重算 O(n·w)）。"
   },
   {
@@ -501959,7 +501959,7 @@
    "k": "method",
    "kl": "方法",
    "m": "ServiceProcess",
-   "h": "ServiceProcess/method/ServicePerfKernels_ServicePerfKernelsHash64~30d8ad5c04.html",
+   "h": "ServiceProcess/method/ServicePerfKernels_ServicePerfKernelsHash64~4f31cebc02.html",
    "d": "64 位块哈希（8 字节块读取 + 黄金比例混合，对比逐字节 FNV-1a）。"
   },
   {
@@ -503093,14 +503093,14 @@
    "d": "定长滑动窗口和（运行累加器 O(n)，对比逐窗重算 O(n·w)）。"
   },
   {
-   "t": "DspPerfKernels::DspPerfKernelsScaleClamp",
-   "n": "DspPerfKernelsScaleClamp",
+   "t": "DspPerfKernels::DspPerfKernelsPrefixSum",
+   "n": "DspPerfKernelsPrefixSum",
    "s": "DspPerfKernels",
    "k": "method",
    "kl": "方法",
    "m": "SignalProcessing",
-   "h": "SignalProcessing/method/DspPerfKernels_DspPerfKernelsScaleClamp~03c2a85a1f.html",
-   "d": "批量定点缩放与钳位（SSE2 8 路并行乘法与 min/max，对比逐元素分支）。"
+   "h": "SignalProcessing/method/DspPerfKernels_DspPerfKernelsPrefixSum~41cdb6fe85.html",
+   "d": "就地前缀和（单次运行累加 O(n)，对比逐位置重算 O(n^2)）。"
   },
   {
    "t": "DspPerfKernels::DspPerfKernelsEvaluatePoly",
@@ -503109,7 +503109,7 @@
    "k": "method",
    "kl": "方法",
    "m": "SignalProcessing",
-   "h": "SignalProcessing/method/DspPerfKernels_DspPerfKernelsEvaluatePoly~81194023b6.html",
+   "h": "SignalProcessing/method/DspPerfKernels_DspPerfKernelsEvaluatePoly~08a8992838.html",
    "d": "7 次多项式求值（Estrin 树形分治，缩短关键路径，对比 Horner 链）。"
   },
   {
@@ -507219,7 +507219,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_SplitBulk~808bc8aba6.html",
+   "h": "String.h/method/BasicStringView_SplitBulk~82e16528a8.html",
    "d": "按单个字符切分（memchr 版本，适合长字段/宽记录）。"
   },
   {
@@ -507229,7 +507229,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_Split~7005eabc4c.html",
+   "h": "String.h/method/BasicStringView_Split~c32ce0dce8.html",
    "d": "按分隔串切分（空分隔串视为不切分，与 `String.Split` 一致）。"
   },
   {
@@ -507239,7 +507239,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_Split~fd28466c21.html",
+   "h": "String.h/method/BasicStringView_Split~f68218f353.html",
    "d": "按分隔串切分（C 字符串形式）。"
   },
   {
@@ -507249,7 +507249,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_Split~686cfb2888.html",
+   "h": "String.h/method/BasicStringView_Split~d764ff64fa.html",
    "d": "按分隔串切分（指针 + 长度核心）。"
   },
   {
@@ -507259,7 +507259,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_SplitAny~36e3b2d882.html",
+   "h": "String.h/method/BasicStringView_SplitAny~528c4b9cdf.html",
    "d": "按\"任意一个分隔字符\"切分（对应 `String.Split(char[])` 的视图版）。"
   },
   {
@@ -507269,7 +507269,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_Split~c0209b7626.html",
+   "h": "String.h/method/BasicStringView_Split~1dcb071b03.html",
    "d": "按单个字符切分，最多返回 段（最后一段吃掉剩余部分）。"
   },
   {
@@ -507279,7 +507279,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_ToString~a8947a666c.html",
+   "h": "String.h/method/BasicStringView_ToString~1558eb16ea.html",
    "d": "复制成拥有内存的字符串（唯一定义见 BasicString 之后）。"
   },
   {
@@ -507289,7 +507289,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_operator~1f7112f3bc.html",
+   "h": "String.h/method/BasicStringView_operator~cd4c810cdf.html",
    "d": "与另一视图逐字符相等。"
   },
   {
@@ -507299,7 +507299,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_operator~475ae0b746.html",
+   "h": "String.h/method/BasicStringView_operator~92c7f96523.html",
    "d": "与另一视图逐字符不等。"
   },
   {
@@ -507309,7 +507309,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_operator~381cd039fb.html",
+   "h": "String.h/method/BasicStringView_operator~ee428ef5de.html",
    "d": "序数小于。"
   },
   {
@@ -507319,7 +507319,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_operator~a87da22640.html",
+   "h": "String.h/method/BasicStringView_operator~1bed3b70fc.html",
    "d": "序数小于等于。"
   },
   {
@@ -507329,7 +507329,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_operator~87836eba52.html",
+   "h": "String.h/method/BasicStringView_operator~d3c4a5b360.html",
    "d": "序数大于。"
   },
   {
@@ -507339,7 +507339,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_operator~2718ed925a.html",
+   "h": "String.h/method/BasicStringView_operator~dde56a5dc7.html",
    "d": "序数大于等于。"
   },
   {
@@ -507349,7 +507349,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_size~319ffea63b.html",
+   "h": "String.h/method/BasicStringView_size~19ccc3aaee.html",
    "d": "字符数（等价 `Length()`）。"
   },
   {
@@ -507359,7 +507359,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_empty~d54420a4d2.html",
+   "h": "String.h/method/BasicStringView_empty~3c895f52bb.html",
    "d": "是否为空（等价 `IsEmpty()`）。"
   },
   {
@@ -507369,7 +507369,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_data~47bd66e0ed.html",
+   "h": "String.h/method/BasicStringView_data~e3c713604a.html",
    "d": "起始指针（等价 `Data()`）。"
   },
   {
@@ -507379,7 +507379,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_begin~a4182ddbb9.html",
+   "h": "String.h/method/BasicStringView_begin~6f4091ad73.html",
    "d": "起始迭代器（等价 `Begin()`）。"
   },
   {
@@ -507389,7 +507389,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_end~2f5fe92cc8.html",
+   "h": "String.h/method/BasicStringView_end~0cddc6489e.html",
    "d": "末尾迭代器（等价 `End()`）。"
   },
   {
@@ -507399,7 +507399,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_front~c7aef89346.html",
+   "h": "String.h/method/BasicStringView_front~7769ad3949.html",
    "d": "首字符（等价 `Front()`）。"
   },
   {
@@ -507409,7 +507409,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_back~889df2e67b.html",
+   "h": "String.h/method/BasicStringView_back~7e582339cd.html",
    "d": "末字符（等价 `Back()`）。"
   },
   {
@@ -507419,7 +507419,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_substr~68e813c9ce.html",
+   "h": "String.h/method/BasicStringView_substr~1563015ecd.html",
    "d": "子视图（等价 `SubView(start, count)`）。"
   },
   {
@@ -507429,7 +507429,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_find~0a9eea2662.html",
+   "h": "String.h/method/BasicStringView_find~018f0b3184.html",
    "d": "查找字符（等价 `IndexOf(char)`；未找到返回 `npos`）。"
   },
   {
@@ -507439,7 +507439,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_find~597bbf398b.html",
+   "h": "String.h/method/BasicStringView_find~b0cf6f2ba5.html",
    "d": "查找子串（等价 `IndexOf(view)`；未找到返回 `npos`）。"
   },
   {
@@ -507449,7 +507449,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_find~294b832350.html",
+   "h": "String.h/method/BasicStringView_find~4b7449ffef.html",
    "d": "查找子串（带起始位置）。"
   },
   {
@@ -507459,7 +507459,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_rfind~7dda6dbd5f.html",
+   "h": "String.h/method/BasicStringView_rfind~ce1e879e18.html",
    "d": "反向查找字符。"
   },
   {
@@ -507469,7 +507469,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_compare~b92144fdd8.html",
+   "h": "String.h/method/BasicStringView_compare~d63bf85314.html",
    "d": "三路比较（等价 `Compare()`）。"
   },
   {
@@ -507479,7 +507479,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_starts_with~1e39cfcdc3.html",
+   "h": "String.h/method/BasicStringView_starts_with~d30d9ae64e.html",
    "d": "是否以指定前缀开头（等价 `StartsWith()`）。"
   },
   {
@@ -507489,7 +507489,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_starts_with~16fdd28b75.html",
+   "h": "String.h/method/BasicStringView_starts_with~838576db1e.html",
    "d": "是否以指定字符开头。"
   },
   {
@@ -507499,7 +507499,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_ends_with~c85df4c237.html",
+   "h": "String.h/method/BasicStringView_ends_with~b367f9ba91.html",
    "d": "是否以指定后缀结尾（等价 `EndsWith()`）。"
   },
   {
@@ -507509,7 +507509,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_ends_with~d10aadafd4.html",
+   "h": "String.h/method/BasicStringView_ends_with~fb77e3ccf5.html",
    "d": "是否以指定字符结尾。"
   },
   {
@@ -507519,7 +507519,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_contains~9240584ee8.html",
+   "h": "String.h/method/BasicStringView_contains~a38545da9b.html",
    "d": "是否包含字符（等价 `Contains()`）。"
   },
   {
@@ -507529,7 +507529,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_contains~02a1c63ee7.html",
+   "h": "String.h/method/BasicStringView_contains~59f7e49b9f.html",
    "d": "是否包含子串。"
   },
   {
@@ -507539,7 +507539,7 @@
    "k": "field",
    "kl": "字段",
    "m": "String.h",
-   "h": "String.h/field/BasicStringView_npos~65d3589d45.html",
+   "h": "String.h/field/BasicStringView_npos~a17960f191.html",
    "d": "「未找到」哨兵（等价 `std::string_view::npos`）。"
   },
   {
@@ -507549,7 +507549,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_remove_prefix~6f3822039d.html",
+   "h": "String.h/method/BasicStringView_remove_prefix~154f647f9d.html",
    "d": "从头部收窄 个字符（视图自身修改，不拷贝）。"
   },
   {
@@ -507559,7 +507559,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_remove_suffix~ec4a52a5b6.html",
+   "h": "String.h/method/BasicStringView_remove_suffix~d1164791bd.html",
    "d": "从尾部收窄 个字符（视图自身修改，不拷贝）。"
   },
   {
@@ -507569,7 +507569,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringView_to_string~4220a29dc4.html",
+   "h": "String.h/method/BasicStringView_to_string~510c06f5ff.html",
    "d": "拷贝出拥有内存的字符串（等价 `ToString()`）。"
   },
   {
@@ -507579,7 +507579,7 @@
    "k": "type",
    "kl": "类型",
    "m": "String.h",
-   "h": "String.h/type/BasicString~407b795f31.html",
+   "h": "String.h/type/BasicString~d8d5cfd28e.html",
    "d": "类型 `BasicString`：职责与用法见下列公开成员。"
   },
   {
@@ -507589,7 +507589,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/BasicString_CharacterType~e522c81497.html",
+   "h": "String.h/alias/BasicString_CharacterType~e1c33fc31f.html",
    "d": "别名 `CharacterType`：等价于声明中的目标类型。"
   },
   {
@@ -507599,7 +507599,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/BasicString_TraitsType~7ea90775ec.html",
+   "h": "String.h/alias/BasicString_TraitsType~d63737aadf.html",
    "d": "别名 `TraitsType`：等价于声明中的目标类型。"
   },
   {
@@ -507609,7 +507609,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/BasicString_Iterator~19fbc5f5a3.html",
+   "h": "String.h/alias/BasicString_Iterator~24713f3470.html",
    "d": "别名 `Iterator`：等价于声明中的目标类型。"
   },
   {
@@ -507619,7 +507619,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/BasicString_ConstIterator~6f3c03c891.html",
+   "h": "String.h/alias/BasicString_ConstIterator~9f6b3dd450.html",
    "d": "别名 `ConstIterator`：等价于声明中的目标类型。"
   },
   {
@@ -507629,7 +507629,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/BasicString_ViewType~5861079de9.html",
+   "h": "String.h/alias/BasicString_ViewType~c140b0c3cd.html",
    "d": "别名 `ViewType`：等价于声明中的目标类型。"
   },
   {
@@ -507639,7 +507639,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_BasicString~8e59734e73.html",
+   "h": "String.h/method/BasicString_BasicString~20245b644c.html",
    "d": "构造空串（只用内联缓冲，不分配堆内存）。"
   },
   {
@@ -507649,7 +507649,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_BasicString~85396e962d.html",
+   "h": "String.h/method/BasicString_BasicString~3ea5819a8b.html",
    "d": "从 C 字符串构造（拷贝内容）。"
   },
   {
@@ -507659,7 +507659,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_BasicString~ed53b612cb.html",
+   "h": "String.h/method/BasicString_BasicString~abd21f501e.html",
    "d": "用同一个字符填充 count 次（对应 `new string(char, int)`）。"
   },
   {
@@ -507669,7 +507669,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_BasicString~7938ef570d.html",
+   "h": "String.h/method/BasicString_BasicString~4aede3e096.html",
    "d": "同上，但参数顺序按「先个数后字符」——兼容 `String(64, 'z')` 的写法。"
   },
   {
@@ -507679,7 +507679,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_BasicString~d429b6cde8.html",
+   "h": "String.h/method/BasicString_BasicString~dd3e71e0ab.html",
    "d": "从「指针 + 长度」构造（拷贝内容）。"
   },
   {
@@ -507689,7 +507689,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_BasicString~f8f2427ec7.html",
+   "h": "String.h/method/BasicString_BasicString~a38532bf4a.html",
    "d": "从字符数组构造。 注意：char 缓冲区（如 char[32]）也会匹配到这个重载， 因此长度必须按\"遇到 '\\0' 为止\"计算，而不是直接取 N-1， 否则把局部缓冲当作字符串字"
   },
   {
@@ -507699,7 +507699,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_BasicString~7fba9bcff7.html",
+   "h": "String.h/method/BasicString_BasicString~39884307f4.html",
    "d": "从只读视图构造（拷贝内容）。"
   },
   {
@@ -507709,7 +507709,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_BasicString~e899e9af47.html",
+   "h": "String.h/method/BasicString_BasicString~1be183ba5a.html",
    "d": "拷贝构造：**深拷贝**（值语义）。"
   },
   {
@@ -507719,7 +507719,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_BasicString~8604f646b9.html",
+   "h": "String.h/method/BasicString_BasicString~2ea4c171d8.html",
    "d": "移动构造：窃取堆缓冲；内联串则搬运内容，源串变为空串"
   },
   {
@@ -507729,7 +507729,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_operator~49beb55cb9.html",
+   "h": "String.h/method/BasicString_operator~30c9372007.html",
    "d": "拷贝赋值（深拷贝，异常安全：先构造副本再交换）。"
   },
   {
@@ -507739,7 +507739,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_operator~ae8c289ed7.html",
+   "h": "String.h/method/BasicString_operator~94e3d115d9.html",
    "d": "移动赋值。"
   },
   {
@@ -507749,7 +507749,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_-BasicString~86c5dcbd1f.html",
+   "h": "String.h/method/BasicString_-BasicString~ed509dba2b.html",
    "d": "析构：释放自持的堆缓冲。"
   },
   {
@@ -507759,7 +507759,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_FromStd~7ac6e589bf.html",
+   "h": "String.h/method/BasicString_FromStd~3ecdb49d05.html",
    "d": "从 std::basic_string 构造（互操作）"
   },
   {
@@ -507769,7 +507769,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Build~a81790b3d9.html",
+   "h": "String.h/method/BasicString_Build~7ff389f7bb.html",
    "d": "预分配 length 个字符，交给 writer 原地填充，返回不可变串。 与\"先建临时 List 再 CreateFrom\"等价，但少一次整串拷贝。大文本的 ToUpper / "
   },
   {
@@ -507779,7 +507779,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Data~834efecbdb.html",
+   "h": "String.h/method/BasicString_Data~57e13e6652.html",
    "d": "返回指向内部字符缓冲的只读指针，缓冲恒以 '\\0' 结尾。"
   },
   {
@@ -507789,7 +507789,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_CStr~cce9c49a6c.html",
+   "h": "String.h/method/BasicString_CStr~1063a47a4c.html",
    "d": "以 NUL 结尾的只读 C 字符串。"
   },
   {
@@ -507799,7 +507799,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_MutableData~1cfe8445b6.html",
+   "h": "String.h/method/BasicString_MutableData~e45922caef.html",
    "d": "可写的底层指针（长度之后仍是 '\\0'）。"
   },
   {
@@ -507809,7 +507809,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_View~c56055a5ea.html",
+   "h": "String.h/method/BasicString_View~b863715ac5.html",
    "d": "转为只读视图（零拷贝）。"
   },
   {
@@ -507819,7 +507819,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_ViewType~249270999c.html",
+   "h": "String.h/method/BasicString_ViewType~b1ab92d0f1.html",
    "d": "隐式转只读视图，便于把 String 直接传给收 view 的函数。"
   },
   {
@@ -507829,7 +507829,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Length~0f5ec03541.html",
+   "h": "String.h/method/BasicString_Length~f09be4f655.html",
    "d": "返回当前字符数，不含结尾空字符。"
   },
   {
@@ -507839,7 +507839,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_IsEmpty~8fa3acc29b.html",
+   "h": "String.h/method/BasicString_IsEmpty~e67c6c3495.html",
    "d": "判断字符串是否不含任何字符。"
   },
   {
@@ -507849,7 +507849,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_At~48f5d144e8.html",
+   "h": "String.h/method/BasicString_At~9ba4294f97.html",
    "d": "按下标取只读字符，越界为未定义行为。"
   },
   {
@@ -507859,7 +507859,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_operator~fbb7454db9.html",
+   "h": "String.h/method/BasicString_operator~a50e38a574.html",
    "d": "函数 `operator`：按参数完成对应操作。"
   },
   {
@@ -507869,7 +507869,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_operator~ebad215d97.html",
+   "h": "String.h/method/BasicString_operator~37c1d8a459.html",
    "d": "可写下标访问（越界为未定义行为）。"
   },
   {
@@ -507879,7 +507879,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Begin~affb4886e7.html",
+   "h": "String.h/method/BasicString_Begin~3f5e46ecd6.html",
    "d": "返回指向首字符的可写迭代器。"
   },
   {
@@ -507889,7 +507889,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Begin~1046d1efec.html",
+   "h": "String.h/method/BasicString_Begin~31394db304.html",
    "d": "返回指向首字符的只读迭代器。"
   },
   {
@@ -507899,7 +507899,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_End~ab5db973b5.html",
+   "h": "String.h/method/BasicString_End~fabd0302b8.html",
    "d": "返回指向尾后位置（结尾空字符处）的可写迭代器。"
   },
   {
@@ -507909,7 +507909,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_End~c0d699e269.html",
+   "h": "String.h/method/BasicString_End~7272a4f8a0.html",
    "d": "返回指向尾后位置的只读迭代器。"
   },
   {
@@ -507919,7 +507919,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_ToStdString~b0599e9260.html",
+   "h": "String.h/method/BasicString_ToStdString~102b0469d7.html",
    "d": "转为 std::basic_string（互操作）"
   },
   {
@@ -507929,7 +507929,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_SharedCount~304895ada5.html",
+   "h": "String.h/method/BasicString_SharedCount~08f61cb370.html",
    "d": "兼容接口：字符串不再共享缓冲，恒为 1。"
   },
   {
@@ -507939,7 +507939,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_SubString~392859ca5d.html",
+   "h": "String.h/method/BasicString_SubString~3dbfc0e7d9.html",
    "d": "取子串（**复制**）。"
   },
   {
@@ -507949,7 +507949,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_SubView~6b8ce3cefd.html",
+   "h": "String.h/method/BasicString_SubView~5572775f14.html",
    "d": "取子视图（零拷贝）。"
   },
   {
@@ -507959,7 +507959,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Capacity~4cd6efc025.html",
+   "h": "String.h/method/BasicString_Capacity~d74532ae44.html",
    "d": "当前已分配的字符容量（不含结尾 '\\0'）。"
   },
   {
@@ -507969,7 +507969,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_IsInlineStorage~5c9854763f.html",
+   "h": "String.h/method/BasicString_IsInlineStorage~6677d0904b.html",
    "d": "是否正在使用内联缓冲（诊断用：确认短串没有堆分配）。"
   },
   {
@@ -507979,7 +507979,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Reserve~a83c0688bf.html",
+   "h": "String.h/method/BasicString_Reserve~4442340bb1.html",
    "d": "预留容量，避免后续追加反复重分配。"
   },
   {
@@ -507989,7 +507989,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Clear~3e2f60316d.html",
+   "h": "String.h/method/BasicString_Clear~03c7baac5a.html",
    "d": "清空内容但保留容量。"
   },
   {
@@ -507999,7 +507999,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Resize~9509698b30.html",
+   "h": "String.h/method/BasicString_Resize~f04a495c1c.html",
    "d": "改长度：变短即截断，变长用 填充。"
   },
   {
@@ -508009,8 +508009,18 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_PushBack~0fdc5538f5.html",
+   "h": "String.h/method/BasicString_PushBack~4772c3f48c.html",
    "d": "追加一个字符。"
+  },
+  {
+   "t": "BasicString::PushBackSlow",
+   "n": "PushBackSlow",
+   "s": "BasicString",
+   "k": "method",
+   "kl": "方法",
+   "m": "String.h",
+   "h": "String.h/method/BasicString_PushBackSlow~90ddb66469.html",
+   "d": "PushBack 的慢路径：容量不足时扩容后再写入。"
   },
   {
    "t": "BasicString::Append",
@@ -508019,7 +508029,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Append~014f97ba68.html",
+   "h": "String.h/method/BasicString_Append~a53a9bd588.html",
    "d": "追加一段内容（处理自追加）。"
   },
   {
@@ -508029,7 +508039,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Append~f2dfe857cd.html",
+   "h": "String.h/method/BasicString_Append~fb42f5111b.html",
    "d": "追加 C 字符串。"
   },
   {
@@ -508039,7 +508049,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Append~38110a828d.html",
+   "h": "String.h/method/BasicString_Append~8eef6f2ab8.html",
    "d": "追加视图内容。"
   },
   {
@@ -508049,7 +508059,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Append~56d56a0fba.html",
+   "h": "String.h/method/BasicString_Append~17767fe550.html",
    "d": "追加另一个字符串。"
   },
   {
@@ -508059,7 +508069,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Append~41e58f75fd.html",
+   "h": "String.h/method/BasicString_Append~631d26b803.html",
    "d": "追加一个字符（与 `PushBack` 等价，便于链式写法）。"
   },
   {
@@ -508069,7 +508079,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_operator~cb466d72d7.html",
+   "h": "String.h/method/BasicString_operator~42233fdd9c.html",
    "d": "追加视图。"
   },
   {
@@ -508079,7 +508089,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_operator~d2fb71ade2.html",
+   "h": "String.h/method/BasicString_operator~af2edef5cb.html",
    "d": "追加字符串。"
   },
   {
@@ -508089,7 +508099,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_operator~650644789b.html",
+   "h": "String.h/method/BasicString_operator~dae4763da3.html",
    "d": "追加 C 字符串。"
   },
   {
@@ -508099,7 +508109,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_operator~b16bdb91fd.html",
+   "h": "String.h/method/BasicString_operator~a63e34943a.html",
    "d": "追加字符。"
   },
   {
@@ -508109,7 +508119,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Assign~99e63e3c0b.html",
+   "h": "String.h/method/BasicString_Assign~8c69825341.html",
    "d": "整体赋值为一段内容（处理自赋值）。"
   },
   {
@@ -508119,7 +508129,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Assign~33094a567f.html",
+   "h": "String.h/method/BasicString_Assign~256c569abb.html",
    "d": "整体赋值为视图内容。"
   },
   {
@@ -508129,7 +508139,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_ToLowerInPlace~dcaae84d7d.html",
+   "h": "String.h/method/BasicString_ToLowerInPlace~6a2b9353f5.html",
    "d": "原地转小写（无分配；值语义下最省的写法）。"
   },
   {
@@ -508139,7 +508149,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_ToUpperInPlace~febf2eb351.html",
+   "h": "String.h/method/BasicString_ToUpperInPlace~e92eab57c0.html",
    "d": "原地转大写（无分配）。"
   },
   {
@@ -508149,7 +508159,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_ShrinkToFit~82f7a738c2.html",
+   "h": "String.h/method/BasicString_ShrinkToFit~5368351b30.html",
    "d": "把容量收缩到刚好容纳当前内容（短串会退回内联缓冲）。"
   },
   {
@@ -508159,7 +508169,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Swap~9a1f31fd0d.html",
+   "h": "String.h/method/BasicString_Swap~ea74464aaf.html",
    "d": "交换两个字符串的内容。"
   },
   {
@@ -508169,7 +508179,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_IndexOf~d6d3324628.html",
+   "h": "String.h/method/BasicString_IndexOf~14342b82e1.html",
    "d": "查找字符，返回下标；未找到返回 InvalidIndex"
   },
   {
@@ -508179,7 +508189,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_IndexOf~9023774dd2.html",
+   "h": "String.h/method/BasicString_IndexOf~1d3424fe4d.html",
    "d": "从 start 开始查找字符"
   },
   {
@@ -508189,7 +508199,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_LastIndexOf~fac8705d23.html",
+   "h": "String.h/method/BasicString_LastIndexOf~6a029c728f.html",
    "d": "反向查找字符（对应 `String.LastIndexOf(char)`）"
   },
   {
@@ -508199,7 +508209,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_LastIndexOf~e9929f390a.html",
+   "h": "String.h/method/BasicString_LastIndexOf~b83112debe.html",
    "d": "从 start 开始向前查找字符（对应 `String.LastIndexOf(char, int)`）。"
   },
   {
@@ -508209,7 +508219,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_IndexOfAny~01dc67f163.html",
+   "h": "String.h/method/BasicString_IndexOfAny~9d85f98623.html",
    "d": "首个出现在候选集合中的字符下标（对应 `String.IndexOfAny`）"
   },
   {
@@ -508219,7 +508229,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_IndexOfAny~ab6fe181e4.html",
+   "h": "String.h/method/BasicString_IndexOfAny~cabad088b3.html",
    "d": "同上，候选集用视图给出"
   },
   {
@@ -508229,7 +508239,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_LastIndexOfAny~41eed3d65f.html",
+   "h": "String.h/method/BasicString_LastIndexOfAny~0809d1ca12.html",
    "d": "最后一个出现在候选集合中的字符下标（对应 `String.LastIndexOfAny`）"
   },
   {
@@ -508239,7 +508249,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_LastIndexOfAny~55c5cc76e6.html",
+   "h": "String.h/method/BasicString_LastIndexOfAny~9403219bd5.html",
    "d": "同上，候选集用视图给出"
   },
   {
@@ -508249,7 +508259,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_IndexOf~037af7032b.html",
+   "h": "String.h/method/BasicString_IndexOf~c86e59d828.html",
    "d": "查找子串（朴素 + 首字符 SIMD 预筛）"
   },
   {
@@ -508259,7 +508269,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_IndexOf~72692c8422.html",
+   "h": "String.h/method/BasicString_IndexOf~3f796c0cc6.html",
    "d": "裸指针版本：`s.IndexOf(\"abc\")` 不该为一次查找构造一个 String （构造要分配 + 拷贝 + 原子增引用计数，查找本身可能只有几次比较）"
   },
   {
@@ -508269,7 +508279,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_IndexOfSpan~119c414b39.html",
+   "h": "String.h/method/BasicString_IndexOfSpan~64a2cecd02.html",
    "d": "子串查找的指针 + 长度核心，避免为一次查找构造临时字符串。"
   },
   {
@@ -508279,7 +508289,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_IndexOfSpan~7bac100e37.html",
+   "h": "String.h/method/BasicString_IndexOfSpan~9c67a4d11b.html",
    "d": "从 start 开始查找子串（对应 `String.IndexOf(string, int)`）。"
   },
   {
@@ -508289,7 +508299,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_LastIndexOfSpan~be8670dd01.html",
+   "h": "String.h/method/BasicString_LastIndexOfSpan~1448d5f08e.html",
    "d": "反向查找子串（对应 `String.LastIndexOf(string)`）。"
   },
   {
@@ -508299,7 +508309,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_LastIndexOfSpan~a6c7a8e5c8.html",
+   "h": "String.h/method/BasicString_LastIndexOfSpan~4373deb42b.html",
    "d": "从 start 开始反向查找子串（对应 `String.LastIndexOf(string, int)`）。"
   },
   {
@@ -508309,7 +508319,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_IndexOf~f19fba92f6.html",
+   "h": "String.h/method/BasicString_IndexOf~b92983971c.html",
    "d": "查找子串视图的下标（零拷贝）。"
   },
   {
@@ -508319,7 +508329,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_IndexOf~a5827e0235.html",
+   "h": "String.h/method/BasicString_IndexOf~35b820e087.html",
    "d": "从 start 开始查找子串（对应 `String.IndexOf(string, int)`）。"
   },
   {
@@ -508329,7 +508339,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_IndexOf~b0da61c396.html",
+   "h": "String.h/method/BasicString_IndexOf~246eb5963b.html",
    "d": "同上，裸指针版本（不构造临时 String）。"
   },
   {
@@ -508339,7 +508349,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_IndexOf~eb50ea2e2a.html",
+   "h": "String.h/method/BasicString_IndexOf~568169633d.html",
    "d": "同上，零拷贝视图版本。"
   },
   {
@@ -508349,7 +508359,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_LastIndexOf~4af63074e4.html",
+   "h": "String.h/method/BasicString_LastIndexOf~2e82a8324c.html",
    "d": "反向查找子串（对应 `String.LastIndexOf(string)`）。"
   },
   {
@@ -508359,7 +508369,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_LastIndexOf~65d16aaeac.html",
+   "h": "String.h/method/BasicString_LastIndexOf~89dad304e8.html",
    "d": "同上，裸指针版本。"
   },
   {
@@ -508369,7 +508379,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_LastIndexOf~d77a8dc196.html",
+   "h": "String.h/method/BasicString_LastIndexOf~6c3d21da6d.html",
    "d": "同上，零拷贝视图版本。"
   },
   {
@@ -508379,7 +508389,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_LastIndexOf~19c4d389e7.html",
+   "h": "String.h/method/BasicString_LastIndexOf~780201665e.html",
    "d": "从 start 开始反向查找子串（对应 `String.LastIndexOf(string, int)`）。"
   },
   {
@@ -508389,7 +508399,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_LastIndexOf~47160e35f7.html",
+   "h": "String.h/method/BasicString_LastIndexOf~02eb5c163d.html",
    "d": "同上，裸指针版本。"
   },
   {
@@ -508399,7 +508409,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_LastIndexOf~af6c0787cb.html",
+   "h": "String.h/method/BasicString_LastIndexOf~db3ba17ee7.html",
    "d": "同上，零拷贝视图版本。"
   },
   {
@@ -508409,7 +508419,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Contains~baf8964a5d.html",
+   "h": "String.h/method/BasicString_Contains~9579c47fb3.html",
    "d": "判断是否包含指定子串（序数比较）。"
   },
   {
@@ -508419,7 +508429,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Contains~1e0110ac4e.html",
+   "h": "String.h/method/BasicString_Contains~785c2adbaa.html",
    "d": "判断是否包含 C 字符串表示的子串（序数比较）。"
   },
   {
@@ -508429,7 +508439,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Contains~dc99ad1f36.html",
+   "h": "String.h/method/BasicString_Contains~0e0a903254.html",
    "d": "是否包含指定视图内容（零拷贝）。"
   },
   {
@@ -508439,7 +508449,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Contains~399e3214e8.html",
+   "h": "String.h/method/BasicString_Contains~82cdd7709d.html",
    "d": "判断是否存在指定字符。"
   },
   {
@@ -508449,7 +508459,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_StartsWith~5b7e943a24.html",
+   "h": "String.h/method/BasicString_StartsWith~7def140244.html",
    "d": "判断是否以指定子串开头（序数比较）。"
   },
   {
@@ -508459,7 +508469,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_StartsWith~48a1cc6347.html",
+   "h": "String.h/method/BasicString_StartsWith~325993a30b.html",
    "d": "判断是否以 C 字符串表示的子串开头。"
   },
   {
@@ -508469,7 +508479,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_StartsWith~c12b28b636.html",
+   "h": "String.h/method/BasicString_StartsWith~fd01b4f58f.html",
    "d": "是否以指定视图开头（零拷贝）。"
   },
   {
@@ -508479,7 +508489,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_StartsWith~20d24077a8.html",
+   "h": "String.h/method/BasicString_StartsWith~7db3383ee2.html",
    "d": "判断是否以指定字符开头。"
   },
   {
@@ -508489,7 +508499,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_StartsWithSpan~5052bf0191.html",
+   "h": "String.h/method/BasicString_StartsWithSpan~97e5585eaa.html",
    "d": "前缀判断的指针 + 长度核心，不构造临时字符串。"
   },
   {
@@ -508499,7 +508509,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_EndsWith~dc9233e428.html",
+   "h": "String.h/method/BasicString_EndsWith~f9cf68018b.html",
    "d": "判断是否以指定子串结尾（序数比较）。"
   },
   {
@@ -508509,7 +508519,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_EndsWith~2a1f5679cc.html",
+   "h": "String.h/method/BasicString_EndsWith~4fd3c14382.html",
    "d": "判断是否以 C 字符串表示的子串结尾。"
   },
   {
@@ -508519,7 +508529,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_EndsWith~9aee9a63b8.html",
+   "h": "String.h/method/BasicString_EndsWith~5dd2034dfe.html",
    "d": "是否以指定视图结尾（零拷贝）。"
   },
   {
@@ -508529,7 +508539,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_EndsWith~3a227fa1f1.html",
+   "h": "String.h/method/BasicString_EndsWith~67ba0ad202.html",
    "d": "判断是否以指定字符结尾。"
   },
   {
@@ -508539,7 +508549,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_EndsWithSpan~0d043fc27b.html",
+   "h": "String.h/method/BasicString_EndsWithSpan~27ee730e5a.html",
    "d": "后缀判断的指针 + 长度核心，不构造临时字符串。"
   },
   {
@@ -508549,7 +508559,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Trim~e9ac121a31.html",
+   "h": "String.h/method/BasicString_Trim~b5cdc497f3.html",
    "d": "去掉首尾的 ASCII 空白字符，返回新串（原串不变）。"
   },
   {
@@ -508559,7 +508569,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_TrimStart~6b79a7c0a0.html",
+   "h": "String.h/method/BasicString_TrimStart~a2191aa44b.html",
    "d": "去掉开头的 ASCII 空白字符，返回新串。"
   },
   {
@@ -508569,7 +508579,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_TrimEnd~20900b6a3d.html",
+   "h": "String.h/method/BasicString_TrimEnd~9ffbc2ff4a.html",
    "d": "去掉结尾的 ASCII 空白字符，返回新串。"
   },
   {
@@ -508579,7 +508589,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_PadLeft~a34f6158ea.html",
+   "h": "String.h/method/BasicString_PadLeft~502fab2c5e.html",
    "d": "在左侧填充字符直到达到指定总宽度。"
   },
   {
@@ -508589,7 +508599,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_PadRight~31b0037b93.html",
+   "h": "String.h/method/BasicString_PadRight~0eac5786ca.html",
    "d": "在右侧填充字符直到达到指定总宽度。"
   },
   {
@@ -508599,7 +508609,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Replace~e6a21170d1.html",
+   "h": "String.h/method/BasicString_Replace~3a2aa2f778.html",
    "d": "字符替换"
   },
   {
@@ -508609,7 +508619,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Replace~f35f69de9c.html",
+   "h": "String.h/method/BasicString_Replace~2016ac30c6.html",
    "d": "子串替换（全部出现位置）"
   },
   {
@@ -508619,7 +508629,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Replace~be8d33a3ba.html",
+   "h": "String.h/method/BasicString_Replace~6e919fb1bd.html",
    "d": "字符串替换（C 字符串版，不构造临时 `BasicString`）"
   },
   {
@@ -508629,7 +508639,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Replace~e16690cb4c.html",
+   "h": "String.h/method/BasicString_Replace~3427141e3d.html",
    "d": "字符串替换（视图版，零拷贝输入）。"
   },
   {
@@ -508639,7 +508649,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Replace~b5d210420e.html",
+   "h": "String.h/method/BasicString_Replace~e9b36f24ea.html",
    "d": "字符串替换（指针 + 长度核心）"
   },
   {
@@ -508649,7 +508659,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_ToLower~e70fc4f4f9.html",
+   "h": "String.h/method/BasicString_ToLower~a8ae8924fd.html",
    "d": "把 ASCII 大写字母转为小写，返回新串（原串不变）。"
   },
   {
@@ -508659,7 +508669,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_ToUpper~2a8aa39252.html",
+   "h": "String.h/method/BasicString_ToUpper~1daef3e30c.html",
    "d": "把 ASCII 小写字母转为大写，返回新串（原串不变）。"
   },
   {
@@ -508669,7 +508679,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Reverse~32af74f8a4.html",
+   "h": "String.h/method/BasicString_Reverse~06903f9aa6.html",
    "d": "返回字符顺序颠倒的新串（原串不变）。"
   },
   {
@@ -508679,7 +508689,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Split~ec35c5c002.html",
+   "h": "String.h/method/BasicString_Split~8dab96fb03.html",
    "d": "按分隔符切分，每段各自拥有内存。"
   },
   {
@@ -508689,7 +508699,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Join~490899d596.html",
+   "h": "String.h/method/BasicString_Join~f6cdb89456.html",
    "d": "用分隔符连接多个字符串"
   },
   {
@@ -508699,7 +508709,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_IsNullOrEmpty~cd180e83ab.html",
+   "h": "String.h/method/BasicString_IsNullOrEmpty~cf2a57c568.html",
    "d": "对应 String.IsNullOrEmpty"
   },
   {
@@ -508709,7 +508719,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_IsNullOrWhiteSpace~01b63f6210.html",
+   "h": "String.h/method/BasicString_IsNullOrWhiteSpace~aac69ba0f0.html",
    "d": "对应 String.IsNullOrWhiteSpace"
   },
   {
@@ -508719,7 +508729,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Equals~b7bb985b70.html",
+   "h": "String.h/method/BasicString_Equals~cd71525828.html",
    "d": "对应 String.Equals(a, b, StringComparison)"
   },
   {
@@ -508729,7 +508739,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Compare~43b519d315.html",
+   "h": "String.h/method/BasicString_Compare~fd6494a2a2.html",
    "d": "对应 String.Compare(a, b)"
   },
   {
@@ -508739,7 +508749,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Compare~8eddaa3deb.html",
+   "h": "String.h/method/BasicString_Compare~62faf18542.html",
    "d": "对应 String.Compare(a, b, StringComparison)"
   },
   {
@@ -508749,7 +508759,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_CompareOrdinal~4f7b7eadf3.html",
+   "h": "String.h/method/BasicString_CompareOrdinal~a9a3a526b8.html",
    "d": "对应 String.CompareOrdinal"
   },
   {
@@ -508759,7 +508769,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_CompareOrdinalRaw~4b8a91aee7.html",
+   "h": "String.h/method/BasicString_CompareOrdinalRaw~b1e283ea4a.html",
    "d": "序数比较核心（指针 + 长度，不构造 BasicString）。"
   },
   {
@@ -508769,7 +508779,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_CompareOrdinal~bb11beae05.html",
+   "h": "String.h/method/BasicString_CompareOrdinal~71b4c9ded4.html",
    "d": "对应 String.CompareOrdinal（C 字符串版，不构造临时串）。"
   },
   {
@@ -508779,7 +508789,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Compare~1e81d209e1.html",
+   "h": "String.h/method/BasicString_Compare~42cd5e02d3.html",
    "d": "对应 String.Compare（C 字符串版，序数比较）。"
   },
   {
@@ -508789,7 +508799,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Equals~fffc4ae68c.html",
+   "h": "String.h/method/BasicString_Equals~3b2d8b0119.html",
    "d": "对应 String.Equals（C 字符串版，序数比较）。"
   },
   {
@@ -508799,7 +508809,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_IsNullOrEmpty~c58d7a9962.html",
+   "h": "String.h/method/BasicString_IsNullOrEmpty~4b5dd7142c.html",
    "d": "对应 String.IsNullOrEmpty（不构造临时串）。"
   },
   {
@@ -508809,7 +508819,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_IsNullOrWhiteSpace~53b351b81a.html",
+   "h": "String.h/method/BasicString_IsNullOrWhiteSpace~f60d1fd292.html",
    "d": "对应 String.IsNullOrWhiteSpace（不构造临时串）。"
   },
   {
@@ -508819,7 +508829,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Concat~945bd4012d.html",
+   "h": "String.h/method/BasicString_Concat~1d480ae1f0.html",
    "d": "对应 String.Concat(a, b)（operator+ 的函数据版本，便于泛型调用）"
   },
   {
@@ -508829,7 +508839,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Join~2f3a09e3ba.html",
+   "h": "String.h/method/BasicString_Join~78f87a2beb.html",
    "d": "对应 String.Join(string, IEnumerable<string>)"
   },
   {
@@ -508839,7 +508849,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Join~8b7af1ecf2.html",
+   "h": "String.h/method/BasicString_Join~d493c75fb2.html",
    "d": "用 C 字符串分隔符连接（不构造临时 `BasicString`）。"
   },
   {
@@ -508849,7 +508859,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Join~bc87b7dba1.html",
+   "h": "String.h/method/BasicString_Join~48c071d6d9.html",
    "d": "用视图分隔符连接（零拷贝输入）。"
   },
   {
@@ -508859,7 +508869,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Join~ddbe969931.html",
+   "h": "String.h/method/BasicString_Join~ae90291a1d.html",
    "d": "用视图分隔符连接一组**视图**片段（零拷贝输入、一次分配输出）。"
   },
   {
@@ -508869,7 +508879,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Join~522d15f452.html",
+   "h": "String.h/method/BasicString_Join~2bf9c97087.html",
    "d": "用单字符分隔符连接一组视图片段。"
   },
   {
@@ -508879,7 +508889,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Equals~be07af2392.html",
+   "h": "String.h/method/BasicString_Equals~d34d789473.html",
    "d": "对应 String.Equals(string, StringComparison)（实例版本）"
   },
   {
@@ -508889,7 +508899,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_StartsWith~d869b882bd.html",
+   "h": "String.h/method/BasicString_StartsWith~ca6df3b842.html",
    "d": "对应 String.StartsWith(string, StringComparison)"
   },
   {
@@ -508899,7 +508909,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_StartsWith~19b3cd43ae.html",
+   "h": "String.h/method/BasicString_StartsWith~929a45332b.html",
    "d": "判断 C 字符串前缀（按指定比较方式）。"
   },
   {
@@ -508909,7 +508919,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_StartsWithSpan~f9822336d0.html",
+   "h": "String.h/method/BasicString_StartsWithSpan~f7bf51a58f.html",
    "d": "函数 `StartsWithSpan`：按参数完成对应操作。"
   },
   {
@@ -508919,7 +508929,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_EndsWith~195fc7eb66.html",
+   "h": "String.h/method/BasicString_EndsWith~6352f0ae9e.html",
    "d": "对应 String.EndsWith(string, StringComparison)"
   },
   {
@@ -508929,7 +508939,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_EndsWith~8af72526d7.html",
+   "h": "String.h/method/BasicString_EndsWith~2a04dea07d.html",
    "d": "判断 C 字符串后缀（按指定比较方式）。"
   },
   {
@@ -508939,7 +508949,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_EndsWithSpan~659dbee65d.html",
+   "h": "String.h/method/BasicString_EndsWithSpan~d1bac1076e.html",
    "d": "函数 `EndsWithSpan`：按参数完成对应操作。"
   },
   {
@@ -508949,7 +508959,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Contains~112d12b231.html",
+   "h": "String.h/method/BasicString_Contains~44d8128811.html",
    "d": "对应 String.Contains(string, StringComparison)"
   },
   {
@@ -508959,7 +508969,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Contains~81e8099290.html",
+   "h": "String.h/method/BasicString_Contains~78b588a0e0.html",
    "d": "按指定比较方式查找 C 字符串子串。"
   },
   {
@@ -508969,7 +508979,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Contains~fd2411f171.html",
+   "h": "String.h/method/BasicString_Contains~480d402cd8.html",
    "d": "对应 String.Contains(char, StringComparison)（忽略大小写时的字符版）"
   },
   {
@@ -508979,7 +508989,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_IndexOf~59ba790cad.html",
+   "h": "String.h/method/BasicString_IndexOf~a89701628b.html",
    "d": "对应 String.IndexOf(string, StringComparison)"
   },
   {
@@ -508989,7 +508999,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_IndexOf~6bee5133ba.html",
+   "h": "String.h/method/BasicString_IndexOf~1feba2a092.html",
    "d": "按指定比较方式查找 C 字符串子串。"
   },
   {
@@ -508999,7 +509009,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_IndexOfSpan~cb1a5a3dad.html",
+   "h": "String.h/method/BasicString_IndexOfSpan~9ceac9aa17.html",
    "d": "函数 `IndexOfSpan`：按参数完成对应操作。"
   },
   {
@@ -509009,7 +509019,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_IndexOf~09e90c5af1.html",
+   "h": "String.h/method/BasicString_IndexOf~c43ffc68f9.html",
    "d": "对应 String.IndexOf(string, int, StringComparison)"
   },
   {
@@ -509019,7 +509029,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_ToUpperInvariant~3836016a5b.html",
+   "h": "String.h/method/BasicString_ToUpperInvariant~ac0f26d6f9.html",
    "d": "对应 String.ToUpperInvariant / ToLowerInvariant （本库无区域设置，Invariant 就是 ASCII 折叠）"
   },
   {
@@ -509029,7 +509039,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_ToLowerInvariant~6c0bcbd37f.html",
+   "h": "String.h/method/BasicString_ToLowerInvariant~fff9c19409.html",
    "d": "转为小写，不依赖区域设置。"
   },
   {
@@ -509039,7 +509049,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_TrimStart~a5eb711797.html",
+   "h": "String.h/method/BasicString_TrimStart~181a1be643.html",
    "d": "对应 String.TrimStart(char) / TrimEnd(char)"
   },
   {
@@ -509049,7 +509059,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_TrimEnd~c8ae3a3716.html",
+   "h": "String.h/method/BasicString_TrimEnd~8e21a24e9a.html",
    "d": "去掉结尾连续的指定字符，返回新串。"
   },
   {
@@ -509059,7 +509069,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Trim~05f3a15bcf.html",
+   "h": "String.h/method/BasicString_Trim~fa55fd3d57.html",
    "d": "对应 String.Trim(char) / Trim(char[])"
   },
   {
@@ -509069,7 +509079,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Insert~0439d83d56.html",
+   "h": "String.h/method/BasicString_Insert~a016b59ea9.html",
    "d": "对应 String.Insert(int, string)"
   },
   {
@@ -509079,7 +509089,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Insert~3c13e4d22b.html",
+   "h": "String.h/method/BasicString_Insert~25703603b1.html",
    "d": "在指定位置插入子串（C 字符串版）"
   },
   {
@@ -509089,7 +509099,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Insert~d231981062.html",
+   "h": "String.h/method/BasicString_Insert~13ddf02f4f.html",
    "d": "在指定位置插入视图内容。"
   },
   {
@@ -509099,7 +509109,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Insert~1fb9b8a344.html",
+   "h": "String.h/method/BasicString_Insert~c5f5249cbf.html",
    "d": "在指定位置插入子串（指针 + 长度核心）"
   },
   {
@@ -509109,7 +509119,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Remove~91ec97e975.html",
+   "h": "String.h/method/BasicString_Remove~06d728bd56.html",
    "d": "对应 String.Remove(int)"
   },
   {
@@ -509119,7 +509129,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Remove~eb3f606015.html",
+   "h": "String.h/method/BasicString_Remove~2889fe2ed3.html",
    "d": "对应 String.Remove(int, int)"
   },
   {
@@ -509129,7 +509139,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Split~2284d3bdbb.html",
+   "h": "String.h/method/BasicString_Split~bf0e3da11d.html",
    "d": "对应 String.Split(char, StringSplitOptions)"
   },
   {
@@ -509139,7 +509149,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Split~578d028407.html",
+   "h": "String.h/method/BasicString_Split~ddef48a787.html",
    "d": "对应 String.Split(string, StringSplitOptions)"
   },
   {
@@ -509149,7 +509159,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Split~3191285faf.html",
+   "h": "String.h/method/BasicString_Split~1a8a0258aa.html",
    "d": "按分隔串拆分（C 字符串版，不构造临时 `BasicString`）"
   },
   {
@@ -509159,7 +509169,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Split~53d5169840.html",
+   "h": "String.h/method/BasicString_Split~9106692de3.html",
    "d": "按视图分隔串拆分。"
   },
   {
@@ -509169,7 +509179,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Split~c0688a4503.html",
+   "h": "String.h/method/BasicString_Split~6893abac3e.html",
    "d": "按分隔串拆分（指针 + 长度核心）"
   },
   {
@@ -509179,7 +509189,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_SplitView~e3dfbfc0c5.html",
+   "h": "String.h/method/BasicString_SplitView~8c73802bfe.html",
    "d": "按分隔符切分，但**不复制**每个片段，只返回指向本串的视图。"
   },
   {
@@ -509189,7 +509199,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_SplitView~917cdab325.html",
+   "h": "String.h/method/BasicString_SplitView~d2fe5dbf30.html",
    "d": "按分隔串切分并返回视图（不复制片段）。"
   },
   {
@@ -509199,7 +509209,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_SplitView~e04e6bb203.html",
+   "h": "String.h/method/BasicString_SplitView~bbe49ff680.html",
    "d": "按分隔串切分并返回视图（C 字符串版）。"
   },
   {
@@ -509209,7 +509219,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_SplitView~244dc8a474.html",
+   "h": "String.h/method/BasicString_SplitView~c0c96b70f5.html",
    "d": "按分隔串切分并返回视图（指针 + 长度核心）。"
   },
   {
@@ -509219,7 +509229,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_SplitView~d4776540da.html",
+   "h": "String.h/method/BasicString_SplitView~3bf03d631b.html",
    "d": "按单个字符切分，最多 段（最后一段吃掉剩余部分）。"
   },
   {
@@ -509229,7 +509239,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_SplitAnyView~b147bb02c9.html",
+   "h": "String.h/method/BasicString_SplitAnyView~c37608810a.html",
    "d": "按\"任意一个分隔字符\"切分并返回视图（对应 `String.Split(char[])`）。"
   },
   {
@@ -509239,7 +509249,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_SplitAny~a1472aa321.html",
+   "h": "String.h/method/BasicString_SplitAny~f5755b1a2c.html",
    "d": "按\"任意一个分隔字符\"切分并复制片段（对应 `String.Split(char[])`）。"
   },
   {
@@ -509249,7 +509259,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Split~d6086a01f2.html",
+   "h": "String.h/method/BasicString_Split~ddb6959866.html",
    "d": "按单个字符切分，最多 段，片段各自拥有内存。"
   },
   {
@@ -509259,7 +509269,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_GetHashCode~64ea1083fb.html",
+   "h": "String.h/method/BasicString_GetHashCode~9ad4231a09.html",
    "d": "对应 String.GetHashCode()（FNV-1a，32 位）"
   },
   {
@@ -509269,7 +509279,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Format~8491d6a37c.html",
+   "h": "String.h/method/BasicString_Format~81a565f53b.html",
    "d": "复合格式化（对应 `String.Format`）。"
   },
   {
@@ -509279,7 +509289,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_CopyTo~80d53b5302.html",
+   "h": "String.h/method/BasicString_CopyTo~627c4bd411.html",
    "d": "对应 String.CopyTo(int, char[], int, int)"
   },
   {
@@ -509289,7 +509299,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_CompareTo~98ad3bac05.html",
+   "h": "String.h/method/BasicString_CompareTo~68e32cb2a5.html",
    "d": "按序数规则与另一字符串比较。"
   },
   {
@@ -509299,7 +509309,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_CompareTo~1f6fdb74c9.html",
+   "h": "String.h/method/BasicString_CompareTo~c4bf4eb0cf.html",
    "d": "序数比较（视图版，零拷贝）。"
   },
   {
@@ -509309,7 +509319,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_CompareTo~a38d55d3a3.html",
+   "h": "String.h/method/BasicString_CompareTo~6b2f1d29de.html",
    "d": "序数比较（C 字符串版）。"
   },
   {
@@ -509319,7 +509329,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Equals~c1f5344552.html",
+   "h": "String.h/method/BasicString_Equals~092aefa47c.html",
    "d": "按序数规则判断与另一字符串是否相等。"
   },
   {
@@ -509329,7 +509339,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Equals~bd22ed6ebc.html",
+   "h": "String.h/method/BasicString_Equals~1cf7c3e2b0.html",
    "d": "序数相等比较（视图版，零拷贝）。"
   },
   {
@@ -509339,7 +509349,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_Equals~839a59ae10.html",
+   "h": "String.h/method/BasicString_Equals~34f9200bc1.html",
    "d": "序数相等比较（C 字符串版）。"
   },
   {
@@ -509349,7 +509359,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_operator~d202b97fef.html",
+   "h": "String.h/method/BasicString_operator~b1d21a6a81.html",
    "d": "函数 `operator`：按参数完成对应操作。"
   },
   {
@@ -509359,7 +509369,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_operator~85eb8e0c38.html",
+   "h": "String.h/method/BasicString_operator~7b9e12c2c2.html",
    "d": "函数 `operator`：按参数完成对应操作。"
   },
   {
@@ -509369,7 +509379,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_operator~353159322f.html",
+   "h": "String.h/method/BasicString_operator~43bb4b0246.html",
    "d": "函数 `operator`：按参数完成对应操作。"
   },
   {
@@ -509379,7 +509389,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_operator~a4ac34193f.html",
+   "h": "String.h/method/BasicString_operator~d78d92ba0a.html",
    "d": "函数 `operator`：按参数完成对应操作。"
   },
   {
@@ -509389,7 +509399,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_operator~3b7513928a.html",
+   "h": "String.h/method/BasicString_operator~415c24f5d9.html",
    "d": "函数 `operator`：按参数完成对应操作。"
   },
   {
@@ -509399,7 +509409,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_operator~a21041406c.html",
+   "h": "String.h/method/BasicString_operator~39d503c608.html",
    "d": "函数 `operator`：按参数完成对应操作。"
   },
   {
@@ -509409,7 +509419,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_operator~d15bb33675.html",
+   "h": "String.h/method/BasicString_operator~7fb6f399ef.html",
    "d": "函数 `operator`：按参数完成对应操作。"
   },
   {
@@ -509419,7 +509429,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_operator~d796ecd464.html",
+   "h": "String.h/method/BasicString_operator~88dcfbacf7.html",
    "d": "函数 `operator`：按参数完成对应操作。"
   },
   {
@@ -509429,7 +509439,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_operator~dcf90e10c9.html",
+   "h": "String.h/method/BasicString_operator~661ca09582.html",
    "d": "函数 `operator`：按参数完成对应操作。"
   },
   {
@@ -509439,7 +509449,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_operator~5913f499b3.html",
+   "h": "String.h/method/BasicString_operator~bc4640545f.html",
    "d": "函数 `operator`：按参数完成对应操作。"
   },
   {
@@ -509449,7 +509459,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_operator~c02d4b95b6.html",
+   "h": "String.h/method/BasicString_operator~8ee8f6e721.html",
    "d": "函数 `operator`：按参数完成对应操作。"
   },
   {
@@ -509459,7 +509469,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicString_operator~1ed9103adf.html",
+   "h": "String.h/method/BasicString_operator~b2ca2c00bd.html",
    "d": "函数 `operator`：按参数完成对应操作。"
   },
   {
@@ -509469,7 +509479,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/ToString~ba942d6cc6.html",
+   "h": "String.h/method/ToString~5effdd0839.html",
    "d": "视图 → 拥有内存的字符串（唯一定义点：此时 `BasicString` 已完整）。"
   },
   {
@@ -509479,7 +509489,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/U8String~ae217f78fb.html",
+   "h": "String.h/alias/U8String~e71bb1c3ff.html",
    "d": "别名 `U8String`：等价于声明中的目标类型。"
   },
   {
@@ -509489,7 +509499,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/String~effb4a5dd0.html",
+   "h": "String.h/alias/String~5bbd5f06c6.html",
    "d": "别名 `String`：等价于声明中的目标类型。"
   },
   {
@@ -509499,7 +509509,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/Char16String~ad83e1e0a4.html",
+   "h": "String.h/alias/Char16String~1367673072.html",
    "d": "宽度确定的类型：跨平台代码用这两个，不受 wchar_t 宽度影响"
   },
   {
@@ -509509,7 +509519,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/Char32String~0b4492ea6a.html",
+   "h": "String.h/alias/Char32String~3bf07c570e.html",
    "d": "别名 `Char32String`：等价于声明中的目标类型。"
   },
   {
@@ -509519,7 +509529,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/U16String~ee81a35b19.html",
+   "h": "String.h/alias/U16String~9f20e86376.html",
    "d": "别名 `U16String`：等价于声明中的目标类型。"
   },
   {
@@ -509529,7 +509539,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/WString~c5fa45af83.html",
+   "h": "String.h/alias/WString~034113dde8.html",
    "d": "别名 `WString`：等价于声明中的目标类型。"
   },
   {
@@ -509539,7 +509549,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/U16String~7551c3784e.html",
+   "h": "String.h/alias/U16String~6c6a9c0a39.html",
    "d": "别名 `U16String`：等价于声明中的目标类型。"
   },
   {
@@ -509549,7 +509559,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/WString~2ba2954775.html",
+   "h": "String.h/alias/WString~3adb57d8b3.html",
    "d": "别名 `WString`：等价于声明中的目标类型。"
   },
   {
@@ -509559,7 +509569,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/U32String~0d26f0b840.html",
+   "h": "String.h/alias/U32String~8179c4d8df.html",
    "d": "别名 `U32String`：等价于声明中的目标类型。"
   },
   {
@@ -509569,7 +509579,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/U8StringView~07d282aa58.html",
+   "h": "String.h/alias/U8StringView~dd27868aef.html",
    "d": "只读视图别名：与字符串别名一一对应"
   },
   {
@@ -509579,7 +509589,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/StringView~40a41de101.html",
+   "h": "String.h/alias/StringView~09a1de7552.html",
    "d": "别名 `StringView`：等价于声明中的目标类型。"
   },
   {
@@ -509589,7 +509599,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/Char16StringView~d996d2dbb1.html",
+   "h": "String.h/alias/Char16StringView~524dfc2443.html",
    "d": "别名 `Char16StringView`：等价于声明中的目标类型。"
   },
   {
@@ -509599,7 +509609,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/Char32StringView~b184445175.html",
+   "h": "String.h/alias/Char32StringView~19504582c8.html",
    "d": "别名 `Char32StringView`：等价于声明中的目标类型。"
   },
   {
@@ -509609,7 +509619,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/U16StringView~aa5fc7a694.html",
+   "h": "String.h/alias/U16StringView~fa16d24f08.html",
    "d": "别名 `U16StringView`：等价于声明中的目标类型。"
   },
   {
@@ -509619,7 +509629,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/WStringView~4572b785ef.html",
+   "h": "String.h/alias/WStringView~0c1b32c45e.html",
    "d": "别名 `WStringView`：等价于声明中的目标类型。"
   },
   {
@@ -509629,7 +509639,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/U16StringView~093798e1a2.html",
+   "h": "String.h/alias/U16StringView~a534a01c76.html",
    "d": "别名 `U16StringView`：等价于声明中的目标类型。"
   },
   {
@@ -509639,7 +509649,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/WStringView~04da31d75b.html",
+   "h": "String.h/alias/WStringView~67ba361c09.html",
    "d": "别名 `WStringView`：等价于声明中的目标类型。"
   },
   {
@@ -509649,7 +509659,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/U32StringView~02646be960.html",
+   "h": "String.h/alias/U32StringView~11942c46d0.html",
    "d": "别名 `U32StringView`：等价于声明中的目标类型。"
   },
   {
@@ -509659,7 +509669,7 @@
    "k": "type",
    "kl": "类型",
    "m": "String.h",
-   "h": "String.h/type/BasicStringBuilder~248f71811e.html",
+   "h": "String.h/type/BasicStringBuilder~fd8ca74651.html",
    "d": "类型 `BasicStringBuilder`：职责与用法见下列公开成员。"
   },
   {
@@ -509669,7 +509679,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/BasicStringBuilder_CharacterType~d9ac199bf8.html",
+   "h": "String.h/alias/BasicStringBuilder_CharacterType~0dc1110987.html",
    "d": "别名 `CharacterType`：等价于声明中的目标类型。"
   },
   {
@@ -509679,7 +509689,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/BasicStringBuilder_StringType~1219be68ca.html",
+   "h": "String.h/alias/BasicStringBuilder_StringType~39175ddcf1.html",
    "d": "别名 `StringType`：等价于声明中的目标类型。"
   },
   {
@@ -509689,7 +509699,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/BasicStringBuilder_ViewType~1e52e2a105.html",
+   "h": "String.h/alias/BasicStringBuilder_ViewType~3bb90223fd.html",
    "d": "别名 `ViewType`：等价于声明中的目标类型。"
   },
   {
@@ -509699,7 +509709,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_BasicStringBuilder~4b67fe1a96.html",
+   "h": "String.h/method/BasicStringBuilder_BasicStringBuilder~e9222b6fa6.html",
    "d": "构造空构建器。"
   },
   {
@@ -509709,7 +509719,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_BasicStringBuilder~516c3439d5.html",
+   "h": "String.h/method/BasicStringBuilder_BasicStringBuilder~c495e6062d.html",
    "d": "构造并预留容量。"
   },
   {
@@ -509719,7 +509729,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_BasicStringBuilder~f53335ce2c.html",
+   "h": "String.h/method/BasicStringBuilder_BasicStringBuilder~27e6f861bd.html",
    "d": "以已有字符串作为初始内容。"
   },
   {
@@ -509729,7 +509739,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_BasicStringBuilder~88ab1e0870.html",
+   "h": "String.h/method/BasicStringBuilder_BasicStringBuilder~6865b6017f.html",
    "d": "以只读视图作为初始内容。"
   },
   {
@@ -509739,7 +509749,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_Append~fcbfc3493c.html",
+   "h": "String.h/method/BasicStringBuilder_Append~2ee99cc50d.html",
    "d": "追加一段文本。"
   },
   {
@@ -509749,7 +509759,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_Append~5b7df91cd9.html",
+   "h": "String.h/method/BasicStringBuilder_Append~e08d5e9cbc.html",
    "d": "追加 C 字符串。"
   },
   {
@@ -509759,7 +509769,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_Append~6c021232c6.html",
+   "h": "String.h/method/BasicStringBuilder_Append~ab991b5ec9.html",
    "d": "追加单个字符。"
   },
   {
@@ -509769,7 +509779,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_Append~26cfe639c5.html",
+   "h": "String.h/method/BasicStringBuilder_Append~454a224416.html",
    "d": "重复追加同一个字符（对应 `StringBuilder.Append(char, int)`）。"
   },
   {
@@ -509779,7 +509789,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_Append~c61ae89354.html",
+   "h": "String.h/method/BasicStringBuilder_Append~ed6010532a.html",
    "d": "追加视图的一段（对应 `StringBuilder.Append(string, int, int)`）。"
   },
   {
@@ -509789,7 +509799,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_Append~d660ce63db.html",
+   "h": "String.h/method/BasicStringBuilder_Append~3c73b9d264.html",
    "d": "追加另一个字符串。"
   },
   {
@@ -509799,7 +509809,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_Append~c1ce886255.html",
+   "h": "String.h/method/BasicStringBuilder_Append~63f73cfaed.html",
    "d": "追加只读视图（零拷贝输入）。"
   },
   {
@@ -509809,7 +509819,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_Append~c583eacc23.html",
+   "h": "String.h/method/BasicStringBuilder_Append~81ede7dfb1.html",
    "d": "从 std::basic_string 追加（互操作）。"
   },
   {
@@ -509819,7 +509829,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_Append~cbd65fdaa3.html",
+   "h": "String.h/method/BasicStringBuilder_Append~fd399c1120.html",
    "d": "追加十进制整数。"
   },
   {
@@ -509829,7 +509839,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_Append~97e7732681.html",
+   "h": "String.h/method/BasicStringBuilder_Append~bbde497b82.html",
    "d": "追加无符号十进制整数。"
   },
   {
@@ -509839,7 +509849,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_Append~495d43b105.html",
+   "h": "String.h/method/BasicStringBuilder_Append~1f6a3febc0.html",
    "d": "追加十进制整数（带符号）。"
   },
   {
@@ -509849,7 +509859,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_Append~003316892e.html",
+   "h": "String.h/method/BasicStringBuilder_Append~59c9bc4bea.html",
    "d": "追加无符号十进制整数（两位查表，一次 memcpy 写入）。"
   },
   {
@@ -509859,7 +509869,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_Append~df4dcbb8fe.html",
+   "h": "String.h/method/BasicStringBuilder_Append~fc53ab106c.html",
    "d": "追加浮点数（%.17g 对 double 往返安全）。"
   },
   {
@@ -509869,7 +509879,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_Append~f57c47ce4e.html",
+   "h": "String.h/method/BasicStringBuilder_Append~539c6a82a3.html",
    "d": "追加单精度浮点数。"
   },
   {
@@ -509879,7 +509889,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_AppendLine~35a0f844f4.html",
+   "h": "String.h/method/BasicStringBuilder_AppendLine~970c72ba0b.html",
    "d": "追加换行。"
   },
   {
@@ -509889,7 +509899,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_AppendLine~f968edb565.html",
+   "h": "String.h/method/BasicStringBuilder_AppendLine~1f6a215800.html",
    "d": "追加文本并换行。"
   },
   {
@@ -509899,7 +509909,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_AppendFormat~93a3553f96.html",
+   "h": "String.h/method/BasicStringBuilder_AppendFormat~2f061cd08a.html",
    "d": "追加复合格式串（对应 `StringBuilder.AppendFormat`）。"
   },
   {
@@ -509909,7 +509919,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_Insert~0071c4e867.html",
+   "h": "String.h/method/BasicStringBuilder_Insert~5f2b3ac3d1.html",
    "d": "在指定位置插入一段文本。"
   },
   {
@@ -509919,7 +509929,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_Insert~857f9a3437.html",
+   "h": "String.h/method/BasicStringBuilder_Insert~733859c98c.html",
    "d": "在指定位置插入视图内容。"
   },
   {
@@ -509929,7 +509939,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_Insert~59b3640842.html",
+   "h": "String.h/method/BasicStringBuilder_Insert~81c2505880.html",
    "d": "在指定位置插入单个字符（对应 `StringBuilder.Insert(int, char)`）。"
   },
   {
@@ -509939,7 +509949,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_Remove~55682557c1.html",
+   "h": "String.h/method/BasicStringBuilder_Remove~901b2a733f.html",
    "d": "删除一段字符。"
   },
   {
@@ -509949,7 +509959,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_Replace~665852faf7.html",
+   "h": "String.h/method/BasicStringBuilder_Replace~7b1368176e.html",
    "d": "原地替换所有指定字符（现在的可变缓冲让这件事不需要重新构造）。"
   },
   {
@@ -509959,7 +509969,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_Clear~7d96841de5.html",
+   "h": "String.h/method/BasicStringBuilder_Clear~fa9f252778.html",
    "d": "清空内容但保留容量。"
   },
   {
@@ -509969,7 +509979,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_Length~560f5c8e41.html",
+   "h": "String.h/method/BasicStringBuilder_Length~e69857eb42.html",
    "d": "当前长度。"
   },
   {
@@ -509979,7 +509989,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_Capacity~dc774f0d90.html",
+   "h": "String.h/method/BasicStringBuilder_Capacity~719d91f2e5.html",
    "d": "当前容量。"
   },
   {
@@ -509989,7 +509999,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_IsEmpty~99a61483c4.html",
+   "h": "String.h/method/BasicStringBuilder_IsEmpty~d0a9024cc2.html",
    "d": "是否为空。"
   },
   {
@@ -509999,7 +510009,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_Reserve~aeee884053.html",
+   "h": "String.h/method/BasicStringBuilder_Reserve~88a3eb0256.html",
    "d": "预留容量。"
   },
   {
@@ -510009,7 +510019,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_EnsureCapacity~748cff7227.html",
+   "h": "String.h/method/BasicStringBuilder_EnsureCapacity~f792b2d937.html",
    "d": "确保容量至少为 capacity（对应 `StringBuilder.EnsureCapacity`）。"
   },
   {
@@ -510019,7 +510029,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_CopyTo~5f56b459b2.html",
+   "h": "String.h/method/BasicStringBuilder_CopyTo~b4c62b26ba.html",
    "d": "把一段内容拷到调用方缓冲（对应 `StringBuilder.CopyTo`）。"
   },
   {
@@ -510029,7 +510039,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_ToString~6e668ba29d.html",
+   "h": "String.h/method/BasicStringBuilder_ToString~e5ebffe31f.html",
    "d": "导出一段（对应 `StringBuilder.ToString(int, int)`）。"
   },
   {
@@ -510039,7 +510049,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_operator~e40cc81687.html",
+   "h": "String.h/method/BasicStringBuilder_operator~7b0d248698.html",
    "d": "按下标取字符。"
   },
   {
@@ -510049,7 +510059,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_Data~6cea8d5295.html",
+   "h": "String.h/method/BasicStringBuilder_Data~8825dcfb84.html",
    "d": "底层指针（不保证以 '\\0' 结尾之后可写）。"
   },
   {
@@ -510059,7 +510069,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_View~6aad716401.html",
+   "h": "String.h/method/BasicStringBuilder_View~f9221b3b71.html",
    "d": "只读视图（零拷贝）。"
   },
   {
@@ -510069,7 +510079,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_ToString~7752dcfafb.html",
+   "h": "String.h/method/BasicStringBuilder_ToString~6e4ede6b09.html",
    "d": "复制成字符串（构建器内容保留，可继续追加）。"
   },
   {
@@ -510079,7 +510089,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_ToStringMove~2b034340ff.html",
+   "h": "String.h/method/BasicStringBuilder_ToStringMove~9620304f6f.html",
    "d": "移出字符串（零拷贝）。"
   },
   {
@@ -510089,7 +510099,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/BasicStringBuilder_ToStdString~d733ef69a9.html",
+   "h": "String.h/method/BasicStringBuilder_ToStdString~91b3bd3447.html",
    "d": "转为 std::basic_string（互操作）。"
   },
   {
@@ -510099,7 +510109,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/U8StringBuilder~b17e9620cd.html",
+   "h": "String.h/alias/U8StringBuilder~8a755859b1.html",
    "d": "别名 `U8StringBuilder`：等价于声明中的目标类型。"
   },
   {
@@ -510109,7 +510119,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/StringBuilder~c0e2ed51a2.html",
+   "h": "String.h/alias/StringBuilder~9f0e54ef5a.html",
    "d": "别名 `StringBuilder`：等价于声明中的目标类型。"
   },
   {
@@ -510119,7 +510129,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/Char16StringBuilder~970c8b79d6.html",
+   "h": "String.h/alias/Char16StringBuilder~932b4bddb9.html",
    "d": "宽度确定的构建器"
   },
   {
@@ -510129,7 +510139,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/Char32StringBuilder~596788053c.html",
+   "h": "String.h/alias/Char32StringBuilder~284e6ddb9b.html",
    "d": "别名 `Char32StringBuilder`：等价于声明中的目标类型。"
   },
   {
@@ -510139,7 +510149,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/U16StringBuilder~c6bda746ac.html",
+   "h": "String.h/alias/U16StringBuilder~7ab842e20e.html",
    "d": "别名 `U16StringBuilder`：等价于声明中的目标类型。"
   },
   {
@@ -510149,7 +510159,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/WStringBuilder~c7fb569468.html",
+   "h": "String.h/alias/WStringBuilder~f63c701bf0.html",
    "d": "别名 `WStringBuilder`：等价于声明中的目标类型。"
   },
   {
@@ -510159,7 +510169,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/U16StringBuilder~4ade408f32.html",
+   "h": "String.h/alias/U16StringBuilder~c54d13e610.html",
    "d": "别名 `U16StringBuilder`：等价于声明中的目标类型。"
   },
   {
@@ -510169,7 +510179,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/WStringBuilder~bc5221f7a2.html",
+   "h": "String.h/alias/WStringBuilder~813050fe15.html",
    "d": "别名 `WStringBuilder`：等价于声明中的目标类型。"
   },
   {
@@ -510179,7 +510189,7 @@
    "k": "alias",
    "kl": "别名",
    "m": "String.h",
-   "h": "String.h/alias/U32StringBuilder~3994fed821.html",
+   "h": "String.h/alias/U32StringBuilder~cd9c1c9417.html",
    "d": "别名 `U32StringBuilder`：等价于声明中的目标类型。"
   },
   {
@@ -510189,7 +510199,7 @@
    "k": "type",
    "kl": "类型",
    "m": "String.h",
-   "h": "String.h/type/EqualTo~e7e1a09bc3.html",
+   "h": "String.h/type/EqualTo~df9bd887b6.html",
    "d": "字符串相等比较器：同时接受拥有串与视图，避免查表时构造临时串。"
   },
   {
@@ -510199,7 +510209,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/EqualTo_operator~8a4ae1597b.html",
+   "h": "String.h/method/EqualTo_operator~48e58ce2c7.html",
    "d": "两个拥有串比较。"
   },
   {
@@ -510209,7 +510219,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/EqualTo_operator~7d7e6da774.html",
+   "h": "String.h/method/EqualTo_operator~042a411e82.html",
    "d": "视图与拥有串比较（异构查找，零分配）。"
   },
   {
@@ -510219,7 +510229,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/EqualTo_operator~d9783acaa0.html",
+   "h": "String.h/method/EqualTo_operator~f4e859d4ab.html",
    "d": "拥有串与视图比较（异构查找，零分配）。"
   },
   {
@@ -510229,7 +510239,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/EqualTo_operator~713cbafe78.html",
+   "h": "String.h/method/EqualTo_operator~064b69e769.html",
    "d": "字面量与拥有串比较（C 字符串键，零分配）。"
   },
   {
@@ -510239,7 +510249,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/EqualTo_operator~6178b2a744.html",
+   "h": "String.h/method/EqualTo_operator~a90bd5a8d3.html",
    "d": "拥有串与字面量比较。"
   },
   {
@@ -510249,7 +510259,7 @@
    "k": "type",
    "kl": "类型",
    "m": "String.h",
-   "h": "String.h/type/Hash~e8c11fdf52.html",
+   "h": "String.h/type/Hash~ff695ca303.html",
    "d": "类型 `Hash`：职责与用法见下列公开成员。"
   },
   {
@@ -510259,7 +510269,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/Hash_operator~aaa2a17a49.html",
+   "h": "String.h/method/Hash_operator~96d12f1575.html",
    "d": "计算字符串的哈希值，使 BasicString 可直接作为 Dictionary / HashSet 的键。"
   },
   {
@@ -510269,7 +510279,7 @@
    "k": "method",
    "kl": "方法",
    "m": "String.h",
-   "h": "String.h/method/Hash_operator~89cc0c9c68.html",
+   "h": "String.h/method/Hash_operator~4bc3e58449.html",
    "d": "哈希同字符类型视图，与拥有字符串保持相同的内容哈希。"
   },
   {
@@ -526219,7 +526229,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Text",
-   "h": "Text/method/Utf8PerfKernels_Utf8PerfKernelsCountByte~c61019aeb1.html",
+   "h": "Text/method/Utf8PerfKernels_Utf8PerfKernelsCountByte~4725378607.html",
    "d": "统计缓冲区中目标字节出现次数（8 字节 SWAR 零字节检测，无分支）。"
   },
   {
@@ -526229,7 +526239,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Text",
-   "h": "Text/method/Utf8PerfKernels_Utf8PerfKernelsFindFirstInSet~bc315435f8.html",
+   "h": "Text/method/Utf8PerfKernels_Utf8PerfKernelsFindFirstInSet~7d1c5182cf.html",
    "d": "在字节流中定位首个属于候选集合的位置（4 字位图，无内循环）。"
   },
   {
@@ -553059,7 +553069,7 @@
    "k": "method",
    "kl": "方法",
    "m": "WebUi",
-   "h": "WebUi/method/MarkupPerfKernels_MarkupPerfKernelsEncodeHex~8da78ab3df.html",
+   "h": "WebUi/method/MarkupPerfKernels_MarkupPerfKernelsEncodeHex~27e9f494fc.html",
    "d": "把字节序列编码为大写十六进制文本（查表 + 半字节展开，无格式化开销）。"
   },
   {
@@ -553249,7 +553259,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Xml",
-   "h": "Xml/method/MarkupScanPerfKernels_MarkupScanPerfKernelsCountByte~1c5dedb8f3.html",
+   "h": "Xml/method/MarkupScanPerfKernels_MarkupScanPerfKernelsCountByte~fad044eae3.html",
    "d": "统计缓冲区中目标字节出现次数（8 字节 SWAR 零字节检测，无分支）。"
   },
   {
@@ -553259,7 +553269,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Xml",
-   "h": "Xml/method/MarkupScanPerfKernels_MarkupScanPerfKernelsParseUInt32~580d920616.html",
+   "h": "Xml/method/MarkupScanPerfKernels_MarkupScanPerfKernelsParseUInt32~133f345aba.html",
    "d": "零分配无符号整数解析（指针扫描与溢出前置检查，对比 substr + stoul）。"
   },
   {

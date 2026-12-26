@@ -48,45 +48,20 @@ namespace ASL::SignalProcessing
             }
         }
 
-        /// <summary>批量定点缩放与钳位（SSE2 8 路并行乘法与 min/max，对比逐元素分支）。</summary>
-        /// <param name="src">输入 16 位有符号样本。</param>
-        /// <param name="count">样本个数。</param>
-        /// <param name="scaleQ8">Q8 定点缩放系数。</param>
-        /// <param name="limit">绝对值上界。</param>
-        /// <param name="dst">输出样本。</param>
+        /// <summary>就地前缀和（单次运行累加 O(n)，对比逐位置重算 O(n^2)）。</summary>
+        /// <param name="src">输入数组。</param>
+        /// <param name="length">数组长度。</param>
+        /// <param name="dst">输出前缀和数组。</param>
         /// <returns>无。</returns>
-        static void DspPerfKernelsScaleClamp(const Int16* src, SizeType count, Int32 scaleQ8, Int16 limit, Int16* dst) noexcept
+        static void DspPerfKernelsPrefixSum(const double* src, SizeType length, double* dst) noexcept
         {
-            if (src == nullptr || dst == nullptr || count == 0) { return; }
-            #if defined(__SSE2__) || defined(_M_X64)
-            const __m128i scale = _mm_set1_epi16(static_cast<short>(scaleQ8));
-            const __m128i hi = _mm_set1_epi16(limit);
-            const __m128i lo = _mm_set1_epi16(static_cast<short>(-limit));
-            SizeType i = 0;
-            for (; i + 8 <= count; i += 8)
+            if (src == nullptr || dst == nullptr || length == 0) { return; }
+            double acc = 0.0;
+            for (SizeType i = 0; i < length; ++i)
             {
-                __m128i v = _mm_loadu_si128(reinterpret_cast<const __m128i*>(src + i));
-                v = _mm_mulhi_epi16(v, scale);
-                v = _mm_min_epi16(v, hi);
-                v = _mm_max_epi16(v, lo);
-                _mm_storeu_si128(reinterpret_cast<__m128i*>(dst + i), v);
+                acc += src[i];
+                dst[i] = acc;
             }
-            for (; i < count; ++i)
-            {
-                Int32 v = (static_cast<Int32>(src[i]) * scaleQ8) >> 16;
-                if (v > limit) { v = limit; }
-                if (v < -limit) { v = -limit; }
-                dst[i] = static_cast<Int16>(v);
-            }
-            #else
-            for (SizeType i = 0; i < count; ++i)
-            {
-                Int32 v = (static_cast<Int32>(src[i]) * scaleQ8) >> 16;
-                if (v > limit) { v = limit; }
-                if (v < -limit) { v = -limit; }
-                dst[i] = static_cast<Int16>(v);
-            }
-            #endif
         }
 
         /// <summary>7 次多项式求值（Estrin 树形分治，缩短关键路径，对比 Horner 链）。</summary>

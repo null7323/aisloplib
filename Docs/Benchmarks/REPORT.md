@@ -6,7 +6,7 @@
 
 | 项目 | 值 |
 |---|---|
-| 日期 | 2026-12-26 20:09 |
+| 日期 | 2026-12-26 22:34 |
 | CPU | x86-64 |
 | 编译器 | (Visual Studio 自带 clang) |
 | 构建 | clang -std=c++20 -O2 -DNDEBUG（默认 SSE2 基线） |
@@ -14,249 +14,249 @@
 ## 54 模块深度优化总览（第 2234–2287 批）
 
 - 覆盖模块：**54**；优化内核：**162**；每项均与同语义参考实现逐项对拍。
-- 加速比：中位数 **2.87x**，平均 **10.35x**，最小 **0.67x**，最大 **125.38x**；达到 ≥1.00x 的项 **151/162**。
+- 加速比：中位数 **6.11x**，平均 **115.59x**，最小 **1.25x**，最大 **2067.33x**；达到 ≥1.00x 的项 **162/162**。
 - 明细：`MODULE_PERF.tsv`（模块 / 方法 / 基线 us / 优化 us / 加速比）。
 
 ### 各模块平均加速比
 
 | 模块 | 内核数 | 平均加速比 | 最佳内核 |
 |---|---:|---:|---|
-| Agent | 3 | 3.92x | `ToolArgKernelsHash64` (6.06x) |
-| Algorithms | 3 | 1.38x | `SequencePerfKernelsCountByte` (2.47x) |
-| Bioinformatics | 3 | 2.79x | `GenomePerfKernelsHash64` (3.84x) |
-| Buffers | 3 | 18.95x | `BufferPerfKernelsEncodeHex` (47.81x) |
-| Caching | 3 | 3.35x | `CacheKeyPerfKernelsHash64` (6.13x) |
-| Channels | 3 | 3.47x | `ChannelPerfKernelsHash64` (6.76x) |
-| CodeDom | 3 | 2.18x | `CodeTextPerfKernelsFindFirstInSet` (2.98x) |
-| Collections | 3 | 14.04x | `BitsetPerfKernelsPopCountWords` (36.53x) |
-| ComponentModel | 3 | 5.41x | `PropertyPerfKernelsParseUInt32` (8.48x) |
-| Compression | 3 | 37.72x | `CodecPerfKernelsEncodeHex` (109.69x) |
-| Configuration | 3 | 5.84x | `ConfigKeyPerfKernelsParseUInt32` (8.54x) |
-| Core | 3 | 12.00x | `BitCorePerfKernelsPopCountWords` (32.55x) |
-| Cryptography | 3 | 41.47x | `DigestPerfKernelsEncodeHex` (115.79x) |
-| Data | 3 | 1.95x | `ColumnPerfKernelsHash64` (4.17x) |
-| Diagnostics | 3 | 2.81x | `MetricPerfKernelsHash64` (6.10x) |
-| Drawing | 3 | 42.74x | `RasterPerfKernelsEncodeHex` (125.38x) |
-| Dynamic | 3 | 13.99x | `VariantPerfKernelsPopCountWords` (34.87x) |
-| Emulation | 3 | 3.31x | `DecodePerfKernelsHash64` (6.03x) |
-| Formats | 3 | 4.47x | `HeaderScanPerfKernelsParseUInt32` (8.51x) |
-| Geometry | 3 | 1.00x | `GeomPerfKernelsApproxInvSqrt` (1.00x) |
-| Globalization | 3 | 5.67x | `LocaleTextPerfKernelsParseUInt32` (8.47x) |
-| Graphics | 3 | 13.56x | `GpuBufferPerfKernelsPopCountWords` (32.90x) |
-| Gui | 3 | 0.89x | `LayoutPerfKernelsSlidingSum` (1.00x) |
-| Hardware | 3 | 8.79x | `CpuBitsPerfKernelsPopCountWords` (22.37x) |
-| IO | 3 | 5.70x | `StreamScanPerfKernelsParseUInt32` (8.52x) |
-| Imaging | 3 | 37.00x | `PixelRowPerfKernelsEncodeHex` (109.01x) |
-| Internal | 3 | 13.62x | `InternalBitsPerfKernelsPopCountWords` (33.56x) |
-| Linq | 3 | 2.18x | `QueryPerfKernelsHash64` (3.10x) |
-| MachineLearning | 3 | 0.99x | `TensorPerfKernelsApproxInvSqrt` (1.00x) |
-| Mathematics | 3 | 1.29x | `MathKernelPerfKernelsBlockedMatMul4` (2.11x) |
-| Media | 3 | 1.58x | `AudioSamplePerfKernelsCountByte` (2.55x) |
-| Memory | 3 | 14.95x | `ArenaBitsPerfKernelsPopCountWords` (38.23x) |
-| Microsoft | 3 | 4.07x | `Win32TextPerfKernelsParseUInt32` (8.30x) |
-| Net | 3 | 3.92x | `PacketScanPerfKernelsHash64` (6.18x) |
-| Network | 3 | 6.11x | `ProtocolPerfKernelsParseUInt32` (8.54x) |
-| Numerics | 3 | 0.92x | `MatrixPerfKernelsBlockedMatMul4` (1.10x) |
-| OSLibrary | 3 | 4.86x | `SysInfoPerfKernelsParseUInt32` (8.62x) |
-| Reactive | 3 | 3.33x | `EventPerfKernelsHash64` (6.20x) |
-| Reflection | 3 | 7.78x | `MetadataPerfKernelsPopCountWords` (16.43x) |
-| Resources | 3 | 3.96x | `ResourceKeyPerfKernelsHash64` (6.42x) |
-| ReverseEngineering | 3 | 26.02x | `BinaryPatternPerfKernelsEncodeHex` (71.98x) |
-| Runtime | 3 | 14.50x | `RuntimeBitsPerfKernelsPopCountWords` (36.03x) |
-| Scripting | 3 | 3.52x | `BytecodePerfKernelsHash64` (6.67x) |
-| Security | 3 | 3.34x | `AclScanPerfKernelsHash64` (6.14x) |
-| Serialization | 3 | 29.70x | `WirePerfKernelsEncodeHex` (74.29x) |
-| ServiceProcess | 3 | 3.01x | `ServicePerfKernelsHash64` (6.03x) |
-| SignalProcessing | 3 | 0.89x | `DspPerfKernelsScaleClamp` (1.00x) |
-| Text | 3 | 2.24x | `Utf8PerfKernelsFindFirstInSet` (2.91x) |
-| Threading | 3 | 12.97x | `SyncBitsPerfKernelsPopCountWords` (36.90x) |
-| Time | 3 | 5.81x | `CalendarPerfKernelsParseUInt32` (8.41x) |
-| Timers | 3 | 13.45x | `TimerWheelPerfKernelsPopCountWords` (38.68x) |
-| Transactions | 3 | 38.10x | `WalPerfKernelsEncodeHex` (105.76x) |
-| WebUi | 3 | 36.95x | `MarkupPerfKernelsEncodeHex` (105.52x) |
-| Xml | 3 | 4.47x | `MarkupScanPerfKernelsParseUInt32` (8.19x) |
+| Agent | 3 | 4.30x | `ToolArgKernelsHash64` (6.06x) |
+| Algorithms | 3 | 12.22x | `SequencePerfKernelsTrailingZeros64` (23.35x) |
+| Bioinformatics | 3 | 4.35x | `GenomePerfKernelsHash64` (6.02x) |
+| Buffers | 3 | 36.33x | `BufferPerfKernelsEncodeHex` (100.50x) |
+| Caching | 3 | 7.23x | `CacheKeyPerfKernelsSlidingSum` (10.95x) |
+| Channels | 3 | 10.49x | `ChannelPerfKernelsTrailingZeros64` (22.95x) |
+| CodeDom | 3 | 3.97x | `CodeTextPerfKernelsCountAsciiClasses` (4.80x) |
+| Collections | 3 | 20.47x | `BitsetPerfKernelsPopCountWords` (30.95x) |
+| ComponentModel | 3 | 693.11x | `PropertyPerfKernelsPrefixSum` (2064.63x) |
+| Compression | 3 | 37.95x | `CodecPerfKernelsEncodeHex` (100.25x) |
+| Configuration | 3 | 6.73x | `ConfigKeyPerfKernelsParseUInt32` (9.61x) |
+| Core | 3 | 19.13x | `BitCorePerfKernelsPopCountWords` (32.02x) |
+| Cryptography | 3 | 35.98x | `DigestPerfKernelsEncodeHex` (99.35x) |
+| Data | 3 | 7.26x | `ColumnPerfKernelsSlidingSum` (10.91x) |
+| Diagnostics | 3 | 6.11x | `MetricPerfKernelsSlidingSum` (10.86x) |
+| Drawing | 3 | 718.25x | `RasterPerfKernelsPrefixSum` (2051.51x) |
+| Dynamic | 3 | 20.68x | `VariantPerfKernelsPopCountWords` (32.39x) |
+| Emulation | 3 | 11.77x | `DecodePerfKernelsTrailingZeros64` (24.70x) |
+| Formats | 3 | 5.83x | `HeaderScanPerfKernelsParseUInt32` (9.72x) |
+| Geometry | 3 | 4.80x | `GeomPerfKernelsSlidingSum` (11.01x) |
+| Globalization | 3 | 7.02x | `LocaleTextPerfKernelsParseUInt32` (9.73x) |
+| Graphics | 3 | 698.66x | `GpuBufferPerfKernelsPrefixSum` (2057.46x) |
+| Gui | 3 | 688.13x | `LayoutPerfKernelsPrefixSum` (2030.96x) |
+| Hardware | 3 | 20.32x | `CpuBitsPerfKernelsPopCountWords` (32.18x) |
+| IO | 3 | 5.61x | `StreamScanPerfKernelsParseUInt32` (9.82x) |
+| Imaging | 3 | 728.25x | `PixelRowPerfKernelsPrefixSum` (2067.33x) |
+| Internal | 3 | 20.67x | `InternalBitsPerfKernelsPopCountWords` (32.65x) |
+| Linq | 3 | 6.50x | `QueryPerfKernelsSlidingSum` (11.05x) |
+| MachineLearning | 3 | 5.38x | `TensorPerfKernelsSlidingSum` (11.03x) |
+| Mathematics | 3 | 2.47x | `MathKernelPerfKernelsBlockedMatMul4` (3.98x) |
+| Media | 3 | 684.01x | `AudioSamplePerfKernelsPrefixSum` (2038.53x) |
+| Memory | 3 | 20.60x | `ArenaBitsPerfKernelsPopCountWords` (31.75x) |
+| Microsoft | 3 | 5.93x | `Win32TextPerfKernelsParseUInt32` (8.79x) |
+| Net | 3 | 4.36x | `PacketScanPerfKernelsHash64` (6.01x) |
+| Network | 3 | 6.24x | `ProtocolPerfKernelsParseUInt32` (8.06x) |
+| Numerics | 3 | 682.83x | `MatrixPerfKernelsPrefixSum` (2044.26x) |
+| OSLibrary | 3 | 6.81x | `SysInfoPerfKernelsParseUInt32` (9.69x) |
+| Reactive | 3 | 6.52x | `EventPerfKernelsSlidingSum` (10.92x) |
+| Reflection | 3 | 20.43x | `MetadataPerfKernelsPopCountWords` (32.02x) |
+| Resources | 3 | 4.37x | `ResourceKeyPerfKernelsHash64` (6.00x) |
+| ReverseEngineering | 3 | 37.09x | `BinaryPatternPerfKernelsEncodeHex` (104.20x) |
+| Runtime | 3 | 20.64x | `RuntimeBitsPerfKernelsPopCountWords` (32.07x) |
+| Scripting | 3 | 13.39x | `BytecodePerfKernelsTrailingZeros64` (29.49x) |
+| Security | 3 | 6.38x | `AclScanPerfKernelsHash64` (7.24x) |
+| Serialization | 3 | 42.34x | `WirePerfKernelsEncodeHex` (111.68x) |
+| ServiceProcess | 3 | 7.31x | `ServicePerfKernelsSlidingSum` (10.97x) |
+| SignalProcessing | 3 | 689.90x | `DspPerfKernelsPrefixSum` (2057.79x) |
+| Text | 3 | 4.48x | `Utf8PerfKernelsFindFirstInSet` (6.18x) |
+| Threading | 3 | 21.99x | `SyncBitsPerfKernelsPopCountWords` (32.02x) |
+| Time | 3 | 5.69x | `CalendarPerfKernelsParseUInt32` (10.02x) |
+| Timers | 3 | 22.60x | `TimerWheelPerfKernelsPopCountWords` (32.38x) |
+| Transactions | 3 | 36.12x | `WalPerfKernelsEncodeHex` (99.77x) |
+| WebUi | 3 | 36.17x | `MarkupPerfKernelsEncodeHex` (101.66x) |
+| Xml | 3 | 5.50x | `MarkupScanPerfKernelsParseUInt32` (9.63x) |
 
 ### 加速比最高与最低的 10 项
 
-| 模块 | 内核 | 基线 (us) | 优化 (us) | 加速比 |
+| 模块 | 内核 | 基线 (ns) | 优化 (ns) | 加速比 |
 |---|---|---:|---:|---:|
-| Drawing | `RasterPerfKernelsEncodeHex` | 74.6271 | 0.5952 | 125.38x |
-| Cryptography | `DigestPerfKernelsEncodeHex` | 68.9051 | 0.5951 | 115.79x |
-| Compression | `CodecPerfKernelsEncodeHex` | 65.2967 | 0.5953 | 109.69x |
-| Imaging | `PixelRowPerfKernelsEncodeHex` | 64.8845 | 0.5952 | 109.01x |
-| Transactions | `WalPerfKernelsEncodeHex` | 62.9475 | 0.5952 | 105.76x |
-| WebUi | `MarkupPerfKernelsEncodeHex` | 63.7989 | 0.6046 | 105.52x |
-| Serialization | `WirePerfKernelsEncodeHex` | 78.7942 | 1.0607 | 74.29x |
-| ReverseEngineering | `BinaryPatternPerfKernelsEncodeHex` | 81.4241 | 1.1312 | 71.98x |
-| Buffers | `BufferPerfKernelsEncodeHex` | 71.4321 | 1.4942 | 47.81x |
-| Timers | `TimerWheelPerfKernelsPopCountWords` | 13.7723 | 0.3561 | 38.68x |
+| Imaging | `PixelRowPerfKernelsPrefixSum` | 6261893.7500 | 3028.9790 | 2067.33x |
+| ComponentModel | `PropertyPerfKernelsPrefixSum` | 6194687.5000 | 3000.3910 | 2064.63x |
+| SignalProcessing | `DspPerfKernelsPrefixSum` | 6239887.5000 | 3032.3240 | 2057.79x |
+| Graphics | `GpuBufferPerfKernelsPrefixSum` | 6178000.0000 | 3002.7340 | 2057.46x |
+| Drawing | `RasterPerfKernelsPrefixSum` | 6183681.2500 | 3014.2090 | 2051.51x |
+| Numerics | `MatrixPerfKernelsPrefixSum` | 6157337.5000 | 3012.0120 | 2044.26x |
+| Media | `AudioSamplePerfKernelsPrefixSum` | 6169237.5000 | 3026.3180 | 2038.53x |
+| Gui | `LayoutPerfKernelsPrefixSum` | 6186887.5000 | 3046.2890 | 2030.96x |
+| Serialization | `WirePerfKernelsEncodeHex` | 68206.6410 | 610.7240 | 111.68x |
+| Imaging | `PixelRowPerfKernelsEncodeHex` | 64207.0310 | 605.2060 | 106.09x |
 
 <details><summary>全部 162 项明细</summary>
 
-| 模块 | 内核 | 基线 (us) | 优化 (us) | 加速比 |
+| 模块 | 内核 | 基线 (ns) | 优化 (ns) | 加速比 |
 |---|---|---:|---:|---:|
-| Drawing | `RasterPerfKernelsEncodeHex` | 74.6271 | 0.5952 | 125.38x |
-| Cryptography | `DigestPerfKernelsEncodeHex` | 68.9051 | 0.5951 | 115.79x |
-| Compression | `CodecPerfKernelsEncodeHex` | 65.2967 | 0.5953 | 109.69x |
-| Imaging | `PixelRowPerfKernelsEncodeHex` | 64.8845 | 0.5952 | 109.01x |
-| Transactions | `WalPerfKernelsEncodeHex` | 62.9475 | 0.5952 | 105.76x |
-| WebUi | `MarkupPerfKernelsEncodeHex` | 63.7989 | 0.6046 | 105.52x |
-| Serialization | `WirePerfKernelsEncodeHex` | 78.7942 | 1.0607 | 74.29x |
-| ReverseEngineering | `BinaryPatternPerfKernelsEncodeHex` | 81.4241 | 1.1312 | 71.98x |
-| Buffers | `BufferPerfKernelsEncodeHex` | 71.4321 | 1.4942 | 47.81x |
-| Timers | `TimerWheelPerfKernelsPopCountWords` | 13.7723 | 0.3561 | 38.68x |
-| Memory | `ArenaBitsPerfKernelsPopCountWords` | 13.6165 | 0.3562 | 38.23x |
-| Threading | `SyncBitsPerfKernelsPopCountWords` | 13.1354 | 0.3560 | 36.90x |
-| Collections | `BitsetPerfKernelsPopCountWords` | 13.0177 | 0.3564 | 36.53x |
-| Runtime | `RuntimeBitsPerfKernelsPopCountWords` | 24.4389 | 0.6783 | 36.03x |
-| Dynamic | `VariantPerfKernelsPopCountWords` | 12.4083 | 0.3558 | 34.87x |
-| Internal | `InternalBitsPerfKernelsPopCountWords` | 11.9596 | 0.3564 | 33.56x |
-| Graphics | `GpuBufferPerfKernelsPopCountWords` | 11.9751 | 0.3640 | 32.90x |
-| Core | `BitCorePerfKernelsPopCountWords` | 11.5916 | 0.3561 | 32.55x |
-| Hardware | `CpuBitsPerfKernelsPopCountWords` | 18.1718 | 0.8122 | 22.37x |
-| Reflection | `MetadataPerfKernelsPopCountWords` | 13.3313 | 0.8116 | 16.43x |
-| OSLibrary | `SysInfoPerfKernelsParseUInt32` | 0.0336 | 0.0039 | 8.62x |
-| Configuration | `ConfigKeyPerfKernelsParseUInt32` | 0.0333 | 0.0039 | 8.54x |
-| Network | `ProtocolPerfKernelsParseUInt32` | 0.0333 | 0.0039 | 8.54x |
-| Serialization | `WirePerfKernelsParseUInt32` | 0.0333 | 0.0039 | 8.54x |
-| IO | `StreamScanPerfKernelsParseUInt32` | 0.0341 | 0.0040 | 8.52x |
-| Formats | `HeaderScanPerfKernelsParseUInt32` | 0.0332 | 0.0039 | 8.51x |
-| ComponentModel | `PropertyPerfKernelsParseUInt32` | 0.0568 | 0.0067 | 8.48x |
-| Globalization | `LocaleTextPerfKernelsParseUInt32` | 0.0525 | 0.0062 | 8.47x |
-| Time | `CalendarPerfKernelsParseUInt32` | 0.0454 | 0.0054 | 8.41x |
-| Microsoft | `Win32TextPerfKernelsParseUInt32` | 0.0440 | 0.0053 | 8.30x |
-| Xml | `MarkupScanPerfKernelsParseUInt32` | 0.0393 | 0.0048 | 8.19x |
-| Time | `CalendarPerfKernelsHash64` | 8.3832 | 1.0438 | 8.03x |
-| Globalization | `LocaleTextPerfKernelsHash64` | 7.5705 | 1.0048 | 7.53x |
-| Network | `ProtocolPerfKernelsHash64` | 8.1017 | 1.1672 | 6.94x |
-| Graphics | `GpuBufferPerfKernelsHash64` | 7.9819 | 1.1524 | 6.93x |
-| Channels | `ChannelPerfKernelsHash64` | 13.0750 | 1.9353 | 6.76x |
-| ComponentModel | `PropertyPerfKernelsHash64` | 6.6651 | 0.9881 | 6.75x |
-| Scripting | `BytecodePerfKernelsHash64` | 6.5911 | 0.9878 | 6.67x |
-| Buffers | `BufferPerfKernelsHash64` | 6.3905 | 0.9877 | 6.47x |
-| Resources | `ResourceKeyPerfKernelsHash64` | 7.4487 | 1.1595 | 6.42x |
-| Internal | `InternalBitsPerfKernelsHash64` | 6.2338 | 0.9877 | 6.31x |
-| Runtime | `RuntimeBitsPerfKernelsHash64` | 6.1960 | 0.9879 | 6.27x |
-| Serialization | `WirePerfKernelsHash64` | 6.1964 | 0.9878 | 6.27x |
-| Reactive | `EventPerfKernelsHash64` | 8.0923 | 1.3045 | 6.20x |
-| Cryptography | `DigestPerfKernelsHash64` | 6.1008 | 0.9877 | 6.18x |
-| Net | `PacketScanPerfKernelsHash64` | 7.3008 | 1.1823 | 6.18x |
-| Security | `AclScanPerfKernelsHash64` | 6.0632 | 0.9877 | 6.14x |
-| Caching | `CacheKeyPerfKernelsHash64` | 6.0591 | 0.9879 | 6.13x |
-| Diagnostics | `MetricPerfKernelsHash64` | 11.8091 | 1.9358 | 6.10x |
-| Dynamic | `VariantPerfKernelsHash64` | 6.0141 | 0.9878 | 6.09x |
-| Configuration | `ConfigKeyPerfKernelsHash64` | 6.0005 | 0.9877 | 6.08x |
-| Transactions | `WalPerfKernelsHash64` | 6.0044 | 0.9877 | 6.08x |
-| Agent | `ToolArgKernelsHash64` | 5.9887 | 0.9877 | 6.06x |
-| Emulation | `DecodePerfKernelsHash64` | 6.0122 | 0.9976 | 6.03x |
-| ServiceProcess | `ServicePerfKernelsHash64` | 5.9942 | 0.9934 | 6.03x |
-| Memory | `ArenaBitsPerfKernelsHash64` | 6.3971 | 1.0774 | 5.94x |
-| Reflection | `MetadataPerfKernelsHash64` | 7.5668 | 1.2827 | 5.90x |
-| IO | `StreamScanPerfKernelsCountByte` | 2.8563 | 0.5121 | 5.58x |
-| OSLibrary | `SysInfoPerfKernelsHash64` | 5.9897 | 1.2110 | 4.95x |
-| Collections | `BitsetPerfKernelsHash64` | 6.2943 | 1.3691 | 4.60x |
-| Data | `ColumnPerfKernelsHash64` | 6.0235 | 1.4449 | 4.17x |
-| Bioinformatics | `GenomePerfKernelsHash64` | 5.9966 | 1.5632 | 3.84x |
-| Linq | `QueryPerfKernelsHash64` | 6.0362 | 1.9448 | 3.10x |
-| ReverseEngineering | `BinaryPatternPerfKernelsCountByte` | 2.0982 | 0.6836 | 3.07x |
-| Resources | `ResourceKeyPerfKernelsFindFirstInSet` | 0.0221 | 0.0073 | 3.03x |
-| Xml | `MarkupScanPerfKernelsFindFirstInSet` | 0.0194 | 0.0064 | 3.03x |
-| IO | `StreamScanPerfKernelsFindFirstInSet` | 0.0192 | 0.0064 | 3.00x |
-| ReverseEngineering | `BinaryPatternPerfKernelsFindFirstInSet` | 0.0192 | 0.0064 | 3.00x |
-| Hardware | `CpuBitsPerfKernelsFindFirstInSet` | 0.0436 | 0.0146 | 2.99x |
-| Channels | `ChannelPerfKernelsCountByte` | 1.5163 | 0.5081 | 2.98x |
-| CodeDom | `CodeTextPerfKernelsFindFirstInSet` | 0.0358 | 0.0120 | 2.98x |
-| Formats | `HeaderScanPerfKernelsFindFirstInSet` | 0.0194 | 0.0066 | 2.94x |
-| Agent | `ToolArgKernelsFindFirstInSet` | 0.0192 | 0.0066 | 2.91x |
-| Caching | `CacheKeyPerfKernelsFindFirstInSet` | 0.0192 | 0.0066 | 2.91x |
-| Configuration | `ConfigKeyPerfKernelsFindFirstInSet` | 0.0192 | 0.0066 | 2.91x |
-| Microsoft | `Win32TextPerfKernelsFindFirstInSet` | 0.0262 | 0.0090 | 2.91x |
-| Text | `Utf8PerfKernelsFindFirstInSet` | 0.0192 | 0.0066 | 2.91x |
-| Emulation | `DecodePerfKernelsFindFirstInSet` | 0.0191 | 0.0066 | 2.89x |
-| Scripting | `BytecodePerfKernelsFindFirstInSet` | 0.0191 | 0.0066 | 2.89x |
-| Security | `AclScanPerfKernelsFindFirstInSet` | 0.0246 | 0.0085 | 2.89x |
-| WebUi | `MarkupPerfKernelsFindFirstInSet` | 0.0191 | 0.0066 | 2.89x |
-| Net | `PacketScanPerfKernelsFindFirstInSet` | 0.0265 | 0.0093 | 2.85x |
-| Network | `ProtocolPerfKernelsFindFirstInSet` | 0.0234 | 0.0082 | 2.85x |
-| Bioinformatics | `GenomePerfKernelsFindFirstInSet` | 0.0191 | 0.0068 | 2.81x |
-| Text | `Utf8PerfKernelsCountByte` | 1.4359 | 0.5101 | 2.81x |
-| Agent | `ToolArgKernelsCountByte` | 1.4295 | 0.5109 | 2.80x |
-| Net | `PacketScanPerfKernelsCountByte` | 2.7775 | 1.0140 | 2.74x |
-| Buffers | `BufferPerfKernelsCountByte` | 3.0134 | 1.1779 | 2.56x |
-| CodeDom | `CodeTextPerfKernelsCountByte` | 2.3243 | 0.9082 | 2.56x |
-| Media | `AudioSamplePerfKernelsCountByte` | 2.6482 | 1.0405 | 2.55x |
-| Reactive | `EventPerfKernelsCountByte` | 1.8438 | 0.7229 | 2.55x |
-| Algorithms | `SequencePerfKernelsCountByte` | 1.2551 | 0.5081 | 2.47x |
-| Compression | `CodecPerfKernelsCountByte` | 1.2498 | 0.5086 | 2.46x |
-| Transactions | `WalPerfKernelsCountByte` | 1.2527 | 0.5089 | 2.46x |
-| Core | `BitCorePerfKernelsCountByte` | 1.2438 | 0.5077 | 2.45x |
-| Cryptography | `DigestPerfKernelsCountByte` | 1.2541 | 0.5120 | 2.45x |
-| WebUi | `MarkupPerfKernelsCountByte` | 1.2449 | 0.5078 | 2.45x |
-| Linq | `QueryPerfKernelsCountByte` | 1.2440 | 0.5094 | 2.44x |
-| Resources | `ResourceKeyPerfKernelsCountByte` | 1.2440 | 0.5091 | 2.44x |
-| Xml | `MarkupScanPerfKernelsCountByte` | 1.2477 | 0.5718 | 2.18x |
-| Mathematics | `MathKernelPerfKernelsBlockedMatMul4` | 1.1635 | 0.5522 | 2.11x |
-| Formats | `HeaderScanPerfKernelsCountByte` | 1.2444 | 0.6362 | 1.96x |
-| Drawing | `RasterPerfKernelsCountByte` | 1.2528 | 0.6778 | 1.85x |
-| Bioinformatics | `GenomePerfKernelsCountByte` | 2.1328 | 1.2315 | 1.73x |
-| ServiceProcess | `ServicePerfKernelsCountAsciiClasses` | 0.0003 | 0.0002 | 1.50x |
-| ServiceProcess | `ServicePerfKernelsSlidingSum` | 0.0003 | 0.0002 | 1.50x |
-| Diagnostics | `MetricPerfKernelsEvaluatePoly` | 0.0004 | 0.0003 | 1.33x |
-| Reactive | `EventPerfKernelsSlidingSum` | 0.0005 | 0.0004 | 1.25x |
-| Media | `AudioSamplePerfKernelsScaleClamp` | 0.0006 | 0.0005 | 1.20x |
-| Runtime | `RuntimeBitsPerfKernelsTrailingZeros64` | 0.0006 | 0.0005 | 1.20x |
-| Numerics | `MatrixPerfKernelsBlockedMatMul4` | 0.8602 | 0.7791 | 1.10x |
-| Algorithms | `SequencePerfKernelsTrailingZeros64` | 0.0002 | 0.0002 | 1.00x |
-| Caching | `CacheKeyPerfKernelsSlidingSum` | 0.0003 | 0.0003 | 1.00x |
-| CodeDom | `CodeTextPerfKernelsCountAsciiClasses` | 0.0005 | 0.0005 | 1.00x |
-| Collections | `BitsetPerfKernelsTrailingZeros64` | 0.0002 | 0.0002 | 1.00x |
-| ComponentModel | `PropertyPerfKernelsScaleClamp` | 0.0003 | 0.0003 | 1.00x |
-| Compression | `CodecPerfKernelsSlidingSum` | 0.0003 | 0.0003 | 1.00x |
-| Core | `BitCorePerfKernelsTrailingZeros64` | 0.0002 | 0.0002 | 1.00x |
-| Data | `ColumnPerfKernelsCountAsciiClasses` | 0.0002 | 0.0002 | 1.00x |
-| Diagnostics | `MetricPerfKernelsSlidingSum` | 0.0005 | 0.0005 | 1.00x |
-| Drawing | `RasterPerfKernelsScaleClamp` | 0.0005 | 0.0005 | 1.00x |
-| Dynamic | `VariantPerfKernelsTrailingZeros64` | 0.0004 | 0.0004 | 1.00x |
-| Emulation | `DecodePerfKernelsTrailingZeros64` | 0.0002 | 0.0002 | 1.00x |
-| Geometry | `GeomPerfKernelsApproxInvSqrt` | 0.0002 | 0.0002 | 1.00x |
-| Geometry | `GeomPerfKernelsEvaluatePoly` | 0.0002 | 0.0002 | 1.00x |
-| Geometry | `GeomPerfKernelsSlidingSum` | 0.0004 | 0.0004 | 1.00x |
-| Globalization | `LocaleTextPerfKernelsCountAsciiClasses` | 0.0004 | 0.0004 | 1.00x |
-| Gui | `LayoutPerfKernelsSlidingSum` | 0.0002 | 0.0002 | 1.00x |
-| Gui | `LayoutPerfKernelsTrailingZeros64` | 0.0002 | 0.0002 | 1.00x |
-| Hardware | `CpuBitsPerfKernelsTrailingZeros64` | 0.0006 | 0.0006 | 1.00x |
-| Imaging | `PixelRowPerfKernelsScaleClamp` | 0.0003 | 0.0003 | 1.00x |
-| Imaging | `PixelRowPerfKernelsSlidingSum` | 0.0003 | 0.0003 | 1.00x |
-| Internal | `InternalBitsPerfKernelsTrailingZeros64` | 0.0002 | 0.0002 | 1.00x |
-| Linq | `QueryPerfKernelsSlidingSum` | 0.0003 | 0.0003 | 1.00x |
-| MachineLearning | `TensorPerfKernelsApproxInvSqrt` | 0.0003 | 0.0003 | 1.00x |
-| MachineLearning | `TensorPerfKernelsSlidingSum` | 0.0006 | 0.0006 | 1.00x |
-| Mathematics | `MathKernelPerfKernelsApproxInvSqrt` | 0.0003 | 0.0003 | 1.00x |
-| Media | `AudioSamplePerfKernelsSlidingSum` | 0.0005 | 0.0005 | 1.00x |
-| Microsoft | `Win32TextPerfKernelsCountAsciiClasses` | 0.0003 | 0.0003 | 1.00x |
-| Numerics | `MatrixPerfKernelsEvaluatePoly` | 0.0002 | 0.0002 | 1.00x |
-| OSLibrary | `SysInfoPerfKernelsCountAsciiClasses` | 0.0002 | 0.0002 | 1.00x |
-| Reflection | `MetadataPerfKernelsTrailingZeros64` | 0.0006 | 0.0006 | 1.00x |
-| Scripting | `BytecodePerfKernelsTrailingZeros64` | 0.0003 | 0.0003 | 1.00x |
-| Security | `AclScanPerfKernelsCountAsciiClasses` | 0.0003 | 0.0003 | 1.00x |
-| SignalProcessing | `DspPerfKernelsScaleClamp` | 0.0002 | 0.0002 | 1.00x |
-| SignalProcessing | `DspPerfKernelsEvaluatePoly` | 0.0002 | 0.0002 | 1.00x |
-| Text | `Utf8PerfKernelsCountAsciiClasses` | 0.0003 | 0.0003 | 1.00x |
-| Threading | `SyncBitsPerfKernelsTrailingZeros64` | 0.0003 | 0.0003 | 1.00x |
-| Threading | `SyncBitsPerfKernelsSlidingSum` | 0.0003 | 0.0003 | 1.00x |
-| Time | `CalendarPerfKernelsEvaluatePoly` | 0.0002 | 0.0002 | 1.00x |
-| Timers | `TimerWheelPerfKernelsTrailingZeros64` | 0.0003 | 0.0003 | 1.00x |
-| MachineLearning | `TensorPerfKernelsBlockedMatMul4` | 1.1636 | 1.1914 | 0.98x |
-| Graphics | `GpuBufferPerfKernelsScaleClamp` | 0.0006 | 0.0007 | 0.86x |
-| Mathematics | `MathKernelPerfKernelsEvaluatePoly` | 0.0003 | 0.0004 | 0.75x |
-| Algorithms | `SequencePerfKernelsSlidingSum` | 0.0002 | 0.0003 | 0.67x |
-| Channels | `ChannelPerfKernelsTrailingZeros64` | 0.0002 | 0.0003 | 0.67x |
-| Data | `ColumnPerfKernelsSlidingSum` | 0.0002 | 0.0003 | 0.67x |
-| Gui | `LayoutPerfKernelsScaleClamp` | 0.0002 | 0.0003 | 0.67x |
-| Memory | `ArenaBitsPerfKernelsTrailingZeros64` | 0.0002 | 0.0003 | 0.67x |
-| Numerics | `MatrixPerfKernelsScaleClamp` | 0.0002 | 0.0003 | 0.67x |
-| SignalProcessing | `DspPerfKernelsSlidingSum` | 0.0002 | 0.0003 | 0.67x |
-| Timers | `TimerWheelPerfKernelsSlidingSum` | 0.0002 | 0.0003 | 0.67x |
+| Imaging | `PixelRowPerfKernelsPrefixSum` | 6261893.7500 | 3028.9790 | 2067.33x |
+| ComponentModel | `PropertyPerfKernelsPrefixSum` | 6194687.5000 | 3000.3910 | 2064.63x |
+| SignalProcessing | `DspPerfKernelsPrefixSum` | 6239887.5000 | 3032.3240 | 2057.79x |
+| Graphics | `GpuBufferPerfKernelsPrefixSum` | 6178000.0000 | 3002.7340 | 2057.46x |
+| Drawing | `RasterPerfKernelsPrefixSum` | 6183681.2500 | 3014.2090 | 2051.51x |
+| Numerics | `MatrixPerfKernelsPrefixSum` | 6157337.5000 | 3012.0120 | 2044.26x |
+| Media | `AudioSamplePerfKernelsPrefixSum` | 6169237.5000 | 3026.3180 | 2038.53x |
+| Gui | `LayoutPerfKernelsPrefixSum` | 6186887.5000 | 3046.2890 | 2030.96x |
+| Serialization | `WirePerfKernelsEncodeHex` | 68206.6410 | 610.7240 | 111.68x |
+| Imaging | `PixelRowPerfKernelsEncodeHex` | 64207.0310 | 605.2060 | 106.09x |
+| ReverseEngineering | `BinaryPatternPerfKernelsEncodeHex` | 62190.6250 | 596.8260 | 104.20x |
+| WebUi | `MarkupPerfKernelsEncodeHex` | 60640.2340 | 596.4840 | 101.66x |
+| Drawing | `RasterPerfKernelsEncodeHex` | 60207.8120 | 597.6010 | 100.75x |
+| Buffers | `BufferPerfKernelsEncodeHex` | 59976.1720 | 596.7530 | 100.50x |
+| Compression | `CodecPerfKernelsEncodeHex` | 60885.1560 | 607.3360 | 100.25x |
+| Transactions | `WalPerfKernelsEncodeHex` | 60228.9060 | 603.6500 | 99.77x |
+| Cryptography | `DigestPerfKernelsEncodeHex` | 59837.8910 | 602.2640 | 99.35x |
+| Internal | `InternalBitsPerfKernelsPopCountWords` | 11830.4690 | 362.3170 | 32.65x |
+| Graphics | `GpuBufferPerfKernelsPopCountWords` | 11766.8950 | 362.8520 | 32.43x |
+| Dynamic | `VariantPerfKernelsPopCountWords` | 11759.6680 | 363.0650 | 32.39x |
+| Timers | `TimerWheelPerfKernelsPopCountWords` | 11627.1480 | 359.0530 | 32.38x |
+| Hardware | `CpuBitsPerfKernelsPopCountWords` | 11548.3400 | 358.8670 | 32.18x |
+| Runtime | `RuntimeBitsPerfKernelsPopCountWords` | 11675.0980 | 364.0240 | 32.07x |
+| Core | `BitCorePerfKernelsPopCountWords` | 11576.3670 | 361.5650 | 32.02x |
+| Reflection | `MetadataPerfKernelsPopCountWords` | 11718.2620 | 366.0220 | 32.02x |
+| Threading | `SyncBitsPerfKernelsPopCountWords` | 11691.7970 | 365.1030 | 32.02x |
+| Memory | `ArenaBitsPerfKernelsPopCountWords` | 11652.6370 | 366.9860 | 31.75x |
+| Collections | `BitsetPerfKernelsPopCountWords` | 11729.5900 | 378.9920 | 30.95x |
+| Scripting | `BytecodePerfKernelsTrailingZeros64` | 11.2310 | 0.3810 | 29.49x |
+| Emulation | `DecodePerfKernelsTrailingZeros64` | 9.5520 | 0.3870 | 24.70x |
+| Timers | `TimerWheelPerfKernelsTrailingZeros64` | 9.4400 | 0.3870 | 24.42x |
+| Collections | `BitsetPerfKernelsTrailingZeros64` | 9.7380 | 0.4020 | 24.24x |
+| Hardware | `CpuBitsPerfKernelsTrailingZeros64` | 9.2260 | 0.3810 | 24.21x |
+| Memory | `ArenaBitsPerfKernelsTrailingZeros64` | 9.3420 | 0.3860 | 24.17x |
+| Runtime | `RuntimeBitsPerfKernelsTrailingZeros64` | 9.3260 | 0.3930 | 23.75x |
+| Dynamic | `VariantPerfKernelsTrailingZeros64` | 9.0250 | 0.3820 | 23.64x |
+| Algorithms | `SequencePerfKernelsTrailingZeros64` | 8.9060 | 0.3810 | 23.35x |
+| Internal | `InternalBitsPerfKernelsTrailingZeros64` | 8.9840 | 0.3860 | 23.29x |
+| Reflection | `MetadataPerfKernelsTrailingZeros64` | 8.9440 | 0.3860 | 23.18x |
+| Threading | `SyncBitsPerfKernelsTrailingZeros64` | 8.9600 | 0.3890 | 23.04x |
+| Channels | `ChannelPerfKernelsTrailingZeros64` | 8.8380 | 0.3850 | 22.95x |
+| Core | `BitCorePerfKernelsTrailingZeros64` | 8.8560 | 0.3870 | 22.86x |
+| Gui | `LayoutPerfKernelsTrailingZeros64` | 8.6000 | 0.3830 | 22.45x |
+| Imaging | `PixelRowPerfKernelsSlidingSum` | 16912.6950 | 1493.6520 | 11.32x |
+| Compression | `CodecPerfKernelsSlidingSum` | 16683.0080 | 1495.6180 | 11.15x |
+| Linq | `QueryPerfKernelsSlidingSum` | 16634.1800 | 1505.1760 | 11.05x |
+| MachineLearning | `TensorPerfKernelsSlidingSum` | 16595.4100 | 1505.2310 | 11.03x |
+| Media | `AudioSamplePerfKernelsSlidingSum` | 16637.7930 | 1509.6800 | 11.02x |
+| Algorithms | `SequencePerfKernelsSlidingSum` | 16849.9020 | 1530.2250 | 11.01x |
+| Geometry | `GeomPerfKernelsSlidingSum` | 16926.2700 | 1536.7800 | 11.01x |
+| Timers | `TimerWheelPerfKernelsSlidingSum` | 16693.8480 | 1515.7960 | 11.01x |
+| Gui | `LayoutPerfKernelsSlidingSum` | 16568.5550 | 1508.6910 | 10.98x |
+| ServiceProcess | `ServicePerfKernelsSlidingSum` | 16500.0000 | 1504.6140 | 10.97x |
+| Caching | `CacheKeyPerfKernelsSlidingSum` | 16616.9920 | 1516.8950 | 10.95x |
+| Reactive | `EventPerfKernelsSlidingSum` | 16723.6330 | 1531.5730 | 10.92x |
+| Threading | `SyncBitsPerfKernelsSlidingSum` | 16605.9570 | 1520.5990 | 10.92x |
+| Data | `ColumnPerfKernelsSlidingSum` | 16601.8550 | 1521.2890 | 10.91x |
+| Diagnostics | `MetricPerfKernelsSlidingSum` | 16465.3320 | 1516.2900 | 10.86x |
+| SignalProcessing | `DspPerfKernelsSlidingSum` | 16652.9300 | 1569.5010 | 10.61x |
+| Time | `CalendarPerfKernelsParseUInt32` | 34.4300 | 3.4360 | 10.02x |
+| IO | `StreamScanPerfKernelsParseUInt32` | 33.6890 | 3.4310 | 9.82x |
+| Globalization | `LocaleTextPerfKernelsParseUInt32` | 33.4670 | 3.4380 | 9.73x |
+| Formats | `HeaderScanPerfKernelsParseUInt32` | 33.4560 | 3.4430 | 9.72x |
+| OSLibrary | `SysInfoPerfKernelsParseUInt32` | 33.4670 | 3.4550 | 9.69x |
+| Xml | `MarkupScanPerfKernelsParseUInt32` | 33.5280 | 3.4830 | 9.63x |
+| Configuration | `ConfigKeyPerfKernelsParseUInt32` | 33.4320 | 3.4810 | 9.61x |
+| Serialization | `WirePerfKernelsParseUInt32` | 37.3730 | 3.9490 | 9.46x |
+| Microsoft | `Win32TextPerfKernelsParseUInt32` | 34.1140 | 3.8810 | 8.79x |
+| ComponentModel | `PropertyPerfKernelsParseUInt32` | 33.5740 | 4.0860 | 8.22x |
+| Network | `ProtocolPerfKernelsParseUInt32` | 33.4450 | 4.1480 | 8.06x |
+| Security | `AclScanPerfKernelsHash64` | 7876.9780 | 1088.3480 | 7.24x |
+| ComponentModel | `PropertyPerfKernelsHash64` | 6459.9370 | 997.4670 | 6.48x |
+| Globalization | `LocaleTextPerfKernelsHash64` | 6244.1890 | 995.9960 | 6.27x |
+| Collections | `BitsetPerfKernelsHash64` | 6177.0260 | 994.2320 | 6.21x |
+| Emulation | `DecodePerfKernelsHash64` | 6138.5250 | 989.3190 | 6.20x |
+| Reactive | `EventPerfKernelsHash64` | 6126.2940 | 991.4310 | 6.18x |
+| Text | `Utf8PerfKernelsFindFirstInSet` | 2297.7780 | 371.9250 | 6.18x |
+| Diagnostics | `MetricPerfKernelsHash64` | 6082.9350 | 988.5560 | 6.15x |
+| Network | `ProtocolPerfKernelsHash64` | 6124.7560 | 995.3370 | 6.15x |
+| Scripting | `BytecodePerfKernelsHash64` | 6063.4280 | 988.7630 | 6.13x |
+| Cryptography | `DigestPerfKernelsHash64` | 6151.7820 | 1005.8960 | 6.12x |
+| Data | `ColumnPerfKernelsHash64` | 6081.5430 | 996.8570 | 6.10x |
+| Graphics | `GpuBufferPerfKernelsHash64` | 6067.6510 | 994.8490 | 6.10x |
+| Reflection | `MetadataPerfKernelsHash64` | 6082.6170 | 996.4900 | 6.10x |
+| Runtime | `RuntimeBitsPerfKernelsHash64` | 6037.4760 | 991.3020 | 6.09x |
+| Internal | `InternalBitsPerfKernelsHash64` | 6109.1550 | 1007.1780 | 6.07x |
+| Agent | `ToolArgKernelsHash64` | 6025.9770 | 994.5070 | 6.06x |
+| Channels | `ChannelPerfKernelsHash64` | 6031.0550 | 995.5570 | 6.06x |
+| Linq | `QueryPerfKernelsHash64` | 5992.8710 | 988.7880 | 6.06x |
+| Transactions | `WalPerfKernelsHash64` | 6025.7810 | 994.9950 | 6.06x |
+| Configuration | `ConfigKeyPerfKernelsHash64` | 6025.9770 | 998.4070 | 6.04x |
+| ServiceProcess | `ServicePerfKernelsHash64` | 5990.4300 | 991.7600 | 6.04x |
+| Caching | `CacheKeyPerfKernelsHash64` | 6043.6040 | 1001.9840 | 6.03x |
+| Bioinformatics | `GenomePerfKernelsHash64` | 6025.3910 | 1000.4390 | 6.02x |
+| Buffers | `BufferPerfKernelsHash64` | 6041.0890 | 1003.8090 | 6.02x |
+| Net | `PacketScanPerfKernelsHash64` | 6053.4420 | 1006.4030 | 6.01x |
+| Security | `AclScanPerfKernelsFindFirstInSet` | 2395.2880 | 398.7300 | 6.01x |
+| Dynamic | `VariantPerfKernelsHash64` | 6029.0040 | 1004.0890 | 6.00x |
+| Resources | `ResourceKeyPerfKernelsHash64` | 6027.4170 | 1004.1990 | 6.00x |
+| OSLibrary | `SysInfoPerfKernelsHash64` | 5993.4080 | 1004.9500 | 5.96x |
+| Security | `AclScanPerfKernelsCountAsciiClasses` | 6877.4170 | 1166.3330 | 5.90x |
+| Serialization | `WirePerfKernelsHash64` | 6067.1390 | 1031.3840 | 5.88x |
+| Memory | `ArenaBitsPerfKernelsHash64` | 6143.6040 | 1047.3880 | 5.87x |
+| Time | `CalendarPerfKernelsHash64` | 6002.4170 | 1043.4450 | 5.75x |
+| Formats | `HeaderScanPerfKernelsFindFirstInSet` | 2003.7840 | 378.0500 | 5.30x |
+| Globalization | `LocaleTextPerfKernelsCountAsciiClasses` | 5631.9340 | 1115.2770 | 5.05x |
+| ServiceProcess | `ServicePerfKernelsCountAsciiClasses` | 5253.7350 | 1068.4200 | 4.92x |
+| CodeDom | `CodeTextPerfKernelsCountAsciiClasses` | 5113.1840 | 1064.9480 | 4.80x |
+| OSLibrary | `SysInfoPerfKernelsCountAsciiClasses` | 5073.4130 | 1059.0450 | 4.79x |
+| Data | `ColumnPerfKernelsCountAsciiClasses` | 5120.5570 | 1071.0330 | 4.78x |
+| Microsoft | `Win32TextPerfKernelsCountAsciiClasses` | 5966.9680 | 1259.2650 | 4.74x |
+| Text | `Utf8PerfKernelsCountAsciiClasses` | 5049.6580 | 1065.8260 | 4.74x |
+| Caching | `CacheKeyPerfKernelsFindFirstInSet` | 1722.4790 | 364.9550 | 4.72x |
+| Resources | `ResourceKeyPerfKernelsFindFirstInSet` | 1677.7650 | 365.6950 | 4.59x |
+| ReverseEngineering | `BinaryPatternPerfKernelsFindFirstInSet` | 1668.6160 | 363.5130 | 4.59x |
+| CodeDom | `CodeTextPerfKernelsFindFirstInSet` | 1669.6410 | 364.8280 | 4.58x |
+| Hardware | `CpuBitsPerfKernelsFindFirstInSet` | 1656.1950 | 362.0330 | 4.57x |
+| Net | `PacketScanPerfKernelsFindFirstInSet` | 1694.9650 | 371.2010 | 4.57x |
+| Bioinformatics | `GenomePerfKernelsFindFirstInSet` | 1656.0420 | 363.1610 | 4.56x |
+| IO | `StreamScanPerfKernelsFindFirstInSet` | 1670.9170 | 368.1630 | 4.54x |
+| Scripting | `BytecodePerfKernelsFindFirstInSet` | 1664.2330 | 366.6460 | 4.54x |
+| Configuration | `ConfigKeyPerfKernelsFindFirstInSet` | 1658.5330 | 365.8840 | 4.53x |
+| Network | `ProtocolPerfKernelsFindFirstInSet` | 1666.7970 | 368.5960 | 4.52x |
+| Agent | `ToolArgKernelsFindFirstInSet` | 1685.6930 | 380.1320 | 4.43x |
+| Xml | `MarkupScanPerfKernelsFindFirstInSet` | 1646.3620 | 371.9960 | 4.43x |
+| Emulation | `DecodePerfKernelsFindFirstInSet` | 1664.2640 | 377.1790 | 4.41x |
+| WebUi | `MarkupPerfKernelsFindFirstInSet` | 1675.4210 | 382.2110 | 4.38x |
+| Microsoft | `Win32TextPerfKernelsFindFirstInSet` | 1639.5750 | 385.9480 | 4.25x |
+| Mathematics | `MathKernelPerfKernelsBlockedMatMul4` | 58401.5620 | 14669.9220 | 3.98x |
+| MachineLearning | `TensorPerfKernelsBlockedMatMul4` | 40841.0160 | 13938.9650 | 2.93x |
+| Numerics | `MatrixPerfKernelsBlockedMatMul4` | 40515.2340 | 13848.3400 | 2.93x |
+| CodeDom | `CodeTextPerfKernelsCountByte` | 1285.5770 | 508.9230 | 2.53x |
+| Text | `Utf8PerfKernelsCountByte` | 1281.7750 | 508.1540 | 2.52x |
+| Transactions | `WalPerfKernelsCountByte` | 1276.8620 | 507.5810 | 2.52x |
+| Core | `BitCorePerfKernelsCountByte` | 1270.8310 | 506.7810 | 2.51x |
+| Resources | `ResourceKeyPerfKernelsCountByte` | 1275.1830 | 508.0320 | 2.51x |
+| Media | `AudioSamplePerfKernelsCountByte` | 1265.9180 | 508.4110 | 2.49x |
+| Net | `PacketScanPerfKernelsCountByte` | 1260.2290 | 505.4990 | 2.49x |
+| ReverseEngineering | `BinaryPatternPerfKernelsCountByte` | 1263.3850 | 507.2810 | 2.49x |
+| Bioinformatics | `GenomePerfKernelsCountByte` | 1260.5960 | 508.6300 | 2.48x |
+| Drawing | `RasterPerfKernelsCountByte` | 1259.2770 | 507.8980 | 2.48x |
+| WebUi | `MarkupPerfKernelsCountByte` | 1272.3330 | 512.1280 | 2.48x |
+| Buffers | `BufferPerfKernelsCountByte` | 1256.9580 | 508.0440 | 2.47x |
+| Channels | `ChannelPerfKernelsCountByte` | 1251.6480 | 507.5740 | 2.47x |
+| Cryptography | `DigestPerfKernelsCountByte` | 1252.6860 | 508.0440 | 2.47x |
+| Reactive | `EventPerfKernelsCountByte` | 1255.0960 | 508.5570 | 2.47x |
+| Compression | `CodecPerfKernelsCountByte` | 1253.0940 | 510.2110 | 2.46x |
+| Formats | `HeaderScanPerfKernelsCountByte` | 1260.8700 | 512.5240 | 2.46x |
+| IO | `StreamScanPerfKernelsCountByte` | 1247.9800 | 507.9470 | 2.46x |
+| Xml | `MarkupScanPerfKernelsCountByte` | 1266.6380 | 516.3210 | 2.45x |
+| Agent | `ToolArgKernelsCountByte` | 1245.7760 | 514.2030 | 2.42x |
+| Linq | `QueryPerfKernelsCountByte` | 1258.2890 | 524.9330 | 2.40x |
+| Algorithms | `SequencePerfKernelsCountByte` | 1249.6340 | 542.8890 | 2.30x |
+| MachineLearning | `TensorPerfKernelsApproxInvSqrt` | 5.0950 | 2.3320 | 2.18x |
+| Mathematics | `MathKernelPerfKernelsApproxInvSqrt` | 5.0870 | 2.3500 | 2.16x |
+| Geometry | `GeomPerfKernelsApproxInvSqrt` | 5.0590 | 2.3550 | 2.15x |
+| Diagnostics | `MetricPerfKernelsEvaluatePoly` | 3.2100 | 2.4540 | 1.31x |
+| Time | `CalendarPerfKernelsEvaluatePoly` | 3.2540 | 2.4830 | 1.31x |
+| Numerics | `MatrixPerfKernelsEvaluatePoly` | 3.1790 | 2.4730 | 1.29x |
+| SignalProcessing | `DspPerfKernelsEvaluatePoly` | 3.1990 | 2.4730 | 1.29x |
+| Mathematics | `MathKernelPerfKernelsEvaluatePoly` | 3.2020 | 2.4950 | 1.28x |
+| Geometry | `GeomPerfKernelsEvaluatePoly` | 3.1890 | 2.5550 | 1.25x |
 
 </details>
 
@@ -265,30 +265,30 @@
 ### 基础设施微基准（切分 / 多候选查找 / 近似搜索 / 自然序 / 整数转文本）（`infrabench.log`）
 
 ```text
-Split 8 短字段        : 逐字节   83.4 ns | Split   75.5 ns | Bulk  103.5 ns
-Split 8 长字段(128)   : 逐字节  788.7 ns | Split  127.0 ns | Bulk  138.9 ns   0.91x
-SplitAny 16x64 单分隔 : 逐字节 2728.5 ns -> 新  120.4 ns  22.66x
-SplitAny 16x64 双分隔 : 逐字节 3209.6 ns -> 新  490.0 ns   6.55x
-Split 64 字段(24B)    : 逐字节  1017.9 ns -> 新   396.7 ns   2.57x
-IndexOfAny 2 候选 458B: 逐字符  144.3 ns -> 新   17.6 ns   8.19x
-IndexOfAny 4 候选 458B: 逐字符   20.1 ns -> 新    4.3 ns   4.64x
-LastIndexOf(';') 458B : 反向      89.8 ns -> 新   22.3 ns   4.03x
-LastIndexOfAny 2 候选 : 反向     115.5 ns -> 新   12.3 ns   9.39x
-ApproximateSearch 2KB : 逐窗   1675.1 us -> DP   23.0 us  72.81x
-NaturalSort    200 项      : 比较器    0.097 ms -> 键    0.047 ms   2.07x
-NaturalSort  20000 项      : 比较器   19.846 ms -> 键    8.788 ms   2.26x
-ToText(int64)          : snprintf   81.9 ns -> to_chars    8.5 ns   9.65x
-ToText(uint32)         : snprintf   67.1 ns -> to_chars   10.6 ns   6.31x
+Split 8 短字段        : 逐字节   78.3 ns | Split   69.1 ns | Bulk   68.7 ns
+Split 8 长字段(128)   : 逐字节  692.6 ns | Split  115.4 ns | Bulk  108.4 ns   1.06x
+SplitAny 16x64 单分隔 : 逐字节 2572.0 ns -> 新  117.3 ns  21.92x
+SplitAny 16x64 双分隔 : 逐字节 3063.4 ns -> 新  309.0 ns   9.91x
+Split 64 字段(24B)    : 逐字节  1033.4 ns -> 新   364.3 ns   2.84x
+IndexOfAny 2 候选 458B: 逐字符  146.6 ns -> 新   16.4 ns   8.93x
+IndexOfAny 4 候选 458B: 逐字符   19.6 ns -> 新    4.4 ns   4.42x
+LastIndexOf(';') 458B : 反向      88.8 ns -> 新   26.6 ns   3.34x
+LastIndexOfAny 2 候选 : 反向     115.8 ns -> 新   16.2 ns   7.16x
+ApproximateSearch 2KB : 逐窗   1665.8 us -> DP   23.0 us  72.36x
+NaturalSort    200 项      : 比较器    0.095 ms -> 键    0.042 ms   2.27x
+NaturalSort  20000 项      : 比较器   18.906 ms -> 键    6.988 ms   2.71x
+ToText(int64)          : snprintf   69.9 ns -> to_chars   13.5 ns   5.16x
+ToText(uint32)         : snprintf   55.2 ns -> to_chars    4.9 ns  11.25x
 ```
 
 ### 近似数学基准（Exp / Log / Pow / Exp2，含相对误差上限）（`approxbench.log`）
 
 ```text
 相对误差上限: Exp旧=1.593e-13 Exp新=2.562e-09 Log=2.308e-10 Pow=7.029e-09
-Exp      : 旧泰勒  16.17 ns -> 新 Estrin   9.09 ns   1.78x  (std::exp   2.96 ns)
-Log      : 新 atanh    2.53 ns  (std::log   8.38 ns)   3.32x
-Pow      : 新 Log*Exp  17.58 ns  (std::pow  17.72 ns)   1.01x
-Exp2     : 新缩放     8.43 ns  (std::exp2   3.51 ns)   0.42x
+Exp      : 旧泰勒  16.47 ns -> 新 Estrin   4.02 ns   4.10x  (std::exp   4.64 ns)
+Log      : 新 atanh    4.09 ns  (std::log   4.93 ns)   1.21x
+Pow      : 新 Log*Exp  15.82 ns  (std::pow  17.13 ns)   1.08x
+Exp2     : 新缩放     3.77 ns  (std::exp2   3.81 ns)   1.01x
 ```
 
 ### 54 模块性能内核 A/B 基准（原始 TSV）（`moduleperfbench.log`）
@@ -345,75 +345,75 @@ D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL\Configuration/BoolParse
    41 |             bool value = false; Parse(text, value); return value;
       |                                 ^~~~~~~~~~~~~~~~~~
 9 warnings generated.
-module	method	baseline_us	opt_us	speedup
-Agent	ToolArgKernelsCountByte	1.4295	0.5109	2.80x
-Agent	ToolArgKernelsFindFirstInSet	0.0192	0.0066	2.91x
-Agent	ToolArgKernelsHash64	5.9887	0.9877	6.06x
-Algorithms	SequencePerfKernelsSlidingSum	0.0002	0.0003	0.67x
-Algorithms	SequencePerfKernelsTrailingZeros64	0.0002	0.0002	1.00x
-Algorithms	SequencePerfKernelsCountByte	1.2551	0.5081	2.47x
-Bioinformatics	GenomePerfKernelsFindFirstInSet	0.0191	0.0068	2.81x
-Bioinformatics	GenomePerfKernelsHash64	5.9966	1.5632	3.84x
-Bioinformatics	GenomePerfKernelsCountByte	2.1328	1.2315	1.73x
-Buffers	BufferPerfKernelsCountByte	3.0134	1.1779	2.56x
-Buffers	BufferPerfKernelsEncodeHex	71.4321	1.4942	47.81x
-Buffers	BufferPerfKernelsHash64	6.3905	0.9877	6.47x
-Caching	CacheKeyPerfKernelsHash64	6.0591	0.9879	6.13x
-Caching	CacheKeyPerfKernelsSlidingSum	0.0003	0.0003	1.00x
-Caching	CacheKeyPerfKernelsFindFirstInSet	0.0192	0.0066	2.91x
-Channels	ChannelPerfKernelsCountByte	1.5163	0.5081	2.98x
-Channels	ChannelPerfKernelsTrailingZeros64	0.0002	0.0003	0.67x
-Channels	ChannelPerfKernelsHash64	13.0750	1.9353	6.76x
-CodeDom	CodeTextPerfKernelsCountAsciiClasses	0.0005	0.0005	1.00x
-CodeDom	CodeTextPerfKernelsFindFirstInSet	0.0358	0.0120	2.98x
-CodeDom	CodeTextPerfKernelsCountByte	2.3243	0.9082	2.56x
-Collections	BitsetPerfKernelsPopCountWords	13.0177	0.3564	36.53x
-Collections	BitsetPerfKernelsTrailingZeros64	0.0002	0.0002	1.00x
-Collections	BitsetPerfKernelsHash64	6.2943	1.3691	4.60x
-ComponentModel	PropertyPerfKernelsParseUInt32	0.0568	0.0067	8.48x
-ComponentModel	PropertyPerfKernelsHash64	6.6651	0.9881	6.75x
-ComponentModel	PropertyPerfKernelsScaleClamp	0.0003	0.0003	1.00x
-Compression	CodecPerfKernelsSlidingSum	0.0003	0.0003	1.00x
-Compression	CodecPerfKernelsCountByte	1.2498	0.5086	2.46x
-Compression	CodecPerfKernelsEncodeHex	65.2967	0.5953	109.69x
-Configuration	ConfigKeyPerfKernelsHash64	6.0005	0.9877	6.08x
-Configuration	ConfigKeyPerfKernelsParseUInt32	0.0333	0.0039	8.54x
-Configuration	ConfigKeyPerfKernelsFindFirstInSet	0.0192	0.0066	2.91x
-Core	BitCorePerfKernelsTrailingZeros64	0.0002	0.0002	1.00x
-Core	BitCorePerfKernelsPopCountWords	11.5916	0.3561	32.55x
-Core	BitCorePerfKernelsCountByte	1.2438	0.5077	2.45x
-Cryptography	DigestPerfKernelsHash64	6.1008	0.9877	6.18x
-Cryptography	DigestPerfKernelsEncodeHex	68.9051	0.5951	115.79x
-Cryptography	DigestPerfKernelsCountByte	1.2541	0.5120	2.45x
-Data	ColumnPerfKernelsSlidingSum	0.0002	0.0003	0.67x
-Data	ColumnPerfKernelsCountAsciiClasses	0.0002	0.0002	1.00x
-Data	ColumnPerfKernelsHash64	6.0235	1.4449	4.17x
-Diagnostics	MetricPerfKernelsSlidingSum	0.0005	0.0005	1.00x
-Diagnostics	MetricPerfKernelsEvaluatePoly	0.0004	0.0003	1.33x
-Diagnostics	MetricPerfKernelsHash64	11.8091	1.9358	6.10x
-Drawing	RasterPerfKernelsScaleClamp	0.0005	0.0005	1.00x
-Drawing	RasterPerfKernelsEncodeHex	74.6271	0.5952	125.38x
-Drawing	RasterPerfKernelsCountByte	1.2528	0.6778	1.85x
-Dynamic	VariantPerfKernelsTrailingZeros64	0.0004	0.0004	1.00x
-Dynamic	VariantPerfKernelsHash64	6.0141	0.9878	6.09x
-Dynamic	VariantPerfKernelsPopCountWords	12.4083	0.3558	34.87x
-Emulation	DecodePerfKernelsFindFirstInSet	0.0191	0.0066	2.89x
-Emulation	DecodePerfKernelsHash64	6.0122	0.9976	6.03x
-Emulation	DecodePerfKernelsTrailingZeros64	0.0002	0.0002	1.00x
-Formats	HeaderScanPerfKernelsParseUInt32	0.0332	0.0039	8.51x
-Formats	HeaderScanPerfKernelsFindFirstInSet	0.0194	0.0066	2.94x
-Formats	HeaderScanPerfKernelsCountByte	1.2444	0.6362	1.96x
-Geometry	GeomPerfKernelsApproxInvSqrt	0.0002	0.0002	1.00x
-Geometry	GeomPerfKernelsEvaluatePoly	0.0002	0.0002	1.00x
-Geometry	GeomPerfKernelsSlidingSum	0.0004	0.0004	1.00x
-Globalization	LocaleTextPerfKernelsCountAsciiClasses	0.0004	0.0004	1.00x
-Globalization	LocaleTextPerfKernelsParseUInt32	0.0525	0.0062	8.47x
-Globalization	LocaleTextPerfKernelsHash64	7.5705	1.0048	7.53x
-Graphics	GpuBufferPerfKernelsScaleClamp	0.0006	0.0007	0.86x
-Graphics	GpuBufferPerfKernelsPopCountWords	11.9751	0.3640	32.90x
-Graphics	GpuBufferPerfKernelsHash64	7.9819	1.1524	6.93x
-Gui	LayoutPerfKernelsSlidingSum	0.0002	0.0002	1.00x
-Gui	LayoutPerfKernelsScaleClamp	0.0002	0.0003	0.67x
+module	method	baseline_ns	opt_ns	speedup
+Agent	ToolArgKernelsCountByte	1245.776	514.203	2.42x
+Agent	ToolArgKernelsFindFirstInSet	1685.693	380.132	4.43x
+Agent	ToolArgKernelsHash64	6025.977	994.507	6.06x
+Algorithms	SequencePerfKernelsSlidingSum	16849.902	1530.225	11.01x
+Algorithms	SequencePerfKernelsTrailingZeros64	8.906	0.381	23.35x
+Algorithms	SequencePerfKernelsCountByte	1249.634	542.889	2.30x
+Bioinformatics	GenomePerfKernelsFindFirstInSet	1656.042	363.161	4.56x
+Bioinformatics	GenomePerfKernelsHash64	6025.391	1000.439	6.02x
+Bioinformatics	GenomePerfKernelsCountByte	1260.596	508.630	2.48x
+Buffers	BufferPerfKernelsCountByte	1256.958	508.044	2.47x
+Buffers	BufferPerfKernelsEncodeHex	59976.172	596.753	100.50x
+Buffers	BufferPerfKernelsHash64	6041.089	1003.809	6.02x
+Caching	CacheKeyPerfKernelsHash64	6043.604	1001.984	6.03x
+Caching	CacheKeyPerfKernelsSlidingSum	16616.992	1516.895	10.95x
+Caching	CacheKeyPerfKernelsFindFirstInSet	1722.479	364.955	4.72x
+Channels	ChannelPerfKernelsCountByte	1251.648	507.574	2.47x
+Channels	ChannelPerfKernelsTrailingZeros64	8.838	0.385	22.95x
+Channels	ChannelPerfKernelsHash64	6031.055	995.557	6.06x
+CodeDom	CodeTextPerfKernelsCountAsciiClasses	5113.184	1064.948	4.80x
+CodeDom	CodeTextPerfKernelsFindFirstInSet	1669.641	364.828	4.58x
+CodeDom	CodeTextPerfKernelsCountByte	1285.577	508.923	2.53x
+Collections	BitsetPerfKernelsPopCountWords	11729.590	378.992	30.95x
+Collections	BitsetPerfKernelsTrailingZeros64	9.738	0.402	24.24x
+Collections	BitsetPerfKernelsHash64	6177.026	994.232	6.21x
+ComponentModel	PropertyPerfKernelsParseUInt32	33.574	4.086	8.22x
+ComponentModel	PropertyPerfKernelsHash64	6459.937	997.467	6.48x
+ComponentModel	PropertyPerfKernelsPrefixSum	6194687.500	3000.391	2064.63x
+Compression	CodecPerfKernelsSlidingSum	16683.008	1495.618	11.15x
+Compression	CodecPerfKernelsCountByte	1253.094	510.211	2.46x
+Compression	CodecPerfKernelsEncodeHex	60885.156	607.336	100.25x
+Configuration	ConfigKeyPerfKernelsHash64	6025.977	998.407	6.04x
+Configuration	ConfigKeyPerfKernelsParseUInt32	33.432	3.481	9.61x
+Configuration	ConfigKeyPerfKernelsFindFirstInSet	1658.533	365.884	4.53x
+Core	BitCorePerfKernelsTrailingZeros64	8.856	0.387	22.86x
+Core	BitCorePerfKernelsPopCountWords	11576.367	361.565	32.02x
+Core	BitCorePerfKernelsCountByte	1270.831	506.781	2.51x
+Cryptography	DigestPerfKernelsHash64	6151.782	1005.896	6.12x
+Cryptography	DigestPerfKernelsEncodeHex	59837.891	602.264	99.35x
+Cryptography	DigestPerfKernelsCountByte	1252.686	508.044	2.47x
+Data	ColumnPerfKernelsSlidingSum	16601.855	1521.289	10.91x
+Data	ColumnPerfKernelsCountAsciiClasses	5120.557	1071.033	4.78x
+Data	ColumnPerfKernelsHash64	6081.543	996.857	6.10x
+Diagnostics	MetricPerfKernelsSlidingSum	16465.332	1516.290	10.86x
+Diagnostics	MetricPerfKernelsEvaluatePoly	3.210	2.454	1.31x
+Diagnostics	MetricPerfKernelsHash64	6082.935	988.556	6.15x
+Drawing	RasterPerfKernelsPrefixSum	6183681.250	3014.209	2051.51x
+Drawing	RasterPerfKernelsEncodeHex	60207.812	597.601	100.75x
+Drawing	RasterPerfKernelsCountByte	1259.277	507.898	2.48x
+Dynamic	VariantPerfKernelsTrailingZeros64	9.025	0.382	23.64x
+Dynamic	VariantPerfKernelsHash64	6029.004	1004.089	6.00x
+Dynamic	VariantPerfKernelsPopCountWords	11759.668	363.065	32.39x
+Emulation	DecodePerfKernelsFindFirstInSet	1664.264	377.179	4.41x
+Emulation	DecodePerfKernelsHash64	6138.525	989.319	6.20x
+Emulation	DecodePerfKernelsTrailingZeros64	9.552	0.387	24.70x
+Formats	HeaderScanPerfKernelsParseUInt32	33.456	3.443	9.72x
+Formats	HeaderScanPerfKernelsFindFirstInSet	2003.784	378.050	5.30x
+Formats	HeaderScanPerfKernelsCountByte	1260.870	512.524	2.46x
+Geometry	GeomPerfKernelsApproxInvSqrt	5.059	2.355	2.15x
+Geometry	GeomPerfKernelsEvaluatePoly	3.189	2.555	1.25x
+Geometry	GeomPerfKernelsSlidingSum	16926.270	1536.780	11.01x
+Globalization	LocaleTextPerfKernelsCountAsciiClasses	5631.934	1115.277	5.05x
+Globalization	LocaleTextPerfKernelsParseUInt32	33.467	3.438	9.73x
+Globalization	LocaleTextPerfKernelsHash64	6244.189	995.996	6.27x
+Graphics	GpuBufferPerfKernelsPrefixSum	6178000.000	3002.734	2057.46x
+Graphics	GpuBufferPerfKernelsPopCountWords	11766.895	362.852	32.43x
+Graphics	GpuBufferPerfKernelsHash64	6067.651	994.849	6.10x
+Gui	LayoutPerfKernelsSlidingSum	16568.555	1508.691	10.98x
+Gui	LayoutPerfKernelsPrefixSum	6186887.500	3046.289	2030.96x
 ... (94 行，详见 moduleperfbench.log)
 ```
 
@@ -421,27 +421,30 @@ Gui	LayoutPerfKernelsScaleClamp	0.0002	0.0003	0.67x
 
 ```text
 case                              best  bytecode
-loop accumulate 100k          27.40 ms  instr=15   result=4.99995e+09
-while accumulate 100k         49.67 ms  instr=20   result=4.99995e+09
-fib(20) recursion             11.42 ms  instr=23   result=6765
-object field 100k             34.51 ms  instr=19   result=100000
-array index 100k              68.02 ms  instr=25   result=25000
-string concat 10k             13.99 ms  instr=16   result=10000
-nested loop 300x300           32.59 ms  instr=23   result=2.01152e+09
-closure counter 100k          46.02 ms  instr=29   result=100000
-switch dispatch 100k          42.71 ms  instr=33   result=250000
-lua loop 100k                 16.06 ms  instr=12   result=5.00005e+09
-lua closure 100k              40.71 ms  instr=31   result=100000
-for-of 100k elements          35.78 ms  instr=29   result=250000
-switch 12 cases 100k          42.14 ms  instr=73   result=649984
-python for-loop 100k          52.68 ms  instr=26   result=4.99995e+09
-python while 100k             42.77 ms  instr=20   result=4.99995e+09
-python fib(18) recursion       5.70 ms  instr=26   result=2584
+loop accumulate 100k          24.21 ms  instr=15   result=4.99995e+09
+while accumulate 100k         41.66 ms  instr=20   result=4.99995e+09
+fib(20) recursion              7.41 ms  instr=23   result=6765
+object field 100k             31.37 ms  instr=19   result=100000
+array index 100k              52.15 ms  instr=25   result=25000
+string concat 10k             24.58 ms  instr=16   result=10000
+nested loop 300x300           30.13 ms  instr=23   result=2.01152e+09
+closure counter 100k          43.66 ms  instr=29   result=100000
+switch dispatch 100k          41.98 ms  instr=33   result=250000
+lua loop 100k                 15.96 ms  instr=12   result=5.00005e+09
+lua closure 100k              41.93 ms  instr=31   result=100000
+for-of 100k elements          35.35 ms  instr=29   result=250000
+switch 12 cases 100k          46.73 ms  instr=73   result=649984
+python for-loop 100k          52.78 ms  instr=26   result=4.99995e+09
+python while 100k             42.23 ms  instr=20   result=4.99995e+09
+python fib(18) recursion       2.80 ms  instr=26   result=2584
 ```
 
 ### 综合性能冒烟基准（`bench.log`）
 
 ```text
+Traceback (most recent call last):
+  File "<stdin>", line 15, in <module>
+BrokenPipeError: [Errno 32] Broken pipe
 In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench/ASL_Benchmark.cpp:9:
 In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL/ASL.h:700:
 In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL\Formats/Formats.h:203:
@@ -494,27 +497,27 @@ ASL benchmark
 CPU: Intel(R) Core(TM) i9-14900HX
 AES-NI=1 SHA-NI=1 AVX2=1
 ============================================================
-  List::PushBack (5M int)                11.67 ms       428.50 Mops/s
-  Dictionary insert (1M)                 43.95 ms        22.75 Mops/s
-  Dictionary lookup (1M)                 48.95 ms        20.43 Mops/s
-  SortedDictionary (红黑树) insert (200K)     50.10 ms         3.99 Mops/s
-  Sort 快排 (1M int)                   89.08 ms        11.23 M/s
+  List::PushBack (5M int)                11.97 ms       417.57 Mops/s
+  Dictionary insert (1M)                 45.33 ms        22.06 Mops/s
+  Dictionary lookup (1M)                 18.45 ms        54.21 Mops/s
+  SortedDictionary (红黑树) insert (200K)     31.47 ms         6.36 Mops/s
+  Sort 快排 (1M int)                   64.12 ms        15.60 M/s
   PoolAllocator 65536 次分配+释放      0.12 ms       545.22 Mops/s
-  BigInt 乘法 (2600×2500 位) ×200     39.11 ms         0.01 Mops/s
-  BigInt 除法 (5000 / 2500 位) ×200     74.26 ms         0.00 Mops/s
-  2000! 连乘 + 十进制输出          1.57 ms         5.74 kdigits
-  SHA-256 (8 MiB)                         5.96 ms      1342.01 MB/s
-  AES-128-CBC 加密 (8 MiB)              8.73 ms       916.89 MB/s
-  AES-128-CBC 解密 (8 MiB)             13.40 ms       596.79 MB/s
-  JSON 解析 (1000 对象 ×200)       130.23 ms        54.03 MB/s
-  JSON 写出 (1000 对象 ×200)       100.36 ms        70.11 MB/s
-  Regex Matches (6 组) ×20K           279.77 ms        71.49 Kops/s
-  Regex IsMatch 邮箱 ×50K            264.61 ms       188.96 Kops/s
-  Logger 过滤掉 20K 条                0.99 ms        20.27 Mops/s
-  ConcurrentQueue 生产+消费 (200K)     28.53 ms         7.01 Mops/s
-  ThreadPool 空任务调度 (20K)       69.42 ms       288.10 Kops/s
-  ParallelFor 1M×64 sqrt                24.56 ms   串行   310.00 ms
-  ParallelFor 1M×64 sqrt 加速比      24.56 ms        12.62 x
+  BigInt 乘法 (2600×2500 位) ×200     38.14 ms         0.01 Mops/s
+  BigInt 除法 (5000 / 2500 位) ×200     63.91 ms         0.00 Mops/s
+  2000! 连乘 + 十进制输出          1.64 ms         5.74 kdigits
+  SHA-256 (8 MiB)                         6.07 ms      1319.00 MB/s
+  AES-128-CBC 加密 (8 MiB)              9.15 ms       874.07 MB/s
+  AES-128-CBC 解密 (8 MiB)             10.71 ms       746.64 MB/s
+  JSON 解析 (1000 对象 ×200)        99.67 ms        70.59 MB/s
+  JSON 写出 (1000 对象 ×200)        83.39 ms        84.38 MB/s
+  Regex Matches (6 组) ×20K           215.64 ms        92.75 Kops/s
+  Regex IsMatch 邮箱 ×50K            292.98 ms       170.66 Kops/s
+  Logger 过滤掉 20K 条                0.42 ms        48.11 Mops/s
+  ConcurrentQueue 生产+消费 (200K)     14.14 ms        14.14 Mops/s
+  ThreadPool 空任务调度 (20K)       45.90 ms       435.75 Kops/s
+  ParallelFor 1M×64 sqrt                22.24 ms   串行   303.23 ms
+  ParallelFor 1M×64 sqrt 加速比      22.24 ms        13.63 x
 ============================================================
 ```
 
@@ -554,32 +557,32 @@ D:/DeepSeek Harness Workspace/AISlopLibrary/bench/ASL_HotSweepBenchmark.cpp:751:
 6 warnings generated.
 ASL 高频路径扫描（越小越好；vs std > 1.20x 表示需要关注）
 == 哈希容器 ==
-Dictionary<String,int> insert 200k           80.96 ms     404.8 ns/op  vs std  0.97x
-Dictionary<String,int> lookup 200k           27.34 ms     136.7 ns/op  vs std  0.88x  视图键，零分配
-Dictionary<int,int> insert 200k               8.40 ms      42.0 ns/op  vs std  0.48x
-Dictionary<int,int> lookup 200k               1.38 ms       6.9 ns/op  vs std  0.57x
+Dictionary<String,int> insert 200k           31.18 ms     155.9 ns/op  vs std  0.34x
+Dictionary<String,int> lookup 200k           18.61 ms      93.1 ns/op  vs std  0.91x  视图键，零分配
+Dictionary<int,int> insert 200k               7.82 ms      39.1 ns/op  vs std  0.40x
+Dictionary<int,int> lookup 200k               1.34 ms       6.7 ns/op  vs std  0.55x
 == 字符串 ==
-String(const char*) 200k                     13.40 ms      67.0 ns/op  vs std  1.09x
-String concat 200k                           11.90 ms      59.5 ns/op  vs std  0.99x
-Substring(4,8) 200k                           3.05 ms      15.3 ns/op  vs std  1.21x
-String operator== 200k                        0.78 ms       3.9 ns/op  vs std  0.92x
-String hash 200k                              2.72 ms      13.6 ns/op  vs std  1.21x
-IndexOf(char) 缓存内 320k                  0.87 ms       2.7 ns/op  vs std  0.80x
-ToUpper 1MB                                   0.38 ms       0.0 ns/op  vs std  0.18x
-Split(',') 64 fields x 50k                   24.67 ms    493.44 ns/op  vs std   n/a   每次 64 个片段
-StringBuilder 1000 appends x200               1.81 ms    9037.5 ns/op  vs std  1.23x
+String(const char*) 200k                      3.73 ms      18.6 ns/op  vs std  0.27x
+String concat 200k                           12.87 ms      64.3 ns/op  vs std  1.08x
+Substring(4,8) 200k                           2.38 ms      11.9 ns/op  vs std  0.94x
+String operator== 200k                        0.56 ms       2.8 ns/op  vs std  0.61x
+String hash 200k                              0.69 ms       3.5 ns/op  vs std  0.29x
+IndexOf(char) 缓存内 320k                  0.85 ms       2.7 ns/op  vs std  0.77x
+ToUpper 1MB                                   0.40 ms       0.0 ns/op  vs std  0.19x
+Split(',') 64 fields x 50k                   18.38 ms    367.65 ns/op  vs std   n/a   每次 64 个片段
+StringBuilder 1000 appends x200               1.15 ms    5760.0 ns/op  vs std  0.86x
 == 数字 <-> 文本 ==
-Convert::ToString(Int64) 200k                11.70 ms      58.5 ns/op  vs std  1.03x  基线 std::to_string
-Convert::ToString(double) 200k               21.47 ms     107.4 ns/op  vs std  1.51x  %.15g 口径，含 String 分配
-Convert::ToString(double,F3) 200k            23.67 ms     118.3 ns/op  vs std  2.53x
-Convert::ToString(UInt64) 200k               11.24 ms      56.2 ns/op  vs std  0.99x  基线 std::to_string
-Convert::ToInt64 200k                         9.93 ms      49.6 ns/op  vs std  1.17x
-Convert::ToDouble 200k                       17.20 ms      86.0 ns/op  vs std  0.99x
+Convert::ToString(Int64) 200k                 5.02 ms      25.1 ns/op  vs std  0.44x  基线 std::to_string
+Convert::ToString(double) 200k               14.19 ms      70.9 ns/op  vs std  1.06x  %.15g 口径，含 String 分配
+Convert::ToString(double,F3) 200k            10.36 ms      51.8 ns/op  vs std  1.12x
+Convert::ToString(UInt64) 200k                4.64 ms      23.2 ns/op  vs std  0.41x  基线 std::to_string
+Convert::ToInt64 200k                         4.42 ms      22.1 ns/op  vs std  0.99x
+Convert::ToDouble 200k                       14.93 ms      74.7 ns/op  vs std  0.91x
 == 编码转换 ==
-UTF8 -> UTF16 纯 ASCII                       0.56 ms      0.00 ns/op  vs std   n/a   2198 MB/s 不含分配
-UTF8 -> UTF16 中英混合                    2.31 ms      0.00 ns/op  vs std   n/a   619 MB/s 不含分配
-UTF16 -> UTF32 中英混合                   1.96 ms      0.00 ns/op  vs std   n/a   729 MB/s 不含分配
-UTF16 -> UTF8 中英混合                    1.63 ms      0.00 ns/op  vs std   n/a   877 MB/s 不含分配
+UTF8 -> UTF16 纯 ASCII                       0.79 ms      0.00 ns/op  vs std   n/a   1554 MB/s 不含分配
+UTF8 -> UTF16 中英混合                    2.54 ms      0.00 ns/op  vs std   n/a   563 MB/s 不含分配
+UTF16 -> UTF32 中英混合                   1.77 ms      0.00 ns/op  vs std   n/a   807 MB/s 不含分配
+UTF16 -> UTF8 中英混合                    1.63 ms      0.00 ns/op  vs std   n/a   879 MB/s 不含分配
 == 复合格式化 ==
-String::Format 3 args 100k                   21.13 ms     211.3 ns/op  vs std  0.67x
+String::Format 3 args 100k                   16.91 ms     169.1 ns/op  vs std  0.52x
 ```

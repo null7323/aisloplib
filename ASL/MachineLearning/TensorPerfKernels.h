@@ -25,7 +25,7 @@ namespace ASL::MachineLearning
         /// <summary>静态类，禁止实例化。</summary>
         TensorPerfKernels() = delete;
 
-        /// <summary>4x4 分块矩阵乘加（寄存器累加 + 连续行访问，对比朴素三重循环）。</summary>
+        /// <summary>4x4 分块矩阵乘加（寄存器累加 + SSE2 双通道，对比朴素三重循环）。</summary>
         /// <param name="a">左矩阵（row-major，维度 n×n）。</param>
         /// <param name="b">右矩阵（row-major，维度 n×n）。</param>
         /// <param name="out">结果矩阵（row-major，维度 n×n）。</param>
@@ -34,6 +34,49 @@ namespace ASL::MachineLearning
         static void TensorPerfKernelsBlockedMatMul4(const double* a, const double* b, double* out, SizeType n) noexcept
         {
             if (a == nullptr || b == nullptr || out == nullptr) { return; }
+            #if defined(__SSE2__) || defined(_M_X64)
+            for (SizeType i = 0; i < n; i += 4)
+            {
+                for (SizeType j = 0; j < n; j += 4)
+                {
+                    __m128d c00 = _mm_setzero_pd(), c01 = _mm_setzero_pd();
+                    __m128d c10 = _mm_setzero_pd(), c11 = _mm_setzero_pd();
+                    __m128d c20 = _mm_setzero_pd(), c21 = _mm_setzero_pd();
+                    __m128d c30 = _mm_setzero_pd(), c31 = _mm_setzero_pd();
+                    const double* a0 = a + (i + 0) * n;
+                    const double* a1 = a + (i + 1) * n;
+                    const double* a2 = a + (i + 2) * n;
+                    const double* a3 = a + (i + 3) * n;
+                    const double* bRow = b + j;
+                    for (SizeType k = 0; k < n; ++k)
+                    {
+                        const __m128d b01 = _mm_loadu_pd(bRow);
+                        const __m128d b23 = _mm_loadu_pd(bRow + 2);
+                        const __m128d va0 = _mm_set1_pd(a0[k]);
+                        c00 = _mm_add_pd(c00, _mm_mul_pd(va0, b01));
+                        c01 = _mm_add_pd(c01, _mm_mul_pd(va0, b23));
+                        const __m128d va1 = _mm_set1_pd(a1[k]);
+                        c10 = _mm_add_pd(c10, _mm_mul_pd(va1, b01));
+                        c11 = _mm_add_pd(c11, _mm_mul_pd(va1, b23));
+                        const __m128d va2 = _mm_set1_pd(a2[k]);
+                        c20 = _mm_add_pd(c20, _mm_mul_pd(va2, b01));
+                        c21 = _mm_add_pd(c21, _mm_mul_pd(va2, b23));
+                        const __m128d va3 = _mm_set1_pd(a3[k]);
+                        c30 = _mm_add_pd(c30, _mm_mul_pd(va3, b01));
+                        c31 = _mm_add_pd(c31, _mm_mul_pd(va3, b23));
+                        bRow += n;
+                    }
+                    _mm_storeu_pd(out + (i + 0) * n + j, c00);
+                    _mm_storeu_pd(out + (i + 0) * n + j + 2, c01);
+                    _mm_storeu_pd(out + (i + 1) * n + j, c10);
+                    _mm_storeu_pd(out + (i + 1) * n + j + 2, c11);
+                    _mm_storeu_pd(out + (i + 2) * n + j, c20);
+                    _mm_storeu_pd(out + (i + 2) * n + j + 2, c21);
+                    _mm_storeu_pd(out + (i + 3) * n + j, c30);
+                    _mm_storeu_pd(out + (i + 3) * n + j + 2, c31);
+                }
+            }
+            #else
             for (SizeType i = 0; i < n; i += 4)
             {
                 for (SizeType j = 0; j < n; j += 4)
@@ -63,6 +106,7 @@ namespace ASL::MachineLearning
                     out[(i + 3) * n + j + 2] = c32; out[(i + 3) * n + j + 3] = c33;
                 }
             }
+            #endif
         }
 
         /// <summary>快速倒数平方根（指数折半初值 + 一次 Newton 迭代，相对误差约 1e-3）。</summary>
