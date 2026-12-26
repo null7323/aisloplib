@@ -41,6 +41,7 @@
 #elif defined(ASL_MEDIA_ALSA) && __has_include(<alsa/asoundlib.h>)
     #define ASL_MEDIA_HAS_ALSA 1
     #include <alsa/asoundlib.h>
+#include "AudioSamplePerfKernels.h"
 #endif
 
 namespace ASL::Media

@@ -4507,3 +4507,4 @@
 #include "Linq/QueryPerfKernels.h"
 #include "MachineLearning/TensorPerfKernels.h"
 #include "Mathematics/MathKernelPerfKernels.h"
+#include "Media/AudioSamplePerfKernels.h"
