@@ -17,7 +17,6 @@
       <Configuration>Release</Configuration>
       <Platform>x64</Platform>
     </ProjectConfiguration>
-    <ClInclude Include="ASL\Algorithms\MisraGries.h" />
     <ClInclude Include="ASL\Collections\CountingBloomFilter.h" />
     <ClInclude Include="ASL\Collections\IndexBinaryHeap.h" />
     <ClInclude Include="ASL\Collections\PackedBitset.h" />
@@ -203,10 +202,8 @@
     <ClInclude Include="ASL\Algorithms\Algorithms.h" />
     <ClInclude Include="ASL\Algorithms\MerkleTree.h" />
     <ClInclude Include="ASL\Algorithms\Monotonic.h" />
-    <ClInclude Include="ASL\Algorithms\RadixSort.h" />
     <ClInclude Include="ASL\Algorithms\Search.h" />
     <ClInclude Include="ASL\Algorithms\Sort.h" />
-    <ClInclude Include="ASL\Algorithms\SparseTable.h" />
     <ClInclude Include="ASL\Algorithms\SuffixArray.h" />
     <ClInclude Include="ASL\Algorithms\TopKHeap.h" />
     <ClInclude Include="ASL\Algorithms\UnionFind.h" />
@@ -253,10 +250,8 @@
     <ClInclude Include="ASL\Collections\Array.h" />
     <ClInclude Include="ASL\Collections\ArraySegment.h" />
     <ClInclude Include="ASL\Collections\BTree.h" />
-    <ClInclude Include="ASL\Collections\BidirectionalMap.h" />
     <ClInclude Include="ASL\Collections\BitArray.h" />
     <ClInclude Include="ASL\Collections\BitMatrix.h" />
-    <ClInclude Include="ASL\Collections\BitpackedVector.h" />
     <ClInclude Include="ASL\Collections\BloomFilter.h" />
     <ClInclude Include="ASL\Collections\ChunkedArray.h" />
     <ClInclude Include="ASL\Collections\CircularArray.h" />
@@ -289,10 +284,8 @@
     <ClInclude Include="ASL\Collections\Implementation\OpenAddressTable.h" />
     <ClInclude Include="ASL\Collections\Implementation\RedBlackTree.h" />
     <ClInclude Include="ASL\Collections\IntervalTree.h" />
-    <ClInclude Include="ASL\Collections\IteratorAccess.h" />
     <ClInclude Include="ASL\Collections\LinkedList.h" />
     <ClInclude Include="ASL\Collections\List.h" />
-    <ClInclude Include="ASL\Collections\MultiDictionary.h" />
     <ClInclude Include="ASL\Collections\ObjectModel\KeyedCollection.h" />
     <ClInclude Include="ASL\Collections\ObjectModel\ObjectModel.h" />
     <ClInclude Include="ASL\Collections\ObjectModel\ObservableCollection.h" />
@@ -300,9 +293,7 @@
     <ClInclude Include="ASL\Collections\OrderedDictionary.h" />
     <ClInclude Include="ASL\Collections\PriorityQueue.h" />
     <ClInclude Include="ASL\Collections\Queue.h" />
-    <ClInclude Include="ASL\Collections\RoaringBitmap.h" />
     <ClInclude Include="ASL\Collections\Rope.h" />
-    <ClInclude Include="ASL\Collections\SegmentTree.h" />
     <ClInclude Include="ASL\Collections\SkipList.h" />
     <ClInclude Include="ASL\Collections\SortedDictionary.h" />
     <ClInclude Include="ASL\Collections\SortedList.h" />
@@ -321,7 +312,6 @@
     <ClInclude Include="ASL\Configuration\FeatureToggle.h" />
     <ClInclude Include="ASL\Configuration\PolicyEvaluator.h" />
     <ClInclude Include="ASL\Core\BitField.h" />
-    <ClInclude Include="ASL\Core\CallableTraits.h" />
     <ClInclude Include="ASL\Core\Core.h" />
     <ClInclude Include="ASL\Core\CpuFeatures.h" />
     <ClInclude Include="ASL\Core\Delegate.h" />
@@ -331,20 +321,17 @@
     <ClInclude Include="ASL\Core\Features.h" />
     <ClInclude Include="ASL\Core\Half.h" />
     <ClInclude Include="ASL\Core\Hash.h" />
-    <ClInclude Include="ASL\Core\HashCode.h" />
     <ClInclude Include="ASL\Core\IndexRange.h" />
     <ClInclude Include="ASL\Core\Interfaces.h" />
     <ClInclude Include="ASL\Core\Math.h" />
     <ClInclude Include="ASL\Core\MathF.h" />
     <ClInclude Include="ASL\Core\NativeHandle.h" />
     <ClInclude Include="ASL\Core\StringComparison.h" />
-    <ClInclude Include="ASL\Core\StringComparisonTypes.h" />
-    <ClInclude Include="ASL\Core\StringInterner.h" />
     <ClInclude Include="ASL\Core\SystemTypes.h" />
     <ClInclude Include="ASL\Core\Traits.h" />
     <ClInclude Include="ASL\Core\Tuple.h" />
-    <ClInclude Include="ASL\Core\TypeToken.h" />
     <ClInclude Include="ASL\Core\Types.h" />
+    <ClInclude Include="ASL\Core\PerfKernelCommon.h" />
     <ClInclude Include="ASL\Core\Utility.h" />
     <ClInclude Include="ASL\Core\Version.h" />
     <ClInclude Include="ASL\Cryptography\AesCmac.h" />
@@ -569,7 +556,6 @@
     <ClInclude Include="ASL\Mathematics\DistributionFitting.h" />
     <ClInclude Include="ASL\Mathematics\Distributions.h" />
     <ClInclude Include="ASL\Mathematics\Dual.h" />
-    <ClInclude Include="ASL\Mathematics\Float.h" />
     <ClInclude Include="ASL\Mathematics\Fourier.h" />
     <ClInclude Include="ASL\Mathematics\GeoSpatial.h" />
     <ClInclude Include="ASL\Mathematics\GraphAdvanced.h" />
@@ -578,7 +564,6 @@
     <ClInclude Include="ASL\Mathematics\HiddenMarkovModel.h" />
     <ClInclude Include="ASL\Mathematics\HyperLogLogSketch.h" />
     <ClInclude Include="ASL\Mathematics\Int128.h" />
-    <ClInclude Include="ASL\Mathematics\Integer.h" />
     <ClInclude Include="ASL\Mathematics\Interpolation.h" />
     <ClInclude Include="ASL\Mathematics\Interval.h" />
     <ClInclude Include="ASL\Mathematics\IntervalSet.h" />
@@ -588,7 +573,6 @@
     <ClInclude Include="ASL\Mathematics\Matrix.h" />
     <ClInclude Include="ASL\Mathematics\MatrixDecomposition.h" />
     <ClInclude Include="ASL\Mathematics\MinHash.h" />
-    <ClInclude Include="ASL\Mathematics\MonteCarlo.h" />
     <ClInclude Include="ASL\Mathematics\NumberTheory.h" />
     <ClInclude Include="ASL\Mathematics\Numerical.h" />
     <ClInclude Include="ASL\Mathematics\NumericalAlgebra.h" />
@@ -596,7 +580,6 @@
     <ClInclude Include="ASL\Mathematics\Polynomial.h" />
     <ClInclude Include="ASL\Mathematics\Rational.h" />
     <ClInclude Include="ASL\Mathematics\RationalApproximation.h" />
-    <ClInclude Include="ASL\Mathematics\ReservoirSampler.h" />
     <ClInclude Include="ASL\Mathematics\Sampling.h" />
     <ClInclude Include="ASL\Mathematics\ScalarTraits.h" />
     <ClInclude Include="ASL\Mathematics\Series.h" />
@@ -790,13 +773,11 @@
     <ClInclude Include="ASL\Text\MarkdownRenderer.h" />
     <ClInclude Include="ASL\Text\NaturalSort.h" />
     <ClInclude Include="ASL\Text\RegularExpressions.h" />
-    <ClInclude Include="ASL\Text\RomanNumeral.h" />
     <ClInclude Include="ASL\Text\SecretMasking.h" />
     <ClInclude Include="ASL\Text\Slugify.h" />
     <ClInclude Include="ASL\Text\StringAlgorithms.h" />
     <ClInclude Include="ASL\Text\StringFormat.h" />
     <ClInclude Include="ASL\Text\StringSimilarity.h" />
-    <ClInclude Include="ASL\Text\TemplateRenderer.h" />
     <ClInclude Include="ASL\Text\Text.h" />
     <ClInclude Include="ASL\Text\Unicode.h" />
     <ClInclude Include="ASL\Text\UnicodeString.h" />
@@ -807,10 +788,8 @@
     <ClInclude Include="ASL\Threading\ConcurrentQueue.h" />
     <ClInclude Include="ASL\Threading\Context.h" />
     <ClInclude Include="ASL\Threading\CountdownEvent.h" />
-    <ClInclude Include="ASL\Threading\CountingSemaphore.h" />
     <ClInclude Include="ASL\Threading\Deadline.h" />
     <ClInclude Include="ASL\Threading\Interlocked.h" />
-    <ClInclude Include="ASL\Threading\Lock.h" />
     <ClInclude Include="ASL\Threading\Parallel.h" />
     <ClInclude Include="ASL\Threading\RateLimitedQueue.h" />
     <ClInclude Include="ASL\Threading\RateLimiting.h" />
@@ -823,7 +802,6 @@
     <ClInclude Include="ASL\Threading\Thread.h" />
     <ClInclude Include="ASL\Threading\ThreadPool.h" />
     <ClInclude Include="ASL\Threading\Threading.h" />
-    <ClInclude Include="ASL\Threading\TokenBucketLimiter.h" />
     <ClInclude Include="ASL\Time\BusinessCalendar.h" />
     <ClInclude Include="ASL\Time\CalendarMath.h" />
     <ClInclude Include="ASL\Time\CronExpression.h" />
