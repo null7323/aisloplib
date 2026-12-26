@@ -165,6 +165,7 @@ namespace ASL::Scripting
             case ScriptLanguage::TypeScript: prefix = "ts"; break;
             case ScriptLanguage::Lua: prefix = "lua"; break;
             case ScriptLanguage::Brainfuck: prefix = "bf"; break;
+            case ScriptLanguage::Python: prefix = "py"; break;
             default: break;
             }
             String key(prefix);

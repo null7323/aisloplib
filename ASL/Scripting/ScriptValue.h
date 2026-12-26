@@ -1927,6 +1927,16 @@ namespace ASL::Scripting
             SetGlobal("isFinite", CreateHostFunction(NativeIsFinite));
             SetGlobal("keys", CreateHostFunction(NativeKeys));
 
+            // ---- Python 别名（与 PythonCompiler 前端配套） ----------------------
+            SetGlobal("int", CreateHostFunction(NativeTonumber));
+            SetGlobal("float", CreateHostFunction(NativeTonumber));
+            SetGlobal("bool", CreateHostFunction(NativeBool));
+            SetGlobal("sorted", CreateHostFunction(NativeSort));
+            SetGlobal("list", CreateHostFunction(NativeArrayFrom));
+            SetGlobal("dict", CreateHostFunction(NativeObjectFromEntries));
+            SetGlobal("round", CreateHostFunction(NativeMathRound));
+            SetGlobal("pow", CreateHostFunction(NativeMathPow));
+
             // ---- Math 命名空间 ---------------------------------------------------
             ScriptValue math = CreateObject();
             SetField(math, "abs", CreateHostFunction(NativeMathAbs));
@@ -2034,6 +2044,12 @@ namespace ASL::Scripting
         static ScriptValue NativeSort(ScriptRuntime&, const ScriptValue*, SizeType);
         static ScriptValue NativeStr(ScriptRuntime&, const ScriptValue*, SizeType);
         static ScriptValue NativeTonumber(ScriptRuntime&, const ScriptValue*, SizeType);
+        /// <summary>Python bool：按真值表转成布尔。</summary>
+        /// <param name="runtime">运行时。</param>
+        /// <param name="arguments">调用实参数组。</param>
+        /// <param name="count">实参个数。</param>
+        /// <returns>布尔结果。</returns>
+        static ScriptValue NativeBool(ScriptRuntime&, const ScriptValue*, SizeType);
         static ScriptValue NativeSum(ScriptRuntime&, const ScriptValue*, SizeType);
         static ScriptValue NativeMin(ScriptRuntime&, const ScriptValue*, SizeType);
         static ScriptValue NativeMax(ScriptRuntime&, const ScriptValue*, SizeType);
@@ -2945,6 +2961,14 @@ namespace ASL::Scripting
             return ScriptValue::Number(std::numeric_limits<Float64>::quiet_NaN());
         }
         return ScriptValue::Number(ToNumber(arguments[0]));
+    }
+
+    /// <summary>bool(v)：按真值表转成布尔。</summary>
+    inline ScriptValue ScriptRuntime::NativeBool(ScriptRuntime&,
+                                                 const ScriptValue* arguments,
+                                                 SizeType count)
+    {
+        return ScriptValue::Boolean(count >= 1 && LuaTruthy(arguments[0]));
     }
 
     /// <summary>sum(a)：数组元素数值求和。</summary>

@@ -238,7 +238,14 @@ namespace ASL::Scripting
                     response.Error = String("language: lua");
                     return true;
                 }
-                response.Error = String("usage: :language <js|ts|lua>");
+                if (EqualsIgnoreCase(argument, StringView("py")) ||
+                    EqualsIgnoreCase(argument, StringView("python")))
+                {
+                    language_ = ScriptLanguage::Python;
+                    response.Error = String("language: python");
+                    return true;
+                }
+                response.Error = String("usage: :language <js|ts|lua|py>");
                 return false;
             }
             response.Error = String("unknown command: ") + String(name) + String(" (try :help)");

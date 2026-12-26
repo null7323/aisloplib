@@ -25,6 +25,7 @@
 #include "BytecodeVerifier.h"
 #include "JavaScriptCompiler.h"
 #include "LuaCompiler.h"
+#include "PythonCompiler.h"
 #include "BrainfuckInterpreter.h"
 #include "VirtualMachine.h"
 
@@ -45,6 +46,8 @@ namespace ASL::Scripting
         Lua = 2,
         /// <summary>Brainfuck（解释执行；Run 直接产出输出文本）。</summary>
         Brainfuck = 3,
+        /// <summary>Python 3 子集（缩进块 + 共用字节码后端）。</summary>
+        Python = 4,
     };
 
     /// <summary>一次执行的结果。</summary>
@@ -194,6 +197,8 @@ namespace ASL::Scripting
                 return JavaScriptCompiler::Compile(text, true, typeChecking);
             case ScriptLanguage::Lua:
                 return LuaCompiler::Compile(text);
+            case ScriptLanguage::Python:
+                return PythonCompiler::Compile(text);
             case ScriptLanguage::Brainfuck:
             {
                 // Brainfuck 不走字节码后端：Compile 显式拒绝，Run 会直接解释

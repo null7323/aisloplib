@@ -2,6 +2,13 @@
 
 本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。
 
+## 2026-12-26
+
+### 第 2233 批：新增 Python 3 子集脚本语言前端
+- 新增 `ASL/Scripting/PythonCompiler.h`：缩进块词法（Indent / Dedent / 空行与 `#` 注释 / 反斜杠续行）、`def` 与词法闭包、`if/elif/else`、`while`、`for ... in ...`、`break/continue/return/pass`、赋值与 12 种增强赋值、列表与具名字典字面量、f 字符串、数值进制字面量、完整运算符优先级，直接发射与 JavaScript / Lua 共用的字节码并由 `ScriptOptimizer` 优化。
+- `ScriptLanguage::Python` 接入 `ScriptEngine::Compile`、`ScriptModuleCache`（`py:` 键前缀）、`ScriptRepl`（`:language py`）、`Scripting.h`；标准库补齐 Python 别名 `int/float/bool/sorted/list/dict/round/pow` 与 `NativeBool`。
+- 64 项回归检查全过；逐符号文档与网页同步。
+
 ## 2026-12-25
 
 ### 第 2073-2152 批：八十轮基础设施硬件/近似内核优化

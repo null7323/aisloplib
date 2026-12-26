@@ -1,6 +1,6 @@
 {
- "headers": 2606,
- "symbols": 55734,
+ "headers": 2607,
+ "symbols": 55739,
  "items": [
   {
    "t": "AgentClient",
@@ -478493,6 +478493,36 @@
    "d": "兑现值（Fulfilled）或拒绝原因（Rejected）；Pending 时为 Undefined。"
   },
   {
+   "t": "PythonCompiler",
+   "n": "PythonCompiler",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Scripting",
+   "h": "Scripting/type/PythonCompiler~5e173c0948.html",
+   "d": "Python 3 子集语法前端编译器。"
+  },
+  {
+   "t": "PythonCompiler::PythonCompiler",
+   "n": "PythonCompiler",
+   "s": "PythonCompiler",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/PythonCompiler_PythonCompiler~dfbae0712f.html",
+   "d": "禁用实例化。"
+  },
+  {
+   "t": "PythonCompiler::Compile",
+   "n": "Compile",
+   "s": "PythonCompiler",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/PythonCompiler_Compile~11bb200033.html",
+   "d": "把 Python 源码编译为字节码模块。"
+  },
+  {
    "t": "LiveInterval",
    "n": "LiveInterval",
    "s": "",
@@ -480609,7 +480639,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Scripting",
-   "h": "Scripting/type/ScriptLanguage~98ce43dc5f.html",
+   "h": "Scripting/type/ScriptLanguage~3947319a3d.html",
    "d": "脚本语言前端。"
   },
   {
@@ -480619,7 +480649,7 @@
    "k": "enumvalue",
    "kl": "枚举值",
    "m": "Scripting",
-   "h": "Scripting/enumvalue/JavaScript~a3db11bf56.html",
+   "h": "Scripting/enumvalue/JavaScript~3dd531e81e.html",
    "d": "JavaScript 子集。"
   },
   {
@@ -480629,7 +480659,7 @@
    "k": "enumvalue",
    "kl": "枚举值",
    "m": "Scripting",
-   "h": "Scripting/enumvalue/TypeScript~04d63ff866.html",
+   "h": "Scripting/enumvalue/TypeScript~4b0a6a6185.html",
    "d": "TypeScript 子集（类型注解擦除 + 可选静态类型检查）。"
   },
   {
@@ -480639,7 +480669,7 @@
    "k": "enumvalue",
    "kl": "枚举值",
    "m": "Scripting",
-   "h": "Scripting/enumvalue/Lua~436f8980e9.html",
+   "h": "Scripting/enumvalue/Lua~d8c4ab9f92.html",
    "d": "Lua 子集。"
   },
   {
@@ -480649,8 +480679,18 @@
    "k": "enumvalue",
    "kl": "枚举值",
    "m": "Scripting",
-   "h": "Scripting/enumvalue/Brainfuck~04d445090e.html",
+   "h": "Scripting/enumvalue/Brainfuck~aff67af597.html",
    "d": "Brainfuck（解释执行；Run 直接产出输出文本）。"
+  },
+  {
+   "t": "Python",
+   "n": "Python",
+   "s": "",
+   "k": "enumvalue",
+   "kl": "枚举值",
+   "m": "Scripting",
+   "h": "Scripting/enumvalue/Python~88f0e6feb8.html",
+   "d": "Python 3 子集（缩进块 + 共用字节码后端）。"
   },
   {
    "t": "ScriptResult",
@@ -480659,7 +480699,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Scripting",
-   "h": "Scripting/type/ScriptResult~3395ecc783.html",
+   "h": "Scripting/type/ScriptResult~429c9f7481.html",
    "d": "一次执行的结果。"
   },
   {
@@ -480669,7 +480709,7 @@
    "k": "field",
    "kl": "字段",
    "m": "Scripting",
-   "h": "Scripting/field/ScriptResult_Success~e743b7b504.html",
+   "h": "Scripting/field/ScriptResult_Success~8d36b0daec.html",
    "d": "编译与执行是否全部成功。"
   },
   {
@@ -480679,7 +480719,7 @@
    "k": "field",
    "kl": "字段",
    "m": "Scripting",
-   "h": "Scripting/field/ScriptResult_Value~96463def38.html",
+   "h": "Scripting/field/ScriptResult_Value~dae9d2f840.html",
    "d": "脚本最后一个表达式 / return 的值。"
   },
   {
@@ -480689,7 +480729,7 @@
    "k": "field",
    "kl": "字段",
    "m": "Scripting",
-   "h": "Scripting/field/ScriptResult_Error~111163ba52.html",
+   "h": "Scripting/field/ScriptResult_Error~1170a5fc04.html",
    "d": "失败原因（编译失败为诊断摘要，运行失败为 VM 错误）。"
   },
   {
@@ -480699,7 +480739,7 @@
    "k": "field",
    "kl": "字段",
    "m": "Scripting",
-   "h": "Scripting/field/ScriptResult_Output~3f08985169.html",
+   "h": "Scripting/field/ScriptResult_Output~5604cf327d.html",
    "d": "脚本 print 产生的输出。"
   },
   {
@@ -480709,7 +480749,7 @@
    "k": "field",
    "kl": "字段",
    "m": "Scripting",
-   "h": "Scripting/field/ScriptResult_Diagnostics~6e06588d3b.html",
+   "h": "Scripting/field/ScriptResult_Diagnostics~cfee051276.html",
    "d": "编译诊断。"
   },
   {
@@ -480719,7 +480759,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Scripting",
-   "h": "Scripting/type/ScriptEngine~2a1ff5ef7b.html",
+   "h": "Scripting/type/ScriptEngine~042e8a945c.html",
    "d": "脚本引擎：持有运行时状态、宿主函数与编译选项。"
   },
   {
@@ -480729,7 +480769,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptEngine_ScriptEngine~be086c3aa2.html",
+   "h": "Scripting/method/ScriptEngine_ScriptEngine~1bb7688911.html",
    "d": "构造引擎并安装内建函数。"
   },
   {
@@ -480739,7 +480779,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptEngine_Runtime~40da8fd422.html",
+   "h": "Scripting/method/ScriptEngine_Runtime~36772b7eab.html",
    "d": "取运行时状态（用于构造数组 / 对象等复合值）。"
   },
   {
@@ -480749,7 +480789,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptEngine_Runtime~0d0bd9e8f3.html",
+   "h": "Scripting/method/ScriptEngine_Runtime~6162cb9162.html",
    "d": "取运行时状态（只读）。"
   },
   {
@@ -480759,7 +480799,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptEngine_SetGlobal~e72cc01544.html",
+   "h": "Scripting/method/ScriptEngine_SetGlobal~7806fc40e4.html",
    "d": "设置宿主全局变量。"
   },
   {
@@ -480769,7 +480809,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptEngine_GetGlobal~d7d18bf031.html",
+   "h": "Scripting/method/ScriptEngine_GetGlobal~a4c365ec76.html",
    "d": "读取全局变量。"
   },
   {
@@ -480779,7 +480819,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptEngine_GlobalNames~62428128e4.html",
+   "h": "Scripting/method/ScriptEngine_GlobalNames~1e16ac645d.html",
    "d": "枚举全部全局名（内建 + 脚本 + 宿主注册）。"
   },
   {
@@ -480789,7 +480829,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptEngine_HasGlobal~6824a0f1a1.html",
+   "h": "Scripting/method/ScriptEngine_HasGlobal~c37cc98cf3.html",
    "d": "是否存在指定全局。"
   },
   {
@@ -480799,7 +480839,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptEngine_RemoveGlobal~3d60a80f93.html",
+   "h": "Scripting/method/ScriptEngine_RemoveGlobal~083fdb3487.html",
    "d": "删除指定全局（内建函数同样可删）。"
   },
   {
@@ -480809,7 +480849,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptEngine_RegisterFunction~c5354f78ee.html",
+   "h": "Scripting/method/ScriptEngine_RegisterFunction~b6b726c55a.html",
    "d": "注册宿主函数，脚本可直接调用。"
   },
   {
@@ -480819,7 +480859,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptEngine_RegisterNative~622b6ccea4.html",
+   "h": "Scripting/method/ScriptEngine_RegisterNative~70a913e56a.html",
    "d": "注册零类型擦除的原生函数（避免 Delegate 的间接调用）。"
   },
   {
@@ -480829,7 +480869,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptEngine_SetTypeChecking~52d74f95f8.html",
+   "h": "Scripting/method/ScriptEngine_SetTypeChecking~762f9984a2.html",
    "d": "开关 TypeScript 静态类型检查。"
   },
   {
@@ -480839,7 +480879,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptEngine_SetMaxSteps~2b21741303.html",
+   "h": "Scripting/method/ScriptEngine_SetMaxSteps~2467a6f9e6.html",
    "d": "设置单次执行的最大指令数。"
   },
   {
@@ -480849,7 +480889,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptEngine_SetHotPathProfiling~f3f9c35c62.html",
+   "h": "Scripting/method/ScriptEngine_SetHotPathProfiling~956a7b6ba9.html",
    "d": "开关执行期热点采样（基本块命中 / 回边）。"
   },
   {
@@ -480859,7 +480899,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptEngine_HotPathReport~e16270b15d.html",
+   "h": "Scripting/method/ScriptEngine_HotPathReport~49a0598555.html",
    "d": "最近一次执行的热点报告（未启用采样时为空）。"
   },
   {
@@ -480869,7 +480909,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptEngine_Output~24d28bc5f6.html",
+   "h": "Scripting/method/ScriptEngine_Output~0603a0ad9f.html",
    "d": "取脚本输出。"
   },
   {
@@ -480879,7 +480919,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptEngine_ClearOutput~b7816b3b78.html",
+   "h": "Scripting/method/ScriptEngine_ClearOutput~69e49ce4b1.html",
    "d": "清空脚本输出。"
   },
   {
@@ -480889,7 +480929,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptEngine_Compile~82df2f383d.html",
+   "h": "Scripting/method/ScriptEngine_Compile~960c80ac94.html",
    "d": "把源码编译为可缓存的字节码模块。"
   },
   {
@@ -480899,7 +480939,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptEngine_Execute~8f07062194.html",
+   "h": "Scripting/method/ScriptEngine_Execute~431fcac124.html",
    "d": "执行已编译的模块。"
   },
   {
@@ -480909,7 +480949,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptEngine_Invoke~ba2fa1fe9c.html",
+   "h": "Scripting/method/ScriptEngine_Invoke~b54966006b.html",
    "d": "调用脚本函数（宿主 → 脚本）。典型用途：把 GUI 事件、定时器、 网络回调送回脚本闭包。"
   },
   {
@@ -480919,7 +480959,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptEngine_Invoke~506d76fc54.html",
+   "h": "Scripting/method/ScriptEngine_Invoke~30276c636e.html",
    "d": "调用脚本函数（无参便捷重载）。"
   },
   {
@@ -480929,7 +480969,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptEngine_InvokeByName~a6e9bc082c.html",
+   "h": "Scripting/method/ScriptEngine_InvokeByName~1cd23de70a.html",
    "d": "按全局名调用脚本函数（宿主事件 → 脚本入口的常用形式）。"
   },
   {
@@ -480939,7 +480979,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptEngine_InvokeByName~7685d8b4f5.html",
+   "h": "Scripting/method/ScriptEngine_InvokeByName~4536b85751.html",
    "d": "按全局名调用无参脚本函数。"
   },
   {
@@ -480949,7 +480989,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptEngine_Run~296dc4083b.html",
+   "h": "Scripting/method/ScriptEngine_Run~2da43c2bd6.html",
    "d": "编译并立即执行（便捷入口）。"
   },
   {
@@ -480959,7 +480999,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptEngine_RunBrainfuck~8b7bf97eeb.html",
+   "h": "Scripting/method/ScriptEngine_RunBrainfuck~62f01649ce.html",
    "d": "直接解释一段 Brainfuck（附加语言入口，非字节码 VM 路径）。"
   },
   {
@@ -483339,7 +483379,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ArrayItems~e28de5234f.html",
+   "h": "Scripting/method/ArrayItems~2aa70626f1.html",
    "d": "取数组池元素（类型不符返回 nullptr）。"
   },
   {
@@ -483349,7 +483389,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/MutableArrayItems~90940ea6d2.html",
+   "h": "Scripting/method/MutableArrayItems~95c9d8e2ae.html",
    "d": "取数组池元素（可写）。"
   },
   {
@@ -483359,7 +483399,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/MissingArgument~f24322069c.html",
+   "h": "Scripting/method/MissingArgument~d7acf2624e.html",
    "d": "参数不足时报错并返回 undefined。"
   },
   {
@@ -483369,7 +483409,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeSplit~14a0c731ff.html",
+   "h": "Scripting/method/NativeSplit~ac6b0e2c06.html",
    "d": "split(s, sep)：空分隔符按字符切。"
   },
   {
@@ -483379,7 +483419,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeJoin~0f38f60333.html",
+   "h": "Scripting/method/NativeJoin~e8f461dc37.html",
    "d": "join(a, sep)。"
   },
   {
@@ -483389,7 +483429,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeTrim~1fd392bab5.html",
+   "h": "Scripting/method/NativeTrim~7d0391ad80.html",
    "d": "trim(s)。"
   },
   {
@@ -483399,7 +483439,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeUpper~8f50c0e3b6.html",
+   "h": "Scripting/method/NativeUpper~5e9f9a6a05.html",
    "d": "upper(s)。"
   },
   {
@@ -483409,7 +483449,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeLower~3562a4a4dd.html",
+   "h": "Scripting/method/NativeLower~a5628a4bc9.html",
    "d": "lower(s)。"
   },
   {
@@ -483419,7 +483459,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeSubstr~0d9bed4b97.html",
+   "h": "Scripting/method/NativeSubstr~9b424c9cbd.html",
    "d": "substr(s, start[, len])：len 缺省到结尾；负 start 按零处理。"
   },
   {
@@ -483429,7 +483469,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeIndexOf~e5a76bcdc4.html",
+   "h": "Scripting/method/NativeIndexOf~caa6121a53.html",
    "d": "indexOf(容器, 值)：字符串首现位置 / 数组元素下标；无则 -1。"
   },
   {
@@ -483439,7 +483479,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeReplace~78512c10ac.html",
+   "h": "Scripting/method/NativeReplace~0a372bb717.html",
    "d": "replace(s, from, to)：替换第一处。"
   },
   {
@@ -483449,7 +483489,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeRepeat~7187fabd7b.html",
+   "h": "Scripting/method/NativeRepeat~7e9de673e2.html",
    "d": "repeat(s, n)。"
   },
   {
@@ -483459,7 +483499,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeIncludes~0d2255875d.html",
+   "h": "Scripting/method/NativeIncludes~bc93d606b5.html",
    "d": "includes(s, needle)：字符串包含或数组按严格相等查找。"
   },
   {
@@ -483469,7 +483509,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeStartsWith~39053afc76.html",
+   "h": "Scripting/method/NativeStartsWith~fbb9fc99b5.html",
    "d": "startsWith(s, prefix)：字符串前缀判定（非字符串为 false）。"
   },
   {
@@ -483479,7 +483519,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeEndsWith~18fea7cd98.html",
+   "h": "Scripting/method/NativeEndsWith~5a5795e57d.html",
    "d": "endsWith(s, suffix)：字符串后缀判定（非字符串为 false）。"
   },
   {
@@ -483489,7 +483529,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeLastIndexOf~8acbce10f0.html",
+   "h": "Scripting/method/NativeLastIndexOf~ae28819c68.html",
    "d": "lastIndexOf(s, needle)：字符串或数组的最后一个匹配下标。"
   },
   {
@@ -483499,7 +483539,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/PadText~6683af5f59.html",
+   "h": "Scripting/method/PadText~a16cd67cc3.html",
    "d": "把文本用 pad 重复填充到目标长度（padStart 用）。"
   },
   {
@@ -483509,7 +483549,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativePadStart~397e3b68e6.html",
+   "h": "Scripting/method/NativePadStart~b8440717c4.html",
    "d": "padStart(s, length[, pad])：左侧填充到目标长度。"
   },
   {
@@ -483519,7 +483559,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativePadEnd~9de9703ae4.html",
+   "h": "Scripting/method/NativePadEnd~b0c3d4047d.html",
    "d": "padEnd(s, length[, pad])：右侧填充到目标长度。"
   },
   {
@@ -483529,7 +483569,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeTrimStart~66f3ba5f64.html",
+   "h": "Scripting/method/NativeTrimStart~3f977fbafb.html",
    "d": "trimStart(s)：去掉前导空白。"
   },
   {
@@ -483539,7 +483579,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeTrimEnd~34f9957896.html",
+   "h": "Scripting/method/NativeTrimEnd~7a858d84d2.html",
    "d": "trimEnd(s)：去掉尾部空白。"
   },
   {
@@ -483549,7 +483589,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeSubstring~2bf1310db7.html",
+   "h": "Scripting/method/NativeSubstring~366cfeceb4.html",
    "d": "substring(s, start[, end])：两端钳制，start 大于 end 时交换。"
   },
   {
@@ -483559,7 +483599,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeCharAt~39d78a1d26.html",
+   "h": "Scripting/method/NativeCharAt~c7886640d0.html",
    "d": "charAt(s, index)：按字节返回单个字符；越界返回空串。"
   },
   {
@@ -483569,7 +483609,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeCharCodeAt~d4d8e4ca9e.html",
+   "h": "Scripting/method/NativeCharCodeAt~b1754bab8a.html",
    "d": "charCodeAt(s, index)：返回字节值；越界返回 NaN。"
   },
   {
@@ -483579,7 +483619,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeFromCharCode~66541b904e.html",
+   "h": "Scripting/method/NativeFromCharCode~cdae93d009.html",
    "d": "fromCharCode(...)：按 UTF-16 码元构造字符串（代理项各自编码）。"
   },
   {
@@ -483589,7 +483629,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeCodePointAt~f1a9a82c24.html",
+   "h": "Scripting/method/NativeCodePointAt~f72a7c8b52.html",
    "d": "codePointAt(s, index)：按 UTF-8 解码一个码点；越界返回 undefined。"
   },
   {
@@ -483599,7 +483639,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeFromCodePoint~377fbcb8b6.html",
+   "h": "Scripting/method/NativeFromCodePoint~6b7ba1cf0d.html",
    "d": "fromCodePoint(...)：按码点构造 UTF-8 文本；非法码点忽略。"
   },
   {
@@ -483609,7 +483649,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeReplaceAll~0825d278d3.html",
+   "h": "Scripting/method/NativeReplaceAll~05b9614491.html",
    "d": "replaceAll(s, from, to)：替换全部非重叠出现。"
   },
   {
@@ -483619,7 +483659,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/AppendUtf8CodePoint~975c0cc58e.html",
+   "h": "Scripting/method/AppendUtf8CodePoint~51953feea0.html",
    "d": "按 UTF-8 写入一个码点（非法码点按 U+FFFD 处理）。"
   },
   {
@@ -483629,7 +483669,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/DecodeUtf8CodePoint~4479bfebd4.html",
+   "h": "Scripting/method/DecodeUtf8CodePoint~2483c4db0f.html",
    "d": "从字节下标解码一个 UTF-8 码点（非法序列按单字节处理）。"
   },
   {
@@ -483639,7 +483679,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeConcat~2a71c387c9.html",
+   "h": "Scripting/method/NativeConcat~797b6b0966.html",
    "d": "concat(...)：数组参数展开、标量直接追加，返回新数组。"
   },
   {
@@ -483649,7 +483689,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeFill~251a4996df.html",
+   "h": "Scripting/method/NativeFill~45f31b9943.html",
    "d": "fill(a, value[, start[, end]])：原地填充并返回数组本身。"
   },
   {
@@ -483659,7 +483699,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/FlattenInto~6d0e7bc369.html",
+   "h": "Scripting/method/FlattenInto~b1e2597042.html",
    "d": "把值按剩余深度追加到展平结果。"
   },
   {
@@ -483669,7 +483709,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeFlat~a501a50765.html",
+   "h": "Scripting/method/NativeFlat~feead3120f.html",
    "d": "flat(a[, depth])：按深度展平嵌套数组。"
   },
   {
@@ -483679,7 +483719,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativePush~e91358c565.html",
+   "h": "Scripting/method/NativePush~c216740b37.html",
    "d": "push(a, ...)：追加并返回新长度。"
   },
   {
@@ -483689,7 +483729,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativePop~ec883ceb85.html",
+   "h": "Scripting/method/NativePop~e9614d23a5.html",
    "d": "pop(a)：弹出尾部元素。"
   },
   {
@@ -483699,7 +483739,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeShift~e4c9ae12c4.html",
+   "h": "Scripting/method/NativeShift~7b93b786da.html",
    "d": "shift(a)：弹出头部元素。"
   },
   {
@@ -483709,7 +483749,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeSlice~9197cdc491.html",
+   "h": "Scripting/method/NativeSlice~26946cde7c.html",
    "d": "slice(a, start[, end])：负下标从尾部计；end 缺省到结尾（不含）。"
   },
   {
@@ -483719,7 +483759,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeReverse~a6cffc006b.html",
+   "h": "Scripting/method/NativeReverse~bd42bfe5f7.html",
    "d": "reverse(a)：原地反转并返回数组。"
   },
   {
@@ -483729,7 +483769,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeSort~07809d34f6.html",
+   "h": "Scripting/method/NativeSort~dab311196c.html",
    "d": "sort(a)：按数值升序（非数值按文本）原地排序并返回数组。"
   },
   {
@@ -483739,7 +483779,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeStr~36e32e568b.html",
+   "h": "Scripting/method/NativeStr~d3429c38a8.html",
    "d": "str(v)：文本化。"
   },
   {
@@ -483749,8 +483789,18 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeTonumber~7feaa29b2e.html",
+   "h": "Scripting/method/NativeTonumber~a1af18c9ee.html",
    "d": "tonumber(v)：数值化（NaN 表示不可转换）。"
+  },
+  {
+   "t": "NativeBool",
+   "n": "NativeBool",
+   "s": "",
+   "k": "method",
+   "kl": "方法",
+   "m": "Scripting",
+   "h": "Scripting/method/NativeBool~090f2bc5a9.html",
+   "d": "bool(v)：按真值表转成布尔。"
   },
   {
    "t": "NativeSum",
@@ -483759,7 +483809,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeSum~eac3e5f147.html",
+   "h": "Scripting/method/NativeSum~e39c786124.html",
    "d": "sum(a)：数组元素数值求和。"
   },
   {
@@ -483769,7 +483819,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeMin~41a97f9403.html",
+   "h": "Scripting/method/NativeMin~501e20907b.html",
    "d": "min(a) / min(x, y)：数组最小元素或两值取小。"
   },
   {
@@ -483779,7 +483829,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeMax~54e10ca406.html",
+   "h": "Scripting/method/NativeMax~b3086f69ca.html",
    "d": "max(a) / max(x, y)：数组最大元素或两值取大。"
   },
   {
@@ -483789,7 +483839,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeAbs~9e3cac61d7.html",
+   "h": "Scripting/method/NativeAbs~947b1ed039.html",
    "d": "abs(x)。"
   },
   {
@@ -483799,7 +483849,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeFirst~b01952a53b.html",
+   "h": "Scripting/method/NativeFirst~834f49c197.html",
    "d": "first(a)：数组首元素（空数组为 undefined）。"
   },
   {
@@ -483809,7 +483859,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeLast~51b93f5d94.html",
+   "h": "Scripting/method/NativeLast~6094fc7733.html",
    "d": "last(a)：数组尾元素（空数组为 undefined）。"
   },
   {
@@ -483819,7 +483869,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeRange~6718eb4df5.html",
+   "h": "Scripting/method/NativeRange~819145923f.html",
    "d": "range(n) / range(start, end[, step])：等差整数数组。"
   },
   {
@@ -483829,7 +483879,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeLen~a263349378.html",
+   "h": "Scripting/method/NativeLen~d460b36ad5.html",
    "d": "len(v)：字符串 / 数组长度。"
   },
   {
@@ -483839,7 +483889,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativePrint~d084b318e8.html",
+   "h": "Scripting/method/NativePrint~c221d252fb.html",
    "d": "print(...)：文本化各参数（空格分隔）+ 换行，写入 Output。"
   },
   {
@@ -483849,7 +483899,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeParseInt~b22a055b24.html",
+   "h": "Scripting/method/NativeParseInt~8c2eef63cd.html",
    "d": "parseInt(s[, radix])：前缀解析；radix 支持 2..36。"
   },
   {
@@ -483859,7 +483909,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeParseFloat~60ab799d01.html",
+   "h": "Scripting/method/NativeParseFloat~ac0cbaf4bc.html",
    "d": "parseFloat(s)：前缀解析浮点。"
   },
   {
@@ -483869,7 +483919,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeIsNaN~aca509b3b7.html",
+   "h": "Scripting/method/NativeIsNaN~3c820f3b36.html",
    "d": "isNaN(x)。"
   },
   {
@@ -483879,7 +483929,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeIsFinite~b9b6ca7bb7.html",
+   "h": "Scripting/method/NativeIsFinite~da61f82671.html",
    "d": "isFinite(x)。"
   },
   {
@@ -483889,7 +483939,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeKeys~c98e542712.html",
+   "h": "Scripting/method/NativeKeys~8b49c9aca6.html",
    "d": "keys(obj) / Object.keys(obj)：插入序键数组。"
   },
   {
@@ -483899,7 +483949,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeValues~8d9f0f9ea3.html",
+   "h": "Scripting/method/NativeValues~02a66bb7a6.html",
    "d": "Object.values(obj)：插入序值数组。"
   },
   {
@@ -483909,7 +483959,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeEntries~1efd8b29b6.html",
+   "h": "Scripting/method/NativeEntries~9a86dba69a.html",
    "d": "Object.entries(obj)：插入序 [key, value] 数组。"
   },
   {
@@ -483919,7 +483969,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeAssign~5c218bf673.html",
+   "h": "Scripting/method/NativeAssign~30f6668ba1.html",
    "d": "Object.assign(target, ...sources)：浅拷贝字段并返回目标。"
   },
   {
@@ -483929,7 +483979,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeObjectFromEntries~52afe5ff67.html",
+   "h": "Scripting/method/NativeObjectFromEntries~e681747349.html",
    "d": "Object.fromEntries(pairs)：键值对数组 → 对象。"
   },
   {
@@ -483939,7 +483989,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeObjectHasOwn~1583f71340.html",
+   "h": "Scripting/method/NativeObjectHasOwn~ae57e02653.html",
    "d": "Object.hasOwn(target, key)：自身属性存在判定。"
   },
   {
@@ -483949,7 +483999,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeArrayOf~7e3d69de16.html",
+   "h": "Scripting/method/NativeArrayOf~69ae3f0c7a.html",
    "d": "Array.of(...)：按实参构造数组。"
   },
   {
@@ -483959,7 +484009,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeArrayFrom~8d1e19baf3.html",
+   "h": "Scripting/method/NativeArrayFrom~e2ef87c951.html",
    "d": "Array.from(value)：复制数组或按字节拆字符串；其他类型返回空数组。"
   },
   {
@@ -483969,7 +484019,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeNumberIsInteger~54a963cebc.html",
+   "h": "Scripting/method/NativeNumberIsInteger~f118b5259a.html",
    "d": "Number.isInteger(value)：仅 Number 类型且为有限整数。"
   },
   {
@@ -483979,7 +484029,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeNumberIsSafeInteger~9d4b78d2b1.html",
+   "h": "Scripting/method/NativeNumberIsSafeInteger~be46555680.html",
    "d": "Number.isSafeInteger(value)：整数且 |v| ≤ 2^53-1。"
   },
   {
@@ -483989,7 +484039,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeIsArray~f591277db0.html",
+   "h": "Scripting/method/NativeIsArray~e2c408698f.html",
    "d": "Array.isArray(value)。"
   },
   {
@@ -483999,7 +484049,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeNumberIsFinite~164c334303.html",
+   "h": "Scripting/method/NativeNumberIsFinite~cdc37a3558.html",
    "d": "Number.isFinite(value)：只接受 Number 类型。"
   },
   {
@@ -484009,7 +484059,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeNumberIsNaN~50a9274c21.html",
+   "h": "Scripting/method/NativeNumberIsNaN~385e10d0ed.html",
    "d": "Number.isNaN(value)：只接受 Number 类型。"
   },
   {
@@ -484019,7 +484069,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NumberArgument~dd56863574.html",
+   "h": "Scripting/method/NumberArgument~d316cb0113.html",
    "d": "读一个数值参数（缺省 NaN）。"
   },
   {
@@ -484029,7 +484079,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeMathAbs~5faceeee14.html",
+   "h": "Scripting/method/NativeMathAbs~497f2b2ee5.html",
    "d": "Math.abs：返回第一个参数的双精度绝对值。"
   },
   {
@@ -484039,7 +484089,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeMathFloor~40caff15e0.html",
+   "h": "Scripting/method/NativeMathFloor~dc5b7ca865.html",
    "d": "Math.floor：向下取整。"
   },
   {
@@ -484049,7 +484099,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeMathCeil~6596a01599.html",
+   "h": "Scripting/method/NativeMathCeil~148c0eaad5.html",
    "d": "Math.ceil：向上取整。"
   },
   {
@@ -484059,7 +484109,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeMathRound~c8577a01c9.html",
+   "h": "Scripting/method/NativeMathRound~a8184d4b07.html",
    "d": "Math.round：按 JS 语义向 +∞ 取半（round(1.5)=2，round(-1.5)=-1）。"
   },
   {
@@ -484069,7 +484119,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeMathTrunc~7926986e97.html",
+   "h": "Scripting/method/NativeMathTrunc~bb53cb1d00.html",
    "d": "Math.trunc：截断小数部分。"
   },
   {
@@ -484079,7 +484129,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeMathSign~7d118f2e77.html",
+   "h": "Scripting/method/NativeMathSign~429cbbfa33.html",
    "d": "Math.sign：返回 -1、0 或 1。"
   },
   {
@@ -484089,7 +484139,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeMathPow~5565801521.html",
+   "h": "Scripting/method/NativeMathPow~96f4240632.html",
    "d": "Math.pow：计算第一个参数的第二个参数次幂。"
   },
   {
@@ -484099,7 +484149,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeMathLog~435efb8d2f.html",
+   "h": "Scripting/method/NativeMathLog~0b3dafdf31.html",
    "d": "Math.log：自然对数。"
   },
   {
@@ -484109,7 +484159,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeMathExp~c970550680.html",
+   "h": "Scripting/method/NativeMathExp~a7ad66e195.html",
    "d": "Math.exp：自然指数。"
   },
   {
@@ -484119,7 +484169,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeMathSin~19eca09923.html",
+   "h": "Scripting/method/NativeMathSin~81fe38f572.html",
    "d": "Math.sin：正弦（弧度）。"
   },
   {
@@ -484129,7 +484179,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeMathCos~ca0e5ceafb.html",
+   "h": "Scripting/method/NativeMathCos~1a1eabbcaf.html",
    "d": "Math.cos：余弦（弧度）。"
   },
   {
@@ -484139,7 +484189,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeMathTan~aea1ee4545.html",
+   "h": "Scripting/method/NativeMathTan~436e06f0bf.html",
    "d": "Math.tan：正切（弧度）。"
   },
   {
@@ -484149,7 +484199,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeMathAtan2~f0cb47a57b.html",
+   "h": "Scripting/method/NativeMathAtan2~73b96badd2.html",
    "d": "Math.atan2：按 y/x 返回反正切（弧度）。"
   },
   {
@@ -484159,7 +484209,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeMathHypot~99fb562dfb.html",
+   "h": "Scripting/method/NativeMathHypot~a1af4de4f7.html",
    "d": "Math.hypot：返回两数平方和的平方根。"
   },
   {
@@ -484169,7 +484219,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeMathSqrt~9cbed9a75d.html",
+   "h": "Scripting/method/NativeMathSqrt~18ebc9e908.html",
    "d": "Math.sqrt：平方根。"
   },
   {
@@ -484179,7 +484229,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeMathRandom~a79378b60f.html",
+   "h": "Scripting/method/NativeMathRandom~a2c1937d32.html",
    "d": "Math.random：返回 [0,1) 之间的均匀随机数。"
   },
   {
@@ -484189,7 +484239,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeJsonStringify~56dc85c9fa.html",
+   "h": "Scripting/method/NativeJsonStringify~03855c0353.html",
    "d": "JSON.stringify：把第一个参数序列化为 JSON 文本；无参数返回 \"null\"。"
   },
   {
@@ -484199,7 +484249,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/NativeJsonParse~92b4356bbb.html",
+   "h": "Scripting/method/NativeJsonParse~7d1887f85b.html",
    "d": "JSON.parse：解析 JSON 文本；缺参或解析失败时设置宿主错误并返回 undefined。"
   },
   {
@@ -484209,7 +484259,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptValueToJson~878d395871.html",
+   "h": "Scripting/method/ScriptValueToJson~09e5f82865.html",
    "d": "脚本值 → JSON 文档。"
   },
   {
@@ -484219,7 +484269,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/JsonToScriptValue~6b07364959.html",
+   "h": "Scripting/method/JsonToScriptValue~dcfdcaa2b5.html",
    "d": "JSON 文档 → 脚本值。"
   },
   {
@@ -484229,7 +484279,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ViewOf~dd2d2d597f.html",
+   "h": "Scripting/method/ViewOf~42ecd5ad09.html",
    "d": "String → std::string_view（行内使用，不复制）。"
   },
   {
@@ -484239,7 +484289,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/FormatNumberValue~cb5480411b.html",
+   "h": "Scripting/method/FormatNumberValue~3bab77e908.html",
    "d": "数值 → 文本（FormatNumber 的自由函数别名）。"
   },
   {
@@ -484249,7 +484299,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/MakeScriptString~06cd698a59.html",
+   "h": "Scripting/method/MakeScriptString~df04c0f991.html",
    "d": "std::string → ASL::String（诊断 / 错误信息桥接）。"
   },
   {
@@ -484349,7 +484399,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Scripting",
-   "h": "Scripting/type/BytecodeVerify~60d37730c7.html",
+   "h": "Scripting/type/BytecodeVerify~654282b9ed.html",
    "d": "字节码栈深度静态校验工具。"
   },
   {
@@ -484359,7 +484409,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/BytecodeVerify_BytecodeVerify~4066ebcf7b.html",
+   "h": "Scripting/method/BytecodeVerify_BytecodeVerify~772244b609.html",
    "d": "静态类，禁止实例化。"
   },
   {
@@ -484369,7 +484419,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/BytecodeVerify_IsValidEffectTable~da14bf2f19.html",
+   "h": "Scripting/method/BytecodeVerify_IsValidEffectTable~a27ce72495.html",
    "d": "检查栈实效表中每项是否处于 -8..8。"
   },
   {
@@ -484379,7 +484429,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/BytecodeVerify_Compute~77eccb8ae3.html",
+   "h": "Scripting/method/BytecodeVerify_Compute~7d95a8304b.html",
    "d": "计算字节码执行后的峰值与末尾栈深。"
   },
   {
@@ -484389,7 +484439,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/BytecodeVerify_Verify~581d0347db.html",
+   "h": "Scripting/method/BytecodeVerify_Verify~d0d80e860e.html",
    "d": "校验字节码栈深不越过指定上限。"
   },
   {
@@ -484399,7 +484449,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Scripting",
-   "h": "Scripting/type/BytecodeWalk~5cb6d11fdf.html",
+   "h": "Scripting/type/BytecodeWalk~c2d7b85996.html",
    "d": "按外部宽度表遍历字节码的工具。"
   },
   {
@@ -484409,7 +484459,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/BytecodeWalk_BytecodeWalk~313b293bc4.html",
+   "h": "Scripting/method/BytecodeWalk_BytecodeWalk~99d9e83f25.html",
    "d": "静态类，禁止实例化。"
   },
   {
@@ -484419,7 +484469,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/BytecodeWalk_IsValidWidthTable~546854f69e.html",
+   "h": "Scripting/method/BytecodeWalk_IsValidWidthTable~48a2745249.html",
    "d": "检查宽度表中每项是否在 1..8 字节范围内。"
   },
   {
@@ -484429,7 +484479,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/BytecodeWalk_Next~67bf705085.html",
+   "h": "Scripting/method/BytecodeWalk_Next~5914fe6dd5.html",
    "d": "从字节码缓冲读取下一条指令。"
   },
   {
@@ -484439,7 +484489,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/BytecodeWalk_Count~b601ddf223.html",
+   "h": "Scripting/method/BytecodeWalk_Count~987e80ea2a.html",
    "d": "统计字节码中完整指令的条数。"
   },
   {
@@ -484449,7 +484499,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/BytecodeWalk_IsAligned~eb1f278d86.html",
+   "h": "Scripting/method/BytecodeWalk_IsAligned~69b4420c79.html",
    "d": "判断字节码能否被宽度表正好完整覆盖。"
   },
   {
@@ -484459,7 +484509,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/BytecodeWalk_CountOpcode~9caf8cfc9a.html",
+   "h": "Scripting/method/BytecodeWalk_CountOpcode~0a5d9f9107.html",
    "d": "统计指定操作码出现次数。"
   },
   {
@@ -484469,7 +484519,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Scripting",
-   "h": "Scripting/type/DebugLineEntry~1bdfd49754.html",
+   "h": "Scripting/type/DebugLineEntry~ed6d2d6883.html",
    "d": "一条 PC 到源码位置的映射记录。"
   },
   {
@@ -484479,7 +484529,7 @@
    "k": "field",
    "kl": "字段",
    "m": "Scripting",
-   "h": "Scripting/field/DebugLineEntry_Pc~2aca9ff281.html",
+   "h": "Scripting/field/DebugLineEntry_Pc~ae6d60e2b2.html",
    "d": "字节码程序计数器。"
   },
   {
@@ -484489,7 +484539,7 @@
    "k": "field",
    "kl": "字段",
    "m": "Scripting",
-   "h": "Scripting/field/DebugLineEntry_Line~2dac781fb8.html",
+   "h": "Scripting/field/DebugLineEntry_Line~1b4328e61f.html",
    "d": "1 基源码行号。"
   },
   {
@@ -484499,7 +484549,7 @@
    "k": "field",
    "kl": "字段",
    "m": "Scripting",
-   "h": "Scripting/field/DebugLineEntry_Column~9a06c9542e.html",
+   "h": "Scripting/field/DebugLineEntry_Column~1d7ae384f4.html",
    "d": "0 基列号。"
   },
   {
@@ -484509,7 +484559,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Scripting",
-   "h": "Scripting/type/DebugLineMap~e18d65454c.html",
+   "h": "Scripting/type/DebugLineMap~9d620e584a.html",
    "d": "PC/源码行映射表的二分查询工具。"
   },
   {
@@ -484519,7 +484569,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/DebugLineMap_DebugLineMap~64d43b4c5f.html",
+   "h": "Scripting/method/DebugLineMap_DebugLineMap~991e4e6d70.html",
    "d": "静态类，禁止实例化。"
   },
   {
@@ -484529,7 +484579,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/DebugLineMap_IsSorted~225098dd6c.html",
+   "h": "Scripting/method/DebugLineMap_IsSorted~ca5537b249.html",
    "d": "判断行映射表是否按 PC 升序。"
   },
   {
@@ -484539,7 +484589,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/DebugLineMap_Lookup~89a6d5cce8.html",
+   "h": "Scripting/method/DebugLineMap_Lookup~cd9a22fcd8.html",
    "d": "查找不超过 pc 的最后一条映射记录。"
   },
   {
@@ -484549,7 +484599,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/DebugLineMap_LineForPc~c17cf09871.html",
+   "h": "Scripting/method/DebugLineMap_LineForPc~165d083dd2.html",
    "d": "查询 pc 对应的源码行列。"
   },
   {
@@ -484559,7 +484609,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/DebugLineMap_SpanForLine~fc7c7b5fae.html",
+   "h": "Scripting/method/DebugLineMap_SpanForLine~83c994e7fd.html",
    "d": "计算指定源码行在映射表中覆盖的 PC 区间。"
   },
   {
@@ -484569,7 +484619,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Scripting",
-   "h": "Scripting/type/InstructionOffset~1d51e711f4.html",
+   "h": "Scripting/type/InstructionOffset~f8752edf49.html",
    "d": "字节码指令起点偏移表构建与查询工具。"
   },
   {
@@ -484579,7 +484629,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/InstructionOffset_InstructionOffset~6ef43cda98.html",
+   "h": "Scripting/method/InstructionOffset_InstructionOffset~760bf1763e.html",
    "d": "静态类，禁止实例化。"
   },
   {
@@ -484589,7 +484639,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/InstructionOffset_Build~775cdd289d.html",
+   "h": "Scripting/method/InstructionOffset_Build~f04e39c646.html",
    "d": "按宽度表构建每条指令的起始偏移。"
   },
   {
@@ -484599,7 +484649,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/InstructionOffset_IndexOfPc~f28127ad5d.html",
+   "h": "Scripting/method/InstructionOffset_IndexOfPc~d7c821e83c.html",
    "d": "查找指令起点正好等于 pc 的指令下标。"
   },
   {
@@ -484609,7 +484659,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/InstructionOffset_PcAt~80ef82382e.html",
+   "h": "Scripting/method/InstructionOffset_PcAt~18da50afe9.html",
    "d": "按下标读取指令起始偏移。"
   },
   {
@@ -484619,7 +484669,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/InstructionOffset_NearestBefore~b65e789194.html",
+   "h": "Scripting/method/InstructionOffset_NearestBefore~f2debf899b.html",
    "d": "查找起点不超过 pc 的最后一条指令。"
   },
   {
@@ -484629,7 +484679,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Scripting",
-   "h": "Scripting/type/JumpPatch~622675afa3.html",
+   "h": "Scripting/type/JumpPatch~6d8c20f4a0.html",
    "d": "单个跳转回填点：指令操作数起始偏移与目标偏移。"
   },
   {
@@ -484639,7 +484689,7 @@
    "k": "field",
    "kl": "字段",
    "m": "Scripting",
-   "h": "Scripting/field/JumpPatch_Site~3e9c38742a.html",
+   "h": "Scripting/field/JumpPatch_Site~7b8e7ad3d0.html",
    "d": "待写入目标的字节起始偏移。"
   },
   {
@@ -484649,7 +484699,7 @@
    "k": "field",
    "kl": "字段",
    "m": "Scripting",
-   "h": "Scripting/field/JumpPatch_Target~c59ffa17e2.html",
+   "h": "Scripting/field/JumpPatch_Target~f587d2209a.html",
    "d": "目标字节码偏移。"
   },
   {
@@ -484659,7 +484709,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Scripting",
-   "h": "Scripting/type/JumpPatchOps~004f5810c4.html",
+   "h": "Scripting/type/JumpPatchOps~14d95394e8.html",
    "d": "跳转回填记录与写入工具。"
   },
   {
@@ -484669,7 +484719,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/JumpPatchOps_JumpPatchOps~99d9a88242.html",
+   "h": "Scripting/method/JumpPatchOps_JumpPatchOps~cf17a50405.html",
    "d": "静态类，禁止实例化。"
   },
   {
@@ -484679,7 +484729,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/JumpPatchOps_Record~beb629e2d9.html",
+   "h": "Scripting/method/JumpPatchOps_Record~444bd0a133.html",
    "d": "记录一个跳转补丁点（同 Site 重复时忽略）。"
   },
   {
@@ -484689,7 +484739,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/JumpPatchOps_Resolve~12f44c1a90.html",
+   "h": "Scripting/method/JumpPatchOps_Resolve~38a45213b7.html",
    "d": "按站点查找目标偏移。"
   },
   {
@@ -484699,7 +484749,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/JumpPatchOps_CountTargeting~dd66ca6686.html",
+   "h": "Scripting/method/JumpPatchOps_CountTargeting~7df271bc2a.html",
    "d": "统计指向同一目标的补丁数。"
   },
   {
@@ -484709,7 +484759,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/JumpPatchOps_Validate~75715c781e.html",
+   "h": "Scripting/method/JumpPatchOps_Validate~548558e8c0.html",
    "d": "校验所有补丁的 4 字节写区与目标都在字节码范围内。"
   },
   {
@@ -484719,7 +484769,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/JumpPatchOps_Apply~27f7e6b754.html",
+   "h": "Scripting/method/JumpPatchOps_Apply~e093e69477.html",
    "d": "把全部补丁的小端 32 位绝对目标写入字节码。"
   },
   {
@@ -484729,7 +484779,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Scripting",
-   "h": "Scripting/type/ReadyQueue~2bf036a640.html",
+   "h": "Scripting/type/ReadyQueue~a0d0576baf.html",
    "d": "绑定外部数组的定长 FIFO 就绪 ID 队列。"
   },
   {
@@ -484739,7 +484789,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ReadyQueue_ReadyQueue~5ffaf44f81.html",
+   "h": "Scripting/method/ReadyQueue_ReadyQueue~4e4e912388.html",
    "d": "构造未绑定的空队列。"
   },
   {
@@ -484749,7 +484799,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ReadyQueue_Bind~0febd7e51e.html",
+   "h": "Scripting/method/ReadyQueue_Bind~0fe1182111.html",
    "d": "绑定外部缓冲并重置队列。"
   },
   {
@@ -484759,7 +484809,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ReadyQueue_Clear~c563f62a9d.html",
+   "h": "Scripting/method/ReadyQueue_Clear~eceda0907e.html",
    "d": "清空队列（不改动底层数组）。"
   },
   {
@@ -484769,7 +484819,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ReadyQueue_Count~7a5c2cf93b.html",
+   "h": "Scripting/method/ReadyQueue_Count~a054cfd444.html",
    "d": "当前元素数。"
   },
   {
@@ -484779,7 +484829,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ReadyQueue_Capacity~35748dcc64.html",
+   "h": "Scripting/method/ReadyQueue_Capacity~aef8527ee6.html",
    "d": "队列容量。"
   },
   {
@@ -484789,7 +484839,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ReadyQueue_IsEmpty~831369bb76.html",
+   "h": "Scripting/method/ReadyQueue_IsEmpty~ba5b2b4232.html",
    "d": "队列是否为空。"
   },
   {
@@ -484799,7 +484849,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ReadyQueue_IsFull~1fee10cea9.html",
+   "h": "Scripting/method/ReadyQueue_IsFull~03c15c5a78.html",
    "d": "队列是否已满。"
   },
   {
@@ -484809,7 +484859,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ReadyQueue_Push~8a2e933b79.html",
+   "h": "Scripting/method/ReadyQueue_Push~816540755d.html",
    "d": "入队一个任务 ID。"
   },
   {
@@ -484819,7 +484869,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ReadyQueue_Pop~daac05c5fa.html",
+   "h": "Scripting/method/ReadyQueue_Pop~68c5f6d549.html",
    "d": "出队最早入队的任务 ID。"
   },
   {
@@ -484829,7 +484879,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ReadyQueue_Peek~415d17e957.html",
+   "h": "Scripting/method/ReadyQueue_Peek~27327bde47.html",
    "d": "读取队首元素而不出队。"
   },
   {
@@ -484839,7 +484889,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ReadyQueue_Contains~7dea5a8128.html",
+   "h": "Scripting/method/ReadyQueue_Contains~0fcb5f9a9e.html",
    "d": "判断队列是否包含指定 ID。"
   },
   {
@@ -484849,7 +484899,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ReadyQueue_Remove~d8fde9229b.html",
+   "h": "Scripting/method/ReadyQueue_Remove~b93a4fd177.html",
    "d": "移除队列中第一个匹配的 ID 并前移后续元素。"
   },
   {
@@ -484859,7 +484909,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Scripting",
-   "h": "Scripting/type/RegisterSlot~2afa2a841e.html",
+   "h": "Scripting/type/RegisterSlot~9b61e598a4.html",
    "d": "绑定外部寄存器数组与脏位图的寄存器文件。"
   },
   {
@@ -484869,7 +484919,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/RegisterSlot_RegisterSlot~9e73ace391.html",
+   "h": "Scripting/method/RegisterSlot_RegisterSlot~47a5560c54.html",
    "d": "构造未绑定的寄存器文件。"
   },
   {
@@ -484879,7 +484929,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/RegisterSlot_Bind~c5ffce352a.html",
+   "h": "Scripting/method/RegisterSlot_Bind~86e169a2ea.html",
    "d": "绑定寄存器值数组与脏位图并清零脏位。"
   },
   {
@@ -484889,7 +484939,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/RegisterSlot_Set~7f59a11f52.html",
+   "h": "Scripting/method/RegisterSlot_Set~020e746ca9.html",
    "d": "写入寄存器并置脏位。"
   },
   {
@@ -484899,7 +484949,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/RegisterSlot_Get~a2ec85d4d7.html",
+   "h": "Scripting/method/RegisterSlot_Get~3d4c247628.html",
    "d": "读取寄存器值。"
   },
   {
@@ -484909,7 +484959,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/RegisterSlot_IsDirty~13afb277ce.html",
+   "h": "Scripting/method/RegisterSlot_IsDirty~4e0d164ec3.html",
    "d": "判断寄存器是否脏。"
   },
   {
@@ -484919,7 +484969,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/RegisterSlot_ClearDirty~1f6fd5203f.html",
+   "h": "Scripting/method/RegisterSlot_ClearDirty~0ff3a81395.html",
    "d": "清除单个寄存器的脏位。"
   },
   {
@@ -484929,7 +484979,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/RegisterSlot_FirstDirty~d3527f6420.html",
+   "h": "Scripting/method/RegisterSlot_FirstDirty~00926cc643.html",
    "d": "查找从 from 起第一个脏寄存器。"
   },
   {
@@ -484939,7 +484989,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/RegisterSlot_CountDirty~f92987a3fd.html",
+   "h": "Scripting/method/RegisterSlot_CountDirty~f7e4de9149.html",
    "d": "统计脏寄存器个数。"
   },
   {
@@ -484949,7 +484999,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/RegisterSlot_CommitAll~a47a18f64e.html",
+   "h": "Scripting/method/RegisterSlot_CommitAll~402d4733e8.html",
    "d": "清空所有脏位（模拟写回完成）。"
   },
   {
@@ -484959,7 +485009,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/RegisterSlot_Reset~9606f886ae.html",
+   "h": "Scripting/method/RegisterSlot_Reset~d449f11bb6.html",
    "d": "清零寄存器值与脏位。"
   },
   {
@@ -484969,7 +485019,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Scripting",
-   "h": "Scripting/type/ScriptOperand~c3c7f55336.html",
+   "h": "Scripting/type/ScriptOperand~05f01a93b2.html",
    "d": "带类型标签的紧凑操作数打包与流读写工具。"
   },
   {
@@ -484979,7 +485029,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptOperand_ScriptOperand~3677e973e9.html",
+   "h": "Scripting/method/ScriptOperand_ScriptOperand~dbd7b65d0d.html",
    "d": "静态类，禁止实例化。"
   },
   {
@@ -484989,7 +485039,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptOperand_Pack~af3d29ed28.html",
+   "h": "Scripting/method/ScriptOperand_Pack~fa84b102f7.html",
    "d": "把 8 位标签与低 56 位负载打包为 UInt64。"
   },
   {
@@ -484999,7 +485049,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptOperand_Tag~bb5f5febc7.html",
+   "h": "Scripting/method/ScriptOperand_Tag~85d2c10181.html",
    "d": "提取打包操作数的标签。"
   },
   {
@@ -485009,7 +485059,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptOperand_Payload~5a21fc499b.html",
+   "h": "Scripting/method/ScriptOperand_Payload~1d1814bd83.html",
    "d": "提取打包操作数的 56 位负载。"
   },
   {
@@ -485019,7 +485069,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptOperand_PackRegisters~6e5d262ca2.html",
+   "h": "Scripting/method/ScriptOperand_PackRegisters~f82150057e.html",
    "d": "把三个 16 位寄存器号打包到一个 UInt64。"
   },
   {
@@ -485029,7 +485079,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptOperand_RegisterAt~de0c14edaa.html",
+   "h": "Scripting/method/ScriptOperand_RegisterAt~3746f35b3e.html",
    "d": "读取三寄存器打包值中的指定槽。"
   },
   {
@@ -485039,7 +485089,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptOperand_Write~e96fa2e978.html",
+   "h": "Scripting/method/ScriptOperand_Write~afdd58bafa.html",
    "d": "把标签与负载以最短小端形式写入字节流。"
   },
   {
@@ -485049,7 +485099,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/ScriptOperand_Read~4500a38f2e.html",
+   "h": "Scripting/method/ScriptOperand_Read~bcb4f24085.html",
    "d": "从字节流读取一个紧凑操作数。"
   },
   {
@@ -485059,7 +485109,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Scripting",
-   "h": "Scripting/type/StackFrameOps~ae39d1b8e4.html",
+   "h": "Scripting/type/StackFrameOps~64a9e529d4.html",
    "d": "绑定外部数组的定长调用栈帧集合。"
   },
   {
@@ -485069,7 +485119,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/StackFrameOps_StackFrameOps~7a738d6d55.html",
+   "h": "Scripting/method/StackFrameOps_StackFrameOps~b0b6e96b22.html",
    "d": "构造未绑定的空栈。"
   },
   {
@@ -485079,7 +485129,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/StackFrameOps_Bind~f754e982ec.html",
+   "h": "Scripting/method/StackFrameOps_Bind~44b5d0655f.html",
    "d": "绑定调用方提供的返回地址与基址数组。"
   },
   {
@@ -485089,7 +485139,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/StackFrameOps_Clear~1a22b9de1c.html",
+   "h": "Scripting/method/StackFrameOps_Clear~3b7537aa1f.html",
    "d": "清空栈帧计数（不改动数组内容）。"
   },
   {
@@ -485099,7 +485149,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/StackFrameOps_Depth~d7704633e9.html",
+   "h": "Scripting/method/StackFrameOps_Depth~83818d1227.html",
    "d": "当前栈深。"
   },
   {
@@ -485109,7 +485159,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/StackFrameOps_Capacity~fcc8b2a192.html",
+   "h": "Scripting/method/StackFrameOps_Capacity~d3313998f6.html",
    "d": "栈容量。"
   },
   {
@@ -485119,7 +485169,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/StackFrameOps_IsEmpty~1edd3918f5.html",
+   "h": "Scripting/method/StackFrameOps_IsEmpty~d84539a560.html",
    "d": "栈是否为空。"
   },
   {
@@ -485129,7 +485179,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/StackFrameOps_Push~1d01ea9a70.html",
+   "h": "Scripting/method/StackFrameOps_Push~46cc458c49.html",
    "d": "压入一帧。"
   },
   {
@@ -485139,7 +485189,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/StackFrameOps_Pop~04decc5a34.html",
+   "h": "Scripting/method/StackFrameOps_Pop~5e66d7dfa4.html",
    "d": "弹出栈顶帧。"
   },
   {
@@ -485149,7 +485199,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/StackFrameOps_Peek~620ed05808.html",
+   "h": "Scripting/method/StackFrameOps_Peek~2ce7cd1468.html",
    "d": "读取栈顶帧而不弹出。"
   },
   {
@@ -485159,7 +485209,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/StackFrameOps_UnwindTo~b077cb3de3.html",
+   "h": "Scripting/method/StackFrameOps_UnwindTo~f66ada4f97.html",
    "d": "将栈回退到指定深度。"
   },
   {
@@ -485169,7 +485219,7 @@
    "k": "type",
    "kl": "类型",
    "m": "Scripting",
-   "h": "Scripting/type/StringIntern~63ce7f1cb6.html",
+   "h": "Scripting/type/StringIntern~5369a4616c.html",
    "d": "基于外部数组的字符串驻留工具。"
   },
   {
@@ -485179,7 +485229,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/StringIntern_StringIntern~f81a6e55c4.html",
+   "h": "Scripting/method/StringIntern_StringIntern~df6420d372.html",
    "d": "静态类，禁止实例化。"
   },
   {
@@ -485189,7 +485239,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/StringIntern_Hash~7a3a9f0cdc.html",
+   "h": "Scripting/method/StringIntern_Hash~53235079bc.html",
    "d": "计算字符串视图的 32 位 FNV-1a 哈希。"
   },
   {
@@ -485199,7 +485249,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/StringIntern_Find~4b644c5303.html",
+   "h": "Scripting/method/StringIntern_Find~4d363de7fb.html",
    "d": "在驻留表中查找文本。"
   },
   {
@@ -485209,7 +485259,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/StringIntern_Intern~388ce0fa20.html",
+   "h": "Scripting/method/StringIntern_Intern~68fb1bda0c.html",
    "d": "查找或追加字符串，返回稳定驻留下标。"
   },
   {
@@ -485219,7 +485269,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Scripting",
-   "h": "Scripting/method/StringIntern_RemoveAt~7964ddb774.html",
+   "h": "Scripting/method/StringIntern_RemoveAt~67c55bcd34.html",
    "d": "按下标删除驻留项并前移后续元素。"
   },
   {

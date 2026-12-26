@@ -10,6 +10,7 @@
 | `JavaScript` | ES5 子集：函数、闭包、对象/数组、原型链、异常、`for-in`、位运算 |
 | `TypeScript` | 类型注解擦除 + 可选静态类型检查 |
 | `Lua` | 子集：表、元表、闭包、可变参数、位运算与幂运算 |
+| `Python` | Python 3 子集：缩进块、`def`、闭包、列表/字典、f 字符串、`//` 与 `**` |
 | `Brainfuck` | 直接解释执行，`Run` 输出文本；`Compile` 会显式拒绝 |
 
 ## 2. 最小示例
@@ -38,6 +39,27 @@ const Float64 sum = result.Value.AsNumber();   // 6
 - `Run` = `Compile` + `Execute`。
 - `InvokeByName(module, "main", result)`：调用脚本函数。
 - `RunBrainfuck(program, input, result)`：带输入执行 BF，`result.Output` 为输出。
+
+### Python 3 子集示例
+
+```cpp
+ScriptEngine engine;
+ScriptResult result;
+engine.Run(ScriptLanguage::Python, StringView(
+    "def fib(n):\n"
+    "    if n < 2:\n"
+    "        return n\n"
+    "    return fib(n - 1) + fib(n - 2)\n"
+    "x = fib(10)\n"), result);
+```
+
+`PythonCompiler` 采用缩进敏感词法（Indent / Dedent）、单遍递归下降直接发射与
+JavaScript / Lua 共用的字节码；支持 `def` 与词法闭包、`if/elif/else`、`while`、
+`for ... in ...`、`break/continue/return/pass`、赋值与增强赋值、列表/字典字面量、
+f 字符串（`f"sum={2 + 3}"`）、`True/False/None` 与 `//`、`**`、位运算、短路
+`and/or`。运行时启用 Python 真值表与向下取整取模，并复用标准库
+（`print/len/range/str/sum/min/max/abs/int/float/bool/sorted/list/dict/round/pow`）。
+`ScriptRepl` 的 `:language py` 与 `ScriptModuleCache` 的 `py:` 缓存键前缀同步支持。
 
 ## 3. 宿主函数与互操作
 

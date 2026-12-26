@@ -16,6 +16,7 @@
 //    * VirtualMachine.h       —— 栈式 VM、调用帧、执行预算与错误保护
 //    * JavaScriptCompiler.h   —— JS / TS 前端（类型注解擦除与静态检查）
 //    * LuaCompiler.h          —— Lua 前端（1-based 表、.. 连接、# 长度）
+//    * PythonCompiler.h       —— Python 3 子集前端（缩进块、f 字符串、闭包）
 //    * ScriptEngine.h         —— 门面：Compile / Execute / Run / 宿主绑定
 //    * EventLoop.h            —— 脚本事件循环（微任务 + 定时器，可注入时钟）
 //    * Promise.h              —— Promises/A+ 子集（then/catch 链 + 微任务派发，第 141 轮）
@@ -57,6 +58,7 @@
 #include "JavaScriptCompiler.h"
 #include "NameTable.h"
 #include "LuaCompiler.h"
+#include "PythonCompiler.h"
 #include "NativeBinding.h"
 #include "Optimizer.h"
 #include "ScriptEngine.h"
