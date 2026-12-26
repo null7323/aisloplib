@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WaveFormat::FormatTag（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Media.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Media.html">Media</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>WaveFormat::FormatTag</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Media/Media.h</code> · 第 56 行 · 命名空间 <code>ASL::Media</code></p>
+<h2>签名</h2>
+<pre><code>UInt16 FormatTag</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>1 = PCM，3 = IEEE float，0xFFFE = EXTENSIBLE</p><h3>要点</h3><p>字段类型：<code>UInt16 FormatTag</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Media/Media.h&quot;
+
+using ExampleType = ASL::Media::WaveFormat;
+ExampleType value{};
+auto field = value.FormatTag;  // 字段类型：UInt16 FormatTag</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Media/field/WaveFormat_FormatTag~14a4e84f3d.html">WaveFormat::FormatTag</a> <span class="badge">字段</span></li><li><a href="../../Media/field/WaveFormat_Channels~3d41b6856e.html">WaveFormat::Channels</a> <span class="badge">字段</span></li><li><a href="../../Media/field/WaveFormat_SampleRate~7c83cad524.html">WaveFormat::SampleRate</a> <span class="badge">字段</span></li><li><a href="../../Media/field/WaveFormat_ByteRate~129560c81a.html">WaveFormat::ByteRate</a> <span class="badge">字段</span></li><li><a href="../../Media/field/WaveFormat_BlockAlign~73baf9f98f.html">WaveFormat::BlockAlign</a> <span class="badge">字段</span></li><li><a href="../../Media/field/WaveFormat_BitsPerSample~c3d2b5154a.html">WaveFormat::BitsPerSample</a> <span class="badge">字段</span></li><li><a href="../../Media/method/WaveFormat_IsPcm~7a118169d8.html">WaveFormat::IsPcm</a> <span class="badge">方法</span></li><li><a href="../../Media/method/WaveFormat_IsFloat~b48ef32c66.html">WaveFormat::IsFloat</a> <span class="badge">方法</span></li><li><a href="../../Media/method/WaveFormat_IsValid~efcfb51aa6.html">WaveFormat::IsValid</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

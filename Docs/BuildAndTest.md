@@ -23,6 +23,8 @@
 ./build.sh emitbench    # ILGenerator 去重基准
 ./build.sh infrabench   # 基础设施微基准（切分 / 多候选查找 / 近似搜索 / 自然序 / 数字转文本）
 ./build.sh approxbench  # 近似数学基准（Exp / Log / Pow / Exp2 对拍与测速）
+./build.sh moduleperfbench # 54 模块逐模块性能内核 A/B 基准（TSV 输出）
+./tools/bench_all.sh    # 运行全部基准套件并生成 Docs/Benchmarks/REPORT.md
 ./build.sh rgbench      # RenderGraphCompiler 冷暖编译
 ./build.sh matrixautobench
 ./build.sh sortbench

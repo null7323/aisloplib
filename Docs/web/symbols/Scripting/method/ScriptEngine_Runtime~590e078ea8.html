@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScriptEngine::Runtime（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Scripting.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Scripting.html">Scripting</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ScriptEngine::Runtime</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Scripting/ScriptEngine.h</code> · 第 84 行 · 命名空间 <code>ASL::Scripting</code></p>
+<h2>签名</h2>
+<pre><code>ScriptRuntime&amp; Runtime() noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取运行时状态（用于构造数组 / 对象等复合值）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ScriptEngine</code> 实例。 返回类型：<code>ScriptRuntime&amp;</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>ScriptRuntime&amp;</code></li>
+<li><strong>返回说明</strong>：运行时引用。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Scripting/ScriptEngine.h&quot;
+
+using ExampleType = ASL::Scripting::ScriptEngine;
+ExampleType instance{};
+instance.Runtime();</code></pre>
+<h2>预期结果</h2>
+<p>运行时引用。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Scripting/method/ScriptEngine_ScriptEngine~7cc70173ae.html">ScriptEngine::ScriptEngine</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEngine_Runtime~590e078ea8.html">ScriptEngine::Runtime</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEngine_Runtime~ad3bf2c050.html">ScriptEngine::Runtime</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEngine_SetGlobal~72b6093e9b.html">ScriptEngine::SetGlobal</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEngine_GetGlobal~db191087d4.html">ScriptEngine::GetGlobal</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEngine_GlobalNames~89a8c9cd4c.html">ScriptEngine::GlobalNames</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEngine_HasGlobal~efc1806801.html">ScriptEngine::HasGlobal</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEngine_RemoveGlobal~df3badfab4.html">ScriptEngine::RemoveGlobal</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEngine_RegisterFunction~650f6ef32f.html">ScriptEngine::RegisterFunction</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEngine_RegisterNative~fc0317ef57.html">ScriptEngine::RegisterNative</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEngine_SetTypeChecking~ad1d2b686c.html">ScriptEngine::SetTypeChecking</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEngine_SetMaxSteps~cbf15dd32d.html">ScriptEngine::SetMaxSteps</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEngine_SetHotPathProfiling~315cfdf8bd.html">ScriptEngine::SetHotPathProfiling</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEngine_HotPathReport~c24c2e51ff.html">ScriptEngine::HotPathReport</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEngine_Output~849431b569.html">ScriptEngine::Output</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEngine_ClearOutput~d1fdc9eb60.html">ScriptEngine::ClearOutput</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEngine_Compile~7566b8c6f2.html">ScriptEngine::Compile</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEngine_Execute~6a204f4fd0.html">ScriptEngine::Execute</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEngine_Invoke~2d5a0973b3.html">ScriptEngine::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEngine_Invoke~05faccd35d.html">ScriptEngine::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEngine_InvokeByName~69c7a7a37e.html">ScriptEngine::InvokeByName</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEngine_InvokeByName~44e59cb7f3.html">ScriptEngine::InvokeByName</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEngine_Run~9da6e01a44.html">ScriptEngine::Run</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptEngine_RunBrainfuck~cf36398886.html">ScriptEngine::RunBrainfuck</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

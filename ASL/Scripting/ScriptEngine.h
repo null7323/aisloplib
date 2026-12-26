@@ -21,6 +21,7 @@
 //  不同宿主变量下重复运行，也可以在运行时才决定要加载哪段脚本。
 // ============================================================================
 
+#include "../String.h"
 #include "../Core/Delegate.h"
 #include "BytecodeVerifier.h"
 #include "JavaScriptCompiler.h"

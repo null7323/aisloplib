@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HammingSet::Apply（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Algorithms.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Algorithms.html">Algorithms</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>HammingSet::Apply</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Algorithms/Algorithms.h</code> · 第 8026 行 · 命名空间 <code>ASL::Algorithms</code></p>
+<h2>签名</h2>
+<pre><code>static SizeType Apply(const UInt64* left, const UInt64* right, SizeType wordCount) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>求两个位集的汉明距离。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Apply(...)</code> 直接调用，无需实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>left</code></td><td><code>const UInt64*</code></td><td>左位集，按 64 位字存放。</td></tr><tr><td><code>right</code></td><td><code>const UInt64*</code></td><td>右位集，按 64 位字存放。</td></tr><tr><td><code>wordCount</code></td><td><code>SizeType</code></td><td>字数。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：不同位的个数；参数非法时返回 0。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Algorithms/Algorithms.h&quot;
+
+ASL::Algorithms::HammingSet::Apply(1, 1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>不同位的个数；参数非法时返回 0。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Algorithms/method/HammingSet_HammingSet~0c9c243835.html">HammingSet::HammingSet</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/HammingSet_Apply~23c30ecbcd.html">HammingSet::Apply</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/HammingSet_CountBits~82a50de801.html">HammingSet::CountBits</a> <span class="badge">方法</span></li><li><a href="../../Algorithms/method/HammingSet_Normalized~46079dab06.html">HammingSet::Normalized</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

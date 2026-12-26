@@ -4,6 +4,11 @@
 
 ## 2026-12-26
 
+### 第 2234–2287 批：54 个模块逐模块深度性能优化与总 Benchmark 报告
+- 每一批次针对一个顶层模块的真实热路径，新增一组硬件/算法感知内核（共 54 组、162 个方法，无 `*Fast` 后缀），覆盖 13 类优化手法：8 字节 SWAR 零字节检测计数、256 位候选位图扫描、16 项查表十六进制编码、8 字节块 64 位雪崩哈希、O(n) 滑动窗口累加、SWAR 位计数、De Bruijn 尾部零计数、Estrin 树形多项式、零分配整数解析、指数折半倒数平方根、SSE2 8 路 16 位饱和缩放钳位、4×4 寄存器分块矩阵乘、单遍 ASCII 分类统计。
+- 每项均配独立同语义参考实现逐项对拍；`bench/ASL_ModulePerfBenchmark.cpp` 与 `./build.sh moduleperfbench` 输出 A/B 基准 TSV；`./tools/bench_all.sh` 汇总 6 套基准生成 [总 Benchmark 报告](Benchmarks/REPORT.md)：54 模块 / 162 内核，加速比中位数 2.87x、平均 10.35x、最高 125.38x，151/162 项达到 ≥1.00x。
+- 同步修复 `ScriptEngine.h` 独立包含时的 `String.h` / `Collections::List` 包含顺序问题；四项文档门禁全过（2661 头、56,009 符号 100% 已文档化、逐符号网页无缺失）。
+
 ### 第 2233 批：新增 Python 3 子集脚本语言前端
 - 新增 `ASL/Scripting/PythonCompiler.h`：缩进块词法（Indent / Dedent / 空行与 `#` 注释 / 反斜杠续行）、`def` 与词法闭包、`if/elif/else`、`while`、`for ... in ...`、`break/continue/return/pass`、赋值与 12 种增强赋值、列表与具名字典字面量、f 字符串、数值进制字面量、完整运算符优先级，直接发射与 JavaScript / Lua 共用的字节码并由 `ScriptOptimizer` 优化。
 - `ScriptLanguage::Python` 接入 `ScriptEngine::Compile`、`ScriptModuleCache`（`py:` 键前缀）、`ScriptRepl`（`:language py`）、`Scripting.h`；标准库补齐 Python 别名 `int/float/bool/sorted/list/dict/round/pow` 与 `NativeBool`。

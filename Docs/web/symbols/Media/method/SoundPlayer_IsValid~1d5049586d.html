@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoundPlayer::IsValid（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Media.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Media.html">Media</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SoundPlayer::IsValid</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Media/Media.h</code> · 第 546 行 · 命名空间 <code>ASL::Media</code></p>
+<h2>签名</h2>
+<pre><code>bool IsValid() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>解析是否成功（.NET 里 Load 失败会抛异常，这里用返回值 + 该属性）</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>SoundPlayer</code> 实例。 返回类型：<code>bool</code>。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Media/Media.h&quot;
+
+using ExampleType = ASL::Media::SoundPlayer;
+ExampleType instance{};
+instance.IsValid();</code></pre>
+<h2>预期结果</h2>
+<p>条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Media/method/SoundPlayer_SoundPlayer~675da2a888.html">SoundPlayer::SoundPlayer</a> <span class="badge">方法</span></li><li><a href="../../Media/method/SoundPlayer_SoundPlayer~a7b5959733.html">SoundPlayer::SoundPlayer</a> <span class="badge">方法</span></li><li><a href="../../Media/method/SoundPlayer_SoundPlayer~db17c83d1c.html">SoundPlayer::SoundPlayer</a> <span class="badge">方法</span></li><li><a href="../../Media/method/SoundPlayer_SoundLocation~8fb167ee29.html">SoundPlayer::SoundLocation</a> <span class="badge">方法</span></li><li><a href="../../Media/method/SoundPlayer_SetSoundLocation~b3e9999ee2.html">SoundPlayer::SetSoundLocation</a> <span class="badge">方法</span></li><li><a href="../../Media/method/SoundPlayer_SetStream~d488ef37df.html">SoundPlayer::SetStream</a> <span class="badge">方法</span></li><li><a href="../../Media/method/SoundPlayer_HasStream~863035f2b5.html">SoundPlayer::HasStream</a> <span class="badge">方法</span></li><li><a href="../../Media/method/SoundPlayer_Load~aa587d6a77.html">SoundPlayer::Load</a> <span class="badge">方法</span></li><li><a href="../../Media/method/SoundPlayer_LoadAsync~97e9758719.html">SoundPlayer::LoadAsync</a> <span class="badge">方法</span></li><li><a href="../../Media/method/SoundPlayer_IsLoadCompleted~51c6942042.html">SoundPlayer::IsLoadCompleted</a> <span class="badge">方法</span></li><li><a href="../../Media/method/SoundPlayer_IsValid~1d5049586d.html">SoundPlayer::IsValid</a> <span class="badge">方法</span></li><li><a href="../../Media/method/SoundPlayer_Format~9f61cb0cc8.html">SoundPlayer::Format</a> <span class="badge">方法</span></li><li><a href="../../Media/method/SoundPlayer_Wave~7bb65d021d.html">SoundPlayer::Wave</a> <span class="badge">方法</span></li><li><a href="../../Media/method/SoundPlayer_Play~d448a4e876.html">SoundPlayer::Play</a> <span class="badge">方法</span></li><li><a href="../../Media/method/SoundPlayer_PlaySync~128892880e.html">SoundPlayer::PlaySync</a> <span class="badge">方法</span></li><li><a href="../../Media/method/SoundPlayer_Stop~bfdd468844.html">SoundPlayer::Stop</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>
