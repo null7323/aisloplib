@@ -41,3 +41,4 @@
 #include "Codecs/TiffCodec.h"
 #include "Codecs/IconCodec.h"
 #include "Codecs/MetafileCodec.h"
+#include "RasterPerfKernels.h"
