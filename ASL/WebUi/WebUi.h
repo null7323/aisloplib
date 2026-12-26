@@ -9,3 +9,4 @@
 #include "Html.h"
 #include "Controls.h"
 #include "WebApp.h"
+#include "MarkupPerfKernels.h"

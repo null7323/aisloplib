@@ -4529,3 +4529,4 @@
 #include "Time/CalendarPerfKernels.h"
 #include "Timers/TimerWheelPerfKernels.h"
 #include "Transactions/WalPerfKernels.h"
+#include "WebUi/MarkupPerfKernels.h"
