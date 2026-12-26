@@ -4482,3 +4482,4 @@
 #include "Bioinformatics/GenomePerfKernels.h"
 #include "Buffers/BufferPerfKernels.h"
 #include "Caching/CacheKeyPerfKernels.h"
+#include "Channels/ChannelPerfKernels.h"
