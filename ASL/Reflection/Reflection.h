@@ -12,3 +12,4 @@
 #include "TypeInfo.h"
 #include "TypeRegistry.h"
 #include "Metadata/Metadata.h"
+#include "MetadataPerfKernels.h"

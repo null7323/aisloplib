@@ -4515,3 +4515,4 @@
 #include "Numerics/MatrixPerfKernels.h"
 #include "OSLibrary/SysInfoPerfKernels.h"
 #include "Reactive/EventPerfKernels.h"
+#include "Reflection/MetadataPerfKernels.h"
