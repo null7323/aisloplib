@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 15 |
-| 类型 / 别名 | 54 |
-| 方法 / 函数 | 163 |
+| 头文件 | 16 |
+| 类型 / 别名 | 55 |
+| 方法 / 函数 | 167 |
 | 字段 | 192 |
 | 枚举值 | 35 |
-| 符号总数 | 444 |
-| 已文档化 | 444 |
+| 符号总数 | 449 |
+| 已文档化 | 449 |
 
 ## 头文件
 
@@ -18,6 +18,7 @@
 - `ASL/SignalProcessing/CepstralAnalysis.h`
 - `ASL/SignalProcessing/DaubechiesWavelet.h`
 - `ASL/SignalProcessing/DigitalFilters.h`
+- `ASL/SignalProcessing/DspPerfKernels.h`
 - `ASL/SignalProcessing/Filters.h`
 - `ASL/SignalProcessing/PeakAnalysis.h`
 - `ASL/SignalProcessing/Resampling.h`
@@ -1096,6 +1097,60 @@ static void FrequencyResponse(const SosFilter& filter, const Collections::List<F
 - 参数 `filter`：SOS 级联；为空时把输出清空。
 - 参数 `freqsNormalized`：归一化频率列表，0 对应直流，1 对应 Nyquist。
 - 参数 `magnitudeDb`：输出幅度（dB），与输入等长并按同序对应。
+## ASL/SignalProcessing/DspPerfKernels.h
+
+#### `DspPerfKernels`（类型）
+
+```cpp
+class DspPerfKernels final {
+```
+
+信号处理窗口与缩放内核。
+
+#### `DspPerfKernels::DspPerfKernels`（方法）
+
+```cpp
+DspPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `DspPerfKernels::DspPerfKernelsSlidingSum`（方法）
+
+```cpp
+static void DspPerfKernelsSlidingSum(const double* src, SizeType length, SizeType window, double* dst) noexcept
+```
+
+定长滑动窗口和（运行累加器 O(n)，对比逐窗重算 O(n·w)）。
+
+- 参数 `src`：输入数组。
+- 参数 `length`：数组长度。
+- 参数 `window`：窗口宽度。
+- 参数 `dst`：输出数组。
+- 返回：无。
+#### `DspPerfKernels::DspPerfKernelsPrefixSum`（方法）
+
+```cpp
+static void DspPerfKernelsPrefixSum(const double* src, SizeType length, double* dst) noexcept
+```
+
+就地前缀和（单次运行累加 O(n)，对比逐位置重算 O(n^2)）。
+
+- 参数 `src`：输入数组。
+- 参数 `length`：数组长度。
+- 参数 `dst`：输出前缀和数组。
+- 返回：无。
+#### `DspPerfKernels::DspPerfKernelsEvaluatePoly`（方法）
+
+```cpp
+static double DspPerfKernelsEvaluatePoly(double x, const double* c) noexcept
+```
+
+7 次多项式求值（Estrin 树形分治，缩短关键路径，对比 Horner 链）。
+
+- 参数 `x`：求值点。
+- 参数 `c`：8 项系数数组（从常数项起）。
+- 返回：多项式值。
 ## ASL/SignalProcessing/Filters.h
 
 #### `ConvolutionMode`（类型）

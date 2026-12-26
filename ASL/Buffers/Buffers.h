@@ -267,7 +267,6 @@ namespace ASL::Buffers
 //  周期，再按周期下标批量写入目标缓冲，并支持整段单字节填充。
 // ============================================================================
 
-#include "../Core/Types.h"
 #include "../Collections/List.h"
 
 namespace ASL::Buffers
@@ -368,7 +367,6 @@ namespace ASL::Buffers
 //  填充与检查按周期下标取模，全部无分配。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Buffers
 {
@@ -604,7 +602,6 @@ namespace ASL::Buffers
 //  保持游标与输出参数不变，便于外层直接返回解析失败。
 // ============================================================================
 
-#include "../Core/Types.h"
 #include "../String.h"
 
 namespace ASL::Buffers
@@ -796,7 +793,6 @@ namespace ASL::Buffers
 //  实现无分支翻转，并给出数组批量版本，避免逐元素函数调用开销。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Buffers
 {
@@ -954,8 +950,6 @@ namespace ASL::Buffers
 //  并提供对已写缓冲的偏移补写与零填充，越界补写返回 false 不改数据。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 #include "BufferPerfKernels.h"
 
 namespace ASL::Buffers

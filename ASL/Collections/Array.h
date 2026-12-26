@@ -14,7 +14,7 @@
 #include "../Core/Traits.h"
 #include "../Core/Utility.h"
 #include "Span.h"
-#include "IteratorAccess.h"
+#include "SpecializedContainers.h"
 
 #include <cstring>
 #include <initializer_list>

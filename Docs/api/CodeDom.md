@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 51 |
-| 类型 / 别名 | 178 |
-| 方法 / 函数 | 533 |
+| 头文件 | 52 |
+| 类型 / 别名 | 179 |
+| 方法 / 函数 | 537 |
 | 字段 | 243 |
 | 枚举值 | 52 |
-| 符号总数 | 1006 |
-| 已文档化 | 1006 |
+| 符号总数 | 1011 |
+| 已文档化 | 1011 |
 
 ## 头文件
 
@@ -22,6 +22,7 @@
 - `ASL/CodeDom/CodeBuilder.h`
 - `ASL/CodeDom/CodeDom.h`
 - `ASL/CodeDom/CodeFormatter.h`
+- `ASL/CodeDom/CodeTextPerfKernels.h`
 - `ASL/CodeDom/CommentHeaderFormat.h`
 - `ASL/CodeDom/Compiler.h`
 - `ASL/CodeDom/CompilerParameters.h`
@@ -2459,6 +2460,61 @@ static String Format(StringView source, const CodeFormatterOptions& options = Co
 - 参数 `source`：源码文本。
 - 参数 `options`：格式选项。
 - 返回：格式化后的文本；空输入返回空串。
+## ASL/CodeDom/CodeTextPerfKernels.h
+
+#### `CodeTextPerfKernels`（类型）
+
+```cpp
+class CodeTextPerfKernels final {
+```
+
+代码文本扫描与标识符内核。
+
+#### `CodeTextPerfKernels::CodeTextPerfKernels`（方法）
+
+```cpp
+CodeTextPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `CodeTextPerfKernels::CodeTextPerfKernelsCountAsciiClasses`（方法）
+
+```cpp
+static void CodeTextPerfKernelsCountAsciiClasses(const UInt8* data, SizeType length, SizeType* classes) noexcept
+```
+
+单遍统计 ASCII 数字/大写/小写/空白数量（AVX2 32 字节比较，对比多趟分支遍历）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `classes`：4 项输出计数。
+- 返回：无。
+#### `CodeTextPerfKernels::CodeTextPerfKernelsFindFirstInSet`（方法）
+
+```cpp
+static SizeType CodeTextPerfKernelsFindFirstInSet(const UInt8* data, SizeType length, const UInt8* candidates, SizeType count) noexcept
+```
+
+在字节流中定位首个属于候选集合的位置（AVX2 双半字节查表 / SSE2 多候选 / 位图兜底）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `candidates`：候选字节集合。
+- 参数 `count`：候选个数。
+- 返回：首个命中下标；未命中返回 length。
+#### `CodeTextPerfKernels::CodeTextPerfKernelsCountByte`（方法）
+
+```cpp
+static SizeType CodeTextPerfKernelsCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+统计缓冲区中目标字节出现次数（AVX2 32 字节比较 + SWAR 兜底，无分支）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `target`：目标字节。
+- 返回：目标字节出现次数。
 ## ASL/CodeDom/CommentHeaderFormat.h
 
 #### `CommentHeaderFormat`（类型）

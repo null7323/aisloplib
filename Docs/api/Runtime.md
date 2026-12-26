@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 57 |
-| 类型 / 别名 | 130 |
-| 方法 / 函数 | 818 |
+| 头文件 | 58 |
+| 类型 / 别名 | 131 |
+| 方法 / 函数 | 822 |
 | 字段 | 18 |
 | 枚举值 | 52 |
-| 符号总数 | 1018 |
-| 已文档化 | 1018 |
+| 符号总数 | 1023 |
+| 已文档化 | 1023 |
 
 ## 头文件
 
@@ -52,6 +52,7 @@
 - `ASL/Runtime/RangeListParse.h`
 - `ASL/Runtime/RetryPolicyLite.h`
 - `ASL/Runtime/Runtime.h`
+- `ASL/Runtime/RuntimeBitsPerfKernels.h`
 - `ASL/Runtime/RuntimeInformation.h`
 - `ASL/Runtime/SecondsFormat.h`
 - `ASL/Runtime/SequenceId.h`
@@ -6833,6 +6834,57 @@ static UInt32 Fold(UInt64 id) noexcept
 
 - 参数 `id`：输入 ID。
 - 返回：32 位值。
+## ASL/Runtime/RuntimeBitsPerfKernels.h
+
+#### `RuntimeBitsPerfKernels`（类型）
+
+```cpp
+class RuntimeBitsPerfKernels final {
+```
+
+运行时位段与哈希内核。
+
+#### `RuntimeBitsPerfKernels::RuntimeBitsPerfKernels`（方法）
+
+```cpp
+RuntimeBitsPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `RuntimeBitsPerfKernels::RuntimeBitsPerfKernelsTrailingZeros64`（方法）
+
+```cpp
+static int RuntimeBitsPerfKernelsTrailingZeros64(UInt64 value) noexcept
+```
+
+64 位尾部零计数（De Bruijn 乘法查表，O(1) 无循环）。
+
+- 参数 `value`：输入 64 位字。
+- 返回：尾部连续零位个数；输入 0 返回 64。
+#### `RuntimeBitsPerfKernels::RuntimeBitsPerfKernelsPopCountWords`（方法）
+
+```cpp
+static SizeType RuntimeBitsPerfKernelsPopCountWords(const UInt64* words, SizeType count) noexcept
+```
+
+批量 64 位字置位统计（AVX2 半字节查表 + SWAR 兜底，对比逐位循环）。
+
+- 参数 `words`：64 位字数组。
+- 参数 `count`：字个数。
+- 返回：置位总数。
+#### `RuntimeBitsPerfKernels::RuntimeBitsPerfKernelsHash64`（方法）
+
+```cpp
+static UInt64 RuntimeBitsPerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
 ## ASL/Runtime/RuntimeInformation.h
 
 #### `Architecture`（类型）

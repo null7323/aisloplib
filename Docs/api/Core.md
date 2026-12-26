@@ -4,18 +4,18 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 28 |
-| 类型 / 别名 | 166 |
-| 方法 / 函数 | 752 |
+| 头文件 | 25 |
+| 类型 / 别名 | 167 |
+| 方法 / 函数 | 770 |
 | 字段 | 54 |
 | 枚举值 | 199 |
-| 符号总数 | 1171 |
-| 已文档化 | 1171 |
+| 符号总数 | 1190 |
+| 已文档化 | 1190 |
 
 ## 头文件
 
+- `ASL/Core/BitCorePerfKernels.h`
 - `ASL/Core/BitField.h`
-- `ASL/Core/CallableTraits.h`
 - `ASL/Core/Core.h`
 - `ASL/Core/CoreTraits.h`
 - `ASL/Core/CpuFeatures.h`
@@ -26,23 +26,71 @@
 - `ASL/Core/Features.h`
 - `ASL/Core/Half.h`
 - `ASL/Core/Hash.h`
-- `ASL/Core/HashCode.h`
 - `ASL/Core/IndexRange.h`
 - `ASL/Core/Interfaces.h`
 - `ASL/Core/Math.h`
 - `ASL/Core/MathF.h`
 - `ASL/Core/NativeHandle.h`
+- `ASL/Core/PerfKernelCommon.h`
 - `ASL/Core/StringComparison.h`
-- `ASL/Core/StringComparisonTypes.h`
-- `ASL/Core/StringInterner.h`
 - `ASL/Core/SystemTypes.h`
 - `ASL/Core/Traits.h`
 - `ASL/Core/Tuple.h`
-- `ASL/Core/TypeToken.h`
 - `ASL/Core/Types.h`
 - `ASL/Core/Utility.h`
 - `ASL/Core/Version.h`
 
+## ASL/Core/BitCorePerfKernels.h
+
+#### `BitCorePerfKernels`（类型）
+
+```cpp
+class BitCorePerfKernels final {
+```
+
+位运算与整数核心内核。
+
+#### `BitCorePerfKernels::BitCorePerfKernels`（方法）
+
+```cpp
+BitCorePerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `BitCorePerfKernels::BitCorePerfKernelsTrailingZeros64`（方法）
+
+```cpp
+static int BitCorePerfKernelsTrailingZeros64(UInt64 value) noexcept
+```
+
+64 位尾部零计数（De Bruijn 乘法查表，O(1) 无循环）。
+
+- 参数 `value`：输入 64 位字。
+- 返回：尾部连续零位个数；输入 0 返回 64。
+#### `BitCorePerfKernels::BitCorePerfKernelsPopCountWords`（方法）
+
+```cpp
+static SizeType BitCorePerfKernelsPopCountWords(const UInt64* words, SizeType count) noexcept
+```
+
+批量 64 位字置位统计（AVX2 半字节查表 + SWAR 兜底，对比逐位循环）。
+
+- 参数 `words`：64 位字数组。
+- 参数 `count`：字个数。
+- 返回：置位总数。
+#### `BitCorePerfKernels::BitCorePerfKernelsCountByte`（方法）
+
+```cpp
+static SizeType BitCorePerfKernelsCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+统计缓冲区中目标字节出现次数（AVX2 32 字节比较 + SWAR 兜底，无分支）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `target`：目标字节。
+- 返回：目标字节出现次数。
 ## ASL/Core/BitField.h
 
 #### `MakeBitFieldMask`（方法）
@@ -6762,6 +6810,161 @@ static UIntPtr Unwrap(NativeUIntHandle value) noexcept
 
 - 参数 `value`：输入参数 `value`。
 - 返回：操作结果。
+## ASL/Core/PerfKernelCommon.h
+
+#### `CountByte`（方法）
+
+```cpp
+inline SizeType CountByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+统计缓冲区中目标字节出现次数（AVX2 32 字节比较 + SWAR 兜底，无分支）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `target`：目标字节。
+- 返回：目标字节出现次数。
+#### `FindFirstInSet`（方法）
+
+```cpp
+inline SizeType FindFirstInSet(const UInt8* data, SizeType length, const UInt8* candidates, SizeType count) noexcept
+```
+
+在字节流中定位首个属于候选集合的位置（AVX2 双半字节查表 / SSE2 多候选 / 位图兜底）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `candidates`：候选字节集合。
+- 参数 `count`：候选个数。
+- 返回：首个命中下标；未命中返回 length。
+#### `EncodeHex`（方法）
+
+```cpp
+inline void EncodeHex(const UInt8* src, SizeType length, char* dst) noexcept
+```
+
+把字节序列编码为大写十六进制文本（AVX2 半字节查表，对比格式化输出）。
+
+- 参数 `src`：源字节序列。
+- 参数 `length`：字节个数。
+- 参数 `dst`：输出缓冲，长度至少 2 * length。
+- 返回：无。
+#### `Hash64`（方法）
+
+```cpp
+inline UInt64 Hash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
+#### `SlidingSum`（方法）
+
+```cpp
+inline void SlidingSum(const double* src, SizeType length, SizeType window, double* dst) noexcept
+```
+
+定长滑动窗口和（运行累加器 O(n)，对比逐窗重算 O(n·w)）。
+
+- 参数 `src`：输入数组。
+- 参数 `length`：数组长度。
+- 参数 `window`：窗口宽度。
+- 参数 `dst`：输出数组。
+- 返回：无。
+#### `PopCountWords`（方法）
+
+```cpp
+inline SizeType PopCountWords(const UInt64* words, SizeType count) noexcept
+```
+
+批量 64 位字置位统计（AVX2 半字节查表 + SWAR 兜底，对比逐位循环）。
+
+- 参数 `words`：64 位字数组。
+- 参数 `count`：字个数。
+- 返回：置位总数。
+#### `EvaluatePoly`（方法）
+
+```cpp
+inline double EvaluatePoly(double x, const double* c) noexcept
+```
+
+7 次多项式求值（Estrin 树形分治，缩短关键路径，对比 Horner 链）。
+
+- 参数 `x`：求值点。
+- 参数 `c`：8 项系数数组（从常数项起）。
+- 返回：多项式值。
+#### `ParseUInt32`（方法）
+
+```cpp
+inline bool ParseUInt32(const char* text, SizeType length, UInt32& out) noexcept
+```
+
+零分配无符号整数解析（指针扫描与溢出前置检查，对比 substr + stoul）。
+
+- 参数 `text`：十进制数字视图。
+- 参数 `length`：字符个数。
+- 参数 `out`：解析结果输出。
+- 返回：解析成功返回 true。
+#### `ApproxInvSqrt`（方法）
+
+```cpp
+inline double ApproxInvSqrt(double x) noexcept
+```
+
+快速倒数平方根（指数折半初值 + 一次 Newton 迭代，相对误差约 1e-3）。
+
+- 参数 `x`：正实数。
+- 返回：1 / sqrt(x) 的近似值；x 非正返回 0。
+#### `PrefixSum`（方法）
+
+```cpp
+inline void PrefixSum(const double* src, SizeType length, double* dst) noexcept
+```
+
+就地前缀和（单次运行累加 O(n)，对比逐位置重算 O(n^2)）。
+
+- 参数 `src`：输入数组。
+- 参数 `length`：数组长度。
+- 参数 `dst`：输出前缀和数组。
+- 返回：无。
+#### `TrailingZeros64`（方法）
+
+```cpp
+inline int TrailingZeros64(UInt64 value) noexcept
+```
+
+64 位尾部零计数（De Bruijn 乘法查表，O(1) 无循环）。
+
+- 参数 `value`：输入 64 位字。
+- 返回：尾部连续零位个数；输入 0 返回 64。
+#### `BlockedMatMul4`（方法）
+
+```cpp
+inline void BlockedMatMul4(const double* a, const double* b, double* out, SizeType n) noexcept
+```
+
+4x4 分块矩阵乘加（寄存器累加 + AVX2 4 路，对比朴素三重循环）。
+
+- 参数 `a`：左矩阵（row-major，维度 n×n）。
+- 参数 `b`：右矩阵（row-major，维度 n×n）。
+- 参数 `out`：结果矩阵（row-major，维度 n×n）。
+- 参数 `n`：矩阵阶数（4 的倍数）。
+- 返回：无。
+#### `CountAsciiClasses`（方法）
+
+```cpp
+inline void CountAsciiClasses(const UInt8* data, SizeType length, SizeType* classes) noexcept
+```
+
+单遍统计 ASCII 数字/大写/小写/空白数量（AVX2 32 字节比较，对比多趟分支遍历）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `classes`：4 项输出计数。
+- 返回：无。
 ## ASL/Core/StringComparison.h
 
 #### `StringComparer`（类型）
@@ -9513,6 +9716,16 @@ static Tuple Create(T1 item1, T2 item2, T3 item3)
 - 返回：返回操作结果或计算值；失败条件见方法说明。
 ## ASL/Core/Types.h
 
+#### `RuntimeHasAvx2`（方法）
+
+```cpp
+inline bool RuntimeHasAvx2() noexcept
+```
+
+运行期探测当前 CPU 与操作系统是否允许执行 AVX2 指令（结果只计算一次）。
+
+- 返回：支持 AVX2 时返回 true；否则返回 false。
+- 说明：检查顺序：CPUID 最大叶、AVX/OSXSAVE 位、XCR0 对 XMM/YMM 状态的保存、 叶 7 的 AVX2 位。即使在未启用 -mavx2 的默认可移植构建里也能安全判断， 用于把 AVX2 内核限制在真正支持的机器上执行。
 #### `Int8`（别名）
 
 ```cpp

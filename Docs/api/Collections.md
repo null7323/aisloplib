@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 149 |
-| 类型 / 别名 | 399 |
-| 方法 / 函数 | 2566 |
+| 头文件 | 124 |
+| 类型 / 别名 | 400 |
+| 方法 / 函数 | 2576 |
 | 字段 | 77 |
 | 枚举值 | 5 |
-| 符号总数 | 3047 |
-| 已文档化 | 3047 |
+| 符号总数 | 3058 |
+| 已文档化 | 3058 |
 
 ## 头文件
 
@@ -19,24 +19,19 @@
 - `ASL/Collections/ArraySegment.h`
 - `ASL/Collections/BPlusTree.h`
 - `ASL/Collections/BTree.h`
-- `ASL/Collections/BidirectionalMap.h`
 - `ASL/Collections/BinaryHeapOps.h`
 - `ASL/Collections/BinarySearchBounds.h`
-- `ASL/Collections/BinomialHeap.h`
 - `ASL/Collections/BitArray.h`
 - `ASL/Collections/BitMatrix.h`
-- `ASL/Collections/BitSet2D.h`
-- `ASL/Collections/BitpackedVector.h`
 - `ASL/Collections/BitsetCount.h`
 - `ASL/Collections/BitsetKernels.h`
+- `ASL/Collections/BitsetPerfKernels.h`
 - `ASL/Collections/BitsetRangeOps.h`
 - `ASL/Collections/BlockBitsetKernels.h`
 - `ASL/Collections/BlockRangeSum.h`
 - `ASL/Collections/BloomFilter.h`
-- `ASL/Collections/BoundedQueue.h`
 - `ASL/Collections/BoundedStack.h`
 - `ASL/Collections/BucketCounter.h`
-- `ASL/Collections/BucketQueue.h`
 - `ASL/Collections/ByteHistogram.h`
 - `ASL/Collections/ByteHistogramKernels.h`
 - `ASL/Collections/ChunkedArray.h`
@@ -49,7 +44,6 @@
 - `ASL/Collections/ContainerBackends.h`
 - `ASL/Collections/CountingBloomFilter.h`
 - `ASL/Collections/CuckooFilter.h`
-- `ASL/Collections/CuckooFilterLite.h`
 - `ASL/Collections/DaryHeap.h`
 - `ASL/Collections/DenseQueueKernels.h`
 - `ASL/Collections/Deque.h`
@@ -58,7 +52,6 @@
 - `ASL/Collections/DoubleEndedPriorityQueue.h`
 - `ASL/Collections/DynamicBitset.h`
 - `ASL/Collections/EwahBitmap.h`
-- `ASL/Collections/Fenwick2D.h`
 - `ASL/Collections/FenwickTree.h`
 - `ASL/Collections/FibonacciHeap.h`
 - `ASL/Collections/FixedCapacityMap.h`
@@ -78,29 +71,17 @@
 - `ASL/Collections/InsertionSortLite.h`
 - `ASL/Collections/IntMapKernels.h`
 - `ASL/Collections/IntValueIndex.h`
-- `ASL/Collections/IntervalMap.h`
 - `ASL/Collections/IntervalTree.h`
-- `ASL/Collections/IteratorAccess.h`
 - `ASL/Collections/LeftistHeap.h`
-- `ASL/Collections/LinkedHashMap.h`
 - `ASL/Collections/LinkedList.h`
 - `ASL/Collections/List.h`
-- `ASL/Collections/LruCacheTtl.h`
-- `ASL/Collections/LsmMemTable.h`
 - `ASL/Collections/MergeAdjacentRanges.h`
-- `ASL/Collections/MinMaxHeap.h`
-- `ASL/Collections/MinMaxQueue.h`
-- `ASL/Collections/MinMaxStack.h`
-- `ASL/Collections/MultiDictionary.h`
 - `ASL/Collections/OrderedDictionary.h`
 - `ASL/Collections/PackedBitset.h`
 - `ASL/Collections/PairingHeap.h`
 - `ASL/Collections/PartitionIndex.h`
 - `ASL/Collections/PersistentSegmentTree.h`
-- `ASL/Collections/PersistentStack.h`
 - `ASL/Collections/PersistentStructures.h`
-- `ASL/Collections/PersistentTrie.h`
-- `ASL/Collections/PersistentUnionFind.h`
 - `ASL/Collections/PersistentVector.h`
 - `ASL/Collections/PriorityBucketQueue.h`
 - `ASL/Collections/PriorityQueue.h`
@@ -108,22 +89,17 @@
 - `ASL/Collections/Queue.h`
 - `ASL/Collections/RadixHeap.h`
 - `ASL/Collections/RadixTree.h`
-- `ASL/Collections/RandomAccessList.h`
 - `ASL/Collections/RangeCompressor.h`
 - `ASL/Collections/RangeQueries.h`
 - `ASL/Collections/RangeSetKernels.h`
-- `ASL/Collections/RankSelectBitvector.h`
 - `ASL/Collections/RingAverage.h`
 - `ASL/Collections/RingBufferKernels.h`
 - `ASL/Collections/RingIndex.h`
 - `ASL/Collections/RingQueueOps.h`
 - `ASL/Collections/RingShiftBytes.h`
-- `ASL/Collections/RoaringBitmap.h`
 - `ASL/Collections/RobinHoodHash.h`
-- `ASL/Collections/RollbackUnionFind.h`
 - `ASL/Collections/Rope.h`
 - `ASL/Collections/RoundRobinSelector.h`
-- `ASL/Collections/SegmentTree.h`
 - `ASL/Collections/SkewHeap.h`
 - `ASL/Collections/SkipList.h`
 - `ASL/Collections/SlidingWindowMin.h`
@@ -135,7 +111,6 @@
 - `ASL/Collections/SortedSet.h`
 - `ASL/Collections/Span.h`
 - `ASL/Collections/SparseSet.h`
-- `ASL/Collections/SparseTable2D.h`
 - `ASL/Collections/Specialized.h`
 - `ASL/Collections/SpecializedContainers.h`
 - `ASL/Collections/SplayTree.h`
@@ -2461,6 +2436,54 @@ static double ApproxHypot(double a, double b) noexcept
 - 返回：近似 sqrt(a*a + b*b)。
 ## ASL/Collections/BitsetCount.h
 
+#### `PopCountBytesAvx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET inline SizeType PopCountBytesAvx2(const UInt8* data, SizeType byteCount) noexcept
+```
+
+AVX2 半字节查表统计字节缓冲区置位总数（32 字节块）。
+
+#### `CountByteAvx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET inline SizeType CountByteAvx2(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+AVX2 统计目标字节出现次数（32 字节比较 + 掩码位计数）。
+
+#### `IndexOfByteAvx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET inline SizeType IndexOfByteAvx2(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+AVX2 查找目标字节首次出现位置。
+
+#### `CountEqAvx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET inline SizeType CountEqAvx2(const UInt8* first, const UInt8* second, SizeType length) noexcept
+```
+
+AVX2 统计两个字节缓冲区相同位置相等的个数。
+
+#### `EqualAvx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET inline bool EqualAvx2(const UInt8* first, const UInt8* second, SizeType length) noexcept
+```
+
+AVX2 判断两个字节缓冲区是否逐字节相等。
+
+#### `XorFoldAvx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET inline UInt64 XorFoldAvx2(const UInt8* data, SizeType length) noexcept
+```
+
+AVX2 32 字节块异或折叠摘要。
+
 #### `BitsetCount`（类型）
 
 ```cpp
@@ -2634,6 +2657,57 @@ static SizeType FindFirstSet(const UInt64* words, SizeType wordCount) noexcept
 - 参数 `words`：64 位字数组。
 - 参数 `wordCount`：字数。
 - 返回：位下标；不存在返回 InvalidIndex。
+## ASL/Collections/BitsetPerfKernels.h
+
+#### `BitsetPerfKernels`（类型）
+
+```cpp
+class BitsetPerfKernels final {
+```
+
+位集计数与索引内核。
+
+#### `BitsetPerfKernels::BitsetPerfKernels`（方法）
+
+```cpp
+BitsetPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `BitsetPerfKernels::BitsetPerfKernelsPopCountWords`（方法）
+
+```cpp
+static SizeType BitsetPerfKernelsPopCountWords(const UInt64* words, SizeType count) noexcept
+```
+
+批量 64 位字置位统计（AVX2 半字节查表 + SWAR 兜底，对比逐位循环）。
+
+- 参数 `words`：64 位字数组。
+- 参数 `count`：字个数。
+- 返回：置位总数。
+#### `BitsetPerfKernels::BitsetPerfKernelsTrailingZeros64`（方法）
+
+```cpp
+static int BitsetPerfKernelsTrailingZeros64(UInt64 value) noexcept
+```
+
+64 位尾部零计数（De Bruijn 乘法查表，O(1) 无循环）。
+
+- 参数 `value`：输入 64 位字。
+- 返回：尾部连续零位个数；输入 0 返回 64。
+#### `BitsetPerfKernels::BitsetPerfKernelsHash64`（方法）
+
+```cpp
+static UInt64 BitsetPerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
 ## ASL/Collections/BitsetRangeOps.h
 
 #### `BitsetRangeOps`（类型）

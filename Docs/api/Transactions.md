@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 4 |
-| 类型 / 别名 | 37 |
-| 方法 / 函数 | 155 |
+| 头文件 | 5 |
+| 类型 / 别名 | 38 |
+| 方法 / 函数 | 159 |
 | 字段 | 16 |
 | 枚举值 | 44 |
-| 符号总数 | 252 |
-| 已文档化 | 252 |
+| 符号总数 | 257 |
+| 已文档化 | 257 |
 
 ## 头文件
 
@@ -18,6 +18,7 @@
 - `ASL/Transactions/Saga.h`
 - `ASL/Transactions/TransactionProtocols.h`
 - `ASL/Transactions/Transactions.h`
+- `ASL/Transactions/WalPerfKernels.h`
 
 ## ASL/Transactions/Replication.h
 
@@ -2296,3 +2297,57 @@ Int32 TimeoutSeconds() const noexcept
 提供 `TimeoutSeconds` 相关的功能；具体语义见实现。
 
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Transactions/WalPerfKernels.h
+
+#### `WalPerfKernels`（类型）
+
+```cpp
+class WalPerfKernels final {
+```
+
+日志编码与校验哈希内核。
+
+#### `WalPerfKernels::WalPerfKernels`（方法）
+
+```cpp
+WalPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `WalPerfKernels::WalPerfKernelsEncodeHex`（方法）
+
+```cpp
+static void WalPerfKernelsEncodeHex(const UInt8* src, SizeType length, char* dst) noexcept
+```
+
+把字节序列编码为大写十六进制文本（AVX2 半字节查表，对比格式化输出）。
+
+- 参数 `src`：源字节序列。
+- 参数 `length`：字节个数。
+- 参数 `dst`：输出缓冲，长度至少 2 * length。
+- 返回：无。
+#### `WalPerfKernels::WalPerfKernelsHash64`（方法）
+
+```cpp
+static UInt64 WalPerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
+#### `WalPerfKernels::WalPerfKernelsCountByte`（方法）
+
+```cpp
+static SizeType WalPerfKernelsCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+统计缓冲区中目标字节出现次数（AVX2 32 字节比较 + SWAR 兜底，无分支）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `target`：目标字节。
+- 返回：目标字节出现次数。

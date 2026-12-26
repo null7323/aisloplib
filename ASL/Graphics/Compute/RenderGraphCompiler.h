@@ -37,8 +37,8 @@
 
 #include "../../Core/Types.h"
 #include "../../String.h"
-#include "BarrierPlanner.h"
-#include "ResourceAliasing.h"
+#include "ComputeProfiling.h"
+#include "ShaderResources.h"
 
 #include <algorithm>
 #include <functional>

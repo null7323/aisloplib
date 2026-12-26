@@ -203,7 +203,6 @@ namespace ASL::Dynamic
 //  排除 NaN/Inf 与越界，保证动态类型强制转换路径可在无异常模式下安全使用。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Dynamic
 {
@@ -297,8 +296,6 @@ namespace ASL::Dynamic
 //  按无符号字节字典序，统一返回 -1/0/1 供条件分支直接消费。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Dynamic
 {
@@ -395,8 +392,6 @@ namespace ASL::Dynamic
 //  混合入口，Double 按 IEEE 位模式读取，跨平台同表示下结果确定。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 #include <cstring>
 
@@ -501,8 +496,6 @@ namespace ASL::Dynamic
 //  或空指针时返回哨兵且不修改表。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Dynamic
 {
@@ -646,8 +639,6 @@ namespace ASL::Dynamic
 //  全部零分配。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 #include "VariantPerfKernels.h"
 
 namespace ASL::Dynamic

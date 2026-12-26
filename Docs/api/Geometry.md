@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 10 |
-| 类型 / 别名 | 18 |
-| 方法 / 函数 | 57 |
+| 头文件 | 11 |
+| 类型 / 别名 | 19 |
+| 方法 / 函数 | 61 |
 | 字段 | 23 |
 | 枚举值 | 0 |
-| 符号总数 | 98 |
-| 已文档化 | 98 |
+| 符号总数 | 103 |
+| 已文档化 | 103 |
 
 ## 头文件
 
@@ -18,6 +18,7 @@
 - `ASL/Geometry/BezierCurve.h`
 - `ASL/Geometry/ChebyshevDist.h`
 - `ASL/Geometry/ConvexPointContainment.h`
+- `ASL/Geometry/GeomPerfKernels.h`
 - `ASL/Geometry/HexGrid.h`
 - `ASL/Geometry/ManhattanDist.h`
 - `ASL/Geometry/MinimumEnclosingBall.h`
@@ -276,6 +277,58 @@ static Int64 SignedArea2(const Point2I* vertices, SizeType count) noexcept
 - 参数 `vertices`：顶点。
 - 参数 `count`：顶点数。
 - 返回：两倍有向面积。
+## ASL/Geometry/GeomPerfKernels.h
+
+#### `GeomPerfKernels`（类型）
+
+```cpp
+class GeomPerfKernels final {
+```
+
+几何数值与近似内核。
+
+#### `GeomPerfKernels::GeomPerfKernels`（方法）
+
+```cpp
+GeomPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `GeomPerfKernels::GeomPerfKernelsApproxInvSqrt`（方法）
+
+```cpp
+static double GeomPerfKernelsApproxInvSqrt(double x) noexcept
+```
+
+快速倒数平方根（指数折半初值 + 一次 Newton 迭代，相对误差约 1e-3）。
+
+- 参数 `x`：正实数。
+- 返回：1 / sqrt(x) 的近似值；x 非正返回 0。
+#### `GeomPerfKernels::GeomPerfKernelsEvaluatePoly`（方法）
+
+```cpp
+static double GeomPerfKernelsEvaluatePoly(double x, const double* c) noexcept
+```
+
+7 次多项式求值（Estrin 树形分治，缩短关键路径，对比 Horner 链）。
+
+- 参数 `x`：求值点。
+- 参数 `c`：8 项系数数组（从常数项起）。
+- 返回：多项式值。
+#### `GeomPerfKernels::GeomPerfKernelsSlidingSum`（方法）
+
+```cpp
+static void GeomPerfKernelsSlidingSum(const double* src, SizeType length, SizeType window, double* dst) noexcept
+```
+
+定长滑动窗口和（运行累加器 O(n)，对比逐窗重算 O(n·w)）。
+
+- 参数 `src`：输入数组。
+- 参数 `length`：数组长度。
+- 参数 `window`：窗口宽度。
+- 参数 `dst`：输出数组。
+- 返回：无。
 ## ASL/Geometry/HexGrid.h
 
 #### `HexCoord`（类型）

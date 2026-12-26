@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OpenAddressTable::FindBy（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Collections.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Collections.html">Collections</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>OpenAddressTable::FindBy</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Collections/Implementation/OpenAddressTable.h</code> · 第 661 行 · 命名空间 <code>ASL::Collections::Implementation</code></p>
+<h2>签名</h2>
+<pre><code>Element* FindBy(const KeyArg&amp; key)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>提供 <code>FindBy</code> 相关的功能；具体语义见实现。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>OpenAddressTable</code> 实例。 返回类型：<code>Element*</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>key</code></td><td><code>const KeyArg&amp;</code></td><td>用于定位条目的键；比较规则由容器实现决定。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Element*</code></li>
+<li><strong>返回说明</strong>：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Collections/Implementation/OpenAddressTable.h&quot;
+
+using ExampleType = ASL::Collections::Implementation::OpenAddressTable;
+ExampleType instance{};
+instance.FindBy({});</code></pre>
+<h2>预期结果</h2>
+<p>返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Collections/type/OpenAddressTable_TableIterator~4f84ff0826.html">OpenAddressTable::TableIterator</a> <span class="badge">类型</span></li><li><a href="../../Collections/alias/OpenAddressTable_Iterator~df94b372ab.html">OpenAddressTable::Iterator</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/OpenAddressTable_ConstIterator~d7defb64af.html">OpenAddressTable::ConstIterator</a> <span class="badge">别名</span></li><li><a href="../../Collections/method/OpenAddressTable_OpenAddressTable~26955b1b60.html">OpenAddressTable::OpenAddressTable</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OpenAddressTable_OpenAddressTable~b703633544.html">OpenAddressTable::OpenAddressTable</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OpenAddressTable_-OpenAddressTable~85cdb748c5.html">OpenAddressTable::~OpenAddressTable</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OpenAddressTable_OpenAddressTable~8470b48163.html">OpenAddressTable::OpenAddressTable</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OpenAddressTable_OpenAddressTable~a0d33276c0.html">OpenAddressTable::OpenAddressTable</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OpenAddressTable_operator~492cd22682.html">OpenAddressTable::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OpenAddressTable_operator~f4e65f5c0c.html">OpenAddressTable::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OpenAddressTable_Begin~e473da8f86.html">OpenAddressTable::Begin</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OpenAddressTable_Begin~3813798bb3.html">OpenAddressTable::Begin</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OpenAddressTable_CBegin~c5cd16cf7a.html">OpenAddressTable::CBegin</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OpenAddressTable_End~a4ed1ccf3b.html">OpenAddressTable::End</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OpenAddressTable_End~cd0168a079.html">OpenAddressTable::End</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OpenAddressTable_CEnd~5afe007682.html">OpenAddressTable::CEnd</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OpenAddressTable_IsEmpty~da643ef25e.html">OpenAddressTable::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OpenAddressTable_Count~a33f565139.html">OpenAddressTable::Count</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OpenAddressTable_Capacity~5030bebd08.html">OpenAddressTable::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OpenAddressTable_LoadFactor~d42a2c34f1.html">OpenAddressTable::LoadFactor</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OpenAddressTable_Reserve~ba292905ae.html">OpenAddressTable::Reserve</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OpenAddressTable_RehashTo~f364d594d7.html">OpenAddressTable::RehashTo</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OpenAddressTable_FindBy~c3f98d5955.html">OpenAddressTable::FindBy</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OpenAddressTable_FindBy~aac7a562ba.html">OpenAddressTable::FindBy</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OpenAddressTable_FindIterator~7399e64821.html">OpenAddressTable::FindIterator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OpenAddressTable_FindIterator~51862c0382.html">OpenAddressTable::FindIterator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OpenAddressTable_IteratorFromPointer~cee78908ae.html">OpenAddressTable::IteratorFromPointer</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OpenAddressTable_Insert~8857e67f87.html">OpenAddressTable::Insert</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OpenAddressTable_EmplaceKey~f91c0b64d2.html">OpenAddressTable::EmplaceKey</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OpenAddressTable_Erase~93c821cab3.html">OpenAddressTable::Erase</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OpenAddressTable_Clear~a3d1b54e56.html">OpenAddressTable::Clear</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/OpenAddressTable_Swap~1c16768836.html">OpenAddressTable::Swap</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

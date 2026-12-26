@@ -271,8 +271,6 @@ namespace ASL::IO
 //  文件名净化：非法字符替换、首尾点空格修剪、Windows 保留名规避与长度限制
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::IO
 {
@@ -412,8 +410,6 @@ namespace ASL::IO
 //  开头无法回退的 '..' 保留），并附带文件名、扩展名与绝对路径判定。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 #include "../Collections/List.h"
 
 namespace ASL::IO
@@ -547,9 +543,6 @@ namespace ASL::IO
 //  本文件只做词法段分析，统一 '/' 与 '\\'，可安全用于未落地路径。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
-#include "../Collections/List.h"
 #include "StreamScanPerfKernels.h"
 
 namespace ASL::IO

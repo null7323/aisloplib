@@ -34,7 +34,7 @@
 #include "DisplayWidth.h"
 #include "GraphemeClusters.h"
 #include "AnsiText.h"
-#include "RomanNumeral.h"
+#include "Transliteration.h"
 #include "Encodings/WebEncoders.h"
 #include "RegularExpressions.h"
 #include "StringSimilarity.h"
@@ -42,19 +42,16 @@
 #include "MarkdownRenderer.h"
 #include "SecretMasking.h"
 #include "UnifiedDiff.h"
-#include "TemplateRenderer.h"
+#include "TextFormatting.h"
 #include "NaturalSort.h"
 #include "GlobMatcher.h"
 #include "HtmlEntities.h"
 #include "PhoneticCodes.h"
 #include "Slugify.h"
-#include "Eertree.h"
-#include "RollingHash.h"
+#include "TextStructures.h"
 #include "TextRank.h"
-#include "Sparkline.h"
-#include "UriParser.h"
 #include "PorterStemmer.h"
-#include "Base91.h"
+#include "BaseEncoding.h"
 
 // ---- 合并自 Text/Affix.h ----
 // ============================================================================
@@ -220,8 +217,6 @@ namespace ASL::Text
 //  双字符 ESC，其余字节原样保留，并提供 HasAnsi 与 VisibleLength。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Text
 {
@@ -347,8 +342,6 @@ namespace ASL::Text
 //  便于判断是否需要后续重排。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Text
 {
@@ -458,9 +451,7 @@ namespace ASL::Text
 //  Base36 大整数编码：字节串与 0-9a-z 文本互转（无动态大数依赖）
 // ============================================================================
 
-#include "../Core/Types.h"
 #include "../Collections/List.h"
-#include "../String.h"
 
 namespace ASL::Text
 {
@@ -607,8 +598,6 @@ namespace ASL::Text
 //  写入方法。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Text
 {
@@ -760,8 +749,6 @@ namespace ASL::Text
 //  * IndexOfIgnoreAsciiCase 是朴素扫描（对短模式足够快，且零分配）。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Text
 {
@@ -954,8 +941,6 @@ namespace ASL::Text
 //  并提供 Count/HasAll/FindFirst 等批量扫描，全部零分配。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Text
 {
@@ -1156,8 +1141,6 @@ namespace ASL::Text
 //  同时给出非零项数、最高频字节以及字母/数字/空白分类计数，分配为零。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Text
 {
@@ -1308,8 +1291,6 @@ namespace ASL::Text
 //  字符集名称规范化：忽略大小写与分隔符，将常见别名映射到标准名
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Text
 {
@@ -1454,8 +1435,6 @@ namespace ASL::Text
 //  映射为 &amp; &lt; &gt; &quot; 与 &#39;，与常见 HTML 文本/属性转义一致。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Text
 {
@@ -1581,8 +1560,6 @@ namespace ASL::Text
 //  回溯，只保留一个回溯点，最坏 O(模式长度 × 文本长度)，零分配且不递归。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Text
 {
@@ -1738,8 +1715,6 @@ namespace ASL::Text
 //  HTML 标签剥离：跳过普通标签、引号内 '>' 与注释，保留文本
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Text
 {
@@ -1877,8 +1852,6 @@ namespace ASL::Text
 //  加引号并双写引号的 JoinQuoted。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Text
 {
@@ -1988,8 +1961,6 @@ namespace ASL::Text
 //  容量不足时返回 false 且不改输出。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Text
 {
@@ -2137,8 +2108,6 @@ namespace ASL::Text
 //  只向前移动字节、输出长度 ≤ 输入长度、零额外分配。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Text
 {
@@ -2298,9 +2267,6 @@ namespace ASL::Text
 //  CR 行尾，且末尾换行不会产生多余空行；另提供行计数与按下标定位。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../Collections/List.h"
-#include "../String.h"
 
 namespace ASL::Text
 {
@@ -2427,8 +2393,6 @@ namespace ASL::Text
 //  无符号乘加与上限比较，失败时绝不修改输出参数。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 #include <limits>
 
@@ -2628,8 +2592,6 @@ namespace ASL::Text
 //  零填充（符号计入宽度，如 -0042），溢出宽度时保持完整数字。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Text
 {
@@ -2795,10 +2757,6 @@ namespace ASL::Text
 //  * CacheHits/CacheSize 暴露给测试与监控，不参与语义。
 // ============================================================================
 
-#include "../Collections/List.h"
-#include "../Core/Types.h"
-#include "../String.h"
-#include "PorterStemmer.h"
 
 #include <string>
 
@@ -2917,8 +2875,6 @@ namespace ASL::Text
 //  区间，按"原样区段 + 替换串"顺序写出，并支持计数与删除两种轻量用法。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Text
 {
@@ -3042,8 +2998,6 @@ namespace ASL::Text
 //  POSIX shell 参数引用：安全字符直通，其余单引号包裹并转义内部单引号
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Text
 {
@@ -3150,9 +3104,6 @@ namespace ASL::Text
 //  限量收集与跳过空段，行为与 SplitAny 的非裁剪选项一致。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../Collections/List.h"
-#include "../String.h"
 
 namespace ASL::Text
 {
@@ -3275,8 +3226,6 @@ namespace ASL::Text
 //  空白折叠与词数统计：连续空白压成单空格，可选去首尾
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Text
 {
@@ -3377,8 +3326,6 @@ namespace ASL::Text
 //  （处理反斜杠转义，未闭合归为 Unknown）与单字节运算符，视图指向原文本。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Text
 {
@@ -3538,8 +3485,6 @@ namespace ASL::Text
 //  空白集合与 BasicStringView::Trim()（ASCII 空白）保持一致。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Text
 {
@@ -3661,8 +3606,6 @@ namespace ASL::Text
 //  只有一次数组访问，并提供零分配视图与原地收缩两种返回形式。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 #include <cstring>
 
@@ -3811,9 +3754,6 @@ namespace ASL::Text
 //  非 ASCII 出现时立即返回 false 且不修改调用方输出，由调用方回退通用编码器。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../Collections/List.h"
-#include "../String.h"
 
 namespace ASL::Text
 {
@@ -3931,8 +3871,6 @@ namespace ASL::Text
 //  偏移，并在偏移未知时通过 Next 游标增量推进。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Text
 {
@@ -4059,8 +3997,6 @@ namespace ASL::Text
 //  UTF-8 安全截断：按码点边界取前缀，支持省略后缀与码点计数
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Text
 {
@@ -4193,8 +4129,6 @@ namespace ASL::Text
 //  代理区与超过 U+10FFFF），并提供首个非法字节定位与码点迭代。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 #include <cstring>
 
@@ -4393,9 +4327,6 @@ namespace ASL::Text
 //  StringView::SplitAny(" \t\r\n\v\f", RemoveEmptyEntries) 一致。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../Collections/List.h"
-#include "../String.h"
 
 namespace ASL::Text
 {
@@ -4551,8 +4482,6 @@ namespace ASL::Text
 //  状态，统一识别 CRLF/LF/CR 行界与 ASCII 空白分隔的词，零分配完成统计。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Text
 {
@@ -4718,8 +4647,6 @@ namespace ASL::Text
 //  空格），输出一次预留容量；硬换行字符保留为强制断行。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Text
 {
@@ -4842,8 +4769,6 @@ namespace ASL::Text
 //  实体与十进制/十六进制引用解码回 UTF-8 字节。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 #include "Utf8PerfKernels.h"
 
 namespace ASL::Text

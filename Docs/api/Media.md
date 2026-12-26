@@ -4,17 +4,18 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 4 |
-| 类型 / 别名 | 17 |
-| 方法 / 函数 | 76 |
+| 头文件 | 5 |
+| 类型 / 别名 | 18 |
+| 方法 / 函数 | 80 |
 | 字段 | 19 |
 | 枚举值 | 8 |
-| 符号总数 | 120 |
-| 已文档化 | 120 |
+| 符号总数 | 125 |
+| 已文档化 | 125 |
 
 ## 头文件
 
 - `ASL/Media/AudioCapture.h`
+- `ASL/Media/AudioSamplePerfKernels.h`
 - `ASL/Media/Media.h`
 - `ASL/Media/WaveResampler.h`
 - `ASL/Media/WaveWriter.h`
@@ -408,6 +409,61 @@ bool IsRunning() const noexcept
 采集是否正在运行。
 
 - 返回：Start 成功且尚未 Stop 时返回 true。
+## ASL/Media/AudioSamplePerfKernels.h
+
+#### `AudioSamplePerfKernels`（类型）
+
+```cpp
+class AudioSamplePerfKernels final {
+```
+
+音频样本缩放与窗口内核。
+
+#### `AudioSamplePerfKernels::AudioSamplePerfKernels`（方法）
+
+```cpp
+AudioSamplePerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `AudioSamplePerfKernels::AudioSamplePerfKernelsPrefixSum`（方法）
+
+```cpp
+static void AudioSamplePerfKernelsPrefixSum(const double* src, SizeType length, double* dst) noexcept
+```
+
+就地前缀和（单次运行累加 O(n)，对比逐位置重算 O(n^2)）。
+
+- 参数 `src`：输入数组。
+- 参数 `length`：数组长度。
+- 参数 `dst`：输出前缀和数组。
+- 返回：无。
+#### `AudioSamplePerfKernels::AudioSamplePerfKernelsSlidingSum`（方法）
+
+```cpp
+static void AudioSamplePerfKernelsSlidingSum(const double* src, SizeType length, SizeType window, double* dst) noexcept
+```
+
+定长滑动窗口和（运行累加器 O(n)，对比逐窗重算 O(n·w)）。
+
+- 参数 `src`：输入数组。
+- 参数 `length`：数组长度。
+- 参数 `window`：窗口宽度。
+- 参数 `dst`：输出数组。
+- 返回：无。
+#### `AudioSamplePerfKernels::AudioSamplePerfKernelsCountByte`（方法）
+
+```cpp
+static SizeType AudioSamplePerfKernelsCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+统计缓冲区中目标字节出现次数（AVX2 32 字节比较 + SWAR 兜底，无分支）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `target`：目标字节。
+- 返回：目标字节出现次数。
 ## ASL/Media/Media.h
 
 #### `WaveFormat`（类型）

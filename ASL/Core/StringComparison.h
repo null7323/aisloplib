@@ -19,7 +19,7 @@
 
 #include "Types.h"
 #include "Interfaces.h"
-#include "StringComparisonTypes.h"
+#include "CoreTraits.h"
 #include "../String.h"
 
 namespace ASL

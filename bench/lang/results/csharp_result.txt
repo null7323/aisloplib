@@ -1,0 +1,41 @@
+
+欢迎使用 .NET 11.0!
+---------------------
+SDK 版本: 11.0.101
+
+遥测
+---------
+.NET 工具会收集用法数据，帮助我们改善你的体验。它由 Microsoft 收集并与社区共享。你可通过使用喜欢的 shell 将 DOTNET_CLI_TELEMETRY_OPTOUT 环境变量设置为 "1" 或 "true" 来选择退出遥测。
+
+阅读有关 .NET CLI 工具遥测的更多信息: https://aka.ms/dotnet-cli-telemetry
+
+----------------
+已安装 ASP.NET Core HTTPS 开发证书。
+若要信任该证书，请运行 "dotnet dev-certs https --trust"
+了解 HTTPS: https://aka.ms/dotnet-https
+
+----------------
+编写第一个应用: https://aka.ms/dotnet-hello-world
+了解新增功能: https://aka.ms/dotnet-whats-new
+浏览文档: https://aka.ms/dotnet-docs
+报告问题并在 GitHub 上查找来源: https://github.com/dotnet/core
+使用 "dotnet --help" 查看可用命令或访问: https://aka.ms/dotnet-cli
+--------------------------------------------------------------------------------------
+StringBuilder 1000 appends x200                2.001 ms    10002.5 ns/op
+StringBuilder 12 fields x100k                 18.443 ms      184.4 ns/op
+StringBuilder 1000x abcd x1000                 2.384 ms     2384.1 ns/op
+Int64.ToString 200k                            3.767 ms       18.8 ns/op
+Double.ToString G15 200k                      37.939 ms      189.7 ns/op
+Split(',') 64 fields x50k                     56.048 ms     1121.0 ns/op
+Dictionary<string,int> insert 200k             7.651 ms       38.3 ns/op
+Dictionary<string,int> lookup 200k             9.069 ms       45.3 ns/op
+Dictionary<int,int> insert 200k                0.986 ms        4.9 ns/op
+Dictionary<int,int> lookup 200k                1.226 ms        6.1 ns/op
+String concat 200k                             2.917 ms       14.6 ns/op
+Substring(4,8) 200k                            1.363 ms        6.8 ns/op
+ToUpperInvariant 1MB                           0.405 ms   404500.0 ns/op
+IndexOf(char) 320k                             1.267 ms        4.0 ns/op
+String.Join 64 parts x1000                     0.337 ms      337.1 ns/op
+Int64.Parse 200k                               3.348 ms       16.7 ns/op
+Double.Parse 200k                             12.994 ms       65.0 ns/op
+sink=1767659601543462

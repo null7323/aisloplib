@@ -13,8 +13,8 @@
 // ============================================================================
 
 #include "../../Core/Types.h"
-#include "ComputeAbstractions.h"
-#include "ParameterLayout.h"
+#include "ComputeProfiling.h"
+#include "ShaderResources.h"
 #include "../../String.h"
 
 #include <algorithm>

@@ -1,0 +1,18 @@
+StringBuilder 1000 appends x200                0.403 ms     2013.5 ns/op
+StringBuilder 12 fields x100k                 13.190 ms      131.9 ns/op
+StringBuilder 1000x abcd x1000                 1.433 ms     1432.5 ns/op
+Int64.ToString 200k                            1.517 ms        7.6 ns/op
+Double.ToString G15 200k                       8.508 ms       42.5 ns/op
+Split(',') 64 fields x50k                     11.578 ms      231.6 ns/op
+Dictionary<String,int> insert 200k             8.270 ms       41.4 ns/op
+Dictionary<String,int> lookup 200k            13.926 ms       69.6 ns/op
+Dictionary<int,int> insert 200k                3.047 ms       15.2 ns/op
+Dictionary<int,int> lookup 200k                1.085 ms        5.4 ns/op
+String concat 200k                             5.945 ms       29.7 ns/op
+Substring(4,8) 200k                            1.605 ms        8.0 ns/op
+ToUpper 1MB                                    0.346 ms   346500.0 ns/op
+IndexOf(char) 320k                             1.334 ms        4.2 ns/op
+String.Join 64 parts x1000                     0.267 ms      266.5 ns/op
+Int64.Parse 200k                               3.463 ms       17.3 ns/op
+Double.Parse 200k                             13.258 ms       66.3 ns/op
+sink=1.76766e+15

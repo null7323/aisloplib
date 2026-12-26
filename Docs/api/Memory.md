@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 14 |
-| 类型 / 别名 | 93 |
-| 方法 / 函数 | 444 |
+| 头文件 | 15 |
+| 类型 / 别名 | 94 |
+| 方法 / 函数 | 448 |
 | 字段 | 106 |
 | 枚举值 | 0 |
-| 符号总数 | 643 |
-| 已文档化 | 643 |
+| 符号总数 | 648 |
+| 已文档化 | 648 |
 
 ## 头文件
 
@@ -18,6 +18,7 @@
 - `ASL/Memory/AlignedBuffer.h`
 - `ASL/Memory/AllocationDiagnostics.h`
 - `ASL/Memory/Allocator.h`
+- `ASL/Memory/ArenaBitsPerfKernels.h`
 - `ASL/Memory/BitCast.h`
 - `ASL/Memory/BuddyAllocator.h`
 - `ASL/Memory/ConcurrentAllocators.h`
@@ -2244,6 +2245,57 @@ void Reset(SizeType count = 0)
 
 - 参数 `count`：元素个数。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Memory/ArenaBitsPerfKernels.h
+
+#### `ArenaBitsPerfKernels`（类型）
+
+```cpp
+class ArenaBitsPerfKernels final {
+```
+
+内存块位图与哈希内核。
+
+#### `ArenaBitsPerfKernels::ArenaBitsPerfKernels`（方法）
+
+```cpp
+ArenaBitsPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `ArenaBitsPerfKernels::ArenaBitsPerfKernelsPopCountWords`（方法）
+
+```cpp
+static SizeType ArenaBitsPerfKernelsPopCountWords(const UInt64* words, SizeType count) noexcept
+```
+
+批量 64 位字置位统计（AVX2 半字节查表 + SWAR 兜底，对比逐位循环）。
+
+- 参数 `words`：64 位字数组。
+- 参数 `count`：字个数。
+- 返回：置位总数。
+#### `ArenaBitsPerfKernels::ArenaBitsPerfKernelsTrailingZeros64`（方法）
+
+```cpp
+static int ArenaBitsPerfKernelsTrailingZeros64(UInt64 value) noexcept
+```
+
+64 位尾部零计数（De Bruijn 乘法查表，O(1) 无循环）。
+
+- 参数 `value`：输入 64 位字。
+- 返回：尾部连续零位个数；输入 0 返回 64。
+#### `ArenaBitsPerfKernels::ArenaBitsPerfKernelsHash64`（方法）
+
+```cpp
+static UInt64 ArenaBitsPerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
 ## ASL/Memory/BitCast.h
 
 #### `BitCast`（类型）

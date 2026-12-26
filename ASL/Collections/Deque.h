@@ -22,7 +22,7 @@
 #include "../Memory/Allocator.h"
 #include "../Memory/Memory.h"
 #include "../Runtime/Exceptions.h"
-#include "IteratorAccess.h"
+#include "SpecializedContainers.h"
 
 #include <initializer_list>
 #include <iterator>

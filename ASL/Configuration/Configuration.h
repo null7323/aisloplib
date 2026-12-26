@@ -174,9 +174,7 @@ namespace ASL::Configuration
 //  拆分键值并去除首尾空白，错误携带行号且失败不修改既有条目列表。
 // ============================================================================
 
-#include "../Core/Types.h"
 #include "../Collections/List.h"
-#include "../String.h"
 
 namespace ASL::Configuration
 {
@@ -338,8 +336,6 @@ namespace ASL::Configuration
 //  同键时覆盖层优先，并统计新增或被改动的配置项数量。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 #include "ConfigKeyPerfKernels.h"
 
 namespace ASL::Configuration

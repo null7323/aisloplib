@@ -4,20 +4,18 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 139 |
-| 类型 / 别名 | 391 |
-| 方法 / 函数 | 1525 |
+| 头文件 | 132 |
+| 类型 / 别名 | 392 |
+| 方法 / 函数 | 1529 |
 | 字段 | 611 |
 | 枚举值 | 462 |
-| 符号总数 | 2989 |
-| 已文档化 | 2989 |
+| 符号总数 | 2994 |
+| 已文档化 | 2994 |
 
 ## 头文件
 
 - `ASL/Net/AcceptLanguageParse.h`
-- `ASL/Net/CidrBlock.h`
 - `ASL/Net/CoapMessage.h`
-- `ASL/Net/CongestionControlAimd.h`
 - `ASL/Net/ContentDisposition.h`
 - `ASL/Net/ContentTypeParse.h`
 - `ASL/Net/CookieList.h`
@@ -56,7 +54,6 @@
 - `ASL/Net/HttpStatusText.h`
 - `ASL/Net/HttpVersionParse.h`
 - `ASL/Net/HttpViaParse.h`
-- `ASL/Net/IcmpPacket.h`
 - `ASL/Net/Icmpv6Packet.h`
 - `ASL/Net/ImapParser.h`
 - `ASL/Net/IpPrefixKernels.h`
@@ -67,7 +64,6 @@
 - `ASL/Net/IrcMessage.h`
 - `ASL/Net/JsonRpcDispatcher.h`
 - `ASL/Net/MacAddress.h`
-- `ASL/Net/MacAddressBits.h`
 - `ASL/Net/MacKernels.h`
 - `ASL/Net/MemcachedText.h`
 - `ASL/Net/MimeTypeTable.h`
@@ -77,7 +73,7 @@
 - `ASL/Net/NetworkAddressing.h`
 - `ASL/Net/NetworkProtocols.h`
 - `ASL/Net/NtpPacket.h`
-- `ASL/Net/Pop3Parser.h`
+- `ASL/Net/PacketScanPerfKernels.h`
 - `ASL/Net/PortListKernels.h`
 - `ASL/Net/ProxyProtocol.h`
 - `ASL/Net/QpackStatic.h`
@@ -85,11 +81,9 @@
 - `ASL/Net/QueryStringBuilder.h`
 - `ASL/Net/QuicPacket.h`
 - `ASL/Net/RadiusPacket.h`
-- `ASL/Net/RateLimiting.h`
 - `ASL/Net/RedisResp.h`
 - `ASL/Net/RtcpPacket.h`
 - `ASL/Net/RtpPacket.h`
-- `ASL/Net/RttEstimator.h`
 - `ASL/Net/SipMessage.h`
 - `ASL/Net/SmtpReplyParse.h`
 - `ASL/Net/SnmpMessage.h`
@@ -113,7 +107,6 @@
 - `ASL/Net/UrlUserInfoSplit.h`
 - `ASL/Net/Web.h`
 - `ASL/Net/WebClient.h`
-- `ASL/Net/WebSocketFrame.h`
 - `ASL/Net/Html/HtmlParser.h`
 - `ASL/Net/Http/CachePolicy.h`
 - `ASL/Net/Http/Chunked.h`
@@ -7559,6 +7552,61 @@ Unix 秒 + 纳秒转 NTP 时间戳。
 - 参数 `nanoseconds`：0..999999999。
 - 参数 `stamp`：输出时间戳。
 - 返回：纳秒越界时返回 false。
+## ASL/Net/PacketScanPerfKernels.h
+
+#### `PacketScanPerfKernels`（类型）
+
+```cpp
+class PacketScanPerfKernels final {
+```
+
+报文头扫描与编码内核。
+
+#### `PacketScanPerfKernels::PacketScanPerfKernels`（方法）
+
+```cpp
+PacketScanPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `PacketScanPerfKernels::PacketScanPerfKernelsFindFirstInSet`（方法）
+
+```cpp
+static SizeType PacketScanPerfKernelsFindFirstInSet(const UInt8* data, SizeType length, const UInt8* candidates, SizeType count) noexcept
+```
+
+在字节流中定位首个属于候选集合的位置（AVX2 双半字节查表 / SSE2 多候选 / 位图兜底）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `candidates`：候选字节集合。
+- 参数 `count`：候选个数。
+- 返回：首个命中下标；未命中返回 length。
+#### `PacketScanPerfKernels::PacketScanPerfKernelsCountByte`（方法）
+
+```cpp
+static SizeType PacketScanPerfKernelsCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+统计缓冲区中目标字节出现次数（AVX2 32 字节比较 + SWAR 兜底，无分支）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `target`：目标字节。
+- 返回：目标字节出现次数。
+#### `PacketScanPerfKernels::PacketScanPerfKernelsHash64`（方法）
+
+```cpp
+static UInt64 PacketScanPerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
 ## ASL/Net/PortListKernels.h
 
 #### `PortListKernels`（类型）

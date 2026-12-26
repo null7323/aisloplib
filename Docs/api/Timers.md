@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 5 |
-| 类型 / 别名 | 18 |
-| 方法 / 函数 | 69 |
+| 头文件 | 6 |
+| 类型 / 别名 | 19 |
+| 方法 / 函数 | 73 |
 | 字段 | 16 |
 | 枚举值 | 6 |
-| 符号总数 | 109 |
-| 已文档化 | 109 |
+| 符号总数 | 114 |
+| 已文档化 | 114 |
 
 ## 头文件
 
@@ -18,6 +18,7 @@
 - `ASL/Timers/RetryPolicy.h`
 - `ASL/Timers/Timer.h`
 - `ASL/Timers/TimerQueue.h`
+- `ASL/Timers/TimerWheelPerfKernels.h`
 - `ASL/Timers/Timers.h`
 
 ## ASL/Timers/PeriodicTimer.h
@@ -1002,3 +1003,55 @@ TimeSpan（100ns tick）→ steady_clock 时长
 
 - 参数 `span`：其类型与用途由方法签名决定。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Timers/TimerWheelPerfKernels.h
+
+#### `TimerWheelPerfKernels`（类型）
+
+```cpp
+class TimerWheelPerfKernels final {
+```
+
+定时轮位图与窗口内核。
+
+#### `TimerWheelPerfKernels::TimerWheelPerfKernels`（方法）
+
+```cpp
+TimerWheelPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `TimerWheelPerfKernels::TimerWheelPerfKernelsTrailingZeros64`（方法）
+
+```cpp
+static int TimerWheelPerfKernelsTrailingZeros64(UInt64 value) noexcept
+```
+
+64 位尾部零计数（De Bruijn 乘法查表，O(1) 无循环）。
+
+- 参数 `value`：输入 64 位字。
+- 返回：尾部连续零位个数；输入 0 返回 64。
+#### `TimerWheelPerfKernels::TimerWheelPerfKernelsPopCountWords`（方法）
+
+```cpp
+static SizeType TimerWheelPerfKernelsPopCountWords(const UInt64* words, SizeType count) noexcept
+```
+
+批量 64 位字置位统计（AVX2 半字节查表 + SWAR 兜底，对比逐位循环）。
+
+- 参数 `words`：64 位字数组。
+- 参数 `count`：字个数。
+- 返回：置位总数。
+#### `TimerWheelPerfKernels::TimerWheelPerfKernelsSlidingSum`（方法）
+
+```cpp
+static void TimerWheelPerfKernelsSlidingSum(const double* src, SizeType length, SizeType window, double* dst) noexcept
+```
+
+定长滑动窗口和（运行累加器 O(n)，对比逐窗重算 O(n·w)）。
+
+- 参数 `src`：输入数组。
+- 参数 `length`：数组长度。
+- 参数 `window`：窗口宽度。
+- 参数 `dst`：输出数组。
+- 返回：无。

@@ -4,37 +4,80 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 20 |
-| 类型 / 别名 | 30 |
-| 方法 / 函数 | 111 |
+| 头文件 | 11 |
+| 类型 / 别名 | 31 |
+| 方法 / 函数 | 115 |
 | 字段 | 31 |
 | 枚举值 | 21 |
-| 符号总数 | 193 |
-| 已文档化 | 193 |
+| 符号总数 | 198 |
+| 已文档化 | 198 |
 
 ## 头文件
 
-- `ASL/Hardware/BranchPredictor.h`
-- `ASL/Hardware/CacheSimulator.h`
+- `ASL/Hardware/CpuBitsPerfKernels.h`
 - `ASL/Hardware/CpuTopology.h`
-- `ASL/Hardware/DramSimulator.h`
-- `ASL/Hardware/EccSimulator.h`
 - `ASL/Hardware/Hardware.h`
 - `ASL/Hardware/HardwareInfo.h`
 - `ASL/Hardware/HardwareSimulators.h`
 - `ASL/Hardware/MemoryInterleave.h`
 - `ASL/Hardware/MesiCoherence.h`
-- `ASL/Hardware/PageTableWalker.h`
-- `ASL/Hardware/PipelineSimulator.h`
 - `ASL/Hardware/RegisterFieldCodec.h`
 - `ASL/Hardware/SmbiosParser.h`
 - `ASL/Hardware/TscClock.h`
 - `ASL/Hardware/VirtualDevices.h`
-- `ASL/Hardware/VirtualGpio.h`
-- `ASL/Hardware/VirtualI2c.h`
-- `ASL/Hardware/VirtualTimer.h`
-- `ASL/Hardware/VirtualUart.h`
 
+## ASL/Hardware/CpuBitsPerfKernels.h
+
+#### `CpuBitsPerfKernels`（类型）
+
+```cpp
+class CpuBitsPerfKernels final {
+```
+
+硬件位图与特性统计内核。
+
+#### `CpuBitsPerfKernels::CpuBitsPerfKernels`（方法）
+
+```cpp
+CpuBitsPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `CpuBitsPerfKernels::CpuBitsPerfKernelsPopCountWords`（方法）
+
+```cpp
+static SizeType CpuBitsPerfKernelsPopCountWords(const UInt64* words, SizeType count) noexcept
+```
+
+批量 64 位字置位统计（AVX2 半字节查表 + SWAR 兜底，对比逐位循环）。
+
+- 参数 `words`：64 位字数组。
+- 参数 `count`：字个数。
+- 返回：置位总数。
+#### `CpuBitsPerfKernels::CpuBitsPerfKernelsTrailingZeros64`（方法）
+
+```cpp
+static int CpuBitsPerfKernelsTrailingZeros64(UInt64 value) noexcept
+```
+
+64 位尾部零计数（De Bruijn 乘法查表，O(1) 无循环）。
+
+- 参数 `value`：输入 64 位字。
+- 返回：尾部连续零位个数；输入 0 返回 64。
+#### `CpuBitsPerfKernels::CpuBitsPerfKernelsFindFirstInSet`（方法）
+
+```cpp
+static SizeType CpuBitsPerfKernelsFindFirstInSet(const UInt8* data, SizeType length, const UInt8* candidates, SizeType count) noexcept
+```
+
+在字节流中定位首个属于候选集合的位置（AVX2 双半字节查表 / SSE2 多候选 / 位图兜底）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `candidates`：候选字节集合。
+- 参数 `count`：候选个数。
+- 返回：首个命中下标；未命中返回 length。
 ## ASL/Hardware/CpuTopology.h
 
 #### `CpuTopology`（类型）

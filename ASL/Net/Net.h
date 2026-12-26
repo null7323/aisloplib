@@ -63,7 +63,7 @@
 #include "WebSockets/WebSockets.h"
 #include "DnsCache.h"
 #include "MacAddress.h"
-#include "WebSocketFrame.h"
+#include "NetworkProtocols.h"
 #include "Socks5.h"
 #include "Stun.h"
 #include "QuicPacket.h"
@@ -74,13 +74,11 @@
 #include "RedisResp.h"
 #include "DigestAuth.h"
 #include "ImapParser.h"
-#include "Pop3Parser.h"
 #include "NtpPacket.h"
 #include "Syslog.h"
 #include "MemcachedText.h"
 #include "RadiusPacket.h"
 #include "DhcpPacket.h"
-#include "IcmpPacket.h"
 #include "TftpPacket.h"
 #include "SnmpMessage.h"
 #include "RtpPacket.h"
@@ -104,8 +102,6 @@
 //  非法字符与末字符未使用的非零尾位。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Net
 {
@@ -270,10 +266,7 @@ namespace ASL::Net
 //  HTTP Basic 认证头生成与解析（基于查表 Base64，拒绝控制字符）
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../Collections/List.h"
 #include "../Cryptography/Encoding.h"
-#include "../String.h"
 
 namespace ASL::Net
 {
@@ -448,8 +441,6 @@ namespace ASL::Net
 //  并支持扩展参数 ';' 跳过。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Net
 {
@@ -622,9 +613,6 @@ namespace ASL::Net
 //  处拆分名称与值，支持按名称查首值；非法段失败时输出列表保持不变。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../Collections/List.h"
-#include "../String.h"
 
 namespace ASL::Net
 {
@@ -642,8 +630,6 @@ namespace ASL::Net
 //  逐字节忽略 ASCII 大小写，Upsert 同键覆盖并返回稳定下标，零分配。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Net
 {
@@ -785,8 +771,6 @@ namespace ASL::Net
 //  host:port 文本解析与格式化：支持 [IPv6]:port、裸主机与可选端口
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Net
 {
@@ -960,8 +944,6 @@ namespace ASL::Net
 //  静态短语，避免构造字符串，并提供严格三位数字解析。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Net
 {
@@ -1105,8 +1087,6 @@ namespace ASL::Net
 //  立即失败且不改输出；格式化逆过程同样不经 snprintf，按 4 段直接写缓冲。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Net
 {
@@ -1223,8 +1203,6 @@ namespace ASL::Net
 //  校验通过后才写入输出，失败不污染调用方缓冲，另提供前缀位比较。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Net
 {
@@ -1416,8 +1394,6 @@ namespace ASL::Net
 //  Content-Type 媒体类型与参数解析：大小写归一、引用值反转义
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Net
 {
@@ -1651,8 +1627,6 @@ namespace ASL::Net
 //  端口范围列表：解析 "80,443,8000-8080" 并做成员判定
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Net
 {
@@ -1845,8 +1819,6 @@ namespace ASL::Net
 //  解码先做完整合法性校验再写出，失败不改输出且 '+' 处理可选。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Net
 {
@@ -1999,8 +1971,6 @@ namespace ASL::Net
 //  严格校验 HTTP/ 前缀与三位数字，另提供一次 Reserve 的状态行生成。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Net
 {
@@ -2116,8 +2086,6 @@ namespace ASL::Net
 //  路径编码。解码对非法 % 序列返回 false 且不修改输出。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Net
 {
@@ -2258,9 +2226,6 @@ namespace ASL::Net
 //  URL 路径合并与点段消除（RFC 3986 风格词法解析，不处理查询串）
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../Collections/List.h"
-#include "../String.h"
 #include "PacketScanPerfKernels.h"
 
 namespace ASL::Net

@@ -41,7 +41,7 @@
 // ============================================================================
 
 #include "Traits.h"
-#include "TypeToken.h"
+#include "CoreTraits.h"
 #include "Types.h"
 #include "../Collections/List.h"
 #include "../Runtime/Exceptions.h"

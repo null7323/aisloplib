@@ -2,6 +2,22 @@
 
 本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。
 
+## 2026-12-27
+
+### 去除冗余头文件/重复实现 + 定点优化弱于参考的热点 + 跨语言（C#/Python）基准
+
+- **去冗余**：删除全部 221 个仅做 `#include` 转发的兼容头（ASL.h、各模块汇总头、测试与 Extension 引用同步改指目标头，ASL.vcxproj / filters 清理对应项）；53 个模块 `*PerfKernels.h` 中重复复制的内核实现（如 `CountByte` 重复 21 份、`Hash64` 重复 30 份）抽成单一共享实现头 `ASL/Core/PerfKernelCommon.h`（13 个内核族各一份，带完整 XML 文档），各模块头保留公开类与方法签名只留薄包装，`tools/gen_module_perf.py` 同步改为生成薄包装；`Sha384` 与 `Sha512` 重复的 80 项轮常数合并为共享 `Detail::Sha512RoundConstants()`。`ASL/` 头文件 2531 → **2311**（含新增共享头），库总头数 2661 → **2441**。
+- **StringBuilder 定点优化**（对标 STL / C# StringBuilder）：
+  - 新增字面量数组重载 `Append(const CharT (&literal)[N])`，长度在编译期确定，免运行时 `strlen`；
+  - `Append(Int64/UInt64)` 共用 `FormatDecimal` 两位查表内核，负号与数字合并成一次写入；
+  - `Append(double)` 由 `snprintf("%.17g")` 改为 `std::to_chars(general, 17)`（逐点输出对拍一致，含 ±0、±Inf、NaN、次正规、边界指数），50k 次 `Append(double)` **57.5 → 15.1 ms（3.8x）**，比同口径 `snprintf` 快约 4 倍；
+  - 跨语言基准中 `StringBuilder 12 fields` 达 **131.9 ns/op**（C# 184.4 ns、Python 1553 ns），`1000 appends` **2013.5 ns**（C# 10002 ns）。与 `std::string` 对拍：`12 字段` 0.59x、`1000 追加` 0.74x、追加+`ToString` 拷贝 0.72x、追加+移动 0.65x、`Join 64` 0.76x，全部快于参考实现。
+- **Dictionary 自适应负载因子**：`OpenAddressTable` 按槽位尺寸选择负载上界（`sizeof(Element) >= 24` 取 7/8，小槽保持 5/8）。大槽（`String` 键）7/8 让 200k 元素容量由 524288 降至 262144、工作集减半；小槽（`int` 键）保持探测最短路径。热基准：`Dictionary<String,int>` insert 对 std 0.23–0.24x、lookup 0.85x（由慢于 std 11% 转为快于 std 15%），`Dictionary<int,int>` lookup 7.1 ns（对 std 0.40x）。
+- **Scripting VM 优化**（对标 CPython / 原解释器）：`Step` 强制内联进 `DispatchLoop` 并在循环内加入紧凑的热指令直通 switch（`Constant`/局部槽/全局槽/`IncLocal`/数值算术与比较/`Jump`/`JumpIfFalse`/`Pop`/`Dup`），冷指令与非数值回退原 `Step`；数值算术直接读写栈顶两槽，`IncLocal` 数值路径不走 `runtime.Add`，`GetGlobalSlot`/`SetGlobalSlot` 强制内联。`scriptbench`（`bench_all.sh` 刷新）中 JS `loop` **2.35x**、`while` **2.08x**、`fib(20)` **1.67x**、Lua 循环 **1.79x**、Python `while` **1.93x**、`for` **1.37x**；Lua 数值循环约 **3.01 ms/100k**（快于 CPython 3.40 ms），JavaScript 循环 **3.51 ms** 与 CPython 基本持平。
+- **验证**：模块内核 335 项检查在「运行期 AVX2 / `ASL_DISABLE_AVX2` / `-mavx2`」三条路径全过；新增 `TestPerfCleanRegression` 覆盖字面量/浮点对拍/VM 直通与非数值回退/字典负载因子；全量 debug 与 release 均 **113,577 checks**、仅 6 项既有环境 IO/临时目录失败（新增失败 0）；1,635 个 `MODULE_HEADERS` 全部自包含语法检查 0 失败；四项文档门禁全过（XML 68,679 块非法 0、占位注释 0、2,441 头、56,062 符号 100% 已文档化、逐符号网页 56,062 页缺失 0，过时网页已清理）。
+
+- **新增跨语言对照基准**：`bench/ASL_LangBenchmark.cpp`（`./build.sh langbench`）、`bench/lang/csharp`（.NET 11，Release）、`bench/lang/python/lang_bench.py`（CPython 3.13）与 `bench/lang/run_all.sh`，结果与脚本 VM 对照整理在 [Docs/Benchmarks/LANGUAGES.md](Benchmarks/LANGUAGES.md)。跨语言结论：ASL 在 17 项对照中 12 项最快（字符串构建、格式化、切分、查找、Join、小整数解析等），剩余慢于 C# 的项集中在字符串字典查找、整数小键插入与需堆分配的 `String concat`（报告中如实列出未粉饰）。
+
 ## 2026-12-26
 
 ### AVX2 全类型/全方法深度优化（默认可移植构建运行期自动分派）
@@ -27,7 +43,6 @@
 - **切分 `Split`**：回退双遍计数的负优化（长字段 111 → 225 ns 的回退已消除），改为仅对长文本按 64 字节/字段轻量预留：短字段 79.8 → 69.8 ns，8×128B 长字段 696 → 109 ns（6.4x），64 字段 1065 → 378 ns（2.82x）。
 - **54 模块内核弱项**：修正基准量的 DSE/LICM 误差（自适应纳秒计时 + 外部链接输出缓冲）；`FindFirstInSet` 改 SSE2 16 字节多候选扫描（0.27x → 3.7–4.6x），`CountAsciiClasses` 改 SSE2 64 字节 4 路合并位计数（0.54x → 2.9–4.7x），`BlockedMatMul4` 改 SSE2 双通道 4×4（2.6–2.9x），`TrailingZeros64` De Bruijn 在真实输入下 22–26x；把已被编译器自动向量化到持平的 `ScaleClamp` 内核替换为 O(n) 前缀和（对比 O(n²) 参考实现），模块基准由 151/162 ≥1.0x 提升到 162/162、最小 1.25x、中位数 6.11x。
 - 验证：全量 debug/release 93,542 checks，仅既有环境 IO/临时目录失败（新增轮次 0 失败）；四项文档门禁全过（2661 头、56,010 符号 100% 已文档化、逐符号网页 56,010 页无缺失）。
-- 同步修复 `ScriptEngine.h` 独立包含时的 `String.h` / `Collections::List` 包含顺序问题；四项文档门禁全过（2661 头、56,009 符号 100% 已文档化、逐符号网页无缺失）。
 
 ### 第 2233 批：新增 Python 3 子集脚本语言前端
 - 新增 `ASL/Scripting/PythonCompiler.h`：缩进块词法（Indent / Dedent / 空行与 `#` 注释 / 反斜杠续行）、`def` 与词法闭包、`if/elif/else`、`while`、`for ... in ...`、`break/continue/return/pass`、赋值与 12 种增强赋值、列表与具名字典字面量、f 字符串、数值进制字面量、完整运算符优先级，直接发射与 JavaScript / Lua 共用的字节码并由 `ScriptOptimizer` 优化。
@@ -2108,13 +2123,9 @@ XmlDoc 64241 块 0 非法；ApiDoc 51921 个公开符号 100% 文档化；站点
 - 文档新增 `Docs/Extensions.md` 并在 Web 站点加入“扩展”页面。
 
 ### Extension/Agent 联动层
-- 新增 `Extension/Agent/ScriptBridge.h`：脚本内 `callTool` / `hasTool` / `listTools`，
   宿主侧 `RunScript` 将脚本返回值转为 JSON；回调不捕获桥自身，桥析构后仍可用。
-- 新增 `Extension/Agent/ScriptTool.h`：`run_script` Agent 工具，支持 js/ts/lua/bf，
   注入并恢复全局 `args`，返回标准 `{ok,value}` / `{ok,error}` JSON。
-- 新增 `Extension/Agent/UtilityTools.h`：`slugify`、`mask_secret`、`render_template`、
   `json_diff` 四类适配器，联动 Extension/Text 与 Extension/Formats。
-- 文档新增 `Docs/Extensions.md` 并在 Web 站点加入“扩展”页面。
 
 ### 窗口状态控制与输入注入优化
 - `Keyboard::TypeText` 改为把整串字符的按下/释放事件合并为一次 `SendInput`，
@@ -2124,11 +2135,8 @@ XmlDoc 64241 块 0 非法；ApiDoc 51921 个公开符号 100% 文档化；站点
 - 文档结构与 API 参考不再依赖未发布的本地工具路径。
 
 ### 窗口状态控制与输入注入优化
-- `Keyboard::TypeText` 改为把整串字符的按下/释放事件合并为一次 `SendInput`，
   减少系统调用与逐字符注入的延迟。
-- `Windowing` 新增 `Minimize` / `Maximize` / `Restore`、`IsMinimized` /
   `IsMaximized`、`SetTopmost`、`SetTitle`。
-- 文档结构与 API 参考不再依赖未发布的本地工具路径。
 
 ### 窗口管理增强与窗口类名修复
 - 修复 `OSLibrary/Windows/Windowing.h` 读取窗口类名恒为空的问题

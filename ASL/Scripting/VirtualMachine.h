@@ -388,6 +388,214 @@ namespace ASL::Scripting
                 const Instruction& instruction = frame.Chunk->Code[frame.Ip];
                 ++frame.Ip;
                 if (profilerEnabled) { RecordInstruction(frame, instruction, ipIndex); }
+                // ---- 热指令直通路径 --------------------------------------
+                // Step 很大（全内联后一片散乱的跳转表），常见指令每次绕一圈
+                // 要 30+ 周期。这里用一个小而紧凑的 switch 直接执行循环里
+                // 出现最多的取/存/算术/比较/跳转；遇到冷指令或非数值操作数
+                // 则原样交给 Step，保证语义与错误消息完全一致。
+                {
+                    const Int32 hotA = instruction.A;
+                    const ScriptChunk& hotChunk = *frame.Chunk;
+                    bool hotHandled = true;
+                    switch (instruction.Op)
+                    {
+                    case OpCode::Constant:
+                        if (hotA < 0 || hotA >= static_cast<Int32>(hotChunk.Constants.size()))
+                        {
+                            error = "constant index out of range";
+                            runtime.EndExecution();
+                            return false;
+                        }
+                        stack.push_back(hotChunk.Constants[static_cast<SizeType>(hotA)]);
+                        break;
+                    case OpCode::Undefined: stack.push_back(ScriptValue::Undefined()); break;
+                    case OpCode::Null:      stack.push_back(ScriptValue::Null()); break;
+                    case OpCode::True:      stack.push_back(ScriptValue::Boolean(true)); break;
+                    case OpCode::False:     stack.push_back(ScriptValue::Boolean(false)); break;
+                    case OpCode::Pop:
+                        if (!Need(1))
+                        {
+                            error = "operand stack underflow";
+                            runtime.EndExecution();
+                            return false;
+                        }
+                        lastPopped = std::move(stack.back());
+                        stack.pop_back();
+                        break;
+                    case OpCode::Dup:
+                        if (!Need(1))
+                        {
+                            error = "operand stack underflow";
+                            runtime.EndExecution();
+                            return false;
+                        }
+                        stack.push_back(stack.back());
+                        break;
+                    case OpCode::GetLocal:
+                    {
+                        const SizeType slot = frame.LocalBase + static_cast<SizeType>(hotA);
+                        if (hotA < 0 || slot >= stack.size())
+                        {
+                            error = "local slot out of range";
+                            runtime.EndExecution();
+                            return false;
+                        }
+                        stack.push_back(stack[slot]);
+                        break;
+                    }
+                    case OpCode::SetLocal:
+                    case OpCode::SetLocalDiscard:
+                    {
+                        const SizeType slot = frame.LocalBase + static_cast<SizeType>(hotA);
+                        if (!Need(1) || hotA < 0 || slot >= stack.size())
+                        {
+                            error = "local slot out of range";
+                            runtime.EndExecution();
+                            return false;
+                        }
+                        stack[slot] = stack.back();
+                        if (instruction.Op == OpCode::SetLocalDiscard) { stack.pop_back(); }
+                        break;
+                    }
+                    case OpCode::GetGlobal:
+                        stack.push_back(runtime.GetGlobalSlot(static_cast<UInt32>(hotA)));
+                        break;
+                    case OpCode::SetGlobal:
+                    case OpCode::SetGlobalDiscard:
+                        if (!Need(1))
+                        {
+                            error = "operand stack underflow";
+                            runtime.EndExecution();
+                            return false;
+                        }
+                        runtime.SetGlobalSlot(static_cast<UInt32>(hotA), stack.back());
+                        if (instruction.Op == OpCode::SetGlobalDiscard) { stack.pop_back(); }
+                        break;
+                    case OpCode::IncLocal:
+                    {
+                        if (hotA < 0)
+                        {
+                            error = "local slot out of range";
+                            runtime.EndExecution();
+                            return false;
+                        }
+                        const SizeType slot = frame.LocalBase + static_cast<SizeType>(hotA);
+                        if (slot >= stack.size())
+                        {
+                            error = "local slot out of range";
+                            runtime.EndExecution();
+                            return false;
+                        }
+                        if (stack[slot].Type() != ScriptType::Number) { hotHandled = false; break; }
+                        stack[slot] = ScriptValue::Number(
+                            stack[slot].AsNumber() + static_cast<Float64>(instruction.B));
+                        break;
+                    }
+                    case OpCode::Add:
+                    case OpCode::Sub:
+                    case OpCode::Mul:
+                    case OpCode::Mod:
+                    {
+                        if (!Need(2))
+                        {
+                            error = "operand stack underflow";
+                            runtime.EndExecution();
+                            return false;
+                        }
+                        const SizeType top = stack.size();
+                        if (stack[top - 2].Type() != ScriptType::Number ||
+                            stack[top - 1].Type() != ScriptType::Number)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const Float64 x = stack[top - 2].AsNumber();
+                        const Float64 y = stack[top - 1].AsNumber();
+                        Float64 value = 0.0;
+                        switch (instruction.Op)
+                        {
+                        case OpCode::Add: value = x + y; break;
+                        case OpCode::Sub: value = x - y; break;
+                        case OpCode::Mul: value = x * y; break;
+                        default: value = ModuloValues(x, y, luaMode); break;
+                        }
+                        stack.pop_back();
+                        stack.back() = ScriptValue::Number(value);
+                        break;
+                    }
+                    case OpCode::CompareLocalConst:
+                    {
+                        if (hotA < 0 || instruction.B < 0) { hotHandled = false; break; }
+                        const UInt32 packed = static_cast<UInt32>(instruction.B);
+                        const SizeType constantIndex = static_cast<SizeType>(packed >> 4);
+                        const SizeType slot = frame.LocalBase + static_cast<SizeType>(hotA);
+                        if (slot >= stack.size() || constantIndex >= hotChunk.Constants.Count())
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const ScriptValue& leftValue = stack[slot];
+                        const ScriptValue& rightValue = hotChunk.Constants[constantIndex];
+                        if (leftValue.Type() != ScriptType::Number ||
+                            rightValue.Type() != ScriptType::Number)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const Float64 x = leftValue.AsNumber();
+                        const Float64 y = rightValue.AsNumber();
+                        bool result = false;
+                        switch (packed & 0xFu)
+                        {
+                        case 0: result = x < y; break;
+                        case 1: result = x <= y; break;
+                        case 2: result = x > y; break;
+                        case 3: result = x >= y; break;
+                        case 4: case 6: result = x == y; break;
+                        default: result = x != y; break;
+                        }
+                        stack.push_back(ScriptValue::Boolean(result));
+                        break;
+                    }
+                    case OpCode::Jump:
+                        if (hotA < 0 || hotA > static_cast<Int32>(hotChunk.Code.size()))
+                        {
+                            error = "jump target out of range";
+                            runtime.EndExecution();
+                            return false;
+                        }
+                        frame.Ip = static_cast<SizeType>(hotA);
+                        break;
+                    case OpCode::JumpIfFalse:
+                    {
+                        if (!Need(1))
+                        {
+                            error = "operand stack underflow";
+                            runtime.EndExecution();
+                            return false;
+                        }
+                        const ScriptValue& condition = stack.back();
+                        bool truthy;
+                        if (condition.Type() == ScriptType::Number)
+                        {
+                            const Float64 number = condition.AsNumber();
+                            truthy = luaMode ? true : (number != 0.0 && !std::isnan(number));
+                        }
+                        else
+                        {
+                            truthy = luaMode ? ScriptRuntime::LuaTruthy(condition)
+                                             : ScriptRuntime::JavaScriptTruthy(condition);
+                        }
+                        stack.pop_back();
+                        if (!truthy && hotA >= 0) { frame.Ip = static_cast<SizeType>(hotA); }
+                        break;
+                    }
+                    default:
+                        hotHandled = false;
+                        break;
+                    }
+                    if (hotHandled) { continue; }
+                }
                 // 必须在执行之前判断：函数内的 Return 会弹帧，
                 // 执行后 frames.size() 也可能变成 1，不能据此当成顶层返回。
                 const bool topLevelReturn =
@@ -484,7 +692,7 @@ namespace ASL::Scripting
         /// <param name="instruction">指令。</param>
         /// <param name="error">错误输出。</param>
         /// <returns>是否成功。</returns>
-        bool Step(const Instruction& instruction, std::string& error)
+        ASL_FORCEINLINE bool Step(const Instruction& instruction, std::string& error)
         {
             Frame& frame = frames.back();
             const ScriptChunk& chunk = *frame.Chunk;
@@ -826,6 +1034,28 @@ namespace ASL::Scripting
             case OpCode::Pow:
                 if (!Need(2)) { error = "operand stack underflow"; return false; }
                 {
+                    // 数值快路径：直接读写栈顶两槽，避免 Pop 复制与运行时二次分派。
+                    // 循环累加/计数（s += i、i * 3）是解释执行最常见形态。
+                    if (stack[stack.size() - 2].Type() == ScriptType::Number &&
+                        stack[stack.size() - 1].Type() == ScriptType::Number)
+                    {
+                        const Float64 x = stack[stack.size() - 2].AsNumber();
+                        const Float64 y = stack[stack.size() - 1].AsNumber();
+                        Float64 value = 0.0;
+                        switch (instruction.Op)
+                        {
+                        case OpCode::Add: value = x + y; break;
+                        case OpCode::Sub: value = x - y; break;
+                        case OpCode::Mul: value = x * y; break;
+                        case OpCode::Div: value = x / y; break;
+                        case OpCode::FloorDiv: value = std::floor(x / y); break;
+                        case OpCode::Pow: value = std::pow(x, y); break;
+                        default: value = ModuloValues(x, y, luaMode); break;
+                        }
+                        stack.pop_back();
+                        stack.back() = ScriptValue::Number(value);
+                        return true;
+                    }
                     const ScriptValue right = Pop();
                     ScriptValue left = Pop();
                     if (instruction.Op == OpCode::Add)

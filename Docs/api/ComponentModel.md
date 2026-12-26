@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 6 |
-| 类型 / 别名 | 40 |
-| 方法 / 函数 | 178 |
+| 头文件 | 7 |
+| 类型 / 别名 | 41 |
+| 方法 / 函数 | 182 |
 | 字段 | 16 |
 | 枚举值 | 0 |
-| 符号总数 | 234 |
-| 已文档化 | 234 |
+| 符号总数 | 239 |
+| 已文档化 | 239 |
 
 ## 头文件
 
@@ -18,6 +18,7 @@
 - `ASL/ComponentModel/CommandStack.h`
 - `ASL/ComponentModel/ComponentModel.h`
 - `ASL/ComponentModel/DataAnnotations.h`
+- `ASL/ComponentModel/PropertyPerfKernels.h`
 - `ASL/ComponentModel/ServiceProvider.h`
 - `ASL/ComponentModel/TypeDescriptor.h`
 
@@ -1645,6 +1646,60 @@ static void ValidateValue(const String& value, const Collections::List<Validatio
 - 参数 `attributes`：特性指针列表；nullptr 元素被跳过。
 - 参数 `context`：校验上下文。
 - 说明：异常消息取第一条失败文案，全部失败结果通过 `ValidationException::Results()` 一并带出； 若列表为空却判定失败（如特性返回 false 但未生成结果），消息退化为 "Validation failed"。 另有整数版本可按需补充；当前只提供文本入口。
+## ASL/ComponentModel/PropertyPerfKernels.h
+
+#### `PropertyPerfKernels`（类型）
+
+```cpp
+class PropertyPerfKernels final {
+```
+
+属性名解析与数值缩放内核。
+
+#### `PropertyPerfKernels::PropertyPerfKernels`（方法）
+
+```cpp
+PropertyPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `PropertyPerfKernels::PropertyPerfKernelsParseUInt32`（方法）
+
+```cpp
+static bool PropertyPerfKernelsParseUInt32(const char* text, SizeType length, UInt32& out) noexcept
+```
+
+零分配无符号整数解析（指针扫描与溢出前置检查，对比 substr + stoul）。
+
+- 参数 `text`：十进制数字视图。
+- 参数 `length`：字符个数。
+- 参数 `out`：解析结果输出。
+- 返回：解析成功返回 true。
+#### `PropertyPerfKernels::PropertyPerfKernelsHash64`（方法）
+
+```cpp
+static UInt64 PropertyPerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
+#### `PropertyPerfKernels::PropertyPerfKernelsPrefixSum`（方法）
+
+```cpp
+static void PropertyPerfKernelsPrefixSum(const double* src, SizeType length, double* dst) noexcept
+```
+
+就地前缀和（单次运行累加 O(n)，对比逐位置重算 O(n^2)）。
+
+- 参数 `src`：输入数组。
+- 参数 `length`：数组长度。
+- 参数 `dst`：输出前缀和数组。
+- 返回：无。
 ## ASL/ComponentModel/ServiceProvider.h
 
 #### `ServiceProvider`（类型）

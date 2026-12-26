@@ -76,7 +76,6 @@
 //  的增量 Update，最终结果与一次性 Compute 一致。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Cryptography
 {
@@ -95,8 +94,6 @@ namespace ASL::Cryptography
 //  吞吐明显高于逐字节表；同时将状态与初/终异或暴露为标准增量接口。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Cryptography
 {
@@ -115,8 +112,6 @@ namespace ASL::Cryptography
 //  每 8 字节做八次查表异或，同时提供与流式读取匹配的增量状态接口。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Cryptography
 {
@@ -240,7 +235,6 @@ namespace ASL::Cryptography
 //  索引异或，支持任意初值与分段增量更新，便于流式校验。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Cryptography
 {
@@ -258,7 +252,6 @@ namespace ASL::Cryptography
 //  位一次性计算与分段 Update，初始 basis 可传入，便于与既有协议兼容。
 // ============================================================================
 
-#include "../Core/Types.h"
 #include "DigestPerfKernels.h"
 
 namespace ASL::Cryptography

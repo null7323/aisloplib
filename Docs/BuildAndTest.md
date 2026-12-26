@@ -18,6 +18,7 @@
 ./build.sh bench        # 性能冒烟
 ./build.sh hotbench     # 高频路径扫描（带 std 基线）
 ./build.sh scriptbench  # 脚本 VM 场景基准
+./build.sh langbench   # 跨语言对照基准（ASL C++；配套 C#/Python 见 Docs/Benchmarks/LANGUAGES.md）
 ./build.sh stringbench  # String/SSO/Builder 基准
 ./build.sh listbench    # List 前向区间构造
 ./build.sh emitbench    # ILGenerator 去重基准
@@ -25,6 +26,7 @@
 ./build.sh approxbench  # 近似数学基准（Exp / Log / Pow / Exp2 对拍与测速）
 ./build.sh moduleperfbench # 54 模块逐模块性能内核 A/B 基准（TSV 输出）
 ./tools/bench_all.sh    # 运行全部基准套件并生成 Docs/Benchmarks/REPORT.md
+bash bench/lang/run_all.sh # 运行 ASL / C# / Python 三方对照基准
 ./build.sh rgbench      # RenderGraphCompiler 冷暖编译
 ./build.sh matrixautobench
 ./build.sh sortbench
@@ -65,9 +67,9 @@
 
 | 项目 | 期望 |
 |---|---|
-| `./build.sh check` | 全部模块头自包含通过；XML 块 68,662 / `invalid=0` |
-| `./build.sh release` | 93,553 项检查、6 项既有 IO 临时目录失败、新增轮次零失败 |
-| `./build.sh debug` | 同上（93,553 checks / 6 项既有 IO 失败） |
+| `./build.sh check` | 模块头自包含通过（其中 MODULE_HEADERS 已同步删除转发头，1,635 项）；XML 块 68,679 / `invalid=0` |
+| `./build.sh release` | 113,577 项检查（含 `TestPerfCleanRegression`）、6 项既有 IO 临时目录失败、新增轮次零失败 |
+| `./build.sh debug` | 同上（113,577 checks / 6 项既有 IO 失败） |
 
 6 项 IO 失败来自测试环境对临时目录/隔离存储的删除限制，**非回归**；
 判断回归时只看非 IO 失败是否增加。

@@ -156,8 +156,6 @@ namespace ASL::Serialization
 //  ASCII 柱，每 8 字节插入分组空格，缺失字节留空以保持列对齐。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Serialization
 {
@@ -250,8 +248,6 @@ namespace ASL::Serialization
 //  写出直接逆序取位到栈缓冲，避免 snprintf 格式解析与分配。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Serialization
 {
@@ -474,8 +470,6 @@ namespace ASL::Serialization
 //  的无前导零数组下标解析，全部对视图操作无需构造中间路径。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Serialization
 {
@@ -651,8 +645,6 @@ namespace ASL::Serialization
 //  字符与非法转义，并限制嵌套深度避免栈溢出，通过后才继续后续解析。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Serialization
 {
@@ -888,7 +880,6 @@ namespace ASL::Serialization
 //  或末字节载荷越界时返回 false，成功后才写回输出参数。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Serialization
 {
@@ -1069,8 +1060,6 @@ namespace ASL::Serialization
 //  解码采用展开的 7 位装载循环并在第 10 字节严格校验溢出，失败不改输出。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 #include "WirePerfKernels.h"
 
 namespace ASL::Serialization

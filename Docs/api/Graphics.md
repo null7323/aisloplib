@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 64 |
-| 类型 / 别名 | 543 |
-| 方法 / 函数 | 1757 |
+| 头文件 | 44 |
+| 类型 / 别名 | 544 |
+| 方法 / 函数 | 1761 |
 | 字段 | 1080 |
 | 枚举值 | 188 |
-| 符号总数 | 3568 |
-| 已文档化 | 3568 |
+| 符号总数 | 3573 |
+| 已文档化 | 3573 |
 
 ## 头文件
 
@@ -19,6 +19,7 @@
 - `ASL/Graphics/ColorScience.h`
 - `ASL/Graphics/Frustum.h`
 - `ASL/Graphics/FrustumBatch.h`
+- `ASL/Graphics/GpuBufferPerfKernels.h`
 - `ASL/Graphics/Graphics.h`
 - `ASL/Graphics/GraphicsAdvanced.h`
 - `ASL/Graphics/GraphicsDevice.h`
@@ -31,35 +32,14 @@
 - `ASL/Graphics/VertexTransformKernels.h`
 - `ASL/Graphics/Com/ComPtr.h`
 - `ASL/Graphics/Compute/ArgumentBuffer.h`
-- `ASL/Graphics/Compute/BarrierPlanner.h`
 - `ASL/Graphics/Compute/BindGroupLayout.h`
-- `ASL/Graphics/Compute/BufferView.h`
-- `ASL/Graphics/Compute/ComputeAbstractions.h`
 - `ASL/Graphics/Compute/ComputeDispatchPlans.h`
-- `ASL/Graphics/Compute/ComputeKernelCatalog.h`
 - `ASL/Graphics/Compute/ComputeProfiling.h`
-- `ASL/Graphics/Compute/DescriptorPool.h`
-- `ASL/Graphics/Compute/DispatchPolicy.h`
-- `ASL/Graphics/Compute/FenceTracker.h`
 - `ASL/Graphics/Compute/FrameGraph.h`
 - `ASL/Graphics/Compute/HeapSuballocator.h`
-- `ASL/Graphics/Compute/IndirectCommandLayout.h`
-- `ASL/Graphics/Compute/KernelGraph.h`
-- `ASL/Graphics/Compute/MemoryCoalescingModel.h`
-- `ASL/Graphics/Compute/ParameterLayout.h`
 - `ASL/Graphics/Compute/PipelineState.h`
-- `ASL/Graphics/Compute/QueueScheduler.h`
-- `ASL/Graphics/Compute/ReductionPlan.h`
 - `ASL/Graphics/Compute/RenderGraphCompiler.h`
-- `ASL/Graphics/Compute/ResourceAliasing.h`
-- `ASL/Graphics/Compute/RooflineModel.h`
-- `ASL/Graphics/Compute/ShaderPermutation.h`
 - `ASL/Graphics/Compute/ShaderResources.h`
-- `ASL/Graphics/Compute/SubresourceRange.h`
-- `ASL/Graphics/Compute/TextureLayout.h`
-- `ASL/Graphics/Compute/TimestampProfiler.h`
-- `ASL/Graphics/Compute/UploadRing.h`
-- `ASL/Graphics/Compute/WorkloadPlanner.h`
 - `ASL/Graphics/Direct3D11/D3D11Advanced.h`
 - `ASL/Graphics/Direct3D11/D3D11Backend.h`
 - `ASL/Graphics/Direct3D11/D3D11Compute.h`
@@ -780,6 +760,59 @@ static UInt32 CountVisible(const FrustumPlane* planes, const BoxPacket4& boxes) 
 
 返回可见盒子数。
 
+## ASL/Graphics/GpuBufferPerfKernels.h
+
+#### `GpuBufferPerfKernels`（类型）
+
+```cpp
+class GpuBufferPerfKernels final {
+```
+
+图形缓冲缩放与位统计内核。
+
+#### `GpuBufferPerfKernels::GpuBufferPerfKernels`（方法）
+
+```cpp
+GpuBufferPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `GpuBufferPerfKernels::GpuBufferPerfKernelsPrefixSum`（方法）
+
+```cpp
+static void GpuBufferPerfKernelsPrefixSum(const double* src, SizeType length, double* dst) noexcept
+```
+
+就地前缀和（单次运行累加 O(n)，对比逐位置重算 O(n^2)）。
+
+- 参数 `src`：输入数组。
+- 参数 `length`：数组长度。
+- 参数 `dst`：输出前缀和数组。
+- 返回：无。
+#### `GpuBufferPerfKernels::GpuBufferPerfKernelsPopCountWords`（方法）
+
+```cpp
+static SizeType GpuBufferPerfKernelsPopCountWords(const UInt64* words, SizeType count) noexcept
+```
+
+批量 64 位字置位统计（AVX2 半字节查表 + SWAR 兜底，对比逐位循环）。
+
+- 参数 `words`：64 位字数组。
+- 参数 `count`：字个数。
+- 返回：置位总数。
+#### `GpuBufferPerfKernels::GpuBufferPerfKernelsHash64`（方法）
+
+```cpp
+static UInt64 GpuBufferPerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
 ## ASL/Graphics/GraphicsDevice.h
 
 #### `GraphicsObject`（类型）

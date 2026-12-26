@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataRow::RowState（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Data.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Data.html">Data</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>DataRow::RowState</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Data/DataTable.h</code> · 第 261 行 · 命名空间 <code>ASL::Data</code></p>
+<h2>签名</h2>
+<pre><code>DataRowState RowState() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>获取行的状态机当前状态，决定可见性与可写性。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>DataRow</code> 实例。 返回类型：<code>DataRowState</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>DataRowState</code></li>
+<li><strong>返回说明</strong>：Detached / Added / Unchanged / Modified / Deleted 之一。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Data/DataTable.h&quot;
+
+using ExampleType = ASL::Data::DataRow;
+ExampleType instance{};
+instance.RowState();</code></pre>
+<h2>预期结果</h2>
+<p>Detached / Added / Unchanged / Modified / Deleted 之一。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Data/method/DataRow_DataRow~a2598d31cb.html">DataRow::DataRow</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRow_DataRow~0304d20d9f.html">DataRow::DataRow</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRow_operator~7ed115e84b.html">DataRow::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRow_Table~a6902f3e17.html">DataRow::Table</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRow_RowState~22aafb44bc.html">DataRow::RowState</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRow_HasErrors~9ec8be1032.html">DataRow::HasErrors</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRow_ColumnCount~eb656bffa4.html">DataRow::ColumnCount</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRow_operator~0f2784e35e.html">DataRow::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRow_operator~8cef41db68.html">DataRow::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRow_operator~73b53a4c0b.html">DataRow::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRow_operator~1e39e68fab.html">DataRow::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRow_SetValue~e0c26da2fd.html">DataRow::SetValue</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRow_SetValue~ce199fbd07.html">DataRow::SetValue</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRow_IsNull~acf49b7b80.html">DataRow::IsNull</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRow_IsNull~01a7ea20cf.html">DataRow::IsNull</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRow_AcceptChanges~6f133a8aec.html">DataRow::AcceptChanges</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRow_RejectChanges~6cb2563971.html">DataRow::RejectChanges</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRow_Delete~05be479c56.html">DataRow::Delete</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRow_IsAttached~c168862f88.html">DataRow::IsAttached</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRow_Values~86c711661a.html">DataRow::Values</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

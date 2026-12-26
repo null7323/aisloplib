@@ -4,19 +4,20 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 6 |
-| 类型 / 别名 | 17 |
-| 方法 / 函数 | 57 |
+| 头文件 | 7 |
+| 类型 / 别名 | 18 |
+| 方法 / 函数 | 61 |
 | 字段 | 30 |
 | 枚举值 | 22 |
-| 符号总数 | 126 |
-| 已文档化 | 126 |
+| 符号总数 | 131 |
+| 已文档化 | 131 |
 
 ## 头文件
 
 - `ASL/Bioinformatics/Alignment.h`
 - `ASL/Bioinformatics/Bioinformatics.h`
 - `ASL/Bioinformatics/GeneticCode.h`
+- `ASL/Bioinformatics/GenomePerfKernels.h`
 - `ASL/Bioinformatics/Phylogenetics.h`
 - `ASL/Bioinformatics/Sequence.h`
 - `ASL/Bioinformatics/SequenceAlgorithms.h`
@@ -483,6 +484,61 @@ static Float64 MolecularWeight(const StringView& protein, bool monoisotopic = fa
 - 参数 `monoisotopic`：true 用单同位素质量，false 用平均质量。
 - 返回：总分子量（Da）；未知/终止字符贡献 0。
 - 说明：质量取自 ExPASy ProtParam；允许与参考值有约 0.01 的舍入误差。
+## ASL/Bioinformatics/GenomePerfKernels.h
+
+#### `GenomePerfKernels`（类型）
+
+```cpp
+class GenomePerfKernels final {
+```
+
+基因序列字节与哈希内核。
+
+#### `GenomePerfKernels::GenomePerfKernels`（方法）
+
+```cpp
+GenomePerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `GenomePerfKernels::GenomePerfKernelsFindFirstInSet`（方法）
+
+```cpp
+static SizeType GenomePerfKernelsFindFirstInSet(const UInt8* data, SizeType length, const UInt8* candidates, SizeType count) noexcept
+```
+
+在字节流中定位首个属于候选集合的位置（AVX2 双半字节查表 / SSE2 多候选 / 位图兜底）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `candidates`：候选字节集合。
+- 参数 `count`：候选个数。
+- 返回：首个命中下标；未命中返回 length。
+#### `GenomePerfKernels::GenomePerfKernelsHash64`（方法）
+
+```cpp
+static UInt64 GenomePerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
+#### `GenomePerfKernels::GenomePerfKernelsCountByte`（方法）
+
+```cpp
+static SizeType GenomePerfKernelsCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+统计缓冲区中目标字节出现次数（AVX2 32 字节比较 + SWAR 兜底，无分支）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `target`：目标字节。
+- 返回：目标字节出现次数。
 ## ASL/Bioinformatics/Phylogenetics.h
 
 #### `PhyloNode`（类型）

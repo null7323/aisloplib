@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 66 |
-| 类型 / 别名 | 377 |
-| 方法 / 函数 | 3087 |
+| 头文件 | 67 |
+| 类型 / 别名 | 378 |
+| 方法 / 函数 | 3091 |
 | 字段 | 1266 |
 | 枚举值 | 162 |
-| 符号总数 | 4892 |
-| 已文档化 | 4892 |
+| 符号总数 | 4897 |
+| 已文档化 | 4897 |
 
 ## 头文件
 
@@ -76,6 +76,7 @@
 - `ASL/Gui/GuiWizard.h`
 - `ASL/Gui/GuiWpfEssentials.h`
 - `ASL/Gui/GuiXaml.h`
+- `ASL/Gui/LayoutPerfKernels.h`
 - `ASL/Gui/UiHtmlGenerator.h`
 - `ASL/Gui/UiRuntime.h`
 - `ASL/Gui/UiScriptBinding.h`
@@ -41972,6 +41973,59 @@ static bool Apply(const String& xaml, UiSurface& surface, XamlContext& context)
 - 参数 `surface`：输入参数 `surface`。
 - 参数 `context`：输入参数 `context`。
 - 返回：操作结果。
+## ASL/Gui/LayoutPerfKernels.h
+
+#### `LayoutPerfKernels`（类型）
+
+```cpp
+class LayoutPerfKernels final {
+```
+
+布局数值窗口与缩放内核。
+
+#### `LayoutPerfKernels::LayoutPerfKernels`（方法）
+
+```cpp
+LayoutPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `LayoutPerfKernels::LayoutPerfKernelsSlidingSum`（方法）
+
+```cpp
+static void LayoutPerfKernelsSlidingSum(const double* src, SizeType length, SizeType window, double* dst) noexcept
+```
+
+定长滑动窗口和（运行累加器 O(n)，对比逐窗重算 O(n·w)）。
+
+- 参数 `src`：输入数组。
+- 参数 `length`：数组长度。
+- 参数 `window`：窗口宽度。
+- 参数 `dst`：输出数组。
+- 返回：无。
+#### `LayoutPerfKernels::LayoutPerfKernelsPrefixSum`（方法）
+
+```cpp
+static void LayoutPerfKernelsPrefixSum(const double* src, SizeType length, double* dst) noexcept
+```
+
+就地前缀和（单次运行累加 O(n)，对比逐位置重算 O(n^2)）。
+
+- 参数 `src`：输入数组。
+- 参数 `length`：数组长度。
+- 参数 `dst`：输出前缀和数组。
+- 返回：无。
+#### `LayoutPerfKernels::LayoutPerfKernelsTrailingZeros64`（方法）
+
+```cpp
+static int LayoutPerfKernelsTrailingZeros64(UInt64 value) noexcept
+```
+
+64 位尾部零计数（De Bruijn 乘法查表，O(1) 无循环）。
+
+- 参数 `value`：输入 64 位字。
+- 返回：尾部连续零位个数；输入 0 返回 64。
 ## ASL/Gui/UiHtmlGenerator.h
 
 #### `UiHtmlGenerator`（类型）

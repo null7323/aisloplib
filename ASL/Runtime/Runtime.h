@@ -153,8 +153,6 @@ namespace ASL::Runtime
 //  任何格式错误均不污染输出。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Runtime
 {
@@ -281,7 +279,6 @@ namespace ASL::Runtime
 //  全部纯位运算且越界字段返回 false。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Runtime
 {
@@ -368,7 +365,6 @@ namespace ASL::Runtime
 //  边界等待由调用方决定，不在库内自旋阻塞。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 #include <atomic>
 #include "RuntimeBitsPerfKernels.h"

@@ -36,9 +36,6 @@
 #include "../String.h"
 #include "GuiPrimitives.h"
 
-#include "../Core/Types.h"
-#include "../Memory/Memory.h"
-#include "../String.h"
 
 #include <functional>
 #include <algorithm>

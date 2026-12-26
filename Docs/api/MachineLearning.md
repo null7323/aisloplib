@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 29 |
-| 类型 / 别名 | 82 |
-| 方法 / 函数 | 287 |
+| 头文件 | 30 |
+| 类型 / 别名 | 83 |
+| 方法 / 函数 | 291 |
 | 字段 | 106 |
 | 枚举值 | 31 |
-| 符号总数 | 506 |
-| 已文档化 | 506 |
+| 符号总数 | 511 |
+| 已文档化 | 511 |
 
 ## 头文件
 
@@ -38,6 +38,7 @@
 - `ASL/MachineLearning/Pipeline.h`
 - `ASL/MachineLearning/SpectralClustering.h`
 - `ASL/MachineLearning/SupportVectorMachines.h`
+- `ASL/MachineLearning/TensorPerfKernels.h`
 - `ASL/MachineLearning/TokenSampler.h`
 - `ASL/MachineLearning/TransformerBlock.h`
 - `ASL/MachineLearning/TransformerDecoder.h`
@@ -4026,6 +4027,60 @@ MlDataView::Row Predict(const MlDataView& data) const
 
 - 参数 `data`：数据表。
 - 返回：标签向量。
+## ASL/MachineLearning/TensorPerfKernels.h
+
+#### `TensorPerfKernels`（类型）
+
+```cpp
+class TensorPerfKernels final {
+```
+
+张量分块与近似数值内核。
+
+#### `TensorPerfKernels::TensorPerfKernels`（方法）
+
+```cpp
+TensorPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `TensorPerfKernels::TensorPerfKernelsBlockedMatMul4`（方法）
+
+```cpp
+static void TensorPerfKernelsBlockedMatMul4(const double* a, const double* b, double* out, SizeType n) noexcept
+```
+
+4x4 分块矩阵乘加（寄存器累加 + AVX2 4 路，对比朴素三重循环）。
+
+- 参数 `a`：左矩阵（row-major，维度 n×n）。
+- 参数 `b`：右矩阵（row-major，维度 n×n）。
+- 参数 `out`：结果矩阵（row-major，维度 n×n）。
+- 参数 `n`：矩阵阶数（4 的倍数）。
+- 返回：无。
+#### `TensorPerfKernels::TensorPerfKernelsApproxInvSqrt`（方法）
+
+```cpp
+static double TensorPerfKernelsApproxInvSqrt(double x) noexcept
+```
+
+快速倒数平方根（指数折半初值 + 一次 Newton 迭代，相对误差约 1e-3）。
+
+- 参数 `x`：正实数。
+- 返回：1 / sqrt(x) 的近似值；x 非正返回 0。
+#### `TensorPerfKernels::TensorPerfKernelsSlidingSum`（方法）
+
+```cpp
+static void TensorPerfKernelsSlidingSum(const double* src, SizeType length, SizeType window, double* dst) noexcept
+```
+
+定长滑动窗口和（运行累加器 O(n)，对比逐窗重算 O(n·w)）。
+
+- 参数 `src`：输入数组。
+- 参数 `length`：数组长度。
+- 参数 `window`：窗口宽度。
+- 参数 `dst`：输出数组。
+- 返回：无。
 ## ASL/MachineLearning/TokenSampler.h
 
 #### `TokenSamplingOptions`（类型）

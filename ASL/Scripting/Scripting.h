@@ -227,7 +227,6 @@ namespace ASL::Scripting
 //  指定操作码计数与下一条定位，全部无分配且不依赖具体 VM 指令枚举。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Scripting
 {
@@ -363,7 +362,6 @@ namespace ASL::Scripting
 //  查找得到最近的前驱行记录，并支持查询同一源码行对应的 PC 区间。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Scripting
 {
@@ -491,7 +489,6 @@ namespace ASL::Scripting
 //  不允许非法/截断字节码进入结果表。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Scripting
 {
@@ -614,7 +611,6 @@ namespace ASL::Scripting
 //  与小端绝对地址回填，全部无内部分配。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Scripting
 {
@@ -759,7 +755,6 @@ namespace ASL::Scripting
 //  Remove 用于取消尚未执行的任务。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Scripting
 {
@@ -893,7 +888,6 @@ namespace ASL::Scripting
 //  一次清零，适合数百个虚拟寄存器的高频写回。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Scripting
 {
@@ -1051,7 +1045,6 @@ namespace ASL::Scripting
 //  读写，按负载实际位数写 1..8 字节，失败不改游标。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Scripting
 {
@@ -1181,7 +1174,6 @@ namespace ASL::Scripting
 //  零动态分配且容量上限显式检查。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Scripting
 {
@@ -1295,7 +1287,6 @@ namespace ASL::Scripting
 //  到表尾，容量用尽或空指针时返回哨兵值且不修改表。
 // ============================================================================
 
-#include "../Core/Types.h"
 #include "../String.h"
 #include "BytecodePerfKernels.h"
 

@@ -22,7 +22,7 @@
 // ============================================================================
 
 #include "../../Core/Types.h"
-#include "ResourceAliasing.h"
+#include "ShaderResources.h"
 
 namespace ASL::Graphics::Compute
 {

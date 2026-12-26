@@ -40,7 +40,6 @@
 #include <thread>
 #include <vector>
 
-#include "Directory.h"
 
 #if ASL_PLATFORM_WINDOWS && ASL_ENABLE_PLATFORM_BINDINGS
     #ifndef WIN32_LEAN_AND_MEAN

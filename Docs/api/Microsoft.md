@@ -4,18 +4,74 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 1 |
-| 类型 / 别名 | 3 |
-| 方法 / 函数 | 35 |
+| 头文件 | 2 |
+| 类型 / 别名 | 4 |
+| 方法 / 函数 | 39 |
 | 字段 | 0 |
 | 枚举值 | 7 |
-| 符号总数 | 45 |
-| 已文档化 | 45 |
+| 符号总数 | 50 |
+| 已文档化 | 50 |
 
 ## 头文件
 
+- `ASL/Microsoft/Win32TextPerfKernels.h`
 - `ASL/Microsoft/Win32/Registry.h`
 
+## ASL/Microsoft/Win32TextPerfKernels.h
+
+#### `Win32TextPerfKernels`（类型）
+
+```cpp
+class Win32TextPerfKernels final {
+```
+
+Win32 文本与数值解析内核。
+
+#### `Win32TextPerfKernels::Win32TextPerfKernels`（方法）
+
+```cpp
+Win32TextPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `Win32TextPerfKernels::Win32TextPerfKernelsParseUInt32`（方法）
+
+```cpp
+static bool Win32TextPerfKernelsParseUInt32(const char* text, SizeType length, UInt32& out) noexcept
+```
+
+零分配无符号整数解析（指针扫描与溢出前置检查，对比 substr + stoul）。
+
+- 参数 `text`：十进制数字视图。
+- 参数 `length`：字符个数。
+- 参数 `out`：解析结果输出。
+- 返回：解析成功返回 true。
+#### `Win32TextPerfKernels::Win32TextPerfKernelsCountAsciiClasses`（方法）
+
+```cpp
+static void Win32TextPerfKernelsCountAsciiClasses(const UInt8* data, SizeType length, SizeType* classes) noexcept
+```
+
+单遍统计 ASCII 数字/大写/小写/空白数量（AVX2 32 字节比较，对比多趟分支遍历）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `classes`：4 项输出计数。
+- 返回：无。
+#### `Win32TextPerfKernels::Win32TextPerfKernelsFindFirstInSet`（方法）
+
+```cpp
+static SizeType Win32TextPerfKernelsFindFirstInSet(const UInt8* data, SizeType length, const UInt8* candidates, SizeType count) noexcept
+```
+
+在字节流中定位首个属于候选集合的位置（AVX2 双半字节查表 / SSE2 多候选 / 位图兜底）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `candidates`：候选字节集合。
+- 参数 `count`：候选个数。
+- 返回：首个命中下标；未命中返回 length。
 ## ASL/Microsoft/Win32/Registry.h
 
 #### `ToWide`（方法）

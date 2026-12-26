@@ -6,17 +6,57 @@
 |---|---:|
 | 头文件 | 1 |
 | 类型 / 别名 | 50 |
-| 方法 / 函数 | 330 |
+| 方法 / 函数 | 340 |
 | 字段 | 2 |
 | 枚举值 | 0 |
-| 符号总数 | 382 |
-| 已文档化 | 382 |
+| 符号总数 | 392 |
+| 已文档化 | 392 |
 
 ## 头文件
 
 - `ASL/String.h`
 
 ## ASL/String.h
+
+#### `FindCharacterAvx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET inline const CharT* FindCharacterAvx2(const CharT* text, SizeType count, CharT target) noexcept
+```
+
+AVX2 单字符首次查找内核（32 字节步进，覆盖 1/2/4 字节字符）。
+
+#### `FindLastCharacterAvx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET inline const CharT* FindLastCharacterAvx2(const CharT* text, SizeType count, CharT target) noexcept
+```
+
+AVX2 从尾部向前查找字符的内核。
+
+#### `FindAnyCharacterAvx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET inline const CharT* FindAnyCharacterAvx2(const CharT* text, SizeType count, const CharT* targets, SizeType targetCount) noexcept
+```
+
+AVX2 多候选首次查找内核（最多 8 个候选，覆盖 1/2/4 字节字符）。
+
+#### `FindLastAnyCharacterAvx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET inline const CharT* FindLastAnyCharacterAvx2(const CharT* text, SizeType count, const CharT* targets, SizeType targetCount) noexcept
+```
+
+AVX2 多候选反向查找内核（最多 8 个候选，覆盖 1/2/4 字节字符）。
+
+#### `LowerUpperAsciiAvx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET inline void LowerUpperAsciiAvx2(CharT* destination, const CharT* source, SizeType count, bool toUpper) noexcept
+```
+
+AVX2 ASCII 大小写折叠内核（覆盖 1/2/4 字节字符，仅改 ASCII 字母）。
 
 #### `FindCharacter`（方法）
 
@@ -108,6 +148,22 @@ ToLower / ToUpper 的 AVX2 内核：只处理 ASCII 字母区间， 0x80 以上�
 - 参数 `count`：要转换的字符数。
 - 参数 `toUpper`：true 转大写、false 转小写；只作用于 ASCII 字母，0x80 以上的字节保持不变。
 - 说明：无返回值；1 字节字符走 AVX2/SSE2 批量路径，宽字符走标量循环。
+#### `ScanSplitAvx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET inline void ScanSplitAvx2(const CharT* data, SizeType length, CharT separator, Emit&& emit) noexcept
+```
+
+AVX2 单分隔符整块扫描内核（覆盖 1/2/4 字节字符）。
+
+#### `ScanSplitAnyAvx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET inline void ScanSplitAnyAvx2(const CharT* data, SizeType length, const CharT* separators, SizeType separatorCount, Emit&& emit) noexcept
+```
+
+AVX2 多分隔符整块扫描内核（最多 8 个候选，覆盖 1/2/4 字节字符）。
+
 #### `CharTraits`（类型）
 
 ```cpp
@@ -1253,7 +1309,7 @@ BasicString(const CharT (&literal)[N])
 #### `BasicString::BasicString`（方法）
 
 ```cpp
-explicit BasicString(ViewType view)
+explicit BasicString(ViewType view) : BasicString(view.Data(), view.Length())
 ```
 
 从只读视图构造（拷贝内容）。
@@ -1553,17 +1609,26 @@ void Resize(SizeType newLength, CharT fill = CharT(0))
 #### `BasicString::PushBack`（方法）
 
 ```cpp
-void PushBack(CharT value)
+ASL_FORCEINLINE void PushBack(CharT value)
 ```
 
 追加一个字符。
 
 - 参数 `value`：要追加的字符。
 - 说明：无返回值；必要时扩容，追加后重新写入结尾空字符。
+#### `BasicString::PushBackSlow`（方法）
+
+```cpp
+void PushBackSlow(CharT value)
+```
+
+PushBack 的慢路径：容量不足时扩容后再写入。
+
+- 参数 `value`：要追加的字符。
 #### `BasicString::Append`（方法）
 
 ```cpp
-BasicString& Append(const CharT* text, SizeType length)
+ASL_FORCEINLINE BasicString& Append(const CharT* text, SizeType length)
 ```
 
 追加一段内容（处理自追加）。
@@ -3321,6 +3386,17 @@ BasicStringBuilder& Append(const CharT* text, SizeType length)
 #### `BasicStringBuilder::Append`（方法）
 
 ```cpp
+BasicStringBuilder& Append(const CharT (&literal)[N])
+```
+
+追加字符串字面量（编译期长度，免 strlen）。
+
+- 参数 `literal`：字符数组；长度按遇到第一个空字符为止计算。
+- 类型参数 `N`：字符数组长度（含结尾空字符）。
+- 返回：自身引用。
+#### `BasicStringBuilder::Append`（方法）
+
+```cpp
 BasicStringBuilder& Append(const CharT* text)
 ```
 
@@ -3412,13 +3488,24 @@ BasicStringBuilder& Append(UInt32 value)
 
 - 参数 `value`：数值。
 - 返回：自身引用。
+#### `BasicStringBuilder::FormatDecimal`（方法）
+
+```cpp
+static SizeType FormatDecimal(CharT (&buffer)[24], UInt64 value) noexcept
+```
+
+把无符号十进制整数写进 24 字符缓冲尾部。
+
+- 参数 `buffer`：24 字符目标缓冲。
+- 参数 `value`：非负数值。
+- 返回：数字起始下标（高位方向）。
 #### `BasicStringBuilder::Append`（方法）
 
 ```cpp
 BasicStringBuilder& Append(Int64 value)
 ```
 
-追加十进制整数（带符号）。
+追加十进制整数（带符号；符号与数字一次追加）。
 
 - 参数 `value`：数值。
 - 返回：自身引用。
@@ -3438,10 +3525,11 @@ BasicStringBuilder& Append(UInt64 value)
 BasicStringBuilder& Append(double value)
 ```
 
-追加浮点数（%.17g 对 double 往返安全）。
+追加浮点数（17 位有效数字一般格式，对 double 往返安全）。
 
 - 参数 `value`：数值。
 - 返回：自身引用。
+- 说明：用 std::to_chars 取代 snprintf：实测 append double 快约 3 倍。
 #### `BasicStringBuilder::Append`（方法）
 
 ```cpp

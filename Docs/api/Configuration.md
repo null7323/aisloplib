@@ -4,17 +4,18 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 12 |
-| 类型 / 别名 | 38 |
-| 方法 / 函数 | 202 |
+| 头文件 | 13 |
+| 类型 / 别名 | 39 |
+| 方法 / 函数 | 206 |
 | 字段 | 28 |
 | 枚举值 | 20 |
-| 符号总数 | 288 |
-| 已文档化 | 288 |
+| 符号总数 | 293 |
+| 已文档化 | 293 |
 
 ## 头文件
 
 - `ASL/Configuration/BoolParseLite.h`
+- `ASL/Configuration/ConfigKeyPerfKernels.h`
 - `ASL/Configuration/Configuration.h`
 - `ASL/Configuration/ConfigurationBuilder.h`
 - `ASL/Configuration/ConfigurationManager.h`
@@ -86,6 +87,61 @@ static StringView TrimKey(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：键名视图。
+## ASL/Configuration/ConfigKeyPerfKernels.h
+
+#### `ConfigKeyPerfKernels`（类型）
+
+```cpp
+class ConfigKeyPerfKernels final {
+```
+
+配置键哈希与值解析内核。
+
+#### `ConfigKeyPerfKernels::ConfigKeyPerfKernels`（方法）
+
+```cpp
+ConfigKeyPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `ConfigKeyPerfKernels::ConfigKeyPerfKernelsHash64`（方法）
+
+```cpp
+static UInt64 ConfigKeyPerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
+#### `ConfigKeyPerfKernels::ConfigKeyPerfKernelsParseUInt32`（方法）
+
+```cpp
+static bool ConfigKeyPerfKernelsParseUInt32(const char* text, SizeType length, UInt32& out) noexcept
+```
+
+零分配无符号整数解析（指针扫描与溢出前置检查，对比 substr + stoul）。
+
+- 参数 `text`：十进制数字视图。
+- 参数 `length`：字符个数。
+- 参数 `out`：解析结果输出。
+- 返回：解析成功返回 true。
+#### `ConfigKeyPerfKernels::ConfigKeyPerfKernelsFindFirstInSet`（方法）
+
+```cpp
+static SizeType ConfigKeyPerfKernelsFindFirstInSet(const UInt8* data, SizeType length, const UInt8* candidates, SizeType count) noexcept
+```
+
+在字节流中定位首个属于候选集合的位置（AVX2 双半字节查表 / SSE2 多候选 / 位图兜底）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `candidates`：候选字节集合。
+- 参数 `count`：候选个数。
+- 返回：首个命中下标；未命中返回 length。
 ## ASL/Configuration/Configuration.h
 
 #### `EnvExpand`（类型）

@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 69 |
-| 类型 / 别名 | 118 |
-| 方法 / 函数 | 720 |
+| 头文件 | 70 |
+| 类型 / 别名 | 119 |
+| 方法 / 函数 | 724 |
 | 字段 | 56 |
 | 枚举值 | 32 |
-| 符号总数 | 926 |
-| 已文档化 | 926 |
+| 符号总数 | 931 |
+| 已文档化 | 931 |
 
 ## 头文件
 
@@ -78,6 +78,7 @@
 - `ASL/Serialization/VarintSizeTable.h`
 - `ASL/Serialization/VarintStreamCount.h`
 - `ASL/Serialization/VarintStreamKernels.h`
+- `ASL/Serialization/WirePerfKernels.h`
 - `ASL/Serialization/XmlEscapeCodec.h`
 - `ASL/Serialization/ZigZagCode.h`
 - `ASL/Serialization/ZigZagCodec.h`
@@ -8175,6 +8176,60 @@ static SizeType Decode(const UInt8* data, SizeType length, UInt64& value) noexce
 - 参数 `length`：字节数。
 - 参数 `value`：输出值。
 - 返回：消耗字节数，非法或截断返回 0。
+## ASL/Serialization/WirePerfKernels.h
+
+#### `WirePerfKernels`（类型）
+
+```cpp
+class WirePerfKernels final {
+```
+
+序列化编码与解析内核。
+
+#### `WirePerfKernels::WirePerfKernels`（方法）
+
+```cpp
+WirePerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `WirePerfKernels::WirePerfKernelsEncodeHex`（方法）
+
+```cpp
+static void WirePerfKernelsEncodeHex(const UInt8* src, SizeType length, char* dst) noexcept
+```
+
+把字节序列编码为大写十六进制文本（AVX2 半字节查表，对比格式化输出）。
+
+- 参数 `src`：源字节序列。
+- 参数 `length`：字节个数。
+- 参数 `dst`：输出缓冲，长度至少 2 * length。
+- 返回：无。
+#### `WirePerfKernels::WirePerfKernelsParseUInt32`（方法）
+
+```cpp
+static bool WirePerfKernelsParseUInt32(const char* text, SizeType length, UInt32& out) noexcept
+```
+
+零分配无符号整数解析（指针扫描与溢出前置检查，对比 substr + stoul）。
+
+- 参数 `text`：十进制数字视图。
+- 参数 `length`：字符个数。
+- 参数 `out`：解析结果输出。
+- 返回：解析成功返回 true。
+#### `WirePerfKernels::WirePerfKernelsHash64`（方法）
+
+```cpp
+static UInt64 WirePerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
 ## ASL/Serialization/XmlEscapeCodec.h
 
 #### `XmlEscapeCodec`（类型）

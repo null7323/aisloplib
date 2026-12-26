@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 151 |
-| 类型 / 别名 | 303 |
-| 方法 / 函数 | 1279 |
+| 头文件 | 131 |
+| 类型 / 别名 | 304 |
+| 方法 / 函数 | 1289 |
 | 字段 | 221 |
 | 枚举值 | 123 |
-| 符号总数 | 1926 |
-| 已文档化 | 1926 |
+| 符号总数 | 1937 |
+| 已文档化 | 1937 |
 
 ## 头文件
 
@@ -24,16 +24,10 @@
 - `ASL/Text/AsciiDigitTable.h`
 - `ASL/Text/AsciiLowerTable.h`
 - `ASL/Text/AsciiWordCount.h`
-- `ASL/Text/Base32Encoding.h`
-- `ASL/Text/Base58.h`
-- `ASL/Text/Base85Encoding.h`
-- `ASL/Text/Base91.h`
 - `ASL/Text/BaseEncoding.h`
 - `ASL/Text/BoyerMooreSearch.h`
 - `ASL/Text/BracketBalance.h`
 - `ASL/Text/BracketDepthScan.h`
-- `ASL/Text/BraillePattern.h`
-- `ASL/Text/CaesarCipher.h`
 - `ASL/Text/CaesarRot13.h`
 - `ASL/Text/CamelCaseSplit.h`
 - `ASL/Text/CharClassKernels.h`
@@ -49,7 +43,6 @@
 - `ASL/Text/DelimiterScan.h`
 - `ASL/Text/Diff.h`
 - `ASL/Text/DisplayWidth.h`
-- `ASL/Text/Eertree.h`
 - `ASL/Text/EllipsisMiddle.h`
 - `ASL/Text/Encoding.h`
 - `ASL/Text/EncodingDetection.h`
@@ -75,8 +68,6 @@
 - `ASL/Text/LineTokenSplit.h`
 - `ASL/Text/LineWrapGreedy.h`
 - `ASL/Text/MarkdownRenderer.h`
-- `ASL/Text/MorseCode.h`
-- `ASL/Text/MustacheTemplate.h`
 - `ASL/Text/NaturalSort.h`
 - `ASL/Text/NewlineCountScan.h`
 - `ASL/Text/Normalization.h`
@@ -85,10 +76,7 @@
 - `ASL/Text/OrdinalFormat.h`
 - `ASL/Text/PadLeft.h`
 - `ASL/Text/PhoneticCodes.h`
-- `ASL/Text/PieceTable.h`
-- `ASL/Text/PluralRules.h`
 - `ASL/Text/PorterStemmer.h`
-- `ASL/Text/PrattParser.h`
 - `ASL/Text/PunctuationStrip.h`
 - `ASL/Text/QuoteAwareSplit.h`
 - `ASL/Text/QuoteScanKernels.h`
@@ -96,9 +84,6 @@
 - `ASL/Text/ReadingTime.h`
 - `ASL/Text/RegularExpressions.h`
 - `ASL/Text/ReverseWords.h`
-- `ASL/Text/RollingHash.h`
-- `ASL/Text/RomanNumeral.h`
-- `ASL/Text/RopeText.h`
 - `ASL/Text/RunLengthEncode.h`
 - `ASL/Text/SecretMasking.h`
 - `ASL/Text/SentenceCase.h`
@@ -107,8 +92,6 @@
 - `ASL/Text/SnakeToCamel.h`
 - `ASL/Text/SpaceCollapseScan.h`
 - `ASL/Text/SpaceTokenSplit.h`
-- `ASL/Text/Sparkline.h`
-- `ASL/Text/SprintfFormat.h`
 - `ASL/Text/SqlLikeMatch.h`
 - `ASL/Text/StringAlgorithms.h`
 - `ASL/Text/StringFormat.h`
@@ -119,7 +102,6 @@
 - `ASL/Text/SuffixMatchScan.h`
 - `ASL/Text/SwapCase.h`
 - `ASL/Text/TabExpand.h`
-- `ASL/Text/TemplateRenderer.h`
 - `ASL/Text/Text.h`
 - `ASL/Text/TextFormatting.h`
 - `ASL/Text/TextJustify.h`
@@ -128,7 +110,6 @@
 - `ASL/Text/TextRank.h`
 - `ASL/Text/TextStructures.h`
 - `ASL/Text/TitleCase.h`
-- `ASL/Text/TomlLite.h`
 - `ASL/Text/Transliteration.h`
 - `ASL/Text/TrimQuotes.h`
 - `ASL/Text/UnderscoreTokenSplit.h`
@@ -136,10 +117,9 @@
 - `ASL/Text/UnicodeEscapeDecode.h`
 - `ASL/Text/UnicodeString.h`
 - `ASL/Text/UnifiedDiff.h`
-- `ASL/Text/UriParser.h`
-- `ASL/Text/Utf16Codec.h`
 - `ASL/Text/Utf16Surrogate.h`
 - `ASL/Text/Utf8Boundary.h`
+- `ASL/Text/Utf8PerfKernels.h`
 - `ASL/Text/Utf8Scan.h`
 - `ASL/Text/Utf8ScanKernels.h`
 - `ASL/Text/Utf8ValidateKernels.h`
@@ -2557,6 +2537,54 @@ static inline SizeType DecodeUtf16(const char16_t* source, SizeType available, U
 - 参数 `available`：其类型与用途由方法签名决定。
 - 参数 `codePoint`：其类型与用途由方法签名决定。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Utf8Codec::FindFirstNonAsciiAvx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET static inline SizeType FindFirstNonAsciiAvx2(const char* data, SizeType start, SizeType length) noexcept
+```
+
+AVX2 查找第一个非 ASCII 字节（32 字节块）。
+
+#### `Utf8Codec::WidenAsciiToUtf16Avx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET static inline void WidenAsciiToUtf16Avx2(const char* source, char16_t* destination, SizeType count) noexcept
+```
+
+AVX2 把 ASCII 字节零扩展成 UTF-16 单元（32 字节块）。
+
+#### `Utf8Codec::WidenAsciiToUtf32Avx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET static inline void WidenAsciiToUtf32Avx2(const char* source, char32_t* destination, SizeType count) noexcept
+```
+
+AVX2 把 ASCII 字节零扩展成 UTF-32 码点。
+
+#### `Utf8Codec::WidenAsciiUtf16ToUtf32Avx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET static inline void WidenAsciiUtf16ToUtf32Avx2(const char16_t* source, char32_t* destination, SizeType count) noexcept
+```
+
+AVX2 把 ASCII UTF-16 单元零扩展成 UTF-32 码点。
+
+#### `Utf8Codec::FindFirstNonAsciiUtf16Avx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET static inline SizeType FindFirstNonAsciiUtf16Avx2(const char16_t* data, SizeType start, SizeType length) noexcept
+```
+
+AVX2 查找第一个非 ASCII 的 UTF-16 单元（16 单元块）。
+
+#### `Utf8Codec::NarrowAsciiFromUtf16Avx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET static inline void NarrowAsciiFromUtf16Avx2(const char16_t* source, char* destination, SizeType count) noexcept
+```
+
+AVX2 把 ASCII UTF-16 单元压成单字节（16 单元块）。
+
 #### `Utf8Codec::FindFirstNonAscii`（方法）
 
 ```cpp
@@ -15692,6 +15720,61 @@ static bool IsBoundary(StringView text, SizeType offset) noexcept
 - 参数 `text`：UTF-8 字节文本。
 - 参数 `offset`：字节偏移。
 - 返回：位于边界返回 true。
+## ASL/Text/Utf8PerfKernels.h
+
+#### `Utf8PerfKernels`（类型）
+
+```cpp
+class Utf8PerfKernels final {
+```
+
+文本分类与字符扫描内核。
+
+#### `Utf8PerfKernels::Utf8PerfKernels`（方法）
+
+```cpp
+Utf8PerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `Utf8PerfKernels::Utf8PerfKernelsCountAsciiClasses`（方法）
+
+```cpp
+static void Utf8PerfKernelsCountAsciiClasses(const UInt8* data, SizeType length, SizeType* classes) noexcept
+```
+
+单遍统计 ASCII 数字/大写/小写/空白数量（AVX2 32 字节比较，对比多趟分支遍历）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `classes`：4 项输出计数。
+- 返回：无。
+#### `Utf8PerfKernels::Utf8PerfKernelsCountByte`（方法）
+
+```cpp
+static SizeType Utf8PerfKernelsCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+统计缓冲区中目标字节出现次数（AVX2 32 字节比较 + SWAR 兜底，无分支）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `target`：目标字节。
+- 返回：目标字节出现次数。
+#### `Utf8PerfKernels::Utf8PerfKernelsFindFirstInSet`（方法）
+
+```cpp
+static SizeType Utf8PerfKernelsFindFirstInSet(const UInt8* data, SizeType length, const UInt8* candidates, SizeType count) noexcept
+```
+
+在字节流中定位首个属于候选集合的位置（AVX2 双半字节查表 / SSE2 多候选 / 位图兜底）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `candidates`：候选字节集合。
+- 参数 `count`：候选个数。
+- 返回：首个命中下标；未命中返回 length。
 ## ASL/Text/Utf8Scan.h
 
 #### `Utf8ScanStats`（类型）

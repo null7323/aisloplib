@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 26 |
-| 类型 / 别名 | 64 |
-| 方法 / 函数 | 494 |
+| 头文件 | 27 |
+| 类型 / 别名 | 65 |
+| 方法 / 函数 | 498 |
 | 字段 | 100 |
 | 枚举值 | 69 |
-| 符号总数 | 727 |
-| 已文档化 | 727 |
+| 符号总数 | 732 |
+| 已文档化 | 732 |
 
 ## 头文件
 
@@ -24,6 +24,7 @@
 - `ASL/Drawing/ImageFormat.h`
 - `ASL/Drawing/Primitives.h`
 - `ASL/Drawing/Quantization.h`
+- `ASL/Drawing/RasterPerfKernels.h`
 - `ASL/Drawing/TrueType.h`
 - `ASL/Drawing/Codecs/BmpCodec.h`
 - `ASL/Drawing/Codecs/GifCodec.h`
@@ -3737,6 +3738,60 @@ static void MapToPalette(const UInt32* pixels, SizeType count, const Collections
 - 参数 `count`：像素数。
 - 参数 `palette`：调色板，最多 256 项。
 - 参数 `indices`：输出索引列表（会被重置）。
+## ASL/Drawing/RasterPerfKernels.h
+
+#### `RasterPerfKernels`（类型）
+
+```cpp
+class RasterPerfKernels final {
+```
+
+光栅像素缩放与编码内核。
+
+#### `RasterPerfKernels::RasterPerfKernels`（方法）
+
+```cpp
+RasterPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `RasterPerfKernels::RasterPerfKernelsPrefixSum`（方法）
+
+```cpp
+static void RasterPerfKernelsPrefixSum(const double* src, SizeType length, double* dst) noexcept
+```
+
+就地前缀和（单次运行累加 O(n)，对比逐位置重算 O(n^2)）。
+
+- 参数 `src`：输入数组。
+- 参数 `length`：数组长度。
+- 参数 `dst`：输出前缀和数组。
+- 返回：无。
+#### `RasterPerfKernels::RasterPerfKernelsEncodeHex`（方法）
+
+```cpp
+static void RasterPerfKernelsEncodeHex(const UInt8* src, SizeType length, char* dst) noexcept
+```
+
+把字节序列编码为大写十六进制文本（AVX2 半字节查表，对比格式化输出）。
+
+- 参数 `src`：源字节序列。
+- 参数 `length`：字节个数。
+- 参数 `dst`：输出缓冲，长度至少 2 * length。
+- 返回：无。
+#### `RasterPerfKernels::RasterPerfKernelsCountByte`（方法）
+
+```cpp
+static SizeType RasterPerfKernelsCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+统计缓冲区中目标字节出现次数（AVX2 32 字节比较 + SWAR 兜底，无分支）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `target`：目标字节。
+- 返回：目标字节出现次数。
 ## ASL/Drawing/TrueType.h
 
 #### `TrueTypeFont`（类型）

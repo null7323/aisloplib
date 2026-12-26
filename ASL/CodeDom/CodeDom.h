@@ -192,8 +192,6 @@ namespace ASL::CodeDom
 //  同时提供引号字符串字面量双写与统一行尾追加，保持输出编码一致。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::CodeDom
 {
@@ -212,8 +210,6 @@ namespace ASL::CodeDom
 //  帕斯卡化（按分隔符分词）与非法字符净化，结果保证为合法 ASCII 标识符。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::CodeDom
 {
@@ -475,8 +471,6 @@ namespace ASL::CodeDom
 //  标识符段，提供 IsValid、CountSegments、SegmentAt 与 Join，零分配。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::CodeDom
 {
@@ -612,8 +606,6 @@ namespace ASL::CodeDom
 //  词，单遍给出最大嵌套深度、失配行号与区域数量。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::CodeDom
 {
@@ -833,8 +825,6 @@ namespace ASL::CodeDom
 //  的换行符，使输出行号与原始源码一一对应，并可单独检测或计数注释。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::CodeDom
 {
@@ -1095,8 +1085,6 @@ namespace ASL::CodeDom
 //  行列与级别写入输出缓冲，并可把已有诊断行的前缀拆出供结构化消费。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::CodeDom
 {
@@ -1266,8 +1254,6 @@ namespace ASL::CodeDom
 //  最后一次性 ToString 生成结果，零中间分配。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::CodeDom
 {
@@ -1403,8 +1389,6 @@ namespace ASL::CodeDom
 //  不改输出。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::CodeDom
 {
@@ -1569,8 +1553,6 @@ namespace ASL::CodeDom
 //  零分配。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::CodeDom
 {
@@ -1753,8 +1735,6 @@ namespace ASL::CodeDom
 //  全部零分配。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::CodeDom
 {
@@ -1907,8 +1887,6 @@ namespace ASL::CodeDom
 //  头文件保护宏生成与识别：#ifndef/#define 配对检测
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::CodeDom
 {
@@ -2124,7 +2102,6 @@ namespace ASL::CodeDom
 //  数组，总缩进宽度按整数求和后在写行前一次性输出，栈深溢出显式失败。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::CodeDom
 {
@@ -2221,8 +2198,6 @@ namespace ASL::CodeDom
 //  Raw 直接追加不缩进行，整体缓冲一次预留，适合输出 C/Go/Rust 等块结构代码。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::CodeDom
 {
@@ -2313,8 +2288,6 @@ namespace ASL::CodeDom
 //  C / C++ 保留字识别：C11 关键字、C++20 关键字与已移除候选词
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::CodeDom
 {
@@ -2431,8 +2404,6 @@ namespace ASL::CodeDom
 //  总数，允许容量不足时探测所需条目数。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::CodeDom
 {
@@ -2548,8 +2519,6 @@ namespace ASL::CodeDom
 //  避免反复构造中间字符串。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 #include "CodeTextPerfKernels.h"
 
 namespace ASL::CodeDom

@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 10 |
-| 类型 / 别名 | 29 |
-| 方法 / 函数 | 190 |
+| 头文件 | 11 |
+| 类型 / 别名 | 30 |
+| 方法 / 函数 | 194 |
 | 字段 | 46 |
 | 枚举值 | 43 |
-| 符号总数 | 308 |
-| 已文档化 | 308 |
+| 符号总数 | 313 |
+| 已文档化 | 313 |
 
 ## 头文件
 
@@ -20,6 +20,7 @@
 - `ASL/Network/EndPoint.h`
 - `ASL/Network/IPAddress.h`
 - `ASL/Network/Network.h`
+- `ASL/Network/ProtocolPerfKernels.h`
 - `ASL/Network/Socket.h`
 - `ASL/Network/SocketPlatform.h`
 - `ASL/Network/Tcp.h`
@@ -1616,6 +1617,61 @@ SizeType GetHashCode() const noexcept
 获取 `GetHashCode` 对应的值；只读，不改变对象状态。
 
 - 返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。
+## ASL/Network/ProtocolPerfKernels.h
+
+#### `ProtocolPerfKernels`（类型）
+
+```cpp
+class ProtocolPerfKernels final {
+```
+
+协议文本解析与哈希内核。
+
+#### `ProtocolPerfKernels::ProtocolPerfKernels`（方法）
+
+```cpp
+ProtocolPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `ProtocolPerfKernels::ProtocolPerfKernelsParseUInt32`（方法）
+
+```cpp
+static bool ProtocolPerfKernelsParseUInt32(const char* text, SizeType length, UInt32& out) noexcept
+```
+
+零分配无符号整数解析（指针扫描与溢出前置检查，对比 substr + stoul）。
+
+- 参数 `text`：十进制数字视图。
+- 参数 `length`：字符个数。
+- 参数 `out`：解析结果输出。
+- 返回：解析成功返回 true。
+#### `ProtocolPerfKernels::ProtocolPerfKernelsHash64`（方法）
+
+```cpp
+static UInt64 ProtocolPerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
+#### `ProtocolPerfKernels::ProtocolPerfKernelsFindFirstInSet`（方法）
+
+```cpp
+static SizeType ProtocolPerfKernelsFindFirstInSet(const UInt8* data, SizeType length, const UInt8* candidates, SizeType count) noexcept
+```
+
+在字节流中定位首个属于候选集合的位置（AVX2 双半字节查表 / SSE2 多候选 / 位图兜底）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `candidates`：候选字节集合。
+- 参数 `count`：候选个数。
+- 返回：首个命中下标；未命中返回 length。
 ## ASL/Network/Socket.h
 
 #### `ToNativeAddress`（方法）

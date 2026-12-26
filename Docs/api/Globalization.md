@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 17 |
-| 类型 / 别名 | 42 |
-| 方法 / 函数 | 196 |
+| 头文件 | 18 |
+| 类型 / 别名 | 43 |
+| 方法 / 函数 | 200 |
 | 字段 | 105 |
 | 枚举值 | 32 |
-| 符号总数 | 375 |
-| 已文档化 | 375 |
+| 符号总数 | 380 |
+| 已文档化 | 380 |
 
 ## 头文件
 
@@ -23,6 +23,7 @@
 - `ASL/Globalization/Iban.h`
 - `ASL/Globalization/JulianDay.h`
 - `ASL/Globalization/LocaleFallback.h`
+- `ASL/Globalization/LocaleTextPerfKernels.h`
 - `ASL/Globalization/NumberSpelling.h`
 - `ASL/Globalization/PhoneNumber.h`
 - `ASL/Globalization/PluralRules.h`
@@ -1824,6 +1825,60 @@ static String Resolve( StringView tag, const Collections::List<String>& availabl
 - 参数 `available`：可用标签集合；匹配不区分大小写。
 - 参数 `finalTag`：回退链末项，默认 "und"。
 - 返回：第一个命中的链项；没有任何命中时返回空串。
+## ASL/Globalization/LocaleTextPerfKernels.h
+
+#### `LocaleTextPerfKernels`（类型）
+
+```cpp
+class LocaleTextPerfKernels final {
+```
+
+本地化文本分类与解析内核。
+
+#### `LocaleTextPerfKernels::LocaleTextPerfKernels`（方法）
+
+```cpp
+LocaleTextPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `LocaleTextPerfKernels::LocaleTextPerfKernelsCountAsciiClasses`（方法）
+
+```cpp
+static void LocaleTextPerfKernelsCountAsciiClasses(const UInt8* data, SizeType length, SizeType* classes) noexcept
+```
+
+单遍统计 ASCII 数字/大写/小写/空白数量（AVX2 32 字节比较，对比多趟分支遍历）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `classes`：4 项输出计数。
+- 返回：无。
+#### `LocaleTextPerfKernels::LocaleTextPerfKernelsParseUInt32`（方法）
+
+```cpp
+static bool LocaleTextPerfKernelsParseUInt32(const char* text, SizeType length, UInt32& out) noexcept
+```
+
+零分配无符号整数解析（指针扫描与溢出前置检查，对比 substr + stoul）。
+
+- 参数 `text`：十进制数字视图。
+- 参数 `length`：字符个数。
+- 参数 `out`：解析结果输出。
+- 返回：解析成功返回 true。
+#### `LocaleTextPerfKernels::LocaleTextPerfKernelsHash64`（方法）
+
+```cpp
+static UInt64 LocaleTextPerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
 ## ASL/Globalization/NumberSpelling.h
 
 #### `EnglishUnderTwenty`（字段）

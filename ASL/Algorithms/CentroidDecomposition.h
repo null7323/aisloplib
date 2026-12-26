@@ -21,7 +21,7 @@
 // ============================================================================
 
 #include "../Core/Types.h"
-#include "ArticulationAndBridges.h"
+#include "GraphTheory.h"
 
 namespace ASL::Algorithms
 {

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UiSurface::LastTextDraws（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>UiSurface::LastTextDraws</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/Gui.h</code> · 第 3280 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>UInt64 LastTextDraws() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>上一帧的文本绘制次数（性能观测/回归用）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>UiSurface</code> 实例。 返回类型：<code>UInt64</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UInt64</code></li>
+<li><strong>返回说明</strong>：返回 <code>UInt64</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/Gui.h&quot;
+
+using ExampleType = ASL::Gui::UiSurface;
+ExampleType instance{};
+instance.LastTextDraws();</code></pre>
+<h2>预期结果</h2>
+<p>返回按语义计算得到的数值结果；非法输入时按接口约定返回回退值或错误码。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/UiSurface_UiSurface~c92af8627b.html">UiSurface::UiSurface</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_-UiSurface~407fba1694.html">UiSurface::~UiSurface</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_StartDrag~b728617145.html">UiSurface::StartDrag</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_IsDragging~39cf1b7974.html">UiSurface::IsDragging</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_IsDragPending~26052fefb8.html">UiSurface::IsDragPending</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_DragData~03fe77fe69.html">UiSurface::DragData</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_CancelDrag~e9f44443b3.html">UiSurface::CancelDrag</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_void~4e70cbe143.html">UiSurface::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_void~11a8e41cc2.html">UiSurface::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/UiSurface_DragAdornerEnabled~850400197d.html">UiSurface::DragAdornerEnabled</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/UiSurface_DragThreshold~c197c13959.html">UiSurface::DragThreshold</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/UiSurface_SetRoot~aeb9b8abcd.html">UiSurface::SetRoot</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_GetRoot~b348974511.html">UiSurface::GetRoot</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_Resize~76b06f7698.html">UiSurface::Resize</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_SetDpiScale~fd3a78b3ab.html">UiSurface::SetDpiScale</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_DpiScale~3a37267e01.html">UiSurface::DpiScale</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_LogicalWidth~4f0f3cce07.html">UiSurface::LogicalWidth</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_LogicalHeight~539b692322.html">UiSurface::LogicalHeight</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_Tick~e9a0dfad55.html">UiSurface::Tick</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_Render~947cac7b6f.html">UiSurface::Render</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_SetFontFace~b702e6b980.html">UiSurface::SetFontFace</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_SetDeviceScale~fb589210a9.html">UiSurface::SetDeviceScale</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_DeviceScale~352977d144.html">UiSurface::DeviceScale</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_SetBackend~21acb40dac.html">UiSurface::SetBackend</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_Backend~9f95a1d806.html">UiSurface::Backend</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_Frame~1529635914.html">UiSurface::Frame</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_LastTextDraws~7ac18b9f86.html">UiSurface::LastTextDraws</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_SetPartialRendering~b153687c56.html">UiSurface::SetPartialRendering</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_PartialRendering~8f05143c7c.html">UiSurface::PartialRendering</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/UiSurface_MaxDirtyRegions~863f978645.html">UiSurface::MaxDirtyRegions</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/UiSurface_DirtyRegionCount~17f93ede94.html">UiSurface::DirtyRegionCount</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_Invalidate~0d4da93be9.html">UiSurface::Invalidate</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_InvalidateAll~69ca73d139.html">UiSurface::InvalidateAll</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_Active~309021620a.html">UiSurface::Active</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_HandleMouseMove~e5dc048946.html">UiSurface::HandleMouseMove</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_HandleMouseWheel~52dd8be220.html">UiSurface::HandleMouseWheel</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_HandleMousePressed~da0425bcf6.html">UiSurface::HandleMousePressed</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_HandleMouseReleased~aa7b2c652c.html">UiSurface::HandleMouseReleased</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_HandleKey~282f3cae94.html">UiSurface::HandleKey</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiSurface_SetInputModifiers~ff45545567.html">UiSurface::SetInputModifiers</a> <span class="badge">方法</span></li><li class="muted">… 另有 5 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

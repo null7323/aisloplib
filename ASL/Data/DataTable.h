@@ -48,13 +48,6 @@
 #include "Common/DbCommon.h"
 #include "DataValue.h"
 
-#include "../Core/Types.h"
-#include "../Core/Utility.h"
-#include "../Runtime/Exceptions.h"
-#include "../Runtime/Convert.h"
-#include "../Time/DateTime.h"
-#include "../String.h"
-#include "../Collections/List.h"
 
 #include <algorithm>
 #include <cctype>

@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 50 |
-| 类型 / 别名 | 131 |
-| 方法 / 函数 | 809 |
+| 头文件 | 51 |
+| 类型 / 别名 | 132 |
+| 方法 / 函数 | 813 |
 | 字段 | 70 |
 | 枚举值 | 78 |
-| 符号总数 | 1088 |
-| 已文档化 | 1088 |
+| 符号总数 | 1093 |
+| 已文档化 | 1093 |
 
 ## 头文件
 
@@ -21,6 +21,7 @@
 - `ASL/Data/ColumnFilter.h`
 - `ASL/Data/ColumnMean.h`
 - `ASL/Data/ColumnMinMax.h`
+- `ASL/Data/ColumnPerfKernels.h`
 - `ASL/Data/ColumnRankLite.h`
 - `ASL/Data/ColumnScanKernels.h`
 - `ASL/Data/ColumnStats.h`
@@ -639,6 +640,61 @@ static SizeType CommonPrefixLength(const char* first, SizeType firstLength, cons
 - 参数 `second`：第二串。
 - 参数 `secondLength`：第二串长度。
 - 返回：公共前缀字符数。
+## ASL/Data/ColumnPerfKernels.h
+
+#### `ColumnPerfKernels`（类型）
+
+```cpp
+class ColumnPerfKernels final {
+```
+
+列统计与窗口聚合内核。
+
+#### `ColumnPerfKernels::ColumnPerfKernels`（方法）
+
+```cpp
+ColumnPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `ColumnPerfKernels::ColumnPerfKernelsSlidingSum`（方法）
+
+```cpp
+static void ColumnPerfKernelsSlidingSum(const double* src, SizeType length, SizeType window, double* dst) noexcept
+```
+
+定长滑动窗口和（运行累加器 O(n)，对比逐窗重算 O(n·w)）。
+
+- 参数 `src`：输入数组。
+- 参数 `length`：数组长度。
+- 参数 `window`：窗口宽度。
+- 参数 `dst`：输出数组。
+- 返回：无。
+#### `ColumnPerfKernels::ColumnPerfKernelsCountAsciiClasses`（方法）
+
+```cpp
+static void ColumnPerfKernelsCountAsciiClasses(const UInt8* data, SizeType length, SizeType* classes) noexcept
+```
+
+单遍统计 ASCII 数字/大写/小写/空白数量（AVX2 32 字节比较，对比多趟分支遍历）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `classes`：4 项输出计数。
+- 返回：无。
+#### `ColumnPerfKernels::ColumnPerfKernelsHash64`（方法）
+
+```cpp
+static UInt64 ColumnPerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
 ## ASL/Data/ColumnRankLite.h
 
 #### `ColumnRankLite`（类型）

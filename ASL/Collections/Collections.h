@@ -68,7 +68,7 @@
 //  分配器实例（分配器按类型提供静态入口，见 Memory/Allocator.h）。
 // ============================================================================
 
-#include "IteratorAccess.h"
+#include "SpecializedContainers.h"
 #include "Span.h"
 #include "ArraySegment.h"
 #include "Array.h"
@@ -89,10 +89,9 @@
 #include "BTree.h"
 #include "Treap.h"
 #include "Dictionary.h"
-#include "MultiDictionary.h"
-#include "BidirectionalMap.h"
+#include "AdvancedMaps.h"
 #include "FenwickTree.h"
-#include "SegmentTree.h"
+#include "RangeQueries.h"
 #include "SkipList.h"
 #include "SparseSet.h"
 #include "IntervalTree.h"
@@ -116,7 +115,7 @@
 #include "Frozen/Frozen.h"
 #include "Immutable/Immutable.h"
 #include "DoubleEndedPriorityQueue.h"
-#include "BitpackedVector.h"
+#include "CompactBitStructures.h"
 #include "BloomFilter.h"
 #include "CountingBloomFilter.h"
 #include "PackedBitset.h"
@@ -124,13 +123,9 @@
 #include "RadixTree.h"
 #include "PersistentSegmentTree.h"
 #include "SqrtDecomposition.h"
-#include "LinkedHashMap.h"
-#include "PersistentUnionFind.h"
+#include "PersistentStructures.h"
 #include "WaveletMatrix.h"
-#include "SparseTable2D.h"
-#include "Fenwick2D.h"
-#include "MinMaxStack.h"
-#include "MinMaxQueue.h"
+#include "HeapsAndQueues.h"
 #include "LeftistHeap.h"
 #include "RobinHoodHash.h"
 #include "RadixHeap.h"
@@ -138,14 +133,7 @@
 #include "DaryHeap.h"
 #include "EwahBitmap.h"
 #include "SkewHeap.h"
-#include "BucketQueue.h"
-#include "PersistentStack.h"
-#include "BitSet2D.h"
-#include "PersistentTrie.h"
 #include "PersistentVector.h"
-#include "RollbackUnionFind.h"
-#include "RankSelectBitvector.h"
-#include "RandomAccessList.h"
 
 // ---- 合并自 Collections/BinaryHeap.h ----
 // ============================================================================
@@ -332,7 +320,6 @@ namespace ASL::Collections
 //  仅首尾两个字做部分掩码，并保证尾字未使用位保持为 0。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 #include <cstring>
 
@@ -547,7 +534,6 @@ namespace ASL::Collections
 //  合并低字高位段与高字低位段，并在越界时返回 false 且不修改存储。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Collections
 {
@@ -675,7 +661,6 @@ namespace ASL::Collections
 //  与限量收集置位下标，尾字有效位之外一律屏蔽。
 // ============================================================================
 
-#include "../Core/Types.h"
 #include "../Collections/List.h"
 
 namespace ASL::Collections
@@ -845,7 +830,6 @@ namespace ASL::Collections
 //  起止位掩码合并，查找时先屏蔽起始字再逐字跳过全零字。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Collections
 {
@@ -1053,7 +1037,6 @@ namespace ASL::Collections
 //  数组上维护小顶堆，Push/Pop 均为 O(log n)，并提供过期数量统计。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Collections
 {
@@ -1208,8 +1191,6 @@ namespace ASL::Collections
 //  重哈希时清除，避免探测链退化。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../Collections/List.h"
 
 namespace ASL::Collections
 {
@@ -1482,8 +1463,6 @@ namespace ASL::Collections
 //  比较器必须满足严格弱序；不保证相等元素的原始顺序。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "List.h"
 
 #include <utility>
 
@@ -1687,8 +1666,6 @@ namespace ASL::Collections
 //  false 且不修改输出计数。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../Collections/List.h"
 
 namespace ASL::Collections
 {
@@ -1818,7 +1795,6 @@ namespace ASL::Collections
 //  全部零动态分配。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Collections
 {
@@ -2029,7 +2005,6 @@ namespace ASL::Collections
 //  随即可得，全程零分配且容量不足时显式失败。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Collections
 {
@@ -2184,7 +2159,6 @@ namespace ASL::Collections
 //  提升一次定位顺序统计位置，零额外分配。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Collections
 {
@@ -2300,7 +2274,6 @@ namespace ASL::Collections
 //  连续可读视图（跨尾回绕时给出第一段，调用方循环读取）。
 // ============================================================================
 
-#include "../Core/Types.h"
 #include "../String.h"
 
 namespace ASL::Collections
@@ -2440,7 +2413,6 @@ namespace ASL::Collections
 //  连续存储获得更好的缓存局部性。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Collections
 {
@@ -2582,7 +2554,6 @@ namespace ASL::Collections
 //  再在目标字内逐位定位，边界检查统一钳制。
 // ============================================================================
 
-#include "../Core/Types.h"
 #include "BitsetPerfKernels.h"
 
 namespace ASL::Collections

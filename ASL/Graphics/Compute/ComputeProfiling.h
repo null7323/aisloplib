@@ -13,7 +13,7 @@
 // ============================================================================
 
 #include "../../Core/Types.h"
-#include "ParameterLayout.h"
+#include "ShaderResources.h"
 
 #include <array>
 

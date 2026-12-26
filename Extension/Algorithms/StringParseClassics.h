@@ -24,7 +24,7 @@
 //  空串：atoi 返回 0 且 ok=false；其余返回 0 / "0"；越界统一钳制到 Int32 边界。
 // ============================================================================
 
-#include "../../ASL/Algorithms/StringMatching.h"
+#include "../../ASL/Algorithms/AdvancedStringAlgorithms.h"
 #include "../../ASL/Core/Types.h"
 #include "../../ASL/String.h"
 

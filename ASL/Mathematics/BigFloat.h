@@ -19,7 +19,7 @@
 #include "../Core/Utility.h"
 #include "../String.h"
 #include "BigInt.h"
-#include "Float.h"
+#include "NumericTypes.h"
 
 #include <cmath>
 #include <string>

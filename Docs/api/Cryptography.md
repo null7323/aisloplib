@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 72 |
-| 类型 / 别名 | 183 |
-| 方法 / 函数 | 792 |
+| 头文件 | 73 |
+| 类型 / 别名 | 184 |
+| 方法 / 函数 | 797 |
 | 字段 | 152 |
 | 枚举值 | 52 |
-| 符号总数 | 1179 |
-| 已文档化 | 1179 |
+| 符号总数 | 1185 |
+| 已文档化 | 1185 |
 
 ## 头文件
 
@@ -35,6 +35,7 @@
 - `ASL/Cryptography/CtCompareBytes.h`
 - `ASL/Cryptography/Curves.h`
 - `ASL/Cryptography/DigestMixKernels.h`
+- `ASL/Cryptography/DigestPerfKernels.h`
 - `ASL/Cryptography/Djb2Fingerprint.h`
 - `ASL/Cryptography/Djb2Hash.h`
 - `ASL/Cryptography/Dsa.h`
@@ -3840,6 +3841,60 @@ static UInt32 Avalanche(const UInt8* data, SizeType length, UInt32 seed = 0u) no
 - 参数 `length`：字节数。
 - 参数 `seed`：初始种子。
 - 返回：32 位摘要。
+## ASL/Cryptography/DigestPerfKernels.h
+
+#### `DigestPerfKernels`（类型）
+
+```cpp
+class DigestPerfKernels final {
+```
+
+摘要混合与编码内核。
+
+#### `DigestPerfKernels::DigestPerfKernels`（方法）
+
+```cpp
+DigestPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `DigestPerfKernels::DigestPerfKernelsHash64`（方法）
+
+```cpp
+static UInt64 DigestPerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
+#### `DigestPerfKernels::DigestPerfKernelsEncodeHex`（方法）
+
+```cpp
+static void DigestPerfKernelsEncodeHex(const UInt8* src, SizeType length, char* dst) noexcept
+```
+
+把字节序列编码为大写十六进制文本（AVX2 半字节查表，对比格式化输出）。
+
+- 参数 `src`：源字节序列。
+- 参数 `length`：字节个数。
+- 参数 `dst`：输出缓冲，长度至少 2 * length。
+- 返回：无。
+#### `DigestPerfKernels::DigestPerfKernelsCountByte`（方法）
+
+```cpp
+static SizeType DigestPerfKernelsCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+统计缓冲区中目标字节出现次数（AVX2 32 字节比较 + SWAR 兜底，无分支）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `target`：目标字节。
+- 返回：目标字节出现次数。
 ## ASL/Cryptography/Djb2Fingerprint.h
 
 #### `Djb2Fingerprint`（类型）
@@ -5951,6 +6006,15 @@ static Collections::List<Byte> Compute(const void* data, SizeType length)
 - 参数 `data`：其类型与用途由方法签名决定。
 - 参数 `length`：长度（元素个数或字节数）。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+#### `Sha512RoundConstants`（方法）
+
+```cpp
+inline const UInt64* Sha512RoundConstants() noexcept
+```
+
+SHA-512 / SHA-384 共用的 80 个 64 位轮常数（FIPS 180-4）。
+
+- 返回：指向 80 项常量表的指针，生命周期为静态存储。
 #### `Sha512`（类型）
 
 ```cpp

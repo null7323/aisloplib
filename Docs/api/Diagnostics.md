@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 49 |
-| 类型 / 别名 | 145 |
-| 方法 / 函数 | 682 |
+| 头文件 | 50 |
+| 类型 / 别名 | 146 |
+| 方法 / 函数 | 686 |
 | 字段 | 141 |
 | 枚举值 | 72 |
-| 符号总数 | 1040 |
-| 已文档化 | 1040 |
+| 符号总数 | 1045 |
+| 已文档化 | 1045 |
 
 ## 头文件
 
@@ -39,6 +39,7 @@
 - `ASL/Diagnostics/LogSeverity.h`
 - `ASL/Diagnostics/LogTemplateHash.h`
 - `ASL/Diagnostics/MetricDelta.h`
+- `ASL/Diagnostics/MetricPerfKernels.h`
 - `ASL/Diagnostics/MetricSummary.h`
 - `ASL/Diagnostics/Metrics.h`
 - `ASL/Diagnostics/PercentileFromSorted.h`
@@ -3793,6 +3794,60 @@ static SizeType Compute(const UInt64* samples, SizeType count, UInt64* deltas)
 - 参数 `count`：样本个数。
 - 参数 `deltas`：输出增量数组，长度至少为 count - 1。
 - 返回：输出增量个数；样本不足 2 个返回 0。
+## ASL/Diagnostics/MetricPerfKernels.h
+
+#### `MetricPerfKernels`（类型）
+
+```cpp
+class MetricPerfKernels final {
+```
+
+指标采样与统计内核。
+
+#### `MetricPerfKernels::MetricPerfKernels`（方法）
+
+```cpp
+MetricPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `MetricPerfKernels::MetricPerfKernelsSlidingSum`（方法）
+
+```cpp
+static void MetricPerfKernelsSlidingSum(const double* src, SizeType length, SizeType window, double* dst) noexcept
+```
+
+定长滑动窗口和（运行累加器 O(n)，对比逐窗重算 O(n·w)）。
+
+- 参数 `src`：输入数组。
+- 参数 `length`：数组长度。
+- 参数 `window`：窗口宽度。
+- 参数 `dst`：输出数组。
+- 返回：无。
+#### `MetricPerfKernels::MetricPerfKernelsEvaluatePoly`（方法）
+
+```cpp
+static double MetricPerfKernelsEvaluatePoly(double x, const double* c) noexcept
+```
+
+7 次多项式求值（Estrin 树形分治，缩短关键路径，对比 Horner 链）。
+
+- 参数 `x`：求值点。
+- 参数 `c`：8 项系数数组（从常数项起）。
+- 返回：多项式值。
+#### `MetricPerfKernels::MetricPerfKernelsHash64`（方法）
+
+```cpp
+static UInt64 MetricPerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
 ## ASL/Diagnostics/MetricSummary.h
 
 #### `MetricSummary`（类型）

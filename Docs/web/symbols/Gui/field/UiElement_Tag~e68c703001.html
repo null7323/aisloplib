@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UiElement::Tag（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Gui.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Gui.html">Gui</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>UiElement::Tag</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Gui/Gui.h</code> · 第 149 行 · 命名空间 <code>ASL::Gui</code></p>
+<h2>签名</h2>
+<pre><code>String Tag</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>用户数据标签（对应 WPF FrameworkElement.Tag）。</p><h3>要点</h3><p>字段类型：<code>String Tag</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Gui/Gui.h&quot;
+
+using ExampleType = ASL::Gui::UiElement;
+ExampleType value{};
+auto field = value.Tag;  // 字段类型：String Tag</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Gui/method/UiElement_-UiElement~3fe471669e.html">UiElement::~UiElement</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiElement_void~30f0c1bb8b.html">UiElement::void</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/UiElement_DesiredWidth~dece019c38.html">UiElement::DesiredWidth</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/UiElement_DesiredHeight~0dbe360f4a.html">UiElement::DesiredHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/UiElement_MinWidth~76b3aae47a.html">UiElement::MinWidth</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/UiElement_MinHeight~983954df8b.html">UiElement::MinHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/UiElement_MaxWidth~f280d39b08.html">UiElement::MaxWidth</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/UiElement_MaxHeight~2c761b93a4.html">UiElement::MaxHeight</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/UiElement_Margin~52c0f7dcc6.html">UiElement::Margin</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/UiElement_Padding~18f36b61f3.html">UiElement::Padding</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/UiElement_HorizontalAlignment~ef75ba5c22.html">UiElement::HorizontalAlignment</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/UiElement_VerticalAlignment~7e65b7b8a8.html">UiElement::VerticalAlignment</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/UiElement_HorizontalContentAlignment~b8ae8a360f.html">UiElement::HorizontalContentAlignment</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/UiElement_VerticalContentAlignment~7a579ee3bc.html">UiElement::VerticalContentAlignment</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/UiElement_FontFamily~4548348b5a.html">UiElement::FontFamily</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/UiElement_FontSize~11a1c89079.html">UiElement::FontSize</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/UiElement_FontStyle~8b445c3af1.html">UiElement::FontStyle</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/UiElement_FontOverride~6003b03eb2.html">UiElement::FontOverride</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/UiElement_Visibility~fb4515d277.html">UiElement::Visibility</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/UiElement_IsEnabled~10e95abf2d.html">UiElement::IsEnabled</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/UiElement_Name~e059e3d30d.html">UiElement::Name</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/UiElement_ToolTip~4c2529dfe7.html">UiElement::ToolTip</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/UiElement_Tag~e68c703001.html">UiElement::Tag</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/UiElement_AccessKey~24f171e91c.html">UiElement::AccessKey</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/UiElement_SetAccessKey~c9e97bd114.html">UiElement::SetAccessKey</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiElement_OnAccessKey~801950f321.html">UiElement::OnAccessKey</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/UiElement_AutomationName~ca4d2d9ccc.html">UiElement::AutomationName</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/UiElement_AutomationHelpText~f96428d19d.html">UiElement::AutomationHelpText</a> <span class="badge">字段</span></li><li><a href="../../Gui/method/UiElement_GetAutomationName~d61dece43f.html">UiElement::GetAutomationName</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiElement_SetWidth~2d0a8a8db2.html">UiElement::SetWidth</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiElement_SetHeight~9366f4845f.html">UiElement::SetHeight</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiElement_SetMargin~ec7db3fb78.html">UiElement::SetMargin</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiElement_SetPadding~daae505d69.html">UiElement::SetPadding</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiElement_SetVisibility~161bdfc3c2.html">UiElement::SetVisibility</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiElement_SetHorizontalAlignment~36a39335dd.html">UiElement::SetHorizontalAlignment</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiElement_SetVerticalAlignment~e62734c0a1.html">UiElement::SetVerticalAlignment</a> <span class="badge">方法</span></li><li><a href="../../Gui/method/UiElement_SetIsEnabled~525837df1a.html">UiElement::SetIsEnabled</a> <span class="badge">方法</span></li><li><a href="../../Gui/field/UiElement_Background~cfe722a46b.html">UiElement::Background</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/UiElement_BorderBrush~2632d090f1.html">UiElement::BorderBrush</a> <span class="badge">字段</span></li><li><a href="../../Gui/field/UiElement_BorderThickness~4610129fb7.html">UiElement::BorderThickness</a> <span class="badge">字段</span></li><li class="muted">… 另有 74 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

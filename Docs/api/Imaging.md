@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 29 |
-| 类型 / 别名 | 73 |
-| 方法 / 函数 | 312 |
+| 头文件 | 30 |
+| 类型 / 别名 | 74 |
+| 方法 / 函数 | 316 |
 | 字段 | 189 |
 | 枚举值 | 48 |
-| 符号总数 | 622 |
-| 已文档化 | 622 |
+| 符号总数 | 627 |
+| 已文档化 | 627 |
 
 ## 头文件
 
@@ -33,6 +33,7 @@
 - `ASL/Imaging/Pam.h`
 - `ASL/Imaging/Pcx.h`
 - `ASL/Imaging/Pfm.h`
+- `ASL/Imaging/PixelRowPerfKernels.h`
 - `ASL/Imaging/PngCodec.h`
 - `ASL/Imaging/Processing.h`
 - `ASL/Imaging/Qoi.h`
@@ -3838,6 +3839,61 @@ static bool Encode(const PfmImage& image, std::vector<UInt8>& output)
 - 参数 `image`：浮点 RGB 图像；Color=false 时只写红通道。
 - 参数 `output`：输出字节（覆盖旧内容）。
 - 返回：尺寸、样本与数组长度合法时返回 true。
+## ASL/Imaging/PixelRowPerfKernels.h
+
+#### `PixelRowPerfKernels`（类型）
+
+```cpp
+class PixelRowPerfKernels final {
+```
+
+像素行处理与编码内核。
+
+#### `PixelRowPerfKernels::PixelRowPerfKernels`（方法）
+
+```cpp
+PixelRowPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `PixelRowPerfKernels::PixelRowPerfKernelsPrefixSum`（方法）
+
+```cpp
+static void PixelRowPerfKernelsPrefixSum(const double* src, SizeType length, double* dst) noexcept
+```
+
+就地前缀和（单次运行累加 O(n)，对比逐位置重算 O(n^2)）。
+
+- 参数 `src`：输入数组。
+- 参数 `length`：数组长度。
+- 参数 `dst`：输出前缀和数组。
+- 返回：无。
+#### `PixelRowPerfKernels::PixelRowPerfKernelsEncodeHex`（方法）
+
+```cpp
+static void PixelRowPerfKernelsEncodeHex(const UInt8* src, SizeType length, char* dst) noexcept
+```
+
+把字节序列编码为大写十六进制文本（AVX2 半字节查表，对比格式化输出）。
+
+- 参数 `src`：源字节序列。
+- 参数 `length`：字节个数。
+- 参数 `dst`：输出缓冲，长度至少 2 * length。
+- 返回：无。
+#### `PixelRowPerfKernels::PixelRowPerfKernelsSlidingSum`（方法）
+
+```cpp
+static void PixelRowPerfKernelsSlidingSum(const double* src, SizeType length, SizeType window, double* dst) noexcept
+```
+
+定长滑动窗口和（运行累加器 O(n)，对比逐窗重算 O(n·w)）。
+
+- 参数 `src`：输入数组。
+- 参数 `length`：数组长度。
+- 参数 `window`：窗口宽度。
+- 参数 `dst`：输出数组。
+- 返回：无。
 ## ASL/Imaging/PngCodec.h
 
 #### `PngColorType`（类型）

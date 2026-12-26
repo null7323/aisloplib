@@ -6,14 +6,7 @@
 //  硬件感知 / 算法优化内核：与同语义参考实现逐项对拍，避免 *Fast 命名。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include <cmath>
-#include <cstdio>
-#include <cstring>
-#include <string>
-#if defined(__SSE2__) || defined(_M_X64)
-#include <emmintrin.h>
-#endif
+#include "../Core/PerfKernelCommon.h"
 
 namespace ASL::SignalProcessing
 {
@@ -32,19 +25,7 @@ namespace ASL::SignalProcessing
         /// <returns>无。</returns>
         static void DspPerfKernelsSlidingSum(const double* src, SizeType length, SizeType window, double* dst) noexcept
         {
-            if (src == nullptr || dst == nullptr || length == 0 || window == 0) { return; }
-            double acc = 0.0;
-            SizeType i = 0;
-            for (; i < window && i < length; ++i)
-            {
-                acc += src[i];
-                dst[i] = acc;
-            }
-            for (; i < length; ++i)
-            {
-                acc += src[i] - src[i - window];
-                dst[i] = acc;
-            }
+            ::ASL::KernelDetail::SlidingSum(src, length, window, dst);
         }
 
         /// <summary>就地前缀和（单次运行累加 O(n)，对比逐位置重算 O(n^2)）。</summary>
@@ -54,13 +35,7 @@ namespace ASL::SignalProcessing
         /// <returns>无。</returns>
         static void DspPerfKernelsPrefixSum(const double* src, SizeType length, double* dst) noexcept
         {
-            if (src == nullptr || dst == nullptr || length == 0) { return; }
-            double acc = 0.0;
-            for (SizeType i = 0; i < length; ++i)
-            {
-                acc += src[i];
-                dst[i] = acc;
-            }
+            ::ASL::KernelDetail::PrefixSum(src, length, dst);
         }
 
         /// <summary>7 次多项式求值（Estrin 树形分治，缩短关键路径，对比 Horner 链）。</summary>
@@ -69,12 +44,7 @@ namespace ASL::SignalProcessing
         /// <returns>多项式值。</returns>
         [[nodiscard]] static double DspPerfKernelsEvaluatePoly(double x, const double* c) noexcept
         {
-            if (c == nullptr) { return 0.0; }
-            const double x2 = x * x;
-            const double x4 = x2 * x2;
-            const double low = (c[0] + c[1] * x) + x2 * (c[2] + c[3] * x);
-            const double high = (c[4] + c[5] * x) + x2 * (c[6] + c[7] * x);
-            return low + x4 * high;
+            return ::ASL::KernelDetail::EvaluatePoly(x, c);
         }
 
     };

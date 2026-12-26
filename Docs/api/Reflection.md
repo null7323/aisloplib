@@ -4,17 +4,18 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 10 |
-| 类型 / 别名 | 35 |
-| 方法 / 函数 | 333 |
+| 头文件 | 11 |
+| 类型 / 别名 | 36 |
+| 方法 / 函数 | 337 |
 | 字段 | 47 |
 | 枚举值 | 88 |
-| 符号总数 | 503 |
-| 已文档化 | 503 |
+| 符号总数 | 508 |
+| 已文档化 | 508 |
 
 ## 头文件
 
 - `ASL/Reflection/Activator.h`
+- `ASL/Reflection/MetadataPerfKernels.h`
 - `ASL/Reflection/Reflection.h`
 - `ASL/Reflection/TypeInfo.h`
 - `ASL/Reflection/TypeRegistry.h`
@@ -142,6 +143,57 @@ static void Clear()
 清空注册表（测试用）
 
 - 返回：条件成立时返回 `true`，否则返回 `false`。
+## ASL/Reflection/MetadataPerfKernels.h
+
+#### `MetadataPerfKernels`（类型）
+
+```cpp
+class MetadataPerfKernels final {
+```
+
+元数据名字哈希与位内核。
+
+#### `MetadataPerfKernels::MetadataPerfKernels`（方法）
+
+```cpp
+MetadataPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `MetadataPerfKernels::MetadataPerfKernelsHash64`（方法）
+
+```cpp
+static UInt64 MetadataPerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
+#### `MetadataPerfKernels::MetadataPerfKernelsPopCountWords`（方法）
+
+```cpp
+static SizeType MetadataPerfKernelsPopCountWords(const UInt64* words, SizeType count) noexcept
+```
+
+批量 64 位字置位统计（AVX2 半字节查表 + SWAR 兜底，对比逐位循环）。
+
+- 参数 `words`：64 位字数组。
+- 参数 `count`：字个数。
+- 返回：置位总数。
+#### `MetadataPerfKernels::MetadataPerfKernelsTrailingZeros64`（方法）
+
+```cpp
+static int MetadataPerfKernelsTrailingZeros64(UInt64 value) noexcept
+```
+
+64 位尾部零计数（De Bruijn 乘法查表，O(1) 无循环）。
+
+- 参数 `value`：输入 64 位字。
+- 返回：尾部连续零位个数；输入 0 返回 64。
 ## ASL/Reflection/TypeInfo.h
 
 #### `FieldCodec`（类型）

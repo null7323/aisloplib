@@ -38,21 +38,13 @@
 //  `Runtime/Simd.h`。
 // ============================================================================
 
-#include "BranchPredictor.h"
-#include "CacheSimulator.h"
-#include "PageTableWalker.h"
+#include "HardwareSimulators.h"
 #include "RegisterFieldCodec.h"
 #include "HardwareInfo.h"
-#include "DramSimulator.h"
 #include "SmbiosParser.h"
-#include "PipelineSimulator.h"
-#include "EccSimulator.h"
 #include "MemoryInterleave.h"
 #include "TscClock.h"
 #include "CpuTopology.h"
-#include "VirtualI2c.h"
-#include "VirtualUart.h"
-#include "VirtualTimer.h"
-#include "VirtualGpio.h"
+#include "VirtualDevices.h"
 #include "MesiCoherence.h"
 #include "CpuBitsPerfKernels.h"

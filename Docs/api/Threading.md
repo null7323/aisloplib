@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 32 |
-| 类型 / 别名 | 121 |
-| 方法 / 函数 | 717 |
+| 头文件 | 25 |
+| 类型 / 别名 | 122 |
+| 方法 / 函数 | 721 |
 | 字段 | 68 |
 | 枚举值 | 5 |
-| 符号总数 | 911 |
-| 已文档化 | 911 |
+| 符号总数 | 916 |
+| 已文档化 | 916 |
 
 ## 头文件
 
@@ -20,22 +20,16 @@
 - `ASL/Threading/ChannelMpmc.h`
 - `ASL/Threading/ConcurrentQueue.h`
 - `ASL/Threading/Context.h`
-- `ASL/Threading/CountDownLatch.h`
 - `ASL/Threading/CountdownEvent.h`
-- `ASL/Threading/CountingSemaphore.h`
-- `ASL/Threading/CyclicBarrier.h`
 - `ASL/Threading/Deadline.h`
-- `ASL/Threading/FuturePromiseLite.h`
-- `ASL/Threading/HazardPointer.h`
 - `ASL/Threading/Interlocked.h`
-- `ASL/Threading/Lock.h`
 - `ASL/Threading/Parallel.h`
 - `ASL/Threading/RateLimitedQueue.h`
 - `ASL/Threading/RateLimiting.h`
 - `ASL/Threading/ResiliencePatterns.h`
-- `ASL/Threading/SequenceLock.h`
 - `ASL/Threading/Slim.h`
 - `ASL/Threading/SpinLock.h`
+- `ASL/Threading/SyncBitsPerfKernels.h`
 - `ASL/Threading/Synchronization.h`
 - `ASL/Threading/Task.h`
 - `ASL/Threading/TaskExtensions.h`
@@ -43,7 +37,6 @@
 - `ASL/Threading/ThreadPool.h`
 - `ASL/Threading/ThreadPrimitives.h`
 - `ASL/Threading/Threading.h`
-- `ASL/Threading/TokenBucketLimiter.h`
 - `ASL/Threading/WorkStealingPool.h`
 - `ASL/Threading/Tasks/Dataflow/Dataflow.h`
 
@@ -5313,6 +5306,58 @@ Scope EnterScope()
 提供 `EnterScope` 相关的功能；具体语义见实现。
 
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Threading/SyncBitsPerfKernels.h
+
+#### `SyncBitsPerfKernels`（类型）
+
+```cpp
+class SyncBitsPerfKernels final {
+```
+
+同步位图与等待统计内核。
+
+#### `SyncBitsPerfKernels::SyncBitsPerfKernels`（方法）
+
+```cpp
+SyncBitsPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `SyncBitsPerfKernels::SyncBitsPerfKernelsPopCountWords`（方法）
+
+```cpp
+static SizeType SyncBitsPerfKernelsPopCountWords(const UInt64* words, SizeType count) noexcept
+```
+
+批量 64 位字置位统计（AVX2 半字节查表 + SWAR 兜底，对比逐位循环）。
+
+- 参数 `words`：64 位字数组。
+- 参数 `count`：字个数。
+- 返回：置位总数。
+#### `SyncBitsPerfKernels::SyncBitsPerfKernelsTrailingZeros64`（方法）
+
+```cpp
+static int SyncBitsPerfKernelsTrailingZeros64(UInt64 value) noexcept
+```
+
+64 位尾部零计数（De Bruijn 乘法查表，O(1) 无循环）。
+
+- 参数 `value`：输入 64 位字。
+- 返回：尾部连续零位个数；输入 0 返回 64。
+#### `SyncBitsPerfKernels::SyncBitsPerfKernelsSlidingSum`（方法）
+
+```cpp
+static void SyncBitsPerfKernelsSlidingSum(const double* src, SizeType length, SizeType window, double* dst) noexcept
+```
+
+定长滑动窗口和（运行累加器 O(n)，对比逐窗重算 O(n·w)）。
+
+- 参数 `src`：输入数组。
+- 参数 `length`：数组长度。
+- 参数 `window`：窗口宽度。
+- 参数 `dst`：输出数组。
+- 返回：无。
 ## ASL/Threading/Synchronization.h
 
 #### `ToChrono`（方法）

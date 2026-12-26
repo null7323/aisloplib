@@ -4,18 +4,19 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 10 |
-| 类型 / 别名 | 46 |
-| 方法 / 函数 | 73 |
+| 头文件 | 11 |
+| 类型 / 别名 | 47 |
+| 方法 / 函数 | 77 |
 | 字段 | 168 |
 | 枚举值 | 126 |
-| 符号总数 | 413 |
-| 已文档化 | 413 |
+| 符号总数 | 418 |
+| 已文档化 | 418 |
 
 ## 头文件
 
 - `ASL/ReverseEngineering/Arm32Decoder.h`
 - `ASL/ReverseEngineering/Arm64Decoder.h`
+- `ASL/ReverseEngineering/BinaryPatternPerfKernels.h`
 - `ASL/ReverseEngineering/BytePattern.h`
 - `ASL/ReverseEngineering/CoffSymbols.h`
 - `ASL/ReverseEngineering/DwarfLineTable.h`
@@ -1038,6 +1039,61 @@ static bool IsBlockTerminator(const Arm64Instruction& instruction, UInt64 addres
 - 参数 `instruction`：已解码的指令。
 - 返回：是终结指令返回 true。
 - 说明：这里的判据只包含**无条件**的终结：`ret`、`br`、以及指向非下一条的 无条件 `b`。条件分支、`bl`/`blr` 是**不**终结基本块的 —— 它们都还有一条「不跳」的后继。把条件分支当终结会让基本块切分 凭空少一半后继，后续的数据流分析随之全错。
+## ASL/ReverseEngineering/BinaryPatternPerfKernels.h
+
+#### `BinaryPatternPerfKernels`（类型）
+
+```cpp
+class BinaryPatternPerfKernels final {
+```
+
+二进制模式扫描与编码内核。
+
+#### `BinaryPatternPerfKernels::BinaryPatternPerfKernels`（方法）
+
+```cpp
+BinaryPatternPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `BinaryPatternPerfKernels::BinaryPatternPerfKernelsFindFirstInSet`（方法）
+
+```cpp
+static SizeType BinaryPatternPerfKernelsFindFirstInSet(const UInt8* data, SizeType length, const UInt8* candidates, SizeType count) noexcept
+```
+
+在字节流中定位首个属于候选集合的位置（AVX2 双半字节查表 / SSE2 多候选 / 位图兜底）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `candidates`：候选字节集合。
+- 参数 `count`：候选个数。
+- 返回：首个命中下标；未命中返回 length。
+#### `BinaryPatternPerfKernels::BinaryPatternPerfKernelsEncodeHex`（方法）
+
+```cpp
+static void BinaryPatternPerfKernelsEncodeHex(const UInt8* src, SizeType length, char* dst) noexcept
+```
+
+把字节序列编码为大写十六进制文本（AVX2 半字节查表，对比格式化输出）。
+
+- 参数 `src`：源字节序列。
+- 参数 `length`：字节个数。
+- 参数 `dst`：输出缓冲，长度至少 2 * length。
+- 返回：无。
+#### `BinaryPatternPerfKernels::BinaryPatternPerfKernelsCountByte`（方法）
+
+```cpp
+static SizeType BinaryPatternPerfKernelsCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+统计缓冲区中目标字节出现次数（AVX2 32 字节比较 + SWAR 兜底，无分支）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `target`：目标字节。
+- 返回：目标字节出现次数。
 ## ASL/ReverseEngineering/BytePattern.h
 
 #### `CompiledPattern`（类型）

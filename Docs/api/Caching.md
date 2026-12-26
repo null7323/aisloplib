@@ -4,16 +4,17 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 6 |
-| 类型 / 别名 | 30 |
-| 方法 / 函数 | 146 |
+| 头文件 | 7 |
+| 类型 / 别名 | 31 |
+| 方法 / 函数 | 150 |
 | 字段 | 17 |
 | 枚举值 | 8 |
-| 符号总数 | 201 |
-| 已文档化 | 201 |
+| 符号总数 | 206 |
+| 已文档化 | 206 |
 
 ## 头文件
 
+- `ASL/Caching/CacheKeyPerfKernels.h`
 - `ASL/Caching/CacheStrategies.h`
 - `ASL/Caching/Caching.h`
 - `ASL/Caching/LruTtlCache.h`
@@ -21,6 +22,62 @@
 - `ASL/Caching/ObjectPool.h`
 - `ASL/Caching/TieredCache.h`
 
+## ASL/Caching/CacheKeyPerfKernels.h
+
+#### `CacheKeyPerfKernels`（类型）
+
+```cpp
+class CacheKeyPerfKernels final {
+```
+
+缓存键哈希与过期窗口内核。
+
+#### `CacheKeyPerfKernels::CacheKeyPerfKernels`（方法）
+
+```cpp
+CacheKeyPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `CacheKeyPerfKernels::CacheKeyPerfKernelsHash64`（方法）
+
+```cpp
+static UInt64 CacheKeyPerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
+#### `CacheKeyPerfKernels::CacheKeyPerfKernelsSlidingSum`（方法）
+
+```cpp
+static void CacheKeyPerfKernelsSlidingSum(const double* src, SizeType length, SizeType window, double* dst) noexcept
+```
+
+定长滑动窗口和（运行累加器 O(n)，对比逐窗重算 O(n·w)）。
+
+- 参数 `src`：输入数组。
+- 参数 `length`：数组长度。
+- 参数 `window`：窗口宽度。
+- 参数 `dst`：输出数组。
+- 返回：无。
+#### `CacheKeyPerfKernels::CacheKeyPerfKernelsFindFirstInSet`（方法）
+
+```cpp
+static SizeType CacheKeyPerfKernelsFindFirstInSet(const UInt8* data, SizeType length, const UInt8* candidates, SizeType count) noexcept
+```
+
+在字节流中定位首个属于候选集合的位置（AVX2 双半字节查表 / SSE2 多候选 / 位图兜底）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `candidates`：候选字节集合。
+- 参数 `count`：候选个数。
+- 返回：首个命中下标；未命中返回 length。
 ## ASL/Caching/CacheStrategies.h
 
 #### `CacheStatistics`（类型）

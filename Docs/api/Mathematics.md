@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 111 |
-| 类型 / 别名 | 385 |
-| 方法 / 函数 | 2148 |
+| 头文件 | 93 |
+| 类型 / 别名 | 386 |
+| 方法 / 函数 | 2152 |
 | 字段 | 655 |
 | 枚举值 | 54 |
-| 符号总数 | 3242 |
-| 已文档化 | 3242 |
+| 符号总数 | 3247 |
+| 已文档化 | 3247 |
 
 ## 头文件
 
@@ -25,40 +25,30 @@
 - `ASL/Mathematics/BigIntCore.h`
 - `ASL/Mathematics/BigModOps.h`
 - `ASL/Mathematics/BoundaryValue.h`
-- `ASL/Mathematics/BrentMinimizer.h`
 - `ASL/Mathematics/CoinProblem.h`
 - `ASL/Mathematics/Combinatorics.h`
 - `ASL/Mathematics/ComputationalGeometry.h`
-- `ASL/Mathematics/ConjugateGradient.h`
 - `ASL/Mathematics/ConsistentHash.h`
 - `ASL/Mathematics/ConstrainedOptimization.h`
 - `ASL/Mathematics/CountMinSketch.h`
-- `ASL/Mathematics/CountSketch.h`
 - `ASL/Mathematics/DdSketch.h`
 - `ASL/Mathematics/DistributionFitting.h`
 - `ASL/Mathematics/Distributions.h`
 - `ASL/Mathematics/Dual.h`
 - `ASL/Mathematics/EmpiricalDistribution.h`
-- `ASL/Mathematics/FixedPointDecimal.h`
-- `ASL/Mathematics/Float.h`
 - `ASL/Mathematics/Fourier.h`
-- `ASL/Mathematics/GaussNewtonFit.h`
 - `ASL/Mathematics/GeoSpatial.h`
-- `ASL/Mathematics/GoldenSectionSearch.h`
 - `ASL/Mathematics/GraphAdvanced.h`
 - `ASL/Mathematics/GraphAlgorithms.h`
 - `ASL/Mathematics/GraphShortestPaths.h`
 - `ASL/Mathematics/HiddenMarkovModel.h`
 - `ASL/Mathematics/HyperLogLogSketch.h`
-- `ASL/Mathematics/ImpartialGames.h`
 - `ASL/Mathematics/Int128.h`
-- `ASL/Mathematics/Integer.h`
 - `ASL/Mathematics/IntegerExpansion.h`
 - `ASL/Mathematics/IntegerLattice.h`
 - `ASL/Mathematics/Interpolation.h`
 - `ASL/Mathematics/Interval.h`
 - `ASL/Mathematics/IntervalSet.h`
-- `ASL/Mathematics/Josephus.h`
 - `ASL/Mathematics/KahanSum.h`
 - `ASL/Mathematics/KalmanFilter.h`
 - `ASL/Mathematics/Kriging.h`
@@ -66,44 +56,36 @@
 - `ASL/Mathematics/LinearAlgebraLite.h`
 - `ASL/Mathematics/LinearProgramming.h`
 - `ASL/Mathematics/MarkovChain.h`
+- `ASL/Mathematics/MathKernelPerfKernels.h`
 - `ASL/Mathematics/Mathematics.h`
 - `ASL/Mathematics/Matrix.h`
 - `ASL/Mathematics/MatrixDecomposition.h`
 - `ASL/Mathematics/MatrixDiagExtract.h`
 - `ASL/Mathematics/MatrixFunctions.h`
-- `ASL/Mathematics/MatrixProfile.h`
 - `ASL/Mathematics/MatrixRowDot.h`
 - `ASL/Mathematics/MatrixScaleInPlace.h`
 - `ASL/Mathematics/MatrixTraceLite.h`
 - `ASL/Mathematics/MinHash.h`
 - `ASL/Mathematics/ModularArithmetic.h`
 - `ASL/Mathematics/ModularPolynomial.h`
-- `ASL/Mathematics/MonteCarlo.h`
-- `ASL/Mathematics/MullerMethod.h`
-- `ASL/Mathematics/NelderMead.h`
 - `ASL/Mathematics/NetworkFlow.h`
 - `ASL/Mathematics/NonlinearLeastSquares.h`
 - `ASL/Mathematics/NumberTheory.h`
-- `ASL/Mathematics/NumberTheoryFunctions.h`
 - `ASL/Mathematics/NumericTypes.h`
 - `ASL/Mathematics/Numerical.h`
 - `ASL/Mathematics/NumericalAlgebra.h`
 - `ASL/Mathematics/OdeSolver.h`
 - `ASL/Mathematics/Optimization.h`
 - `ASL/Mathematics/OptimizationMethods.h`
-- `ASL/Mathematics/PartitionNumbers.h`
-- `ASL/Mathematics/PermutationRank.h`
 - `ASL/Mathematics/Polynomial.h`
 - `ASL/Mathematics/Quadrature.h`
 - `ASL/Mathematics/Rational.h`
 - `ASL/Mathematics/RationalApproximation.h`
-- `ASL/Mathematics/ReservoirSampler.h`
 - `ASL/Mathematics/RobustStatistics.h`
 - `ASL/Mathematics/Sampling.h`
 - `ASL/Mathematics/SamplingAndSketches.h`
 - `ASL/Mathematics/SatSolving.h`
 - `ASL/Mathematics/ScalarTraits.h`
-- `ASL/Mathematics/SecantMethod.h`
 - `ASL/Mathematics/SequentialMonteCarlo.h`
 - `ASL/Mathematics/Series.h`
 - `ASL/Mathematics/SimHash.h`
@@ -13478,6 +13460,58 @@ Row ExpectedHittingTimes(SizeType target) const
 
 - 参数 `target`：目标状态。
 - 返回：长度为状态数的期望步数。
+## ASL/Mathematics/MathKernelPerfKernels.h
+
+#### `MathKernelPerfKernels`（类型）
+
+```cpp
+class MathKernelPerfKernels final {
+```
+
+多项式与近似数值内核。
+
+#### `MathKernelPerfKernels::MathKernelPerfKernels`（方法）
+
+```cpp
+MathKernelPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `MathKernelPerfKernels::MathKernelPerfKernelsEvaluatePoly`（方法）
+
+```cpp
+static double MathKernelPerfKernelsEvaluatePoly(double x, const double* c) noexcept
+```
+
+7 次多项式求值（Estrin 树形分治，缩短关键路径，对比 Horner 链）。
+
+- 参数 `x`：求值点。
+- 参数 `c`：8 项系数数组（从常数项起）。
+- 返回：多项式值。
+#### `MathKernelPerfKernels::MathKernelPerfKernelsApproxInvSqrt`（方法）
+
+```cpp
+static double MathKernelPerfKernelsApproxInvSqrt(double x) noexcept
+```
+
+快速倒数平方根（指数折半初值 + 一次 Newton 迭代，相对误差约 1e-3）。
+
+- 参数 `x`：正实数。
+- 返回：1 / sqrt(x) 的近似值；x 非正返回 0。
+#### `MathKernelPerfKernels::MathKernelPerfKernelsBlockedMatMul4`（方法）
+
+```cpp
+static void MathKernelPerfKernelsBlockedMatMul4(const double* a, const double* b, double* out, SizeType n) noexcept
+```
+
+4x4 分块矩阵乘加（寄存器累加 + AVX2 4 路，对比朴素三重循环）。
+
+- 参数 `a`：左矩阵（row-major，维度 n×n）。
+- 参数 `b`：右矩阵（row-major，维度 n×n）。
+- 参数 `out`：结果矩阵（row-major，维度 n×n）。
+- 参数 `n`：矩阵阶数（4 的倍数）。
+- 返回：无。
 ## ASL/Mathematics/Mathematics.h
 
 #### `ClampArray`（类型）
@@ -13624,6 +13658,7 @@ e^x 近似。
 
 - 参数 `x`：指数。
 - 返回：e^x；下溢返回 0，上溢返回极大值。
+- 说明：使用 magic-number 就近取整（无分支）把 x 归一化到 |r| <= ln2/2， 再用 7 阶 Estrin 多项式并行求值，最后把整数指数直接加到 double 的 指数位域（一次整数加法替代乘法缩放）。相对误差约 2.6e-9。
 #### `ExpApprox::Exp2`（方法）
 
 ```cpp
@@ -13634,6 +13669,7 @@ static double Exp2(double x) noexcept
 
 - 参数 `x`：指数。
 - 返回：2^x；溢出返回极大值，下溢返回 0。
+- 说明：直接由 x 取整得到指数位与 |r| <= 1/2 的小数部分，免去与 ln2 的往返换算。
 #### `ExpApprox::Log`（方法）
 
 ```cpp

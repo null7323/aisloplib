@@ -365,7 +365,6 @@ namespace ASL::Memory
 //  任意 2 的幂对齐、快照回退（Mark/Rewind）与整块重置，全程零额外分配。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 #include <cstddef>
 #include <cstdint>
@@ -481,7 +480,6 @@ namespace ASL::Memory
 //  池本身零动态分配，并校验归还指针确属本池且按块对齐。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 #include <cstring>
 
@@ -606,7 +604,6 @@ namespace ASL::Memory
 //  定长块空闲链表：O(1) 分配/释放、越界校验与整池重置
 // ============================================================================
 
-#include "../Core/Types.h"
 
 #include <cstring>
 #include "ArenaBitsPerfKernels.h"

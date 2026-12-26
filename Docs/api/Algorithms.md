@@ -4,36 +4,27 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 303 |
-| 类型 / 别名 | 557 |
-| 方法 / 函数 | 2353 |
+| 头文件 | 243 |
+| 类型 / 别名 | 558 |
+| 方法 / 函数 | 2357 |
 | 字段 | 219 |
 | 枚举值 | 19 |
-| 符号总数 | 3148 |
-| 已文档化 | 3148 |
+| 符号总数 | 3153 |
+| 已文档化 | 3153 |
 
 ## 头文件
 
 - `ASL/Algorithms/AbsentValue.h`
-- `ASL/Algorithms/AdaptiveHeapSort.h`
 - `ASL/Algorithms/AdvancedStringAlgorithms.h`
 - `ASL/Algorithms/AffineBlocks.h`
 - `ASL/Algorithms/Algorithm.h`
 - `ASL/Algorithms/Algorithms.h`
-- `ASL/Algorithms/ApproximateSearch.h`
 - `ASL/Algorithms/ArgMaxScan.h`
 - `ASL/Algorithms/ArgMinScan.h`
 - `ASL/Algorithms/ArrayStatsKernels.h`
-- `ASL/Algorithms/ArticulationAndBridges.h`
 - `ASL/Algorithms/AssignmentProblem.h`
-- `ASL/Algorithms/AvlTreeOrderedSet.h`
-- `ASL/Algorithms/BTreeMap.h`
-- `ASL/Algorithms/BallTree.h`
 - `ASL/Algorithms/BinaryInsertionSort.h`
-- `ASL/Algorithms/BinaryLifting.h`
 - `ASL/Algorithms/BinarySearchKernels.h`
-- `ASL/Algorithms/BinaryTrie.h`
-- `ASL/Algorithms/BipartiteMatching.h`
 - `ASL/Algorithms/BitKernels.h`
 - `ASL/Algorithms/BitPlaneExtract.h`
 - `ASL/Algorithms/BitPlaneInsert.h`
@@ -44,25 +35,16 @@
 - `ASL/Algorithms/BitTrickKernels.h`
 - `ASL/Algorithms/BoundingBoxScan.h`
 - `ASL/Algorithms/BucketHistogram.h`
-- `ASL/Algorithms/BurrowsWheeler.h`
-- `ASL/Algorithms/CartesianTree.h`
 - `ASL/Algorithms/CentroidDecomposition.h`
-- `ASL/Algorithms/ChebyshevPolynomial.h`
 - `ASL/Algorithms/CombSortLite.h`
 - `ASL/Algorithms/CombinationNext.h`
 - `ASL/Algorithms/CombinatorialOptimization.h`
 - `ASL/Algorithms/CompressionKernels.h`
-- `ASL/Algorithms/ConsistentHashing.h`
-- `ASL/Algorithms/ContinuedFraction.h`
 - `ASL/Algorithms/ContrastStretch.h`
-- `ASL/Algorithms/ConvexHullTrick.h`
 - `ASL/Algorithms/CountSignChanges.h`
 - `ASL/Algorithms/CountingSortBytes.h`
 - `ASL/Algorithms/DifferenceArray.h`
-- `ASL/Algorithms/DifferenceConstraints.h`
 - `ASL/Algorithms/DifferenceInPlace.h`
-- `ASL/Algorithms/DinicMaxFlow.h`
-- `ASL/Algorithms/DisjointSparseTable.h`
 - `ASL/Algorithms/DistanceKernels.h`
 - `ASL/Algorithms/DivModBatch.h`
 - `ASL/Algorithms/DominatorTree.h`
@@ -73,35 +55,25 @@
 - `ASL/Algorithms/DynamicConnectivity.h`
 - `ASL/Algorithms/EulerianPath.h`
 - `ASL/Algorithms/ExactCover.h`
-- `ASL/Algorithms/FastWalshHadamard.h`
 - `ASL/Algorithms/FenwickTreeLite.h`
 - `ASL/Algorithms/FibonacciSearchLite.h`
 - `ASL/Algorithms/FloatUlpCompare.h`
 - `ASL/Algorithms/FmIndex.h`
-- `ASL/Algorithms/FractalTreeIndex.h`
 - `ASL/Algorithms/GcdLcm.h`
-- `ASL/Algorithms/GlobalMinCut.h`
-- `ASL/Algorithms/GomoryHuTree.h`
 - `ASL/Algorithms/GraphAlgorithms.h`
-- `ASL/Algorithms/GraphColoring.h`
 - `ASL/Algorithms/GraphKernels.h`
 - `ASL/Algorithms/GraphTheory.h`
-- `ASL/Algorithms/GrayCode.h`
 - `ASL/Algorithms/GridScanKernels.h`
 - `ASL/Algorithms/Hashing.h`
 - `ASL/Algorithms/HeapKernels.h`
 - `ASL/Algorithms/HeapSelectKernels.h`
 - `ASL/Algorithms/HeavyLightDecomposition.h`
-- `ASL/Algorithms/HilbertCurve.h`
-- `ASL/Algorithms/HyperLogLogLite.h`
 - `ASL/Algorithms/InsertionSortRange.h`
 - `ASL/Algorithms/InsertionSortSmall.h`
 - `ASL/Algorithms/IntPower.h`
 - `ASL/Algorithms/InterpolationSearchLite.h`
 - `ASL/Algorithms/IntervalKernels.h`
 - `ASL/Algorithms/IntervalMergeInPlace.h`
-- `ASL/Algorithms/IntervalUnion.h`
-- `ASL/Algorithms/IntroSortLite.h`
 - `ASL/Algorithms/IsPrime.h`
 - `ASL/Algorithms/IsqrtLite.h`
 - `ASL/Algorithms/JumpSearchLite.h`
@@ -111,15 +83,11 @@
 - `ASL/Algorithms/KthSmallestHeap.h`
 - `ASL/Algorithms/LerpBlocks.h`
 - `ASL/Algorithms/LevenshteinAutomaton.h`
-- `ASL/Algorithms/LiChaoTree.h`
-- `ASL/Algorithms/LinearBasis.h`
-- `ASL/Algorithms/LinearSorts.h`
 - `ASL/Algorithms/LinkCutTree.h`
 - `ASL/Algorithms/LisLengthLite.h`
 - `ASL/Algorithms/LocalitySensitive.h`
 - `ASL/Algorithms/LongestRun.h`
 - `ASL/Algorithms/LowerBoundBranchless.h`
-- `ASL/Algorithms/LyndonFactorization.h`
 - `ASL/Algorithms/Manacher.h`
 - `ASL/Algorithms/MatrixKernels.h`
 - `ASL/Algorithms/MatrixSuite.h`
@@ -128,32 +96,19 @@
 - `ASL/Algorithms/MaxGapLite.h`
 - `ASL/Algorithms/MaxProductSubarray.h`
 - `ASL/Algorithms/MaxSubarraySum.h`
-- `ASL/Algorithms/MaximalClique.h`
-- `ASL/Algorithms/MaximumClique.h`
-- `ASL/Algorithms/MaximumIndependentSet.h`
 - `ASL/Algorithms/MeanAbsoluteDiff.h`
 - `ASL/Algorithms/MedianOfMediansLite.h`
-- `ASL/Algorithms/MedianStream.h`
 - `ASL/Algorithms/MedianSuite.h`
 - `ASL/Algorithms/MergeIntoBuffer.h`
-- `ASL/Algorithms/MergeSortTree.h`
 - `ASL/Algorithms/MergeSorted.h`
 - `ASL/Algorithms/MergeSortedInPlace.h`
 - `ASL/Algorithms/MerkleTree.h`
 - `ASL/Algorithms/MetricIndex.h`
-- `ASL/Algorithms/MinCostMaxFlow.h`
-- `ASL/Algorithms/MinHash.h`
 - `ASL/Algorithms/MinMaxPair.h`
 - `ASL/Algorithms/MinMaxPairScan.h`
-- `ASL/Algorithms/MinimumArborescence.h`
-- `ASL/Algorithms/MinimumMeanCycle.h`
 - `ASL/Algorithms/MiscAlgorithms.h`
-- `ASL/Algorithms/MisraGries.h`
-- `ASL/Algorithms/MoAlgorithm.h`
 - `ASL/Algorithms/ModularExponent.h`
 - `ASL/Algorithms/Monotonic.h`
-- `ASL/Algorithms/MortonCode.h`
-- `ASL/Algorithms/MoveToFront.h`
 - `ASL/Algorithms/MovingAverage.h`
 - `ASL/Algorithms/MovingAverageFixed.h`
 - `ASL/Algorithms/MulDivWide.h`
@@ -161,13 +116,11 @@
 - `ASL/Algorithms/NthElementLite.h`
 - `ASL/Algorithms/Octree.h`
 - `ASL/Algorithms/OneRunCodec.h`
-- `ASL/Algorithms/OrderStatisticTree.h`
 - `ASL/Algorithms/PalindromeCount.h`
 - `ASL/Algorithms/PartitionKernels.h`
 - `ASL/Algorithms/PeakElement.h`
 - `ASL/Algorithms/PerpendicularDistance.h`
 - `ASL/Algorithms/PolynomialAlgorithms.h`
-- `ASL/Algorithms/PolynomialInterpolation.h`
 - `ASL/Algorithms/PopCountTable.h`
 - `ASL/Algorithms/PrefixHashKernels.h`
 - `ASL/Algorithms/PrefixKernels.h`
@@ -178,16 +131,11 @@
 - `ASL/Algorithms/PrefixXor.h`
 - `ASL/Algorithms/PrefixXorScan.h`
 - `ASL/Algorithms/QuickSelectLite.h`
-- `ASL/Algorithms/RadixSort.h`
-- `ASL/Algorithms/RadixSortLsd.h`
 - `ASL/Algorithms/RadixSortU32Lite.h`
-- `ASL/Algorithms/RadixTree.h`
 - `ASL/Algorithms/RangeKernels.h`
 - `ASL/Algorithms/RangeMinQueryLite.h`
 - `ASL/Algorithms/RangeStructures.h`
 - `ASL/Algorithms/RangeSum.h`
-- `ASL/Algorithms/RendezvousHashing.h`
-- `ASL/Algorithms/ReservoirSampling.h`
 - `ASL/Algorithms/Rgb565ToRgb888.h`
 - `ASL/Algorithms/Rgb888ToRgb565.h`
 - `ASL/Algorithms/RotateKernels.h`
@@ -200,12 +148,12 @@
 - `ASL/Algorithms/Search.h`
 - `ASL/Algorithms/SearchTrees.h`
 - `ASL/Algorithms/SegmentTree.h`
-- `ASL/Algorithms/SegmentTree2D.h`
 - `ASL/Algorithms/SegmentTreeBeats.h`
 - `ASL/Algorithms/SegmentTreeLite.h`
 - `ASL/Algorithms/SentinelLinearSearch.h`
 - `ASL/Algorithms/SequenceAlgorithms.h`
 - `ASL/Algorithms/SequenceKernels.h`
+- `ASL/Algorithms/SequencePerfKernels.h`
 - `ASL/Algorithms/ShellSortGaps.h`
 - `ASL/Algorithms/SiftDownRange.h`
 - `ASL/Algorithms/SignMaskBuild.h`
@@ -219,14 +167,11 @@
 - `ASL/Algorithms/SortedInsertPosition.h`
 - `ASL/Algorithms/Sorting.h`
 - `ASL/Algorithms/SpaceFilling.h`
-- `ASL/Algorithms/SparseTable.h`
 - `ASL/Algorithms/SpatialIndex.h`
 - `ASL/Algorithms/StableMatching.h`
 - `ASL/Algorithms/StablePartitionLite.h`
 - `ASL/Algorithms/StockProfit.h`
 - `ASL/Algorithms/StreamingSketches.h`
-- `ASL/Algorithms/StringMatching.h`
-- `ASL/Algorithms/StronglyConnectedComponents.h`
 - `ASL/Algorithms/SubsetSumBits.h`
 - `ASL/Algorithms/SubsetTransform.h`
 - `ASL/Algorithms/SuffixArray.h`
@@ -237,16 +182,13 @@
 - `ASL/Algorithms/SumOfSquaresDiff.h`
 - `ASL/Algorithms/SwapEndianBlocks.h`
 - `ASL/Algorithms/TernarySearchLite.h`
-- `ASL/Algorithms/TernarySearchTree.h`
 - `ASL/Algorithms/ThreeSumCount.h`
 - `ASL/Algorithms/ThreeWayPartition.h`
-- `ASL/Algorithms/TimSortLite.h`
 - `ASL/Algorithms/TopKHeap.h`
 - `ASL/Algorithms/TopKSelect.h`
 - `ASL/Algorithms/TopKSelection.h`
 - `ASL/Algorithms/TrailingOnesScan.h`
 - `ASL/Algorithms/TravelingSalesman.h`
-- `ASL/Algorithms/TreapMap.h`
 - `ASL/Algorithms/TreeIsomorphism.h`
 - `ASL/Algorithms/TrieAndKeyValue.h`
 - `ASL/Algorithms/TwoPassPartition.h`
@@ -255,10 +197,8 @@
 - `ASL/Algorithms/UniqueInPlace.h`
 - `ASL/Algorithms/UpperBoundBranchless.h`
 - `ASL/Algorithms/ZAlgorithm.h`
-- `ASL/Algorithms/ZOrderMorton.h`
 - `ASL/Algorithms/ZeroCrossingCount.h`
 - `ASL/Algorithms/ZeroRunCodec.h`
-- `ASL/Algorithms/ZobristHash.h`
 - `Extension/Algorithms/ArraySweepClassics.h`
 - `Extension/Algorithms/ArrayTwoPointer.h`
 - `Extension/Algorithms/BacktrackingClassics.h`
@@ -23760,6 +23700,59 @@ static SizeType CountEqual(const Int32* data, SizeType count, Int32 value) noexc
 - 参数 `count`：元素个数。
 - 参数 `value`：目标值。
 - 返回：个数。
+## ASL/Algorithms/SequencePerfKernels.h
+
+#### `SequencePerfKernels`（类型）
+
+```cpp
+class SequencePerfKernels final {
+```
+
+序列扫描与窗口统计内核。
+
+#### `SequencePerfKernels::SequencePerfKernels`（方法）
+
+```cpp
+SequencePerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `SequencePerfKernels::SequencePerfKernelsSlidingSum`（方法）
+
+```cpp
+static void SequencePerfKernelsSlidingSum(const double* src, SizeType length, SizeType window, double* dst) noexcept
+```
+
+定长滑动窗口和（运行累加器 O(n)，对比逐窗重算 O(n·w)）。
+
+- 参数 `src`：输入数组。
+- 参数 `length`：数组长度。
+- 参数 `window`：窗口宽度。
+- 参数 `dst`：输出数组。
+- 返回：无。
+#### `SequencePerfKernels::SequencePerfKernelsTrailingZeros64`（方法）
+
+```cpp
+static int SequencePerfKernelsTrailingZeros64(UInt64 value) noexcept
+```
+
+64 位尾部零计数（De Bruijn 乘法查表，O(1) 无循环）。
+
+- 参数 `value`：输入 64 位字。
+- 返回：尾部连续零位个数；输入 0 返回 64。
+#### `SequencePerfKernels::SequencePerfKernelsCountByte`（方法）
+
+```cpp
+static SizeType SequencePerfKernelsCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+统计缓冲区中目标字节出现次数（AVX2 32 字节比较 + SWAR 兜底，无分支）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `target`：目标字节。
+- 返回：目标字节出现次数。
 ## ASL/Algorithms/ShellSortGaps.h
 
 #### `ShellSortGaps`（类型）

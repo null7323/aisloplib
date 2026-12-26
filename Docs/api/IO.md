@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 87 |
-| 类型 / 别名 | 251 |
-| 方法 / 函数 | 1232 |
+| 头文件 | 88 |
+| 类型 / 别名 | 252 |
+| 方法 / 函数 | 1236 |
 | 字段 | 144 |
 | 枚举值 | 122 |
-| 符号总数 | 1749 |
-| 已文档化 | 1749 |
+| 符号总数 | 1754 |
+| 已文档化 | 1754 |
 
 ## 头文件
 
@@ -66,6 +66,7 @@
 - `ASL/IO/RecordFraming.h`
 - `ASL/IO/Stream.h`
 - `ASL/IO/StreamScanKernels.h`
+- `ASL/IO/StreamScanPerfKernels.h`
 - `ASL/IO/StripTrailingSlash.h`
 - `ASL/IO/TempDirectory.h`
 - `ASL/IO/TempNameGen.h`
@@ -7095,6 +7096,61 @@ static UInt32 ReadUInt32LE(const UInt8* data) noexcept
 
 - 参数 `data`：至少 4 字节输入。
 - 返回：读取值。
+## ASL/IO/StreamScanPerfKernels.h
+
+#### `StreamScanPerfKernels`（类型）
+
+```cpp
+class StreamScanPerfKernels final {
+```
+
+流缓冲扫描与路径编码内核。
+
+#### `StreamScanPerfKernels::StreamScanPerfKernels`（方法）
+
+```cpp
+StreamScanPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `StreamScanPerfKernels::StreamScanPerfKernelsCountByte`（方法）
+
+```cpp
+static SizeType StreamScanPerfKernelsCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+统计缓冲区中目标字节出现次数（AVX2 32 字节比较 + SWAR 兜底，无分支）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `target`：目标字节。
+- 返回：目标字节出现次数。
+#### `StreamScanPerfKernels::StreamScanPerfKernelsFindFirstInSet`（方法）
+
+```cpp
+static SizeType StreamScanPerfKernelsFindFirstInSet(const UInt8* data, SizeType length, const UInt8* candidates, SizeType count) noexcept
+```
+
+在字节流中定位首个属于候选集合的位置（AVX2 双半字节查表 / SSE2 多候选 / 位图兜底）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `candidates`：候选字节集合。
+- 参数 `count`：候选个数。
+- 返回：首个命中下标；未命中返回 length。
+#### `StreamScanPerfKernels::StreamScanPerfKernelsParseUInt32`（方法）
+
+```cpp
+static bool StreamScanPerfKernelsParseUInt32(const char* text, SizeType length, UInt32& out) noexcept
+```
+
+零分配无符号整数解析（指针扫描与溢出前置检查，对比 substr + stoul）。
+
+- 参数 `text`：十进制数字视图。
+- 参数 `length`：字符个数。
+- 参数 `out`：解析结果输出。
+- 返回：解析成功返回 true。
 ## ASL/IO/StripTrailingSlash.h
 
 #### `StripTrailingSlash`（类型）

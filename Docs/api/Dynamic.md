@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 10 |
-| 类型 / 别名 | 29 |
-| 方法 / 函数 | 150 |
+| 头文件 | 11 |
+| 类型 / 别名 | 30 |
+| 方法 / 函数 | 154 |
 | 字段 | 11 |
 | 枚举值 | 13 |
-| 符号总数 | 203 |
-| 已文档化 | 203 |
+| 符号总数 | 208 |
+| 已文档化 | 208 |
 
 ## 头文件
 
@@ -24,6 +24,7 @@
 - `ASL/Dynamic/Variant.h`
 - `ASL/Dynamic/VariantFormat.h`
 - `ASL/Dynamic/VariantJson.h`
+- `ASL/Dynamic/VariantPerfKernels.h`
 
 ## ASL/Dynamic/Dynamic.h
 
@@ -2067,3 +2068,54 @@ static bool TryGetDouble(const Variant& value, Float64& output) noexcept
 - 参数 `value`：输入变体。
 - 参数 `output`：输出：浮点值；失败时不变。
 - 返回：类型为 Integer 或 Real 时返回 true。
+## ASL/Dynamic/VariantPerfKernels.h
+
+#### `VariantPerfKernels`（类型）
+
+```cpp
+class VariantPerfKernels final {
+```
+
+动态值标签与位统计内核。
+
+#### `VariantPerfKernels::VariantPerfKernels`（方法）
+
+```cpp
+VariantPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `VariantPerfKernels::VariantPerfKernelsTrailingZeros64`（方法）
+
+```cpp
+static int VariantPerfKernelsTrailingZeros64(UInt64 value) noexcept
+```
+
+64 位尾部零计数（De Bruijn 乘法查表，O(1) 无循环）。
+
+- 参数 `value`：输入 64 位字。
+- 返回：尾部连续零位个数；输入 0 返回 64。
+#### `VariantPerfKernels::VariantPerfKernelsHash64`（方法）
+
+```cpp
+static UInt64 VariantPerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
+#### `VariantPerfKernels::VariantPerfKernelsPopCountWords`（方法）
+
+```cpp
+static SizeType VariantPerfKernelsPopCountWords(const UInt64* words, SizeType count) noexcept
+```
+
+批量 64 位字置位统计（AVX2 半字节查表 + SWAR 兜底，对比逐位循环）。
+
+- 参数 `words`：64 位字数组。
+- 参数 `count`：字个数。
+- 返回：置位总数。

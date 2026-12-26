@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataRowCollection::operator（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Data.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Data.html">Data</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>DataRowCollection::operator</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Data/DataTable.h</code> · 第 409 行 · 命名空间 <code>ASL::Data</code></p>
+<h2>签名</h2>
+<pre><code>DataRow&amp; operator[](SizeType index)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>函数 <code>operator</code>：按参数完成对应操作。</p><h3>要点</h3><p>调用约定：实例成员，需通过 <code>DataRowCollection</code> 对象调用。 返回类型：<code>DataRow&amp; operator[]</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>index</code></td><td><code>SizeType</code></td><td>输入参数 <code>index</code>。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>DataRow&amp; operator[]</code></li>
+<li><strong>返回说明</strong>：操作结果。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Data/DataTable.h&quot;
+
+using ExampleType = ASL::Data::DataRowCollection;
+ExampleType instance{};
+instance.operator(1);</code></pre>
+<h2>预期结果</h2>
+<p>操作结果。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Data/method/DataRowCollection_DataRowCollection~4cc9b86bb4.html">DataRowCollection::DataRowCollection</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRowCollection_DataRowCollection~62b989e879.html">DataRowCollection::DataRowCollection</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRowCollection_operator~c010de72fd.html">DataRowCollection::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRowCollection_Count~14f0a09704.html">DataRowCollection::Count</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRowCollection_IsEmpty~75fed8f789.html">DataRowCollection::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRowCollection_operator~14426dda66.html">DataRowCollection::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRowCollection_operator~b0d8f10e79.html">DataRowCollection::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRowCollection_Add~d60c0780e8.html">DataRowCollection::Add</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRowCollection_Add~54b76c6d60.html">DataRowCollection::Add</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRowCollection_Add~286dc416cd.html">DataRowCollection::Add</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRowCollection_Add~30105dc4ba.html">DataRowCollection::Add</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRowCollection_ImportRow~f2768117c0.html">DataRowCollection::ImportRow</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRowCollection_Remove~f3a2ee91e1.html">DataRowCollection::Remove</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRowCollection_RemoveAt~57140d07f7.html">DataRowCollection::RemoveAt</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRowCollection_Clear~fc0afa30db.html">DataRowCollection::Clear</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRowCollection_Contains~4b752aa4f7.html">DataRowCollection::Contains</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRowCollection_Find~61723b0d4f.html">DataRowCollection::Find</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRowCollection_Begin~7d57284cc5.html">DataRowCollection::Begin</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRowCollection_End~7712409f39.html">DataRowCollection::End</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRowCollection_Begin~cdf0c61547.html">DataRowCollection::Begin</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataRowCollection_End~5aa5d6ee9b.html">DataRowCollection::End</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

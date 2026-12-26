@@ -4,19 +4,20 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 32 |
-| 类型 / 别名 | 71 |
-| 方法 / 函数 | 586 |
+| 头文件 | 33 |
+| 类型 / 别名 | 72 |
+| 方法 / 函数 | 595 |
 | 字段 | 19 |
 | 枚举值 | 6 |
-| 符号总数 | 682 |
-| 已文档化 | 682 |
+| 符号总数 | 692 |
+| 已文档化 | 692 |
 
 ## 头文件
 
 - `ASL/Buffers/ArrayBufferWriter.h`
 - `ASL/Buffers/ArrayPool.h`
 - `ASL/Buffers/ArrayPoolBufferWriter.h`
+- `ASL/Buffers/BufferPerfKernels.h`
 - `ASL/Buffers/Buffers.h`
 - `ASL/Buffers/ByteHistogramLite.h`
 - `ASL/Buffers/ByteSwapBlocks.h`
@@ -536,6 +537,60 @@ void Clear() noexcept
 清空已写内容（保留底层缓冲，供下一轮复用）
 
 - 返回：返回计数、长度或容量；空对象返回 0。
+## ASL/Buffers/BufferPerfKernels.h
+
+#### `BufferPerfKernels`（类型）
+
+```cpp
+class BufferPerfKernels final {
+```
+
+缓冲视图扫描与编码内核。
+
+#### `BufferPerfKernels::BufferPerfKernels`（方法）
+
+```cpp
+BufferPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `BufferPerfKernels::BufferPerfKernelsCountByte`（方法）
+
+```cpp
+static SizeType BufferPerfKernelsCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+统计缓冲区中目标字节出现次数（AVX2 32 字节比较 + SWAR 兜底，无分支）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `target`：目标字节。
+- 返回：目标字节出现次数。
+#### `BufferPerfKernels::BufferPerfKernelsEncodeHex`（方法）
+
+```cpp
+static void BufferPerfKernelsEncodeHex(const UInt8* src, SizeType length, char* dst) noexcept
+```
+
+把字节序列编码为大写十六进制文本（AVX2 半字节查表，对比格式化输出）。
+
+- 参数 `src`：源字节序列。
+- 参数 `length`：字节个数。
+- 参数 `dst`：输出缓冲，长度至少 2 * length。
+- 返回：无。
+#### `BufferPerfKernels::BufferPerfKernelsHash64`（方法）
+
+```cpp
+static UInt64 BufferPerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
 ## ASL/Buffers/Buffers.h
 
 #### `BufferDiff`（类型）
@@ -1994,6 +2049,46 @@ static SizeType Wrap(SizeType index, SizeType capacity) noexcept
 - 参数 `capacity`：容量。
 - 返回：实际下标。
 ## ASL/Buffers/MemoryExtensions.h
+
+#### `CountValueAvx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET inline SizeType CountValueAvx2(const T* data, SizeType count, T value) noexcept
+```
+
+AVX2 统计元素值出现次数（1/2/4 字节整数，32 字节块）。
+
+#### `FirstNotEqualAvx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET inline SizeType FirstNotEqualAvx2(const T* data, SizeType count, T value) noexcept
+```
+
+AVX2 查找首个不等于给定值的元素下标。
+
+#### `FirstDifferenceAvx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET inline SizeType FirstDifferenceAvx2(const T* left, const T* right, SizeType count) noexcept
+```
+
+AVX2 查找两段序列首个不同元素的下标（1/2/4 字节整数）。
+
+#### `CommonSuffixAvx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET inline SizeType CommonSuffixAvx2(const T* left, const T* right, SizeType count) noexcept
+```
+
+AVX2 统计两个序列从尾端对齐的相同元素个数（1/2/4 字节整数）。
+
+#### `ReplaceValueAvx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET inline void ReplaceValueAvx2(T* data, SizeType count, T oldValue, T newValue) noexcept
+```
+
+AVX2 原地把等于旧值的元素替换为新值（1/2/4 字节整数）。
 
 #### `MemoryExtensions`（类型）
 

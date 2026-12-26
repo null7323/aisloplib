@@ -10,7 +10,7 @@
 
 #include "../Core/Types.h"
 #include "../Core/Traits.h"
-#include "IteratorAccess.h"
+#include "SpecializedContainers.h"
 
 #include <cstring>
 #include <iterator>

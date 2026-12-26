@@ -1,7 +1,7 @@
 # ASL（AISlopLibrary）文档
 
 ASL（AISlopLibrary）是一套 **C++20 header-only** 基础库：54 个分域目录、
-`ASL/` 与 `Extension/` 合计 2661 个头文件（`ASL/` 2531 个，`ASL/Formats` 含 538 个头，覆盖 184 种独立格式与聚合头），
+`ASL/` 与 `Extension/` 合计 2441 个头文件（`ASL/` 2311 个，`ASL/Formats` 含 538 个头，覆盖 184 种独立格式与聚合头），
 覆盖容器、文本、并发、IO、网络、图形、GUI、脚本 VM、动态值查询、多语言代码生成、数值与机器学习。
 核心类型与方法（`BasicString`/视图/`StringBuilder` 的 1/2/4 字节字符全宽度、`MemoryExtensions`、`BitsetCount`、`Encoding`、`SimdLite`、矩阵内核及 54 个模块内核）均提供 AVX2 32 字节内核；默认可移植构建在支持 AVX2 的 CPU 上运行期自动分派，不支持时退回 SSE2/标量。
 它不依赖 GC、不引入运行时反射框架，接口风格在 C++ 习惯与 .NET/Boost 命名之间取平衡。
@@ -69,6 +69,7 @@ python Docs/build_site.py        # 生成 Docs/web 静态站点
 | [ApiCheatsheet.md](ApiCheatsheet.md) | 常用模块的最小可用示例 |
 | [ApiReference.md](ApiReference.md) | 全量 API 参考（每个类型/函数/方法/字段/枚举值） |
 | [Changelog.md](Changelog.md) | 近期功能、修复与验证摘要 |
+| [Benchmarks/LANGUAGES.md](Benchmarks/LANGUAGES.md) | 跨语言基准（ASL vs C#/.NET 11 vs Python 3.13）与脚本 VM 对照 |
 
 ## 目录结构
 

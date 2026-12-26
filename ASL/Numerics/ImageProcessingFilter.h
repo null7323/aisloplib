@@ -13,7 +13,7 @@
 // ============================================================================
 
 #include "../Core/Types.h"
-#include "FftKernels.h"
+#include "SignalKernels.h"
 
 #include <emmintrin.h>
 

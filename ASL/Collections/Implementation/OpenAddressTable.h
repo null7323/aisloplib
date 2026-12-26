@@ -70,16 +70,21 @@ namespace ASL::Collections::Implementation
         /// <summary>保存 <c>MinimumCapacity</c> 的状态；类型与取值范围见声明。</summary>
         static constexpr SizeType MinimumCapacity = 16;
         /// <summary>
-        /// 负载因子上界（分子）：5/8。
+        /// 负载因子上界（分子）：小元素 5/8，大元素 7/8。
         /// </summary>
         /// <remarks>
-        /// 线性探测的期望探测次数按 (1 + 1/(1-α)²)/2 增长：
-        /// α=0.875（旧值 7/8）约 32 次探测，α=0.75 约 8.5 次，α=0.625 约 5.3 次。
-        /// 实测 200k 条目的 get：7/8 → 12.4 ms、3/4 → 7.6 ms、5/8 → 7.0 ms，
-        /// 同期 std::unordered_map 是 6.2 ms。取 5/8 兼顾查找与内存，
-        /// 再往下降（1/2）收益已小于多占的槽位。
+        /// 线性探测的期望探测次数随 α 上升，但元数据指纹（1 字节）让未命中
+        /// 指纹的探测只读 1 字节、不会去碰真正的槽位。于是槽位尺寸决定取舍：
+        ///   * 小元素（如 int 键，8 字节槽）：探测次数是主成本，5/8 时平均
+        ///     ~1.6 次探测，200k get 约 6.8 ns；
+        ///   * 大元素（如 String 键，48 字节槽）：槽位数组占 12.6~25 MB，探测
+        ///     主要吃内存延迟/TLB，7/8 把容量从 524288 降到 262144 使工作集
+        ///     减半：200k lookup 94.6 → 83.0 ns，insert 132.8 → 99.8 ns。
+        /// 两者按 sizeof(Element) 在编译期选择，互不影响。
         /// </remarks>
-        static constexpr SizeType LoadFactorNumerator = 5;
+        static constexpr bool LargeElementSlot = sizeof(Element) >= 24;
+        /// <summary>负载因子上界（分子）。</summary>
+        static constexpr SizeType LoadFactorNumerator = LargeElementSlot ? 7 : 5;
         /// <summary>保存 <c>LoadFactorDenominator</c> 的状态；类型与取值范围见声明。</summary>
         static constexpr SizeType LoadFactorDenominator = 8;
 

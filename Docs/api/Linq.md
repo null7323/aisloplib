@@ -4,19 +4,20 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 4 |
-| 类型 / 别名 | 21 |
-| 方法 / 函数 | 182 |
+| 头文件 | 5 |
+| 类型 / 别名 | 22 |
+| 方法 / 函数 | 186 |
 | 字段 | 11 |
 | 枚举值 | 25 |
-| 符号总数 | 239 |
-| 已文档化 | 239 |
+| 符号总数 | 244 |
+| 已文档化 | 244 |
 
 ## 头文件
 
 - `ASL/Linq/Enumerable.h`
 - `ASL/Linq/EnumerableExtensions.h`
 - `ASL/Linq/EnumerableMore.h`
+- `ASL/Linq/QueryPerfKernels.h`
 - `ASL/Linq/Expressions/Expression.h`
 
 ## ASL/Linq/Enumerable.h
@@ -849,6 +850,61 @@ static Collections::List<Implementation::ElementType<TFirst>> Interleave(const T
 - 参数 `first`：提供左侧元素的容器，须支持 Begin() 与 End()。
 - 参数 `second`：提供右侧元素的容器，须支持 Begin() 与 End()。
 - 返回：交替排列后的元素列表。
+## ASL/Linq/QueryPerfKernels.h
+
+#### `QueryPerfKernels`（类型）
+
+```cpp
+class QueryPerfKernels final {
+```
+
+查询流窗口与聚合内核。
+
+#### `QueryPerfKernels::QueryPerfKernels`（方法）
+
+```cpp
+QueryPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `QueryPerfKernels::QueryPerfKernelsSlidingSum`（方法）
+
+```cpp
+static void QueryPerfKernelsSlidingSum(const double* src, SizeType length, SizeType window, double* dst) noexcept
+```
+
+定长滑动窗口和（运行累加器 O(n)，对比逐窗重算 O(n·w)）。
+
+- 参数 `src`：输入数组。
+- 参数 `length`：数组长度。
+- 参数 `window`：窗口宽度。
+- 参数 `dst`：输出数组。
+- 返回：无。
+#### `QueryPerfKernels::QueryPerfKernelsCountByte`（方法）
+
+```cpp
+static SizeType QueryPerfKernelsCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+统计缓冲区中目标字节出现次数（AVX2 32 字节比较 + SWAR 兜底，无分支）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `target`：目标字节。
+- 返回：目标字节出现次数。
+#### `QueryPerfKernels::QueryPerfKernelsHash64`（方法）
+
+```cpp
+static UInt64 QueryPerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
 ## ASL/Linq/Expressions/Expression.h
 
 #### `ExpressionType`（类型）

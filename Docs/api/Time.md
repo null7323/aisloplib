@@ -4,19 +4,20 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 20 |
-| 类型 / 别名 | 51 |
-| 方法 / 函数 | 533 |
+| 头文件 | 21 |
+| 类型 / 别名 | 52 |
+| 方法 / 函数 | 537 |
 | 字段 | 88 |
 | 枚举值 | 18 |
-| 符号总数 | 690 |
-| 已文档化 | 690 |
+| 符号总数 | 695 |
+| 已文档化 | 695 |
 
 ## 头文件
 
 - `ASL/Time/BusinessCalendar.h`
 - `ASL/Time/CalendarArithmetic.h`
 - `ASL/Time/CalendarMath.h`
+- `ASL/Time/CalendarPerfKernels.h`
 - `ASL/Time/CronExpression.h`
 - `ASL/Time/CronScheduler.h`
 - `ASL/Time/DateOnly.h`
@@ -492,6 +493,59 @@ inline UInt32 DaysInMonth(Int64 year, UInt32 month) noexcept
 - 参数 `year`：其类型与用途由方法签名决定。
 - 参数 `month`：其类型与用途由方法签名决定。
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Time/CalendarPerfKernels.h
+
+#### `CalendarPerfKernels`（类型）
+
+```cpp
+class CalendarPerfKernels final {
+```
+
+日历数值解析与哈希内核。
+
+#### `CalendarPerfKernels::CalendarPerfKernels`（方法）
+
+```cpp
+CalendarPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `CalendarPerfKernels::CalendarPerfKernelsParseUInt32`（方法）
+
+```cpp
+static bool CalendarPerfKernelsParseUInt32(const char* text, SizeType length, UInt32& out) noexcept
+```
+
+零分配无符号整数解析（指针扫描与溢出前置检查，对比 substr + stoul）。
+
+- 参数 `text`：十进制数字视图。
+- 参数 `length`：字符个数。
+- 参数 `out`：解析结果输出。
+- 返回：解析成功返回 true。
+#### `CalendarPerfKernels::CalendarPerfKernelsHash64`（方法）
+
+```cpp
+static UInt64 CalendarPerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
+#### `CalendarPerfKernels::CalendarPerfKernelsEvaluatePoly`（方法）
+
+```cpp
+static double CalendarPerfKernelsEvaluatePoly(double x, const double* c) noexcept
+```
+
+7 次多项式求值（Estrin 树形分治，缩短关键路径，对比 Horner 链）。
+
+- 参数 `x`：求值点。
+- 参数 `c`：8 项系数数组（从常数项起）。
+- 返回：多项式值。
 ## ASL/Time/CronExpression.h
 
 #### `CronMaxSearchDays`（字段）

@@ -4,17 +4,18 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 2 |
-| 类型 / 别名 | 6 |
-| 方法 / 函数 | 46 |
+| 头文件 | 3 |
+| 类型 / 别名 | 7 |
+| 方法 / 函数 | 50 |
 | 字段 | 1 |
 | 枚举值 | 0 |
-| 符号总数 | 53 |
-| 已文档化 | 53 |
+| 符号总数 | 58 |
+| 已文档化 | 58 |
 
 ## 头文件
 
 - `ASL/Resources/ResourceBundle.h`
+- `ASL/Resources/ResourceKeyPerfKernels.h`
 - `ASL/Resources/ResourceManager.h`
 
 ## ASL/Resources/ResourceBundle.h
@@ -284,6 +285,61 @@ static Collections::List<String> Build(const String& culture)
 
 无需构造 CultureInfoLite 即可生成与其实例方法同语义的回退链。
 
+## ASL/Resources/ResourceKeyPerfKernels.h
+
+#### `ResourceKeyPerfKernels`（类型）
+
+```cpp
+class ResourceKeyPerfKernels final {
+```
+
+资源键哈希与扫描内核。
+
+#### `ResourceKeyPerfKernels::ResourceKeyPerfKernels`（方法）
+
+```cpp
+ResourceKeyPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `ResourceKeyPerfKernels::ResourceKeyPerfKernelsHash64`（方法）
+
+```cpp
+static UInt64 ResourceKeyPerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
+#### `ResourceKeyPerfKernels::ResourceKeyPerfKernelsFindFirstInSet`（方法）
+
+```cpp
+static SizeType ResourceKeyPerfKernelsFindFirstInSet(const UInt8* data, SizeType length, const UInt8* candidates, SizeType count) noexcept
+```
+
+在字节流中定位首个属于候选集合的位置（AVX2 双半字节查表 / SSE2 多候选 / 位图兜底）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `candidates`：候选字节集合。
+- 参数 `count`：候选个数。
+- 返回：首个命中下标；未命中返回 length。
+#### `ResourceKeyPerfKernels::ResourceKeyPerfKernelsCountByte`（方法）
+
+```cpp
+static SizeType ResourceKeyPerfKernelsCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+统计缓冲区中目标字节出现次数（AVX2 32 字节比较 + SWAR 兜底，无分支）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `target`：目标字节。
+- 返回：目标字节出现次数。
 ## ASL/Resources/ResourceManager.h
 
 #### `ResourceSet`（类型）

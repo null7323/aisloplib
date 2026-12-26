@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DataTable::Select（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Data.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Data.html">Data</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>DataTable::Select</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Data/DataTable.h</code> · 第 935 行 · 命名空间 <code>ASL::Data</code></p>
+<h2>签名</h2>
+<pre><code>Collections::List&lt;DataRow*&gt; Select(const String&amp; filter, const String&amp; sort = String()) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按筛选表达式与排序规则查询行，语法见文件头部说明。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>DataTable</code> 实例。 返回类型：<code>Collections::List&lt;DataRow*&gt;</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>filter</code></td><td><code>const String&amp;</code></td><td>SQL 风格筛选表达式，如 <code>Age &gt;= 18</code>；空串表示不过滤。</td></tr><tr><td><code>sort</code></td><td><code>const String&amp;</code></td><td>排序子句，如 <code>Name ASC, Age DESC</code>；空串表示不排序。（默认 <code>String()</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Collections::List&lt;DataRow*&gt;</code></li>
+<li><strong>返回说明</strong>：满足条件的行指针列表；表达式非法时抛 <code>DataException</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Data/DataTable.h&quot;
+
+using ExampleType = ASL::Data::DataTable;
+ExampleType instance{};
+instance.Select(ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>满足条件的行指针列表；表达式非法时抛 <code>DataException</code>。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Data/method/DataTable_DataTable~20532c4615.html">DataTable::DataTable</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_DataTable~9ef1362451.html">DataTable::DataTable</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_-DataTable~3bd6162902.html">DataTable::~DataTable</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_DataTable~e7e7ccd9b9.html">DataTable::DataTable</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_operator~0f3f59f017.html">DataTable::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_DataTable~c42f6ba12b.html">DataTable::DataTable</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_operator~5a38cbc98e.html">DataTable::operator</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_TableName~0ff3340e0d.html">DataTable::TableName</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_SetTableName~8c02af2aff.html">DataTable::SetTableName</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_Namespace~665af8b176.html">DataTable::Namespace</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_SetNamespace~e5715d93d0.html">DataTable::SetNamespace</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_CaseSensitive~9405ab3f15.html">DataTable::CaseSensitive</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_SetCaseSensitive~a1be078ac2.html">DataTable::SetCaseSensitive</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_Columns~b7ae5c7374.html">DataTable::Columns</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_Columns~71611b41ab.html">DataTable::Columns</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_Rows~d02ca79f17.html">DataTable::Rows</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_Rows~4ffb434b4e.html">DataTable::Rows</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_GetDataSet~af3e3fead1.html">DataTable::GetDataSet</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_IndexOfColumn~d8945ef4ad.html">DataTable::IndexOfColumn</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_SetPrimaryKey~c9aa1df3dc.html">DataTable::SetPrimaryKey</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_SetPrimaryKey~5962c9a0a3.html">DataTable::SetPrimaryKey</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_PrimaryKey~db1fbc4236.html">DataTable::PrimaryKey</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_NewRow~64e0b492fb.html">DataTable::NewRow</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_HasChanges~b80faddca4.html">DataTable::HasChanges</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_AcceptChanges~f10353cac6.html">DataTable::AcceptChanges</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_RejectChanges~c92a4b5683.html">DataTable::RejectChanges</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_Clear~4ae888cd96.html">DataTable::Clear</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_Merge~b3e4bfe345.html">DataTable::Merge</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_Clone~fa236011b4.html">DataTable::Clone</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_Copy~fdfc10e085.html">DataTable::Copy</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_GetChanges~49754903f0.html">DataTable::GetChanges</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_Select~49fbbf7fc5.html">DataTable::Select</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_Select~0f5391c1f2.html">DataTable::Select</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_SelectWhere~0d12533175.html">DataTable::SelectWhere</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_Compute~c301761895.html">DataTable::Compute</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_DefaultView~4062a805e5.html">DataTable::DefaultView</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_CreateDataReader~8119b62478.html">DataTable::CreateDataReader</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_InsertRow~ad4e7ec3a4.html">DataTable::InsertRow</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_RemoveDetachedRow~02573499c4.html">DataTable::RemoveDetachedRow</a> <span class="badge">方法</span></li><li><a href="../../Data/method/DataTable_ValidateRow~0d2233f20c.html">DataTable::ValidateRow</a> <span class="badge">方法</span></li><li class="muted">… 另有 1 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

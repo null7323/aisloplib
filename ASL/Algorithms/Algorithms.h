@@ -26,53 +26,35 @@
 
 #include "Algorithm.h"
 #include "Monotonic.h"
-#include "RadixSort.h"
+#include "Sorting.h"
 #include "Search.h"
 #include "ZAlgorithm.h"
 #include "Manacher.h"
 #include "Octree.h"
-#include "ApproximateSearch.h"
+#include "AdvancedStringAlgorithms.h"
 #include "Sort.h"
-#include "SparseTable.h"
+#include "RangeStructures.h"
 #include "SuffixArray.h"
 #include "SuffixTree.h"
 #include "LevenshteinAutomaton.h"
 #include "UnionFind.h"
 #include "MerkleTree.h"
 #include "TopKHeap.h"
-#include "MisraGries.h"
-#include "CartesianTree.h"
-#include "LiChaoTree.h"
-#include "MoAlgorithm.h"
-#include "BinaryTrie.h"
+#include "StreamingSketches.h"
+#include "SearchTrees.h"
+#include "PolynomialAlgorithms.h"
 #include "MetricIndex.h"
-#include "ZOrderMorton.h"
-#include "HilbertCurve.h"
-#include "IntervalUnion.h"
-#include "DisjointSparseTable.h"
-#include "GrayCode.h"
-#include "ConvexHullTrick.h"
-#include "LyndonFactorization.h"
-#include "ContinuedFraction.h"
+#include "SpaceFilling.h"
 #include "FmIndex.h"
 #include "LocalitySensitive.h"
 #include "SubsetTransform.h"
 #include "DominatorTree.h"
 #include "StableMatching.h"
 #include "CombinatorialOptimization.h"
-#include "MergeSortTree.h"
-#include "OrderStatisticTree.h"
-#include "SegmentTree2D.h"
-#include "PolynomialInterpolation.h"
-#include "MortonCode.h"
-#include "BallTree.h"
-#include "DinicMaxFlow.h"
-#include "BurrowsWheeler.h"
-#include "MoveToFront.h"
+#include "MiscAlgorithms.h"
+#include "GraphTheory.h"
 #include "EulerianPath.h"
 #include "TravelingSalesman.h"
-#include "MinimumMeanCycle.h"
-#include "DifferenceConstraints.h"
 #include "SimplexNoise.h"
 #include "SequenceAlgorithms.h"
 
@@ -89,8 +71,6 @@
 //  个数，窗口每次滑动只更新进出两个字节，O(n + 256) 完成全部统计。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Algorithms
 {
@@ -195,7 +175,6 @@ namespace ASL::Algorithms
 //  次比较，且全部返回下标而非迭代器，便于缓存与范围拼接。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Algorithms
 {
@@ -448,7 +427,6 @@ namespace ASL::Algorithms
 //  同时提供 IsBitonic 形态判定，全部零分配。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Algorithms
 {
@@ -534,7 +512,6 @@ namespace ASL::Algorithms
 //  位反转：8/16/32/64 位整数的位序翻转与字节序列整体位反转
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Algorithms
 {
@@ -743,7 +720,6 @@ namespace ASL::Algorithms
 //  叉积统一使用 64 位整数避免坐标乘法溢出，并附带面积与点在包内判定。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 #include <algorithm>
 
@@ -885,7 +861,6 @@ namespace ASL::Algorithms
 //  调用方提供计数数组以避免大键域栈占用。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Algorithms
 {
@@ -986,8 +961,6 @@ namespace ASL::Algorithms
 //  判定超限，避免长串上无谓的全矩阵计算。完整距离接口使用两行滚动数组。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Algorithms
 {
@@ -1117,7 +1090,6 @@ namespace ASL::Algorithms
 //  便于验证排序与优先队列状态。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Algorithms
 {
@@ -1237,8 +1209,6 @@ namespace ASL::Algorithms
 //  个数与香农熵，适合对热路径文本/二进制快速摸底。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 #include <cmath>
 
@@ -1370,8 +1340,6 @@ namespace ASL::Algorithms
 //  线性合并，总时间 O(n log n)，外部工作区仅需与输入等长。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../Collections/List.h"
 
 namespace ASL::Algorithms
 {
@@ -1470,7 +1438,6 @@ namespace ASL::Algorithms
 //  正确处理全负数与空输入边界。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Algorithms
 {
@@ -1620,9 +1587,6 @@ namespace ASL::Algorithms
 //  本实现按字节字母表建位图，支持任意 8 位字符与多字长串。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../Collections/List.h"
-#include "../String.h"
 
 namespace ASL::Algorithms
 {
@@ -1693,7 +1657,6 @@ namespace ASL::Algorithms
 //  连续相同字节最长游程、游程总数与起始位置统计（单遍扫描）
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Algorithms
 {
@@ -1804,7 +1767,6 @@ namespace ASL::Algorithms
 //  候选，再用第二次扫描确认其出现次数确实大于 n/2，避免无多数时误报。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Algorithms
 {
@@ -1910,7 +1872,6 @@ namespace ASL::Algorithms
 //  Int64 累加避免中间溢出；同时提供矩阵加法与主对角线迹查询。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Algorithms
 {
@@ -2016,7 +1977,6 @@ namespace ASL::Algorithms
 //  用 Int64 计算偶数中位数的平均值以避免溢出。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Algorithms
 {
@@ -2147,7 +2107,6 @@ namespace ASL::Algorithms
 //  时安全截断。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Algorithms
 {
@@ -2309,7 +2268,6 @@ namespace ASL::Algorithms
 //  最长非降/严格递增连续段，全部基于调用方比较运算符且零分配。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Algorithms
 {
@@ -2439,7 +2397,6 @@ namespace ASL::Algorithms
 //  单调栈模板：下一个更大/不小于元素与下一个更小元素下标
 // ============================================================================
 
-#include "../Core/Types.h"
 
 #include <vector>
 
@@ -2548,7 +2505,6 @@ namespace ASL::Algorithms
 //  再反转后缀，时间 O(n)、额外空间 O(1)，并同时提供上一个排列与端点判定。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Algorithms
 {
@@ -2673,7 +2629,6 @@ namespace ASL::Algorithms
 //  对数，额外空间 O(1)。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Algorithms
 {
@@ -2808,7 +2763,6 @@ namespace ASL::Algorithms
 //  中复用三路划分跳过全部等于主元的元素，重复键密集时依然快速收敛。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 #include <utility>
 
@@ -2936,9 +2890,6 @@ namespace ASL::Algorithms
 //  KMP 前缀函数与全部模式匹配位置（线性时间，无回溯重扫）
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../Collections/List.h"
-#include "../String.h"
 
 namespace ASL::Algorithms
 {
@@ -3031,7 +2982,6 @@ namespace ASL::Algorithms
 //  查询，模板对 32/64 位有符号与无符号整数同样适用。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Algorithms
 {
@@ -3120,7 +3070,6 @@ namespace ASL::Algorithms
 //  前 k 个、反转剩余部分、整体反转，右旋对称处理，长度取模并处理空输入。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Algorithms
 {
@@ -3212,8 +3161,6 @@ namespace ASL::Algorithms
 //  小整数试除 IsPrime 供单点查询。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../Collections/List.h"
 
 namespace ASL::Algorithms
 {
@@ -3288,8 +3235,6 @@ namespace ASL::Algorithms
 //  离开元素"的增量更新，整体 O(n) 且输出长度固定为 n-k+1。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../Collections/List.h"
 
 namespace ASL::Algorithms
 {
@@ -3399,7 +3344,6 @@ namespace ASL::Algorithms
 //  批量后处理。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Algorithms
 {
@@ -3582,8 +3526,6 @@ namespace ASL::Algorithms
 //  计数压缩成一维数组，递增长度用耐心排序 O(n log n)，均对调用方缓冲操作。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Algorithms
 {
@@ -3707,9 +3649,7 @@ namespace ASL::Algorithms
 //  按序写出到调用方缓冲。
 // ============================================================================
 
-#include "../Core/Types.h"
 #include "../Collections/Collections.h"
-#include "../Collections/List.h"
 
 namespace ASL::Algorithms
 {
@@ -3825,7 +3765,6 @@ namespace ASL::Algorithms
 //  垂直翻转与转置，全部接受调用方缓冲区且不分配。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Algorithms
 {
@@ -3959,9 +3898,6 @@ namespace ASL::Algorithms
 //  Z 函数（每个后缀与全串的最长公共前缀）及线性模式搜索
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../Collections/List.h"
-#include "../String.h"
 
 #include <vector>
 #include "SequencePerfKernels.h"

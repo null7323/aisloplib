@@ -4,17 +4,18 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 3 |
-| 类型 / 别名 | 14 |
-| 方法 / 函数 | 59 |
+| 头文件 | 4 |
+| 类型 / 别名 | 15 |
+| 方法 / 函数 | 63 |
 | 字段 | 18 |
 | 枚举值 | 4 |
-| 符号总数 | 95 |
-| 已文档化 | 95 |
+| 符号总数 | 100 |
+| 已文档化 | 100 |
 
 ## 头文件
 
 - `ASL/Channels/Channel.h`
+- `ASL/Channels/ChannelPerfKernels.h`
 - `ASL/Channels/ChannelPipeline.h`
 - `ASL/Channels/Channels.h`
 
@@ -593,6 +594,58 @@ ChannelWriter<T>& Writer() noexcept
 写端（引用；Channel 必须比它活得久）
 
 - 返回：返回操作结果或计算值；失败条件见方法说明。
+## ASL/Channels/ChannelPerfKernels.h
+
+#### `ChannelPerfKernels`（类型）
+
+```cpp
+class ChannelPerfKernels final {
+```
+
+通道消息字节与位图内核。
+
+#### `ChannelPerfKernels::ChannelPerfKernels`（方法）
+
+```cpp
+ChannelPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `ChannelPerfKernels::ChannelPerfKernelsCountByte`（方法）
+
+```cpp
+static SizeType ChannelPerfKernelsCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+统计缓冲区中目标字节出现次数（AVX2 32 字节比较 + SWAR 兜底，无分支）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `target`：目标字节。
+- 返回：目标字节出现次数。
+#### `ChannelPerfKernels::ChannelPerfKernelsTrailingZeros64`（方法）
+
+```cpp
+static int ChannelPerfKernelsTrailingZeros64(UInt64 value) noexcept
+```
+
+64 位尾部零计数（De Bruijn 乘法查表，O(1) 无循环）。
+
+- 参数 `value`：输入 64 位字。
+- 返回：尾部连续零位个数；输入 0 返回 64。
+#### `ChannelPerfKernels::ChannelPerfKernelsHash64`（方法）
+
+```cpp
+static UInt64 ChannelPerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
 ## ASL/Channels/ChannelPipeline.h
 
 #### `ChannelPipe`（类型）

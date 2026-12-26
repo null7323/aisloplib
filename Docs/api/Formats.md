@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 545 |
-| 类型 / 别名 | 1337 |
-| 方法 / 函数 | 2356 |
+| 头文件 | 546 |
+| 类型 / 别名 | 1338 |
+| 方法 / 函数 | 2360 |
 | 字段 | 3379 |
 | 枚举值 | 281 |
-| 符号总数 | 7353 |
-| 已文档化 | 7353 |
+| 符号总数 | 7358 |
+| 已文档化 | 7358 |
 
 ## 头文件
 
@@ -200,6 +200,7 @@
 - `ASL/Formats/HclLite.h`
 - `ASL/Formats/Hdf5Signature.h`
 - `ASL/Formats/HeaderReadKernels.h`
+- `ASL/Formats/HeaderScanPerfKernels.h`
 - `ASL/Formats/HeifBoxHeader.h`
 - `ASL/Formats/Hl7.h`
 - `ASL/Formats/HlsPlaylist.h`
@@ -22199,6 +22200,61 @@ static bool IsPrintableAscii(StringView text) noexcept
 
 - 参数 `text`：输入文本。
 - 返回：全部可打印（含空串）返回 true。
+## ASL/Formats/HeaderScanPerfKernels.h
+
+#### `HeaderScanPerfKernels`（类型）
+
+```cpp
+class HeaderScanPerfKernels final {
+```
+
+格式头字节与整数解析内核。
+
+#### `HeaderScanPerfKernels::HeaderScanPerfKernels`（方法）
+
+```cpp
+HeaderScanPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `HeaderScanPerfKernels::HeaderScanPerfKernelsParseUInt32`（方法）
+
+```cpp
+static bool HeaderScanPerfKernelsParseUInt32(const char* text, SizeType length, UInt32& out) noexcept
+```
+
+零分配无符号整数解析（指针扫描与溢出前置检查，对比 substr + stoul）。
+
+- 参数 `text`：十进制数字视图。
+- 参数 `length`：字符个数。
+- 参数 `out`：解析结果输出。
+- 返回：解析成功返回 true。
+#### `HeaderScanPerfKernels::HeaderScanPerfKernelsFindFirstInSet`（方法）
+
+```cpp
+static SizeType HeaderScanPerfKernelsFindFirstInSet(const UInt8* data, SizeType length, const UInt8* candidates, SizeType count) noexcept
+```
+
+在字节流中定位首个属于候选集合的位置（AVX2 双半字节查表 / SSE2 多候选 / 位图兜底）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `candidates`：候选字节集合。
+- 参数 `count`：候选个数。
+- 返回：首个命中下标；未命中返回 length。
+#### `HeaderScanPerfKernels::HeaderScanPerfKernelsCountByte`（方法）
+
+```cpp
+static SizeType HeaderScanPerfKernelsCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+统计缓冲区中目标字节出现次数（AVX2 32 字节比较 + SWAR 兜底，无分支）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `target`：目标字节。
+- 返回：目标字节出现次数。
 ## ASL/Formats/HeifBoxHeader.h
 
 #### `HeifBoxHeaderInfo`（类型）

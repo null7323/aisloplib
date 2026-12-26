@@ -4,17 +4,18 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 29 |
-| 类型 / 别名 | 100 |
-| 方法 / 函数 | 458 |
+| 头文件 | 30 |
+| 类型 / 别名 | 101 |
+| 方法 / 函数 | 462 |
 | 字段 | 217 |
 | 枚举值 | 236 |
-| 符号总数 | 1011 |
-| 已文档化 | 1011 |
+| 符号总数 | 1016 |
+| 已文档化 | 1016 |
 
 ## 头文件
 
 - `ASL/OSLibrary/OSLibrary.h`
+- `ASL/OSLibrary/SysInfoPerfKernels.h`
 - `ASL/OSLibrary/Windows/Certificates.h`
 - `ASL/OSLibrary/Windows/Clipboard.h`
 - `ASL/OSLibrary/Windows/ConsoleScreen.h`
@@ -44,6 +45,60 @@
 - `ASL/OSLibrary/Windows/Internal/Api.h`
 - `ASL/OSLibrary/Windows/Internal/StripWindowsMacros.h`
 
+## ASL/OSLibrary/SysInfoPerfKernels.h
+
+#### `SysInfoPerfKernels`（类型）
+
+```cpp
+class SysInfoPerfKernels final {
+```
+
+系统信息文本分类内核。
+
+#### `SysInfoPerfKernels::SysInfoPerfKernels`（方法）
+
+```cpp
+SysInfoPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `SysInfoPerfKernels::SysInfoPerfKernelsCountAsciiClasses`（方法）
+
+```cpp
+static void SysInfoPerfKernelsCountAsciiClasses(const UInt8* data, SizeType length, SizeType* classes) noexcept
+```
+
+单遍统计 ASCII 数字/大写/小写/空白数量（AVX2 32 字节比较，对比多趟分支遍历）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `classes`：4 项输出计数。
+- 返回：无。
+#### `SysInfoPerfKernels::SysInfoPerfKernelsParseUInt32`（方法）
+
+```cpp
+static bool SysInfoPerfKernelsParseUInt32(const char* text, SizeType length, UInt32& out) noexcept
+```
+
+零分配无符号整数解析（指针扫描与溢出前置检查，对比 substr + stoul）。
+
+- 参数 `text`：十进制数字视图。
+- 参数 `length`：字符个数。
+- 参数 `out`：解析结果输出。
+- 返回：解析成功返回 true。
+#### `SysInfoPerfKernels::SysInfoPerfKernelsHash64`（方法）
+
+```cpp
+static UInt64 SysInfoPerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
 ## ASL/OSLibrary/Windows/Certificates.h
 
 #### `CertificateInfo`（类型）

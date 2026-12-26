@@ -24,7 +24,7 @@
 
 #include "../Core/Types.h"
 #include "../String.h"
-#include "../Graphics/Compute/ParameterLayout.h"
+#include "../Graphics/Compute/ShaderResources.h"
 #include "CodeBuilder.h"
 #include "ParameterStructGenerator.h"
 

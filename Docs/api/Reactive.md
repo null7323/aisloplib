@@ -4,21 +4,77 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 4 |
-| 类型 / 别名 | 48 |
-| 方法 / 函数 | 174 |
+| 头文件 | 5 |
+| 类型 / 别名 | 49 |
+| 方法 / 函数 | 178 |
 | 字段 | 20 |
 | 枚举值 | 0 |
-| 符号总数 | 242 |
-| 已文档化 | 242 |
+| 符号总数 | 247 |
+| 已文档化 | 247 |
 
 ## 头文件
 
+- `ASL/Reactive/EventPerfKernels.h`
 - `ASL/Reactive/Observable.h`
 - `ASL/Reactive/Operators.h`
 - `ASL/Reactive/Reactive.h`
 - `ASL/Reactive/TimeOperators.h`
 
+## ASL/Reactive/EventPerfKernels.h
+
+#### `EventPerfKernels`（类型）
+
+```cpp
+class EventPerfKernels final {
+```
+
+事件缓冲扫描与窗口内核。
+
+#### `EventPerfKernels::EventPerfKernels`（方法）
+
+```cpp
+EventPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `EventPerfKernels::EventPerfKernelsSlidingSum`（方法）
+
+```cpp
+static void EventPerfKernelsSlidingSum(const double* src, SizeType length, SizeType window, double* dst) noexcept
+```
+
+定长滑动窗口和（运行累加器 O(n)，对比逐窗重算 O(n·w)）。
+
+- 参数 `src`：输入数组。
+- 参数 `length`：数组长度。
+- 参数 `window`：窗口宽度。
+- 参数 `dst`：输出数组。
+- 返回：无。
+#### `EventPerfKernels::EventPerfKernelsCountByte`（方法）
+
+```cpp
+static SizeType EventPerfKernelsCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+统计缓冲区中目标字节出现次数（AVX2 32 字节比较 + SWAR 兜底，无分支）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `target`：目标字节。
+- 返回：目标字节出现次数。
+#### `EventPerfKernels::EventPerfKernelsHash64`（方法）
+
+```cpp
+static UInt64 EventPerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
 ## ASL/Reactive/Observable.h
 
 #### `Subscription`（类型）

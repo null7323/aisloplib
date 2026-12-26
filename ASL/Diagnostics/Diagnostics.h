@@ -217,7 +217,6 @@ namespace ASL::Diagnostics
 //  写点与 O(n) 窗口极值重算，均值以浮点输出，零额外分配。
 // ============================================================================
 
-#include "../Core/Types.h"
 #include "MetricPerfKernels.h"
 
 namespace ASL::Diagnostics

@@ -4,18 +4,19 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 2 |
-| 类型 / 别名 | 11 |
-| 方法 / 函数 | 35 |
+| 头文件 | 3 |
+| 类型 / 别名 | 12 |
+| 方法 / 函数 | 39 |
 | 字段 | 12 |
 | 枚举值 | 23 |
-| 符号总数 | 81 |
-| 已文档化 | 81 |
+| 符号总数 | 86 |
+| 已文档化 | 86 |
 
 ## 头文件
 
 - `ASL/ServiceProcess/ServiceController.h`
 - `ASL/ServiceProcess/ServiceMonitor.h`
+- `ASL/ServiceProcess/ServicePerfKernels.h`
 
 ## ASL/ServiceProcess/ServiceController.h
 
@@ -737,3 +738,58 @@ static String Describe(SERVICE_FAILURE_ACTIONS* actions)
 - 参数 `actions`：已填充的失败动作结构，可以为空指针。
 - 返回：包含复位周期与各动作的文本；输入为空时返回空串。
 - 说明：只读取传入结构，不访问 SCM、不修改内容。若字段在旧 SDK 中不存在， 对应片段会被跳过并在注释处说明，函数仍返回其余可用信息。
+## ASL/ServiceProcess/ServicePerfKernels.h
+
+#### `ServicePerfKernels`（类型）
+
+```cpp
+class ServicePerfKernels final {
+```
+
+服务状态文本与窗口内核。
+
+#### `ServicePerfKernels::ServicePerfKernels`（方法）
+
+```cpp
+ServicePerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `ServicePerfKernels::ServicePerfKernelsCountAsciiClasses`（方法）
+
+```cpp
+static void ServicePerfKernelsCountAsciiClasses(const UInt8* data, SizeType length, SizeType* classes) noexcept
+```
+
+单遍统计 ASCII 数字/大写/小写/空白数量（AVX2 32 字节比较，对比多趟分支遍历）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `classes`：4 项输出计数。
+- 返回：无。
+#### `ServicePerfKernels::ServicePerfKernelsSlidingSum`（方法）
+
+```cpp
+static void ServicePerfKernelsSlidingSum(const double* src, SizeType length, SizeType window, double* dst) noexcept
+```
+
+定长滑动窗口和（运行累加器 O(n)，对比逐窗重算 O(n·w)）。
+
+- 参数 `src`：输入数组。
+- 参数 `length`：数组长度。
+- 参数 `window`：窗口宽度。
+- 参数 `dst`：输出数组。
+- 返回：无。
+#### `ServicePerfKernels::ServicePerfKernelsHash64`（方法）
+
+```cpp
+static UInt64 ServicePerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。

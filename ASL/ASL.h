@@ -359,15 +359,12 @@
 #include "Core/MathF.h"
 #include "Core/Utility.h"
 #include "Core/Hash.h"
-#include "Core/HashCode.h"
+#include "Core/CoreTraits.h"
 #include "Core/CpuFeatures.h"
 #include "Core/Expected.h"
 #include "Core/Delegate.h"
 #include "Core/EnumFlags.h"
-#include "Core/CallableTraits.h"
-#include "Core/TypeToken.h"
 #include "Core/EnumArray.h"
-#include "Core/StringInterner.h"
 
 // ---- Memory ----
 #include "Memory/Memory.h"
@@ -380,7 +377,7 @@
 
 // ---- Collections ----
 #include "Collections/Collections.h"
-#include "Collections/RoaringBitmap.h"
+#include "Collections/CompactBitStructures.h"
 
 // ---- Algorithms ----
 #include "Algorithms/Algorithm.h"
@@ -388,8 +385,8 @@
 #include "Algorithms/SequenceAlgorithms.h"
 #include "Algorithms/Sort.h"
 #include "Algorithms/SuffixArray.h"
-#include "Algorithms/SparseTable.h"
-#include "Algorithms/RadixSort.h"
+#include "Algorithms/RangeStructures.h"
+#include "Algorithms/Sorting.h"
 #include "Algorithms/Search.h"
 #include "Algorithms/ZAlgorithm.h"
 #include "Algorithms/Manacher.h"
@@ -398,80 +395,62 @@
 #include "Mathematics/LagrangeInterpolation.h"
 #include "Memory/IntrusivePtr.h"
 #include "Data/SqlParser.h"
-#include "Algorithms/ApproximateSearch.h"
+#include "Algorithms/AdvancedStringAlgorithms.h"
 #include "Algorithms/Monotonic.h"
 #include "Algorithms/MerkleTree.h"
 
 // ---- 第 111 轮：持久化线段树 / 平方根分解 / 笛卡尔树 / BM / 保序哈希 ----
 #include "Collections/PersistentSegmentTree.h"
 #include "Collections/SqrtDecomposition.h"
-#include "Collections/LinkedHashMap.h"
-#include "Algorithms/CartesianTree.h"
+#include "Collections/AdvancedMaps.h"
+#include "Algorithms/SearchTrees.h"
 #include "Mathematics/BerlekampMassey.h"
 
 // ---- 第 112 轮：可持久化并查集 / 小波矩阵 / 二维稀疏表 / 二维树状数组 ----
-#include "Collections/PersistentUnionFind.h"
+#include "Collections/PersistentStructures.h"
 #include "Collections/WaveletMatrix.h"
-#include "Collections/SparseTable2D.h"
-#include "Collections/Fenwick2D.h"
+#include "Collections/RangeQueries.h"
 // 回文树（Eertree）依赖 String，随 Text 区域一起在下方包含。
 
 // ---- 第 113 轮：李超树 / 莫队 / 二进制字典树 / 滚动哈希 ----
-#include "Algorithms/LiChaoTree.h"
-#include "Algorithms/MoAlgorithm.h"
-#include "Algorithms/BinaryTrie.h"
+#include "Algorithms/PolynomialAlgorithms.h"
 // 滚动哈希（RollingHash）依赖 String，随 Text 区域一起在下方包含。
 
 // ---- 第 114 轮：度量空间索引（BK 树 / VP 树 / 覆盖树） ----
 #include "Algorithms/MetricIndex.h"
 
 // ---- 第 115 轮：最值栈 / 最值队列 / 左偏堆 / Morton 码 / 希尔伯特曲线 ----
-#include "Collections/MinMaxStack.h"
-#include "Collections/MinMaxQueue.h"
+#include "Collections/HeapsAndQueues.h"
 #include "Collections/LeftistHeap.h"
-#include "Algorithms/ZOrderMorton.h"
-#include "Algorithms/HilbertCurve.h"
+#include "Algorithms/SpaceFilling.h"
 
 // ---- 第 116 轮：罗宾汉哈希 / 区间并集 / 不相交稀疏表 ----
 #include "Collections/RobinHoodHash.h"
-#include "Algorithms/IntervalUnion.h"
-#include "Algorithms/DisjointSparseTable.h"
 
 // ---- 第 129 轮：基数堆 / 配对堆 / CountSketch / Sparkline ----
 #include "Collections/RadixHeap.h"
 #include "Collections/PairingHeap.h"
-#include "Mathematics/CountSketch.h"
+#include "Mathematics/SamplingAndSketches.h"
 // Sparkline 依赖 String，随 Text 区域一起在下方包含。
 
 // ---- 第 130 轮：d 叉堆 / EWAH 位图 / 斜堆 / 桶队列 ----
 #include "Collections/DaryHeap.h"
 #include "Collections/EwahBitmap.h"
 #include "Collections/SkewHeap.h"
-#include "Collections/BucketQueue.h"
 
 // ---- 第 131 轮：硬件建模工具集（缓存 / 分支预测 / 页表 / 寄存器位域） ----
 #include "Hardware/Hardware.h"
 
 // ---- 第 132 轮附加：格雷码 / 凸包优化 / 持久化栈 ----
-#include "Algorithms/GrayCode.h"
-#include "Algorithms/ConvexHullTrick.h"
-#include "Collections/PersistentStack.h"
 
 // ---- 第 145 轮：流水线 / ECC / 地址交织 + Lyndon / 连分数 / 二维位图 ----
-#include "Hardware/PipelineSimulator.h"
-#include "Hardware/EccSimulator.h"
+#include "Hardware/HardwareSimulators.h"
 #include "Hardware/MemoryInterleave.h"
-#include "Algorithms/LyndonFactorization.h"
-#include "Algorithms/ContinuedFraction.h"
-#include "Collections/BitSet2D.h"
 
 // ---- 第 146 轮：本机接口（TSC / 拓扑）+ 虚拟硬件设备 ----
 #include "Hardware/TscClock.h"
 #include "Hardware/CpuTopology.h"
-#include "Hardware/VirtualI2c.h"
-#include "Hardware/VirtualUart.h"
-#include "Hardware/VirtualTimer.h"
-#include "Hardware/VirtualGpio.h"
+#include "Hardware/VirtualDevices.h"
 
 // ---- 第 147 轮：RV32IM 指令集模拟（稀疏内存 / 编码器 / 解释器） ----
 #include "Emulation/Emulation.h"
@@ -501,17 +480,15 @@
 #include "Core/StringComparison.h"
 #include "Core/Version.h"
 #include "Text/Text.h"
-#include "Text/Eertree.h"
-#include "Text/RollingHash.h"
-#include "Text/Sparkline.h"
+#include "Text/TextStructures.h"
+#include "Text/TextFormatting.h"
 #include "Text/TextLayout.h"
 // 第 101 轮：Unicode 规范化（NFC/NFD/NFKC/NFKD）
 #include "Text/Normalization.h"
 #include "Text/PorterStemmer.h"
 
 // ---- Mathematics ----
-#include "Mathematics/Integer.h"
-#include "Mathematics/Float.h"
+#include "Mathematics/NumericTypes.h"
 #include "Core/Half.h"
 #include "Mathematics/BigInt.h"
 #include "Mathematics/BigFloat.h"
@@ -555,8 +532,6 @@
 #include "Mathematics/TimeSeries.h"
 #include "Mathematics/GraphShortestPaths.h"
 #include "Mathematics/Combinatorics.h"
-#include "Mathematics/ImpartialGames.h"
-#include "Mathematics/MatrixProfile.h"
 #include "Mathematics/AutoDiff.h"
 #include "Mathematics/Spline.h"
 #include "Mathematics/GeoSpatial.h"
@@ -823,17 +798,10 @@
 #include "ReverseEngineering/ReverseEngineering.h"
 
 // ---- 第 158 轮：归并排序树 / 顺序统计树 / 二维线段树 / 持久化 Trie ----
-#include "Algorithms/MergeSortTree.h"
-#include "Algorithms/OrderStatisticTree.h"
-#include "Algorithms/SegmentTree2D.h"
-#include "Collections/PersistentTrie.h"
 #include "Collections/PersistentVector.h"
 
 // ---- 第 159 轮：插值 / 切比雪夫 / URI / WebSocket 帧 ----
-#include "Algorithms/PolynomialInterpolation.h"
-#include "Algorithms/ChebyshevPolynomial.h"
-#include "Text/UriParser.h"
-#include "Net/WebSocketFrame.h"
+#include "Net/NetworkProtocols.h"
 #include "Net/Socks5.h"
 #include "Net/Stun.h"
 #include "Net/QuicPacket.h"
@@ -844,13 +812,11 @@
 #include "Net/RedisResp.h"
 #include "Net/DigestAuth.h"
 #include "Net/ImapParser.h"
-#include "Net/Pop3Parser.h"
 #include "Net/NtpPacket.h"
 #include "Net/Syslog.h"
 #include "Net/MemcachedText.h"
 #include "Net/RadiusPacket.h"
 #include "Net/DhcpPacket.h"
-#include "Net/IcmpPacket.h"
 #include "Net/TftpPacket.h"
 #include "Net/SnmpMessage.h"
 #include "Net/RtpPacket.h"
@@ -862,22 +828,14 @@
 #include "Net/Icmpv6Packet.h"
 
 // ---- 第 160 轮：Morton / Ball 树 / Dinic / 可回滚并查集 ----
-#include "Algorithms/MortonCode.h"
-#include "Algorithms/BallTree.h"
-#include "Algorithms/DinicMaxFlow.h"
-#include "Collections/RollbackUnionFind.h"
+#include "Algorithms/MiscAlgorithms.h"
+#include "Algorithms/GraphTheory.h"
 
 // ---- 第 161 轮：rank/select 位向量 / Elias-Fano / Gamma / LZSS ----
-#include "Collections/RankSelectBitvector.h"
-#include "Compression/EliasFano.h"
 #include "Compression/IntegerCodecs.h"
 #include "Compression/Lzss.h"
 
 // ---- 第 162 轮：BWT / MTF / 差分 / 随机访问列表 ----
-#include "Algorithms/BurrowsWheeler.h"
-#include "Algorithms/MoveToFront.h"
-#include "Compression/DeltaEncoding.h"
-#include "Collections/RandomAccessList.h"
 // ---- 第 163 轮：CISC（x86 解码/微码/EFLAGS/记分板）----
 #include "Emulation/Cisc/X86Decoder.h"
 #include "Emulation/Cisc/MicrocodeRom.h"
@@ -890,15 +848,10 @@
 #include "Emulation/Risc/DependencyScheduler.h"
 // ---- 第 165 轮：堆/区间/定点数 ----
 #include "Collections/FibonacciHeap.h"
-#include "Collections/MinMaxHeap.h"
-#include "Collections/IntervalMap.h"
-#include "Mathematics/FixedPointDecimal.h"
 
 // ---- 第 166 批：TOML / JSONPath / Brainfuck / Pratt ----
-#include "Text/TomlLite.h"
 #include "Serialization/JsonPathLite.h"
 #include "Scripting/BrainfuckInterpreter.h"
-#include "Text/PrattParser.h"
 // ---- 第 167 批：WebAssembly 最小工具链 ----
 #include "Emulation/Wasm/Leb128.h"
 #include "Emulation/Wasm/WasmModule.h"
@@ -910,15 +863,11 @@
 #include "Emulation/Chip8.h"
 
 // ---- 第 168 批：并发/同步 ----
-#include "Threading/CountDownLatch.h"
-#include "Threading/CyclicBarrier.h"
-#include "Collections/BoundedQueue.h"
-#include "Threading/HazardPointer.h"
+#include "Threading/ThreadPrimitives.h"
 // ---- 第 169 批：编码/压缩 ----
-#include "Compression/RleEncoding.h"
 #include "Compression/LzwCompression.h"
-#include "Text/Base58.h"
-#include "Text/Utf16Codec.h"
+#include "Text/BaseEncoding.h"
+#include "Text/Transliteration.h"
 // ---- 第 170 批：几何 ----
 #include "Geometry/PolygonClipping.h"
 #include "Geometry/SatCollision.h"
@@ -927,76 +876,28 @@
 #include "Geometry/HexGrid.h"
 #include "Geometry/MinimumEnclosingBall.h"
 // ---- 第 171 批：格式化 ----
-#include "Text/SprintfFormat.h"
 #include "Time/DurationFormat.h"
-#include "Text/PluralRules.h"
-#include "Text/MustacheTemplate.h"
 // ---- 第 172 批：网络 ----
-#include "Net/CidrBlock.h"
+#include "Net/NetworkAddressing.h"
 #include "Net/MacAddress.h"
-#include "Net/MacAddressBits.h"
-#include "Net/RttEstimator.h"
-#include "Net/CongestionControlAimd.h"
 
 // ---- 第 173 批：字符串索引 + 图算法 ----
-#include "Algorithms/TernarySearchTree.h"
 #include "Algorithms/DoubleArrayTrie.h"
-#include "Algorithms/LinearBasis.h"
 #include "Algorithms/TreeIsomorphism.h"
-#include "Algorithms/FastWalshHadamard.h"
-#include "Algorithms/MedianStream.h"
-#include "Algorithms/MinimumArborescence.h"
-#include "Algorithms/MaximumIndependentSet.h"
+#include "Algorithms/StreamingSketches.h"
 #include "Algorithms/EulerianPath.h"
 #include "Algorithms/TravelingSalesman.h"
-#include "Algorithms/MinimumMeanCycle.h"
-#include "Algorithms/DifferenceConstraints.h"
-#include "Algorithms/RadixTree.h"
-#include "Algorithms/StronglyConnectedComponents.h"
-#include "Algorithms/MaximalClique.h"
-#include "Algorithms/BipartiteMatching.h"
-#include "Algorithms/GlobalMinCut.h"
-#include "Algorithms/GomoryHuTree.h"
 // ---- 第 174 批：数值优化 ----
-#include "Mathematics/GoldenSectionSearch.h"
-#include "Mathematics/BrentMinimizer.h"
-#include "Mathematics/SecantMethod.h"
-#include "Mathematics/MullerMethod.h"
-#include "Mathematics/NelderMead.h"
-#include "Mathematics/ConjugateGradient.h"
+#include "Mathematics/OptimizationMethods.h"
 #include "Mathematics/SimplexLinearProgram.h"
-#include "Mathematics/GaussNewtonFit.h"
 
 // ---- 第 175 批：堆与高级排序 ----
-#include "Collections/BinomialHeap.h"
-#include "Algorithms/RadixSortLsd.h"
-#include "Algorithms/TimSortLite.h"
-#include "Algorithms/IntroSortLite.h"
-#include "Algorithms/AdaptiveHeapSort.h"
-#include "Algorithms/TreapMap.h"
 // ---- 第 176 批：编码与古典密码 ----
-#include "Text/Base32Encoding.h"
-#include "Text/BaseEncoding.h"
-#include "Text/Base91.h"
-#include "Text/MorseCode.h"
-#include "Text/BraillePattern.h"
-#include "Text/CaesarCipher.h"
-#include "Collections/CuckooFilterLite.h"
+#include "Collections/SpecializedContainers.h"
 // ---- 第 177 批：概率与哈希 ----
-#include "Algorithms/ReservoirSampling.h"
-#include "Algorithms/ConsistentHashing.h"
-#include "Algorithms/RendezvousHashing.h"
-#include "Collections/LruCacheTtl.h"
-#include "Algorithms/MinHash.h"
-#include "Algorithms/HyperLogLogLite.h"
+#include "Algorithms/Hashing.h"
 
 // ---- 第 178 批：树与索引 ----
-#include "Algorithms/AvlTreeOrderedSet.h"
-#include "Algorithms/BTreeMap.h"
-#include "Text/RopeText.h"
-#include "Text/PieceTable.h"
-#include "Collections/LsmMemTable.h"
-#include "Algorithms/FractalTreeIndex.h"
 // ---- 第 179 批：文本处理 ----
 #include "Text/TextProcessing.h"
 // ---- 第 180 批：日历算术 ----
@@ -1008,11 +909,8 @@
 
 // ---- 第 183 批：并发/限流/弹性 ----
 #include "Threading/WorkStealingPool.h"
-#include "Threading/FuturePromiseLite.h"
 #include "Threading/ChannelMpmc.h"
-#include "Net/RateLimiting.h"
 #include "Threading/ResiliencePatterns.h"
-#include "Threading/SequenceLock.h"
 // ---- 第 184 批：校验与哈希 ----
 #include "Security/ChecksumAlgorithms.h"
 // ---- 第 185 批：颜色科学与光栅化 ----
@@ -1023,7 +921,6 @@
 #include "../Extension/Algorithms/IntervalScheduling.h"
 #include "../Extension/Algorithms/BitonicSort.h"
 #include "../Extension/Algorithms/MazeGenerator.h"
-#include "Mathematics/PartitionNumbers.h"
 
 // ---- 第 187 批：骑士巡游 / 生命游戏 / 井字棋 ----
 #include "../Extension/Algorithms/KnightTour.h"
@@ -1033,7 +930,6 @@
 // ---- 第 188 批：8 数码 / 装箱 / 排列编号 ----
 #include "../Extension/Algorithms/SlidingPuzzle.h"
 #include "../Extension/Algorithms/BinPacking.h"
-#include "Mathematics/PermutationRank.h"
 
 // ---- 第 189 批：硬币数论 / 无偏博弈 / 折线简化 ----
 #include "Mathematics/CoinProblem.h"
@@ -1042,7 +938,6 @@
 
 // ---- 第 190 批：水壶问题 / 约瑟夫环 / 鸡蛋掉落 / 矩阵链 ----
 #include "../Extension/Algorithms/WaterJug.h"
-#include "Mathematics/Josephus.h"
 #include "../Extension/Algorithms/EggDropping.h"
 #include "../Extension/Algorithms/MatrixChain.h"
 
@@ -1089,20 +984,16 @@
 #include "../Extension/Algorithms/MathClassics.h"
 
 // ---- 通用能力收敛：单模式匹配 / Trie 与键值容器 ----
-#include "Algorithms/StringMatching.h"
 #include "Algorithms/TrieAndKeyValue.h"
 
 // ---- 第 213-214 轮：树状数组补充 / 非比较排序 / 优先队列 ----
 #include "Collections/FenwickTree.h"
-#include "Algorithms/LinearSorts.h"
 #include "Collections/PriorityQueue.h"
 
 // ---- 第 217 轮：并查集经典题（Extension） ----
 #include "../Extension/Algorithms/UnionFindClassics.h"
 
 // ---- 第 236 轮：Zobrist / 树上倍增 / 矩阵区间 / 栈贪心 ----
-#include "Algorithms/ZobristHash.h"
-#include "Algorithms/BinaryLifting.h"
 #include "../Extension/Algorithms/MatrixAndIntervalClassics.h"
 #include "../Extension/Algorithms/StackGreedyClassics.h"
 
@@ -1121,7 +1012,7 @@
 #include "Graphics/Bvh.h"
 
 // ---- 第 268 轮：稠密矩阵内核（Numerics/HPC） ----
-#include "Numerics/MatrixKernels.h"
+#include "Numerics/LinearAlgebraKernels.h"
 
 // ---- 第 270 轮：网格连通经典题（Extension） ----
 #include "../Extension/Algorithms/GridComponentClassics.h"
@@ -1133,7 +1024,6 @@
 
 // ---- 第 272 轮：表达式编译器 / CSR 稀疏内核 / 视锥剔除 / 数组扫描题 ----
 #include "CodeDom/ExpressionCompiler.h"
-#include "Numerics/SparseKernels.h"
 #include "Graphics/Frustum.h"
 #include "../Extension/Algorithms/ArraySweepClassics.h"
 
@@ -1144,7 +1034,7 @@
 #include "../Extension/Algorithms/StringGreedyClassics.h"
 
 // ---- 第 274 轮：多项式内核 / 视锥+BVH 层次剔除 / 有序矩阵搜索 ----
-#include "Numerics/Polynomial.h"
+#include "Numerics/NumericalMethods.h"
 #include "../Extension/Algorithms/MatrixSearchClassics.h"
 
 // ---- 第 218 轮：一维线段树（区间加 / 区间赋值） ----
@@ -1169,105 +1059,60 @@
 #include "CodeDom/IncrementalGenerator.h"
 
 // ---- 第 230-232 轮：GPU 计算底座（描述符 / 着色器生成 / 工作负载规划） ----
-#include "Graphics/Compute/ComputeAbstractions.h"
-#include "Graphics/Compute/WorkloadPlanner.h"
+#include "Graphics/Compute/ComputeProfiling.h"
+#include "Graphics/Compute/ComputeDispatchPlans.h"
 #include "CodeDom/ComputeShaderGenerator.h"
 
 // ---- 第 238-240 轮：GPU 参数链路（布局 / 打包 / 派发策略） ----
-#include "Graphics/Compute/ParameterLayout.h"
+#include "Graphics/Compute/ShaderResources.h"
 #include "Graphics/Compute/ArgumentBuffer.h"
-#include "Graphics/Compute/DispatchPolicy.h"
 
 // ---- 第 241-244 轮：GPU 执行规划（归约/结构体镜像/内核图/别名） ----
-#include "Graphics/Compute/ReductionPlan.h"
 #include "CodeDom/ParameterStructGenerator.h"
-#include "Graphics/Compute/KernelGraph.h"
-#include "Graphics/Compute/ResourceAliasing.h"
 
 // ---- 第 245-249 轮：GPU 管线与性能建模 ----
 #include "Graphics/Compute/PipelineState.h"
 #include "Graphics/Compute/BindGroupLayout.h"
 #include "Graphics/Compute/HeapSuballocator.h"
 #include "Graphics/Compute/FrameGraph.h"
-#include "Graphics/Compute/RooflineModel.h"
 
 // ---- 第 250-252 轮：纹理布局 / 变体表 / 屏障规划 ----
-#include "Graphics/Compute/TextureLayout.h"
-#include "Graphics/Compute/ShaderPermutation.h"
-#include "Graphics/Compute/BarrierPlanner.h"
 
 // ---- 第 253-258 轮：描述符/上传环/栅栏/时间戳/着色器结构/内核目录 ----
-#include "Graphics/Compute/DescriptorPool.h"
-#include "Graphics/Compute/UploadRing.h"
-#include "Graphics/Compute/FenceTracker.h"
-#include "Graphics/Compute/TimestampProfiler.h"
 #include "CodeDom/StructuredBufferGenerator.h"
-#include "Graphics/Compute/ComputeKernelCatalog.h"
 
 // ---- 第 259-264 轮：缓冲视图/子资源/间接命令/合并模型/诊断/队列调度 ----
-#include "Graphics/Compute/BufferView.h"
-#include "Graphics/Compute/SubresourceRange.h"
-#include "Graphics/Compute/IndirectCommandLayout.h"
-#include "Graphics/Compute/MemoryCoalescingModel.h"
 #include "CodeDom/ShaderDiagnostic.h"
-#include "Graphics/Compute/QueueScheduler.h"
 
 // ---- 第 275-278 轮：图像滤波 / 量化 / SoA 变换 / 批量剔除 ----
-#include "Numerics/ImageFilters.h"
-#include "Numerics/QuantizeKernels.h"
-#include "Numerics/SoaTransforms.h"
+#include "Numerics/ImageProcessingFilter.h"
+#include "Numerics/SignalTransforms.h"
 #include "Graphics/FrustumBatch.h"
 
 // ---- 第 279-282 轮：矩阵乘 / 向量距离 / 位压缩 / 归一化 ----
-#include "Numerics/MatrixMultiplyKernels.h"
-#include "Numerics/VectorDistanceKernels.h"
-#include "Numerics/BitPackKernels.h"
-#include "Numerics/NormalizationKernels.h"
+#include "Numerics/ImageKernels.h"
 
 // ---- 第 283-286 轮：FFT / 顶点变换 / 插值 / 批量碰撞 ----
-#include "Numerics/FftKernels.h"
+#include "Numerics/SignalKernels.h"
 #include "Graphics/VertexTransformKernels.h"
-#include "Numerics/InterpolationKernels.h"
 #include "Graphics/CollisionKernels.h"
 
 // ---- 第 287-289 轮：FFT 卷积 / 窗函数 / 频谱分析 ----
-#include "Numerics/FftConvolution.h"
-#include "Numerics/WindowKernels.h"
-#include "Numerics/SpectrumKernels.h"
 
 // ---- 第 290-295 轮：实数 FFT / 音高 / 重采样 / 信号统计 / DCT / 直方图 ----
-#include "Numerics/RealFft.h"
-#include "Numerics/PitchKernels.h"
-#include "Numerics/ResampleKernels.h"
-#include "Numerics/SignalStatsKernels.h"
-#include "Numerics/DctKernels.h"
-#include "Numerics/HistogramKernels.h"
 
 // ---- 第 296-300 轮：梅尔滤波器组 / MFCC / 重叠保留卷积 / 噪声 / 特征缩放 ----
-#include "Numerics/MelFilterBank.h"
-#include "Numerics/MfccKernels.h"
-#include "Numerics/BlockConvolution.h"
-#include "Numerics/NoiseKernels.h"
-#include "Numerics/FeatureScaler.h"
 
 // ---- 第 301-305 轮：积分图/自适应阈值/连通域/边缘/形态学 ----
-#include "Numerics/IntegralImage.h"
-#include "Numerics/AdaptiveThreshold.h"
-#include "Numerics/ConnectedComponents.h"
-#include "Numerics/EdgeKernels.h"
-#include "Numerics/MorphologyKernels.h"
 
 // ---- 第 308 轮：Canny 双阈值 + 滞后连接 ----
-#include "Numerics/CannyKernels.h"
 
 // ---- 第 311 轮：字节码压缩 / 三地址 IR / 三维模板 / 三角网格 ----
 #include "Scripting/ChunkCompactor.h"
 #include "CodeDom/IrBuilder.h"
-#include "Numerics/Stencil.h"
 #include "Graphics/TriangleMesh.h"
 
 // ---- 第 312 轮：矩阵转置 / 三角形 BVH 射线 / IR 校验 ----
-#include "Numerics/TransposeKernels.h"
 #include "CodeDom/IrVerifier.h"
 
 // ---- 第 313 轮：CSR 转置 / 网格拓扑 ----
@@ -1285,7 +1130,6 @@
 // ---- 第 320 批：动态森林 / 离线动态连通性 / 图着色 ----
 #include "Algorithms/LinkCutTree.h"
 #include "Algorithms/DynamicConnectivity.h"
-#include "Algorithms/GraphColoring.h"
 
 // ---- 第 321 批：Protobuf 线格式 / Bencode / Thrift 二进制协议 ----
 #include "Formats/ProtobufWire.h"
@@ -1300,19 +1144,14 @@
 // ---- 第 323 批：NTT 多项式 / K 短路 / 最大团 ----
 #include "Mathematics/ModularPolynomial.h"
 #include "Algorithms/KShortestPaths.h"
-#include "Algorithms/MaximumClique.h"
 
 // ---- 第 324-325 批：损失函数/分词/调度 + 割点桥/费用流/重心分解 ----
 #include "MachineLearning/LossFunctions.h"
 #include "MachineLearning/WordPieceTokenizer.h"
 #include "MachineLearning/LearningRateSchedulers.h"
-#include "Algorithms/ArticulationAndBridges.h"
-#include "Algorithms/MinCostMaxFlow.h"
 #include "Algorithms/CentroidDecomposition.h"
 
 // ---- 第 326 批：求根 / 数论函数 / 反向自动微分 ----
-#include "Numerics/RootFinding.h"
-#include "Mathematics/NumberTheoryFunctions.h"
 #include "Numerics/ReverseAutodiff.h"
 
 // ---- 第 329 批：GUI 代码生成（HTML）+ 脚本驱动 UI 动作 ----

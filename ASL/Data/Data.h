@@ -152,8 +152,6 @@ namespace ASL::Data
 //  电子表格单元格地址：A1 / $AB$12 解析与格式化（双射 26 进制列名）
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Data
 {
@@ -303,8 +301,6 @@ namespace ASL::Data
 //  单次预留后按双引号边界写，并支持自定义分隔符/引号字符与整行写出。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Data
 {
@@ -426,9 +422,7 @@ namespace ASL::Data
 //  返回原始内部视图，调用 UnescapeQuoted 可还原为拥有内存的字符串。
 // ============================================================================
 
-#include "../Core/Types.h"
 #include "../Collections/List.h"
-#include "../String.h"
 
 #include <utility>
 
@@ -656,8 +650,6 @@ namespace ASL::Data
 //  INT64_MIN 使用无符号绝对值避免取负溢出，支持自定义分隔符（0 则不分隔）。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Data
 {
@@ -758,9 +750,6 @@ namespace ASL::Data
 //  定宽字段解析与格式化：按列宽切分、可选裁剪与补齐
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../Collections/List.h"
-#include "../String.h"
 
 namespace ASL::Data
 {
@@ -861,8 +850,6 @@ namespace ASL::Data
 //  浮点路径，适合账务与协议字段。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Data
 {
@@ -1037,8 +1024,6 @@ namespace ASL::Data
 //  Python 风格切片说明（start:stop:step）解析与正步长区间归一化
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Data
 {
@@ -1209,7 +1194,6 @@ namespace ASL::Data
 //  全部写入调用方提供的 Stats 结构，空列给出确定零值。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Data
 {
@@ -1317,8 +1301,6 @@ namespace ASL::Data
 //  0 基稠密排名，所有比较只访问单列值数组。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 #include "ColumnPerfKernels.h"
 
 namespace ASL::Data

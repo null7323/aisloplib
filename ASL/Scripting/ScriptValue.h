@@ -532,7 +532,7 @@ namespace ASL::Scripting
         /// 全局存储取值 —— 跨模块 / 跨执行的全局以名字为持久键）。</summary>
         /// <param name="slot">槽下标（模块本地名字 id）。</param>
         /// <returns>值；无法解析为 undefined。</returns>
-        [[nodiscard]] ScriptValue GetGlobalSlot(UInt32 slot) const
+        [[nodiscard]] ASL_FORCEINLINE ScriptValue GetGlobalSlot(UInt32 slot) const
         {
             if (slot < boundNames.size())
             {
@@ -552,7 +552,7 @@ namespace ASL::Scripting
         /// <summary>写槽（按名字键控；无名字上下文时退回位置槽）。</summary>
         /// <param name="slot">槽下标。</param>
         /// <param name="value">值。</param>
-        void SetGlobalSlot(UInt32 slot, const ScriptValue& value)
+        ASL_FORCEINLINE void SetGlobalSlot(UInt32 slot, const ScriptValue& value)
         {
             if (slot < boundNames.size())
             {

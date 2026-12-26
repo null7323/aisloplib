@@ -4,16 +4,17 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 10 |
-| 类型 / 别名 | 41 |
-| 方法 / 函数 | 280 |
+| 头文件 | 11 |
+| 类型 / 别名 | 42 |
+| 方法 / 函数 | 284 |
 | 字段 | 17 |
 | 枚举值 | 58 |
-| 符号总数 | 396 |
-| 已文档化 | 396 |
+| 符号总数 | 401 |
+| 已文档化 | 401 |
 
 ## 头文件
 
+- `ASL/Security/AclScanPerfKernels.h`
 - `ASL/Security/ChecksumAlgorithms.h`
 - `ASL/Security/Claims.h`
 - `ASL/Security/PasswordHasher.h`
@@ -25,6 +26,61 @@
 - `ASL/Security/AccessControl/AccessControl.h`
 - `ASL/Security/Cryptography/X509Certificates.h`
 
+## ASL/Security/AclScanPerfKernels.h
+
+#### `AclScanPerfKernels`（类型）
+
+```cpp
+class AclScanPerfKernels final {
+```
+
+策略文本扫描与哈希内核。
+
+#### `AclScanPerfKernels::AclScanPerfKernels`（方法）
+
+```cpp
+AclScanPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `AclScanPerfKernels::AclScanPerfKernelsFindFirstInSet`（方法）
+
+```cpp
+static SizeType AclScanPerfKernelsFindFirstInSet(const UInt8* data, SizeType length, const UInt8* candidates, SizeType count) noexcept
+```
+
+在字节流中定位首个属于候选集合的位置（AVX2 双半字节查表 / SSE2 多候选 / 位图兜底）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `candidates`：候选字节集合。
+- 参数 `count`：候选个数。
+- 返回：首个命中下标；未命中返回 length。
+#### `AclScanPerfKernels::AclScanPerfKernelsHash64`（方法）
+
+```cpp
+static UInt64 AclScanPerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
+#### `AclScanPerfKernels::AclScanPerfKernelsCountAsciiClasses`（方法）
+
+```cpp
+static void AclScanPerfKernelsCountAsciiClasses(const UInt8* data, SizeType length, SizeType* classes) noexcept
+```
+
+单遍统计 ASCII 数字/大写/小写/空白数量（AVX2 32 字节比较，对比多趟分支遍历）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `classes`：4 项输出计数。
+- 返回：无。
 ## ASL/Security/ChecksumAlgorithms.h
 
 #### `ChecksumAlgorithms`（类型）

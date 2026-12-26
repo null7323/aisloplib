@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 27 |
-| 类型 / 别名 | 47 |
-| 方法 / 函数 | 198 |
+| 头文件 | 28 |
+| 类型 / 别名 | 48 |
+| 方法 / 函数 | 202 |
 | 字段 | 83 |
 | 枚举值 | 6 |
-| 符号总数 | 334 |
-| 已文档化 | 334 |
+| 符号总数 | 339 |
+| 已文档化 | 339 |
 
 ## 头文件
 
@@ -30,6 +30,7 @@
 - `ASL/Agent/StreamingToolCalls.h`
 - `ASL/Agent/SystemTools.h`
 - `ASL/Agent/TokenBudget.h`
+- `ASL/Agent/ToolArgKernels.h`
 - `ASL/Agent/ToolHelpers.h`
 - `ASL/Agent/ToolRegistry.h`
 - `ASL/Agent/ToolSandbox.h`
@@ -2136,6 +2137,61 @@ static Int64 Estimate(StringView text) noexcept
 - 参数 `text`：待估算文本（UTF-8）。
 - 返回：估算 token 数；空文本为 0。
 - 说明：非 ASCII 码点按 UTF-8 续字节跳过，保证「你好」这类三字节汉字 每字只计 1 token，而不是按字节数计。
+## ASL/Agent/ToolArgKernels.h
+
+#### `ToolArgKernels`（类型）
+
+```cpp
+class ToolArgKernels final {
+```
+
+工具调用文本与参数扫描。
+
+#### `ToolArgKernels::ToolArgKernels`（方法）
+
+```cpp
+ToolArgKernels()
+```
+
+静态类，禁止实例化。
+
+#### `ToolArgKernels::ToolArgKernelsCountByte`（方法）
+
+```cpp
+static SizeType ToolArgKernelsCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+统计缓冲区中目标字节出现次数（AVX2 32 字节比较 + SWAR 兜底，无分支）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `target`：目标字节。
+- 返回：目标字节出现次数。
+#### `ToolArgKernels::ToolArgKernelsFindFirstInSet`（方法）
+
+```cpp
+static SizeType ToolArgKernelsFindFirstInSet(const UInt8* data, SizeType length, const UInt8* candidates, SizeType count) noexcept
+```
+
+在字节流中定位首个属于候选集合的位置（AVX2 双半字节查表 / SSE2 多候选 / 位图兜底）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `candidates`：候选字节集合。
+- 参数 `count`：候选个数。
+- 返回：首个命中下标；未命中返回 length。
+#### `ToolArgKernels::ToolArgKernelsHash64`（方法）
+
+```cpp
+static UInt64 ToolArgKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
 ## ASL/Agent/ToolHelpers.h
 
 #### `ToolHelpers`（类型）

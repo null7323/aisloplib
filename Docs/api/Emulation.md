@@ -4,18 +4,19 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 34 |
-| 类型 / 别名 | 101 |
-| 方法 / 函数 | 444 |
+| 头文件 | 35 |
+| 类型 / 别名 | 102 |
+| 方法 / 函数 | 448 |
 | 字段 | 290 |
 | 枚举值 | 229 |
-| 符号总数 | 1064 |
-| 已文档化 | 1064 |
+| 符号总数 | 1069 |
+| 已文档化 | 1069 |
 
 ## 头文件
 
 - `ASL/Emulation/Chip8.h`
 - `ASL/Emulation/Chip8Disassembler.h`
+- `ASL/Emulation/DecodePerfKernels.h`
 - `ASL/Emulation/Emulation.h`
 - `ASL/Emulation/ProcessScheduler.h`
 - `ASL/Emulation/Cisc/Eflags.h`
@@ -406,6 +407,59 @@ static String Disassemble(const Chip8& chip, UInt16 start, SizeType count)
 - 参数 `start`：起始地址。
 - 参数 `count`：最多解码的指令条数。
 - 返回：多行文本；区间无效或 count 为 0 时为空的。
+## ASL/Emulation/DecodePerfKernels.h
+
+#### `DecodePerfKernels`（类型）
+
+```cpp
+class DecodePerfKernels final {
+```
+
+指令解码与状态哈希内核。
+
+#### `DecodePerfKernels::DecodePerfKernels`（方法）
+
+```cpp
+DecodePerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `DecodePerfKernels::DecodePerfKernelsFindFirstInSet`（方法）
+
+```cpp
+static SizeType DecodePerfKernelsFindFirstInSet(const UInt8* data, SizeType length, const UInt8* candidates, SizeType count) noexcept
+```
+
+在字节流中定位首个属于候选集合的位置（AVX2 双半字节查表 / SSE2 多候选 / 位图兜底）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `candidates`：候选字节集合。
+- 参数 `count`：候选个数。
+- 返回：首个命中下标；未命中返回 length。
+#### `DecodePerfKernels::DecodePerfKernelsHash64`（方法）
+
+```cpp
+static UInt64 DecodePerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
+#### `DecodePerfKernels::DecodePerfKernelsTrailingZeros64`（方法）
+
+```cpp
+static int DecodePerfKernelsTrailingZeros64(UInt64 value) noexcept
+```
+
+64 位尾部零计数（De Bruijn 乘法查表，O(1) 无循环）。
+
+- 参数 `value`：输入 64 位字。
+- 返回：尾部连续零位个数；输入 0 返回 64。
 ## ASL/Emulation/ProcessScheduler.h
 
 #### `ScheduledProcess`（类型）

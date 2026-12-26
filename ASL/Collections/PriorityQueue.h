@@ -14,7 +14,7 @@
 #include "../Core/Types.h"
 #include "../Core/Utility.h"
 #include "../Memory/Allocator.h"
-#include "IteratorAccess.h"
+#include "SpecializedContainers.h"
 #include "List.h"
 
 #include <utility>

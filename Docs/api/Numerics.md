@@ -4,68 +4,34 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 52 |
-| 类型 / 别名 | 69 |
-| 方法 / 函数 | 548 |
+| 头文件 | 18 |
+| 类型 / 别名 | 70 |
+| 方法 / 函数 | 563 |
 | 字段 | 69 |
 | 枚举值 | 10 |
-| 符号总数 | 696 |
-| 已文档化 | 696 |
+| 符号总数 | 712 |
+| 已文档化 | 712 |
 
 ## 头文件
 
-- `ASL/Numerics/AdaptiveThreshold.h`
 - `ASL/Numerics/BitOperations.h`
-- `ASL/Numerics/BitPackKernels.h`
-- `ASL/Numerics/BlockConvolution.h`
-- `ASL/Numerics/CannyKernels.h`
 - `ASL/Numerics/Complex.h`
-- `ASL/Numerics/ConnectedComponents.h`
 - `ASL/Numerics/Convolution.h`
-- `ASL/Numerics/DctKernels.h`
-- `ASL/Numerics/EdgeKernels.h`
-- `ASL/Numerics/FeatureScaler.h`
-- `ASL/Numerics/FftConvolution.h`
-- `ASL/Numerics/FftKernels.h`
 - `ASL/Numerics/FixedPoint.h`
 - `ASL/Numerics/Geometry.h`
-- `ASL/Numerics/HistogramKernels.h`
-- `ASL/Numerics/ImageFilters.h`
 - `ASL/Numerics/ImageKernels.h`
 - `ASL/Numerics/ImageProcessingFilter.h`
-- `ASL/Numerics/IntegralImage.h`
-- `ASL/Numerics/InterpolationKernels.h`
 - `ASL/Numerics/IntervalEnclosure.h`
 - `ASL/Numerics/LinearAlgebraKernels.h`
-- `ASL/Numerics/MatrixKernels.h`
-- `ASL/Numerics/MatrixMultiplyKernels.h`
-- `ASL/Numerics/MelFilterBank.h`
-- `ASL/Numerics/MfccKernels.h`
-- `ASL/Numerics/MorphologyKernels.h`
-- `ASL/Numerics/NoiseKernels.h`
-- `ASL/Numerics/NormalizationKernels.h`
+- `ASL/Numerics/MatrixPerfKernels.h`
 - `ASL/Numerics/NumericalMethods.h`
 - `ASL/Numerics/Numerics.h`
-- `ASL/Numerics/PitchKernels.h`
-- `ASL/Numerics/Polynomial.h`
 - `ASL/Numerics/PrefixScan.h`
-- `ASL/Numerics/QuantizeKernels.h`
-- `ASL/Numerics/RealFft.h`
-- `ASL/Numerics/ResampleKernels.h`
 - `ASL/Numerics/ReverseAutodiff.h`
-- `ASL/Numerics/RootFinding.h`
 - `ASL/Numerics/SignalKernels.h`
-- `ASL/Numerics/SignalStatsKernels.h`
 - `ASL/Numerics/SignalTransforms.h`
 - `ASL/Numerics/SimdLite.h`
-- `ASL/Numerics/SoaTransforms.h`
-- `ASL/Numerics/SparseKernels.h`
-- `ASL/Numerics/SpectrumKernels.h`
 - `ASL/Numerics/Statistics.h`
-- `ASL/Numerics/Stencil.h`
-- `ASL/Numerics/TransposeKernels.h`
-- `ASL/Numerics/VectorDistanceKernels.h`
-- `ASL/Numerics/WindowKernels.h`
 
 ## ASL/Numerics/BitOperations.h
 
@@ -4495,6 +4461,60 @@ static Float32 CatmullRom(Float32 p0, Float32 p1, Float32 p2, Float32 p3, Float3
 
 Catmull-Rom 样条（标准系数形式）。
 
+## ASL/Numerics/MatrixPerfKernels.h
+
+#### `MatrixPerfKernels`（类型）
+
+```cpp
+class MatrixPerfKernels final {
+```
+
+稠密矩阵分块与向量内核。
+
+#### `MatrixPerfKernels::MatrixPerfKernels`（方法）
+
+```cpp
+MatrixPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `MatrixPerfKernels::MatrixPerfKernelsBlockedMatMul4`（方法）
+
+```cpp
+static void MatrixPerfKernelsBlockedMatMul4(const double* a, const double* b, double* out, SizeType n) noexcept
+```
+
+4x4 分块矩阵乘加（寄存器累加 + AVX2 4 路，对比朴素三重循环）。
+
+- 参数 `a`：左矩阵（row-major，维度 n×n）。
+- 参数 `b`：右矩阵（row-major，维度 n×n）。
+- 参数 `out`：结果矩阵（row-major，维度 n×n）。
+- 参数 `n`：矩阵阶数（4 的倍数）。
+- 返回：无。
+#### `MatrixPerfKernels::MatrixPerfKernelsEvaluatePoly`（方法）
+
+```cpp
+static double MatrixPerfKernelsEvaluatePoly(double x, const double* c) noexcept
+```
+
+7 次多项式求值（Estrin 树形分治，缩短关键路径，对比 Horner 链）。
+
+- 参数 `x`：求值点。
+- 参数 `c`：8 项系数数组（从常数项起）。
+- 返回：多项式值。
+#### `MatrixPerfKernels::MatrixPerfKernelsPrefixSum`（方法）
+
+```cpp
+static void MatrixPerfKernelsPrefixSum(const double* src, SizeType length, double* dst) noexcept
+```
+
+就地前缀和（单次运行累加 O(n)，对比逐位置重算 O(n^2)）。
+
+- 参数 `src`：输入数组。
+- 参数 `length`：数组长度。
+- 参数 `dst`：输出前缀和数组。
+- 返回：无。
 ## ASL/Numerics/NumericalMethods.h
 
 #### `Polynomial`（类型）
@@ -5733,6 +5753,94 @@ static void Transpose4x4(const Float32* src, Float32* dst) noexcept
 4x4 行主序矩阵转置（SSE2 可用时用 _MM_TRANSPOSE4_PS）。
 
 ## ASL/Numerics/SimdLite.h
+
+#### `SimdLiteAddF32Avx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET inline void SimdLiteAddF32Avx2(const Float32* a, const Float32* b, Float32* output, SizeType count) noexcept
+```
+
+AVX2 逐元素 float32 加法内核（8 路）。
+
+#### `SimdLiteMulF32Avx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET inline void SimdLiteMulF32Avx2(const Float32* a, const Float32* b, Float32* output, SizeType count) noexcept
+```
+
+AVX2 逐元素 float32 乘法内核（8 路）。
+
+#### `SimdLiteScaleF32Avx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET inline void SimdLiteScaleF32Avx2(const Float32* input, Float32 factor, Float32* output, SizeType count) noexcept
+```
+
+AVX2 float32 缩放内核（8 路）。
+
+#### `SimdLiteAxpyF32Avx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET inline void SimdLiteAxpyF32Avx2(const Float32* x, Float32 alpha, Float32* y, SizeType count) noexcept
+```
+
+AVX2 AXPY：y = y + alpha * x（8 路）。
+
+#### `SimdLiteDotF32Avx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET inline Float32 SimdLiteDotF32Avx2(const Float32* a, const Float32* b, SizeType count) noexcept
+```
+
+AVX2 float32 点积内核（8 路）。
+
+#### `SimdLiteSumF32Avx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET inline Float32 SimdLiteSumF32Avx2(const Float32* values, SizeType count) noexcept
+```
+
+AVX2 float32 求和内核（8 路）。
+
+#### `SimdLiteMinF32Avx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET inline Float32 SimdLiteMinF32Avx2(const Float32* values, SizeType count, Float32 fallback) noexcept
+```
+
+AVX2 float32 最小值内核（8 路）。
+
+#### `SimdLiteMaxF32Avx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET inline Float32 SimdLiteMaxF32Avx2(const Float32* values, SizeType count, Float32 fallback) noexcept
+```
+
+AVX2 float32 最大值内核（8 路）。
+
+#### `SimdLiteSqrtF32Avx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET inline void SimdLiteSqrtF32Avx2(const Float32* input, Float32* output, SizeType count) noexcept
+```
+
+AVX2 float32 逐元素开方内核（8 路）。
+
+#### `SimdLiteAddF64Avx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET inline void SimdLiteAddF64Avx2(const Float64* a, const Float64* b, Float64* output, SizeType count) noexcept
+```
+
+AVX2 float64 逐元素加法内核（4 路）。
+
+#### `SimdLiteDotF64Avx2`（方法）
+
+```cpp
+ASL_AVX2_TARGET inline Float64 SimdLiteDotF64Avx2(const Float64* a, const Float64* b, SizeType count) noexcept
+```
+
+AVX2 float64 点积内核（4 路）。
 
 #### `SimdKernels`（类型）
 

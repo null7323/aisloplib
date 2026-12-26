@@ -4,18 +4,19 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 4 |
-| 类型 / 别名 | 6 |
-| 方法 / 函数 | 21 |
+| 头文件 | 5 |
+| 类型 / 别名 | 7 |
+| 方法 / 函数 | 25 |
 | 字段 | 5 |
 | 枚举值 | 0 |
-| 符号总数 | 32 |
-| 已文档化 | 32 |
+| 符号总数 | 37 |
+| 已文档化 | 37 |
 
 ## 头文件
 
 - `ASL/WebUi/Controls.h`
 - `ASL/WebUi/Html.h`
+- `ASL/WebUi/MarkupPerfKernels.h`
 - `ASL/WebUi/WebApp.h`
 - `ASL/WebUi/WebUi.h`
 
@@ -199,6 +200,61 @@ static String Document(StringView title, const String& body, StringView styles =
 - 参数 `body`：正文片段。
 - 参数 `styles`：可选内联 CSS（原样写入 <style>）。
 - 返回：完整文档字符串。
+## ASL/WebUi/MarkupPerfKernels.h
+
+#### `MarkupPerfKernels`（类型）
+
+```cpp
+class MarkupPerfKernels final {
+```
+
+标记文本扫描与编码内核。
+
+#### `MarkupPerfKernels::MarkupPerfKernels`（方法）
+
+```cpp
+MarkupPerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `MarkupPerfKernels::MarkupPerfKernelsCountByte`（方法）
+
+```cpp
+static SizeType MarkupPerfKernelsCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept
+```
+
+统计缓冲区中目标字节出现次数（AVX2 32 字节比较 + SWAR 兜底，无分支）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `target`：目标字节。
+- 返回：目标字节出现次数。
+#### `MarkupPerfKernels::MarkupPerfKernelsFindFirstInSet`（方法）
+
+```cpp
+static SizeType MarkupPerfKernelsFindFirstInSet(const UInt8* data, SizeType length, const UInt8* candidates, SizeType count) noexcept
+```
+
+在字节流中定位首个属于候选集合的位置（AVX2 双半字节查表 / SSE2 多候选 / 位图兜底）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `candidates`：候选字节集合。
+- 参数 `count`：候选个数。
+- 返回：首个命中下标；未命中返回 length。
+#### `MarkupPerfKernels::MarkupPerfKernelsEncodeHex`（方法）
+
+```cpp
+static void MarkupPerfKernelsEncodeHex(const UInt8* src, SizeType length, char* dst) noexcept
+```
+
+把字节序列编码为大写十六进制文本（AVX2 半字节查表，对比格式化输出）。
+
+- 参数 `src`：源字节序列。
+- 参数 `length`：字节个数。
+- 参数 `dst`：输出缓冲，长度至少 2 * length。
+- 返回：无。
 ## ASL/WebUi/WebApp.h
 
 #### `WebResponse`（类型）

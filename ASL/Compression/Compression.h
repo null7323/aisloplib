@@ -22,18 +22,13 @@
 #include "GZipStreamDecoder.h"
 #include "HuffmanCoding.h"
 #include "SimpleCodecs.h"
-#include "EliasFano.h"
 #include "IntegerCodecs.h"
 #include "Lzss.h"
-#include "DeltaEncoding.h"
 #include "RansCoder.h"
 #include "Lz4Block.h"
 #include "Lzf.h"
 #include "RangeCoder.h"
 #include "ReedSolomon.h"
-#include "StreamVByte.h"
-#include "GolombRice.h"
-#include "Simple8b.h"
 #include "VarintG8iu.h"
 
 // ---- 合并自 Compression/Adler32Ops.h ----
@@ -158,7 +153,6 @@ namespace ASL::Compression
 //  以外的元数据，写入前检查精确字节数。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Compression
 {
@@ -305,8 +299,6 @@ namespace ASL::Compression
 //  组合后右移，支持字节对齐与剩余位数查询，越界读取不推进位置。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 #include <utility>
 
@@ -329,10 +321,8 @@ namespace ASL::Compression
 //  且失败不修改输出序列。
 // ============================================================================
 
-#include "../Core/Types.h"
 #include "../Collections/List.h"
 #include "../Serialization/Serialization.h"
-#include "../String.h"
 
 namespace ASL::Compression
 {
@@ -432,7 +422,6 @@ namespace ASL::Compression
 //  保持为零，并在总和非零符号数无法满足时显式失败不修改输出。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Compression
 {
@@ -580,9 +569,6 @@ namespace ASL::Compression
 //  严格失败且不修改输出序列。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../Collections/List.h"
-#include "../String.h"
 
 namespace ASL::Compression
 {
@@ -600,7 +586,6 @@ namespace ASL::Compression
 //  分配规范码字，同时提供位序反转工具供位流解码对齐使用。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Compression
 {
@@ -751,8 +736,6 @@ namespace ASL::Compression
 //  expectedLength 为 0 表示不校验长度。
 // ============================================================================
 
-#include "../Collections/List.h"
-#include "../Core/Types.h"
 
 #include <cstring>
 
@@ -775,8 +758,6 @@ namespace ASL::Compression
 //  匹配并跟随 2 字节小端偏移。解压单遍完成并在损坏输入时保持输出不变。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Compression
 {
@@ -795,8 +776,6 @@ namespace ASL::Compression
 //  反向表把查找降为一次数组访问，仅移动受影响前缀。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Compression
 {
@@ -882,8 +861,6 @@ namespace ASL::Compression
 //  批量搬运，并提供零分配 DecodeInto 与编码上界估算。
 // ============================================================================
 
-#include "../Core/Types.h"
-#include "../String.h"
 
 namespace ASL::Compression
 {
@@ -1059,7 +1036,6 @@ namespace ASL::Compression
 //  游程数、最大游程与解码总长的查询，全部零内部分配。
 // ============================================================================
 
-#include "../Core/Types.h"
 
 namespace ASL::Compression
 {
@@ -1201,7 +1177,6 @@ namespace ASL::Compression
 //  增量压缩前端。
 // ============================================================================
 
-#include "../Core/Types.h"
 #include "CodecPerfKernels.h"
 
 namespace ASL::Compression

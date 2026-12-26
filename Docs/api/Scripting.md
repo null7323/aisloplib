@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 52 |
-| 类型 / 别名 | 148 |
-| 方法 / 函数 | 731 |
+| 头文件 | 54 |
+| 类型 / 别名 | 150 |
+| 方法 / 函数 | 738 |
 | 字段 | 238 |
-| 枚举值 | 148 |
-| 符号总数 | 1265 |
-| 已文档化 | 1265 |
+| 枚举值 | 149 |
+| 符号总数 | 1275 |
+| 已文档化 | 1275 |
 
 ## 头文件
 
@@ -19,6 +19,7 @@
 - `ASL/Scripting/Bytecode.h`
 - `ASL/Scripting/BytecodeDiff.h`
 - `ASL/Scripting/BytecodeMetrics.h`
+- `ASL/Scripting/BytecodePerfKernels.h`
 - `ASL/Scripting/BytecodeVerifier.h`
 - `ASL/Scripting/BytecodeWord.h`
 - `ASL/Scripting/ChunkCompactor.h`
@@ -43,6 +44,7 @@
 - `ASL/Scripting/OpcodeWidth.h`
 - `ASL/Scripting/Optimizer.h`
 - `ASL/Scripting/Promise.h`
+- `ASL/Scripting/PythonCompiler.h`
 - `ASL/Scripting/RegisterAllocator.h`
 - `ASL/Scripting/RegisterMachine.h`
 - `ASL/Scripting/RegisterNameFormat.h`
@@ -1926,6 +1928,59 @@ static double ApproxDecibel(double ratio) noexcept
 
 - 参数 `ratio`：正幅值比。
 - 返回：近似分贝值；非正数返回 -300。
+## ASL/Scripting/BytecodePerfKernels.h
+
+#### `BytecodePerfKernels`（类型）
+
+```cpp
+class BytecodePerfKernels final {
+```
+
+字节码扫描与操作数内核。
+
+#### `BytecodePerfKernels::BytecodePerfKernels`（方法）
+
+```cpp
+BytecodePerfKernels()
+```
+
+静态类，禁止实例化。
+
+#### `BytecodePerfKernels::BytecodePerfKernelsFindFirstInSet`（方法）
+
+```cpp
+static SizeType BytecodePerfKernelsFindFirstInSet(const UInt8* data, SizeType length, const UInt8* candidates, SizeType count) noexcept
+```
+
+在字节流中定位首个属于候选集合的位置（AVX2 双半字节查表 / SSE2 多候选 / 位图兜底）。
+
+- 参数 `data`：输入字节缓冲区。
+- 参数 `length`：缓冲区长度。
+- 参数 `candidates`：候选字节集合。
+- 参数 `count`：候选个数。
+- 返回：首个命中下标；未命中返回 length。
+#### `BytecodePerfKernels::BytecodePerfKernelsHash64`（方法）
+
+```cpp
+static UInt64 BytecodePerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+```
+
+64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。
+
+- 参数 `data`：输入字节序列。
+- 参数 `length`：字节个数。
+- 参数 `seed`：初始种子。
+- 返回：64 位哈希值。
+#### `BytecodePerfKernels::BytecodePerfKernelsTrailingZeros64`（方法）
+
+```cpp
+static int BytecodePerfKernelsTrailingZeros64(UInt64 value) noexcept
+```
+
+64 位尾部零计数（De Bruijn 乘法查表，O(1) 无循环）。
+
+- 参数 `value`：输入 64 位字。
+- 返回：尾部连续零位个数；输入 0 返回 64。
 ## ASL/Scripting/BytecodeVerifier.h
 
 #### `BytecodeVerifier`（类型）
@@ -5164,6 +5219,34 @@ const ScriptValue& Result() const noexcept
 
 兑现值（Fulfilled）或拒绝原因（Rejected）；Pending 时为 Undefined。
 
+## ASL/Scripting/PythonCompiler.h
+
+#### `PythonCompiler`（类型）
+
+```cpp
+class PythonCompiler final {
+```
+
+Python 3 子集语法前端编译器。
+
+#### `PythonCompiler::PythonCompiler`（方法）
+
+```cpp
+PythonCompiler()
+```
+
+禁用实例化。
+
+#### `PythonCompiler::Compile`（方法）
+
+```cpp
+static ScriptModule Compile(const std::string& source)
+```
+
+把 Python 源码编译为字节码模块。
+
+- 参数 `source`：源码文本。
+- 返回：编译产物；失败时 Success 为 false 且带诊断。
 ## ASL/Scripting/RegisterAllocator.h
 
 #### `LiveInterval`（类型）
@@ -7035,6 +7118,14 @@ Brainfuck = 3
 
 Brainfuck（解释执行；Run 直接产出输出文本）。
 
+#### `Python`（枚举值）
+
+```cpp
+Python = 4
+```
+
+Python 3 子集（缩进块 + 共用字节码后端）。
+
 #### `ScriptResult`（类型）
 
 ```cpp
@@ -8658,7 +8749,7 @@ void BindNames(const std::vector<std::string>* table)
 #### `ScriptGlobals::GetGlobalSlot`（方法）
 
 ```cpp
-ScriptValue GetGlobalSlot(UInt32 slot) const
+ASL_FORCEINLINE ScriptValue GetGlobalSlot(UInt32 slot) const
 ```
 
 读槽（按当前绑定名字表把槽 id 解析成名字，再到名字键控的 全局存储取值 —— 跨模块 / 跨执行的全局以名字为持久键）。
@@ -8668,7 +8759,7 @@ ScriptValue GetGlobalSlot(UInt32 slot) const
 #### `ScriptGlobals::SetGlobalSlot`（方法）
 
 ```cpp
-void SetGlobalSlot(UInt32 slot, const ScriptValue& value)
+ASL_FORCEINLINE void SetGlobalSlot(UInt32 slot, const ScriptValue& value)
 ```
 
 写槽（按名字键控；无名字上下文时退回位置槽）。
@@ -9879,6 +9970,14 @@ inline ScriptValue ScriptRuntime::NativeTonumber(ScriptRuntime&, const ScriptVal
 ```
 
 tonumber(v)：数值化（NaN 表示不可转换）。
+
+#### `NativeBool`（方法）
+
+```cpp
+inline ScriptValue ScriptRuntime::NativeBool(ScriptRuntime&, const ScriptValue* arguments, SizeType count)
+```
+
+bool(v)：按真值表转成布尔。
 
 #### `NativeSum`（方法）
 
