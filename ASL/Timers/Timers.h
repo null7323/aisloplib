@@ -20,3 +20,4 @@
 #include "TimerQueue.h"
 #include "Timer.h"
 #include "PeriodicTimer.h"
+#include "TimerWheelPerfKernels.h"

@@ -4527,3 +4527,4 @@
 #include "Text/Utf8PerfKernels.h"
 #include "Threading/SyncBitsPerfKernels.h"
 #include "Time/CalendarPerfKernels.h"
+#include "Timers/TimerWheelPerfKernels.h"
