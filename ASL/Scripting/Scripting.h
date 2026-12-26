@@ -1297,6 +1297,7 @@ namespace ASL::Scripting
 
 #include "../Core/Types.h"
 #include "../String.h"
+#include "BytecodePerfKernels.h"
 
 namespace ASL::Scripting
 {

@@ -1,0 +1,106 @@
+#pragma once
+
+// ============================================================================
+//  ASL/Scripting/BytecodePerfKernels.h
+//  字节码扫描与操作数内核
+//  硬件感知 / 算法优化内核：与同语义参考实现逐项对拍，避免 *Fast 命名。
+// ============================================================================
+
+#include "../Core/Types.h"
+#include "../String.h"
+#include <cmath>
+#include <cstdio>
+#include <cstring>
+#include <string>
+#if defined(__SSE2__) || defined(_M_X64)
+#include <emmintrin.h>
+#endif
+
+namespace ASL::Scripting
+{
+    /// <summary>字节码扫描与操作数内核。</summary>
+    class BytecodePerfKernels final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        BytecodePerfKernels() = delete;
+
+        /// <summary>在字节流中定位首个属于候选集合的位置（4 字位图，无内循环）。</summary>
+        /// <param name="data">输入字节缓冲区。</param>
+        /// <param name="length">缓冲区长度。</param>
+        /// <param name="candidates">候选字节集合。</param>
+        /// <param name="count">候选个数。</param>
+        /// <returns>首个命中下标；未命中返回 length。</returns>
+        [[nodiscard]] static SizeType BytecodePerfKernelsFindFirstInSet(const UInt8* data, SizeType length, const UInt8* candidates, SizeType count) noexcept
+        {
+            if (data == nullptr || length == 0 || candidates == nullptr || count == 0) { return length; }
+            UInt64 bits[4] = {};
+            for (SizeType k = 0; k < count; ++k)
+            {
+                const UInt8 c = candidates[k];
+                bits[c >> 6] |= 1ull << (c & 63);
+            }
+            SizeType i = 0;
+            for (; i + 4 <= length; i += 4)
+            {
+                for (SizeType j = 0; j < 4; ++j)
+                {
+                    const UInt8 c = data[i + j];
+                    if ((bits[c >> 6] >> (c & 63)) & 1ull) { return i + j; }
+                }
+            }
+            for (; i < length; ++i)
+            {
+                const UInt8 c = data[i];
+                if ((bits[c >> 6] >> (c & 63)) & 1ull) { return i; }
+            }
+            return length;
+        }
+
+        /// <summary>64 位块哈希（8 字节块读取 + 黄金比例混合，对比逐字节 FNV-1a）。</summary>
+        /// <param name="data">输入字节序列。</param>
+        /// <param name="length">字节个数。</param>
+        /// <param name="seed">初始种子。</param>
+        /// <returns>64 位哈希值。</returns>
+        [[nodiscard]] static UInt64 BytecodePerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+        {
+            UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
+            SizeType i = 0;
+            if (data != nullptr)
+            {
+                for (; i + 8 <= length; i += 8)
+                {
+                    UInt64 word;
+                    std::memcpy(&word, data + i, 8);
+                    h ^= word;
+                    h *= 0xBF58476D1CE4E5B9ull;
+                    h ^= h >> 31;
+                }
+                for (; i < length; ++i)
+                {
+                    h ^= static_cast<UInt64>(data[i]);
+                    h *= 0x94D049BB133111EBull;
+                }
+            }
+            h ^= h >> 33;
+            h *= 0xFF51AFD7ED558CCDull;
+            h ^= h >> 33;
+            return h;
+        }
+
+        /// <summary>64 位尾部零计数（De Bruijn 乘法查表，O(1) 无循环）。</summary>
+        /// <param name="value">输入 64 位字。</param>
+        /// <returns>尾部连续零位个数；输入 0 返回 64。</returns>
+        [[nodiscard]] static int BytecodePerfKernelsTrailingZeros64(UInt64 value) noexcept
+        {
+            if (value == 0) { return 64; }
+            static constexpr int table[64] = {
+                0, 1, 48, 2, 57, 49, 28, 3, 61, 58, 50, 42, 38, 29, 17, 4,
+                62, 55, 59, 36, 53, 51, 43, 22, 45, 39, 33, 30, 24, 18, 12, 5,
+                63, 47, 56, 27, 60, 41, 37, 16, 54, 35, 52, 21, 44, 32, 23, 11,
+                46, 26, 40, 15, 34, 20, 31, 10, 25, 14, 19, 9, 13, 8, 7, 6};
+            return table[((value & (~value + 1ull)) * 0x03F79D71B4CB0A89ull) >> 58];
+        }
+
+    };
+}

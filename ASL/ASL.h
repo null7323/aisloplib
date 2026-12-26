@@ -4519,3 +4519,4 @@
 #include "Resources/ResourceKeyPerfKernels.h"
 #include "ReverseEngineering/BinaryPatternPerfKernels.h"
 #include "Runtime/RuntimeBitsPerfKernels.h"
+#include "Scripting/BytecodePerfKernels.h"
