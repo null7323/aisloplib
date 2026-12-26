@@ -4509,3 +4509,4 @@
 #include "Mathematics/MathKernelPerfKernels.h"
 #include "Media/AudioSamplePerfKernels.h"
 #include "Memory/ArenaBitsPerfKernels.h"
+#include "Microsoft/Win32TextPerfKernels.h"
