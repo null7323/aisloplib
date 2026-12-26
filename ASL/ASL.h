@@ -4503,3 +4503,4 @@
 #include "Hardware/CpuBitsPerfKernels.h"
 #include "IO/StreamScanPerfKernels.h"
 #include "Imaging/PixelRowPerfKernels.h"
+#include "Internal/InternalBitsPerfKernels.h"
