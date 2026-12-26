@@ -55,3 +55,4 @@
 #include "VirtualTimer.h"
 #include "VirtualGpio.h"
 #include "MesiCoherence.h"
+#include "CpuBitsPerfKernels.h"

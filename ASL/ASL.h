@@ -4500,3 +4500,4 @@
 #include "Globalization/LocaleTextPerfKernels.h"
 #include "Graphics/GpuBufferPerfKernels.h"
 #include "Gui/LayoutPerfKernels.h"
+#include "Hardware/CpuBitsPerfKernels.h"
