@@ -4502,3 +4502,4 @@
 #include "Gui/LayoutPerfKernels.h"
 #include "Hardware/CpuBitsPerfKernels.h"
 #include "IO/StreamScanPerfKernels.h"
+#include "Imaging/PixelRowPerfKernels.h"

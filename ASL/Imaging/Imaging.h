@@ -56,3 +56,4 @@
 #include "Xwd.h"
 #include "Hdr.h"
 #include "Pfm.h"
+#include "PixelRowPerfKernels.h"
