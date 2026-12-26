@@ -4498,3 +4498,4 @@
 #include "Formats/HeaderScanPerfKernels.h"
 #include "Geometry/GeomPerfKernels.h"
 #include "Globalization/LocaleTextPerfKernels.h"
+#include "Graphics/GpuBufferPerfKernels.h"

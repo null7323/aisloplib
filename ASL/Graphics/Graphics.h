@@ -65,3 +65,4 @@
 #include "Ui/UiElement.h"
 #include "Ui/UiControls.h"
 #include "Ui/UiRenderer.h"
+#include "GpuBufferPerfKernels.h"
