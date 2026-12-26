@@ -4486,3 +4486,4 @@
 #include "CodeDom/CodeTextPerfKernels.h"
 #include "Collections/BitsetPerfKernels.h"
 #include "ComponentModel/PropertyPerfKernels.h"
+#include "Compression/CodecPerfKernels.h"

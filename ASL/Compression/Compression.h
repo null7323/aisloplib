@@ -1202,6 +1202,7 @@ namespace ASL::Compression
 // ============================================================================
 
 #include "../Core/Types.h"
+#include "CodecPerfKernels.h"
 
 namespace ASL::Compression
 {
