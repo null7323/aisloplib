@@ -4523,3 +4523,4 @@
 #include "Security/AclScanPerfKernels.h"
 #include "Serialization/WirePerfKernels.h"
 #include "ServiceProcess/ServicePerfKernels.h"
+#include "SignalProcessing/DspPerfKernels.h"

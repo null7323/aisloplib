@@ -30,3 +30,4 @@
 #include "DaubechiesWavelet.h"
 #include "WaveletDenoising.h"
 #include "WaveletPacket.h"
+#include "DspPerfKernels.h"
