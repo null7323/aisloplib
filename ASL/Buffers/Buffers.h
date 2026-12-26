@@ -956,6 +956,7 @@ namespace ASL::Buffers
 
 #include "../Core/Types.h"
 #include "../String.h"
+#include "BufferPerfKernels.h"
 
 namespace ASL::Buffers
 {

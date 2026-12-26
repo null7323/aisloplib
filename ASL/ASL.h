@@ -4480,3 +4480,4 @@
 #include "Agent/ToolArgKernels.h"
 #include "Algorithms/SequencePerfKernels.h"
 #include "Bioinformatics/GenomePerfKernels.h"
+#include "Buffers/BufferPerfKernels.h"
