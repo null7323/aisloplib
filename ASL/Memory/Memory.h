@@ -609,6 +609,7 @@ namespace ASL::Memory
 #include "../Core/Types.h"
 
 #include <cstring>
+#include "ArenaBitsPerfKernels.h"
 
 namespace ASL::Memory
 {

@@ -4508,3 +4508,4 @@
 #include "MachineLearning/TensorPerfKernels.h"
 #include "Mathematics/MathKernelPerfKernels.h"
 #include "Media/AudioSamplePerfKernels.h"
+#include "Memory/ArenaBitsPerfKernels.h"
