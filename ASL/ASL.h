@@ -4491,3 +4491,4 @@
 #include "Core/BitCorePerfKernels.h"
 #include "Cryptography/DigestPerfKernels.h"
 #include "Data/ColumnPerfKernels.h"
+#include "Diagnostics/MetricPerfKernels.h"

@@ -218,6 +218,7 @@ namespace ASL::Diagnostics
 // ============================================================================
 
 #include "../Core/Types.h"
+#include "MetricPerfKernels.h"
 
 namespace ASL::Diagnostics
 {
