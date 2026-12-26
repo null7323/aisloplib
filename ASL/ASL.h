@@ -4511,3 +4511,4 @@
 #include "Memory/ArenaBitsPerfKernels.h"
 #include "Microsoft/Win32TextPerfKernels.h"
 #include "Net/PacketScanPerfKernels.h"
+#include "Network/ProtocolPerfKernels.h"

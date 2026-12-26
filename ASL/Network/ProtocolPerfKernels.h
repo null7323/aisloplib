@@ -1,0 +1,111 @@
+#pragma once
+
+// ============================================================================
+//  ASL/Network/ProtocolPerfKernels.h
+//  协议文本解析与哈希内核
+//  硬件感知 / 算法优化内核：与同语义参考实现逐项对拍，避免 *Fast 命名。
+// ============================================================================
+
+#include "../Core/Types.h"
+#include "../String.h"
+#include <cmath>
+#include <cstdio>
+#include <cstring>
+#include <string>
+#if defined(__SSE2__) || defined(_M_X64)
+#include <emmintrin.h>
+#endif
+
+namespace ASL::Network
+{
+    /// <summary>协议文本解析与哈希内核。</summary>
+    class ProtocolPerfKernels final
+    {
+    public:
+        /// <summary>静态类，禁止实例化。</summary>
+        ProtocolPerfKernels() = delete;
+
+        /// <summary>零分配无符号整数解析（指针扫描与溢出前置检查，对比 substr + stoul）。</summary>
+        /// <param name="text">十进制数字视图。</param>
+        /// <param name="length">字符个数。</param>
+        /// <param name="out">解析结果输出。</param>
+        /// <returns>解析成功返回 true。</returns>
+        [[nodiscard]] static bool ProtocolPerfKernelsParseUInt32(const char* text, SizeType length, UInt32& out) noexcept
+        {
+            if (text == nullptr || length == 0) { return false; }
+            UInt32 value = 0;
+            for (SizeType i = 0; i < length; ++i)
+            {
+                const UInt32 digit = static_cast<UInt32>(static_cast<unsigned char>(text[i]) - '0');
+                if (digit > 9u || value > (0xFFFFFFFFu - digit) / 10u) { return false; }
+                value = value * 10u + digit;
+            }
+            out = value;
+            return true;
+        }
+
+        /// <summary>64 位块哈希（8 字节块读取 + 黄金比例混合，对比逐字节 FNV-1a）。</summary>
+        /// <param name="data">输入字节序列。</param>
+        /// <param name="length">字节个数。</param>
+        /// <param name="seed">初始种子。</param>
+        /// <returns>64 位哈希值。</returns>
+        [[nodiscard]] static UInt64 ProtocolPerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept
+        {
+            UInt64 h = seed ^ (static_cast<UInt64>(length) * 0x9E3779B97F4A7C15ull);
+            SizeType i = 0;
+            if (data != nullptr)
+            {
+                for (; i + 8 <= length; i += 8)
+                {
+                    UInt64 word;
+                    std::memcpy(&word, data + i, 8);
+                    h ^= word;
+                    h *= 0xBF58476D1CE4E5B9ull;
+                    h ^= h >> 31;
+                }
+                for (; i < length; ++i)
+                {
+                    h ^= static_cast<UInt64>(data[i]);
+                    h *= 0x94D049BB133111EBull;
+                }
+            }
+            h ^= h >> 33;
+            h *= 0xFF51AFD7ED558CCDull;
+            h ^= h >> 33;
+            return h;
+        }
+
+        /// <summary>在字节流中定位首个属于候选集合的位置（4 字位图，无内循环）。</summary>
+        /// <param name="data">输入字节缓冲区。</param>
+        /// <param name="length">缓冲区长度。</param>
+        /// <param name="candidates">候选字节集合。</param>
+        /// <param name="count">候选个数。</param>
+        /// <returns>首个命中下标；未命中返回 length。</returns>
+        [[nodiscard]] static SizeType ProtocolPerfKernelsFindFirstInSet(const UInt8* data, SizeType length, const UInt8* candidates, SizeType count) noexcept
+        {
+            if (data == nullptr || length == 0 || candidates == nullptr || count == 0) { return length; }
+            UInt64 bits[4] = {};
+            for (SizeType k = 0; k < count; ++k)
+            {
+                const UInt8 c = candidates[k];
+                bits[c >> 6] |= 1ull << (c & 63);
+            }
+            SizeType i = 0;
+            for (; i + 4 <= length; i += 4)
+            {
+                for (SizeType j = 0; j < 4; ++j)
+                {
+                    const UInt8 c = data[i + j];
+                    if ((bits[c >> 6] >> (c & 63)) & 1ull) { return i + j; }
+                }
+            }
+            for (; i < length; ++i)
+            {
+                const UInt8 c = data[i];
+                if ((bits[c >> 6] >> (c & 63)) & 1ull) { return i; }
+            }
+            return length;
+        }
+
+    };
+}
