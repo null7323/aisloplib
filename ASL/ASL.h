@@ -4493,3 +4493,4 @@
 #include "Data/ColumnPerfKernels.h"
 #include "Diagnostics/MetricPerfKernels.h"
 #include "Drawing/RasterPerfKernels.h"
+#include "Dynamic/VariantPerfKernels.h"

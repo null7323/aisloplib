@@ -648,6 +648,7 @@ namespace ASL::Dynamic
 
 #include "../Core/Types.h"
 #include "../String.h"
+#include "VariantPerfKernels.h"
 
 namespace ASL::Dynamic
 {
