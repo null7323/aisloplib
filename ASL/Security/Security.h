@@ -29,3 +29,4 @@
 #include "AccessControl/AccessControl.h"
 #include "Cryptography/X509Certificates.h"
 #include "PasswordStrength.h"
+#include "AclScanPerfKernels.h"

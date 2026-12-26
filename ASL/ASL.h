@@ -4520,3 +4520,4 @@
 #include "ReverseEngineering/BinaryPatternPerfKernels.h"
 #include "Runtime/RuntimeBitsPerfKernels.h"
 #include "Scripting/BytecodePerfKernels.h"
+#include "Security/AclScanPerfKernels.h"
