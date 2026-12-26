@@ -47,3 +47,4 @@
 #include "Types.h"
 #include "Utility.h"
 #include "Version.h"
+#include "BitCorePerfKernels.h"
