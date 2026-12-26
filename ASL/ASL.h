@@ -4484,3 +4484,4 @@
 #include "Caching/CacheKeyPerfKernels.h"
 #include "Channels/ChannelPerfKernels.h"
 #include "CodeDom/CodeTextPerfKernels.h"
+#include "Collections/BitsetPerfKernels.h"

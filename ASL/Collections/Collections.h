@@ -2583,6 +2583,7 @@ namespace ASL::Collections
 // ============================================================================
 
 #include "../Core/Types.h"
+#include "BitsetPerfKernels.h"
 
 namespace ASL::Collections
 {
