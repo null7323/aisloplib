@@ -633,3 +633,4 @@ namespace ASL::Transactions
 
 // 补偿事务（Saga）与环境事务是两种不同的取舍，放在同一门类下并列提供
 #include "Saga.h"
+#include "WalPerfKernels.h"
