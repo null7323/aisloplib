@@ -43,3 +43,4 @@
 #include "Tzif.h"
 #include "PosixTz.h"
 #include "Bcp47.h"
+#include "LocaleTextPerfKernels.h"

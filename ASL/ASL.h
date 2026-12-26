@@ -4497,3 +4497,4 @@
 #include "Emulation/DecodePerfKernels.h"
 #include "Formats/HeaderScanPerfKernels.h"
 #include "Geometry/GeomPerfKernels.h"
+#include "Globalization/LocaleTextPerfKernels.h"
