@@ -3978,3 +3978,4 @@ namespace ASL::Gui
 #include "GuiNotificationCenter.h"
 #include "GuiWizard.h"
 #include "GuiDocking.h"
+#include "LayoutPerfKernels.h"

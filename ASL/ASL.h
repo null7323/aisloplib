@@ -4499,3 +4499,4 @@
 #include "Geometry/GeomPerfKernels.h"
 #include "Globalization/LocaleTextPerfKernels.h"
 #include "Graphics/GpuBufferPerfKernels.h"
+#include "Gui/LayoutPerfKernels.h"
