@@ -371,6 +371,7 @@ namespace ASL::Runtime
 #include "../Core/Types.h"
 
 #include <atomic>
+#include "RuntimeBitsPerfKernels.h"
 
 namespace ASL::Runtime
 {
