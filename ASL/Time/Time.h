@@ -39,3 +39,4 @@
 #include "TimeOnly.h"
 #include "TimeProvider.h"
 #include "TimeSpan.h"
+#include "CalendarPerfKernels.h"
