@@ -4514,3 +4514,4 @@
 #include "Network/ProtocolPerfKernels.h"
 #include "Numerics/MatrixPerfKernels.h"
 #include "OSLibrary/SysInfoPerfKernels.h"
+#include "Reactive/EventPerfKernels.h"

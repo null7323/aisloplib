@@ -27,3 +27,4 @@
 
 #include "Observable.h"
 #include "Operators.h"
+#include "EventPerfKernels.h"
