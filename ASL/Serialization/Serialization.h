@@ -1071,6 +1071,7 @@ namespace ASL::Serialization
 
 #include "../Core/Types.h"
 #include "../String.h"
+#include "WirePerfKernels.h"
 
 namespace ASL::Serialization
 {

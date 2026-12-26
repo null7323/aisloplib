@@ -4521,3 +4521,4 @@
 #include "Runtime/RuntimeBitsPerfKernels.h"
 #include "Scripting/BytecodePerfKernels.h"
 #include "Security/AclScanPerfKernels.h"
+#include "Serialization/WirePerfKernels.h"
