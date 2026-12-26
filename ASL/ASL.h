@@ -4481,3 +4481,4 @@
 #include "Algorithms/SequencePerfKernels.h"
 #include "Bioinformatics/GenomePerfKernels.h"
 #include "Buffers/BufferPerfKernels.h"
+#include "Caching/CacheKeyPerfKernels.h"

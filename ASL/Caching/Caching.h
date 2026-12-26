@@ -26,3 +26,4 @@
 #include "ObjectPool.h"
 #include "TieredCache.h"
 #include "LruTtlCache.h"
+#include "CacheKeyPerfKernels.h"
