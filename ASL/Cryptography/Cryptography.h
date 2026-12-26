@@ -259,6 +259,7 @@ namespace ASL::Cryptography
 // ============================================================================
 
 #include "../Core/Types.h"
+#include "DigestPerfKernels.h"
 
 namespace ASL::Cryptography
 {

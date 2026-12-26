@@ -4489,3 +4489,4 @@
 #include "Compression/CodecPerfKernels.h"
 #include "Configuration/ConfigKeyPerfKernels.h"
 #include "Core/BitCorePerfKernels.h"
+#include "Cryptography/DigestPerfKernels.h"
