@@ -30,3 +30,4 @@
 #include "AgentMetrics.h"
 #include "StreamingToolCalls.h"
 #include "AgentClient.h"
+#include "ToolArgKernels.h"
