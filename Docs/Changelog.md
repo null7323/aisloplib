@@ -2,6 +2,14 @@
 
 本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。
 
+## 2026-12-27（WebUi 功能与性能升级）
+
+- **HTML 生成加速**：`Html::Escape` / `EscapeTo` 改为 AVX2 32 字节、SSE2 16 字节单次位掩码扫描（无特殊字符整块拷贝、混合文本按位图逐项转义），并新增 `AppendAttribute` / `AppendAttributes` / `AppendTagStart` / `AppendTagEnd` / `TextElement` / `Element`/`VoidElement` 预拼属性重载与 `IsSafeName` 安全校验；全部元素拼接改为 `StringBuilder` 直写，消除临时 `List<HtmlAttribute>` 与中间字符串。
+- **流式构建与模板**：新增 `HtmlBuilder`（`Begin`/`Attr`/`EndBegin`/`Open`/`Close`/`Void`/`Text`/`Raw`/`ToStringMove`）与 `HtmlTemplate`（`{{name}}` 自动转义、`{{{name}}}` 原始片段，支持列表、零拷贝视图列表与字典三种输入）。
+- **控件补齐**：保留原 7 个控件签名并全部重写为直写路径，新增 `PasswordBox` / `NumberBox` / `EmailBox` / `HiddenInput` / `TextArea` / `Radio` / `Label` / `Link` / `Image` / `Div` / `Span` / `Heading` / `Paragraph` / `List` / `Alert` / `Card` / `Nav` / `Script` / `Style` / `Break` / `HorizontalRule` 及 `Page` 自定义样式重载；所有属性名与动态属性值统一转义，修掉 `Link`/`Label`/`Button`/`Alert` 属性拼接的注入隐患。
+- **WebApp 路由与便捷设施**：精确路由改为 `Dictionary` O(1) 查找（保留 405 语义）；新增 `{name}` 路径参数与 `GetWithParams`/`RouteWithParams`、结尾 `*` 通配符、`Get`/`Post`/`Put`/`Delete`/`Patch`/`Head` 链式注册；新增前置/后置中间件 `Use`/`UseAfter`、默认响应头、自定义 404/405 处理器、`WebCookie`/`SetCookie`/`CookieValue`、`WebJson::Escape`/`Quote`/`Object`/`Array`（SIMD 转义）、`ServeStatic` 静态目录（MIME 推断 + 路径穿越防护）、`WebResponse::File`/`Bytes`/`Text`/`Css`/`JavaScript`/`NoContent`/`Created`/`Error` 工厂与 `MimeType`；`ParseQuery` 优化单遍解析，新增直接按键取值的 `QueryValue`。
+- **基准与验证**：新增 `bench/ASL_WebUiBenchmark.cpp`（`./build.sh webuibench`，已并入 `bench_all.sh`）：10 项中 9 项快于旧实现（无特殊字符转义 18.94x、500 路由查找 5.09x、短串转义 5.32x、表格 3.79x、JSON 转义 2.25x 等），模板渲染 0.67x（动态解析 vs 手写静态标记，如实保留）。新增 `TestWebUiEnhancements` 61 项回归检查；三条 AVX2 路径（运行期分派/`ASL_DISABLE_AVX2`/`-mavx2`）探针全过；全量 debug/release **113,638 checks**，仅 6 项既有 IO 临时目录失败；文档门禁 XML 68,795 块非法 0、占位注释 0、2,441 头、56,174 符号 100% 已文档化。详见 [Docs/WebUi.md](WebUi.md) 与 [Benchmarks/REPORT.md](Benchmarks/REPORT.md)。
+
 ## 2026-12-27
 
 ### 去除冗余头文件/重复实现 + 定点优化弱于参考的热点 + 跨语言（C#/Python）基准

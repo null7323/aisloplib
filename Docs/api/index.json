@@ -584,11 +584,11 @@
     {
       "module": "WebUi",
       "headers": 5,
-      "types": 7,
-      "methods": 25,
-      "fields": 5,
-      "symbols": 37,
-      "documented": 37,
+      "types": 14,
+      "methods": 121,
+      "fields": 14,
+      "symbols": 149,
+      "documented": 149,
       "undocumented": 0
     },
     {
