@@ -2487,3 +2487,4 @@ namespace ASL::Net
 #include "Ipv4HostRange.h"
 #include "UrlBaseResolve.h"
 #include "UrlQuerySort.h"
+#include "HttpHeaderBuild.h"
