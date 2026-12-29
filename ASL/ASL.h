@@ -4382,3 +4382,4 @@
 #include "Net/UrlPathJoin.h"
 #include "Net/UrlQueryMerge.h"
 #include "Net/UrlFragmentParse.h"
+#include "Net/UrlPercentFast.h"

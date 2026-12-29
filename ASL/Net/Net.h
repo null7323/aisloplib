@@ -2479,3 +2479,4 @@ namespace ASL::Net
 #include "UrlPathJoin.h"
 #include "UrlQueryMerge.h"
 #include "UrlFragmentParse.h"
+#include "UrlPercentFast.h"
