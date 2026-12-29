@@ -4386,3 +4386,4 @@
 #include "Net/UrlHostLabelCheck.h"
 #include "Net/UrlAuthorityParse.h"
 #include "Net/UrlEmailParse.h"
+#include "Net/IpPrefixNormalize.h"
