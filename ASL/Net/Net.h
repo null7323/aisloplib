@@ -2503,3 +2503,4 @@ namespace ASL::Net
 #include "AuthBearerToken.h"
 #include "TlsCipherSuite.h"
 #include "TlsCertFingerprint.h"
+#include "SecurityHeaderBuild.h"

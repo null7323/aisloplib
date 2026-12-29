@@ -4406,3 +4406,4 @@
 #include "Net/AuthBearerToken.h"
 #include "Net/TlsCipherSuite.h"
 #include "Net/TlsCertFingerprint.h"
+#include "Net/SecurityHeaderBuild.h"
