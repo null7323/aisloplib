@@ -2472,3 +2472,4 @@ namespace ASL::Net
 #include "IpAddressClassify.h"
 #include "CidrListMatch.h"
 #include "PortRangeParse.h"
+#include "MacAddressParse.h"
