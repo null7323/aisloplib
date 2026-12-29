@@ -4381,3 +4381,4 @@
 #include "Net/UrlSchemeValidate.h"
 #include "Net/UrlPathJoin.h"
 #include "Net/UrlQueryMerge.h"
+#include "Net/UrlFragmentParse.h"
