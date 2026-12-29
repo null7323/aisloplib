@@ -2493,3 +2493,4 @@ namespace ASL::Net
 #include "HttpCacheKey.h"
 #include "HttpRetryPolicy.h"
 #include "HttpRangeMerge.h"
+#include "HttpMultipartBuild.h"

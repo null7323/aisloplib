@@ -4396,3 +4396,4 @@
 #include "Net/HttpCacheKey.h"
 #include "Net/HttpRetryPolicy.h"
 #include "Net/HttpRangeMerge.h"
+#include "Net/HttpMultipartBuild.h"
