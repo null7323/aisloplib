@@ -146,6 +146,52 @@ namespace ASL::Net::Http
             return text.SubString(first, last - first);
         }
 
+        /// <summary>校验 RFC7230 token 字符（方法名与头字段名）。</summary>
+        [[nodiscard]] static bool IsTokenChar(char ch) noexcept
+        {
+            return (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') ||
+                   (ch >= '0' && ch <= '9') || ch == '!' || ch == '#' || ch == '$' ||
+                   ch == '%' || ch == '&' || ch == '\'' || ch == '*' || ch == '+' ||
+                   ch == '-' || ch == '.' || ch == '^' || ch == '_' || ch == '`' ||
+                   ch == '|' || ch == '~';
+        }
+
+        /// <summary>校验整段文本是否为非空 token。</summary>
+        [[nodiscard]] static bool IsToken(const String& text) noexcept
+        {
+            if (text.IsEmpty()) { return false; }
+            for (SizeType i = 0; i < text.Length(); ++i)
+            {
+                if (!IsTokenChar(text[i])) { return false; }
+            }
+            return true;
+        }
+
+        /// <summary>校验头值中无控制字符（允许 HTAB）。</summary>
+        [[nodiscard]] static bool IsSafeFieldValue(const String& value) noexcept
+        {
+            for (SizeType i = 0; i < value.Length(); ++i)
+            {
+                const unsigned char ch = static_cast<unsigned char>(value[i]);
+                if ((ch < 0x20 && ch != '\t') || ch == 0x7F) { return false; }
+            }
+            return true;
+        }
+
+        /// <summary>校验 HTTP 版本格式（HTTP/数字.数字）。</summary>
+        [[nodiscard]] static bool IsHttpVersion(const String& version) noexcept
+        {
+            if (version.Length() < 8 || !version.StartsWith(String("HTTP/"))) { return false; }
+            SizeType i = 5;
+            const SizeType digitStart = i;
+            while (i < version.Length() && version[i] >= '0' && version[i] <= '9') { ++i; }
+            if (i == digitStart || i >= version.Length() || version[i] != '.') { return false; }
+            ++i;
+            const SizeType minorStart = i;
+            while (i < version.Length() && version[i] >= '0' && version[i] <= '9') { ++i; }
+            return i == version.Length() && i > minorStart;
+        }
+
     public:
         /// <summary>构造 <c>HttpRequestParser</c>：按参数初始化实例。</summary>
         /// <param name="headerLimit">输入参数 <c>headerLimit</c>。</param>
@@ -202,15 +248,25 @@ namespace ASL::Net::Http
             const String method = line.SubString(0, firstSpace);
             const String target = line.SubString(firstSpace + 1, secondSpace - firstSpace - 1);
             const String version = line.SubString(secondSpace + 1);
-            if (!version.StartsWith(String("HTTP/")) || target.IsEmpty())
+            if (!IsHttpVersion(version) || target.IsEmpty() || !IsToken(method))
             {
                 result.Error = HttpParseError::InvalidRequestLine;
                 return result;
+            }
+            for (SizeType i = 0; i < target.Length(); ++i)
+            {
+                const unsigned char ch = static_cast<unsigned char>(target[i]);
+                if (ch <= 0x20 || ch == 0x7F)
+                {
+                    result.Error = HttpParseError::InvalidRequestLine;
+                    return result;
+                }
             }
 
             SizeType cursor = requestLineEnd + 2;
             SizeType contentLength = 0;
             bool hasContentLength = false;
+            bool hasTransferEncoding = false;
             HttpHeaders headers;
             while (true)
             {
@@ -239,15 +295,36 @@ namespace ASL::Net::Http
                     return result;
                 }
                 const String name = header.SubString(0, colon);
-                const String value = Trim(header.SubString(colon + 1));
-                headers.Add(name, value);
-                if (EqualsIgnoreCase(name, "Content-Length"))
+                if (!IsToken(name))
                 {
-                    const std::string text(value.Data(), value.Length());
-                    char* end = nullptr;
-                    const unsigned long long parsed = std::strtoull(text.c_str(), &end, 10);
-                    if (end == text.c_str() || *end != '\0' ||
-                        parsed > static_cast<unsigned long long>((std::numeric_limits<SizeType>::max)()))
+                    result.Error = HttpParseError::InvalidHeader;
+                    return result;
+                }
+                const String value = Trim(header.SubString(colon + 1));
+                if (!IsSafeFieldValue(value))
+                {
+                    result.Error = HttpParseError::InvalidHeader;
+                    return result;
+                }
+                headers.Add(name, value);
+                if (EqualsIgnoreCase(name, "Transfer-Encoding"))
+                {
+                    hasTransferEncoding = true;
+                }
+                else if (EqualsIgnoreCase(name, "Content-Length"))
+                {
+                    bool digitsOnly = !value.IsEmpty() && value.Length() <= 19;
+                    unsigned long long parsed = 0;
+                    for (SizeType i = 0; digitsOnly && i < value.Length(); ++i)
+                    {
+                        if (value[i] < '0' || value[i] > '9') { digitsOnly = false; break; }
+                        parsed = parsed * 10ull + static_cast<unsigned long long>(value[i] - '0');
+                        if (parsed > static_cast<unsigned long long>((std::numeric_limits<SizeType>::max)()))
+                        {
+                            digitsOnly = false;
+                        }
+                    }
+                    if (!digitsOnly)
                     {
                         result.Error = HttpParseError::InvalidContentLength;
                         return result;
@@ -262,6 +339,14 @@ namespace ASL::Net::Http
                     hasContentLength = true;
                 }
                 cursor = lineEnd + 2;
+            }
+            // 请求走私防护：HTTP/1.1 同时出现 Transfer-Encoding 与 Content-Length，
+            // 或使用尚未支持解码的 Transfer-Encoding，均直接拒绝而不是猜测边界。
+            if (hasTransferEncoding)
+            {
+                result.Error = hasContentLength ? HttpParseError::ConflictingContentLength
+                                                : HttpParseError::InvalidHeader;
+                return result;
             }
             if (contentLength > maxBodyBytes)
             {
@@ -297,22 +382,58 @@ namespace ASL::Net::Http
         /// <summary>构造 <c>HttpResponseWriter</c>：按参数初始化实例。</summary>
         HttpResponseWriter() = delete;
 
-        /// <summary>函数 <c>TryWrite</c>：按参数完成对应操作。</summary>
-        /// <param name="response">输入参数 <c>response</c>。</param>
-        /// <param name="output">输入参数 <c>output</c>。</param>
-        /// <returns>操作结果。</returns>
+        /// <summary>校验响应头名是否为合法 token。</summary>
+        [[nodiscard]] static bool IsHeaderToken(const String& name) noexcept
+        {
+            if (name.IsEmpty()) { return false; }
+            for (SizeType i = 0; i < name.Length(); ++i)
+            {
+                const char ch = name[i];
+                const bool ok = (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') ||
+                                (ch >= '0' && ch <= '9') || ch == '!' || ch == '#' ||
+                                ch == '$' || ch == '%' || ch == '&' || ch == '\'' ||
+                                ch == '*' || ch == '+' || ch == '-' || ch == '.' ||
+                                ch == '^' || ch == '_' || ch == '`' || ch == '|' || ch == '~';
+                if (!ok) { return false; }
+            }
+            return true;
+        }
+
+        /// <summary>校验响应头值/原因短语中无 CR、LF 与 NUL。</summary>
+        [[nodiscard]] static bool IsSafeValue(const String& value) noexcept
+        {
+            for (SizeType i = 0; i < value.Length(); ++i)
+            {
+                const char ch = value[i];
+                if (ch == '\r' || ch == '\n' || ch == '\0') { return false; }
+            }
+            return true;
+        }
+
+        /// <summary>序列化并写出 HTTP 响应，拒绝头注入与响应拆分。</summary>
+        /// <param name="response">待写出的响应。</param>
+        /// <param name="output">输出字节缓冲。</param>
+        /// <returns>写出成功返回 true；状态行或响应头含非法字符返回 false。</returns>
         [[nodiscard]] static bool TryWrite(const HttpResponseMessage& response,
                                            Collections::List<Byte>& output)
         {
+            const String version = response.Version.IsEmpty() ? String("1.1") : response.Version;
+            const String reason = response.ReasonPhrase.IsEmpty()
+                                      ? String(HttpReasonPhrase::Of(response.StatusCode))
+                                      : response.ReasonPhrase;
+            // 响应拆分防护：版本、原因短语与每个响应头都必须不含 CR/LF/NUL。
+            if (!IsSafeValue(version) || !IsSafeValue(reason)) { return false; }
+            for (const auto& entry : response.Headers.Entries())
+            {
+                if (!IsHeaderToken(entry.first) || !IsSafeValue(entry.second)) { return false; }
+            }
             StringBuilder head;
             head.Append("HTTP/");
-            head.Append(response.Version.IsEmpty() ? String("1.1") : response.Version);
+            head.Append(version);
             head.Append(' ');
             head.Append(static_cast<Int64>(response.StatusCode));
             head.Append(' ');
-            head.Append(response.ReasonPhrase.IsEmpty()
-                            ? String(HttpReasonPhrase::Of(response.StatusCode))
-                            : response.ReasonPhrase);
+            head.Append(reason);
             head.Append("\r\n");
 
             Collections::List<Byte> body;

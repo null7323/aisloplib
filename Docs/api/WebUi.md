@@ -906,7 +906,7 @@ String ToHeader() const
 
 生成 Set-Cookie 头的值。
 
-- 返回：可直接作为 Set-Cookie 头写入的文本文本。
+- 返回：可直接作为 Set-Cookie 头写入的文本文本；非法名称或属性返回空串。
 #### `WebResponse`（类型）
 
 ```cpp

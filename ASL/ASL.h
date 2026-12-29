@@ -1619,10 +1619,8 @@
 #include "Algorithms/ModularExponent.h"
 
 // ---- 第 1008 批：HTTP 方法表 ----
-#include "Net/HttpMethodTable.h"
 
 // ---- 第 1009 批：主机名通配匹配 ----
-#include "Net/HostnameMatch.h"
 
 // ---- 第 1010 批：查询串构造器 ----
 #include "Net/QueryStringBuilder.h"
@@ -1739,19 +1737,15 @@
 #include "Algorithms/PeakElement.h"
 
 // ---- 第 1048 批：URL 主机提取 ----
-#include "Net/UrlHostExtract.h"
 
 // ---- 第 1049 批：Cache-Control 解析 ----
 #include "Net/HttpCacheControl.h"
 
 // ---- 第 1050 批：Bearer 头部工具 ----
-#include "Net/HttpBearer.h"
 
 // ---- 第 1051 批：X-Forwarded-For 提取 ----
-#include "Net/HttpForwardedFor.h"
 
 // ---- 第 1052 批：主机名标签校验 ----
-#include "Net/HostLabelValidate.h"
 
 // ---- 第 1053 批：Int32 数组小端编解码 ----
 #include "Serialization/IntArrayCodec.h"
@@ -1895,19 +1889,15 @@
 #include "Net/ContentTypeParse.h"
 
 // ---- 第 1100 批：URL 默认端口归一化 ----
-#include "Net/UrlPortNormalize.h"
 
 // ---- 第 1101 批：IPv4 CIDR 匹配 ----
-#include "Net/Ipv4CidrMatch.h"
 
 // ---- 第 1102 批：HTTP 请求行解析 ----
-#include "Net/HttpRequestLine.h"
 
 // ---- 第 1103 批：Cookie 首对解析 ----
 #include "Net/CookieParse.h"
 
 // ---- 第 1104 批：HTTP 状态码类别 ----
-#include "Net/HttpStatusClass.h"
 
 // ---- 第 1105 批：ZigZag 有符号变长编码映射 ----
 #include "Serialization/ZigZagCodec.h"
@@ -2066,16 +2056,12 @@
 #include "Collections/ByteHistogram.h"
 
 // ---- 第 1157 批：查询串键存在检测 ----
-#include "Net/UrlQueryHasKey.h"
 
 // ---- 第 1158 批：HTTP 版本解析 ----
-#include "Net/HttpVersionParse.h"
 
 // ---- 第 1159 批：IPv6 方括号剥离 ----
-#include "Net/Ipv6BracketStrip.h"
 
 // ---- 第 1160 批：主机端口拆分 ----
-#include "Net/HostPortSplit.h"
 
 // ---- 第 1161 批：CSV 单行引号感知分割 ----
 #include "Serialization/CsvLineSplit.h"
@@ -2195,10 +2181,8 @@
 #include "Collections/BinaryHeapOps.h"
 
 // ---- 第 1214 批：HTTP 头字段拆分 ----
-#include "Net/HttpFieldSplit.h"
 
 // ---- 第 1215 批：URL 百分号解码 ----
-#include "Net/UrlPercentDecode.h"
 
 // ---- 第 1216 批：32 位大端读写 ----
 #include "Serialization/UInt32BigEndian.h"
@@ -2544,13 +2528,11 @@
 #include "Cryptography/Mix64.h"
 
 // ---- 第 1364 批：查询串键值定位 ----
-#include "Net/QueryKeyScan.h"
 
 // ---- 第 1365 批：Host 头拆分 ----
 #include "Net/HostHeaderScan.h"
 
 // ---- 第 1366 批：状态行拆分 ----
-#include "Net/StatusLineSplit.h"
 
 // ---- 第 1369 批：UTF-8 编解码 ----
 #include "Serialization/Utf8EncodeTable.h"
@@ -3769,19 +3751,15 @@
 #include "Text/UnicodeEscapeDecode.h"
 
 // ---- 第 2019 批：HTTP Via 代理链解析工具 ----
-#include "Net/HttpViaParse.h"
 
 // ---- 第 2020 批：SMTP 回复码与多行文本解析工具 ----
-#include "Net/SmtpReplyParse.h"
 
 // ---- 第 2021 批：URL authority 用户信息拆分工具 ----
-#include "Net/UrlUserInfoSplit.h"
 
 // ---- 第 2022 批：Accept-Language 质量值解析工具 ----
 #include "Net/AcceptLanguageParse.h"
 
 // ---- 第 2023 批：IPv6 字符串压缩与解析轻量工具 ----
-#include "Net/Ipv6CompressLite.h"
 
 // ---- 第 2024 批：MessagePack 头字节解码工具 ----
 #include "Serialization/MsgPackHeadDecode.h"
@@ -3967,13 +3945,10 @@
 #include "Net/HeaderMapKernels.h"
 
 // ---- 第 1985 批：URL 组件百分号编解码内核 ----
-#include "Net/UrlDecodeKernels.h"
 
 // ---- 第 1986 批：IPv4 前缀掩码与归属判定内核 ----
-#include "Net/IpPrefixKernels.h"
 
 // ---- 第 1987 批：端口列表解析与匹配内核 ----
-#include "Net/PortListKernels.h"
 
 // ---- 第 1988 批：路径目录名与扩展名拆分内核 ----
 #include "IO/PathSplitKernels.h"
@@ -4033,10 +4008,8 @@
 #include "Collections/RingQueueOps.h"
 
 // ---- 第 2057 批：HTTP 状态码分类与原因短语工具 ----
-#include "Net/HttpStatusText.h"
 
 // ---- 第 2058 批：扩展名与 MIME 类型映射工具 ----
-#include "Net/MimeTypeTable.h"
 
 // ---- 第 2059 批：JSONPath 简化路径分段工具 ----
 #include "Serialization/JsonPathTok.h"
@@ -4150,16 +4123,12 @@
 #include "IO/PathSlashNorm.h"
 
 // ---- 第 2177 批：HTTP 头部名规范化工具 ----
-#include "Net/HeaderCaseNorm.h"
 
 // ---- 第 2178 批：HTTP 头部值空白裁剪工具 ----
-#include "Net/HeaderValueTrim.h"
 
 // ---- 第 2179 批：HTTP 逗号分隔令牌统计工具 ----
-#include "Net/HeaderTokenSplit.h"
 
 // ---- 第 2180 批：HTTP q 值解析工具 ----
-#include "Net/HeaderQuality.h"
 
 // ---- 第 2181 批：JSON 字符串片段解析 ----
 #include "Serialization/JsonStringSpan.h"
@@ -4370,63 +4339,9 @@
 #include "Transactions/WalPerfKernels.h"
 #include "WebUi/MarkupPerfKernels.h"
 #include "Xml/MarkupScanPerfKernels.h"
-#include "Net/Ipv4SubnetInfo.h"
-#include "Net/Ipv6AddressParse.h"
-#include "Net/IpAddressClassify.h"
-#include "Net/CidrListMatch.h"
-#include "Net/PortRangeParse.h"
-#include "Net/MacAddressParse.h"
-#include "Net/SocketAddressFormat.h"
-#include "Net/SubnetMaskOps.h"
-#include "Net/UrlSchemeValidate.h"
-#include "Net/UrlPathCombine.h"
-#include "Net/UrlQueryMerge.h"
-#include "Net/UrlFragmentParse.h"
-#include "Net/UrlPercentFast.h"
-#include "Net/UrlHostLabelCheck.h"
-#include "Net/UrlAuthorityParse.h"
-#include "Net/UrlEmailParse.h"
-#include "Net/IpPrefixNormalize.h"
-#include "Net/Ipv4HostRange.h"
-#include "Net/UrlBaseResolve.h"
-#include "Net/UrlQuerySort.h"
-#include "Net/HttpHeaderBuild.h"
-#include "Net/HttpStatusReason.h"
-#include "Net/HttpAcceptParse.h"
-#include "Net/HttpCacheKey.h"
-#include "Net/HttpRetryPolicy.h"
-#include "Net/HttpRangeMerge.h"
-#include "Net/HttpMultipartBuild.h"
-#include "Net/HttpCookieBuild.h"
-#include "Net/HttpTrailerParse.h"
-#include "Net/HttpDateParseLite.h"
-#include "Net/HttpAuthChallenge.h"
-#include "Net/HttpMediaTypeParse.h"
-#include "Net/AuthBasicCodec.h"
-#include "Net/AuthBearerToken.h"
-#include "Net/TlsCipherSuite.h"
-#include "Net/TlsCertFingerprint.h"
-#include "Net/SecurityHeaderBuild.h"
-#include "Net/OriginPolicyCheck.h"
-#include "Net/TcpFrameFraming.h"
-#include "Net/LineDelimiterFraming.h"
-#include "Net/WebSocketFrameLite.h"
-#include "Net/ConnectionPoolPolicy.h"
-#include "Net/RateLimiterTokenBucket.h"
-#include "Net/RateLimiterSlidingWindow.h"
-#include "Net/CircuitBreakerState.h"
-#include "Net/LoadBalancerPick.h"
-#include "Net/DnsNameValidate.h"
-#include "Net/DnsRecordFormat.h"
-#include "Net/MqttTopicMatch.h"
-#include "Net/MqttVarintCodec.h"
-#include "Net/StunAttributeParse.h"
-#include "Net/RtpHeaderParse.h"
-#include "Net/SntpTimestamp.h"
-#include "Net/SmtpAddressParse.h"
-#include "Net/SshHostKeyFormat.h"
-#include "Net/GitSmartHttpParse.h"
-#include "Net/ProxyUrlParse.h"
-#include "Net/Socks5Handshake.h"
-#include "Net/ProxyProtocolV2.h"
-#include "Net/NetworkByteOrder.h"
+#include "Net/NetAddressTools.h"
+#include "Net/NetUrlTools.h"
+#include "Net/NetHttpTools.h"
+#include "Net/NetSecurityTools.h"
+#include "Net/NetTransportTools.h"
+#include "Net/NetAppProtocolTools.h"

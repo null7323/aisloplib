@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SecurityHeaderBuild::Hsts（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Net.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Net.html">Net</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SecurityHeaderBuild::Hsts</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Net/NetSecurityTools.h</code> · 第 390 行 · 命名空间 <code>ASL::Net</code></p>
+<h2>签名</h2>
+<pre><code>static String Hsts(Int64 maxAge, bool includeSubDomains, bool preload) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造 Strict-Transport-Security 头值。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Hsts(...)</code> 直接调用，无需实例。 返回类型：<code>String</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>maxAge</code></td><td><code>Int64</code></td><td>有效秒数。</td></tr><tr><td><code>includeSubDomains</code></td><td><code>bool</code></td><td>是否覆盖子域。</td></tr><tr><td><code>preload</code></td><td><code>bool</code></td><td>是否允许预加载。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：HSTS 头值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Net/NetSecurityTools.h&quot;
+
+ASL::Net::SecurityHeaderBuild::Hsts(1, true, true);</code></pre>
+<h2>预期结果</h2>
+<p>HSTS 头值。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Net/method/SecurityHeaderBuild_SecurityHeaderBuild~03fd3e70ef.html">SecurityHeaderBuild::SecurityHeaderBuild</a> <span class="badge">方法</span></li><li><a href="../../Net/method/SecurityHeaderBuild_Hsts~322c9a1d2b.html">SecurityHeaderBuild::Hsts</a> <span class="badge">方法</span></li><li><a href="../../Net/method/SecurityHeaderBuild_ContentSecurityPolicy~95b9066cc4.html">SecurityHeaderBuild::ContentSecurityPolicy</a> <span class="badge">方法</span></li><li><a href="../../Net/method/SecurityHeaderBuild_FrameOptions~21c47ed1ab.html">SecurityHeaderBuild::FrameOptions</a> <span class="badge">方法</span></li><li><a href="../../Net/method/SecurityHeaderBuild_ReferrerPolicy~ab82cd26bf.html">SecurityHeaderBuild::ReferrerPolicy</a> <span class="badge">方法</span></li><li><a href="../../Net/method/SecurityHeaderBuild_PermissionsPolicy~225fcdcc94.html">SecurityHeaderBuild::PermissionsPolicy</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

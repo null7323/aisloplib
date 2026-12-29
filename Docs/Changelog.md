@@ -2,6 +2,14 @@
 
 本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。
 
+## 2026-12-30（ASL/Net 小头合并 + 网络库安全加固）
+
+- **小头合并**：把 `ASL/Net` 下 91 个单类小头（60 个第 2288–2347 批工具类 + 31 个既有小工具类）合并为 6 个分主题头：`NetAddressTools.h`（19 类）、`NetUrlTools.h`（18 类）、`NetHttpTools.h`（26 类）、`NetSecurityTools.h`（7 类）、`NetTransportTools.h`（8 类）、`NetAppProtocolTools.h`（14 类）。删除 91 个旧头，`ASL/Net` 头文件 186 → 101，全库 2501 → 2416。`ASL.h`、`Net.h`、测试与基准引用同步更新；`Ipv6AddressParse`/`MacAddressParse` 的十六进制解析改为内联，消除地址组对 URL 组的反向依赖。
+- **安全加固（HTTP 解析/写出）**：`HttpRequestParser` 严格校验方法名与头名 token、头值禁止控制字符、`Content-Length` 仅接受纯十进制（防 `+5`/空白/溢出）、拒绝 `Transfer-Encoding` 与 `Content-Length` 共存（请求走私）及未支持的 Transfer-Encoding、校验 HTTP 版本格式；`HttpResponseWriter::TryWrite` 在原因短语、版本或响应头含 CR/LF/NUL 时拒绝写出（响应拆分防护）；`WebResponse::SetHeader`/`AddHeader` 拒绝非法头名与含 CR/LF/NUL 的值；`WebCookie::ToHeader` 校验 Cookie 名 token 并阻止 Path/Domain/SameSite 属性注入；`ServeStatic` 拒绝路径段中的 NUL/控制字符（`%00` 截断）。
+- **边界修复**：`HttpRangeMerge::ParseRange` 增加位数与 UInt64 溢出校验；`HttpDateParseLite::ParseImfFixdate` 校验每月天数/闰年/星期一致/时间数字格式；`MqttVarintCodec::Decode` 拒绝非最短编码与第 4 字节续位溢出；`AuthBasicCodec::Decode` 校验规范 Base64 填充位置与填充位；`HttpAcceptParse::ParseMediaRange` 支持 `q=0` 并限制 qvalue 最多 3 位小数。
+- **新增 `NetSecurityAudit`**（`NetSecurityTools.h`）：`IsToken`、`HasHeaderInjection`、`DetectRequestSmuggling`（位掩码）、`IsOpenRedirectTarget`、`IsSsrfAddress`、`IsSuspiciousIpLiteral`、`IsDangerousUrlScheme`、`HasPathTraversal`、`IsSafeFilename`、`ConstantTimeEquals`、`AuditSetCookie` 共 11 个审计方法。
+- **验证**：新增 `TestNetSecurityHardening` 103 项检查全过；60 批网络测试 398 项全过；全量 debug/release **113,890 checks**，仅 7 项既有环境失败（1 注册表 + 6 临时目录 IO，跳过既有 `TestGraphicsUi`）；四项文档门禁全过（XML 69,238 块非法 0、占位注释 0、2,416 头、56,610 符号 100%% 已文档化、逐符号网页缺失 0）。
+
 ## 2026-12-29（网络库大规模扩充：60 批、301 个方法）
 
 - **工作目录迁移**：原 `D:/DeepSeek Harness Workspace/AISlopLibrary` 已迁移至 `D:/Agent Workspace/ASL`，仓库与 `origin/main` 完整保留，基准报告中的绝对路径已同步切换。

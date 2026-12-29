@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoadBalancerPick::LeastConnections（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Net.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Net.html">Net</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>LoadBalancerPick::LeastConnections</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Net/NetTransportTools.h</code> · 第 608 行 · 命名空间 <code>ASL::Net</code></p>
+<h2>签名</h2>
+<pre><code>static SizeType LeastConnections(const Collections::List&lt;SizeType&gt;&amp; active) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>选择当前活跃连接数最少的后端。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::LeastConnections(...)</code> 直接调用，无需实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>active</code></td><td><code>const Collections::List&lt;SizeType&gt;&amp;</code></td><td>各后端活跃连接数。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：最小负载下标；空列表返回 0。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Net/NetTransportTools.h&quot;
+
+ASL::Net::LoadBalancerPick::LeastConnections(1);</code></pre>
+<h2>预期结果</h2>
+<p>最小负载下标；空列表返回 0。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Net/method/LoadBalancerPick_LoadBalancerPick~d2dd485318.html">LoadBalancerPick::LoadBalancerPick</a> <span class="badge">方法</span></li><li><a href="../../Net/method/LoadBalancerPick_RoundRobin~76dd4f6f63.html">LoadBalancerPick::RoundRobin</a> <span class="badge">方法</span></li><li><a href="../../Net/method/LoadBalancerPick_WeightedRoundRobin~9e27f3959d.html">LoadBalancerPick::WeightedRoundRobin</a> <span class="badge">方法</span></li><li><a href="../../Net/method/LoadBalancerPick_HashKey~0f0be5d126.html">LoadBalancerPick::HashKey</a> <span class="badge">方法</span></li><li><a href="../../Net/method/LoadBalancerPick_ConsistentPick~286a52910f.html">LoadBalancerPick::ConsistentPick</a> <span class="badge">方法</span></li><li><a href="../../Net/method/LoadBalancerPick_LeastConnections~74f3cf0998.html">LoadBalancerPick::LeastConnections</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

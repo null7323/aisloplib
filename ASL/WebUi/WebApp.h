@@ -46,19 +46,48 @@ namespace ASL::WebUi
         bool Secure = false;
 
         /// <summary>生成 Set-Cookie 头的值。</summary>
-        /// <returns>可直接作为 Set-Cookie 头写入的文本文本。</returns>
+        /// <returns>可直接作为 Set-Cookie 头写入的文本文本；非法名称或属性返回空串。</returns>
         [[nodiscard]] String ToHeader() const
         {
+            auto isToken = [](StringView text) -> bool
+            {
+                if (text.IsEmpty()) { return false; }
+                for (SizeType i = 0; i < text.Length(); ++i)
+                {
+                    const char ch = text[i];
+                    const bool ok = (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') ||
+                                    (ch >= '0' && ch <= '9') || ch == '!' || ch == '#' ||
+                                    ch == '$' || ch == '%' || ch == '&' || ch == '\'' ||
+                                    ch == '*' || ch == '+' || ch == '-' || ch == '.' ||
+                                    ch == '^' || ch == '_' || ch == '`' || ch == '|' || ch == '~';
+                    if (!ok) { return false; }
+                }
+                return true;
+            };
+            auto isAttrSafe = [](StringView text, bool allowLettersOnly) -> bool
+            {
+                if (text.IsEmpty()) { return false; }
+                for (SizeType i = 0; i < text.Length(); ++i)
+                {
+                    const char ch = text[i];
+                    if (static_cast<unsigned char>(ch) < 0x20 || ch == 0x7F || ch == ';' || ch == ',') { return false; }
+                    if (allowLettersOnly && !((ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z'))) { return false; }
+                }
+                return true;
+            };
+            // 属性注入防护：名称必须是 token；Path/Domain/SameSite 禁止分号、
+            // 控制字符与逗号（分号会被浏览器当成新属性）。
+            if (!isToken(StringView(Name))) { return String(); }
             StringBuilder out;
             out.Append(StringView(Name));
             out.Append('=');
             out.Append(Net::Http::PercentEncoding::Encode(StringView(Value)));
-            if (!Path.IsEmpty())
+            if (!Path.IsEmpty() && isAttrSafe(StringView(Path), false))
             {
                 out.Append("; Path=");
                 out.Append(StringView(Path));
             }
-            if (!Domain.IsEmpty())
+            if (!Domain.IsEmpty() && isAttrSafe(StringView(Domain), false))
             {
                 out.Append("; Domain=");
                 out.Append(StringView(Domain));
@@ -76,7 +105,7 @@ namespace ASL::WebUi
             {
                 out.Append("; Secure");
             }
-            if (!SameSite.IsEmpty())
+            if (!SameSite.IsEmpty() && SameSite.Length() <= 10 && isAttrSafe(StringView(SameSite), true))
             {
                 out.Append("; SameSite=");
                 out.Append(StringView(SameSite));
@@ -88,6 +117,36 @@ namespace ASL::WebUi
     /// <summary>应用层 HTTP 响应（值语义）。</summary>
     struct WebResponse final
     {
+    private:
+        /// <summary>响应头名合法性：必须是 RFC7230 token，禁止空白与分隔符。</summary>
+        [[nodiscard]] static bool IsSafeHeaderName(StringView name) noexcept
+        {
+            if (name.IsEmpty()) { return false; }
+            for (SizeType i = 0; i < name.Length(); ++i)
+            {
+                const char ch = name[i];
+                const bool ok = (ch >= 'a' && ch <= 'z') || (ch >= 'A' && ch <= 'Z') ||
+                                (ch >= '0' && ch <= '9') || ch == '!' || ch == '#' ||
+                                ch == '$' || ch == '%' || ch == '&' || ch == '\'' ||
+                                ch == '*' || ch == '+' || ch == '-' || ch == '.' ||
+                                ch == '^' || ch == '_' || ch == '`' || ch == '|' || ch == '~';
+                if (!ok) { return false; }
+            }
+            return true;
+        }
+
+        /// <summary>响应头值合法性：禁止 CR、LF 与 NUL，防止响应拆分注入。</summary>
+        [[nodiscard]] static bool IsSafeHeaderValue(StringView value) noexcept
+        {
+            for (SizeType i = 0; i < value.Length(); ++i)
+            {
+                const char ch = value[i];
+                if (ch == '\r' || ch == '\n' || ch == '\0') { return false; }
+            }
+            return true;
+        }
+
+    public:
         /// <summary>状态码。</summary>
         Int32 StatusCode = 200;
         /// <summary>Content-Type。</summary>
@@ -122,6 +181,7 @@ namespace ASL::WebUi
         /// <returns>自身引用，便于链式设置。</returns>
         WebResponse& SetHeader(StringView name, StringView value)
         {
+            if (!IsSafeHeaderName(name) || !IsSafeHeaderValue(value)) { return *this; }
             const SizeType index = FindHeader(name);
             if (index == InvalidIndex)
             {
@@ -140,6 +200,7 @@ namespace ASL::WebUi
         /// <returns>自身引用。</returns>
         WebResponse& AddHeader(StringView name, StringView value)
         {
+            if (!IsSafeHeaderName(name) || !IsSafeHeaderValue(value)) { return *this; }
             Headers.Add(std::make_pair(String(name), String(value)));
             return *this;
         }
@@ -1256,6 +1317,12 @@ namespace ASL::WebUi
                     part.IndexOf('\\') != InvalidIndex || part.IndexOf(':') != InvalidIndex)
                 {
                     return WebResponse::Forbidden();
+                }
+                // 路径段不得包含 NUL 或其它控制字符（%00 解码后可能截断底层路径）。
+                for (SizeType k = 0; k < part.Length(); ++k)
+                {
+                    const unsigned char ch = static_cast<unsigned char>(part[k]);
+                    if (ch < 0x20 || ch == 0x7F) { return WebResponse::Forbidden(); }
                 }
                 if (!relative.IsEmpty()) { relative.Append('/'); }
                 relative.Append(part);

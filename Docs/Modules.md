@@ -1,6 +1,6 @@
 # ASL 模块总览
 
-ASL 由 54 个分域目录、60 个 API 模块与 2371 个 `ASL/` 头文件组成，全部 header-only。下表按目录名排序，
+ASL 由 54 个分域目录、60 个 API 模块与 2286 个 `ASL/` 头文件组成，全部 header-only。下表按目录名排序，
 “头文件数”含子目录（如 `Net/Http`）；每个公开类型/方法的独立网页见 [逐符号目录](web/symbols/index.html)。
 
 | 模块 | 头文件 | 职责 |
@@ -38,7 +38,7 @@ ASL 由 54 个分域目录、60 个 API 模块与 2371 个 `ASL/` 头文件组�
 | `ASL/Media` | 5 | 音频/视频容器与帧处理 |
 | `ASL/Memory` | 15 | 分配器、智能指针、Arena、对象池与内联小缓冲、ArenaFast、BlockPoolFast、FreeListFast |
 | `ASL/Microsoft` | 2 | Win32/COM 兼容层 |
-| `Net` | 186 | HTTP/1.1、HTTP/2、WebSocket、路由/中间件/头扫描/查询串、SSE、JSON-RPC、DNS、SMTP 等、UrlCodecFast、CookieParseFast、Ipv4ParseFast、Ipv6TextFast、QueryStringFast、HttpStatusFast、HeaderTableFast、StatusLineFast、ChunkedFrameFast、Base64UrlFast、HostPortFast、PortRangeFast、MediaTypeFast、BasicAuthFast、UrlPathJoinFast、HttpMethodTable、HostnameMatch、QueryStringBuilder、HttpETag、HttpLanguage、UrlHostExtract、HttpCacheControl、HttpBearer、HttpForwardedFor、HostLabelValidate、ContentTypeParse、UrlPortNormalize、Ipv4CidrMatch、HttpRequestLine、CookieParse、HttpStatusClass、UrlQueryHasKey、HttpVersionParse、Ipv6BracketStrip、HostPortSplit、HttpFieldSplit、UrlPercentDecode、HeaderNameLookup、HttpMethodClassify、UrlSchemeScan、HttpDateParseFast、QueryKeyScan、HostHeaderScan、StatusLineSplit、Ipv4Kernels、HttpHeaderKernels、UrlScanKernels、MacKernels、CookieList、HttpRangeHeader、ContentDisposition、HttpDateEpoch、UrlPathNormalize、HeaderMapKernels、UrlDecodeKernels、IpPrefixKernels、PortListKernels、HttpViaParse、SmtpReplyParse、UrlUserInfoSplit、AcceptLanguageParse、Ipv6CompressLite、HttpStatusText、MimeTypeTable、HeaderCaseNorm、HeaderValueTrim、HeaderTokenSplit、HeaderQuality、Ipv4SubnetInfo、Ipv6AddressParse、IpAddressClassify、CidrListMatch、PortRangeParse、MacAddressParse、SocketAddressFormat、SubnetMaskOps、UrlSchemeValidate、UrlPathCombine、UrlQueryMerge、UrlFragmentParse、UrlPercentFast、UrlHostLabelCheck、UrlAuthorityParse、UrlEmailParse、IpPrefixNormalize、Ipv4HostRange、UrlBaseResolve、UrlQuerySort、HttpHeaderBuild、HttpStatusReason、HttpAcceptParse、HttpCacheKey、HttpRetryPolicy、HttpRangeMerge、HttpMultipartBuild、HttpCookieBuild、HttpTrailerParse、HttpDateParseLite、HttpAuthChallenge、HttpMediaTypeParse、AuthBasicCodec、AuthBearerToken、TlsCipherSuite、TlsCertFingerprint、SecurityHeaderBuild、OriginPolicyCheck、TcpFrameFraming、LineDelimiterFraming、WebSocketFrameLite、ConnectionPoolPolicy、RateLimiterTokenBucket、RateLimiterSlidingWindow、CircuitBreakerState、LoadBalancerPick、DnsNameValidate、DnsRecordFormat、MqttTopicMatch、MqttVarintCodec、StunAttributeParse、RtpHeaderParse、SntpTimestamp、SmtpAddressParse、SshHostKeyFormat、GitSmartHttpParse、ProxyUrlParse、Socks5Handshake、ProxyProtocolV2、NetworkByteOrder |
+| `Net` | 101 | HTTP/1.1、HTTP/2、WebSocket、路由/中间件、SSE、JSON-RPC、DNS、SMTP、MQTT、代理与 PROXY 协议等；地址/URI/HTTP/安全/传输/应用协议 91 个单类小头已合并为 NetAddressTools、NetUrlTools、NetHttpTools、NetSecurityTools、NetTransportTools、NetAppProtocolTools 六个分组头（含 NetSecurityAudit 安全审计） |
 | `ASL/Network` | 11 | 套接字、地址、接口与抓包 |
 | `ASL/Numerics` | 18 | 大整数、定点/浮点、矩阵与多项式 |
 | `ASL/OSLibrary` | 30 | Windows 系统 API 封装（注册表、服务、进程、证书、键鼠、窗口） |

@@ -68,8 +68,8 @@ bash bench/lang/run_all.sh # 运行 ASL / C# / Python 三方对照基准
 | 项目 | 期望 |
 |---|---|
 | `./build.sh check` | 模块头自包含通过（其中 MODULE_HEADERS 已同步删除转发头，1,635 项）；XML 块 68,679 / `invalid=0` |
-| `./build.sh release` | 113,839 项检查（含 60 批网络扩充 398 项）、7 项既有环境失败（1 注册表 + 6 临时目录 IO）、新增轮次零失败；新环境下 `TestGraphicsUi` 存在既有图形设备段错误，可用 `ASL_TEST_SKIP=GraphicsUi` 跳过 |
-| `./build.sh debug` | 同上（113,839 checks / 7 项既有环境失败） |
+| `./build.sh release` | 113,890 项检查（含 60 批网络扩充 398 项、安全加固 103 项）、7 项既有环境失败（1 注册表 + 6 临时目录 IO）、新增轮次零失败；新环境下 `TestGraphicsUi` 存在既有图形设备段错误，可用 `ASL_TEST_SKIP=GraphicsUi` 跳过 |
+| `./build.sh debug` | 同上（113,890 checks / 7 项既有环境失败） |
 
 6 项 IO 失败来自测试环境对临时目录/隔离存储的删除限制，**非回归**；
 判断回归时只看非 IO 失败是否增加。
