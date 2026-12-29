@@ -2,6 +2,15 @@
 
 本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。
 
+## 2026-12-30（一般脚本 / 优化双模式：插装 + 热点数值循环 x86-64 JIT）
+
+- **执行模式**：`ScriptEngine` 新增 `SetExecutionMode(ScriptExecutionMode::General | Optimized)` 与 `ExecutionMode()`；默认 `General` 保持纯解释执行 + 静态优化。`Optimized` 启用回边插装、数值类型特化与热点循环机器码 JIT，支持 `SetJitHotThreshold`、`SetJitMaxDeopts`、`JitStatistics()`、`ResetJitCache()`；`VirtualMachine::Execute/Invoke` 增加可选 `ScriptJitCache*` 参数，`ScriptRuntime` 增加 `AdvanceSteps` 用于批量步数记账。
+- **ScriptJit**（`ASL/Scripting/ScriptJit.h`）：`ScriptJitCompiler` 对数值循环做栈深度/类型数据流分析与可支持性校验，用 `X64Assembler` 生成原生代码（SSE2 标量双精度），`ScriptJitBlock` 持有 `JitCode`、常量池与槽清单，`ScriptJitCache` 按「区域字节码 + 引用常量位模式」校验复用并统计 `CompiledLoops`/`NativeInvocations`/`NativeDeopts`/`NativeYields`/`UnsupportedLoops` 等。
+- **取消对 windows.h 的依赖**：`OSLibrary/ExecutableMemory.h` 的 Windows 分支改为直接声明 5 个 kernel32 入口，不再包含 `windows.h`，避免 JIT 头较早包含时与后引入的 `winsock2.h` 发生顺序冲突（与 SDK 一致的声明在之后包含 `<windows.h>` 时仍为兼容重声明）；`OSLibrary/Windows/Memory.h` 继续提供 `VirtualMemory::FlushInstructionCache`。
+- **X64Assembler SSE2**：新增 `X64XmmRegister` 及 `Movsd`（寄存器/内存装载存储）、`Addsd`、`Subsd`、`Mulsd`、`Divsd`、`Ucomisd`、`Xorpd`，供 JIT 数值循环与后续优化使用。
+- **语义与预算保障**：入口 Number 守卫失败自动回退解释器并计 deopt（超过上限禁用该循环 JIT）；原生代码逐指令累计步数、回边检查预算并在临近 `SetMaxSteps` 时让出，保证无限循环仍被预算终止；`break`/`continue`/`if`/`do-while` 等受支持控制流可编译，字符串/数组/取模/调用等自动回退；同时开启热点采样时 JIT 让位以保持采样报告完整。
+- **性能**：Windows x64 release 同源实测 `for` 10 万 3.57→0.84 ms（4.2x）、`while` 10 万 6.95→0.83 ms（8.4x）、嵌套 300×300 4.39→0.67 ms（6.5x）、Lua `for` 3.22→0.30 ms（10.7x）、Python `while` 6.73→0.75 ms（9.0x）；回退路径保持原语义与性能。新增 `TestX64SseInstructions`、`TestScriptJitExecutionModes` 共 228 项检查全过；全量 debug/release 114,416 checks / 7 项既有环境失败；四项文档门禁全过（XML 69,567 块非法 0、占位注释 0、2,420 头、56,864 符号 100% 已文档化、逐符号网页缺失 0）。
+
 ## 2026-12-30（可执行内存与 x86-64 JIT 基础设施）
 
 - **OSLibrary 新增 `ExecutableMemory` / `ExecutableBuffer`**（`ASL/OSLibrary/ExecutableMemory.h`）：W^X 可执行内存分配（初始可读写不可执行，`MakeExecutable` 切可执行只读并刷新指令缓存，`MakeWritable` 切回可写）、带边界检查的 `Write`、RAII 持有与移动语义；Windows 走 `VirtualAlloc`/`VirtualProtect`/`FlushInstructionCache`（`VirtualMemory` 新增 `FlushInstructionCache`），POSIX 走 `mmap`/`mprotect` 与 `__builtin___clear_cache`，关闭平台绑定时退化为安全空实现。宏 `ASL_EXECUTABLE_MEMORY_AVAILABLE` 标示可用性。

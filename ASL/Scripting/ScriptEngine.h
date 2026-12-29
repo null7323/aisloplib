@@ -29,6 +29,7 @@
 #include "PythonCompiler.h"
 #include "BrainfuckInterpreter.h"
 #include "VirtualMachine.h"
+#include "ScriptJit.h"
 
 #include <string>
 #include <utility>
@@ -74,6 +75,8 @@ namespace ASL::Scripting
         bool typeChecking = true;
         ScriptHotPathOptions hotPathOptions;
         ScriptHotPathReport hotPathReport;
+        ScriptExecutionMode executionMode = ScriptExecutionMode::General;
+        ScriptJitCache jitCache;
 
     public:
         /// <summary>构造引擎并安装内建函数。</summary>
@@ -149,6 +152,56 @@ namespace ASL::Scripting
         /// <summary>开关 TypeScript 静态类型检查。</summary>
         /// <param name="enabled">是否启用。</param>
         void SetTypeChecking(bool enabled) noexcept { typeChecking = enabled; }
+
+        /// <summary>设置脚本执行模式（一般 / 优化）。</summary>
+        /// <param name="mode">执行模式，默认 <c>General</c>。</param>
+        /// <remarks>
+        /// <c>General</c> 只做静态优化与解释执行，无运行期插装、不申请可执行页；
+        /// <c>Optimized</c> 启用回边插装、热点循环 x86-64 机器码 JIT、数值类型守卫
+        /// 与守卫失败回退。两种模式对受支持脚本产生完全相同的结果。
+        /// </remarks>
+        void SetExecutionMode(ScriptExecutionMode mode) noexcept { executionMode = mode; }
+
+        /// <summary>读取当前脚本执行模式。</summary>
+        /// <returns>执行模式。</returns>
+        [[nodiscard]] ScriptExecutionMode ExecutionMode() const noexcept
+        {
+            return executionMode;
+        }
+
+        /// <summary>设置优化模式下触发循环 JIT 的回边命中阈值。</summary>
+        /// <param name="threshold">阈值，默认 256；0 按 1 处理。</param>
+        void SetJitHotThreshold(UInt32 threshold) noexcept
+        {
+            jitCache.SetHotThreshold(threshold);
+        }
+
+        /// <summary>读取循环 JIT 热点阈值。</summary>
+        /// <returns>阈值。</returns>
+        [[nodiscard]] UInt32 JitHotThreshold() const noexcept
+        {
+            return jitCache.HotThreshold();
+        }
+
+        /// <summary>设置入口类型守卫连续失败多少次后禁用该循环的 JIT。</summary>
+        /// <param name="count">上限，默认 4。</param>
+        void SetJitMaxDeopts(UInt32 count) noexcept
+        {
+            jitCache.SetMaxDeopts(count);
+        }
+
+        /// <summary>读取优化模式的 JIT / 插装统计。</summary>
+        /// <returns>统计引用。</returns>
+        [[nodiscard]] const ScriptJitStatistics& JitStatistics() const noexcept
+        {
+            return jitCache.Statistics();
+        }
+
+        /// <summary>清空 JIT 代码缓存与统计（下次执行重新插装、重新编译）。</summary>
+        void ResetJitCache() noexcept
+        {
+            jitCache.Clear();
+        }
 
         /// <summary>设置单次执行的最大指令数。</summary>
         /// <param name="limit">步数上限。</param>
@@ -242,7 +295,9 @@ namespace ASL::Scripting
             runtime.BindNames(&module.Names.Names());
             if (!VirtualMachine::Execute(runtime, module, result.Value, error, module.LuaSemantics,
                                          hotPathOptions.Enabled ? &hotPathOptions : nullptr,
-                                         &hotPathReport))
+                                         &hotPathReport,
+                                         executionMode == ScriptExecutionMode::Optimized
+                                             ? &jitCache : nullptr))
             {
                 result.Error = MakeScriptString(error);
                 result.Output = runtime.Output();
@@ -273,7 +328,9 @@ namespace ASL::Scripting
             std::string error;
             const ScriptValue* data = arguments.empty() ? nullptr : arguments.data();
             if (!VirtualMachine::Invoke(runtime, module, function, data, arguments.size(),
-                                       result.Value, error, module.LuaSemantics))
+                                       result.Value, error, module.LuaSemantics,
+                                       executionMode == ScriptExecutionMode::Optimized
+                                           ? &jitCache : nullptr))
             {
                 result.Error = MakeScriptString(error);
                 result.Output = runtime.Output();

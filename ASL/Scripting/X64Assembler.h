@@ -71,6 +71,43 @@ namespace ASL::Scripting
         R15 = 15,
     };
 
+    /// <summary>x86-64 SSE 寄存器（XMM0..XMM15，编号与硬件一致）。</summary>
+    enum class X64XmmRegister : UInt8
+    {
+        /// <summary>XMM0，浮点参数 / 返回与暂存。</summary>
+        Xmm0 = 0,
+        /// <summary>XMM1，浮点参数 / 暂存。</summary>
+        Xmm1 = 1,
+        /// <summary>XMM2，暂存。</summary>
+        Xmm2 = 2,
+        /// <summary>XMM3，暂存 / 浮点参数。</summary>
+        Xmm3 = 3,
+        /// <summary>XMM4，暂存 / 浮点参数。</summary>
+        Xmm4 = 4,
+        /// <summary>XMM5，暂存 / 浮点参数。</summary>
+        Xmm5 = 5,
+        /// <summary>XMM6，Windows x64 下为非易失寄存器。</summary>
+        Xmm6 = 6,
+        /// <summary>XMM7，Windows x64 下为非易失寄存器。</summary>
+        Xmm7 = 7,
+        /// <summary>XMM8，Windows x64 下为非易失寄存器。</summary>
+        Xmm8 = 8,
+        /// <summary>XMM9，Windows x64 下为非易失寄存器。</summary>
+        Xmm9 = 9,
+        /// <summary>XMM10，Windows x64 下为非易失寄存器。</summary>
+        Xmm10 = 10,
+        /// <summary>XMM11，Windows x64 下为非易失寄存器。</summary>
+        Xmm11 = 11,
+        /// <summary>XMM12，Windows x64 下为非易失寄存器。</summary>
+        Xmm12 = 12,
+        /// <summary>XMM13，Windows x64 下为非易失寄存器。</summary>
+        Xmm13 = 13,
+        /// <summary>XMM14，Windows x64 下为非易失寄存器。</summary>
+        Xmm14 = 14,
+        /// <summary>XMM15，Windows x64 下为非易失寄存器。</summary>
+        Xmm15 = 15,
+    };
+
     /// <summary>操作数宽度（决定前缀、REX.W 与立即数宽度）。</summary>
     enum class X64Width : UInt8
     {
@@ -924,6 +961,108 @@ namespace ASL::Scripting
             Jmp(X64Register::R11);
         }
 
+        /// <summary>标量双精度传送：XMM 到 XMM（MOVSD）。</summary>
+        /// <param name="destination">目标寄存器。</param>
+        /// <param name="source">源寄存器。</param>
+        void Movsd(X64XmmRegister destination, X64XmmRegister source)
+        {
+            if (!IsValidXmm(destination) || !IsValidXmm(source))
+            {
+                Fail();
+                return;
+            }
+            EmitXmmRegReg(0xF2, 0x10, destination, source);
+        }
+
+        /// <summary>从内存装载标量双精度到 XMM（MOVSD xmm, m64）。</summary>
+        /// <param name="destination">目标寄存器。</param>
+        /// <param name="source">内存操作数（8 字节双精度）。</param>
+        void Movsd(X64XmmRegister destination, const X64Memory& source)
+        {
+            if (!IsValidXmm(destination))
+            {
+                Fail();
+                return;
+            }
+            EmitXmmMemory(0xF2, 0x10, destination, source);
+        }
+
+        /// <summary>把 XMM 中的标量双精度写入内存（MOVSD m64, xmm）。</summary>
+        /// <param name="destination">内存操作数（8 字节双精度）。</param>
+        /// <param name="source">源寄存器。</param>
+        void Movsd(const X64Memory& destination, X64XmmRegister source)
+        {
+            if (!IsValidXmm(source))
+            {
+                Fail();
+                return;
+            }
+            EmitXmmMemory(0xF2, 0x11, source, destination);
+        }
+
+        /// <summary>标量双精度加法：dest += source（ADDSD）。</summary>
+        /// <param name="destination">目标寄存器。</param>
+        /// <param name="source">源寄存器。</param>
+        void Addsd(X64XmmRegister destination, X64XmmRegister source)
+        {
+            EmitXmmArithmetic(0x58, destination, source);
+        }
+
+        /// <summary>标量双精度减法：dest -= source（SUBSD）。</summary>
+        /// <param name="destination">目标寄存器。</param>
+        /// <param name="source">源寄存器。</param>
+        void Subsd(X64XmmRegister destination, X64XmmRegister source)
+        {
+            EmitXmmArithmetic(0x5C, destination, source);
+        }
+
+        /// <summary>标量双精度乘法：dest *= source（MULSD）。</summary>
+        /// <param name="destination">目标寄存器。</param>
+        /// <param name="source">源寄存器。</param>
+        void Mulsd(X64XmmRegister destination, X64XmmRegister source)
+        {
+            EmitXmmArithmetic(0x59, destination, source);
+        }
+
+        /// <summary>标量双精度除法：dest /= source（DIVSD）。</summary>
+        /// <param name="destination">目标寄存器。</param>
+        /// <param name="source">源寄存器。</param>
+        void Divsd(X64XmmRegister destination, X64XmmRegister source)
+        {
+            EmitXmmArithmetic(0x5E, destination, source);
+        }
+
+        /// <summary>标量双精度无序比较并设置标志位（UCOMISD left, right）。</summary>
+        /// <param name="left">左操作数。</param>
+        /// <param name="right">右操作数。</param>
+        /// <remarks>
+        /// 结果按 left - right 设置 ZF/PF/CF：小于时 CF=1，相等时 ZF=1，
+        /// 任一操作数为 NaN 时 ZF=PF=CF=1（unordered）。条件跳转请结合
+        /// Parity 判断 NaN，或使用 JIT 比较辅助逻辑。
+        /// </remarks>
+        void Ucomisd(X64XmmRegister left, X64XmmRegister right)
+        {
+            if (!IsValidXmm(left) || !IsValidXmm(right))
+            {
+                Fail();
+                return;
+            }
+            EmitXmmRegReg(0x66, 0x2E, left, right);
+        }
+
+        /// <summary>标量双精度按位异或（XORPD）：常用于取反符号位或清零。</summary>
+        /// <param name="destination">目标寄存器。</param>
+        /// <param name="source">源寄存器。</param>
+        void Xorpd(X64XmmRegister destination, X64XmmRegister source)
+        {
+            if (!IsValidXmm(destination) || !IsValidXmm(source))
+            {
+                Fail();
+                return;
+            }
+            EmitXmmRegReg(0x66, 0x57, destination, source);
+        }
+
         /// <summary>返回（RET）。</summary>
         void Ret()
         {
@@ -1235,6 +1374,81 @@ namespace ASL::Scripting
             {
                 Emit32(static_cast<UInt32>(memory.Displacement));
             }
+        }
+
+        /// <summary>检查 XMM 寄存器编号是否在 0..15。</summary>
+        /// <param name="reg">寄存器。</param>
+        /// <returns>合法时为 true。</returns>
+        [[nodiscard]] static bool IsValidXmm(X64XmmRegister reg) noexcept
+        {
+            return static_cast<UInt8>(reg) < 16u;
+        }
+
+        /// <summary>取 XMM 寄存器编号低 3 位。</summary>
+        /// <param name="reg">寄存器。</param>
+        /// <returns>低 3 位。</returns>
+        [[nodiscard]] static UInt8 Low3Xmm(X64XmmRegister reg) noexcept
+        {
+            return static_cast<UInt8>(static_cast<UInt8>(reg) & 7u);
+        }
+
+        /// <summary>判断 XMM 寄存器是否需要 REX 高位扩展。</summary>
+        /// <param name="reg">寄存器。</param>
+        /// <returns>编号大于等于 8 时为 true。</returns>
+        [[nodiscard]] static bool IsHighXmm(X64XmmRegister reg) noexcept
+        {
+            return static_cast<UInt8>(reg) >= 8u;
+        }
+
+        /// <summary>发射 XMM 寄存器-寄存器指令：前缀 + REX + 0F opcode + ModRM。</summary>
+        /// <param name="prefix">强制前缀（F2 / 66）。</param>
+        /// <param name="opcode">0F 后的操作码字节。</param>
+        /// <param name="reg">ModRM.reg 字段寄存器。</param>
+        /// <param name="rm">ModRM.rm 字段寄存器。</param>
+        void EmitXmmRegReg(UInt8 prefix, UInt8 opcode, X64XmmRegister reg, X64XmmRegister rm)
+        {
+            Emit8(prefix);
+            EmitRex(false, IsHighXmm(reg), false, IsHighXmm(rm), false);
+            Emit8(0x0F);
+            Emit8(opcode);
+            Emit8(static_cast<UInt8>(0xC0 | (Low3Xmm(reg) << 3) | Low3Xmm(rm)));
+        }
+
+        /// <summary>发射 XMM 与内存操作数的指令：前缀 + REX + 0F opcode + ModRM/SIB/位移。</summary>
+        /// <param name="prefix">强制前缀（F2 / 66）。</param>
+        /// <param name="opcode">0F 后的操作码字节。</param>
+        /// <param name="reg">ModRM.reg 字段寄存器。</param>
+        /// <param name="memory">内存操作数。</param>
+        void EmitXmmMemory(UInt8 prefix, UInt8 opcode, X64XmmRegister reg,
+                           const X64Memory& memory)
+        {
+            bool xBit = false;
+            bool bBit = false;
+            if (!PrepareMemory(memory, xBit, bBit))
+            {
+                Fail();
+                return;
+            }
+            Emit8(prefix);
+            EmitRex(false, IsHighXmm(reg), xBit, bBit, false);
+            Emit8(0x0F);
+            Emit8(opcode);
+            EmitModRmMemory(Low3Xmm(reg), memory);
+        }
+
+        /// <summary>发射标量双精度算术指令（F2 0F opcode /r）。</summary>
+        /// <param name="opcode">算术操作码。</param>
+        /// <param name="destination">目标寄存器。</param>
+        /// <param name="source">源寄存器。</param>
+        void EmitXmmArithmetic(UInt8 opcode, X64XmmRegister destination,
+                               X64XmmRegister source)
+        {
+            if (!IsValidXmm(destination) || !IsValidXmm(source))
+            {
+                Fail();
+                return;
+            }
+            EmitXmmRegReg(0xF2, opcode, destination, source);
         }
 
         /// <summary>发射带内存操作数的完整指令（前缀 + REX + 操作码 + ModRM/SIB/位移）。</summary>

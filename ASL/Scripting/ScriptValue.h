@@ -835,6 +835,17 @@ namespace ASL::Scripting
         /// <returns>未超预算返回 true。</returns>
         [[nodiscard]] bool Tick() noexcept { return ++steps <= maxSteps; }
 
+        /// <summary>
+        /// 批量推进步数预算（JIT 循环退出时按实际执行的字节码指令数记账）。
+        /// </summary>
+        /// <param name="count">本次执行的指令条数。</param>
+        /// <returns>累计步数未超上限返回 true。</returns>
+        [[nodiscard]] bool AdvanceSteps(SizeType count) noexcept
+        {
+            steps += count;
+            return steps <= maxSteps;
+        }
+
         /// <summary>设置单次执行的最大指令数。</summary>
         /// <param name="limit">上限。</param>
         void SetMaxSteps(SizeType limit) noexcept { maxSteps = limit; }

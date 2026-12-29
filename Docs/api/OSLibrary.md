@@ -6,11 +6,11 @@
 |---|---:|
 | 头文件 | 31 |
 | 类型 / 别名 | 103 |
-| 方法 / 函数 | 490 |
+| 方法 / 函数 | 495 |
 | 字段 | 217 |
 | 枚举值 | 236 |
-| 符号总数 | 1046 |
-| 已文档化 | 1046 |
+| 符号总数 | 1051 |
+| 已文档化 | 1051 |
 
 ## 头文件
 
@@ -47,6 +47,46 @@
 - `ASL/OSLibrary/Windows/Internal/StripWindowsMacros.h`
 
 ## ASL/OSLibrary/ExecutableMemory.h
+
+#### `VirtualAlloc`（方法）
+
+```cpp
+void* __stdcall VirtualAlloc(void* address, decltype(sizeof(0)) size, unsigned long allocationType, unsigned long protect)
+```
+
+Win32 VirtualAlloc 声明（参数类型与 SDK 一致）。
+
+#### `VirtualFree`（方法）
+
+```cpp
+int __stdcall VirtualFree(void* address, decltype(sizeof(0)) size, unsigned long freeType)
+```
+
+Win32 VirtualFree 声明。
+
+#### `VirtualProtect`（方法）
+
+```cpp
+int __stdcall VirtualProtect(void* address, decltype(sizeof(0)) size, unsigned long newProtect, unsigned long* oldProtect)
+```
+
+Win32 VirtualProtect 声明。
+
+#### `FlushInstructionCache`（方法）
+
+```cpp
+int __stdcall FlushInstructionCache(void* process, const void* address, decltype(sizeof(0)) size)
+```
+
+Win32 FlushInstructionCache 声明。
+
+#### `GetCurrentProcess`（方法）
+
+```cpp
+void* __stdcall GetCurrentProcess()
+```
+
+Win32 GetCurrentProcess 声明。
 
 #### `ExecutableMemory`（类型）
 

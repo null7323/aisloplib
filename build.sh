@@ -974,6 +974,7 @@ if [ "${MODE}" = "check" ]; then
         "ASL/Scripting/ScriptSession.h"
         "ASL/Scripting/X64Assembler.h"
         "ASL/Scripting/JitCode.h"
+        "ASL/Scripting/ScriptJit.h"
         "ASL/OSLibrary/ExecutableMemory.h"
         "ASL/Dynamic/DynamicQuery.h"
         "ASL/Dynamic/DynamicDiff.h"

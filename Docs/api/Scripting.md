@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 56 |
-| 类型 / 别名 | 158 |
-| 方法 / 函数 | 813 |
-| 字段 | 248 |
-| 枚举值 | 190 |
-| 符号总数 | 1409 |
-| 已文档化 | 1409 |
+| 头文件 | 57 |
+| 类型 / 别名 | 166 |
+| 方法 / 函数 | 847 |
+| 字段 | 273 |
+| 枚举值 | 208 |
+| 符号总数 | 1494 |
+| 已文档化 | 1494 |
 
 ## 头文件
 
@@ -57,6 +57,7 @@
 - `ASL/Scripting/ScriptConstantPool.h`
 - `ASL/Scripting/ScriptDiagnosticFormatter.h`
 - `ASL/Scripting/ScriptEngine.h`
+- `ASL/Scripting/ScriptJit.h`
 - `ASL/Scripting/ScriptModuleCache.h`
 - `ASL/Scripting/ScriptRepl.h`
 - `ASL/Scripting/ScriptSession.h`
@@ -7437,6 +7438,69 @@ void SetTypeChecking(bool enabled) noexcept
 开关 TypeScript 静态类型检查。
 
 - 参数 `enabled`：是否启用。
+#### `ScriptEngine::SetExecutionMode`（方法）
+
+```cpp
+void SetExecutionMode(ScriptExecutionMode mode) noexcept
+```
+
+设置脚本执行模式（一般 / 优化）。
+
+- 参数 `mode`：执行模式，默认 `General`。
+- 说明：`General` 只做静态优化与解释执行，无运行期插装、不申请可执行页； `Optimized` 启用回边插装、热点循环 x86-64 机器码 JIT、数值类型守卫 与守卫失败回退。两种模式对受支持脚本产生完全相同的结果。
+#### `ScriptEngine::ExecutionMode`（方法）
+
+```cpp
+ScriptExecutionMode ExecutionMode() const noexcept
+```
+
+读取当前脚本执行模式。
+
+- 返回：执行模式。
+#### `ScriptEngine::SetJitHotThreshold`（方法）
+
+```cpp
+void SetJitHotThreshold(UInt32 threshold) noexcept
+```
+
+设置优化模式下触发循环 JIT 的回边命中阈值。
+
+- 参数 `threshold`：阈值，默认 256；0 按 1 处理。
+#### `ScriptEngine::JitHotThreshold`（方法）
+
+```cpp
+UInt32 JitHotThreshold() const noexcept
+```
+
+读取循环 JIT 热点阈值。
+
+- 返回：阈值。
+#### `ScriptEngine::SetJitMaxDeopts`（方法）
+
+```cpp
+void SetJitMaxDeopts(UInt32 count) noexcept
+```
+
+设置入口类型守卫连续失败多少次后禁用该循环的 JIT。
+
+- 参数 `count`：上限，默认 4。
+#### `ScriptEngine::JitStatistics`（方法）
+
+```cpp
+const ScriptJitStatistics& JitStatistics() const noexcept
+```
+
+读取优化模式的 JIT / 插装统计。
+
+- 返回：统计引用。
+#### `ScriptEngine::ResetJitCache`（方法）
+
+```cpp
+void ResetJitCache() noexcept
+```
+
+清空 JIT 代码缓存与统计（下次执行重新插装、重新编译）。
+
 #### `ScriptEngine::SetMaxSteps`（方法）
 
 ```cpp
@@ -7580,6 +7644,434 @@ bool RunBrainfuck(const StringView& program, const StringView& input, ScriptResu
 - 参数 `input`：输入文本（',' 读取）。
 - 参数 `result`：执行结果；Output 为程序输出。
 - 返回：成功返回 true。
+## ASL/Scripting/ScriptJit.h
+
+#### `ScriptExecutionMode`（类型）
+
+```cpp
+enum class ScriptExecutionMode : UInt8 {
+```
+
+脚本执行模式。
+
+#### `General`（枚举值）
+
+```cpp
+General = 0
+```
+
+一般脚本：只做静态优化与解释执行，无运行期插装与 JIT。
+
+#### `Optimized`（枚举值）
+
+```cpp
+Optimized = 1
+```
+
+优化脚本：回边插装 + 热点循环机器码 JIT + 类型守卫与回退。
+
+#### `ScriptJitStatistics`（类型）
+
+```cpp
+struct ScriptJitStatistics final {
+```
+
+优化模式的 JIT / 插装运行统计。
+
+#### `ScriptJitStatistics::InstrumentedBackEdges`（字段）
+
+```cpp
+UInt64 InstrumentedBackEdges
+```
+
+解释器在回边处记录的插装命中次数（每条回边一次）。
+
+#### `ScriptJitStatistics::CompiledLoops`（字段）
+
+```cpp
+UInt64 CompiledLoops
+```
+
+成功编译并加入缓存的循环数量。
+
+#### `ScriptJitStatistics::UnsupportedLoops`（字段）
+
+```cpp
+UInt64 UnsupportedLoops
+```
+
+因超出受支持指令集而放弃编译的循环尝试次数。
+
+#### `ScriptJitStatistics::NativeInvocations`（字段）
+
+```cpp
+UInt64 NativeInvocations
+```
+
+成功进入原生机器码执行的次数。
+
+#### `ScriptJitStatistics::NativeExits`（字段）
+
+```cpp
+UInt64 NativeExits
+```
+
+原生循环正常退出（条件不满足、break 等）的次数。
+
+#### `ScriptJitStatistics::NativeYields`（字段）
+
+```cpp
+UInt64 NativeYields
+```
+
+原生循环因接近步数预算而让出回解释器的次数。
+
+#### `ScriptJitStatistics::NativeDeopts`（字段）
+
+```cpp
+UInt64 NativeDeopts
+```
+
+入口数值守卫失败而回退解释器的次数。
+
+#### `ScriptJitStatistics::CompiledBytes`（字段）
+
+```cpp
+UInt64 CompiledBytes
+```
+
+已缓存的原生代码总字节数。
+
+#### `ScriptJitStatistics::Reset`（方法）
+
+```cpp
+void Reset() noexcept
+```
+
+把全部统计清零。
+
+#### `ScriptJitCallFrame`（类型）
+
+```cpp
+struct ScriptJitCallFrame final {
+```
+
+生成代码与运行时之间的调用帧：槽快照、常量池、退出位置与预算。
+
+#### `ScriptJitCallFrame::Slots`（字段）
+
+```cpp
+Float64* Slots = nullptr
+```
+
+数值槽快照数组（局部槽在前、全局槽在后）。
+
+#### `ScriptJitCallFrame::Constants`（字段）
+
+```cpp
+const Float64* Constants = nullptr
+```
+
+常量池（双精度数组；索引 0/1/2 固定为 0.0 / 1.0 / 符号位掩码）。
+
+#### `ScriptJitCallFrame::ExitIp`（字段）
+
+```cpp
+Int64 ExitIp
+```
+
+输出：退出到的字节码 IP；-1 表示因预算临近而让出。
+
+#### `ScriptJitCallFrame::StepsConsumed`（字段）
+
+```cpp
+UInt64 StepsConsumed
+```
+
+输出：本次原生执行消耗的字节码指令步数。
+
+#### `ScriptJitCallFrame::StepLimit`（字段）
+
+```cpp
+UInt64 StepLimit
+```
+
+输入：本次原生执行允许消耗的步数上限（不超过剩余预算）。
+
+#### `ScriptJitLoopFunction`（别名）
+
+```cpp
+using ScriptJitLoopFunction = Int64 (*)(ScriptJitCallFrame*)
+```
+
+原生循环函数指针签名（参数为调用帧，返回值为退出 IP，-1 表示因预算临近让出）。
+
+#### `ScriptJitBlock`（类型）
+
+```cpp
+struct ScriptJitBlock final {
+```
+
+一个已编译循环的描述：原生代码、常量池、槽清单与结构校验信息。
+
+#### `ScriptJitBlock::Code`（字段）
+
+```cpp
+JitCode Code
+```
+
+W^X 可执行代码对象。
+
+#### `ScriptJitBlock::Function`（字段）
+
+```cpp
+ScriptJitLoopFunction Function = nullptr
+```
+
+原生函数入口。
+
+#### `ScriptJitBlock::Constants`（字段）
+
+```cpp
+std::vector<Float64> Constants
+```
+
+常量池（双精度值；用于原生代码的常量装载）。
+
+#### `ScriptJitBlock::LocalSlots`（字段）
+
+```cpp
+std::vector<Int32> LocalSlots
+```
+
+循环内使用的局部槽下标（升序去重）。
+
+#### `ScriptJitBlock::GlobalSlots`（字段）
+
+```cpp
+std::vector<Int32> GlobalSlots
+```
+
+循环内使用的全局槽下标（升序去重）。
+
+#### `ScriptJitBlock::LocalSlotBase`（字段）
+
+```cpp
+Int32 LocalSlotBase
+```
+
+局部槽在数值槽数组中的基数（最大局部槽下标 + 1）。
+
+#### `ScriptJitBlock::GlobalSlotCount`（字段）
+
+```cpp
+Int32 GlobalSlotCount
+```
+
+全局槽数量（最大全局槽下标 + 1；未使用全局时为 0）。
+
+#### `ScriptJitBlock::HeaderIp`（字段）
+
+```cpp
+SizeType HeaderIp
+```
+
+循环头字节码 IP。
+
+#### `ScriptJitBlock::BackEdgeIp`（字段）
+
+```cpp
+SizeType BackEdgeIp
+```
+
+回边指令字节码 IP（循环区域最后一格）。
+
+#### `ScriptJitBlock::RegionLength`（字段）
+
+```cpp
+SizeType RegionLength
+```
+
+循环区域长度（回边 - 循环头 + 1）。
+
+#### `ScriptJitBlock::Region`（字段）
+
+```cpp
+std::vector<Instruction> Region
+```
+
+编译时的指令副本，用于缓存命中时校验字节码结构一致。
+
+#### `ScriptJitBlock::ConstantLiterals`（字段）
+
+```cpp
+std::vector<std::pair<Int32, UInt64>> ConstantLiterals
+```
+
+引用的模块常量（下标与位模式），用于缓存命中时校验常量未变。
+
+#### `ScriptJitCompiler`（类型）
+
+```cpp
+class ScriptJitCompiler final {
+```
+
+把受支持的数值循环编译为 x86-64 机器码。
+
+- 说明：无法编译（存在调用、属性访问、字符串、取模、栈深度不一致等）时返回 空指针，不抛异常，也不修改 chunk。编译流程：先做栈深度与类型数据流 分析校验受支持指令，再发射原生代码并封装为 ScriptJitBlock。
+#### `ScriptJitCompiler::ScriptJitCompiler`（方法）
+
+```cpp
+ScriptJitCompiler()
+```
+
+静态工具类，禁止实例化。
+
+#### `ScriptJitCompiler::Compile`（方法）
+
+```cpp
+static std::unique_ptr<ScriptJitBlock> Compile( const ScriptChunk& chunk, SizeType headerIp, SizeType backEdgeIp)
+```
+
+编译一个循环区域。
+
+- 参数 `chunk`：字节码块。
+- 参数 `headerIp`：循环头 IP。
+- 参数 `backEdgeIp`：回边指令 IP。
+- 返回：编译成功时返回代码块；不支持或平台不可用时返回空指针。
+#### `ScriptJitCache`（类型）
+
+```cpp
+class ScriptJitCache final {
+```
+
+优化模式的循环代码缓存与统计：按「字节码区域 + 引用常量」校验复用， 不持有模块指针，模块销毁后缓存项仍可安全失效匹配。
+
+#### `ScriptJitCache::ScriptJitCache`（方法）
+
+```cpp
+ScriptJitCache()
+```
+
+构造空缓存（默认热点阈值 256、最多 4 次 deopt）。
+
+#### `ScriptJitCache::ScriptJitCache`（方法）
+
+```cpp
+ScriptJitCache(const ScriptJitCache&)
+```
+
+禁止拷贝构造。
+
+#### `ScriptJitCache::operator`（方法）
+
+```cpp
+ScriptJitCache& operator=(const ScriptJitCache&)
+```
+
+禁止拷贝赋值。
+
+#### `ScriptJitCache::ScriptJitCache`（方法）
+
+```cpp
+ScriptJitCache(ScriptJitCache&&) noexcept
+```
+
+移动构造。
+
+#### `ScriptJitCache::operator`（方法）
+
+```cpp
+ScriptJitCache& operator=(ScriptJitCache&&) noexcept
+```
+
+移动赋值。
+
+#### `ScriptJitCache::SetHotThreshold`（方法）
+
+```cpp
+void SetHotThreshold(UInt32 threshold) noexcept
+```
+
+设置回边命中多少次后触发循环编译。
+
+- 参数 `threshold`：阈值，0 按 1 处理。
+#### `ScriptJitCache::HotThreshold`（方法）
+
+```cpp
+UInt32 HotThreshold() const noexcept
+```
+
+当前热点阈值。
+
+- 返回：阈值。
+#### `ScriptJitCache::SetMaxDeopts`（方法）
+
+```cpp
+void SetMaxDeopts(UInt32 count) noexcept
+```
+
+设置入口类型守卫连续失败多少次后禁用该循环的 JIT。
+
+- 参数 `count`：上限，0 表示首次失败即禁用。
+#### `ScriptJitCache::MaxDeopts`（方法）
+
+```cpp
+UInt32 MaxDeopts() const noexcept
+```
+
+当前 deopt 上限。
+
+- 返回：次数上限。
+#### `ScriptJitCache::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空缓存代码与统计。
+
+#### `ScriptJitCache::ResetStatistics`（方法）
+
+```cpp
+void ResetStatistics() noexcept
+```
+
+只清零统计，保留已缓存代码。
+
+#### `ScriptJitCache::Statistics`（方法）
+
+```cpp
+const ScriptJitStatistics& Statistics() const noexcept
+```
+
+读取统计。
+
+- 返回：统计引用。
+#### `ScriptJitCache::Find`（方法）
+
+```cpp
+const ScriptJitBlock* Find(const ScriptChunk& chunk, SizeType headerIp, SizeType backEdgeIp) const noexcept
+```
+
+按字节码区域查找已编译循环。
+
+- 参数 `chunk`：字节码块。
+- 参数 `headerIp`：循环头 IP。
+- 参数 `backEdgeIp`：回边 IP。
+- 返回：结构一致的已编译代码块；没有则返回 nullptr。
+#### `ScriptJitCache::FindOrCompile`（方法）
+
+```cpp
+const ScriptJitBlock* FindOrCompile(const ScriptChunk& chunk, SizeType headerIp, SizeType backEdgeIp) noexcept
+```
+
+查找或编译一个循环区域（编译成功会写入缓存并更新统计）。
+
+- 参数 `chunk`：字节码块。
+- 参数 `headerIp`：循环头 IP。
+- 参数 `backEdgeIp`：回边 IP。
+- 返回：编译结果；不支持时返回 nullptr。
 ## ASL/Scripting/ScriptModuleCache.h
 
 #### `ScriptModuleCache`（类型）
@@ -9215,6 +9707,16 @@ bool Tick() noexcept
 步数预算推进。
 
 - 返回：未超预算返回 true。
+#### `ScriptRuntime::AdvanceSteps`（方法）
+
+```cpp
+bool AdvanceSteps(SizeType count) noexcept
+```
+
+批量推进步数预算（JIT 循环退出时按实际执行的字节码指令数记账）。
+
+- 参数 `count`：本次执行的指令条数。
+- 返回：累计步数未超上限返回 true。
 #### `ScriptRuntime::SetMaxSteps`（方法）
 
 ```cpp
@@ -11907,7 +12409,7 @@ class VirtualMachine final {
 #### `VirtualMachine::Execute`（方法）
 
 ```cpp
-static bool Execute(ScriptRuntime& runtime, const ScriptModule& module, ScriptValue& result, std::string& error, bool luaMode = false, const ScriptHotPathOptions* hotPath = nullptr, ScriptHotPathReport* hotPathReport = nullptr)
+static bool Execute(ScriptRuntime& runtime, const ScriptModule& module, ScriptValue& result, std::string& error, bool luaMode = false, const ScriptHotPathOptions* hotPath = nullptr, ScriptHotPathReport* hotPathReport = nullptr, ScriptJitCache* jitCache = nullptr)
 ```
 
 执行编译产物。
@@ -11916,11 +12418,12 @@ static bool Execute(ScriptRuntime& runtime, const ScriptModule& module, ScriptVa
 - 参数 `module`：编译产物。
 - 参数 `result`：脚本最后一个表达式的值。
 - 参数 `error`：失败原因。
+- 参数 `jitCache`：优化模式的循环 JIT 缓存；nullptr 表示一般脚本模式。
 - 返回：是否执行成功。
 #### `VirtualMachine::Invoke`（方法）
 
 ```cpp
-static bool Invoke(ScriptRuntime& runtime, const ScriptModule& module, const ScriptValue& function, const ScriptValue* arguments, SizeType argumentCount, ScriptValue& result, std::string& error, bool luaMode = false)
+static bool Invoke(ScriptRuntime& runtime, const ScriptModule& module, const ScriptValue& function, const ScriptValue* arguments, SizeType argumentCount, ScriptValue& result, std::string& error, bool luaMode = false, ScriptJitCache* jitCache = nullptr)
 ```
 
 调用一个脚本函数（宿主 → 脚本）。可用于把 GUI 事件、定时器回调、 宿主异步结果送回脚本。
@@ -11933,6 +12436,7 @@ static bool Invoke(ScriptRuntime& runtime, const ScriptModule& module, const Scr
 - 参数 `result`：返回值输出。
 - 参数 `error`：失败原因。
 - 参数 `luaMode`：是否按 Lua 语义执行（1 基索引等）。
+- 参数 `jitCache`：优化模式的循环 JIT 缓存；nullptr 表示一般脚本模式。
 - 返回：是否成功。
 ## ASL/Scripting/X64Assembler.h
 
@@ -12071,6 +12575,142 @@ R15 = 15
 ```
 
 R15，被调用者保存。
+
+#### `X64XmmRegister`（类型）
+
+```cpp
+enum class X64XmmRegister : UInt8 {
+```
+
+x86-64 SSE 寄存器（XMM0..XMM15，编号与硬件一致）。
+
+#### `Xmm0`（枚举值）
+
+```cpp
+Xmm0 = 0
+```
+
+XMM0，浮点参数 / 返回与暂存。
+
+#### `Xmm1`（枚举值）
+
+```cpp
+Xmm1 = 1
+```
+
+XMM1，浮点参数 / 暂存。
+
+#### `Xmm2`（枚举值）
+
+```cpp
+Xmm2 = 2
+```
+
+XMM2，暂存。
+
+#### `Xmm3`（枚举值）
+
+```cpp
+Xmm3 = 3
+```
+
+XMM3，暂存 / 浮点参数。
+
+#### `Xmm4`（枚举值）
+
+```cpp
+Xmm4 = 4
+```
+
+XMM4，暂存 / 浮点参数。
+
+#### `Xmm5`（枚举值）
+
+```cpp
+Xmm5 = 5
+```
+
+XMM5，暂存 / 浮点参数。
+
+#### `Xmm6`（枚举值）
+
+```cpp
+Xmm6 = 6
+```
+
+XMM6，Windows x64 下为非易失寄存器。
+
+#### `Xmm7`（枚举值）
+
+```cpp
+Xmm7 = 7
+```
+
+XMM7，Windows x64 下为非易失寄存器。
+
+#### `Xmm8`（枚举值）
+
+```cpp
+Xmm8 = 8
+```
+
+XMM8，Windows x64 下为非易失寄存器。
+
+#### `Xmm9`（枚举值）
+
+```cpp
+Xmm9 = 9
+```
+
+XMM9，Windows x64 下为非易失寄存器。
+
+#### `Xmm10`（枚举值）
+
+```cpp
+Xmm10 = 10
+```
+
+XMM10，Windows x64 下为非易失寄存器。
+
+#### `Xmm11`（枚举值）
+
+```cpp
+Xmm11 = 11
+```
+
+XMM11，Windows x64 下为非易失寄存器。
+
+#### `Xmm12`（枚举值）
+
+```cpp
+Xmm12 = 12
+```
+
+XMM12，Windows x64 下为非易失寄存器。
+
+#### `Xmm13`（枚举值）
+
+```cpp
+Xmm13 = 13
+```
+
+XMM13，Windows x64 下为非易失寄存器。
+
+#### `Xmm14`（枚举值）
+
+```cpp
+Xmm14 = 14
+```
+
+XMM14，Windows x64 下为非易失寄存器。
+
+#### `Xmm15`（枚举值）
+
+```cpp
+Xmm15 = 15
+```
+
+XMM15，Windows x64 下为非易失寄存器。
 
 #### `X64Width`（类型）
 
@@ -12904,6 +13544,97 @@ void JumpAbsolute(const void* target)
 
 - 参数 `target`：目标地址。
 - 说明：R11 被用作暂存。
+#### `X64Assembler::Movsd`（方法）
+
+```cpp
+void Movsd(X64XmmRegister destination, X64XmmRegister source)
+```
+
+标量双精度传送：XMM 到 XMM（MOVSD）。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source`：源寄存器。
+#### `X64Assembler::Movsd`（方法）
+
+```cpp
+void Movsd(X64XmmRegister destination, const X64Memory& source)
+```
+
+从内存装载标量双精度到 XMM（MOVSD xmm, m64）。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source`：内存操作数（8 字节双精度）。
+#### `X64Assembler::Movsd`（方法）
+
+```cpp
+void Movsd(const X64Memory& destination, X64XmmRegister source)
+```
+
+把 XMM 中的标量双精度写入内存（MOVSD m64, xmm）。
+
+- 参数 `destination`：内存操作数（8 字节双精度）。
+- 参数 `source`：源寄存器。
+#### `X64Assembler::Addsd`（方法）
+
+```cpp
+void Addsd(X64XmmRegister destination, X64XmmRegister source)
+```
+
+标量双精度加法：dest += source（ADDSD）。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source`：源寄存器。
+#### `X64Assembler::Subsd`（方法）
+
+```cpp
+void Subsd(X64XmmRegister destination, X64XmmRegister source)
+```
+
+标量双精度减法：dest -= source（SUBSD）。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source`：源寄存器。
+#### `X64Assembler::Mulsd`（方法）
+
+```cpp
+void Mulsd(X64XmmRegister destination, X64XmmRegister source)
+```
+
+标量双精度乘法：dest *= source（MULSD）。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source`：源寄存器。
+#### `X64Assembler::Divsd`（方法）
+
+```cpp
+void Divsd(X64XmmRegister destination, X64XmmRegister source)
+```
+
+标量双精度除法：dest /= source（DIVSD）。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source`：源寄存器。
+#### `X64Assembler::Ucomisd`（方法）
+
+```cpp
+void Ucomisd(X64XmmRegister left, X64XmmRegister right)
+```
+
+标量双精度无序比较并设置标志位（UCOMISD left, right）。
+
+- 参数 `left`：左操作数。
+- 参数 `right`：右操作数。
+- 说明：结果按 left - right 设置 ZF/PF/CF：小于时 CF=1，相等时 ZF=1， 任一操作数为 NaN 时 ZF=PF=CF=1（unordered）。条件跳转请结合 Parity 判断 NaN，或使用 JIT 比较辅助逻辑。
+#### `X64Assembler::Xorpd`（方法）
+
+```cpp
+void Xorpd(X64XmmRegister destination, X64XmmRegister source)
+```
+
+标量双精度按位异或（XORPD）：常用于取反符号位或清零。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source`：源寄存器。
 #### `X64Assembler::Ret`（方法）
 
 ```cpp

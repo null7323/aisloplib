@@ -28,6 +28,7 @@
 
 #include "Bytecode.h"
 #include "HotPath.h"
+#include "ScriptJit.h"
 
 #include <cmath>
 #include <string>
@@ -46,13 +47,15 @@ namespace ASL::Scripting
         /// <param name="module">编译产物。</param>
         /// <param name="result">脚本最后一个表达式的值。</param>
         /// <param name="error">失败原因。</param>
+        /// <param name="jitCache">优化模式的循环 JIT 缓存；nullptr 表示一般脚本模式。</param>
         /// <returns>是否执行成功。</returns>
         static bool Execute(ScriptRuntime& runtime, const ScriptModule& module,
                             ScriptValue& result, std::string& error, bool luaMode = false,
                             const ScriptHotPathOptions* hotPath = nullptr,
-                            ScriptHotPathReport* hotPathReport = nullptr)
+                            ScriptHotPathReport* hotPathReport = nullptr,
+                            ScriptJitCache* jitCache = nullptr)
         {
-            VirtualMachine machine(runtime, module, luaMode, hotPath, hotPathReport);
+            VirtualMachine machine(runtime, module, luaMode, hotPath, hotPathReport, jitCache);
             const bool ok = machine.Run(result, error);
             // 无论成功失败都汇总一次，宿主总能拿到已执行部分的分布。
             machine.FinalizeProfile();
@@ -80,6 +83,8 @@ namespace ASL::Scripting
             UInt32 LocalEnvironment = ScriptValue::InvalidHandle;
             /// <summary>当前字节码块在所属模块中的下标（跨模块调用时为原模块下标）。</summary>
             UInt32 ChunkIndex = InvalidChunkIndex;
+            /// <summary>优化模式下的 JIT 块状态下标（-1 表示未启用）。</summary>
+            Int32 JitChunk = -1;
 
             /// <summary>异常处理器：catch 入口与抛出时恢复到的操作数栈深度。</summary>
             struct Handler final
@@ -100,6 +105,46 @@ namespace ASL::Scripting
         const ScriptModule& module;
         /// <summary>是否按 Lua 真值规则执行。</summary>
         bool luaMode = false;
+        /// <summary>优化模式的循环 JIT 缓存（可为 nullptr）。</summary>
+        ScriptJitCache* jitCache = nullptr;
+        /// <summary>本次执行内按字节码块建立的 JIT 状态（回边索引 / 循环状态）。</summary>
+        struct JitLoopState final
+        {
+            /// <summary>循环头 IP。</summary>
+            SizeType HeaderIp = 0;
+            /// <summary>回边 IP。</summary>
+            SizeType BackEdgeIp = 0;
+            /// <summary>已编译代码块（nullptr 表示尚未编译或不受支持）。</summary>
+            const ScriptJitBlock* Block = nullptr;
+            /// <summary>解释器观测到的回边命中次数。</summary>
+            UInt64 BackEdgeHits = 0;
+            /// <summary>入口类型守卫失败次数。</summary>
+            UInt32 Deopts = 0;
+            /// <summary>是否已尝试过编译（避免每次回边重复分析）。</summary>
+            bool CompileAttempted = false;
+            /// <summary>是否因 deopt 过多而禁用该循环的 JIT。</summary>
+            bool Disabled = false;
+        };
+        /// <summary>一个字节码块内的循环索引表。</summary>
+        struct JitChunkState final
+        {
+            /// <summary>对应字节码块。</summary>
+            const ScriptChunk* Chunk = nullptr;
+            /// <summary>是否发现至少一个循环候选。</summary>
+            bool HasLoops = false;
+            /// <summary>按 IP 索引的循环头表（-1 表示非循环头）。</summary>
+            std::vector<Int32> HeaderAt;
+            /// <summary>按 IP 索引的回边表（-1 表示非回边）。</summary>
+            std::vector<Int32> BackEdgeAt;
+            /// <summary>循环状态。</summary>
+            std::vector<JitLoopState> Loops;
+        };
+        /// <summary>本次执行已解析的字节码块 JIT 状态。</summary>
+        std::vector<JitChunkState> jitChunks;
+        /// <summary>字节码块指针到 jitChunks 下标的映射。</summary>
+        std::vector<std::pair<const ScriptChunk*, Int32>> jitChunkLookup;
+        /// <summary>原生循环调用复用的数值槽快照缓冲。</summary>
+        std::vector<Float64> jitNumbers;
         /// <summary>操作数栈（局部槽窗口也在这里）。</summary>
         std::vector<ScriptValue> stack;
         /// <summary>调用帧栈。</summary>
@@ -137,8 +182,10 @@ namespace ASL::Scripting
         /// <param name="runtimeState">运行时状态。</param>
         /// <param name="compiled">编译产物。</param>
         VirtualMachine(ScriptRuntime& runtimeState, const ScriptModule& compiled, bool lua,
-                       const ScriptHotPathOptions* hotPath, ScriptHotPathReport* report)
+                       const ScriptHotPathOptions* hotPath, ScriptHotPathReport* report,
+                       ScriptJitCache* jit = nullptr)
             : runtime(runtimeState), module(compiled), luaMode(lua),
+              jitCache(jit),
               profilerEnabled(hotPath != nullptr && hotPath->Enabled),
               profilerReport(report)
         {}
@@ -242,6 +289,8 @@ namespace ASL::Scripting
             }
             // 记录句柄池基线：退出时回收本次执行新增的数组/对象
             runtime.BeginExecution();
+            jitChunks.clear();
+            jitChunkLookup.clear();
             if (profilerEnabled) { PrepareProfile(); }
 
             // 复用 VM 内部容量：常见脚本不再在每次执行时重复申请栈/帧缓冲。
@@ -270,13 +319,14 @@ namespace ASL::Scripting
         /// <param name="result">返回值输出。</param>
         /// <param name="error">失败原因。</param>
         /// <param name="luaMode">是否按 Lua 语义执行（1 基索引等）。</param>
+        /// <param name="jitCache">优化模式的循环 JIT 缓存；nullptr 表示一般脚本模式。</param>
         /// <returns>是否成功。</returns>
         static bool Invoke(ScriptRuntime& runtime, const ScriptModule& module,
                            const ScriptValue& function, const ScriptValue* arguments,
                            SizeType argumentCount, ScriptValue& result, std::string& error,
-                           bool luaMode = false)
+                           bool luaMode = false, ScriptJitCache* jitCache = nullptr)
         {
-            VirtualMachine machine(runtime, module, luaMode, nullptr, nullptr);
+            VirtualMachine machine(runtime, module, luaMode, nullptr, nullptr, jitCache);
             return machine.InvokeFunction(function, arguments, argumentCount, result, error);
         }
 
@@ -324,6 +374,8 @@ namespace ASL::Scripting
 
             runtime.ResetSteps();
             runtime.BeginExecution();
+            jitChunks.clear();
+            jitChunkLookup.clear();
             stack.clear();
             frames.clear();
             stack.reserve(512);
@@ -350,6 +402,223 @@ namespace ASL::Scripting
             frames = std::move(savedFrames);
             lastPopped = savedLastPopped;
             return ok;
+        }
+
+        /// <summary>解析（或建立）一个字节码块的 JIT 循环索引。</summary>
+        /// <param name="chunk">字节码块。</param>
+        /// <returns>jitChunks 下标；未启用优化模式或启用了热点采样时返回 -1。</returns>
+        Int32 ResolveJitChunk(const ScriptChunk& chunk)
+        {
+            if (jitCache == nullptr || profilerEnabled)
+            {
+                return -1;
+            }
+            for (const std::pair<const ScriptChunk*, Int32>& entry : jitChunkLookup)
+            {
+                if (entry.first == &chunk)
+                {
+                    return entry.second;
+                }
+            }
+            JitChunkState state;
+            state.Chunk = &chunk;
+            const SizeType codeSize = chunk.Code.size();
+            state.HeaderAt.assign(codeSize, -1);
+            state.BackEdgeAt.assign(codeSize, -1);
+            std::vector<std::pair<SizeType, SizeType>> candidates;
+            for (SizeType ip = 0; ip < codeSize; ++ip)
+            {
+                const Instruction& in = chunk.Code[ip];
+                const bool branch = in.Op == OpCode::Jump || in.Op == OpCode::JumpIfFalse ||
+                                    in.Op == OpCode::JumpIfFalseKeep ||
+                                    in.Op == OpCode::JumpIfTrueKeep;
+                if (!branch || in.A < 0)
+                {
+                    continue;
+                }
+                const SizeType target = static_cast<SizeType>(in.A);
+                if (target > ip)
+                {
+                    continue;
+                }
+                bool merged = false;
+                for (std::pair<SizeType, SizeType>& candidate : candidates)
+                {
+                    if (candidate.first == target)
+                    {
+                        candidate.second = ip;  // 同一循环头取最靠后的回边（最外层）
+                        merged = true;
+                        break;
+                    }
+                }
+                if (!merged)
+                {
+                    candidates.emplace_back(target, ip);
+                }
+            }
+            for (const std::pair<SizeType, SizeType>& candidate : candidates)
+            {
+                JitLoopState loop;
+                loop.HeaderIp = candidate.first;
+                loop.BackEdgeIp = candidate.second;
+                loop.Block = jitCache->Find(chunk, loop.HeaderIp, loop.BackEdgeIp);
+                const Int32 index = static_cast<Int32>(state.Loops.size());
+                state.Loops.push_back(loop);
+                state.HeaderAt[loop.HeaderIp] = index;
+                state.BackEdgeAt[loop.BackEdgeIp] = index;
+            }
+            state.HasLoops = !state.Loops.empty();
+            const Int32 index = static_cast<Int32>(jitChunks.size());
+            jitChunks.push_back(std::move(state));
+            jitChunkLookup.emplace_back(&chunk, index);
+            return index;
+        }
+
+        /// <summary>在回边处做插装计数，达到阈值时触发循环编译。</summary>
+        /// <param name="chunk">字节码块。</param>
+        /// <param name="loop">循环状态。</param>
+        void InstrumentJitBackEdge(const ScriptChunk& chunk, JitLoopState& loop)
+        {
+            if (jitCache == nullptr || loop.Disabled || loop.Block != nullptr ||
+                loop.CompileAttempted)
+            {
+                return;
+            }
+            ++loop.BackEdgeHits;
+            ++jitCache->statistics_.InstrumentedBackEdges;
+            if (loop.BackEdgeHits < static_cast<UInt64>(jitCache->HotThreshold()))
+            {
+                return;
+            }
+            loop.CompileAttempted = true;
+            const ScriptJitBlock* block =
+                jitCache->FindOrCompile(chunk, loop.HeaderIp, loop.BackEdgeIp);
+            if (block == nullptr)
+            {
+                ++jitCache->statistics_.UnsupportedLoops;
+                return;
+            }
+            loop.Block = block;
+        }
+
+        /// <summary>尝试在循环头执行已编译的原生循环。</summary>
+        /// <param name="frame">当前调用帧（成功后更新 Ip）。</param>
+        /// <param name="loop">循环状态。</param>
+        /// <param name="error">致命错误输出（预算超限等）。</param>
+        /// <param name="ran">输出：是否实际执行了原生代码。</param>
+        /// <returns>发生致命错误返回 false；否则返回 true（含守卫失败回退）。</returns>
+        bool TryRunJitLoop(Frame& frame, JitLoopState& loop, std::string& error, bool& ran)
+        {
+            ran = false;
+            if (jitCache == nullptr || loop.Block == nullptr || loop.Disabled)
+            {
+                return true;
+            }
+            const ScriptJitBlock& block = *loop.Block;
+            const SizeType remaining =
+                runtime.Steps() <= runtime.MaxSteps() ? runtime.MaxSteps() - runtime.Steps() : 0;
+            // 进入 DispatchLoop 时已经为当前循环头 Tick 过 1 步；原生代码从该指令
+            // 开始计数，因此本轮原生执行总共可用的步数额度是 remaining + 1。
+            const SizeType available = remaining == static_cast<SizeType>(-1)
+                                           ? remaining : remaining + 1;
+            if (available < block.RegionLength)
+            {
+                return true;  // 预算不足以完整跑一轮：交给解释器精确处理
+            }
+            const SizeType requiredSlots = static_cast<SizeType>(block.LocalSlotBase) +
+                                           static_cast<SizeType>(block.GlobalSlotCount);
+            if (jitNumbers.size() < requiredSlots)
+            {
+                jitNumbers.resize(requiredSlots);
+            }
+            bool numeric = true;
+            for (Int32 slot : block.LocalSlots)
+            {
+                const SizeType index = frame.LocalBase + static_cast<SizeType>(slot);
+                if (index >= stack.size() || stack[index].Type() != ScriptType::Number)
+                {
+                    numeric = false;
+                    break;
+                }
+                jitNumbers[static_cast<SizeType>(slot)] = stack[index].AsNumber();
+            }
+            if (numeric)
+            {
+                for (Int32 slot : block.GlobalSlots)
+                {
+                    const ScriptValue value =
+                        runtime.GetGlobalSlot(static_cast<UInt32>(slot));
+                    if (value.Type() != ScriptType::Number)
+                    {
+                        numeric = false;
+                        break;
+                    }
+                    jitNumbers[static_cast<SizeType>(block.LocalSlotBase) +
+                               static_cast<SizeType>(slot)] = value.AsNumber();
+                }
+            }
+            if (!numeric)
+            {
+                ++loop.Deopts;
+                ++jitCache->statistics_.NativeDeopts;
+                if (loop.Deopts >= jitCache->MaxDeopts())
+                {
+                    loop.Disabled = true;
+                }
+                return true;
+            }
+            ScriptJitCallFrame callFrame;
+            callFrame.Slots = jitNumbers.data();
+            callFrame.Constants = block.Constants.data();
+            callFrame.ExitIp = static_cast<Int64>(block.HeaderIp);
+            callFrame.StepsConsumed = 0;
+            callFrame.StepLimit = available - block.RegionLength;
+            (void)block.Function(&callFrame);
+            // 当前循环头那一步已由 DispatchLoop 的 Tick 计入，这里只补记剩余指令。
+            const SizeType consumed =
+                callFrame.StepsConsumed > 0
+                    ? static_cast<SizeType>(callFrame.StepsConsumed - 1) : 0;
+            if (!runtime.AdvanceSteps(consumed))
+            {
+                error = "execution budget exceeded (possible infinite loop)";
+                return false;
+            }
+            for (Int32 slot : block.LocalSlots)
+            {
+                const SizeType index = frame.LocalBase + static_cast<SizeType>(slot);
+                if (index < stack.size())
+                {
+                    stack[index] =
+                        ScriptValue::Number(jitNumbers[static_cast<SizeType>(slot)]);
+                }
+            }
+            for (Int32 slot : block.GlobalSlots)
+            {
+                runtime.SetGlobalSlot(
+                    static_cast<UInt32>(slot),
+                    ScriptValue::Number(
+                        jitNumbers[static_cast<SizeType>(block.LocalSlotBase) +
+                                   static_cast<SizeType>(slot)]));
+            }
+            ++jitCache->statistics_.NativeInvocations;
+            if (callFrame.ExitIp < 0)
+            {
+                ++jitCache->statistics_.NativeYields;
+                frame.Ip = loop.HeaderIp;
+            }
+            else
+            {
+                const SizeType exitIp = static_cast<SizeType>(callFrame.ExitIp);
+                if (exitIp > frame.Chunk->Code.size())
+                {
+                    error = "jump target out of range";
+                    return false;
+                }
+                ++jitCache->statistics_.NativeExits;
+                frame.Ip = exitIp;
+            }
+            ran = true;
+            return true;
         }
 
         /// <summary>执行主循环（Run 与 Invoke 共用）。</summary>
@@ -382,6 +651,42 @@ namespace ASL::Scripting
                     stack.resize(target);
                     stack.push_back(ScriptValue::Undefined());
                     continue;
+                }
+                if (jitCache != nullptr && !profilerEnabled && frame.JitChunk >= 0)
+                {
+                    JitChunkState& jitChunk = jitChunks[static_cast<SizeType>(frame.JitChunk)];
+                    if (jitChunk.HasLoops && frame.Ip < jitChunk.HeaderAt.size())
+                    {
+                        const Int32 headerLoop = jitChunk.HeaderAt[frame.Ip];
+                        if (headerLoop >= 0)
+                        {
+                            JitLoopState& loop =
+                                jitChunk.Loops[static_cast<SizeType>(headerLoop)];
+                            if (loop.Block != nullptr && !loop.Disabled)
+                            {
+                                bool ran = false;
+                                if (!TryRunJitLoop(frame, loop, error, ran))
+                                {
+                                    runtime.EndExecution();
+                                    return false;
+                                }
+                                if (ran)
+                                {
+                                    continue;
+                                }
+                            }
+                        }
+                        else
+                        {
+                            const Int32 backLoop = jitChunk.BackEdgeAt[frame.Ip];
+                            if (backLoop >= 0)
+                            {
+                                JitLoopState& loop =
+                                    jitChunk.Loops[static_cast<SizeType>(backLoop)];
+                                InstrumentJitBackEdge(*frame.Chunk, loop);
+                            }
+                        }
+                    }
                 }
 
                 const SizeType ipIndex = frame.Ip;
@@ -668,6 +973,7 @@ namespace ASL::Scripting
             }
             frame.LocalEnvironment = localEnvironment;
             frame.ChunkIndex = chunkIndex;
+            frame.JitChunk = ResolveJitChunk(chunk);
             frames.push_back(frame);
         }
 

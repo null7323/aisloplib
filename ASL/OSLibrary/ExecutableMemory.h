@@ -8,7 +8,8 @@
 //  --------------------------------------------------------------------------
 //  Scripting 的局部 JIT 需要把生成好的 x86-64 机器码放进内存并执行，而
 //  「可写 -> 可执行」的页保护切换依赖操作系统的虚拟内存接口：
-//      Windows   VirtualAlloc / VirtualProtect / FlushInstructionCache
+//      Windows   VirtualAlloc / VirtualProtect / FlushInstructionCache（直接声明
+//                kernel32 入口，不在此引入 <windows.h>，避免包含顺序冲突）
 //      POSIX     mmap / mprotect / 编译器指令缓存栅栏
 //  把这些调用收进 OSLibrary，Scripting 侧只面对 ExecutableBuffer，不再
 //  关心平台差异；关闭平台绑定（ASL_ENABLE_PLATFORM_BINDINGS=0）时，
@@ -31,9 +32,31 @@
 #include "../Core/Features.h"
 
 #if ASL_PLATFORM_WINDOWS && ASL_ENABLE_WINDOWS_API
-    #include "Windows/Internal/Api.h"
-    #include "Windows/Memory.h"
     #include <cstring>
+    // 只声明用到的 5 个 kernel32 入口，不在这里引入 <windows.h>：
+    // Scripting 的 JIT 头会被较早包含，若这里带进 windows.h，之后包含
+    // winsock2.h 的 TU 会因顺序冲突而编译失败（Windows 要求 winsock2.h
+    // 在 windows.h 之前）。声明与 SDK 完全一致，之后再包含 <windows.h>
+    // 也是兼容的重声明。
+    extern "C"
+    {
+        /// <summary>Win32 VirtualAlloc 声明（参数类型与 SDK 一致）。</summary>
+        __declspec(dllimport) void* __stdcall VirtualAlloc(void* address, decltype(sizeof(0)) size,
+                                                          unsigned long allocationType,
+                                                          unsigned long protect);
+        /// <summary>Win32 VirtualFree 声明。</summary>
+        __declspec(dllimport) int __stdcall VirtualFree(void* address, decltype(sizeof(0)) size,
+                                                       unsigned long freeType);
+        /// <summary>Win32 VirtualProtect 声明。</summary>
+        __declspec(dllimport) int __stdcall VirtualProtect(void* address, decltype(sizeof(0)) size,
+                                                          unsigned long newProtect,
+                                                          unsigned long* oldProtect);
+        /// <summary>Win32 FlushInstructionCache 声明。</summary>
+        __declspec(dllimport) int __stdcall FlushInstructionCache(void* process, const void* address,
+                                                                 decltype(sizeof(0)) size);
+        /// <summary>Win32 GetCurrentProcess 声明。</summary>
+        __declspec(dllimport) void* __stdcall GetCurrentProcess();
+    }
     #define ASL_EXECUTABLE_MEMORY_AVAILABLE 1
 #elif ASL_PLATFORM_POSIX && ASL_ENABLE_PLATFORM_BINDINGS
     #include <sys/mman.h>
@@ -70,7 +93,8 @@ namespace ASL::OSLibrary
         [[nodiscard]] static UInt32 PageSize() noexcept
         {
 #if ASL_PLATFORM_WINDOWS && ASL_ENABLE_WINDOWS_API
-            return Windows::VirtualMemory::PageSize();
+            // Windows x86/x64 的页大小固定为 4KB（大页是额外的分配选项）。
+            return 4096u;
 #elif ASL_PLATFORM_POSIX && ASL_ENABLE_PLATFORM_BINDINGS
             const long value = ::sysconf(_SC_PAGESIZE);
             return value > 0 ? static_cast<UInt32>(value) : 4096u;
@@ -103,7 +127,7 @@ namespace ASL::OSLibrary
             {
                 return nullptr;
             }
-            return Windows::VirtualMemory::Allocate(rounded, Windows::PageProtection::ReadWrite);
+            return ::VirtualAlloc(nullptr, rounded, 0x1000u | 0x2000u, 0x04u);
 #elif ASL_PLATFORM_POSIX && ASL_ENABLE_PLATFORM_BINDINGS
             const SizeType rounded = RoundToPage(bytes);
             if (rounded == 0)
@@ -127,7 +151,11 @@ namespace ASL::OSLibrary
         {
 #if ASL_PLATFORM_WINDOWS && ASL_ENABLE_WINDOWS_API
             (void)bytes;
-            return Windows::VirtualMemory::Release(address);
+            if (address == nullptr)
+            {
+                return false;
+            }
+            return ::VirtualFree(address, 0, 0x8000u) != 0;
 #elif ASL_PLATFORM_POSIX && ASL_ENABLE_PLATFORM_BINDINGS
             const SizeType rounded = RoundToPage(bytes);
             if (address == nullptr || rounded == 0)
@@ -153,12 +181,12 @@ namespace ASL::OSLibrary
             {
                 return false;
             }
-            if (!Windows::VirtualMemory::Protect(address, bytes,
-                                                 Windows::PageProtection::ExecuteRead))
+            unsigned long oldProtect = 0;
+            if (::VirtualProtect(address, bytes, 0x20u, &oldProtect) == 0)
             {
                 return false;
             }
-            return Windows::VirtualMemory::FlushInstructionCache(address, bytes);
+            return ::FlushInstructionCache(::GetCurrentProcess(), address, bytes) != 0;
 #elif ASL_PLATFORM_POSIX && ASL_ENABLE_PLATFORM_BINDINGS
             if (address == nullptr || bytes == 0)
             {
@@ -188,8 +216,8 @@ namespace ASL::OSLibrary
             {
                 return false;
             }
-            return Windows::VirtualMemory::Protect(address, bytes,
-                                                   Windows::PageProtection::ReadWrite);
+            unsigned long oldProtect = 0;
+            return ::VirtualProtect(address, bytes, 0x04u, &oldProtect) != 0;
 #elif ASL_PLATFORM_POSIX && ASL_ENABLE_PLATFORM_BINDINGS
             if (address == nullptr || bytes == 0)
             {
@@ -210,7 +238,11 @@ namespace ASL::OSLibrary
         [[nodiscard]] static bool FlushInstructionCache(const void* address, SizeType bytes) noexcept
         {
 #if ASL_PLATFORM_WINDOWS && ASL_ENABLE_WINDOWS_API
-            return Windows::VirtualMemory::FlushInstructionCache(address, bytes);
+            if (address == nullptr)
+            {
+                return false;
+            }
+            return ::FlushInstructionCache(::GetCurrentProcess(), address, bytes) != 0;
 #elif ASL_PLATFORM_POSIX && ASL_ENABLE_PLATFORM_BINDINGS
             if (address == nullptr)
             {

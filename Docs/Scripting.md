@@ -169,3 +169,52 @@ if (code.IsValid())
 或先装入寄存器；8 位寄存器指 al..r15b（不支持 ah/ch/dh/bh）；W^X 切换要求同一缓冲在切换期间
 没有其他线程执行其中代码；宿主若启用 CFG/ACG 需自行注册代码目标。`TestJitExecution` 覆盖
 298 项断言（分配/W^X/改写、编码错误、各宽度算术、内存寻址、16 种条件码、栈帧与跨 JIT 调用）。
+
+## 11. 一般脚本与优化模式（插装 + 机器码 JIT，2026-12-30）
+
+`ScriptEngine` 提供两种执行模式，二者对受支持脚本产生完全相同的结果，可按需切换：
+
+| 模式 | 行为 |
+|---|---|
+| `ScriptExecutionMode::General`（默认） | 一般脚本：解释执行 + 编译期静态优化（`Optimizer`），不做运行期插装、不申请可执行页、不缓存 JIT 代码 |
+| `ScriptExecutionMode::Optimized` | 优化脚本：回边插装（热点计数与步数记账）、数值类型特化；热点循环编译为 x86-64 机器码（`X64Assembler` + `JitCode`）并缓存；入口守卫失败自动回退解释器并累计 deopt，超过上限禁用该循环 JIT |
+
+```cpp
+ScriptEngine engine;
+engine.SetExecutionMode(ScriptExecutionMode::Optimized);
+engine.SetJitHotThreshold(64);   // 回边命中多少次后尝试编译，默认 256
+engine.SetJitMaxDeopts(4);       // 入口守卫失败上限，默认 4
+// ... Execute / Invoke ...
+const ScriptJitStatistics& stats = engine.JitStatistics();
+// stats.CompiledLoops / NativeInvocations / NativeExits / NativeYields /
+//       NativeDeopts / InstrumentedBackEdges / UnsupportedLoops / CompiledBytes
+engine.ResetJitCache();
+```
+
+实现要点：
+
+- **插装**：解释器在循环回边累计热点命中（`InstrumentedBackEdges`），达到阈值后调用
+  `ScriptJitCompiler::Compile`。原生代码为每条字节码指令累加一步计数，在回边处检查
+  剩余步数预算；临近 `SetMaxSteps` 上限时返回让出状态，由解释器精确记账继续执行，
+  因此死循环仍会被预算终止，且一般/优化模式的步数边界一致。
+- **机器码 JIT 范围**：全部使用数值 / 布尔操作的简单循环。局部槽与全局槽在进入时做
+  Number 类型守卫并快照到双精度数组，循环内使用 SSE2 标量双精度（XMM0..XMM2）；
+  支持 `Constant`、`True`/`False`、`GetLocal`/`SetLocal`/`SetLocalDiscard`、
+  `GetGlobal`/`SetGlobal`/`SetGlobalDiscard`、`IncLocal`、`AddLocalLocal`/
+  `SubLocalLocal`/`MulLocalLocal`、`CompareLocalConst`、`Add`/`Sub`/`Mul`/`Div`、
+  `Neg`、比较类指令、`Dup`/`Pop`、`Jump`/`JumpIfFalse`/`JumpIfFalseKeep`/`JumpIfTrueKeep`
+  （`break`/`continue`/`if` 等条件跳转在栈深度一致时同样可编译）。循环退出时一次性写回
+  `ScriptValue::Number`。
+- **回退与安全**：含函数调用、属性/下标访问、字符串常量、取模（`%`）、异常或栈深度不一致的循环
+  不编译（计入 `UnsupportedLoops`），照常解释执行；入口守卫发现槽不是 Number 时回退解释器并累计
+  `NativeDeopts`，保证字符串拼接、对象/数组操作等动态语义完全不变。`JitCode` 使用 W^X 代码页，
+  原生函数只使用易失寄存器并恢复 RSP，遵循 Windows x64 / System V AMD64 ABI。
+- **缓存**：`ScriptJitCache` 按「循环区域字节码 + 引用常量位模式」校验复用编译结果，不持有模块指针；
+  `ResetJitCache()` 清空代码与统计。同时开启 `SetHotPathProfiling(true)` 时，为保持逐指令采样报告完整，
+  VM 自动不执行 JIT（JIT 统计为 0）。
+- **实测（Windows x64，release，同源脚本）**：`for` 10 万循环 3.57 → 0.84 ms（约 4.2x）、
+  `while` 10 万 6.95 → 0.83 ms（约 8.4x）、嵌套 300×300 4.39 → 0.67 ms（约 6.5x）、
+  Lua `for` 3.22 → 0.30 ms（约 10.7x）、Python `while` 6.73 → 0.75 ms（约 9.0x）；
+  字符串拼接、数组下标等回退路径结果与一般模式一致。
+- **验证**：`TestX64SseInstructions` 与 `TestScriptJitExecutionModes` 覆盖 SSE2 指令执行、
+  双模式结果对照、缓存复用/重置、函数内循环、NaN 比较、deopt 回退、预算让出与热点采样并存。
