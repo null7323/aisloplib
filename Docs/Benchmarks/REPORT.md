@@ -297,51 +297,51 @@ Exp2     : 新缩放     3.88 ns  (std::exp2   3.83 ns)   0.99x
 Traceback (most recent call last):
   File "<stdin>", line 15, in <module>
 BrokenPipeError: [Errno 32] Broken pipe
-In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench/ASL_ModulePerfBenchmark.cpp:9:
-In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL/ASL.h:675:
-In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL\Formats/Formats.h:203:
-D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL\Formats\GerberLayer.h:259:13: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+In file included from D:/Agent Workspace/ASL/bench/ASL_ModulePerfBenchmark.cpp:9:
+In file included from D:/Agent Workspace/ASL/bench\../ASL/ASL.h:675:
+In file included from D:/Agent Workspace/ASL/bench\../ASL\Formats/Formats.h:203:
+D:/Agent Workspace/ASL/bench\../ASL\Formats\GerberLayer.h:259:13: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
   259 |             ParseDigits(text, value);
       |             ^~~~~~~~~~~~~~~~~~~~~~~~
-In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench/ASL_ModulePerfBenchmark.cpp:9:
-In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL/ASL.h:676:
-In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL\Compression/Compression.h:26:
-D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL\Compression\Lzss.h:127:35: warning: declaration of 'WindowSize' shadows template parameter [-Wmicrosoft-template-shadow]
+In file included from D:/Agent Workspace/ASL/bench/ASL_ModulePerfBenchmark.cpp:9:
+In file included from D:/Agent Workspace/ASL/bench\../ASL/ASL.h:676:
+In file included from D:/Agent Workspace/ASL/bench\../ASL\Compression/Compression.h:26:
+D:/Agent Workspace/ASL/bench\../ASL\Compression\Lzss.h:127:35: warning: declaration of 'WindowSize' shadows template parameter [-Wmicrosoft-template-shadow]
   127 |         static constexpr SizeType WindowSize = 4096;
       |                                   ^
-D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL\Compression\Lzss.h:47:24: note: template parameter is declared here
+D:/Agent Workspace/ASL/bench\../ASL\Compression\Lzss.h:47:24: note: template parameter is declared here
    47 |     template <SizeType WindowSize = 64, SizeType MinMatch = 3>
       |                        ^
-D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL\Compression\Lzss.h:129:35: warning: declaration of 'MinMatch' shadows template parameter [-Wmicrosoft-template-shadow]
+D:/Agent Workspace/ASL/bench\../ASL\Compression\Lzss.h:129:35: warning: declaration of 'MinMatch' shadows template parameter [-Wmicrosoft-template-shadow]
   129 |         static constexpr SizeType MinMatch = 3;
       |                                   ^
-D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL\Compression\Lzss.h:47:50: note: template parameter is declared here
+D:/Agent Workspace/ASL/bench\../ASL\Compression\Lzss.h:47:50: note: template parameter is declared here
    47 |     template <SizeType WindowSize = 64, SizeType MinMatch = 3>
       |                                                  ^
-In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench/ASL_ModulePerfBenchmark.cpp:9:
-In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL/ASL.h:3841:
-D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL\Diagnostics/LatencyHistogram.h:38:13: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+In file included from D:/Agent Workspace/ASL/bench/ASL_ModulePerfBenchmark.cpp:9:
+In file included from D:/Agent Workspace/ASL/bench\../ASL/ASL.h:3841:
+D:/Agent Workspace/ASL/bench\../ASL\Diagnostics/LatencyHistogram.h:38:13: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
    38 |             BucketOf(micros, bucket);
       |             ^~~~~~~~~~~~~~~~~~~~~~~~
-In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench/ASL_ModulePerfBenchmark.cpp:9:
-In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL/ASL.h:4117:
-D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL\Cryptography/FnvFingerprint.h:20:31: warning: implicit conversion from 'unsigned long long' to 'UInt32' (aka 'unsigned int') changes value from 14695981039346656037 to 2216829733 [-Wconstant-conversion]
+In file included from D:/Agent Workspace/ASL/bench/ASL_ModulePerfBenchmark.cpp:9:
+In file included from D:/Agent Workspace/ASL/bench\../ASL/ASL.h:4117:
+D:/Agent Workspace/ASL/bench\../ASL\Cryptography/FnvFingerprint.h:20:31: warning: implicit conversion from 'unsigned long long' to 'UInt32' (aka 'unsigned int') changes value from 14695981039346656037 to 2216829733 [-Wconstant-conversion]
    20 |                 UInt32 hash = 0xCBF29CE484222325ull;
       |                        ~~~~   ^~~~~~~~~~~~~~~~~~~~~
-D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL\Cryptography/FnvFingerprint.h:33:47: warning: implicit conversion from 'unsigned long long' to 'UInt32' (aka 'unsigned int') changes value from 14695981039346656037 to 2216829733 [-Wconstant-conversion]
+D:/Agent Workspace/ASL/bench\../ASL\Cryptography/FnvFingerprint.h:33:47: warning: implicit conversion from 'unsigned long long' to 'UInt32' (aka 'unsigned int') changes value from 14695981039346656037 to 2216829733 [-Wconstant-conversion]
    33 |                 if (data == nullptr) { return 0xCBF29CE484222325ull; }
       |                                        ~~~~~~ ^~~~~~~~~~~~~~~~~~~~~
-D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL\Cryptography/FnvFingerprint.h:34:31: warning: implicit conversion from 'unsigned long long' to 'UInt32' (aka 'unsigned int') changes value from 14695981039346656037 to 2216829733 [-Wconstant-conversion]
+D:/Agent Workspace/ASL/bench\../ASL\Cryptography/FnvFingerprint.h:34:31: warning: implicit conversion from 'unsigned long long' to 'UInt32' (aka 'unsigned int') changes value from 14695981039346656037 to 2216829733 [-Wconstant-conversion]
    34 |                 UInt32 hash = 0xCBF29CE484222325ull;
       |                        ~~~~   ^~~~~~~~~~~~~~~~~~~~~
-In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench/ASL_ModulePerfBenchmark.cpp:9:
-In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL/ASL.h:4249:
-D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL\Configuration/EnvFlag.h:41:33: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+In file included from D:/Agent Workspace/ASL/bench/ASL_ModulePerfBenchmark.cpp:9:
+In file included from D:/Agent Workspace/ASL/bench\../ASL/ASL.h:4249:
+D:/Agent Workspace/ASL/bench\../ASL\Configuration/EnvFlag.h:41:33: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
    41 |             bool value = false; Parse(text, value); return value;
       |                                 ^~~~~~~~~~~~~~~~~~
-In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench/ASL_ModulePerfBenchmark.cpp:9:
-In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL/ASL.h:4255:
-D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL\Configuration/BoolParseLite.h:41:33: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+In file included from D:/Agent Workspace/ASL/bench/ASL_ModulePerfBenchmark.cpp:9:
+In file included from D:/Agent Workspace/ASL/bench\../ASL/ASL.h:4255:
+D:/Agent Workspace/ASL/bench\../ASL\Configuration/BoolParseLite.h:41:33: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
    41 |             bool value = false; Parse(text, value); return value;
       |                                 ^~~~~~~~~~~~~~~~~~
 9 warnings generated.
@@ -445,51 +445,51 @@ python fib(18) recursion       1.73 ms  instr=26   result=2584
 Traceback (most recent call last):
   File "<stdin>", line 15, in <module>
 BrokenPipeError: [Errno 32] Broken pipe
-In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench/ASL_Benchmark.cpp:9:
-In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL/ASL.h:675:
-In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL\Formats/Formats.h:203:
-D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL\Formats\GerberLayer.h:259:13: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+In file included from D:/Agent Workspace/ASL/bench/ASL_Benchmark.cpp:9:
+In file included from D:/Agent Workspace/ASL/bench\../ASL/ASL.h:675:
+In file included from D:/Agent Workspace/ASL/bench\../ASL\Formats/Formats.h:203:
+D:/Agent Workspace/ASL/bench\../ASL\Formats\GerberLayer.h:259:13: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
   259 |             ParseDigits(text, value);
       |             ^~~~~~~~~~~~~~~~~~~~~~~~
-In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench/ASL_Benchmark.cpp:9:
-In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL/ASL.h:676:
-In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL\Compression/Compression.h:26:
-D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL\Compression\Lzss.h:127:35: warning: declaration of 'WindowSize' shadows template parameter [-Wmicrosoft-template-shadow]
+In file included from D:/Agent Workspace/ASL/bench/ASL_Benchmark.cpp:9:
+In file included from D:/Agent Workspace/ASL/bench\../ASL/ASL.h:676:
+In file included from D:/Agent Workspace/ASL/bench\../ASL\Compression/Compression.h:26:
+D:/Agent Workspace/ASL/bench\../ASL\Compression\Lzss.h:127:35: warning: declaration of 'WindowSize' shadows template parameter [-Wmicrosoft-template-shadow]
   127 |         static constexpr SizeType WindowSize = 4096;
       |                                   ^
-D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL\Compression\Lzss.h:47:24: note: template parameter is declared here
+D:/Agent Workspace/ASL/bench\../ASL\Compression\Lzss.h:47:24: note: template parameter is declared here
    47 |     template <SizeType WindowSize = 64, SizeType MinMatch = 3>
       |                        ^
-D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL\Compression\Lzss.h:129:35: warning: declaration of 'MinMatch' shadows template parameter [-Wmicrosoft-template-shadow]
+D:/Agent Workspace/ASL/bench\../ASL\Compression\Lzss.h:129:35: warning: declaration of 'MinMatch' shadows template parameter [-Wmicrosoft-template-shadow]
   129 |         static constexpr SizeType MinMatch = 3;
       |                                   ^
-D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL\Compression\Lzss.h:47:50: note: template parameter is declared here
+D:/Agent Workspace/ASL/bench\../ASL\Compression\Lzss.h:47:50: note: template parameter is declared here
    47 |     template <SizeType WindowSize = 64, SizeType MinMatch = 3>
       |                                                  ^
-In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench/ASL_Benchmark.cpp:9:
-In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL/ASL.h:3841:
-D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL\Diagnostics/LatencyHistogram.h:38:13: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+In file included from D:/Agent Workspace/ASL/bench/ASL_Benchmark.cpp:9:
+In file included from D:/Agent Workspace/ASL/bench\../ASL/ASL.h:3841:
+D:/Agent Workspace/ASL/bench\../ASL\Diagnostics/LatencyHistogram.h:38:13: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
    38 |             BucketOf(micros, bucket);
       |             ^~~~~~~~~~~~~~~~~~~~~~~~
-In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench/ASL_Benchmark.cpp:9:
-In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL/ASL.h:4117:
-D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL\Cryptography/FnvFingerprint.h:20:31: warning: implicit conversion from 'unsigned long long' to 'UInt32' (aka 'unsigned int') changes value from 14695981039346656037 to 2216829733 [-Wconstant-conversion]
+In file included from D:/Agent Workspace/ASL/bench/ASL_Benchmark.cpp:9:
+In file included from D:/Agent Workspace/ASL/bench\../ASL/ASL.h:4117:
+D:/Agent Workspace/ASL/bench\../ASL\Cryptography/FnvFingerprint.h:20:31: warning: implicit conversion from 'unsigned long long' to 'UInt32' (aka 'unsigned int') changes value from 14695981039346656037 to 2216829733 [-Wconstant-conversion]
    20 |                 UInt32 hash = 0xCBF29CE484222325ull;
       |                        ~~~~   ^~~~~~~~~~~~~~~~~~~~~
-D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL\Cryptography/FnvFingerprint.h:33:47: warning: implicit conversion from 'unsigned long long' to 'UInt32' (aka 'unsigned int') changes value from 14695981039346656037 to 2216829733 [-Wconstant-conversion]
+D:/Agent Workspace/ASL/bench\../ASL\Cryptography/FnvFingerprint.h:33:47: warning: implicit conversion from 'unsigned long long' to 'UInt32' (aka 'unsigned int') changes value from 14695981039346656037 to 2216829733 [-Wconstant-conversion]
    33 |                 if (data == nullptr) { return 0xCBF29CE484222325ull; }
       |                                        ~~~~~~ ^~~~~~~~~~~~~~~~~~~~~
-D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL\Cryptography/FnvFingerprint.h:34:31: warning: implicit conversion from 'unsigned long long' to 'UInt32' (aka 'unsigned int') changes value from 14695981039346656037 to 2216829733 [-Wconstant-conversion]
+D:/Agent Workspace/ASL/bench\../ASL\Cryptography/FnvFingerprint.h:34:31: warning: implicit conversion from 'unsigned long long' to 'UInt32' (aka 'unsigned int') changes value from 14695981039346656037 to 2216829733 [-Wconstant-conversion]
    34 |                 UInt32 hash = 0xCBF29CE484222325ull;
       |                        ~~~~   ^~~~~~~~~~~~~~~~~~~~~
-In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench/ASL_Benchmark.cpp:9:
-In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL/ASL.h:4249:
-D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL\Configuration/EnvFlag.h:41:33: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+In file included from D:/Agent Workspace/ASL/bench/ASL_Benchmark.cpp:9:
+In file included from D:/Agent Workspace/ASL/bench\../ASL/ASL.h:4249:
+D:/Agent Workspace/ASL/bench\../ASL\Configuration/EnvFlag.h:41:33: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
    41 |             bool value = false; Parse(text, value); return value;
       |                                 ^~~~~~~~~~~~~~~~~~
-In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench/ASL_Benchmark.cpp:9:
-In file included from D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL/ASL.h:4255:
-D:/DeepSeek Harness Workspace/AISlopLibrary/bench\../ASL\Configuration/BoolParseLite.h:41:33: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
+In file included from D:/Agent Workspace/ASL/bench/ASL_Benchmark.cpp:9:
+In file included from D:/Agent Workspace/ASL/bench\../ASL/ASL.h:4255:
+D:/Agent Workspace/ASL/bench\../ASL\Configuration/BoolParseLite.h:41:33: warning: ignoring return value of function declared with 'nodiscard' attribute [-Wunused-result]
    41 |             bool value = false; Parse(text, value); return value;
       |                                 ^~~~~~~~~~~~~~~~~~
 9 warnings generated.
