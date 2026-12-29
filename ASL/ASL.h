@@ -4384,3 +4384,4 @@
 #include "Net/UrlFragmentParse.h"
 #include "Net/UrlPercentFast.h"
 #include "Net/UrlHostLabelCheck.h"
+#include "Net/UrlAuthorityParse.h"
