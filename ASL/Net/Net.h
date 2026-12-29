@@ -2522,3 +2522,4 @@ namespace ASL::Net
 #include "SntpTimestamp.h"
 #include "SmtpAddressParse.h"
 #include "SshHostKeyFormat.h"
+#include "GitSmartHttpParse.h"

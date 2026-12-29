@@ -4425,3 +4425,4 @@
 #include "Net/SntpTimestamp.h"
 #include "Net/SmtpAddressParse.h"
 #include "Net/SshHostKeyFormat.h"
+#include "Net/GitSmartHttpParse.h"
