@@ -2524,3 +2524,4 @@ namespace ASL::Net
 #include "SshHostKeyFormat.h"
 #include "GitSmartHttpParse.h"
 #include "ProxyUrlParse.h"
+#include "Socks5Handshake.h"
