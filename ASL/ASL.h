@@ -4378,3 +4378,4 @@
 #include "Net/MacAddressParse.h"
 #include "Net/SocketAddressFormat.h"
 #include "Net/SubnetMaskOps.h"
+#include "Net/UrlSchemeValidate.h"

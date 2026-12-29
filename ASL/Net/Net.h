@@ -2475,3 +2475,4 @@ namespace ASL::Net
 #include "MacAddressParse.h"
 #include "SocketAddressFormat.h"
 #include "SubnetMaskOps.h"
+#include "UrlSchemeValidate.h"
