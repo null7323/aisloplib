@@ -2482,3 +2482,4 @@ namespace ASL::Net
 #include "UrlPercentFast.h"
 #include "UrlHostLabelCheck.h"
 #include "UrlAuthorityParse.h"
+#include "UrlEmailParse.h"
