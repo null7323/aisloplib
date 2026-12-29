@@ -2497,3 +2497,4 @@ namespace ASL::Net
 #include "HttpCookieBuild.h"
 #include "HttpTrailerParse.h"
 #include "HttpDateParseLite.h"
+#include "HttpAuthChallenge.h"

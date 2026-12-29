@@ -4400,3 +4400,4 @@
 #include "Net/HttpCookieBuild.h"
 #include "Net/HttpTrailerParse.h"
 #include "Net/HttpDateParseLite.h"
+#include "Net/HttpAuthChallenge.h"
