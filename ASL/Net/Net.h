@@ -2526,3 +2526,4 @@ namespace ASL::Net
 #include "ProxyUrlParse.h"
 #include "Socks5Handshake.h"
 #include "ProxyProtocolV2.h"
+#include "NetworkByteOrder.h"
