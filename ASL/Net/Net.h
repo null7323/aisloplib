@@ -2511,3 +2511,4 @@ namespace ASL::Net
 #include "ConnectionPoolPolicy.h"
 #include "RateLimiterTokenBucket.h"
 #include "RateLimiterSlidingWindow.h"
+#include "CircuitBreakerState.h"

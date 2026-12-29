@@ -4414,3 +4414,4 @@
 #include "Net/ConnectionPoolPolicy.h"
 #include "Net/RateLimiterTokenBucket.h"
 #include "Net/RateLimiterSlidingWindow.h"
+#include "Net/CircuitBreakerState.h"
