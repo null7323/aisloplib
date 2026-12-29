@@ -14,6 +14,9 @@
 //    * HotPath.h              —— 基本块计划与可选的热点采样报告
 //    * Disassembler.h          —— 反汇编与静态指令统计（不在 VM 热路径插桩）
 //    * VirtualMachine.h       —— 栈式 VM、调用帧、执行预算与错误保护
+//    * X64Assembler.h        —— x86-64 机器码发射器（标签/重定位/ABI 约定）
+//    * JitCode.h             —— 可执行代码对象（W^X 代码页 + 入口函数指针；
+//                                依赖 OSLibrary，由 ASL.h 在平台层之后包含）
 //    * JavaScriptCompiler.h   —— JS / TS 前端（类型注解擦除与静态检查）
 //    * LuaCompiler.h          —— Lua 前端（1-based 表、.. 连接、# 长度）
 //    * PythonCompiler.h       —— Python 3 子集前端（缩进块、f 字符串、闭包）
@@ -66,6 +69,7 @@
 #include "Promise.h"
 #include "ScriptValue.h"
 #include "VirtualMachine.h"
+#include "X64Assembler.h"
 #include "RegisterMachine.h"
 #include "SchemeInterpreter.h"
 #include "ForthInterpreter.h"

@@ -2,6 +2,13 @@
 
 本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。
 
+## 2026-12-30（可执行内存与 x86-64 JIT 基础设施）
+
+- **OSLibrary 新增 `ExecutableMemory` / `ExecutableBuffer`**（`ASL/OSLibrary/ExecutableMemory.h`）：W^X 可执行内存分配（初始可读写不可执行，`MakeExecutable` 切可执行只读并刷新指令缓存，`MakeWritable` 切回可写）、带边界检查的 `Write`、RAII 持有与移动语义；Windows 走 `VirtualAlloc`/`VirtualProtect`/`FlushInstructionCache`（`VirtualMemory` 新增 `FlushInstructionCache`），POSIX 走 `mmap`/`mprotect` 与 `__builtin___clear_cache`，关闭平台绑定时退化为安全空实现。宏 `ASL_EXECUTABLE_MEMORY_AVAILABLE` 标示可用性。
+- **Scripting 新增 `X64Assembler`**（`ASL/Scripting/X64Assembler.h`）：轻量 x86-64 发射器，支持寄存器/内存操作数的 MOV、整数算术与位运算、比较、`IMUL`、一元运算、移位、`LEA`、`PUSH/POP`、寄存器/绝对地址 `CALL/JMP`、`RET`、标签与前向/后向 rel32 跳转、16 种条件码；编码错误统一置 `Failed()`，未解析标签由 `HasUnboundLabels()` 报告。`X64Abi` 提供 Windows x64 / System V 参数寄存器与影子空间常量。
+- **Scripting 新增 `JitCode`**（`ASL/Scripting/JitCode.h`）：`FromAssembler` / `FromBytes` 将机器码复制进 W^X 页并定型，`Entry<Fn>()` 转函数指针，`Contains`/`Size`/`Code`/`EntryPoint` 查询；不可拷贝、可移动；非 x86-64 或关闭平台绑定时 `ASL_JIT_EXECUTION_AVAILABLE == 0` 并安全返回无效对象。
+- **接入与验证**：`ASL.h` 在平台层之后包含 `OSLibrary/ExecutableMemory.h` 与 `Scripting/JitCode.h`（避免 `windows.h` 早于 Winsock 引入）；新增 `TestJitExecution` 298 项断言全过（W^X 改写往返、错误状态、各宽度算术与 8 位 REX 区分、索引/位移/特殊基址、16 种条件码对照、C++ 辅助函数与跨 JIT 调用）。四项文档门禁全过（XML 69,444 块非法 0、占位注释 0、2,419 头、56,774 符号 100% 已文档化、逐符号网页缺失 0）。
+
 ## 2026-12-30（ASL/Net 小头合并 + 网络库安全加固）
 
 - **小头合并**：把 `ASL/Net` 下 91 个单类小头（60 个第 2288–2347 批工具类 + 31 个既有小工具类）合并为 6 个分主题头：`NetAddressTools.h`（19 类）、`NetUrlTools.h`（18 类）、`NetHttpTools.h`（26 类）、`NetSecurityTools.h`（7 类）、`NetTransportTools.h`（8 类）、`NetAppProtocolTools.h`（14 类）。删除 91 个旧头，`ASL/Net` 头文件 186 → 101，全库 2501 → 2416。`ASL.h`、`Net.h`、测试与基准引用同步更新；`Ipv6AddressParse`/`MacAddressParse` 的十六进制解析改为内联，消除地址组对 URL 组的反向依赖。

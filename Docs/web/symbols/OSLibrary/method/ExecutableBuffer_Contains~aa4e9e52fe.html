@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExecutableBuffer::Contains（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-OSLibrary.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-OSLibrary.html">OSLibrary</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ExecutableBuffer::Contains</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/OSLibrary/ExecutableMemory.h</code> · 第 369 行 · 命名空间 <code>ASL::OSLibrary</code></p>
+<h2>签名</h2>
+<pre><code>bool Contains(const void* address) const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>判断某个地址是否落在本缓冲区内。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ExecutableBuffer</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>address</code></td><td><code>const void*</code></td><td>待判断地址。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：落在内部时为 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/OSLibrary/ExecutableMemory.h&quot;
+
+using ExampleType = ASL::OSLibrary::ExecutableBuffer;
+ExampleType instance{};
+instance.Contains(nullptr);</code></pre>
+<h2>预期结果</h2>
+<p>落在内部时为 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../OSLibrary/method/ExecutableBuffer_ExecutableBuffer~a046f4aaf5.html">ExecutableBuffer::ExecutableBuffer</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/ExecutableBuffer_ExecutableBuffer~3156e404fb.html">ExecutableBuffer::ExecutableBuffer</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/ExecutableBuffer_ExecutableBuffer~9e48e1169b.html">ExecutableBuffer::ExecutableBuffer</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/ExecutableBuffer_operator~fef090b2c5.html">ExecutableBuffer::operator</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/ExecutableBuffer_ExecutableBuffer~c88c22bf47.html">ExecutableBuffer::ExecutableBuffer</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/ExecutableBuffer_operator~06a595fdd7.html">ExecutableBuffer::operator</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/ExecutableBuffer_-ExecutableBuffer~9ebdff3224.html">ExecutableBuffer::~ExecutableBuffer</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/ExecutableBuffer_Allocate~320eecb15e.html">ExecutableBuffer::Allocate</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/ExecutableBuffer_Free~52cb5cc5c9.html">ExecutableBuffer::Free</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/ExecutableBuffer_IsValid~4cbed01f70.html">ExecutableBuffer::IsValid</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/ExecutableBuffer_IsExecutable~7e18438c04.html">ExecutableBuffer::IsExecutable</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/ExecutableBuffer_Data~b98ed0cd7b.html">ExecutableBuffer::Data</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/ExecutableBuffer_Data~8070719791.html">ExecutableBuffer::Data</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/ExecutableBuffer_Capacity~92e10c9092.html">ExecutableBuffer::Capacity</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/ExecutableBuffer_Contains~aa4e9e52fe.html">ExecutableBuffer::Contains</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/ExecutableBuffer_Write~47d02bd0b7.html">ExecutableBuffer::Write</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/ExecutableBuffer_MakeExecutable~3fd728faec.html">ExecutableBuffer::MakeExecutable</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/ExecutableBuffer_MakeWritable~750d46ef7d.html">ExecutableBuffer::MakeWritable</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/ExecutableBuffer_FlushInstructionCache~65a819264c.html">ExecutableBuffer::FlushInstructionCache</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

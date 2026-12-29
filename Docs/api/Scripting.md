@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 54 |
-| 类型 / 别名 | 150 |
-| 方法 / 函数 | 738 |
-| 字段 | 238 |
-| 枚举值 | 149 |
-| 符号总数 | 1275 |
-| 已文档化 | 1275 |
+| 头文件 | 56 |
+| 类型 / 别名 | 158 |
+| 方法 / 函数 | 813 |
+| 字段 | 248 |
+| 枚举值 | 190 |
+| 符号总数 | 1409 |
+| 已文档化 | 1409 |
 
 ## 头文件
 
@@ -34,6 +34,7 @@
 - `ASL/Scripting/ImmediateDecode.h`
 - `ASL/Scripting/IntLiteralParse.h`
 - `ASL/Scripting/JavaScriptCompiler.h`
+- `ASL/Scripting/JitCode.h`
 - `ASL/Scripting/JumpResolve.h`
 - `ASL/Scripting/LuaCompiler.h`
 - `ASL/Scripting/NameTable.h`
@@ -68,6 +69,7 @@
 - `ASL/Scripting/StackFrameLite.h`
 - `ASL/Scripting/TypedScript.h`
 - `ASL/Scripting/VirtualMachine.h`
+- `ASL/Scripting/X64Assembler.h`
 
 ## ASL/Scripting/BrainfuckInterpreter.h
 
@@ -3731,6 +3733,154 @@ static ScriptModule Compile(const std::string& source, bool typeScript, bool typ
 - 参数 `typeScript`：是否按 TypeScript 解析（类型注解）。
 - 参数 `typeChecking`：是否执行编译期类型检查。
 - 返回：编译产物；失败时 Success 为 false 且带诊断。
+## ASL/Scripting/JitCode.h
+
+#### `JitCode`（类型）
+
+```cpp
+class JitCode final {
+```
+
+已定型的可执行代码对象：持有 W^X 代码页，提供入口指针与函数指针转换。
+
+- 说明：不可拷贝、可移动。析构自动释放代码页；对象销毁后此前取得的函数指针 立即失效。适合作为局部 JIT 编译产物的最终形态，或缓存在代码表中。
+#### `JitCode::JitCode`（方法）
+
+```cpp
+JitCode() noexcept
+```
+
+构造空对象（无效状态）。
+
+#### `JitCode::JitCode`（方法）
+
+```cpp
+JitCode(const JitCode&)
+```
+
+禁止拷贝构造（代码页所有权唯一）。
+
+#### `JitCode::operator`（方法）
+
+```cpp
+JitCode& operator=(const JitCode&)
+```
+
+禁止拷贝赋值。
+
+#### `JitCode::JitCode`（方法）
+
+```cpp
+JitCode(JitCode&& other) noexcept
+```
+
+移动构造：接管代码页，源对象变为无效。
+
+- 参数 `other`：源对象。
+#### `JitCode::operator`（方法）
+
+```cpp
+JitCode& operator=(JitCode&& other) noexcept
+```
+
+移动赋值：释放自身代码页后接管源对象。
+
+- 参数 `other`：源对象。
+- 返回：自身引用。
+#### `JitCode::~JitCode`（方法）
+
+```cpp
+~JitCode()
+```
+
+析构：释放代码页。
+
+#### `JitCode::FromAssembler`（方法）
+
+```cpp
+static JitCode FromAssembler(const X64Assembler& assembler)
+```
+
+把发射器的输出复制进可执行内存并定型。
+
+- 参数 `assembler`：已完成的机器码发射器。
+- 返回：有效代码对象；发射失败、存在未绑定标签、代码为空或平台不支持时返回无效对象。
+#### `JitCode::FromBytes`（方法）
+
+```cpp
+static JitCode FromBytes(const UInt8* bytes, SizeType size)
+```
+
+把一段原始机器码复制进可执行内存并定型。
+
+- 参数 `bytes`：机器码字节。
+- 参数 `size`：字节数。
+- 返回：有效代码对象；空指针、零长度、分配/保护失败或平台不支持时返回无效对象。
+#### `JitCode::IsValid`（方法）
+
+```cpp
+bool IsValid() const noexcept
+```
+
+对象是否持有有效可执行代码。
+
+- 返回：有效时为 true。
+#### `JitCode::bool`（方法）
+
+```cpp
+explicit operator bool() const noexcept
+```
+
+是否持有有效可执行代码（布尔转换）。
+
+- 返回：有效时为 true。
+#### `JitCode::Code`（方法）
+
+```cpp
+const UInt8* Code() const noexcept
+```
+
+代码起始地址。
+
+- 返回：只读字节指针；无效时返回 nullptr。
+#### `JitCode::Size`（方法）
+
+```cpp
+SizeType Size() const noexcept
+```
+
+有效代码的字节数。
+
+- 返回：字节数；无效时返回 0。
+#### `JitCode::EntryPoint`（方法）
+
+```cpp
+const void* EntryPoint() const noexcept
+```
+
+可执行入口地址（代码起始处）。
+
+- 返回：入口地址；无效时返回 nullptr。
+#### `JitCode::Contains`（方法）
+
+```cpp
+bool Contains(const void* address) const noexcept
+```
+
+判断某个地址是否落在本代码对象的页范围内。
+
+- 参数 `address`：待判断地址。
+- 返回：落在代码页内时为 true。
+#### `JitCode::Entry`（方法）
+
+```cpp
+FunctionPointer Entry() const noexcept
+```
+
+把入口地址转成指定签名的函数指针。
+
+- 类型参数 `FunctionPointer`：函数指针类型，例如 `Int64 (*)(Int64)`。
+- 返回：函数指针；对象无效时返回 nullptr。
 ## ASL/Scripting/JumpResolve.h
 
 #### `JumpResolve`（类型）
@@ -11784,3 +11934,1083 @@ static bool Invoke(ScriptRuntime& runtime, const ScriptModule& module, const Scr
 - 参数 `error`：失败原因。
 - 参数 `luaMode`：是否按 Lua 语义执行（1 基索引等）。
 - 返回：是否成功。
+## ASL/Scripting/X64Assembler.h
+
+#### `X64Register`（类型）
+
+```cpp
+enum class X64Register : UInt8 {
+```
+
+x86-64 通用寄存器（编号与硬件一致，0..15）。
+
+#### `Rax`（枚举值）
+
+```cpp
+Rax = 0
+```
+
+RAX，累加器 / 返回值，易失。
+
+#### `Rcx`（枚举值）
+
+```cpp
+Rcx = 1
+```
+
+RCX，Windows 第一个参数，易失。
+
+#### `Rdx`（枚举值）
+
+```cpp
+Rdx = 2
+```
+
+RDX，第二/第三个参数，易失。
+
+#### `Rbx`（枚举值）
+
+```cpp
+Rbx = 3
+```
+
+RBX，被调用者保存。
+
+#### `Rsp`（枚举值）
+
+```cpp
+Rsp = 4
+```
+
+RSP，栈指针。
+
+#### `Rbp`（枚举值）
+
+```cpp
+Rbp = 5
+```
+
+RBP，帧指针（被调用者保存）。
+
+#### `Rsi`（枚举值）
+
+```cpp
+Rsi = 6
+```
+
+RSI，源变址（被调用者保存，System V 第二参数）。
+
+#### `Rdi`（枚举值）
+
+```cpp
+Rdi = 7
+```
+
+RDI，目的变址（被调用者保存，System V 第一参数）。
+
+#### `R8`（枚举值）
+
+```cpp
+R8 = 8
+```
+
+R8，参数 / 通用寄存器，易失。
+
+#### `R9`（枚举值）
+
+```cpp
+R9 = 9
+```
+
+R9，参数 / 通用寄存器，易失。
+
+#### `R10`（枚举值）
+
+```cpp
+R10 = 10
+```
+
+R10，通用暂存，易失。
+
+#### `R11`（枚举值）
+
+```cpp
+R11 = 11
+```
+
+R11，JIT 绝对调用暂存，易失。
+
+#### `R12`（枚举值）
+
+```cpp
+R12 = 12
+```
+
+R12，被调用者保存。
+
+#### `R13`（枚举值）
+
+```cpp
+R13 = 13
+```
+
+R13，被调用者保存。
+
+#### `R14`（枚举值）
+
+```cpp
+R14 = 14
+```
+
+R14，被调用者保存。
+
+#### `R15`（枚举值）
+
+```cpp
+R15 = 15
+```
+
+R15，被调用者保存。
+
+#### `X64Width`（类型）
+
+```cpp
+enum class X64Width : UInt8 {
+```
+
+操作数宽度（决定前缀、REX.W 与立即数宽度）。
+
+#### `Byte`（枚举值）
+
+```cpp
+Byte = 8
+```
+
+8 位。
+
+#### `Word`（枚举值）
+
+```cpp
+Word = 16
+```
+
+16 位。
+
+#### `Dword`（枚举值）
+
+```cpp
+Dword = 32
+```
+
+32 位。
+
+#### `Qword`（枚举值）
+
+```cpp
+Qword = 64
+```
+
+64 位。
+
+#### `X64Condition`（类型）
+
+```cpp
+enum class X64Condition : UInt8 {
+```
+
+条件跳转条件码（低 4 位与 x86 编码一致）。
+
+#### `Overflow`（枚举值）
+
+```cpp
+Overflow = 0x0
+```
+
+溢出（OF=1）。
+
+#### `NoOverflow`（枚举值）
+
+```cpp
+NoOverflow = 0x1
+```
+
+未溢出（OF=0）。
+
+#### `Below`（枚举值）
+
+```cpp
+Below = 0x2
+```
+
+无符号小于（CF=1）。
+
+#### `AboveOrEqual`（枚举值）
+
+```cpp
+AboveOrEqual = 0x3
+```
+
+无符号大于等于（CF=0）。
+
+#### `Equal`（枚举值）
+
+```cpp
+Equal = 0x4
+```
+
+相等（ZF=1）。
+
+#### `NotEqual`（枚举值）
+
+```cpp
+NotEqual = 0x5
+```
+
+不相等（ZF=0）。
+
+#### `BelowOrEqual`（枚举值）
+
+```cpp
+BelowOrEqual = 0x6
+```
+
+无符号小于等于（CF=1 或 ZF=1）。
+
+#### `Above`（枚举值）
+
+```cpp
+Above = 0x7
+```
+
+无符号大于（CF=0 且 ZF=0）。
+
+#### `Sign`（枚举值）
+
+```cpp
+Sign = 0x8
+```
+
+符号位为 1（SF=1）。
+
+#### `NotSign`（枚举值）
+
+```cpp
+NotSign = 0x9
+```
+
+符号位为 0（SF=0）。
+
+#### `Parity`（枚举值）
+
+```cpp
+Parity = 0xA
+```
+
+奇偶为偶（PF=1）。
+
+#### `NotParity`（枚举值）
+
+```cpp
+NotParity = 0xB
+```
+
+奇偶为奇（PF=0）。
+
+#### `Less`（枚举值）
+
+```cpp
+Less = 0xC
+```
+
+有符号小于（SF != OF）。
+
+#### `GreaterOrEqual`（枚举值）
+
+```cpp
+GreaterOrEqual = 0xD
+```
+
+有符号大于等于（SF == OF）。
+
+#### `LessOrEqual`（枚举值）
+
+```cpp
+LessOrEqual = 0xE
+```
+
+有符号小于等于（ZF=1 或 SF != OF）。
+
+#### `Greater`（枚举值）
+
+```cpp
+Greater = 0xF
+```
+
+有符号大于（ZF=0 且 SF == OF）。
+
+#### `X64Shift`（类型）
+
+```cpp
+enum class X64Shift : UInt8 {
+```
+
+移位 / 循环移位操作（对应 ModRM 的 /digit 字段）。
+
+#### `RotateLeft`（枚举值）
+
+```cpp
+RotateLeft = 0
+```
+
+循环左移（ROL）。
+
+#### `RotateRight`（枚举值）
+
+```cpp
+RotateRight = 1
+```
+
+循环右移（ROR）。
+
+#### `ShiftLeft`（枚举值）
+
+```cpp
+ShiftLeft = 4
+```
+
+逻辑左移（SHL）。
+
+#### `ShiftRight`（枚举值）
+
+```cpp
+ShiftRight = 5
+```
+
+逻辑右移（SHR）。
+
+#### `ArithmeticShiftRight`（枚举值）
+
+```cpp
+ArithmeticShiftRight = 7
+```
+
+算术右移（SAR）。
+
+#### `X64Memory`（类型）
+
+```cpp
+struct X64Memory final {
+```
+
+内存操作数：[Base + Index * Scale + Displacement]。
+
+#### `X64Memory::Base`（字段）
+
+```cpp
+X64Register Base = X64Register::Rax
+```
+
+基址寄存器。
+
+#### `X64Memory::Index`（字段）
+
+```cpp
+X64Register Index = X64Register::Rax
+```
+
+变址寄存器（仅 HasIndex 为 true 时使用）。
+
+#### `X64Memory::HasIndex`（字段）
+
+```cpp
+bool HasIndex = false
+```
+
+是否启用变址寄存器。
+
+#### `X64Memory::Scale`（字段）
+
+```cpp
+UInt8 Scale = 1
+```
+
+变址比例，只接受 1 / 2 / 4 / 8。
+
+#### `X64Memory::Displacement`（字段）
+
+```cpp
+Int32 Displacement
+```
+
+有符号 32 位位移。
+
+#### `X64Memory::At`（方法）
+
+```cpp
+static X64Memory At(X64Register base, Int32 displacement = 0) noexcept
+```
+
+构造 [base + displacement]。
+
+- 参数 `base`：基址寄存器。
+- 参数 `displacement`：位移。
+- 返回：内存操作数。
+#### `X64Memory::Indexed`（方法）
+
+```cpp
+static X64Memory Indexed(X64Register base, X64Register index, UInt8 scale = 1, Int32 displacement = 0) noexcept
+```
+
+构造 [base + index * scale + displacement]。
+
+- 参数 `base`：基址寄存器。
+- 参数 `index`：变址寄存器（不能是 Rsp）。
+- 参数 `scale`：比例（1 / 2 / 4 / 8）。
+- 参数 `displacement`：位移。
+- 返回：内存操作数。
+#### `X64Assembler`（类型）
+
+```cpp
+class X64Assembler final {
+```
+
+x86-64 机器码发射器：直接向内部字节缓冲写入指令，支持标签与重定位。
+
+- 说明：使用流程：CreateLabel 建立目标标签，按需发射指令，BindLabel 绑定当前 偏移并回填所有已发射跳转；最终检查 Failed() 与 HasUnboundLabels()， 再交给 JitCode::FromAssembler 复制到可执行内存。
+#### `X64Assembler::X64Assembler`（方法）
+
+```cpp
+X64Assembler()
+```
+
+构造空的发射器。
+
+#### `X64Assembler::Code`（方法）
+
+```cpp
+const std::vector<UInt8>& Code() const noexcept
+```
+
+已生成的机器码字节序列。
+
+- 返回：字节向量引用。
+#### `X64Assembler::Data`（方法）
+
+```cpp
+const UInt8* Data() const noexcept
+```
+
+机器码起始地址。
+
+- 返回：字节指针；空时指向内部空缓冲。
+#### `X64Assembler::Size`（方法）
+
+```cpp
+SizeType Size() const noexcept
+```
+
+已生成的字节数。
+
+- 返回：字节数。
+#### `X64Assembler::Failed`（方法）
+
+```cpp
+bool Failed() const noexcept
+```
+
+是否发生过编码错误（非法寄存器、溢出、非法操作数等）。
+
+- 返回：出错时为 true。
+#### `X64Assembler::HasUnboundLabels`（方法）
+
+```cpp
+bool HasUnboundLabels() const noexcept
+```
+
+是否仍有未绑定或已失效的标签引用。
+
+- 返回：存在未解析标签时为 true。
+#### `X64Assembler::Reserve`（方法）
+
+```cpp
+void Reserve(SizeType bytes)
+```
+
+预留字节容量。
+
+- 参数 `bytes`：期望容量。
+#### `X64Assembler::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空代码、标签与错误状态。
+
+#### `X64Assembler::CreateLabel`（方法）
+
+```cpp
+SizeType CreateLabel()
+```
+
+创建一个新标签（初始未绑定）。
+
+- 返回：标签编号。
+#### `X64Assembler::BindLabel`（方法）
+
+```cpp
+bool BindLabel(SizeType label)
+```
+
+把标签绑定到当前代码偏移，并回填此前发出的跳转。
+
+- 参数 `label`：CreateLabel 返回的编号。
+- 返回：成功时为 true；重复绑定、越界或位移溢出返回 false。
+#### `X64Assembler::IsLabelBound`（方法）
+
+```cpp
+bool IsLabelBound(SizeType label) const noexcept
+```
+
+判断标签是否已绑定。
+
+- 参数 `label`：标签编号。
+- 返回：已绑定时为 true。
+#### `X64Assembler::Mov`（方法）
+
+```cpp
+void Mov(X64Register destination, X64Register source, X64Width width = X64Width::Qword)
+```
+
+寄存器到寄存器传送（MOV）。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source`：源寄存器。
+- 参数 `width`：操作宽度，默认 64 位。
+#### `X64Assembler::Mov`（方法）
+
+```cpp
+void Mov(X64Register destination, const X64Memory& source, X64Width width = X64Width::Qword)
+```
+
+从内存装载到寄存器（MOV r, r/m）。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source`：内存操作数。
+- 参数 `width`：操作宽度，默认 64 位。
+#### `X64Assembler::Mov`（方法）
+
+```cpp
+void Mov(const X64Memory& destination, X64Register source, X64Width width = X64Width::Qword)
+```
+
+把寄存器写入内存（MOV r/m, r）。
+
+- 参数 `destination`：内存操作数。
+- 参数 `source`：源寄存器。
+- 参数 `width`：操作宽度，默认 64 位。
+#### `X64Assembler::MovImm`（方法）
+
+```cpp
+void MovImm(X64Register destination, Int64 immediate, X64Width width = X64Width::Qword)
+```
+
+把有符号立即数装入寄存器（MOV r, imm）。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `immediate`：立即数。
+- 参数 `width`：操作宽度，默认 64 位。
+- 说明：64 位宽度优先使用符号扩展的 imm32（7 字节），超出范围改用 imm64。
+#### `X64Assembler::MovImm64`（方法）
+
+```cpp
+void MovImm64(X64Register destination, UInt64 immediate)
+```
+
+把完整的 64 位立即数装入寄存器（REX.W + B8+rd + imm64）。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `immediate`：64 位无符号立即数。
+#### `X64Assembler::MovImm`（方法）
+
+```cpp
+void MovImm(const X64Memory& destination, Int64 immediate, X64Width width = X64Width::Qword)
+```
+
+把立即数写入内存（MOV r/m, imm）。
+
+- 参数 `destination`：内存操作数。
+- 参数 `immediate`：立即数。
+- 参数 `width`：操作宽度，默认 64 位。
+#### `X64Assembler::Add`（方法）
+
+```cpp
+void Add(X64Register destination, X64Register source, X64Width width = X64Width::Qword)
+```
+
+加法：dest += src。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source`：源寄存器。
+- 参数 `width`：操作宽度，默认 64 位。
+#### `X64Assembler::Sub`（方法）
+
+```cpp
+void Sub(X64Register destination, X64Register source, X64Width width = X64Width::Qword)
+```
+
+减法：dest -= src。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source`：源寄存器。
+- 参数 `width`：操作宽度，默认 64 位。
+#### `X64Assembler::And`（方法）
+
+```cpp
+void And(X64Register destination, X64Register source, X64Width width = X64Width::Qword)
+```
+
+按位与：dest &= src。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source`：源寄存器。
+- 参数 `width`：操作宽度，默认 64 位。
+#### `X64Assembler::Or`（方法）
+
+```cpp
+void Or(X64Register destination, X64Register source, X64Width width = X64Width::Qword)
+```
+
+按位或：dest |= src。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source`：源寄存器。
+- 参数 `width`：操作宽度，默认 64 位。
+#### `X64Assembler::Xor`（方法）
+
+```cpp
+void Xor(X64Register destination, X64Register source, X64Width width = X64Width::Qword)
+```
+
+按位异或：dest ^= src。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source`：源寄存器。
+- 参数 `width`：操作宽度，默认 64 位。
+#### `X64Assembler::Cmp`（方法）
+
+```cpp
+void Cmp(X64Register destination, X64Register source, X64Width width = X64Width::Qword)
+```
+
+比较：按 dest - src 设置标志位。
+
+- 参数 `destination`：被比较寄存器。
+- 参数 `source`：比较基准寄存器。
+- 参数 `width`：操作宽度，默认 64 位。
+#### `X64Assembler::Add`（方法）
+
+```cpp
+void Add(X64Register destination, const X64Memory& source, X64Width width = X64Width::Qword)
+```
+
+从内存取操作数做加法：dest += source。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source`：源内存操作数。
+- 参数 `width`：操作宽度，默认 64 位。
+#### `X64Assembler::Sub`（方法）
+
+```cpp
+void Sub(X64Register destination, const X64Memory& source, X64Width width = X64Width::Qword)
+```
+
+从内存取操作数做减法：dest -= source。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source`：源内存操作数。
+- 参数 `width`：操作宽度，默认 64 位。
+#### `X64Assembler::And`（方法）
+
+```cpp
+void And(X64Register destination, const X64Memory& source, X64Width width = X64Width::Qword)
+```
+
+从内存取操作数做按位与：dest &= source。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source`：源内存操作数。
+- 参数 `width`：操作宽度，默认 64 位。
+#### `X64Assembler::Or`（方法）
+
+```cpp
+void Or(X64Register destination, const X64Memory& source, X64Width width = X64Width::Qword)
+```
+
+从内存取操作数做按位或：dest |= source。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source`：源内存操作数。
+- 参数 `width`：操作宽度，默认 64 位。
+#### `X64Assembler::Xor`（方法）
+
+```cpp
+void Xor(X64Register destination, const X64Memory& source, X64Width width = X64Width::Qword)
+```
+
+从内存取操作数做按位异或：dest ^= source。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source`：源内存操作数。
+- 参数 `width`：操作宽度，默认 64 位。
+#### `X64Assembler::Cmp`（方法）
+
+```cpp
+void Cmp(X64Register destination, const X64Memory& source, X64Width width = X64Width::Qword)
+```
+
+把内存操作数与寄存器比较：按 dest - source 设置标志位。
+
+- 参数 `destination`：被比较寄存器。
+- 参数 `source`：比较基准内存操作数。
+- 参数 `width`：操作宽度，默认 64 位。
+#### `X64Assembler::AddImm`（方法）
+
+```cpp
+void AddImm(X64Register destination, Int64 immediate, X64Width width = X64Width::Qword)
+```
+
+加立即数：dest += immediate。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `immediate`：立即数。
+- 参数 `width`：操作宽度，默认 64 位。
+#### `X64Assembler::SubImm`（方法）
+
+```cpp
+void SubImm(X64Register destination, Int64 immediate, X64Width width = X64Width::Qword)
+```
+
+减立即数：dest -= immediate。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `immediate`：立即数。
+- 参数 `width`：操作宽度，默认 64 位。
+#### `X64Assembler::AndImm`（方法）
+
+```cpp
+void AndImm(X64Register destination, Int64 immediate, X64Width width = X64Width::Qword)
+```
+
+按位与立即数：dest &= immediate。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `immediate`：立即数。
+- 参数 `width`：操作宽度，默认 64 位。
+#### `X64Assembler::OrImm`（方法）
+
+```cpp
+void OrImm(X64Register destination, Int64 immediate, X64Width width = X64Width::Qword)
+```
+
+按位或立即数：dest |= immediate。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `immediate`：立即数。
+- 参数 `width`：操作宽度，默认 64 位。
+#### `X64Assembler::XorImm`（方法）
+
+```cpp
+void XorImm(X64Register destination, Int64 immediate, X64Width width = X64Width::Qword)
+```
+
+按位异或立即数：dest ^= immediate。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `immediate`：立即数。
+- 参数 `width`：操作宽度，默认 64 位。
+#### `X64Assembler::CmpImm`（方法）
+
+```cpp
+void CmpImm(X64Register destination, Int64 immediate, X64Width width = X64Width::Qword)
+```
+
+比较立即数：按 dest - immediate 设置标志位。
+
+- 参数 `destination`：被比较寄存器。
+- 参数 `immediate`：比较基准立即数。
+- 参数 `width`：操作宽度，默认 64 位。
+#### `X64Assembler::Test`（方法）
+
+```cpp
+void Test(X64Register destination, X64Register source, X64Width width = X64Width::Qword)
+```
+
+位测试：按 dest & src 设置标志位。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source`：测试掩码寄存器。
+- 参数 `width`：操作宽度，默认 64 位。
+#### `X64Assembler::TestImm`（方法）
+
+```cpp
+void TestImm(X64Register destination, Int64 immediate, X64Width width = X64Width::Qword)
+```
+
+位测试立即数：按 dest & immediate 设置标志位。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `immediate`：测试掩码。
+- 参数 `width`：操作宽度，默认 64 位。
+#### `X64Assembler::Imul`（方法）
+
+```cpp
+void Imul(X64Register destination, X64Register source, X64Width width = X64Width::Qword)
+```
+
+有符号乘法：dest *= src（低半部分）。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source`：源寄存器。
+- 参数 `width`：操作宽度（16/32/64），默认 64 位。
+#### `X64Assembler::ImulImm`（方法）
+
+```cpp
+void ImulImm(X64Register destination, X64Register source, Int64 immediate, X64Width width = X64Width::Qword)
+```
+
+乘立即数：dest = src * immediate。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source`：源寄存器。
+- 参数 `immediate`：乘数。
+- 参数 `width`：操作宽度（16/32/64），默认 64 位。
+#### `X64Assembler::Neg`（方法）
+
+```cpp
+void Neg(X64Register destination, X64Width width = X64Width::Qword)
+```
+
+取负：dest = -dest。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `width`：操作宽度，默认 64 位。
+#### `X64Assembler::Not`（方法）
+
+```cpp
+void Not(X64Register destination, X64Width width = X64Width::Qword)
+```
+
+按位取反：dest = ~dest。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `width`：操作宽度，默认 64 位。
+#### `X64Assembler::Inc`（方法）
+
+```cpp
+void Inc(X64Register destination, X64Width width = X64Width::Qword)
+```
+
+自增：dest += 1。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `width`：操作宽度，默认 64 位。
+#### `X64Assembler::Dec`（方法）
+
+```cpp
+void Dec(X64Register destination, X64Width width = X64Width::Qword)
+```
+
+自减：dest -= 1。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `width`：操作宽度，默认 64 位。
+#### `X64Assembler::Shift`（方法）
+
+```cpp
+void Shift(X64Shift shift, X64Register destination, UInt8 count, X64Width width = X64Width::Qword)
+```
+
+移位 / 循环移位（立即数计数）。
+
+- 参数 `shift`：移位种类。
+- 参数 `destination`：目标寄存器。
+- 参数 `count`：移位位数（0 不发射任何字节，超过 63 取低 6 位语义由硬件决定）。
+- 参数 `width`：操作宽度，默认 64 位。
+#### `X64Assembler::Lea`（方法）
+
+```cpp
+void Lea(X64Register destination, const X64Memory& source, X64Width width = X64Width::Qword)
+```
+
+取有效地址：dest = source 的地址（LEA）。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source`：内存操作数。
+- 参数 `width`：地址宽度（32 或 64），默认 64 位。
+#### `X64Assembler::Push`（方法）
+
+```cpp
+void Push(X64Register reg)
+```
+
+压栈（64 位）。
+
+- 参数 `reg`：寄存器。
+#### `X64Assembler::Pop`（方法）
+
+```cpp
+void Pop(X64Register reg)
+```
+
+出栈（64 位）。
+
+- 参数 `reg`：寄存器。
+#### `X64Assembler::Call`（方法）
+
+```cpp
+void Call(X64Register target)
+```
+
+间接调用寄存器指向的地址（CALL r64）。
+
+- 参数 `target`：目标寄存器。
+#### `X64Assembler::Jmp`（方法）
+
+```cpp
+void Jmp(X64Register target)
+```
+
+间接跳转寄存器指向的地址（JMP r64）。
+
+- 参数 `target`：目标寄存器。
+#### `X64Assembler::CallAbsolute`（方法）
+
+```cpp
+void CallAbsolute(const void* target)
+```
+
+调用任意绝对地址：MOV R11, target; CALL R11。
+
+- 参数 `target`：目标函数地址。
+- 说明：R11 被用作暂存，调用方不应让 R11 承载跨调用的活跃值。
+#### `X64Assembler::JumpAbsolute`（方法）
+
+```cpp
+void JumpAbsolute(const void* target)
+```
+
+跳转到任意绝对地址：MOV R11, target; JMP R11。
+
+- 参数 `target`：目标地址。
+- 说明：R11 被用作暂存。
+#### `X64Assembler::Ret`（方法）
+
+```cpp
+void Ret()
+```
+
+返回（RET）。
+
+#### `X64Assembler::Nop`（方法）
+
+```cpp
+void Nop()
+```
+
+单字节空操作（NOP）。
+
+#### `X64Assembler::Trap`（方法）
+
+```cpp
+void Trap()
+```
+
+调试断点（INT3）。
+
+#### `X64Assembler::Jump`（方法）
+
+```cpp
+void Jump(SizeType label)
+```
+
+无条件跳转到标签（rel32）。
+
+- 参数 `label`：目标标签。
+#### `X64Assembler::JumpIf`（方法）
+
+```cpp
+void JumpIf(X64Condition condition, SizeType label)
+```
+
+条件跳转到标签（rel32）。
+
+- 参数 `condition`：条件码。
+- 参数 `label`：目标标签。
+#### `X64Abi`（类型）
+
+```cpp
+class X64Abi final {
+```
+
+x86-64 调用约定的平台常量与参数寄存器映射。
+
+- 说明：Windows x64：前 4 个整数参数在 RCX / RDX / R8 / R9，调用前需预留 32 字节影子空间，调用点 RSP 必须 16 字节对齐。 System V AMD64：前 6 个整数参数在 RDI / RSI / RDX / RCX / R8 / R9， 无影子空间，调用点 RSP 同样必须 16 字节对齐。
+#### `X64Abi::X64Abi`（方法）
+
+```cpp
+X64Abi()
+```
+
+静态门面，禁止实例化。
+
+#### `X64Abi::ArgumentRegisterCount`（字段）
+
+```cpp
+static constexpr Int32 ArgumentRegisterCount = 4
+```
+
+通过寄存器传递的整数参数个数（Windows x64 为 4）。
+
+#### `X64Abi::ShadowSpaceBytes`（字段）
+
+```cpp
+static constexpr Int32 ShadowSpaceBytes = 32
+```
+
+调用前必须预留的影子空间字节数（Windows x64 为 32）。
+
+#### `X64Abi::ArgumentRegisterCount`（字段）
+
+```cpp
+static constexpr Int32 ArgumentRegisterCount = 6
+```
+
+通过寄存器传递的整数参数个数（System V 为 6）。
+
+#### `X64Abi::ShadowSpaceBytes`（字段）
+
+```cpp
+static constexpr Int32 ShadowSpaceBytes
+```
+
+调用前必须预留的影子空间字节数（System V 为 0）。
+
+#### `X64Abi::StackAlignment`（字段）
+
+```cpp
+static constexpr Int32 StackAlignment = 16
+```
+
+调用点要求的栈对齐字节数。
+
+#### `X64Abi::ArgumentRegister`（方法）
+
+```cpp
+static X64Register ArgumentRegister(Int32 index) noexcept
+```
+
+查询第 n 个整数参数寄存器。
+
+- 参数 `index`：参数下标（从 0 开始）。
+- 返回：参数寄存器；越界时返回 Rax（调用方不应依赖越界结果）。

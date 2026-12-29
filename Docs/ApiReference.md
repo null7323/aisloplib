@@ -6,9 +6,9 @@
 | 指标 | 数量 |
 |---|---:|
 | 模块 | 60 |
-| 头文件 | 2416 |
-| 符号总数 | 56610 |
-| 已文档化 | 56610 |
+| 头文件 | 2419 |
+| 符号总数 | 56774 |
+| 已文档化 | 56774 |
 | 覆盖率 | 100.00% |
 
 ## 模块索引
@@ -55,13 +55,13 @@
 | [Net](api-Net.md) | 107 | 453 | 1904 | 611 | 3430 | 100.00% |
 | [Network](api-Network.md) | 11 | 30 | 194 | 46 | 313 | 100.00% |
 | [Numerics](api-Numerics.md) | 18 | 70 | 563 | 69 | 712 | 100.00% |
-| [OSLibrary](api-OSLibrary.md) | 30 | 101 | 462 | 217 | 1016 | 100.00% |
+| [OSLibrary](api-OSLibrary.md) | 31 | 103 | 490 | 217 | 1046 | 100.00% |
 | [Reactive](api-Reactive.md) | 5 | 49 | 178 | 20 | 247 | 100.00% |
 | [Reflection](api-Reflection.md) | 11 | 36 | 337 | 47 | 508 | 100.00% |
 | [Resources](api-Resources.md) | 3 | 7 | 50 | 1 | 58 | 100.00% |
 | [ReverseEngineering](api-ReverseEngineering.md) | 11 | 47 | 77 | 168 | 418 | 100.00% |
 | [Runtime](api-Runtime.md) | 58 | 131 | 822 | 18 | 1023 | 100.00% |
-| [Scripting](api-Scripting.md) | 54 | 150 | 738 | 238 | 1275 | 100.00% |
+| [Scripting](api-Scripting.md) | 56 | 158 | 813 | 248 | 1409 | 100.00% |
 | [Security](api-Security.md) | 11 | 42 | 284 | 17 | 401 | 100.00% |
 | [Serialization](api-Serialization.md) | 70 | 119 | 724 | 56 | 931 | 100.00% |
 | [ServiceProcess](api-ServiceProcess.md) | 3 | 12 | 39 | 12 | 86 | 100.00% |

@@ -128,3 +128,44 @@ engine.RegisterFunction(StringView("sum"), total);
 - **Dynamic 工具箱**：`DynamicQuery`（过滤/投影/排序/分组）、`DynamicDiff`（结构差异与补丁）、`DynamicTemplate`（上下文模板）、`VariantJson`、`VariantFormat`、`DynamicCoercion`。
 - **CodeDom 生成器**：`GoEmitter`、`RustEmitter`、`PythonEmitter`、`JavaEmitter`、`CHeaderEmitter`、`JsonSchemaEmitter`、`GraphQlEmitter`、`OpenApiEmitter`、`MermaidEmitter`、`MarkdownDocEmitter`。
 - **Emulation 辅助**：`Chip8Disassembler`（35 条标准指令）、`WasmSectionParser`（段目录与长度校验）。
+
+## 10. 原生代码生成与执行基础（2026-12-30）
+
+为后续 Scripting 热点局部 JIT 准备的完整基础设施：`X64Assembler` 生成 x86-64 机器码，
+`JitCode` 把它放进可执行内存并转成函数指针；操作系统相关的可执行页申请、W^X 保护切换与
+指令缓存刷新统一收在 `ASL/OSLibrary/ExecutableMemory.h`。
+
+- **`OSLibrary::ExecutableMemory` / `ExecutableBuffer`**：分配初始可读写、不可执行的页；
+  `MakeExecutable()` 切到可执行只读并刷新指令缓存，`MakeWritable()` 切回可写；
+  `Write()` 做边界检查并拒绝在可执行状态下写入。Windows 走
+  `VirtualAlloc`/`VirtualProtect`/`FlushInstructionCache`，POSIX 走 `mmap`/`mprotect` 与编译器栅栏；
+  关闭平台绑定时退化为安全空实现（`ASL_EXECUTABLE_MEMORY_AVAILABLE == 0`）。
+- **`Scripting::X64Assembler`**：整数搬运/算术/位运算/比较、内存寻址（基址 + 变址 × 1/2/4/8 + 位移）、
+  标签与前向/后向 rel32 跳转、16 种条件码、`LEA`、`PUSH/POP`、寄存器/绝对地址 `CALL/JMP`、`RET`；
+  所有编码错误都会置 `Failed()` 且不写出非法字节，未绑定标签由 `HasUnboundLabels()` 报告。
+- **`Scripting::X64Abi`**：参数寄存器与调用约定常量（Windows x64：4 个参数寄存器 + 32 字节影子空间；
+  System V AMD64：6 个参数寄存器）。
+- **`Scripting::JitCode`**：`FromAssembler` / `FromBytes` 将代码复制进 W^X 页、切可执行并刷新缓存；
+  `Entry<Fn>()` 转函数指针，`Contains` / `Size` / `Code` / `EntryPoint` 用于查询；不可拷贝、可移动。
+
+```cpp
+X64Assembler assembler;
+const auto arg0 = X64Abi::ArgumentRegister(0);
+const auto arg1 = X64Abi::ArgumentRegister(1);
+assembler.Mov(X64Register::Rax, arg0);
+assembler.Add(X64Register::Rax, arg1);
+assembler.Ret();
+
+const JitCode code = JitCode::FromAssembler(assembler);
+if (code.IsValid())
+{
+    auto add = code.Entry<Int64 (*)(Int64, Int64)>();
+    // add(3, 4) == 7
+}
+```
+
+约定与边界：生成代码遵循本机 x64 ABI（Windows x64 / System V）；调用 C++ 辅助函数前由调用方
+保证 RSP 16 字节对齐并预留影子空间；64 位算术立即数仅支持符号扩展 imm32，超出请用 `MovImm64`
+或先装入寄存器；8 位寄存器指 al..r15b（不支持 ah/ch/dh/bh）；W^X 切换要求同一缓冲在切换期间
+没有其他线程执行其中代码；宿主若启用 CFG/ACG 需自行注册代码目标。`TestJitExecution` 覆盖
+298 项断言（分配/W^X/改写、编码错误、各宽度算术、内存寻址、16 种条件码、栈帧与跨 JIT 调用）。

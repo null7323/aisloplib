@@ -15,6 +15,8 @@
 //  --------------------------------------------------------------------------
 //    Windows   Win32 API 薄封装（句柄 / 系统信息 / 卷 / 进程 / 内核对象 /
 //              剪贴板 / Shell / 对话框），见 Windows/WindowsApi.h
+//    ExecutableMemory  可执行内存（W^X 分配/切换、指令缓存刷新），
+//              跨平台门面，Windows 走 VirtualAlloc，POSIX 走 mmap
 // ============================================================================
 
 #include "../Core/Features.h"
@@ -25,3 +27,5 @@
     #include "Windows/Windowing.h"
 #include "SysInfoPerfKernels.h"
 #endif
+
+#include "ExecutableMemory.h"

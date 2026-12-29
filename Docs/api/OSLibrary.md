@@ -4,16 +4,17 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 30 |
-| 类型 / 别名 | 101 |
-| 方法 / 函数 | 462 |
+| 头文件 | 31 |
+| 类型 / 别名 | 103 |
+| 方法 / 函数 | 490 |
 | 字段 | 217 |
 | 枚举值 | 236 |
-| 符号总数 | 1016 |
-| 已文档化 | 1016 |
+| 符号总数 | 1046 |
+| 已文档化 | 1046 |
 
 ## 头文件
 
+- `ASL/OSLibrary/ExecutableMemory.h`
 - `ASL/OSLibrary/OSLibrary.h`
 - `ASL/OSLibrary/SysInfoPerfKernels.h`
 - `ASL/OSLibrary/Windows/Certificates.h`
@@ -45,6 +46,279 @@
 - `ASL/OSLibrary/Windows/Internal/Api.h`
 - `ASL/OSLibrary/Windows/Internal/StripWindowsMacros.h`
 
+## ASL/OSLibrary/ExecutableMemory.h
+
+#### `ExecutableMemory`（类型）
+
+```cpp
+class ExecutableMemory final {
+```
+
+可执行内存的底层操作系统门面：分配、释放、W^X 保护切换与指令缓存刷新。
+
+- 说明：分配返回的内存按页对齐、初始为可读写且不可执行；MakeExecutable 之后 变为可执行只读，MakeWritable 再切回可读写。Windows 使用 VirtualAlloc/VirtualProtect/FlushInstructionCache，POSIX 使用 mmap/mprotect 与编译器指令缓存栅栏。
+#### `ExecutableMemory::ExecutableMemory`（方法）
+
+```cpp
+ExecutableMemory()
+```
+
+静态门面，禁止实例化。
+
+#### `ExecutableMemory::PageSize`（方法）
+
+```cpp
+static UInt32 PageSize() noexcept
+```
+
+系统页大小（字节）。
+
+- 返回：页大小；无法查询时返回 4096。
+#### `ExecutableMemory::RoundToPage`（方法）
+
+```cpp
+static SizeType RoundToPage(SizeType bytes) noexcept
+```
+
+按系统页大小向上取整（带溢出保护）。
+
+- 参数 `bytes`：字节数。
+- 返回：取整后的字节数；溢出或页大小无效时返回 0。
+#### `ExecutableMemory::Allocate`（方法）
+
+```cpp
+static void* Allocate(SizeType bytes) noexcept
+```
+
+分配一块可读写、尚不可执行的内存。
+
+- 参数 `bytes`：请求字节数（按页向上取整）。
+- 返回：内存起始地址；失败或平台不支持时返回 nullptr。
+#### `ExecutableMemory::Free`（方法）
+
+```cpp
+static bool Free(void* address, SizeType bytes) noexcept
+```
+
+释放由 Allocate 返回的内存。
+
+- 参数 `address`：起始地址。
+- 参数 `bytes`：申请时的页对齐字节数（POSIX 的 munmap 需要）。
+- 返回：成功时为 true。
+#### `ExecutableMemory::MakeExecutable`（方法）
+
+```cpp
+static bool MakeExecutable(void* address, SizeType bytes) noexcept
+```
+
+把一段内存切到可执行只读（W^X 的 X 侧），并刷新指令缓存。
+
+- 参数 `address`：起始地址。
+- 参数 `bytes`：字节数（按页处理）。
+- 返回：保护切换与指令缓存刷新均成功时为 true。
+#### `ExecutableMemory::MakeWritable`（方法）
+
+```cpp
+static bool MakeWritable(void* address, SizeType bytes) noexcept
+```
+
+把一段内存切回可读写（W^X 的 W 侧）。
+
+- 参数 `address`：起始地址。
+- 参数 `bytes`：字节数（按页处理）。
+- 返回：成功时为 true。
+#### `ExecutableMemory::FlushInstructionCache`（方法）
+
+```cpp
+static bool FlushInstructionCache(const void* address, SizeType bytes) noexcept
+```
+
+刷新指定地址范围的指令缓存。
+
+- 参数 `address`：代码起始地址。
+- 参数 `bytes`：字节数。
+- 返回：成功时为 true。
+#### `ExecutableBuffer`（类型）
+
+```cpp
+class ExecutableBuffer final {
+```
+
+一块可执行内存的 RAII 持有者：写入代码、切换 W^X、刷新指令缓存。
+
+- 说明：构造后处于可读写状态，用 Write() 写入机器码，MakeExecutable() 切到 可执行只读；需要改写时 MakeWritable()，改完再 MakeExecutable()。 不可拷贝、可移动，析构自动释放。
+#### `ExecutableBuffer::ExecutableBuffer`（方法）
+
+```cpp
+ExecutableBuffer() noexcept
+```
+
+构造空对象。
+
+#### `ExecutableBuffer::ExecutableBuffer`（方法）
+
+```cpp
+explicit ExecutableBuffer(SizeType bytes) noexcept
+```
+
+按字节数分配一块可读写内存（失败时对象无效）。
+
+- 参数 `bytes`：请求字节数。
+#### `ExecutableBuffer::ExecutableBuffer`（方法）
+
+```cpp
+ExecutableBuffer(const ExecutableBuffer&)
+```
+
+禁止拷贝构造。
+
+#### `ExecutableBuffer::operator`（方法）
+
+```cpp
+ExecutableBuffer& operator=(const ExecutableBuffer&)
+```
+
+禁止拷贝赋值。
+
+#### `ExecutableBuffer::ExecutableBuffer`（方法）
+
+```cpp
+ExecutableBuffer(ExecutableBuffer&& other) noexcept : data_(other.data_), capacity_(other.capacity_), executable_(other.executable_)
+```
+
+移动构造：接管内存，源对象变为空。
+
+- 参数 `other`：源对象。
+#### `ExecutableBuffer::operator`（方法）
+
+```cpp
+ExecutableBuffer& operator=(ExecutableBuffer&& other) noexcept
+```
+
+移动赋值：释放自身后接管内存。
+
+- 参数 `other`：源对象。
+- 返回：自身引用。
+#### `ExecutableBuffer::~ExecutableBuffer`（方法）
+
+```cpp
+~ExecutableBuffer()
+```
+
+析构：释放内存。
+
+#### `ExecutableBuffer::Allocate`（方法）
+
+```cpp
+bool Allocate(SizeType bytes) noexcept
+```
+
+重新分配一块可读写内存，原有内容被释放。
+
+- 参数 `bytes`：请求字节数（按页向上取整）。
+- 返回：成功时为 true。
+#### `ExecutableBuffer::Free`（方法）
+
+```cpp
+void Free() noexcept
+```
+
+释放内存并回到空对象状态。
+
+#### `ExecutableBuffer::IsValid`（方法）
+
+```cpp
+bool IsValid() const noexcept
+```
+
+是否持有内存。
+
+- 返回：持有内存时为 true。
+#### `ExecutableBuffer::IsExecutable`（方法）
+
+```cpp
+bool IsExecutable() const noexcept
+```
+
+当前是否处于可执行只读状态。
+
+- 返回：可执行时为 true。
+#### `ExecutableBuffer::Data`（方法）
+
+```cpp
+Byte* Data() noexcept
+```
+
+可写数据指针（仅可读写状态下有效）；只读用途应改用只读重载。
+
+- 返回：内存起始地址；无效时返回 nullptr。
+#### `ExecutableBuffer::Data`（方法）
+
+```cpp
+const Byte* Data() const noexcept
+```
+
+只读数据指针（可执行状态下也可读取）。
+
+- 返回：内存起始地址；无效时返回 nullptr。
+#### `ExecutableBuffer::Capacity`（方法）
+
+```cpp
+SizeType Capacity() const noexcept
+```
+
+已映射的字节数（页对齐容量）。
+
+- 返回：字节数；无效时返回 0。
+#### `ExecutableBuffer::Contains`（方法）
+
+```cpp
+bool Contains(const void* address) const noexcept
+```
+
+判断某个地址是否落在本缓冲区内。
+
+- 参数 `address`：待判断地址。
+- 返回：落在内部时为 true。
+#### `ExecutableBuffer::Write`（方法）
+
+```cpp
+bool Write(SizeType offset, const void* source, SizeType bytes) noexcept
+```
+
+在可读写状态下向指定偏移写入字节。
+
+- 参数 `offset`：相对起始地址的偏移。
+- 参数 `source`：源数据。
+- 参数 `bytes`：字节数。
+- 返回：写入成功时为 true；越界、可执行状态或空指针返回 false。
+#### `ExecutableBuffer::MakeExecutable`（方法）
+
+```cpp
+bool MakeExecutable() noexcept
+```
+
+切换到可执行只读状态并刷新指令缓存。
+
+- 返回：成功时为 true（已经可执行时直接返回 true）。
+#### `ExecutableBuffer::MakeWritable`（方法）
+
+```cpp
+bool MakeWritable() noexcept
+```
+
+切回可读写状态，以便改写代码。
+
+- 返回：成功时为 true（已经可写时直接返回 true）。
+#### `ExecutableBuffer::FlushInstructionCache`（方法）
+
+```cpp
+bool FlushInstructionCache() const noexcept
+```
+
+刷新本缓冲区覆盖地址的指令缓存。
+
+- 返回：成功时为 true；空对象返回 false。
 ## ASL/OSLibrary/SysInfoPerfKernels.h
 
 #### `SysInfoPerfKernels`（类型）
@@ -3829,6 +4103,18 @@ static bool Protect(void* address, SizeType bytes, PageProtection protection, Pa
 - 参数 `protection`：新属性。
 - 参数 `previous`：可选输出：旧属性。
 - 返回：成功时为 true。
+#### `VirtualMemory::FlushInstructionCache`（方法）
+
+```cpp
+static bool FlushInstructionCache(const void* address, SizeType bytes) noexcept
+```
+
+刷新一段代码地址的指令缓存（`FlushInstructionCache`）。
+
+- 参数 `address`：代码起始地址。
+- 参数 `bytes`：字节数。
+- 返回：成功时为 true。
+- 说明：x86-64 的指令缓存与数据缓存硬件保持一致，但 Windows 仍要求 JIT 在写入代码或切换可执行保护之后调用本接口；ARM64 上它是必须的。
 #### `VirtualMemory::Query`（方法）
 
 ```cpp

@@ -265,6 +265,23 @@ namespace ASL::OSLibrary::Windows
             return true;
         }
 
+        /// <summary>刷新一段代码地址的指令缓存（<c>FlushInstructionCache</c>）。</summary>
+        /// <param name="address">代码起始地址。</param>
+        /// <param name="bytes">字节数。</param>
+        /// <returns>成功时为 true。</returns>
+        /// <remarks>
+        /// x86-64 的指令缓存与数据缓存硬件保持一致，但 Windows 仍要求 JIT
+        /// 在写入代码或切换可执行保护之后调用本接口；ARM64 上它是必须的。
+        /// </remarks>
+        [[nodiscard]] static bool FlushInstructionCache(const void* address, SizeType bytes) noexcept
+        {
+            if (address == nullptr)
+            {
+                return false;
+            }
+            return ::FlushInstructionCache(::GetCurrentProcess(), address, bytes) != 0;
+        }
+
         /// <summary>查询地址所在区域。</summary>
         /// <param name="address">任意地址。</param>
         /// <param name="info">输出结构。</param>

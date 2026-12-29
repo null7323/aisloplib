@@ -782,6 +782,8 @@
 #if ASL_PLATFORM_WINDOWS && ASL_ENABLE_WINDOWS_API
 #include "OSLibrary/Windows/WindowsApi.h"
 #endif
+#include "OSLibrary/ExecutableMemory.h"
+#include "Scripting/JitCode.h"
 
 // ---- 第 104 轮：空间索引 / 三角剖分 / 等值面 / 稳健统计 / SAT / 网络流 / ODE ----
 // 放在文件最末尾：这批头都依赖 String、Collections::List、Mathematics::Matrix 等

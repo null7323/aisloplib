@@ -1,6 +1,6 @@
 # ASL 模块总览
 
-ASL 由 54 个分域目录、60 个 API 模块与 2286 个 `ASL/` 头文件组成，全部 header-only。下表按目录名排序，
+ASL 由 54 个分域目录、60 个 API 模块与 2289 个 `ASL/` 头文件组成，全部 header-only。下表按目录名排序，
 “头文件数”含子目录（如 `Net/Http`）；每个公开类型/方法的独立网页见 [逐符号目录](web/symbols/index.html)。
 
 | 模块 | 头文件 | 职责 |
@@ -41,13 +41,13 @@ ASL 由 54 个分域目录、60 个 API 模块与 2286 个 `ASL/` 头文件组�
 | `Net` | 101 | HTTP/1.1、HTTP/2、WebSocket、路由/中间件、SSE、JSON-RPC、DNS、SMTP、MQTT、代理与 PROXY 协议等；地址/URI/HTTP/安全/传输/应用协议 91 个单类小头已合并为 NetAddressTools、NetUrlTools、NetHttpTools、NetSecurityTools、NetTransportTools、NetAppProtocolTools 六个分组头（含 NetSecurityAudit 安全审计） |
 | `ASL/Network` | 11 | 套接字、地址、接口与抓包 |
 | `ASL/Numerics` | 18 | 大整数、定点/浮点、矩阵与多项式 |
-| `ASL/OSLibrary` | 30 | Windows 系统 API 封装（注册表、服务、进程、证书、键鼠、窗口） |
+| `ASL/OSLibrary` | 31 | Windows 系统 API 封装（注册表、服务、进程、证书、键鼠、窗口）+ `ExecutableMemory`/`ExecutableBuffer`（W^X 可执行内存与指令缓存刷新） |
 | `ASL/Reactive` | 5 | 可观察序列与操作符 |
 | `ASL/Reflection` | 11 | 类型信息、成员访问与序列化反射 |
 | `ASL/Resources` | 3 | 资源字典与本地化资源 |
 | `ASL/ReverseEngineering` | 11 | PE/ELF/COFF 解析、DWARF 行号表、字符串提取与反汇编辅助 |
 | `Runtime` | 58 | 运行时宿主、模块加载与调用约定、IdDecodeFast、GuidTextFast、LockFreeRingFast、DottedVersionFast、TimeSpanText、Backoff、ByteOrderText、StringHashCombine、TokenBucket、SequenceId、BackoffDelay、HexTimestamp、VersionCompareLite、FormatMillis、LeapYearCheck、DurationParseLite、ByteSwapLite、ClockTickConvert、ByteOrderDetect、IdHashFast、VersionKernels、TimeFormatKernels、BitfieldKernels、TimeZoneOffsetParse、TickConverter、RangeListParse、ClockMathKernels、SpinBackoffKernels、BitsetPackKernels、CpuTimeFormat、RetryPolicyLite、ParsedArgsLite、VersionRange、DurationFormatLite、MillisFormat、SecondsFormat、ClockStamp、DurationSplit |
-| `Scripting` | 54 | JS/TS/Lua/Brainfuck/Scheme/Forth 前端、栈式/寄存器 VM、WASM 与宿主互操作、ScriptSourceMap、ScriptDiagnosticFormatter、ScriptRepl、ScriptModuleCache、ScriptTemplate、ScriptAssert、ScriptBenchmark、ScriptBatchRunner、BytecodeDiff、ScriptValueFormatter、RegisterOptimizer、ScriptSession、BytecodeWalkFast、StackFrameFast、RegisterSlotFast、JumpPatchFast、ScriptOperandFast、StringInternFast、BytecodeVerifyFast、ReadyQueueFast、DebugLineMapFast、InstructionOffsetFast、BreakpointSet、ExecutionBudget、ScriptConstantPool、RegisterNameFormat、IntLiteralParse、BytecodeWord、StackFrameLite、OpcodeDispatchTable、OpcodeFoldLite、OpcodeWidth、ImmediateDecode、StackDelta、JumpResolve |
+| `Scripting` | 56 | JS/TS/Lua/Brainfuck/Scheme/Forth 前端、栈式/寄存器 VM、WASM 与宿主互操作、ScriptSourceMap、ScriptDiagnosticFormatter、ScriptRepl、ScriptModuleCache、ScriptTemplate、ScriptAssert、ScriptBenchmark、ScriptBatchRunner、BytecodeDiff、ScriptValueFormatter、RegisterOptimizer、ScriptSession、BytecodeWalkFast、StackFrameFast、RegisterSlotFast、JumpPatchFast、ScriptOperandFast、StringInternFast、BytecodeVerifyFast、ReadyQueueFast、DebugLineMapFast、InstructionOffsetFast、BreakpointSet、ExecutionBudget、ScriptConstantPool、RegisterNameFormat、IntLiteralParse、BytecodeWord、StackFrameLite、OpcodeDispatchTable、OpcodeFoldLite、OpcodeWidth、ImmediateDecode、StackDelta、JumpResolve、X64Assembler、JitCode（x86-64 机器码生成与可执行代码对象） |
 | `ASL/Security` | 11 | 凭据、权限、令牌与安全策略 |
 | `Serialization` | 70 | 二进制/文本序列化框架、JSON 只读扫描与版本兼容、VarintFast、JsonNumberFast、HexDumpFast、JsonValidateFast、JsonPointerFast、Leb128Fast、BinaryRecordFast、Base62、JsonUnescape、Base64LineWrap、BitFlagText、IntArrayCodec、HexInt、Utf8CodePointWriter、QuotedStringList、ZigZagCodec、HexDumpLine、TlvEncode、CsvFieldEscape、VarintDecode、CsvLineSplit、UInt16BigEndian、BoolTextParse、LengthPrefixedString、UInt32BigEndian、HexDecodeBytes、Utf8SequenceLength、VarintSizeTable、VarintZigZagFast、HexParseFast、Utf8EncodeTable、Base64DecodeTable、VarintKernels、Base64Kernels、ChecksumKernels、JsonEscapeKernels、BitWriterLite、QuotedPrintableCodec、Utf16LeCodec、XmlEscapeCodec、CsvWriterLite、VarintStreamKernels、HexStreamKernels、CrcTableKernels、JsonTokenKernels、MsgPackHeadDecode、JsonPointerEscape、Utf32Codec、Base45Codec、TlvLengthCodec、JsonPathTok、BinaryPacking、Base2Text、Base8Text、Base16Text、Base36Text、JsonStringSpan、JsonNumberSpan、JsonEscapeLite、JsonUnescapeLite、Uleb128RoundTrip、Sleb128RoundTrip、VarintStreamCount |
 | `ASL/ServiceProcess` | 3 | Windows 服务与进程托管 |
