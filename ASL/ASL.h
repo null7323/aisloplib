@@ -4419,3 +4419,4 @@
 #include "Net/DnsNameValidate.h"
 #include "Net/DnsRecordFormat.h"
 #include "Net/MqttTopicMatch.h"
+#include "Net/MqttVarintCodec.h"

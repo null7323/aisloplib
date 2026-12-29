@@ -2516,3 +2516,4 @@ namespace ASL::Net
 #include "DnsNameValidate.h"
 #include "DnsRecordFormat.h"
 #include "MqttTopicMatch.h"
+#include "MqttVarintCodec.h"
