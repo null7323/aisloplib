@@ -2510,3 +2510,4 @@ namespace ASL::Net
 #include "WebSocketFrameLite.h"
 #include "ConnectionPoolPolicy.h"
 #include "RateLimiterTokenBucket.h"
+#include "RateLimiterSlidingWindow.h"
