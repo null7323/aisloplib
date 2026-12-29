@@ -11,7 +11,7 @@
 #include <cstdio>
 #include <utility>
 #include "OriginPolicyCheck.h"
-#include "UrlPathJoin.h"
+#include "UrlPathCombine.h"
 #include "UrlSchemeValidate.h"
 namespace ASL::Net
 {
@@ -84,8 +84,8 @@ namespace ASL::Net
             String path;
             if (pathPart.IsEmpty()) { path = cleanBase.SubString(root.Length()); }
             else if (pathPart[0] == '/') { path = String(pathPart); }
-            else { path = UrlPathJoin::Join(DirectoryOf(cleanBase).SubString(root.Length()), String(pathPart)); }
-            return root + UrlPathJoin::Normalize(StringView(path.Data(), path.Length())) + String(queryPart) + String(frag);
+            else { path = UrlPathCombine::Join(DirectoryOf(cleanBase).SubString(root.Length()), String(pathPart)); }
+            return root + UrlPathCombine::Normalize(StringView(path.Data(), path.Length())) + String(queryPart) + String(frag);
         }
 
         /// <summary>判断两个 URI 是否同源。</summary>

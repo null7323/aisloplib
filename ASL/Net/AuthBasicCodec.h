@@ -105,7 +105,7 @@ namespace ASL::Net
         /// <summary>构造完整 Authorization: Basic 头值。</summary>
         /// <param name="user">用户名。</param>
         /// <param name="password">密码。</param>
-        /// <returns>形如 Basic <base64> 的头值。</returns>
+        /// <returns>形如 Basic 后接 Base64 凭据的头值。</returns>
         [[nodiscard]] static String Header(StringView user, StringView password) noexcept
         {
             return String("Basic ") + Encode(user, password);

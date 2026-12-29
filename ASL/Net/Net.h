@@ -2476,7 +2476,7 @@ namespace ASL::Net
 #include "SocketAddressFormat.h"
 #include "SubnetMaskOps.h"
 #include "UrlSchemeValidate.h"
-#include "UrlPathJoin.h"
+#include "UrlPathCombine.h"
 #include "UrlQueryMerge.h"
 #include "UrlFragmentParse.h"
 #include "UrlPercentFast.h"

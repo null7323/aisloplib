@@ -1,7 +1,7 @@
-// ASL/Net/UrlPathJoin.h
+// ASL/Net/UrlPathCombine.h
 // URL 路径拼接与点段规范化工具
-#ifndef ASL_NET_URLPATHJOIN_H
-#define ASL_NET_URLPATHJOIN_H
+#ifndef ASL_NET_URLPATHCOMBINE_H
+#define ASL_NET_URLPATHCOMBINE_H
 #include "../Core/Types.h"
 #include "../String.h"
 #include "../Collections/List.h"
@@ -13,11 +13,11 @@
 namespace ASL::Net
 {
     /// <summary>URL 路径拼接与点段规范化工具。</summary>
-    class UrlPathJoin final
+    class UrlPathCombine final
     {
     public:
         /// <summary>静态工具类，禁止实例化。</summary>
-        UrlPathJoin() = delete;
+        UrlPathCombine() = delete;
 
         /// <summary>按 RFC3986 remove_dot_segments 规范化路径。</summary>
         /// <param name="path">路径文本。</param>
@@ -107,4 +107,4 @@ namespace ASL::Net
 
     };
 }
-#endif  // ASL_NET_URLPATHJOIN_H
+#endif  // ASL_NET_URLPATHCOMBINE_H

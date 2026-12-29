@@ -4379,7 +4379,7 @@
 #include "Net/SocketAddressFormat.h"
 #include "Net/SubnetMaskOps.h"
 #include "Net/UrlSchemeValidate.h"
-#include "Net/UrlPathJoin.h"
+#include "Net/UrlPathCombine.h"
 #include "Net/UrlQueryMerge.h"
 #include "Net/UrlFragmentParse.h"
 #include "Net/UrlPercentFast.h"

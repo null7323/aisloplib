@@ -20,7 +20,7 @@ namespace ASL::Net
         /// <summary>静态工具类，禁止实例化。</summary>
         SmtpAddressParse() = delete;
 
-        /// <summary>解析 Display Name <user@domain> 形式地址。</summary>
+        /// <summary>解析 Display Name 加尖括号地址形式。</summary>
         /// <param name="text">地址文本。</param>
         /// <param name="display">输出显示名。</param>
         /// <param name="address">输出邮箱地址。</param>
@@ -37,7 +37,7 @@ namespace ASL::Net
             return UrlEmailParse::IsValidAddress(StringView(address.Data(), address.Length()));
         }
 
-        /// <summary>解析 SMTP 信封路径 <user@domain> 或 <> 空路径。</summary>
+        /// <summary>解析 SMTP 信封路径或空尖括号路径。</summary>
         /// <param name="path">信封回拨路径。</param>
         /// <param name="address">输出邮箱地址。</param>
         /// <returns>解析成功返回 true。</returns>
@@ -62,7 +62,7 @@ namespace ASL::Net
 
         /// <summary>判断是否为 SMTP 空反路径（退信）。</summary>
         /// <param name="path">MAIL FROM 路径。</param>
-        /// <returns>等于 <> 返回 true。</returns>
+        /// <returns>等于空尖括号对返回 true。</returns>
         [[nodiscard]] static bool IsNullReversePath(StringView path) noexcept
         {
             return path == StringView("<>");
