@@ -2523,3 +2523,4 @@ namespace ASL::Net
 #include "SmtpAddressParse.h"
 #include "SshHostKeyFormat.h"
 #include "GitSmartHttpParse.h"
+#include "ProxyUrlParse.h"
