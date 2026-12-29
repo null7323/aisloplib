@@ -4403,3 +4403,4 @@
 #include "Net/HttpAuthChallenge.h"
 #include "Net/HttpMediaTypeParse.h"
 #include "Net/AuthBasicCodec.h"
+#include "Net/AuthBearerToken.h"

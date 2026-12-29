@@ -2500,3 +2500,4 @@ namespace ASL::Net
 #include "HttpAuthChallenge.h"
 #include "HttpMediaTypeParse.h"
 #include "AuthBasicCodec.h"
+#include "AuthBearerToken.h"
