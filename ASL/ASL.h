@@ -4417,3 +4417,4 @@
 #include "Net/CircuitBreakerState.h"
 #include "Net/LoadBalancerPick.h"
 #include "Net/DnsNameValidate.h"
+#include "Net/DnsRecordFormat.h"

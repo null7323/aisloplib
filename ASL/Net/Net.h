@@ -2514,3 +2514,4 @@ namespace ASL::Net
 #include "CircuitBreakerState.h"
 #include "LoadBalancerPick.h"
 #include "DnsNameValidate.h"
+#include "DnsRecordFormat.h"
