@@ -2525,3 +2525,4 @@ namespace ASL::Net
 #include "GitSmartHttpParse.h"
 #include "ProxyUrlParse.h"
 #include "Socks5Handshake.h"
+#include "ProxyProtocolV2.h"
