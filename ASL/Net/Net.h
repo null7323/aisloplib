@@ -2504,3 +2504,4 @@ namespace ASL::Net
 #include "TlsCipherSuite.h"
 #include "TlsCertFingerprint.h"
 #include "SecurityHeaderBuild.h"
+#include "OriginPolicyCheck.h"
