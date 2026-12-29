@@ -2499,3 +2499,4 @@ namespace ASL::Net
 #include "HttpDateParseLite.h"
 #include "HttpAuthChallenge.h"
 #include "HttpMediaTypeParse.h"
+#include "AuthBasicCodec.h"

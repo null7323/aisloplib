@@ -4402,3 +4402,4 @@
 #include "Net/HttpDateParseLite.h"
 #include "Net/HttpAuthChallenge.h"
 #include "Net/HttpMediaTypeParse.h"
+#include "Net/AuthBasicCodec.h"
