@@ -4418,3 +4418,4 @@
 #include "Net/LoadBalancerPick.h"
 #include "Net/DnsNameValidate.h"
 #include "Net/DnsRecordFormat.h"
+#include "Net/MqttTopicMatch.h"
