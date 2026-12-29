@@ -2480,3 +2480,4 @@ namespace ASL::Net
 #include "UrlQueryMerge.h"
 #include "UrlFragmentParse.h"
 #include "UrlPercentFast.h"
+#include "UrlHostLabelCheck.h"
