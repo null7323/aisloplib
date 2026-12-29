@@ -2508,3 +2508,4 @@ namespace ASL::Net
 #include "TcpFrameFraming.h"
 #include "LineDelimiterFraming.h"
 #include "WebSocketFrameLite.h"
+#include "ConnectionPoolPolicy.h"
