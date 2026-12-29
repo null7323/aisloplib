@@ -2506,3 +2506,4 @@ namespace ASL::Net
 #include "SecurityHeaderBuild.h"
 #include "OriginPolicyCheck.h"
 #include "TcpFrameFraming.h"
+#include "LineDelimiterFraming.h"
