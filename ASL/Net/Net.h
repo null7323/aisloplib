@@ -2485,3 +2485,4 @@ namespace ASL::Net
 #include "UrlEmailParse.h"
 #include "IpPrefixNormalize.h"
 #include "Ipv4HostRange.h"
+#include "UrlBaseResolve.h"

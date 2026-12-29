@@ -4388,3 +4388,4 @@
 #include "Net/UrlEmailParse.h"
 #include "Net/IpPrefixNormalize.h"
 #include "Net/Ipv4HostRange.h"
+#include "Net/UrlBaseResolve.h"
