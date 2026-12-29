@@ -4,18 +4,23 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 132 |
-| 类型 / 别名 | 392 |
-| 方法 / 函数 | 1529 |
+| 头文件 | 192 |
+| 类型 / 别名 | 452 |
+| 方法 / 函数 | 1890 |
 | 字段 | 611 |
 | 枚举值 | 462 |
-| 符号总数 | 2994 |
-| 已文档化 | 2994 |
+| 符号总数 | 3415 |
+| 已文档化 | 3415 |
 
 ## 头文件
 
 - `ASL/Net/AcceptLanguageParse.h`
+- `ASL/Net/AuthBasicCodec.h`
+- `ASL/Net/AuthBearerToken.h`
+- `ASL/Net/CidrListMatch.h`
+- `ASL/Net/CircuitBreakerState.h`
 - `ASL/Net/CoapMessage.h`
+- `ASL/Net/ConnectionPoolPolicy.h`
 - `ASL/Net/ContentDisposition.h`
 - `ASL/Net/ContentTypeParse.h`
 - `ASL/Net/CookieList.h`
@@ -23,6 +28,9 @@
 - `ASL/Net/DhcpPacket.h`
 - `ASL/Net/DigestAuth.h`
 - `ASL/Net/DnsCache.h`
+- `ASL/Net/DnsNameValidate.h`
+- `ASL/Net/DnsRecordFormat.h`
+- `ASL/Net/GitSmartHttpParse.h`
 - `ASL/Net/HeaderCaseNorm.h`
 - `ASL/Net/HeaderMapKernels.h`
 - `ASL/Net/HeaderNameLookup.h`
@@ -34,79 +42,131 @@
 - `ASL/Net/HostPortSplit.h`
 - `ASL/Net/HostnameMatch.h`
 - `ASL/Net/Http3Frame.h`
+- `ASL/Net/HttpAcceptParse.h`
+- `ASL/Net/HttpAuthChallenge.h`
 - `ASL/Net/HttpBearer.h`
 - `ASL/Net/HttpCacheControl.h`
+- `ASL/Net/HttpCacheKey.h`
+- `ASL/Net/HttpCookieBuild.h`
 - `ASL/Net/HttpDateEpoch.h`
+- `ASL/Net/HttpDateParseLite.h`
 - `ASL/Net/HttpETag.h`
 - `ASL/Net/HttpFieldSplit.h`
 - `ASL/Net/HttpForwardedFor.h`
+- `ASL/Net/HttpHeaderBuild.h`
 - `ASL/Net/HttpHeaderKernels.h`
 - `ASL/Net/HttpHeaderScan.h`
 - `ASL/Net/HttpLanguage.h`
+- `ASL/Net/HttpMediaTypeParse.h`
 - `ASL/Net/HttpMethodClassify.h`
 - `ASL/Net/HttpMethodTable.h`
 - `ASL/Net/HttpMiddleware.h`
+- `ASL/Net/HttpMultipartBuild.h`
 - `ASL/Net/HttpQueryScan.h`
 - `ASL/Net/HttpRangeHeader.h`
+- `ASL/Net/HttpRangeMerge.h`
 - `ASL/Net/HttpRequestLine.h`
+- `ASL/Net/HttpRetryPolicy.h`
 - `ASL/Net/HttpRouter.h`
 - `ASL/Net/HttpStatusClass.h`
+- `ASL/Net/HttpStatusReason.h`
 - `ASL/Net/HttpStatusText.h`
+- `ASL/Net/HttpTrailerParse.h`
 - `ASL/Net/HttpVersionParse.h`
 - `ASL/Net/HttpViaParse.h`
 - `ASL/Net/Icmpv6Packet.h`
 - `ASL/Net/ImapParser.h`
+- `ASL/Net/IpAddressClassify.h`
 - `ASL/Net/IpPrefixKernels.h`
+- `ASL/Net/IpPrefixNormalize.h`
 - `ASL/Net/Ipv4CidrMatch.h`
+- `ASL/Net/Ipv4HostRange.h`
 - `ASL/Net/Ipv4Kernels.h`
+- `ASL/Net/Ipv4SubnetInfo.h`
+- `ASL/Net/Ipv6AddressParse.h`
 - `ASL/Net/Ipv6BracketStrip.h`
 - `ASL/Net/Ipv6CompressLite.h`
 - `ASL/Net/IrcMessage.h`
 - `ASL/Net/JsonRpcDispatcher.h`
+- `ASL/Net/LineDelimiterFraming.h`
+- `ASL/Net/LoadBalancerPick.h`
 - `ASL/Net/MacAddress.h`
+- `ASL/Net/MacAddressParse.h`
 - `ASL/Net/MacKernels.h`
 - `ASL/Net/MemcachedText.h`
 - `ASL/Net/MimeTypeTable.h`
 - `ASL/Net/MimeTypes.h`
 - `ASL/Net/ModbusFrame.h`
+- `ASL/Net/MqttTopicMatch.h`
+- `ASL/Net/MqttVarintCodec.h`
 - `ASL/Net/Net.h`
 - `ASL/Net/NetworkAddressing.h`
+- `ASL/Net/NetworkByteOrder.h`
 - `ASL/Net/NetworkProtocols.h`
 - `ASL/Net/NtpPacket.h`
+- `ASL/Net/OriginPolicyCheck.h`
 - `ASL/Net/PacketScanPerfKernels.h`
 - `ASL/Net/PortListKernels.h`
+- `ASL/Net/PortRangeParse.h`
 - `ASL/Net/ProxyProtocol.h`
+- `ASL/Net/ProxyProtocolV2.h`
+- `ASL/Net/ProxyUrlParse.h`
 - `ASL/Net/QpackStatic.h`
 - `ASL/Net/QueryKeyScan.h`
 - `ASL/Net/QueryStringBuilder.h`
 - `ASL/Net/QuicPacket.h`
 - `ASL/Net/RadiusPacket.h`
+- `ASL/Net/RateLimiterSlidingWindow.h`
+- `ASL/Net/RateLimiterTokenBucket.h`
 - `ASL/Net/RedisResp.h`
 - `ASL/Net/RtcpPacket.h`
+- `ASL/Net/RtpHeaderParse.h`
 - `ASL/Net/RtpPacket.h`
+- `ASL/Net/SecurityHeaderBuild.h`
 - `ASL/Net/SipMessage.h`
+- `ASL/Net/SmtpAddressParse.h`
 - `ASL/Net/SmtpReplyParse.h`
 - `ASL/Net/SnmpMessage.h`
+- `ASL/Net/SntpTimestamp.h`
+- `ASL/Net/SocketAddressFormat.h`
 - `ASL/Net/Socks5.h`
+- `ASL/Net/Socks5Handshake.h`
 - `ASL/Net/SseWriter.h`
+- `ASL/Net/SshHostKeyFormat.h`
 - `ASL/Net/StatusLineSplit.h`
 - `ASL/Net/Stun.h`
+- `ASL/Net/StunAttributeParse.h`
+- `ASL/Net/SubnetMaskOps.h`
 - `ASL/Net/Syslog.h`
+- `ASL/Net/TcpFrameFraming.h`
 - `ASL/Net/TftpPacket.h`
+- `ASL/Net/TlsCertFingerprint.h`
+- `ASL/Net/TlsCipherSuite.h`
 - `ASL/Net/TurnMessage.h`
 - `ASL/Net/Uri.h`
 - `ASL/Net/UriBuilder.h`
+- `ASL/Net/UrlAuthorityParse.h`
+- `ASL/Net/UrlBaseResolve.h`
 - `ASL/Net/UrlDecodeKernels.h`
+- `ASL/Net/UrlEmailParse.h`
+- `ASL/Net/UrlFragmentParse.h`
 - `ASL/Net/UrlHostExtract.h`
+- `ASL/Net/UrlHostLabelCheck.h`
+- `ASL/Net/UrlPathCombine.h`
 - `ASL/Net/UrlPathNormalize.h`
 - `ASL/Net/UrlPercentDecode.h`
+- `ASL/Net/UrlPercentFast.h`
 - `ASL/Net/UrlPortNormalize.h`
 - `ASL/Net/UrlQueryHasKey.h`
+- `ASL/Net/UrlQueryMerge.h`
+- `ASL/Net/UrlQuerySort.h`
 - `ASL/Net/UrlScanKernels.h`
 - `ASL/Net/UrlSchemeScan.h`
+- `ASL/Net/UrlSchemeValidate.h`
 - `ASL/Net/UrlUserInfoSplit.h`
 - `ASL/Net/Web.h`
 - `ASL/Net/WebClient.h`
+- `ASL/Net/WebSocketFrameLite.h`
 - `ASL/Net/Html/HtmlParser.h`
 - `ASL/Net/Http/CachePolicy.h`
 - `ASL/Net/Http/Chunked.h`
@@ -201,6 +261,300 @@ static SizeType BestIndex(const double* qualities, SizeType count) noexcept
 - 参数 `qualities`：权重数组。
 - 参数 `count`：条目数。
 - 返回：下标。
+## ASL/Net/AuthBasicCodec.h
+
+#### `AuthBasicCodec`（类型）
+
+```cpp
+class AuthBasicCodec final {
+```
+
+HTTP Basic 认证凭据编解码工具。
+
+#### `AuthBasicCodec::AuthBasicCodec`（方法）
+
+```cpp
+AuthBasicCodec()
+```
+
+静态工具类，禁止实例化。
+
+#### `AuthBasicCodec::Encode`（方法）
+
+```cpp
+static String Encode(StringView user, StringView password) noexcept
+```
+
+将用户名与密码编码为 Base64 凭据。
+
+- 参数 `user`：用户名。
+- 参数 `password`：密码。
+- 返回：Base64 文本。
+#### `AuthBasicCodec::Decode`（方法）
+
+```cpp
+static bool Decode(StringView base64, String& raw) noexcept
+```
+
+解码 Base64 凭据文本。
+
+- 参数 `base64`：Base64 文本。
+- 参数 `raw`：输出 user:password 文本。
+- 返回：解码成功返回 true。
+#### `AuthBasicCodec::ParseCredentials`（方法）
+
+```cpp
+static bool ParseCredentials(StringView base64, String& user, String& password) noexcept
+```
+
+解码并拆分 Base64 凭据为用户名与密码。
+
+- 参数 `base64`：Base64 凭据。
+- 参数 `user`：输出用户名。
+- 参数 `password`：输出密码。
+- 返回：解析成功返回 true。
+#### `AuthBasicCodec::IsBasicHeader`（方法）
+
+```cpp
+static bool IsBasicHeader(StringView header) noexcept
+```
+
+判断 Authorization 头是否为 Basic 方案。
+
+- 参数 `header`：Authorization 头值。
+- 返回：Basic 方案返回 true。
+#### `AuthBasicCodec::Header`（方法）
+
+```cpp
+static String Header(StringView user, StringView password) noexcept
+```
+
+构造完整 Authorization: Basic 头值。
+
+- 参数 `user`：用户名。
+- 参数 `password`：密码。
+- 返回：形如 Basic 后接 Base64 凭据的头值。
+## ASL/Net/AuthBearerToken.h
+
+#### `AuthBearerToken`（类型）
+
+```cpp
+class AuthBearerToken final {
+```
+
+Bearer 令牌提取与轻量声明检查工具。
+
+#### `AuthBearerToken::AuthBearerToken`（方法）
+
+```cpp
+AuthBearerToken()
+```
+
+静态工具类，禁止实例化。
+
+#### `AuthBearerToken::Extract`（方法）
+
+```cpp
+static bool Extract(StringView header, String& token) noexcept
+```
+
+从 Authorization: Bearer 头提取令牌文本。
+
+- 参数 `header`：Authorization 头值。
+- 参数 `token`：输出令牌。
+- 返回：提取成功返回 true。
+#### `AuthBearerToken::IsJwtShape`（方法）
+
+```cpp
+static bool IsJwtShape(StringView token) noexcept
+```
+
+判断令牌是否具备 JWT 三段点分结构。
+
+- 参数 `token`：令牌文本。
+- 返回：三段非空且仅含 base64url 字符返回 true。
+#### `AuthBearerToken::PayloadSegment`（方法）
+
+```cpp
+static StringView PayloadSegment(StringView token) noexcept
+```
+
+提取 JWT 第二段载荷文本。
+
+- 参数 `token`：JWT 文本。
+- 返回：载荷段视图；结构非法返回空视图。
+#### `AuthBearerToken::ParseNumericClaim`（方法）
+
+```cpp
+static Int64 ParseNumericClaim(StringView payload, StringView key) noexcept
+```
+
+在 JSON 载荷中查找数值型声明（如 exp、iat）。
+
+- 参数 `payload`：JWT 载荷 JSON。
+- 参数 `key`：声明名。
+- 返回：数值；未找到返回 -1。
+#### `AuthBearerToken::IsExpiredClaim`（方法）
+
+```cpp
+static bool IsExpiredClaim(StringView payload, Int64 nowEpoch) noexcept
+```
+
+按 exp 声明判断令牌是否过期。
+
+- 参数 `payload`：JWT 载荷 JSON。
+- 参数 `nowEpoch`：当前 Unix 秒。
+- 返回：含 exp 且已过期返回 true；无 exp 返回 false。
+## ASL/Net/CidrListMatch.h
+
+#### `CidrListMatch`（类型）
+
+```cpp
+class CidrListMatch final {
+```
+
+CIDR 列表匹配与最长前缀查找工具。
+
+#### `CidrListMatch::CidrListMatch`（方法）
+
+```cpp
+CidrListMatch()
+```
+
+静态工具类，禁止实例化。
+
+#### `CidrListMatch::ParseCidr`（方法）
+
+```cpp
+static bool ParseCidr(StringView text, UInt32& network, Int32& prefix) noexcept
+```
+
+解析 IPv4 CIDR 文本。
+
+- 参数 `text`：形如 10.0.0.0/8 的文本。
+- 参数 `network`：输出网络地址。
+- 参数 `prefix`：输出前缀长度。
+- 返回：解析成功返回 true。
+#### `CidrListMatch::Matches`（方法）
+
+```cpp
+static bool Matches(StringView cidr, UInt32 address) noexcept
+```
+
+判断地址是否匹配单条 CIDR 规则。
+
+- 参数 `cidr`：CIDR 文本。
+- 参数 `address`：IPv4 地址整数。
+- 返回：匹配返回 true；规则非法返回 false。
+#### `CidrListMatch::LongestPrefix`（方法）
+
+```cpp
+static Int32 LongestPrefix(const Collections::List<StringView>& cidrs, UInt32 address) noexcept
+```
+
+在 CIDR 列表中查找匹配地址的最长前缀。
+
+- 参数 `cidrs`：CIDR 文本列表。
+- 参数 `address`：IPv4 地址整数。
+- 返回：最长前缀长度；无匹配返回 -1。
+#### `CidrListMatch::Normalize`（方法）
+
+```cpp
+static String Normalize(StringView cidr) noexcept
+```
+
+将 CIDR 规范化为主机位清零的标准文本。
+
+- 参数 `cidr`：CIDR 文本。
+- 返回：规范化文本；输入非法返回空串。
+#### `CidrListMatch::ContainsAny`（方法）
+
+```cpp
+static bool ContainsAny(const Collections::List<StringView>& cidrs, UInt32 address) noexcept
+```
+
+判断地址是否命中 CIDR 列表中的任意规则。
+
+- 参数 `cidrs`：CIDR 文本列表。
+- 参数 `address`：IPv4 地址整数。
+- 返回：命中任意规则返回 true。
+## ASL/Net/CircuitBreakerState.h
+
+#### `CircuitBreakerState`（类型）
+
+```cpp
+class CircuitBreakerState final {
+```
+
+熔断器状态转换工具。
+
+#### `CircuitBreakerState::CircuitBreakerState`（方法）
+
+```cpp
+CircuitBreakerState()
+```
+
+静态工具类，禁止实例化。
+
+#### `CircuitBreakerState::ShouldOpen`（方法）
+
+```cpp
+static bool ShouldOpen(SizeType consecutiveFailures, SizeType threshold) noexcept
+```
+
+判断连续失败数是否达到熔断阈值。
+
+- 参数 `consecutiveFailures`：连续失败次数。
+- 参数 `threshold`：熔断阈值。
+- 返回：应打开熔断返回 true。
+#### `CircuitBreakerState::ShouldHalfOpen`（方法）
+
+```cpp
+static bool ShouldHalfOpen(Int64 openedAtMs, Int64 nowMs, Int64 coolDownMs) noexcept
+```
+
+判断冷却期是否已结束可进入半开探测。
+
+- 参数 `openedAtMs`：熔断打开时间戳。
+- 参数 `nowMs`：当前时间戳。
+- 参数 `coolDownMs`：冷却毫秒数。
+- 返回：允许半开返回 true。
+#### `CircuitBreakerState::ShouldClose`（方法）
+
+```cpp
+static bool ShouldClose(SizeType halfOpenSuccesses, SizeType requiredSuccesses) noexcept
+```
+
+判断半开探测成功数是否足以闭合熔断器。
+
+- 参数 `halfOpenSuccesses`：半开成功次数。
+- 参数 `requiredSuccesses`：所需成功次数。
+- 返回：应闭合返回 true。
+#### `CircuitBreakerState::NextFailureCount`（方法）
+
+```cpp
+static SizeType NextFailureCount(SizeType current, bool succeeded, SizeType cap) noexcept
+```
+
+按请求结果更新连续失败计数。
+
+- 参数 `current`：当前连续失败数。
+- 参数 `succeeded`：本次是否成功。
+- 参数 `cap`：计数上限。
+- 返回：更新后的失败计数。
+#### `CircuitBreakerState::AllowsRequest`（方法）
+
+```cpp
+static bool AllowsRequest(bool open, Int64 openedAtMs, Int64 nowMs, Int64 coolDownMs) noexcept
+```
+
+判断当前状态下是否允许请求通过。
+
+- 参数 `open`：是否处于熔断打开状态。
+- 参数 `openedAtMs`：打开时间戳。
+- 参数 `nowMs`：当前时间戳。
+- 参数 `coolDownMs`：冷却毫秒数。
+- 返回：允许返回 true。
 ## ASL/Net/CoapMessage.h
 
 #### `CoapType`（类型）
@@ -406,6 +760,83 @@ static bool FindOption(const CoapMessage& message, UInt32 number, const CoapOpti
 - 参数 `number`：选项编号。
 - 参数 `option`：输出指针；未找到时保持原值。
 - 返回：找到时返回 true。
+## ASL/Net/ConnectionPoolPolicy.h
+
+#### `ConnectionPoolPolicy`（类型）
+
+```cpp
+class ConnectionPoolPolicy final {
+```
+
+连接池容量与空闲回收策略工具。
+
+#### `ConnectionPoolPolicy::ConnectionPoolPolicy`（方法）
+
+```cpp
+ConnectionPoolPolicy()
+```
+
+静态工具类，禁止实例化。
+
+#### `ConnectionPoolPolicy::EffectiveSize`（方法）
+
+```cpp
+static SizeType EffectiveSize(SizeType requested, SizeType minSize, SizeType maxSize) noexcept
+```
+
+把请求连接数钳制到池容量上下界。
+
+- 参数 `requested`：期望容量。
+- 参数 `minSize`：最小容量。
+- 参数 `maxSize`：最大容量。
+- 返回：有效容量。
+#### `ConnectionPoolPolicy::ShouldEvict`（方法）
+
+```cpp
+static bool ShouldEvict(Int64 idleMs, Int64 maxIdleMs, SizeType current, SizeType minSize) noexcept
+```
+
+判断空闲连接是否应被回收。
+
+- 参数 `idleMs`：已空闲毫秒。
+- 参数 `maxIdleMs`：最大空闲毫秒。
+- 参数 `current`：当前连接数。
+- 参数 `minSize`：最小保活连接数。
+- 返回：应回收返回 true。
+#### `ConnectionPoolPolicy::ScaleUp`（方法）
+
+```cpp
+static SizeType ScaleUp(SizeType current, SizeType pending, SizeType maxSize) noexcept
+```
+
+按等待请求数计算需要扩容的连接数。
+
+- 参数 `current`：当前连接数。
+- 参数 `pending`：等待请求数。
+- 参数 `maxSize`：最大容量。
+- 返回：目标连接数。
+#### `ConnectionPoolPolicy::Utilization`（方法）
+
+```cpp
+static double Utilization(SizeType active, SizeType capacity) noexcept
+```
+
+计算连接池使用率。
+
+- 参数 `active`：活跃连接数。
+- 参数 `capacity`：总容量。
+- 返回：0 到 1 的使用率；容量为 0 返回 0。
+#### `ConnectionPoolPolicy::IsSaturated`（方法）
+
+```cpp
+static bool IsSaturated(SizeType active, SizeType capacity) noexcept
+```
+
+判断连接池是否已满载。
+
+- 参数 `active`：活跃连接数。
+- 参数 `capacity`：总容量。
+- 返回：满载返回 true。
 ## ASL/Net/ContentDisposition.h
 
 #### `ContentDisposition`（类型）
@@ -1428,6 +1859,221 @@ void Clear() noexcept
 
 清空全部条目（含未过期条目）
 
+## ASL/Net/DnsNameValidate.h
+
+#### `DnsNameValidate`（类型）
+
+```cpp
+class DnsNameValidate final {
+```
+
+DNS 域名与标签合法性工具。
+
+#### `DnsNameValidate::DnsNameValidate`（方法）
+
+```cpp
+DnsNameValidate()
+```
+
+静态工具类，禁止实例化。
+
+#### `DnsNameValidate::IsValidLabel`（方法）
+
+```cpp
+static bool IsValidLabel(StringView label) noexcept
+```
+
+校验 DNS 标签（1-63 字节 LDH 规则）。
+
+- 参数 `label`：标签文本。
+- 返回：合法返回 true。
+#### `DnsNameValidate::IsValidName`（方法）
+
+```cpp
+static bool IsValidName(StringView name) noexcept
+```
+
+校验完整 DNS 域名（允许结尾根点）。
+
+- 参数 `name`：域名文本。
+- 返回：合法返回 true。
+#### `DnsNameValidate::IsIdnAce`（方法）
+
+```cpp
+static bool IsIdnAce(StringView name) noexcept
+```
+
+判断域名是否包含 punycode ACE 前缀。
+
+- 参数 `name`：域名文本。
+- 返回：含 xn-- 标签返回 true。
+#### `DnsNameValidate::IsWildcard`（方法）
+
+```cpp
+static bool IsWildcard(StringView name) noexcept
+```
+
+判断是否为通配符证书域名（首标签为星号）。
+
+- 参数 `name`：域名文本。
+- 返回：以星号标签开头返回 true。
+#### `DnsNameValidate::LabelCount`（方法）
+
+```cpp
+static SizeType LabelCount(StringView name) noexcept
+```
+
+统计域名标签数量。
+
+- 参数 `name`：域名文本。
+- 返回：标签数。
+## ASL/Net/DnsRecordFormat.h
+
+#### `DnsRecordFormat`（类型）
+
+```cpp
+class DnsRecordFormat final {
+```
+
+DNS 资源记录文本格式化工具。
+
+#### `DnsRecordFormat::DnsRecordFormat`（方法）
+
+```cpp
+DnsRecordFormat()
+```
+
+静态工具类，禁止实例化。
+
+#### `DnsRecordFormat::A`（方法）
+
+```cpp
+static String A(StringView name, UInt32 address, UInt32 ttl) noexcept
+```
+
+格式化 A 记录文本。
+
+- 参数 `name`：域名。
+- 参数 `address`：IPv4 地址。
+- 参数 `ttl`：存活秒数。
+- 返回：形如 name ttl IN A x.x.x.x 的记录行。
+#### `DnsRecordFormat::Aaaa`（方法）
+
+```cpp
+static String Aaaa(StringView name, StringView ipv6, UInt32 ttl) noexcept
+```
+
+格式化 AAAA 记录文本。
+
+- 参数 `name`：域名。
+- 参数 `ipv6`：IPv6 文本。
+- 参数 `ttl`：存活秒数。
+- 返回：AAAA 记录行。
+#### `DnsRecordFormat::Cname`（方法）
+
+```cpp
+static String Cname(StringView name, StringView target, UInt32 ttl) noexcept
+```
+
+格式化 CNAME 记录文本。
+
+- 参数 `name`：域名。
+- 参数 `target`：目标域名。
+- 参数 `ttl`：存活秒数。
+- 返回：CNAME 记录行。
+#### `DnsRecordFormat::Txt`（方法）
+
+```cpp
+static String Txt(StringView name, StringView value, UInt32 ttl) noexcept
+```
+
+格式化 TXT 记录文本（自动加引号）。
+
+- 参数 `name`：域名。
+- 参数 `value`：TXT 内容。
+- 参数 `ttl`：存活秒数。
+- 返回：TXT 记录行。
+#### `DnsRecordFormat::Mx`（方法）
+
+```cpp
+static String Mx(StringView name, StringView exchange, UInt32 preference, UInt32 ttl) noexcept
+```
+
+格式化 MX 记录文本。
+
+- 参数 `name`：域名。
+- 参数 `exchange`：邮件交换主机。
+- 参数 `preference`：优先级。
+- 参数 `ttl`：存活秒数。
+- 返回：MX 记录行。
+## ASL/Net/GitSmartHttpParse.h
+
+#### `GitSmartHttpParse`（类型）
+
+```cpp
+class GitSmartHttpParse final {
+```
+
+Git Smart HTTP 服务路径识别工具。
+
+#### `GitSmartHttpParse::GitSmartHttpParse`（方法）
+
+```cpp
+GitSmartHttpParse()
+```
+
+静态工具类，禁止实例化。
+
+#### `GitSmartHttpParse::IsInfoRefs`（方法）
+
+```cpp
+static bool IsInfoRefs(StringView path) noexcept
+```
+
+判断是否为 info/refs 服务发现路径。
+
+- 参数 `path`：请求路径。
+- 返回：是 info/refs 返回 true。
+#### `GitSmartHttpParse::IsUploadPack`（方法）
+
+```cpp
+static bool IsUploadPack(StringView path) noexcept
+```
+
+判断是否为 git-upload-pack 路径。
+
+- 参数 `path`：请求路径。
+- 返回：是上传包路径返回 true。
+#### `GitSmartHttpParse::IsReceivePack`（方法）
+
+```cpp
+static bool IsReceivePack(StringView path) noexcept
+```
+
+判断是否为 git-receive-pack 路径。
+
+- 参数 `path`：请求路径。
+- 返回：是接收包路径返回 true。
+#### `GitSmartHttpParse::ServiceFromQuery`（方法）
+
+```cpp
+static StringView ServiceFromQuery(StringView query) noexcept
+```
+
+从 info/refs 查询串提取 service 参数。
+
+- 参数 `query`：查询串。
+- 返回：服务名视图；未找到返回空视图。
+#### `GitSmartHttpParse::ContentType`（方法）
+
+```cpp
+static String ContentType(StringView service) noexcept
+```
+
+返回 Git Smart HTTP 对应的 Content-Type。
+
+- 参数 `service`：git-upload-pack 或 git-receive-pack。
+- 返回：Content-Type 头值。
 ## ASL/Net/HeaderCaseNorm.h
 
 #### `HeaderCaseNorm`（类型）
@@ -2402,6 +3048,151 @@ static std::vector<UInt8> BuildMaxPushId(UInt64 pushId)
 
 MAX_PUSH_ID 载荷。
 
+## ASL/Net/HttpAcceptParse.h
+
+#### `HttpAcceptParse`（类型）
+
+```cpp
+class HttpAcceptParse final {
+```
+
+Accept 与质量值协商工具。
+
+#### `HttpAcceptParse::HttpAcceptParse`（方法）
+
+```cpp
+HttpAcceptParse()
+```
+
+静态工具类，禁止实例化。
+
+#### `HttpAcceptParse::ParseMediaRange`（方法）
+
+```cpp
+static bool ParseMediaRange(StringView range, String& type, String& subtype, double& quality) noexcept
+```
+
+解析单个带 q 参数的 Accept 媒体范围。
+
+- 参数 `range`：形如 text/html;q=0.8 的范围。
+- 参数 `type`：输出主类型。
+- 参数 `subtype`：输出子类型。
+- 参数 `quality`：输出质量值。
+- 返回：解析成功返回 true。
+#### `HttpAcceptParse::Matches`（方法）
+
+```cpp
+static bool Matches(StringView range, StringView mediaType) noexcept
+```
+
+判断媒体范围是否匹配具体媒体类型（支持通配符）。
+
+- 参数 `range`：媒体范围（可含 q 参数）。
+- 参数 `mediaType`：形如 text/html 的媒体类型。
+- 返回：匹配返回 true。
+#### `HttpAcceptParse::QualityOf`（方法）
+
+```cpp
+static double QualityOf(StringView header, StringView mediaType) noexcept
+```
+
+计算 Accept 头对指定媒体类型的最佳质量值。
+
+- 参数 `header`：Accept 头值。
+- 参数 `mediaType`：目标媒体类型。
+- 返回：最高质量值；无匹配返回 0。
+#### `HttpAcceptParse::BestOf`（方法）
+
+```cpp
+static StringView BestOf(const Collections::List<StringView>& candidates, StringView header) noexcept
+```
+
+在候选媒体类型中按质量值选出最优项。
+
+- 参数 `candidates`：候选媒体类型列表。
+- 参数 `header`：Accept 头值。
+- 返回：质量最高的候选；全不匹配返回空视图。
+#### `HttpAcceptParse::ParseQ`（方法）
+
+```cpp
+static double ParseQ(StringView text) noexcept
+```
+
+解析单个 q 参数质量值。
+
+- 参数 `text`：形如 q=0.75 或 0.75 的文本。
+- 返回：质量值 0-1；非法返回 -1。
+## ASL/Net/HttpAuthChallenge.h
+
+#### `HttpAuthChallenge`（类型）
+
+```cpp
+class HttpAuthChallenge final {
+```
+
+WWW-Authenticate 挑战头解析工具。
+
+#### `HttpAuthChallenge::HttpAuthChallenge`（方法）
+
+```cpp
+HttpAuthChallenge()
+```
+
+静态工具类，禁止实例化。
+
+#### `HttpAuthChallenge::Scheme`（方法）
+
+```cpp
+static StringView Scheme(StringView challenge) noexcept
+```
+
+提取认证挑战的方案名。
+
+- 参数 `challenge`：WWW-Authenticate 头值。
+- 返回：方案名视图；空输入返回空视图。
+#### `HttpAuthChallenge::IsScheme`（方法）
+
+```cpp
+static bool IsScheme(StringView challenge, StringView expected) noexcept
+```
+
+判断挑战头是否使用指定认证方案。
+
+- 参数 `challenge`：挑战头值。
+- 参数 `expected`：期望方案名。
+- 返回：方案匹配返回 true。
+#### `HttpAuthChallenge::Param`（方法）
+
+```cpp
+static StringView Param(StringView challenge, StringView key) noexcept
+```
+
+提取挑战头中的带引号或无引号参数值。
+
+- 参数 `challenge`：挑战头值。
+- 参数 `key`：参数名。
+- 返回：参数值视图；不存在返回空视图。
+#### `HttpAuthChallenge::HasParam`（方法）
+
+```cpp
+static bool HasParam(StringView challenge, StringView key) noexcept
+```
+
+判断挑战头是否包含指定参数。
+
+- 参数 `challenge`：挑战头值。
+- 参数 `key`：参数名。
+- 返回：包含返回 true。
+#### `HttpAuthChallenge::Realm`（方法）
+
+```cpp
+static StringView Realm(StringView challenge) noexcept
+```
+
+提取挑战头中的 realm 参数。
+
+- 参数 `challenge`：挑战头值。
+- 返回：realm 文本；未指定返回空视图。
 ## ASL/Net/HttpBearer.h
 
 #### `HttpBearer`（类型）
@@ -2482,6 +3273,149 @@ static bool HasDirective(StringView header, StringView name)
 - 参数 `header`：Cache-Control 字段值。
 - 参数 `name`：指令名（大小写不敏感）。
 - 返回：存在返回 true。
+## ASL/Net/HttpCacheKey.h
+
+#### `HttpCacheKey`（类型）
+
+```cpp
+class HttpCacheKey final {
+```
+
+HTTP 缓存键构造与归一化工具。
+
+#### `HttpCacheKey::HttpCacheKey`（方法）
+
+```cpp
+HttpCacheKey()
+```
+
+静态工具类，禁止实例化。
+
+#### `HttpCacheKey::Build`（方法）
+
+```cpp
+static String Build(StringView method, StringView uri, StringView varyHeader) noexcept
+```
+
+由方法、URI 与 Vary 头构造规范缓存键。
+
+- 参数 `method`：请求方法。
+- 参数 `uri`：规范请求 URI。
+- 参数 `varyHeader`：Vary 头值（可空）。
+- 返回：缓存键文本。
+#### `HttpCacheKey::NormalizeVary`（方法）
+
+```cpp
+static String NormalizeVary(StringView vary) noexcept
+```
+
+将 Vary 头字段名去重并转为小写逗号分隔。
+
+- 参数 `vary`：Vary 头值。
+- 返回：规范化后的 Vary 文本。
+#### `HttpCacheKey::Hash`（方法）
+
+```cpp
+static UInt64 Hash(StringView key) noexcept
+```
+
+对缓存键计算稳定 64 位哈希。
+
+- 参数 `key`：缓存键文本。
+- 返回：64 位哈希值。
+#### `HttpCacheKey::IsVaryStar`（方法）
+
+```cpp
+static bool IsVaryStar(StringView vary) noexcept
+```
+
+判断 Vary 头是否包含通配符星号。
+
+- 参数 `vary`：Vary 头值。
+- 返回：含星号返回 true。
+#### `HttpCacheKey::IsCacheableMethod`（方法）
+
+```cpp
+static bool IsCacheableMethod(StringView method) noexcept
+```
+
+判断请求方法是否允许响应缓存。
+
+- 参数 `method`：请求方法。
+- 返回：GET 或 HEAD 返回 true。
+## ASL/Net/HttpCookieBuild.h
+
+#### `HttpCookieBuild`（类型）
+
+```cpp
+class HttpCookieBuild final {
+```
+
+Set-Cookie 响应头构造与解析工具。
+
+#### `HttpCookieBuild::HttpCookieBuild`（方法）
+
+```cpp
+HttpCookieBuild()
+```
+
+静态工具类，禁止实例化。
+
+#### `HttpCookieBuild::Build`（方法）
+
+```cpp
+static String Build(StringView name, StringView value, bool httpOnly, bool secure, StringView sameSite) noexcept
+```
+
+构造 Set-Cookie 头值。
+
+- 参数 `name`：Cookie 名。
+- 参数 `value`：Cookie 值。
+- 参数 `httpOnly`：是否 HttpOnly。
+- 参数 `secure`：是否 Secure。
+- 参数 `sameSite`：SameSite 属性值，可空。
+- 返回：Set-Cookie 头值文本。
+#### `HttpCookieBuild::NameOf`（方法）
+
+```cpp
+static StringView NameOf(StringView setCookie) noexcept
+```
+
+提取 Set-Cookie 中的 Cookie 名。
+
+- 参数 `setCookie`：Set-Cookie 头值。
+- 返回：Cookie 名视图；格式非法返回空视图。
+#### `HttpCookieBuild::ValueOf`（方法）
+
+```cpp
+static StringView ValueOf(StringView setCookie) noexcept
+```
+
+提取 Set-Cookie 中的 Cookie 值。
+
+- 参数 `setCookie`：Set-Cookie 头值。
+- 返回：Cookie 值视图；格式非法返回空视图。
+#### `HttpCookieBuild::HasAttribute`（方法）
+
+```cpp
+static bool HasAttribute(StringView setCookie, StringView attribute) noexcept
+```
+
+判断 Set-Cookie 是否设置指定属性（大小写不敏感）。
+
+- 参数 `setCookie`：Set-Cookie 头值。
+- 参数 `attribute`：属性名，如 HttpOnly。
+- 返回：包含返回 true。
+#### `HttpCookieBuild::IsValidName`（方法）
+
+```cpp
+static bool IsValidName(StringView name) noexcept
+```
+
+校验 Cookie 名是否为合法 HTTP token。
+
+- 参数 `name`：Cookie 名。
+- 返回：合法返回 true。
 ## ASL/Net/HttpDateEpoch.h
 
 #### `HttpDateEpoch`（类型）
@@ -2542,6 +3476,78 @@ static StringView MonthName(UInt32 month) noexcept
 
 - 参数 `month`：月份（1-12）。
 - 返回：缩写；非法返回空视图。
+## ASL/Net/HttpDateParseLite.h
+
+#### `HttpDateParseLite`（类型）
+
+```cpp
+class HttpDateParseLite final {
+```
+
+HTTP 日期解析与 IMF-fixdate 格式化工具。
+
+#### `HttpDateParseLite::HttpDateParseLite`（方法）
+
+```cpp
+HttpDateParseLite()
+```
+
+静态工具类，禁止实例化。
+
+#### `HttpDateParseLite::ParseImfFixdate`（方法）
+
+```cpp
+static bool ParseImfFixdate(StringView text, Int64& epoch) noexcept
+```
+
+解析 IMF-fixdate 文本为 Unix 秒时间戳。
+
+- 参数 `text`：形如 Sun, 06 Nov 1994 08:49:37 GMT 的日期。
+- 参数 `epoch`：输出 Unix 秒。
+- 返回：解析成功返回 true。
+#### `HttpDateParseLite::DaysFromCivil`（方法）
+
+```cpp
+static Int64 DaysFromCivil(Int32 year, Int32 month, Int32 day) noexcept
+```
+
+将公历年月日转换为自 1970-01-01 起的天数。
+
+- 参数 `year`：年份。
+- 参数 `month`：月份（1-12）。
+- 参数 `day`：日期（1-31）。
+- 返回：天数；可含负值。
+#### `HttpDateParseLite::FormatImfFixdate`（方法）
+
+```cpp
+static String FormatImfFixdate(Int64 epoch) noexcept
+```
+
+将 Unix 秒格式化为 IMF-fixdate 文本。
+
+- 参数 `epoch`：Unix 秒时间戳。
+- 返回：形如 Sun, 06 Nov 1994 08:49:37 GMT 的文本。
+#### `HttpDateParseLite::IsHttpDate`（方法）
+
+```cpp
+static bool IsHttpDate(StringView text) noexcept
+```
+
+判断文本是否为合法 IMF-fixdate。
+
+- 参数 `text`：日期文本。
+- 返回：合法返回 true。
+#### `HttpDateParseLite::IsExpired`（方法）
+
+```cpp
+static bool IsExpired(Int64 epoch, Int64 nowEpoch) noexcept
+```
+
+判断日期时间戳是否已过期。
+
+- 参数 `epoch`：目标时间戳。
+- 参数 `nowEpoch`：当前时间戳。
+- 返回：已过期返回 true。
 ## ASL/Net/HttpETag.h
 
 #### `HttpETag`（类型）
@@ -2665,6 +3671,75 @@ static bool FirstClient(StringView header, String& address)
 - 参数 `header`：X-Forwarded-For 值。
 - 参数 `address`：输出地址。
 - 返回：存在有效条目返回 true。
+## ASL/Net/HttpHeaderBuild.h
+
+#### `HttpHeaderBuild`（类型）
+
+```cpp
+class HttpHeaderBuild final {
+```
+
+HTTP 头行拼装与多值管理工具。
+
+#### `HttpHeaderBuild::HttpHeaderBuild`（方法）
+
+```cpp
+HttpHeaderBuild()
+```
+
+静态工具类，禁止实例化。
+
+#### `HttpHeaderBuild::FieldLine`（方法）
+
+```cpp
+static String FieldLine(StringView name, StringView value) noexcept
+```
+
+拼装单条 HTTP 头行（含尾部 CRLF）。
+
+- 参数 `name`：头字段名。
+- 参数 `value`：头字段值。
+- 返回：形如 Name: value 的头行。
+#### `HttpHeaderBuild::JoinValues`（方法）
+
+```cpp
+static String JoinValues(const Collections::List<StringView>& values) noexcept
+```
+
+用逗号与空格连接多个同名字段值。
+
+- 参数 `values`：字段值列表。
+- 返回：合并后的单个头值。
+#### `HttpHeaderBuild::IsToken`（方法）
+
+```cpp
+static bool IsToken(StringView text) noexcept
+```
+
+按 RFC7230 校验 HTTP token 字符集合。
+
+- 参数 `text`：待校验文本。
+- 返回：非空且全为 token 字符返回 true。
+#### `HttpHeaderBuild::HasCRLFInjection`（方法）
+
+```cpp
+static bool HasCRLFInjection(StringView text) noexcept
+```
+
+检测头值中是否存在 CR 或 LF 注入字符。
+
+- 参数 `text`：头字段值。
+- 返回：含 CR 或 LF 返回 true。
+#### `HttpHeaderBuild::CountFields`（方法）
+
+```cpp
+static SizeType CountFields(StringView block) noexcept
+```
+
+统计头部块中的头行数量。
+
+- 参数 `block`：以 CRLFCRLF 结尾的头部文本。
+- 返回：非空头行数量。
 ## ASL/Net/HttpHeaderKernels.h
 
 #### `HttpHeaderKernels`（类型）
@@ -2887,6 +3962,77 @@ static bool Best(StringView acceptLanguage, const StringView* supported, SizeTyp
 - 参数 `supportedCount`：支持语言数量。
 - 参数 `matched`：输出命中的支持语言标签。
 - 返回：找到 q>0 的匹配返回 true。
+## ASL/Net/HttpMediaTypeParse.h
+
+#### `HttpMediaTypeParse`（类型）
+
+```cpp
+class HttpMediaTypeParse final {
+```
+
+Content-Type 媒体类型与参数解析工具。
+
+#### `HttpMediaTypeParse::HttpMediaTypeParse`（方法）
+
+```cpp
+HttpMediaTypeParse()
+```
+
+静态工具类，禁止实例化。
+
+#### `HttpMediaTypeParse::Split`（方法）
+
+```cpp
+static bool Split(StringView header, String& type, String& subtype) noexcept
+```
+
+拆分媒体类型主类型与子类型（忽略参数）。
+
+- 参数 `header`：Content-Type 头值。
+- 参数 `type`：输出主类型。
+- 参数 `subtype`：输出子类型。
+- 返回：解析成功返回 true。
+#### `HttpMediaTypeParse::Parameter`（方法）
+
+```cpp
+static StringView Parameter(StringView header, StringView key) noexcept
+```
+
+提取媒体类型参数值（大小写不敏感）。
+
+- 参数 `header`：Content-Type 头值。
+- 参数 `key`：参数名，如 charset。
+- 返回：参数值；未找到返回空视图。
+#### `HttpMediaTypeParse::Charset`（方法）
+
+```cpp
+static StringView Charset(StringView header) noexcept
+```
+
+提取 Content-Type 的 charset 参数。
+
+- 参数 `header`：Content-Type 头值。
+- 返回：字符集名；未指定返回空视图。
+#### `HttpMediaTypeParse::IsJson`（方法）
+
+```cpp
+static bool IsJson(StringView header) noexcept
+```
+
+判断是否为 application/json 类型（含 +json 后缀）。
+
+- 参数 `header`：Content-Type 头值。
+- 返回：JSON 类型返回 true。
+#### `HttpMediaTypeParse::StripParameters`（方法）
+
+```cpp
+static String StripParameters(StringView header) noexcept
+```
+
+返回不含分号参数的纯媒体类型。
+
+- 参数 `header`：Content-Type 头值。
+- 返回：纯媒体类型文本。
 ## ASL/Net/HttpMethodClassify.h
 
 #### `HttpMethodClassify`（类型）
@@ -3360,6 +4506,80 @@ static HttpMiddleware MakeRequireHeader(const String& headerName)
 
 - 参数 `headerName`：请求头名。
 - 返回：中间件。
+## ASL/Net/HttpMultipartBuild.h
+
+#### `HttpMultipartBuild`（类型）
+
+```cpp
+class HttpMultipartBuild final {
+```
+
+multipart/form-data 报文构建工具。
+
+#### `HttpMultipartBuild::HttpMultipartBuild`（方法）
+
+```cpp
+HttpMultipartBuild()
+```
+
+静态工具类，禁止实例化。
+
+#### `HttpMultipartBuild::Boundary`（方法）
+
+```cpp
+static String Boundary(UInt32 seed) noexcept
+```
+
+由种子生成确定性 multipart 边界字符串。
+
+- 参数 `seed`：种子值。
+- 返回：边界文本（不含前导双横线）。
+#### `HttpMultipartBuild::Part`（方法）
+
+```cpp
+static String Part(StringView name, StringView body, StringView boundary) noexcept
+```
+
+构造单个 multipart 文本部件。
+
+- 参数 `name`：表单字段名。
+- 参数 `body`：部件内容。
+- 参数 `boundary`：边界文本。
+- 返回：部件文本（含首尾 CRLF）。
+#### `HttpMultipartBuild::FilePart`（方法）
+
+```cpp
+static String FilePart(StringView name, StringView filename, StringView contentType, StringView body, StringView boundary) noexcept
+```
+
+构造带文件名与内容类型的 multipart 文件部件。
+
+- 参数 `name`：字段名。
+- 参数 `filename`：文件名。
+- 参数 `contentType`：MIME 类型。
+- 参数 `body`：文件内容。
+- 参数 `boundary`：边界文本。
+- 返回：文件部件文本。
+#### `HttpMultipartBuild::Close`（方法）
+
+```cpp
+static String Close(StringView boundary) noexcept
+```
+
+构造 multipart 结束边界行。
+
+- 参数 `boundary`：边界文本。
+- 返回：结束行文本。
+#### `HttpMultipartBuild::ContentType`（方法）
+
+```cpp
+static String ContentType(StringView boundary) noexcept
+```
+
+构造 multipart/form-data 的 Content-Type 头值。
+
+- 参数 `boundary`：边界文本。
+- 返回：Content-Type 头值。
 ## ASL/Net/HttpQueryScan.h
 
 #### `HttpQueryParam`（类型）
@@ -3585,6 +4805,80 @@ static SizeType Format(const Range& range, String& output)
 - 参数 `range`：范围信息。
 - 参数 `output`：输出字符串（先清空）。
 - 返回：输出字节数。
+## ASL/Net/HttpRangeMerge.h
+
+#### `HttpRangeMerge`（类型）
+
+```cpp
+class HttpRangeMerge final {
+```
+
+HTTP Range 区间合并与校验工具。
+
+#### `HttpRangeMerge::HttpRangeMerge`（方法）
+
+```cpp
+HttpRangeMerge()
+```
+
+静态工具类，禁止实例化。
+
+#### `HttpRangeMerge::ParseRange`（方法）
+
+```cpp
+static bool ParseRange(StringView text, UInt64& start, UInt64& end) noexcept
+```
+
+解析 bytes=start-end 形式单区间。
+
+- 参数 `text`：Range 头值。
+- 参数 `start`：输出起始偏移。
+- 参数 `end`：输出闭区间结束偏移。
+- 返回：解析成功返回 true。
+#### `HttpRangeMerge::ClampEnd`（方法）
+
+```cpp
+static UInt64 ClampEnd(UInt64 start, UInt64 end, UInt64 totalLength) noexcept
+```
+
+把范围结束偏移钳制到资源长度内。
+
+- 参数 `start`：起始偏移。
+- 参数 `end`：请求的结束偏移。
+- 参数 `totalLength`：资源总长度。
+- 返回：钳制后的闭区间结束偏移；起点越界返回 start-1。
+#### `HttpRangeMerge::Merge`（方法）
+
+```cpp
+static bool Merge(Collections::List<std::pair<UInt64, UInt64>>& ranges) noexcept
+```
+
+就地合并重叠或相邻的闭区间并按起点排序。
+
+- 参数 `ranges`：待合并区间列表。
+- 返回：发生合并返回 true。
+#### `HttpRangeMerge::TotalBytes`（方法）
+
+```cpp
+static UInt64 TotalBytes(const Collections::List<std::pair<UInt64, UInt64>>& ranges) noexcept
+```
+
+计算非重叠闭区间列表覆盖的总字节数。
+
+- 参数 `ranges`：区间列表。
+- 返回：字节总数。
+#### `HttpRangeMerge::IsSatisfiable`（方法）
+
+```cpp
+static bool IsSatisfiable(UInt64 start, UInt64 end, UInt64 totalLength) noexcept
+```
+
+判断请求范围对给定资源长度是否可满足。
+
+- 参数 `start`：起始偏移。
+- 参数 `end`：请求的结束偏移。
+- 参数 `totalLength`：资源总长度。
+- 返回：首字节落在资源内返回 true。
 ## ASL/Net/HttpRequestLine.h
 
 #### `HttpRequestLine`（类型）
@@ -3616,6 +4910,81 @@ static bool Parse(StringView line, String& method, String& target, String& versi
 - 参数 `target`：输出请求目标。
 - 参数 `version`：输出协议版本。
 - 返回：恰好三段且均非空返回 true。
+## ASL/Net/HttpRetryPolicy.h
+
+#### `HttpRetryPolicy`（类型）
+
+```cpp
+class HttpRetryPolicy final {
+```
+
+HTTP 指数退避与重试策略工具。
+
+#### `HttpRetryPolicy::HttpRetryPolicy`（方法）
+
+```cpp
+HttpRetryPolicy()
+```
+
+静态工具类，禁止实例化。
+
+#### `HttpRetryPolicy::BackoffMs`（方法）
+
+```cpp
+static Int64 BackoffMs(Int32 attempt, Int64 baseMs, Int64 maxMs) noexcept
+```
+
+计算指数退避毫秒数（含饱和上限）。
+
+- 参数 `attempt`：零基重试序号。
+- 参数 `baseMs`：基础等待毫秒。
+- 参数 `maxMs`：最大等待毫秒。
+- 返回：等待毫秒数。
+#### `HttpRetryPolicy::BackoffWithJitterMs`（方法）
+
+```cpp
+static Int64 BackoffWithJitterMs(Int32 attempt, Int64 baseMs, Int64 maxMs, UInt32 token) noexcept
+```
+
+计算带确定性抖动的退避毫秒数（半开区间减小重试同步）。
+
+- 参数 `attempt`：零基重试序号。
+- 参数 `baseMs`：基础等待毫秒。
+- 参数 `maxMs`：最大等待毫秒。
+- 参数 `token`：抖动种子。
+- 返回：等待毫秒数。
+#### `HttpRetryPolicy::ShouldRetry`（方法）
+
+```cpp
+static bool ShouldRetry(Int32 statusCode, Int32 attempt, Int32 maxAttempts) noexcept
+```
+
+按状态码与剩余次数判断是否重试。
+
+- 参数 `statusCode`：响应状态码。
+- 参数 `attempt`：已尝试次数。
+- 参数 `maxAttempts`：最大尝试总数。
+- 返回：应重试返回 true。
+#### `HttpRetryPolicy::ParseRetryAfterSeconds`（方法）
+
+```cpp
+static Int64 ParseRetryAfterSeconds(StringView text) noexcept
+```
+
+解析 Retry-After 头中的整数秒数。
+
+- 参数 `text`：Retry-After 头值。
+- 返回：秒数；非整数或非法返回 -1。
+#### `HttpRetryPolicy::IsIdempotentMethod`（方法）
+
+```cpp
+static bool IsIdempotentMethod(StringView method) noexcept
+```
+
+判断请求方法是否可安全重试。
+
+- 参数 `method`：请求方法。
+- 返回：幂等方法返回 true。
 ## ASL/Net/HttpRouter.h
 
 #### `HttpRouteParameter`（类型）
@@ -3791,6 +5160,74 @@ static bool IsSuccess(UInt16 status)
 
 - 参数 `status`：三位状态码。
 - 返回：2xx 返回 true。
+## ASL/Net/HttpStatusReason.h
+
+#### `HttpStatusReason`（类型）
+
+```cpp
+class HttpStatusReason final {
+```
+
+HTTP 状态码分类与原因短语工具。
+
+#### `HttpStatusReason::HttpStatusReason`（方法）
+
+```cpp
+HttpStatusReason()
+```
+
+静态工具类，禁止实例化。
+
+#### `HttpStatusReason::Reason`（方法）
+
+```cpp
+static StringView Reason(Int32 code) noexcept
+```
+
+返回常见状态码的标准原因短语。
+
+- 参数 `code`：三位状态码。
+- 返回：原因短语；未知返回空视图。
+#### `HttpStatusReason::ClassOf`（方法）
+
+```cpp
+static Int32 ClassOf(Int32 code) noexcept
+```
+
+返回状态码所属类别（1-5）。
+
+- 参数 `code`：状态码。
+- 返回：类别编号；非法返回 0。
+#### `HttpStatusReason::IsCacheable`（方法）
+
+```cpp
+static bool IsCacheable(Int32 code) noexcept
+```
+
+判断响应状态码是否默认可缓存。
+
+- 参数 `code`：状态码。
+- 返回：可缓存返回 true。
+#### `HttpStatusReason::IsRetryable`（方法）
+
+```cpp
+static bool IsRetryable(Int32 code) noexcept
+```
+
+判断状态码是否适合客户端重试。
+
+- 参数 `code`：状态码。
+- 返回：可重试返回 true。
+#### `HttpStatusReason::IsRedirect`（方法）
+
+```cpp
+static bool IsRedirect(Int32 code) noexcept
+```
+
+判断是否为 3xx 重定向状态码。
+
+- 参数 `code`：状态码。
+- 返回：3xx 返回 true。
 ## ASL/Net/HttpStatusText.h
 
 #### `HttpStatusText`（类型）
@@ -3849,6 +5286,77 @@ static StringView Reason(int status) noexcept
 
 - 参数 `status`：状态码。
 - 返回：短语视图，未知返回 "Unknown"。
+## ASL/Net/HttpTrailerParse.h
+
+#### `HttpTrailerParse`（类型）
+
+```cpp
+class HttpTrailerParse final {
+```
+
+HTTP chunked 尾块与 Trailer 解析工具。
+
+#### `HttpTrailerParse::HttpTrailerParse`（方法）
+
+```cpp
+HttpTrailerParse()
+```
+
+静态工具类，禁止实例化。
+
+#### `HttpTrailerParse::ParseLine`（方法）
+
+```cpp
+static bool ParseLine(StringView line, String& name, String& value) noexcept
+```
+
+解析单条 Trailer 头行。
+
+- 参数 `line`：头行文本（不含 CRLF）。
+- 参数 `name`：输出字段名。
+- 参数 `value`：输出字段值。
+- 返回：解析成功返回 true。
+#### `HttpTrailerParse::CountTrailers`（方法）
+
+```cpp
+static SizeType CountTrailers(StringView block) noexcept
+```
+
+统计尾块中的头字段数量。
+
+- 参数 `block`：尾块文本（以空行结束）。
+- 返回：字段数量。
+#### `HttpTrailerParse::IsForbidden`（方法）
+
+```cpp
+static bool IsForbidden(StringView name) noexcept
+```
+
+判断字段是否禁止出现在 Trailer 中。
+
+- 参数 `name`：头字段名。
+- 返回：禁止字段返回 true。
+#### `HttpTrailerParse::Find`（方法）
+
+```cpp
+static StringView Find(StringView block, StringView name) noexcept
+```
+
+在尾块中按字段名查找字段值。
+
+- 参数 `block`：尾块文本。
+- 参数 `name`：字段名。
+- 返回：首个匹配值；未找到返回空视图。
+#### `HttpTrailerParse::EndsWithEmptyLine`（方法）
+
+```cpp
+static bool EndsWithEmptyLine(StringView block) noexcept
+```
+
+判断尾块是否以空行（CRLFCRLF 或 CRLF）正确终止。
+
+- 参数 `block`：尾块文本。
+- 返回：以空行终止返回 true。
 ## ASL/Net/HttpVersionParse.h
 
 #### `HttpVersionParse`（类型）
@@ -4208,6 +5716,74 @@ static bool ParseResponse(const std::string& text, ImapResponse& response, SizeT
 
 解析一条响应；失败返回 false 且 response 不变。
 
+## ASL/Net/IpAddressClassify.h
+
+#### `IpAddressClassify`（类型）
+
+```cpp
+class IpAddressClassify final {
+```
+
+IPv4 地址用途分类工具。
+
+#### `IpAddressClassify::IpAddressClassify`（方法）
+
+```cpp
+IpAddressClassify()
+```
+
+静态工具类，禁止实例化。
+
+#### `IpAddressClassify::IsPrivate`（方法）
+
+```cpp
+static bool IsPrivate(UInt32 address) noexcept
+```
+
+判断是否为 RFC1918 私有地址。
+
+- 参数 `address`：IPv4 地址整数。
+- 返回：私有地址返回 true。
+#### `IpAddressClassify::IsLoopback`（方法）
+
+```cpp
+static bool IsLoopback(UInt32 address) noexcept
+```
+
+判断是否为 127.0.0.0/8 回环地址。
+
+- 参数 `address`：IPv4 地址整数。
+- 返回：回环地址返回 true。
+#### `IpAddressClassify::IsLinkLocal`（方法）
+
+```cpp
+static bool IsLinkLocal(UInt32 address) noexcept
+```
+
+判断是否为 169.254.0.0/16 链路本地地址。
+
+- 参数 `address`：IPv4 地址整数。
+- 返回：链路本地地址返回 true。
+#### `IpAddressClassify::IsMulticast`（方法）
+
+```cpp
+static bool IsMulticast(UInt32 address) noexcept
+```
+
+判断是否为 224.0.0.0/4 组播地址。
+
+- 参数 `address`：IPv4 地址整数。
+- 返回：组播地址返回 true。
+#### `IpAddressClassify::IsGlobalUnicast`（方法）
+
+```cpp
+static bool IsGlobalUnicast(UInt32 address) noexcept
+```
+
+判断是否可路由的全局单播地址。
+
+- 参数 `address`：IPv4 地址整数。
+- 返回：全局单播返回 true。
 ## ASL/Net/IpPrefixKernels.h
 
 #### `IpPrefixKernels`（类型）
@@ -4260,6 +5836,78 @@ static bool Contains(UInt32 network, UInt32 prefix, UInt32 address) noexcept
 - 参数 `prefix`：前缀长度。
 - 参数 `address`：待查地址。
 - 返回：归属返回 true。
+## ASL/Net/IpPrefixNormalize.h
+
+#### `IpPrefixNormalize`（类型）
+
+```cpp
+class IpPrefixNormalize final {
+```
+
+IP 前缀规范化与超网计算工具。
+
+#### `IpPrefixNormalize::IpPrefixNormalize`（方法）
+
+```cpp
+IpPrefixNormalize()
+```
+
+静态工具类，禁止实例化。
+
+#### `IpPrefixNormalize::NormalizeIpv4`（方法）
+
+```cpp
+static String NormalizeIpv4(StringView cidr) noexcept
+```
+
+把 IPv4 CIDR 规范化为网络地址加前缀长度。
+
+- 参数 `cidr`：CIDR 文本。
+- 返回：规范文本；非法返回空串。
+#### `IpPrefixNormalize::ToText`（方法）
+
+```cpp
+static String ToText(UInt32 address, Int32 prefix) noexcept
+```
+
+将地址与前缀格式化为 CIDR 文本。
+
+- 参数 `address`：IPv4 地址。
+- 参数 `prefix`：前缀长度。
+- 返回：CIDR 文本。
+#### `IpPrefixNormalize::SameNetwork`（方法）
+
+```cpp
+static bool SameNetwork(UInt32 a, UInt32 b, Int32 prefix) noexcept
+```
+
+判断两个地址是否位于同一前缀下。
+
+- 参数 `a`：地址 A。
+- 参数 `b`：地址 B。
+- 参数 `prefix`：前缀长度。
+- 返回：同网段返回 true。
+#### `IpPrefixNormalize::Supernet`（方法）
+
+```cpp
+static Int32 Supernet(Int32 prefix, Int32 delta) noexcept
+```
+
+向聚合方向或更具体方向调整前缀长度。
+
+- 参数 `prefix`：原始前缀长度。
+- 参数 `delta`：变化量（负数为聚合）。
+- 返回：钳制到 0-32 的新前缀长度。
+#### `IpPrefixNormalize::IsDefaultRoute`（方法）
+
+```cpp
+static bool IsDefaultRoute(Int32 prefix) noexcept
+```
+
+判断是否为默认路由前缀。
+
+- 参数 `prefix`：前缀长度。
+- 返回：等于 0 返回 true。
 ## ASL/Net/Ipv4CidrMatch.h
 
 #### `Ipv4CidrMatch`（类型）
@@ -4289,6 +5937,79 @@ static bool Match(StringView address, StringView cidr)
 - 参数 `address`：IPv4 地址，如 192.168.1.10。
 - 参数 `cidr`：CIDR 表示，如 192.168.1.0/24。
 - 返回：格式合法且地址命中网段返回 true。
+## ASL/Net/Ipv4HostRange.h
+
+#### `Ipv4HostRange`（类型）
+
+```cpp
+class Ipv4HostRange final {
+```
+
+IPv4 子网可用主机范围工具。
+
+#### `Ipv4HostRange::Ipv4HostRange`（方法）
+
+```cpp
+Ipv4HostRange()
+```
+
+静态工具类，禁止实例化。
+
+#### `Ipv4HostRange::FirstHost`（方法）
+
+```cpp
+static UInt32 FirstHost(UInt32 network, Int32 prefix) noexcept
+```
+
+计算子网首个可用主机地址。
+
+- 参数 `network`：子网内任意地址。
+- 参数 `prefix`：CIDR 前缀长度。
+- 返回：首主机地址；前缀 31 或 32 返回网络地址本身。
+#### `Ipv4HostRange::LastHost`（方法）
+
+```cpp
+static UInt32 LastHost(UInt32 network, Int32 prefix) noexcept
+```
+
+计算子网最后一个可用主机地址。
+
+- 参数 `network`：子网内任意地址。
+- 参数 `prefix`：CIDR 前缀长度。
+- 返回：末主机地址；前缀 31 或 32 返回网络地址本身。
+#### `Ipv4HostRange::UsableHostCount`（方法）
+
+```cpp
+static UInt64 UsableHostCount(Int32 prefix) noexcept
+```
+
+计算子网可用主机地址数（排除网络与广播地址）。
+
+- 参数 `prefix`：CIDR 前缀长度。
+- 返回：可用主机数。
+#### `Ipv4HostRange::IsUsable`（方法）
+
+```cpp
+static bool IsUsable(UInt32 address, UInt32 network, Int32 prefix) noexcept
+```
+
+判断地址是否为该子网内可用主机地址。
+
+- 参数 `address`：待判定地址。
+- 参数 `network`：子网内任意地址。
+- 参数 `prefix`：CIDR 前缀长度。
+- 返回：可用主机地址返回 true。
+#### `Ipv4HostRange::SubnetCount`（方法）
+
+```cpp
+static UInt64 SubnetCount(Int32 parentPrefix, Int32 childPrefix) noexcept
+```
+
+计算父网络可划分的子网个数。
+
+- 参数 `parentPrefix`：父网络前缀长度。
+- 参数 `childPrefix`：子网前缀长度。
+- 返回：子网数量；childPrefix 小于 parentPrefix 返回 0。
 ## ASL/Net/Ipv4Kernels.h
 
 #### `Ipv4Kernels`（类型）
@@ -4360,6 +6081,159 @@ static UInt32 Mask(UInt32 value, UInt8 prefix) noexcept
 - 参数 `value`：主机序地址。
 - 参数 `prefix`：前缀长度（0-32）。
 - 返回：网络地址。
+## ASL/Net/Ipv4SubnetInfo.h
+
+#### `Ipv4SubnetInfo`（类型）
+
+```cpp
+class Ipv4SubnetInfo final {
+```
+
+IPv4 地址与子网计算工具。
+
+#### `Ipv4SubnetInfo::Ipv4SubnetInfo`（方法）
+
+```cpp
+Ipv4SubnetInfo()
+```
+
+静态工具类，禁止实例化。
+
+#### `Ipv4SubnetInfo::ParseAddress`（方法）
+
+```cpp
+static bool ParseAddress(StringView text, UInt32& address) noexcept
+```
+
+解析点分十进制 IPv4 地址。
+
+- 参数 `text`：点分十进制文本。
+- 参数 `address`：输出的网络字节序主机整数值。
+- 返回：解析成功返回 true，否则 false。
+#### `Ipv4SubnetInfo::PrefixToMask`（方法）
+
+```cpp
+static UInt32 PrefixToMask(Int32 prefix) noexcept
+```
+
+将 CIDR 前缀长度转换为 IPv4 子网掩码。
+
+- 参数 `prefix`：前缀长度（0-32）。
+- 返回：掩码整数；前缀非法返回 0。
+#### `Ipv4SubnetInfo::NetworkAddress`（方法）
+
+```cpp
+static UInt32 NetworkAddress(UInt32 address, Int32 prefix) noexcept
+```
+
+计算地址所属子网的网络地址。
+
+- 参数 `address`：IPv4 地址整数。
+- 参数 `prefix`：CIDR 前缀长度。
+- 返回：网络地址整数。
+#### `Ipv4SubnetInfo::BroadcastAddress`（方法）
+
+```cpp
+static UInt32 BroadcastAddress(UInt32 address, Int32 prefix) noexcept
+```
+
+计算地址所属子网的广播地址。
+
+- 参数 `address`：IPv4 地址整数。
+- 参数 `prefix`：CIDR 前缀长度。
+- 返回：广播地址整数。
+#### `Ipv4SubnetInfo::ToText`（方法）
+
+```cpp
+static String ToText(UInt32 address) noexcept
+```
+
+将 IPv4 整数格式化为点分十进制文本。
+
+- 参数 `address`：IPv4 地址整数。
+- 返回：点分十进制文本。
+#### `Ipv4SubnetInfo::Contains`（方法）
+
+```cpp
+static bool Contains(UInt32 network, Int32 prefix, UInt32 address) noexcept
+```
+
+判断地址是否落在指定 CIDR 子网内。
+
+- 参数 `network`：子网内任意地址。
+- 参数 `prefix`：CIDR 前缀长度。
+- 参数 `address`：待判定地址。
+- 返回：属于该子网返回 true。
+## ASL/Net/Ipv6AddressParse.h
+
+#### `Ipv6AddressParse`（类型）
+
+```cpp
+class Ipv6AddressParse final {
+```
+
+IPv6 地址解析与规范化工具。
+
+#### `Ipv6AddressParse::Ipv6AddressParse`（方法）
+
+```cpp
+Ipv6AddressParse()
+```
+
+静态工具类，禁止实例化。
+
+#### `Ipv6AddressParse::ParseGroups`（方法）
+
+```cpp
+static bool ParseGroups(StringView text, UInt16 groups[8]) noexcept
+```
+
+解析标准或双冒号压缩的 IPv6 地址。
+
+- 参数 `text`：IPv6 文本。
+- 参数 `groups`：输出 8 个 16 位分组。
+- 返回：解析成功返回 true。
+#### `Ipv6AddressParse::IsLoopback`（方法）
+
+```cpp
+static bool IsLoopback(StringView text) noexcept
+```
+
+判断 IPv6 文本是否为回环地址。
+
+- 参数 `text`：IPv6 文本。
+- 返回：是回环地址返回 true。
+#### `Ipv6AddressParse::IsIpv4Mapped`（方法）
+
+```cpp
+static bool IsIpv4Mapped(StringView text) noexcept
+```
+
+判断 IPv6 文本是否为 IPv4 映射地址。
+
+- 参数 `text`：IPv6 文本。
+- 返回：形如 ::ffff:a.b.c.d 返回 true。
+#### `Ipv6AddressParse::FormatGroups`（方法）
+
+```cpp
+static String FormatGroups(const UInt16 groups[8]) noexcept
+```
+
+将 8 个 16 位分组格式化为最短压缩 IPv6 文本。
+
+- 参数 `groups`：8 个 16 位分组。
+- 返回：压缩后的 IPv6 文本。
+#### `Ipv6AddressParse::PrefixToMask`（方法）
+
+```cpp
+static bool PrefixToMask(Int32 prefix, UInt16 mask[8]) noexcept
+```
+
+将 IPv6 前缀长度转换为 8 组掩码。
+
+- 参数 `prefix`：前缀长度（0-128）。
+- 参数 `mask`：输出 8 组掩码。
+- 返回：前缀合法返回 true。
 ## ASL/Net/Ipv6BracketStrip.h
 
 #### `Ipv6BracketStrip`（类型）
@@ -4666,6 +6540,149 @@ static Serialization::JsonValue MakeError( Int32 code, const String& message, co
 - 参数 `message`：错误消息。
 - 参数 `id`：请求 id（可为 null）。
 - 返回：错误响应对象。
+## ASL/Net/LineDelimiterFraming.h
+
+#### `LineDelimiterFraming`（类型）
+
+```cpp
+class LineDelimiterFraming final {
+```
+
+行分隔协议帧提取工具。
+
+#### `LineDelimiterFraming::LineDelimiterFraming`（方法）
+
+```cpp
+LineDelimiterFraming()
+```
+
+静态工具类，禁止实例化。
+
+#### `LineDelimiterFraming::FindLine`（方法）
+
+```cpp
+static bool FindLine(StringView buffer, SizeType& lineEnd, SizeType& next) noexcept
+```
+
+查找以 CRLF 或 LF 终止的第一行。
+
+- 参数 `buffer`：接收缓冲。
+- 参数 `lineEnd`：输出行内容结束下标。
+- 参数 `next`：输出下一行起始下标。
+- 返回：存在完整行返回 true。
+#### `LineDelimiterFraming::FirstLine`（方法）
+
+```cpp
+static StringView FirstLine(StringView buffer, SizeType& next) noexcept
+```
+
+返回第一行内容视图（剔除 CRLF）。
+
+- 参数 `buffer`：接收缓冲。
+- 参数 `next`：输出下一行起始下标。
+- 返回：第一行视图；无完整行返回空视图。
+#### `LineDelimiterFraming::CountLines`（方法）
+
+```cpp
+static SizeType CountLines(StringView buffer) noexcept
+```
+
+统计完整行数。
+
+- 参数 `buffer`：接收缓冲。
+- 返回：完整行数。
+#### `LineDelimiterFraming::HasEmptyTerminator`（方法）
+
+```cpp
+static bool HasEmptyTerminator(StringView buffer, SizeType& consumed) noexcept
+```
+
+查找行分隔协议中的空行终止符。
+
+- 参数 `buffer`：接收缓冲。
+- 参数 `consumed`：输出含空行在内的消费字节数。
+- 返回：存在空行终止返回 true。
+#### `LineDelimiterFraming::IsBlankLine`（方法）
+
+```cpp
+static bool IsBlankLine(StringView line) noexcept
+```
+
+判断一行是否为空白行（仅含可选空白字符）。
+
+- 参数 `line`：行文本。
+- 返回：空白行返回 true。
+## ASL/Net/LoadBalancerPick.h
+
+#### `LoadBalancerPick`（类型）
+
+```cpp
+class LoadBalancerPick final {
+```
+
+负载均衡选择策略工具。
+
+#### `LoadBalancerPick::LoadBalancerPick`（方法）
+
+```cpp
+LoadBalancerPick()
+```
+
+静态工具类，禁止实例化。
+
+#### `LoadBalancerPick::RoundRobin`（方法）
+
+```cpp
+static SizeType RoundRobin(UInt64 counter, SizeType count) noexcept
+```
+
+按自增计数执行简单轮询选择。
+
+- 参数 `counter`：自增请求计数。
+- 参数 `count`：后端数量。
+- 返回：选中的零基下标；count 为 0 返回 0。
+#### `LoadBalancerPick::WeightedRoundRobin`（方法）
+
+```cpp
+static SizeType WeightedRoundRobin(const Collections::List<SizeType>& weights, UInt64 counter) noexcept
+```
+
+按权重比例选择后端（平滑加权轮询的最大权重法）。
+
+- 参数 `weights`：各后端权重。
+- 参数 `counter`：自增轮次计数。
+- 返回：选中的后端下标；列表为空返回 0。
+#### `LoadBalancerPick::HashKey`（方法）
+
+```cpp
+static UInt64 HashKey(StringView key) noexcept
+```
+
+计算一致性哈希环上的键哈希。
+
+- 参数 `key`：路由键文本。
+- 返回：64 位哈希值。
+#### `LoadBalancerPick::ConsistentPick`（方法）
+
+```cpp
+static SizeType ConsistentPick(const Collections::List<UInt64>& ring, UInt64 keyHash) noexcept
+```
+
+在有序哈希环上顺时针查找首个不小于键哈希的节点。
+
+- 参数 `ring`：按升序排列的节点哈希。
+- 参数 `keyHash`：键哈希。
+- 返回：节点下标；环为空返回 0。
+#### `LoadBalancerPick::LeastConnections`（方法）
+
+```cpp
+static SizeType LeastConnections(const Collections::List<SizeType>& active) noexcept
+```
+
+选择当前活跃连接数最少的后端。
+
+- 参数 `active`：各后端活跃连接数。
+- 返回：最小负载下标；空列表返回 0。
 ## ASL/Net/MacAddress.h
 
 #### `MacAddress`（类型）
@@ -4797,6 +6814,75 @@ bool IsUnicast() const noexcept
 
 - 返回：首字节 bit0 为 0 返回 true。
 - 说明：直接以 I/G 位为准：bit0 为 0 即为单播；广播地址的 bit0 为 1， 已被 IsMulticast 排除，无需再单独判全 FF。
+## ASL/Net/MacAddressParse.h
+
+#### `MacAddressParse`（类型）
+
+```cpp
+class MacAddressParse final {
+```
+
+MAC 地址解析与格式化工具。
+
+#### `MacAddressParse::MacAddressParse`（方法）
+
+```cpp
+MacAddressParse()
+```
+
+静态工具类，禁止实例化。
+
+#### `MacAddressParse::Parse`（方法）
+
+```cpp
+static bool Parse(StringView text, UInt8 mac[6]) noexcept
+```
+
+解析冒号、连字符或点分格式 MAC 地址。
+
+- 参数 `text`：MAC 地址文本。
+- 参数 `mac`：输出 6 字节地址。
+- 返回：解析成功返回 true。
+#### `MacAddressParse::Format`（方法）
+
+```cpp
+static String Format(const UInt8 mac[6]) noexcept
+```
+
+将 6 字节 MAC 格式化为小写冒号分隔文本。
+
+- 参数 `mac`：6 字节地址。
+- 返回：格式化文本。
+#### `MacAddressParse::Normalize`（方法）
+
+```cpp
+static String Normalize(StringView text) noexcept
+```
+
+规范化任意受支持格式的 MAC 文本。
+
+- 参数 `text`：输入 MAC 文本。
+- 返回：小写冒号文本；输入非法返回空串。
+#### `MacAddressParse::IsMulticast`（方法）
+
+```cpp
+static bool IsMulticast(const UInt8 mac[6]) noexcept
+```
+
+判断是否为组播 MAC（首字节最低位为 1）。
+
+- 参数 `mac`：6 字节地址。
+- 返回：组播地址返回 true。
+#### `MacAddressParse::IsLocallyAdministered`（方法）
+
+```cpp
+static bool IsLocallyAdministered(const UInt8 mac[6]) noexcept
+```
+
+判断是否为本地管理地址（首字节次低位为 1）。
+
+- 参数 `mac`：6 字节地址。
+- 返回：本地管理地址返回 true。
 ## ASL/Net/MacKernels.h
 
 #### `MacKernels`（类型）
@@ -5681,6 +7767,145 @@ static bool UnpackRegisters( const UInt8* data, SizeType size, SizeType count, s
 
 按大端解析指定数量的寄存器。
 
+## ASL/Net/MqttTopicMatch.h
+
+#### `MqttTopicMatch`（类型）
+
+```cpp
+class MqttTopicMatch final {
+```
+
+MQTT 主题过滤与通配符匹配工具。
+
+#### `MqttTopicMatch::MqttTopicMatch`（方法）
+
+```cpp
+MqttTopicMatch()
+```
+
+静态工具类，禁止实例化。
+
+#### `MqttTopicMatch::Match`（方法）
+
+```cpp
+static bool Match(StringView filter, StringView topic) noexcept
+```
+
+按 MQTT 单级 + 与多级 # 通配符匹配主题。
+
+- 参数 `filter`：订阅过滤器。
+- 参数 `topic`：发布主题。
+- 返回：匹配返回 true。
+#### `MqttTopicMatch::IsValidFilter`（方法）
+
+```cpp
+static bool IsValidFilter(StringView filter) noexcept
+```
+
+校验 MQTT 订阅过滤器通配符用法。
+
+- 参数 `filter`：过滤器文本。
+- 返回：合法返回 true。
+#### `MqttTopicMatch::IsValidTopic`（方法）
+
+```cpp
+static bool IsValidTopic(StringView topic) noexcept
+```
+
+校验 MQTT 发布主题（不允许通配符）。
+
+- 参数 `topic`：主题文本。
+- 返回：合法返回 true。
+#### `MqttTopicMatch::LevelCount`（方法）
+
+```cpp
+static SizeType LevelCount(StringView topic) noexcept
+```
+
+统计 MQTT 主题层级数。
+
+- 参数 `topic`：主题文本。
+- 返回：层级数量。
+#### `MqttTopicMatch::IsSystemTopic`（方法）
+
+```cpp
+static bool IsSystemTopic(StringView topic) noexcept
+```
+
+判断是否为系统主题（以 $SYS/ 开头）。
+
+- 参数 `topic`：主题文本。
+- 返回：系统主题返回 true。
+## ASL/Net/MqttVarintCodec.h
+
+#### `MqttVarintCodec`（类型）
+
+```cpp
+class MqttVarintCodec final {
+```
+
+MQTT 剩余长度变长整数编解码工具。
+
+#### `MqttVarintCodec::MqttVarintCodec`（方法）
+
+```cpp
+MqttVarintCodec()
+```
+
+静态工具类，禁止实例化。
+
+#### `MqttVarintCodec::Encode`（方法）
+
+```cpp
+static SizeType Encode(UInt32 value, UInt8 out[4]) noexcept
+```
+
+将 MQTT 剩余长度编码为 1-4 字节变长整数。
+
+- 参数 `value`：剩余长度（0-268435455）。
+- 参数 `out`：输出 4 字节缓冲。
+- 返回：写入字节数；value 超限返回 0。
+#### `MqttVarintCodec::Decode`（方法）
+
+```cpp
+static bool Decode(StringView data, UInt32& value, SizeType& consumed) noexcept
+```
+
+解码 MQTT 变长整数。
+
+- 参数 `data`：输入字节。
+- 参数 `value`：输出数值。
+- 参数 `consumed`：输出消费字节数。
+- 返回：解码成功返回 true。
+#### `MqttVarintCodec::EncodedSize`（方法）
+
+```cpp
+static SizeType EncodedSize(UInt32 value) noexcept
+```
+
+计算变长整数编码所需字节数。
+
+- 参数 `value`：剩余长度。
+- 返回：字节数；超限返回 0。
+#### `MqttVarintCodec::IsMaxLength`（方法）
+
+```cpp
+static bool IsMaxLength(UInt32 value) noexcept
+```
+
+判断是否为 MQTT 允许的最大剩余长度。
+
+- 参数 `value`：剩余长度。
+- 返回：等于上限返回 true。
+#### `MqttVarintCodec::MaxLength`（方法）
+
+```cpp
+static UInt32 MaxLength() noexcept
+```
+
+返回 MQTT 协议规定的最大剩余长度。
+
+- 返回：268435455。
 ## ASL/Net/Net.h
 
 #### `Base64UrlOps`（类型）
@@ -6807,6 +9032,76 @@ bool Contains(UInt32 ip) const noexcept
 
 - 参数 `ip`：主机序 IP。
 - 返回：属于返回 true。
+## ASL/Net/NetworkByteOrder.h
+
+#### `NetworkByteOrder`（类型）
+
+```cpp
+class NetworkByteOrder final {
+```
+
+网络字节序批量读写工具。
+
+#### `NetworkByteOrder::NetworkByteOrder`（方法）
+
+```cpp
+NetworkByteOrder()
+```
+
+静态工具类，禁止实例化。
+
+#### `NetworkByteOrder::Read16`（方法）
+
+```cpp
+static UInt16 Read16(const UInt8* data) noexcept
+```
+
+按大端网络字节序读取 16 位无符号整数。
+
+- 参数 `data`：2 字节缓冲。
+- 返回：主机序 16 位值。
+#### `NetworkByteOrder::Read32`（方法）
+
+```cpp
+static UInt32 Read32(const UInt8* data) noexcept
+```
+
+按大端网络字节序读取 32 位无符号整数。
+
+- 参数 `data`：4 字节缓冲。
+- 返回：主机序 32 位值。
+#### `NetworkByteOrder::Read64`（方法）
+
+```cpp
+static UInt64 Read64(const UInt8* data) noexcept
+```
+
+按大端网络字节序读取 64 位无符号整数。
+
+- 参数 `data`：8 字节缓冲。
+- 返回：主机序 64 位值。
+#### `NetworkByteOrder::Write16`（方法）
+
+```cpp
+static void Write16(UInt8* data, UInt16 value) noexcept
+```
+
+按大端网络字节序写入 16 位整数。
+
+- 参数 `data`：输出 2 字节缓冲。
+- 参数 `value`：主机序数值。
+- 返回：无返回值。
+#### `NetworkByteOrder::Write32`（方法）
+
+```cpp
+static void Write32(UInt8* data, UInt32 value) noexcept
+```
+
+按大端网络字节序写入 32 位整数。
+
+- 参数 `data`：输出 4 字节缓冲。
+- 参数 `value`：主机序数值。
+- 返回：无返回值。
 ## ASL/Net/NetworkProtocols.h
 
 #### `RttEstimator`（类型）
@@ -7552,6 +9847,76 @@ Unix 秒 + 纳秒转 NTP 时间戳。
 - 参数 `nanoseconds`：0..999999999。
 - 参数 `stamp`：输出时间戳。
 - 返回：纳秒越界时返回 false。
+## ASL/Net/OriginPolicyCheck.h
+
+#### `OriginPolicyCheck`（类型）
+
+```cpp
+class OriginPolicyCheck final {
+```
+
+Origin 同源判定与 CORS 源匹配工具。
+
+#### `OriginPolicyCheck::OriginPolicyCheck`（方法）
+
+```cpp
+OriginPolicyCheck()
+```
+
+静态工具类，禁止实例化。
+
+#### `OriginPolicyCheck::SameOrigin`（方法）
+
+```cpp
+static bool SameOrigin(StringView a, StringView b) noexcept
+```
+
+判断两个 URI 是否同源（scheme、host、port 一致）。
+
+- 参数 `a`：URI A。
+- 参数 `b`：URI B。
+- 返回：同源返回 true。
+#### `OriginPolicyCheck::IsAllowedOrigin`（方法）
+
+```cpp
+static bool IsAllowedOrigin(StringView origin, const Collections::List<StringView>& allowed) noexcept
+```
+
+判断 Origin 是否命中允许列表（支持通配符星号）。
+
+- 参数 `origin`：请求 Origin 值。
+- 参数 `allowed`：允许的源列表。
+- 返回：允许返回 true。
+#### `OriginPolicyCheck::IsLocalhostOrigin`（方法）
+
+```cpp
+static bool IsLocalhostOrigin(StringView origin) noexcept
+```
+
+判断 Origin 是否指向本机回环主机。
+
+- 参数 `origin`：Origin 文本。
+- 返回：localhost 或 127.0.0.1 返回 true。
+#### `OriginPolicyCheck::SchemeOf`（方法）
+
+```cpp
+static StringView SchemeOf(StringView origin) noexcept
+```
+
+提取 Origin 中的协议名。
+
+- 参数 `origin`：Origin 文本。
+- 返回：协议名视图；非法返回空视图。
+#### `OriginPolicyCheck::NormalizeOrigin`（方法）
+
+```cpp
+static String NormalizeOrigin(StringView uri) noexcept
+```
+
+由完整 URI 归一化出 Origin（scheme://host[:port]）。
+
+- 参数 `uri`：完整 URI。
+- 返回：Origin 文本；非法返回空串。
 ## ASL/Net/PacketScanPerfKernels.h
 
 #### `PacketScanPerfKernels`（类型）
@@ -7661,6 +10026,82 @@ static SizeType Format(const UInt16* ports, SizeType count, String& output)
 - 参数 `count`：元素数。
 - 参数 `output`：输出字符串（先清空）。
 - 返回：输出字节数。
+## ASL/Net/PortRangeParse.h
+
+#### `PortRangeParse`（类型）
+
+```cpp
+class PortRangeParse final {
+```
+
+端口与端口范围解析工具。
+
+#### `PortRangeParse::PortRangeParse`（方法）
+
+```cpp
+PortRangeParse()
+```
+
+静态工具类，禁止实例化。
+
+#### `PortRangeParse::ParsePort`（方法）
+
+```cpp
+static bool ParsePort(StringView text, UInt16& port) noexcept
+```
+
+解析单个十进制端口号。
+
+- 参数 `text`：端口文本。
+- 参数 `port`：输出端口号。
+- 返回：合法（0-65535）返回 true。
+#### `PortRangeParse::ParseRange`（方法）
+
+```cpp
+static bool ParseRange(StringView text, UInt16& low, UInt16& high) noexcept
+```
+
+解析单端口或闭区间端口范围。
+
+- 参数 `text`：形如 80 或 8000-8080 的文本。
+- 参数 `low`：输出下界。
+- 参数 `high`：输出上界。
+- 返回：解析且下界不超过上界返回 true。
+#### `PortRangeParse::InRange`（方法）
+
+```cpp
+static bool InRange(UInt16 port, UInt16 low, UInt16 high) noexcept
+```
+
+判断端口是否落在闭区间内。
+
+- 参数 `port`：待判定端口。
+- 参数 `low`：下界。
+- 参数 `high`：上界。
+- 返回：落在区间内返回 true。
+#### `PortRangeParse::Overlaps`（方法）
+
+```cpp
+static bool Overlaps(UInt16 aLow, UInt16 aHigh, UInt16 bLow, UInt16 bHigh) noexcept
+```
+
+判断两个端口范围是否重叠。
+
+- 参数 `aLow`：范围 A 下界。
+- 参数 `aHigh`：范围 A 上界。
+- 参数 `bLow`：范围 B 下界。
+- 参数 `bHigh`：范围 B 上界。
+- 返回：存在公共端口返回 true。
+#### `PortRangeParse::IsWellKnown`（方法）
+
+```cpp
+static bool IsWellKnown(UInt16 port) noexcept
+```
+
+判断是否为 0-1023 范围内的知名端口。
+
+- 参数 `port`：端口号。
+- 返回：知名端口返回 true。
 ## ASL/Net/ProxyProtocol.h
 
 #### `ProxyCommand`（类型）
@@ -7911,6 +10352,148 @@ static bool HasV2Signature(const UInt8* data, SizeType size) noexcept
 
 输入是否以 v2 签名开头。
 
+## ASL/Net/ProxyProtocolV2.h
+
+#### `ProxyProtocolV2`（类型）
+
+```cpp
+class ProxyProtocolV2 final {
+```
+
+PROXY protocol v2 头解析与构造工具。
+
+#### `ProxyProtocolV2::ProxyProtocolV2`（方法）
+
+```cpp
+ProxyProtocolV2()
+```
+
+静态工具类，禁止实例化。
+
+#### `ProxyProtocolV2::Signature`（方法）
+
+```cpp
+static String Signature() noexcept
+```
+
+返回 PROXY protocol v2 固定 12 字节签名。
+
+- 返回：12 字节签名文本。
+#### `ProxyProtocolV2::HasSignature`（方法）
+
+```cpp
+static bool HasSignature(StringView data) noexcept
+```
+
+判断接收缓冲是否以 PROXY v2 签名开头。
+
+- 参数 `data`：接收缓冲。
+- 返回：签名匹配返回 true。
+#### `ProxyProtocolV2::CommandAndFamily`（方法）
+
+```cpp
+static UInt8 CommandAndFamily(StringView data) noexcept
+```
+
+读取 v2 头的命令与地址族字节。
+
+- 参数 `data`：至少 16 字节的 v2 头。
+- 返回：第 13 字节值；数据不足返回 0。
+#### `ProxyProtocolV2::AddressLength`（方法）
+
+```cpp
+static UInt16 AddressLength(StringView data) noexcept
+```
+
+读取 v2 头声明的地址区长度。
+
+- 参数 `data`：至少 16 字节的 v2 头。
+- 返回：地址区字节数；数据不足返回 0。
+#### `ProxyProtocolV2::IsComplete`（方法）
+
+```cpp
+static bool IsComplete(StringView data) noexcept
+```
+
+判断 PROXY v2 头是否完整到达。
+
+- 参数 `data`：接收缓冲。
+- 返回：签名与地址区均完整返回 true。
+## ASL/Net/ProxyUrlParse.h
+
+#### `ProxyUrlParse`（类型）
+
+```cpp
+class ProxyUrlParse final {
+```
+
+代理 URL 解析与类型识别工具。
+
+#### `ProxyUrlParse::ProxyUrlParse`（方法）
+
+```cpp
+ProxyUrlParse()
+```
+
+静态工具类，禁止实例化。
+
+#### `ProxyUrlParse::Parse`（方法）
+
+```cpp
+static bool Parse(StringView url, String& scheme, String& host, UInt16& port, String& userinfo) noexcept
+```
+
+解析 http/https/socks5/socks5h 代理 URL。
+
+- 参数 `url`：代理 URL。
+- 参数 `scheme`：输出协议。
+- 参数 `host`：输出代理主机。
+- 参数 `port`：输出端口。
+- 参数 `userinfo`：输出认证信息。
+- 返回：解析成功返回 true。
+#### `ProxyUrlParse::IsSocks`（方法）
+
+```cpp
+static bool IsSocks(StringView scheme) noexcept
+```
+
+判断协议是否为 SOCKS5 代理。
+
+- 参数 `scheme`：协议名。
+- 返回：socks5 或 socks5h 返回 true。
+#### `ProxyUrlParse::IsHttpProxy`（方法）
+
+```cpp
+static bool IsHttpProxy(StringView scheme) noexcept
+```
+
+判断协议是否为 HTTP 代理。
+
+- 参数 `scheme`：协议名。
+- 返回：http 或 https 返回 true。
+#### `ProxyUrlParse::NeedsAuth`（方法）
+
+```cpp
+static bool NeedsAuth(StringView userinfo) noexcept
+```
+
+判断代理 URL 是否携带认证信息。
+
+- 参数 `userinfo`：用户信息文本。
+- 返回：非空返回 true。
+#### `ProxyUrlParse::Format`（方法）
+
+```cpp
+static String Format(StringView scheme, StringView host, UInt16 port, StringView userinfo) noexcept
+```
+
+由组成部分构造代理 URL。
+
+- 参数 `scheme`：协议名。
+- 参数 `host`：代理主机。
+- 参数 `port`：端口。
+- 参数 `userinfo`：可选认证信息。
+- 返回：代理 URL 文本。
 ## ASL/Net/QpackStatic.h
 
 #### `QpackField`（类型）
@@ -8699,6 +11282,161 @@ static bool AddUInt32(RadiusPacket& packet, UInt8 type, UInt32 value)
 - 参数 `type`：属性类型（非 0）。
 - 参数 `value`：整数。
 - 返回：类型合法时返回 true。
+## ASL/Net/RateLimiterSlidingWindow.h
+
+#### `RateLimiterSlidingWindow`（类型）
+
+```cpp
+class RateLimiterSlidingWindow final {
+```
+
+滑动窗口计数器工具。
+
+#### `RateLimiterSlidingWindow::RateLimiterSlidingWindow`（方法）
+
+```cpp
+RateLimiterSlidingWindow()
+```
+
+静态工具类，禁止实例化。
+
+#### `RateLimiterSlidingWindow::ShouldAllow`（方法）
+
+```cpp
+static bool ShouldAllow(const Collections::List<Int64>& timestamps, Int64 now, Int64 windowMs, SizeType limit) noexcept
+```
+
+按时间窗口内事件数判断是否放行新请求。
+
+- 参数 `timestamps`：窗口内历史事件时间戳（毫秒，升序或乱序）。
+- 参数 `now`：当前时间戳。
+- 参数 `windowMs`：窗口长度毫秒。
+- 参数 `limit`：窗口内最大请求数。
+- 返回：未超限返回 true。
+#### `RateLimiterSlidingWindow::Prune`（方法）
+
+```cpp
+static SizeType Prune(Collections::List<Int64>& timestamps, Int64 now, Int64 windowMs) noexcept
+```
+
+移除窗口外的过期时间戳。
+
+- 参数 `timestamps`：时间戳列表。
+- 参数 `now`：当前时间戳。
+- 参数 `windowMs`：窗口长度毫秒。
+- 返回：被移除的条目数。
+#### `RateLimiterSlidingWindow::CountActive`（方法）
+
+```cpp
+static SizeType CountActive(const Collections::List<Int64>& timestamps, Int64 now, Int64 windowMs) noexcept
+```
+
+统计窗口内活跃事件数。
+
+- 参数 `timestamps`：时间戳列表。
+- 参数 `now`：当前时间戳。
+- 参数 `windowMs`：窗口长度毫秒。
+- 返回：活跃事件数量。
+#### `RateLimiterSlidingWindow::EarliestExpiry`（方法）
+
+```cpp
+static Int64 EarliestExpiry(const Collections::List<Int64>& timestamps, Int64 now, Int64 windowMs) noexcept
+```
+
+计算最早一个事件过期的时间戳。
+
+- 参数 `timestamps`：时间戳列表。
+- 参数 `now`：当前时间戳。
+- 参数 `windowMs`：窗口长度毫秒。
+- 返回：过期时间戳；无活跃事件返回 now。
+#### `RateLimiterSlidingWindow::IsWindowValid`（方法）
+
+```cpp
+static bool IsWindowValid(Int64 windowMs, SizeType limit) noexcept
+```
+
+校验窗口参数是否有效。
+
+- 参数 `windowMs`：窗口长度。
+- 参数 `limit`：请求上限。
+- 返回：窗口为正且上限为正返回 true。
+## ASL/Net/RateLimiterTokenBucket.h
+
+#### `RateLimiterTokenBucket`（类型）
+
+```cpp
+class RateLimiterTokenBucket final {
+```
+
+令牌桶限流器数学工具。
+
+#### `RateLimiterTokenBucket::RateLimiterTokenBucket`（方法）
+
+```cpp
+RateLimiterTokenBucket()
+```
+
+静态工具类，禁止实例化。
+
+#### `RateLimiterTokenBucket::Refill`（方法）
+
+```cpp
+static double Refill(double tokens, Int64 elapsedMs, double ratePerSec, double capacity) noexcept
+```
+
+按经过时间补充令牌并钳制到桶容量。
+
+- 参数 `tokens`：当前令牌数。
+- 参数 `elapsedMs`：经过毫秒数。
+- 参数 `ratePerSec`：每秒补充速率。
+- 参数 `capacity`：桶容量。
+- 返回：补充后的令牌数。
+#### `RateLimiterTokenBucket::TryConsume`（方法）
+
+```cpp
+static bool TryConsume(double& tokens, double cost, double capacity) noexcept
+```
+
+尝试从桶中扣减令牌。
+
+- 参数 `tokens`：令牌数（充足时原地扣减）。
+- 参数 `cost`：本次消耗。
+- 参数 `capacity`：桶容量。
+- 返回：扣减成功返回 true。
+#### `RateLimiterTokenBucket::WaitMs`（方法）
+
+```cpp
+static Int64 WaitMs(double tokens, double cost, double ratePerSec) noexcept
+```
+
+计算等到可扣减指定令牌数所需毫秒。
+
+- 参数 `tokens`：当前令牌数。
+- 参数 `cost`：需要令牌数。
+- 参数 `ratePerSec`：补充速率。
+- 返回：等待毫秒数；无需等待返回 0。
+#### `RateLimiterTokenBucket::BurstAllowance`（方法）
+
+```cpp
+static double BurstAllowance(double ratePerSec, double burstSeconds) noexcept
+```
+
+按速率与突发时长计算桶容量。
+
+- 参数 `ratePerSec`：持续速率。
+- 参数 `burstSeconds`：允许突发秒数。
+- 返回：桶容量。
+#### `RateLimiterTokenBucket::IsLimited`（方法）
+
+```cpp
+static bool IsLimited(double tokens, double cost) noexcept
+```
+
+判断当前令牌是否不足以支付成本。
+
+- 参数 `tokens`：当前令牌数。
+- 参数 `cost`：请求成本。
+- 返回：应限流返回 true。
 ## ASL/Net/RedisResp.h
 
 #### `RespType`（类型）
@@ -9346,6 +12084,81 @@ static bool BuildReceiverReport( const RtcpReceiverReport& report, RtcpPacket& p
 - 参数 `report`：语义字段。
 - 参数 `packet`：输出；失败时保持原值。
 - 返回：报告块数量与累计丢失范围合法时返回 true。
+## ASL/Net/RtpHeaderParse.h
+
+#### `RtpHeaderParse`（类型）
+
+```cpp
+class RtpHeaderParse final {
+```
+
+RTP 固定头解析工具。
+
+#### `RtpHeaderParse::RtpHeaderParse`（方法）
+
+```cpp
+RtpHeaderParse()
+```
+
+静态工具类，禁止实例化。
+
+#### `RtpHeaderParse::Parse`（方法）
+
+```cpp
+static bool Parse(StringView data, UInt8& version, UInt8& payloadType, UInt16& sequence, UInt32& timestamp, UInt32& ssrc, SizeType& headerSize) noexcept
+```
+
+解析 12 字节 RTP 固定头（含 CSRC 计数）。
+
+- 参数 `data`：RTP 包起始字节。
+- 参数 `version`：输出版本号。
+- 参数 `payloadType`：输出负载类型。
+- 参数 `sequence`：输出序列号。
+- 参数 `timestamp`：输出时间戳。
+- 参数 `ssrc`：输出同步源。
+- 参数 `headerSize`：输出总头长。
+- 返回：头完整返回 true。
+#### `RtpHeaderParse::IsVersion2`（方法）
+
+```cpp
+static bool IsVersion2(UInt8 version) noexcept
+```
+
+判断 RTP 版本号是否为 2。
+
+- 参数 `version`：版本号。
+- 返回：版本 2 返回 true。
+#### `RtpHeaderParse::IsMarker`（方法）
+
+```cpp
+static bool IsMarker(UInt8 b1) noexcept
+```
+
+从 RTP 固定头第二字节读取标记位。
+
+- 参数 `b1`：固定头偏移 1 处字节。
+- 返回：标记位置位返回 true。
+#### `RtpHeaderParse::SequenceDelta`（方法）
+
+```cpp
+static UInt16 SequenceDelta(UInt16 next, UInt16 prev) noexcept
+```
+
+计算考虑 16 位回绕的序列号增量。
+
+- 参数 `next`：后一个序列号。
+- 参数 `prev`：前一个序列号。
+- 返回：无符号增量。
+#### `RtpHeaderParse::IsPayloadTypeFixed`（方法）
+
+```cpp
+static bool IsPayloadTypeFixed(UInt8 payloadType) noexcept
+```
+
+判断负载类型是否属于 0-34 静态保留范围。
+
+- 参数 `payloadType`：7 位负载类型。
+- 返回：静态负载类型返回 true。
 ## ASL/Net/RtpPacket.h
 
 #### `RtpPacket`（类型）
@@ -9507,6 +12320,76 @@ static bool Write(const RtpPacket& packet, std::vector<UInt8>& output)
 - 参数 `packet`：报文内容。
 - 参数 `output`：输出字节（覆盖旧内容）。
 - 返回：字段合法时返回 true。
+## ASL/Net/SecurityHeaderBuild.h
+
+#### `SecurityHeaderBuild`（类型）
+
+```cpp
+class SecurityHeaderBuild final {
+```
+
+HTTP 安全响应头构造工具。
+
+#### `SecurityHeaderBuild::SecurityHeaderBuild`（方法）
+
+```cpp
+SecurityHeaderBuild()
+```
+
+静态工具类，禁止实例化。
+
+#### `SecurityHeaderBuild::Hsts`（方法）
+
+```cpp
+static String Hsts(Int64 maxAge, bool includeSubDomains, bool preload) noexcept
+```
+
+构造 Strict-Transport-Security 头值。
+
+- 参数 `maxAge`：有效秒数。
+- 参数 `includeSubDomains`：是否覆盖子域。
+- 参数 `preload`：是否允许预加载。
+- 返回：HSTS 头值。
+#### `SecurityHeaderBuild::ContentSecurityPolicy`（方法）
+
+```cpp
+static String ContentSecurityPolicy(const Collections::List<std::pair<StringView, StringView>>& directives) noexcept
+```
+
+由指令列表构造 CSP 头值。
+
+- 参数 `directives`：指令名与值列表。
+- 返回：分号分隔的 CSP 文本。
+#### `SecurityHeaderBuild::FrameOptions`（方法）
+
+```cpp
+static String FrameOptions(StringView mode) noexcept
+```
+
+构造 X-Frame-Options 头值并校验模式。
+
+- 参数 `mode`：DENY 或 SAMEORIGIN。
+- 返回：合法模式返回原值，否则返回 DENY。
+#### `SecurityHeaderBuild::ReferrerPolicy`（方法）
+
+```cpp
+static String ReferrerPolicy(StringView policy) noexcept
+```
+
+构造 Referrer-Policy 头值并校验常见策略。
+
+- 参数 `policy`：策略名。
+- 返回：合法策略返回原值，否则返回 no-referrer。
+#### `SecurityHeaderBuild::PermissionsPolicy`（方法）
+
+```cpp
+static String PermissionsPolicy(const Collections::List<StringView>& features) noexcept
+```
+
+构造限制指定特性的 Permissions-Policy 头值。
+
+- 参数 `features`：特性名列表。
+- 返回：Permissions-Policy 头值。
 ## ASL/Net/SipMessage.h
 
 #### `SipHeader`（类型）
@@ -9689,6 +12572,78 @@ static std::vector<std::string> FindHeaders( const SipMessage& message, const st
 - 参数 `message`：报文。
 - 参数 `name`：字段名。
 - 返回：按出现顺序排列的值。
+## ASL/Net/SmtpAddressParse.h
+
+#### `SmtpAddressParse`（类型）
+
+```cpp
+class SmtpAddressParse final {
+```
+
+SMTP 邮件地址与尖括号解析工具。
+
+#### `SmtpAddressParse::SmtpAddressParse`（方法）
+
+```cpp
+SmtpAddressParse()
+```
+
+静态工具类，禁止实例化。
+
+#### `SmtpAddressParse::ParseBracketed`（方法）
+
+```cpp
+static bool ParseBracketed(StringView text, String& display, String& address) noexcept
+```
+
+解析 Display Name 加尖括号地址形式。
+
+- 参数 `text`：地址文本。
+- 参数 `display`：输出显示名。
+- 参数 `address`：输出邮箱地址。
+- 返回：解析成功返回 true。
+#### `SmtpAddressParse::ParsePath`（方法）
+
+```cpp
+static bool ParsePath(StringView path, String& address) noexcept
+```
+
+解析 SMTP 信封路径或空尖括号路径。
+
+- 参数 `path`：信封回拨路径。
+- 参数 `address`：输出邮箱地址。
+- 返回：解析成功返回 true。
+#### `SmtpAddressParse::FormatAddress`（方法）
+
+```cpp
+static String FormatAddress(StringView display, StringView email) noexcept
+```
+
+格式化为引号显示名加尖括号地址。
+
+- 参数 `display`：显示名。
+- 参数 `email`：邮箱地址。
+- 返回：规范化地址文本。
+#### `SmtpAddressParse::IsNullReversePath`（方法）
+
+```cpp
+static bool IsNullReversePath(StringView path) noexcept
+```
+
+判断是否为 SMTP 空反路径（退信）。
+
+- 参数 `path`：MAIL FROM 路径。
+- 返回：等于空尖括号对返回 true。
+#### `SmtpAddressParse::CountAddresses`（方法）
+
+```cpp
+static SizeType CountAddresses(StringView list) noexcept
+```
+
+统计逗号分隔地址列表中的地址数。
+
+- 参数 `list`：地址列表文本。
+- 返回：非空条目数量。
 ## ASL/Net/SmtpReplyParse.h
 
 #### `SmtpReplyParse`（类型）
@@ -10140,6 +13095,146 @@ static bool Write(const SnmpMessage& message, std::vector<UInt8>& output)
 - 参数 `message`：报文内容。
 - 参数 `output`：输出字节（覆盖旧内容）。
 - 返回：字段与值均合法时返回 true。
+## ASL/Net/SntpTimestamp.h
+
+#### `SntpTimestamp`（类型）
+
+```cpp
+class SntpTimestamp final {
+```
+
+SNTP/NTP 时间戳换算工具。
+
+#### `SntpTimestamp::SntpTimestamp`（方法）
+
+```cpp
+SntpTimestamp()
+```
+
+静态工具类，禁止实例化。
+
+#### `SntpTimestamp::ToNtp`（方法）
+
+```cpp
+static UInt64 ToNtp(Int64 unixSeconds, UInt32 fraction) noexcept
+```
+
+将 Unix 秒与小数部分转换为 NTP 64 位时间戳。
+
+- 参数 `unixSeconds`：Unix 秒。
+- 参数 `fraction`：小数部分（0-4294967295）。
+- 返回：NTP 64 位时间戳。
+#### `SntpTimestamp::ToUnixSeconds`（方法）
+
+```cpp
+static Int64 ToUnixSeconds(UInt64 ntp) noexcept
+```
+
+从 NTP 64 位时间戳提取 Unix 秒。
+
+- 参数 `ntp`：NTP 时间戳。
+- 返回：Unix 秒。
+#### `SntpTimestamp::FractionOf`（方法）
+
+```cpp
+static UInt32 FractionOf(UInt64 ntp) noexcept
+```
+
+提取 NTP 时间戳的小数部分。
+
+- 参数 `ntp`：NTP 时间戳。
+- 返回：32 位小数。
+#### `SntpTimestamp::ToUnixDouble`（方法）
+
+```cpp
+static double ToUnixDouble(UInt64 ntp) noexcept
+```
+
+将 NTP 时间戳转为双精度 Unix 秒。
+
+- 参数 `ntp`：NTP 时间戳。
+- 返回：Unix 秒（含小数）。
+#### `SntpTimestamp::IsValidStratum`（方法）
+
+```cpp
+static bool IsValidStratum(UInt8 stratum) noexcept
+```
+
+判断 NTP stratum 是否处于合法范围。
+
+- 参数 `stratum`：层数值。
+- 返回：0-15 返回 true。
+## ASL/Net/SocketAddressFormat.h
+
+#### `SocketAddressFormat`（类型）
+
+```cpp
+class SocketAddressFormat final {
+```
+
+主机端口地址拼接与拆分工具。
+
+#### `SocketAddressFormat::SocketAddressFormat`（方法）
+
+```cpp
+SocketAddressFormat()
+```
+
+静态工具类，禁止实例化。
+
+#### `SocketAddressFormat::FormatIpv4`（方法）
+
+```cpp
+static String FormatIpv4(UInt32 address, UInt16 port) noexcept
+```
+
+将 IPv4 整数与端口拼为 host:port 文本。
+
+- 参数 `address`：IPv4 地址整数。
+- 参数 `port`：端口号。
+- 返回：主机端口文本。
+#### `SocketAddressFormat::SplitHostPort`（方法）
+
+```cpp
+static bool SplitHostPort(StringView text, String& host, UInt16& port) noexcept
+```
+
+拆分 host:port 文本，兼容带方括号的 IPv6 字面量。
+
+- 参数 `text`：地址文本。
+- 参数 `host`：输出主机文本。
+- 参数 `port`：输出端口。
+- 返回：拆分成功返回 true。
+#### `SocketAddressFormat::BracketIpv6`（方法）
+
+```cpp
+static String BracketIpv6(StringView host) noexcept
+```
+
+为包含冒号的 IPv6 主机文本补方括号。
+
+- 参数 `host`：主机文本。
+- 返回：带方括号或原样返回的文本。
+#### `SocketAddressFormat::IsBracketedIpv6`（方法）
+
+```cpp
+static bool IsBracketedIpv6(StringView text) noexcept
+```
+
+判断文本是否为方括号包裹的 IPv6 字面量。
+
+- 参数 `text`：主机文本。
+- 返回：是方括号 IPv6 返回 true。
+#### `SocketAddressFormat::DefaultPort`（方法）
+
+```cpp
+static UInt16 DefaultPort(StringView scheme) noexcept
+```
+
+按常见协议名返回默认端口。
+
+- 参数 `scheme`：协议名（大小写不敏感）。
+- 返回：默认端口；未知协议返回 0。
 ## ASL/Net/Socks5.h
 
 #### `Socks5AddressType`（类型）
@@ -10510,6 +13605,78 @@ static bool ParseReply(const UInt8* data, SizeType size, Socks5ReplyMessage& rep
 
 解析应答。
 
+## ASL/Net/Socks5Handshake.h
+
+#### `Socks5Handshake`（类型）
+
+```cpp
+class Socks5Handshake final {
+```
+
+SOCKS5 握手帧编解码工具。
+
+#### `Socks5Handshake::Socks5Handshake`（方法）
+
+```cpp
+Socks5Handshake()
+```
+
+静态工具类，禁止实例化。
+
+#### `Socks5Handshake::Greeting`（方法）
+
+```cpp
+static String Greeting(const Collections::List<UInt8>& methods) noexcept
+```
+
+构造 SOCKS5 方法协商问候帧。
+
+- 参数 `methods`：支持的认证方法编号列表。
+- 返回：问候帧字节串。
+#### `Socks5Handshake::ParseGreetingResponse`（方法）
+
+```cpp
+static bool ParseGreetingResponse(StringView frame, UInt8& method) noexcept
+```
+
+解析服务端方法选择响应。
+
+- 参数 `frame`：响应字节。
+- 参数 `method`：输出选定方法。
+- 返回：响应合法返回 true。
+#### `Socks5Handshake::ConnectRequest`（方法）
+
+```cpp
+static String ConnectRequest(StringView host, UInt16 port) noexcept
+```
+
+构造 SOCKS5 IPv4 或域名 CONNECT 请求帧。
+
+- 参数 `host`：目标主机（IPv4 或域名）。
+- 参数 `port`：目标端口。
+- 返回：CONNECT 请求字节串。
+#### `Socks5Handshake::ParseReply`（方法）
+
+```cpp
+static bool ParseReply(StringView frame, UInt8& status, UInt8& addressType) noexcept
+```
+
+解析 SOCKS5 请求回复前 4 字节。
+
+- 参数 `frame`：回复字节。
+- 参数 `status`：输出回复状态码。
+- 参数 `addressType`：输出绑定地址类型。
+- 返回：回复头合法返回 true。
+#### `Socks5Handshake::StatusText`（方法）
+
+```cpp
+static StringView StatusText(UInt8 status) noexcept
+```
+
+返回 SOCKS5 回复状态码说明。
+
+- 参数 `status`：状态码。
+- 返回：说明文本。
 ## ASL/Net/SseWriter.h
 
 #### `SseWriterEvent`（类型）
@@ -10637,6 +13804,80 @@ static bool ContainsNewline(StringView value)
 
 - 参数 `value`：文本。
 - 返回：含换行返回 true。
+## ASL/Net/SshHostKeyFormat.h
+
+#### `SshHostKeyFormat`（类型）
+
+```cpp
+class SshHostKeyFormat final {
+```
+
+SSH known_hosts 条目解析工具。
+
+#### `SshHostKeyFormat::SshHostKeyFormat`（方法）
+
+```cpp
+SshHostKeyFormat()
+```
+
+静态工具类，禁止实例化。
+
+#### `SshHostKeyFormat::ParseLine`（方法）
+
+```cpp
+static bool ParseLine(StringView line, String& hosts, String& keyType, String& base64) noexcept
+```
+
+解析 known_hosts 单行（跳过注释与空行）。
+
+- 参数 `line`：单行文本。
+- 参数 `hosts`：输出主机字段。
+- 参数 `keyType`：输出密钥类型。
+- 参数 `base64`：输出 Base64 公钥。
+- 返回：解析成功返回 true。
+#### `SshHostKeyFormat::IsHashedHost`（方法）
+
+```cpp
+static bool IsHashedHost(StringView hosts) noexcept
+```
+
+判断 known_hosts 主机字段是否为哈希形式。
+
+- 参数 `hosts`：主机字段。
+- 返回：以竖线开头返回 true。
+#### `SshHostKeyFormat::HostMatches`（方法）
+
+```cpp
+static bool HostMatches(StringView hosts, StringView host) noexcept
+```
+
+在逗号分隔的主机字段中查找精确匹配。
+
+- 参数 `hosts`：主机字段。
+- 参数 `host`：目标主机名。
+- 返回：存在匹配返回 true。
+#### `SshHostKeyFormat::IsKnownKeyType`（方法）
+
+```cpp
+static bool IsKnownKeyType(StringView keyType) noexcept
+```
+
+判断是否为常见 SSH 公钥算法名。
+
+- 参数 `keyType`：算法名。
+- 返回：已知算法返回 true。
+#### `SshHostKeyFormat::FormatEntry`（方法）
+
+```cpp
+static String FormatEntry(StringView hosts, StringView keyType, StringView base64) noexcept
+```
+
+格式化 known_hosts 条目。
+
+- 参数 `hosts`：主机字段。
+- 参数 `keyType`：算法名。
+- 参数 `base64`：公钥文本。
+- 返回：单行条目。
 ## ASL/Net/StatusLineSplit.h
 
 #### `HttpStatusLine`（类型）
@@ -11103,6 +14344,148 @@ static bool DecodeMappedAddress( const std::vector<UInt8>& value, bool& ipv6, st
 
 解析普通 MAPPED-ADDRESS 属性值。
 
+## ASL/Net/StunAttributeParse.h
+
+#### `StunAttributeParse`（类型）
+
+```cpp
+class StunAttributeParse final {
+```
+
+STUN 属性 TLV 解析工具。
+
+#### `StunAttributeParse::StunAttributeParse`（方法）
+
+```cpp
+StunAttributeParse()
+```
+
+静态工具类，禁止实例化。
+
+#### `StunAttributeParse::Next`（方法）
+
+```cpp
+static bool Next(StringView data, SizeType offset, UInt16& type, UInt16& length, SizeType& valueOffset) noexcept
+```
+
+从指定偏移读取下一条 STUN 属性头。
+
+- 参数 `data`：STUN 属性区字节。
+- 参数 `offset`：当前偏移。
+- 参数 `type`：输出属性类型。
+- 参数 `length`：输出属性长度。
+- 参数 `valueOffset`：输出属性值起始偏移。
+- 返回：存在完整属性返回 true。
+#### `StunAttributeParse::Value`（方法）
+
+```cpp
+static StringView Value(StringView data, SizeType valueOffset, UInt16 length) noexcept
+```
+
+按属性头给出的长度取属性值视图（不含填充）。
+
+- 参数 `data`：STUN 属性区字节。
+- 参数 `valueOffset`：属性值起始偏移。
+- 参数 `length`：属性值长度。
+- 返回：属性值视图；越界返回空视图。
+#### `StunAttributeParse::Count`（方法）
+
+```cpp
+static SizeType Count(StringView data) noexcept
+```
+
+统计属性区内的完整属性数量。
+
+- 参数 `data`：STUN 属性区字节。
+- 返回：属性数量。
+#### `StunAttributeParse::IsMappedAddress`（方法）
+
+```cpp
+static bool IsMappedAddress(UInt16 type) noexcept
+```
+
+判断属性类型是否为 XOR-MAPPED-ADDRESS 或 MAPPED-ADDRESS。
+
+- 参数 `type`：属性类型。
+- 返回：地址类属性返回 true。
+#### `StunAttributeParse::PaddedLength`（方法）
+
+```cpp
+static UInt16 PaddedLength(UInt16 length) noexcept
+```
+
+计算 STUN 属性 4 字节对齐后的填充长度。
+
+- 参数 `length`：原始属性值长度。
+- 返回：对齐后长度。
+## ASL/Net/SubnetMaskOps.h
+
+#### `SubnetMaskOps`（类型）
+
+```cpp
+class SubnetMaskOps final {
+```
+
+子网掩码位运算与主机容量工具。
+
+#### `SubnetMaskOps::SubnetMaskOps`（方法）
+
+```cpp
+SubnetMaskOps()
+```
+
+静态工具类，禁止实例化。
+
+#### `SubnetMaskOps::BitsFromMask`（方法）
+
+```cpp
+static Int32 BitsFromMask(UInt32 mask) noexcept
+```
+
+统计连续子网掩码中的置位数。
+
+- 参数 `mask`：子网掩码整数。
+- 返回：置位数；非连续掩码返回 -1。
+#### `SubnetMaskOps::MaskFromBits`（方法）
+
+```cpp
+static UInt32 MaskFromBits(Int32 bits) noexcept
+```
+
+按前缀位数构造子网掩码。
+
+- 参数 `bits`：前缀位数（0-32）。
+- 返回：掩码整数；非法返回 0。
+#### `SubnetMaskOps::WildcardMask`（方法）
+
+```cpp
+static UInt32 WildcardMask(UInt32 mask) noexcept
+```
+
+计算 OSPF 等协议使用的反掩码。
+
+- 参数 `mask`：子网掩码整数。
+- 返回：按位取反后的掩码。
+#### `SubnetMaskOps::IsContiguousMask`（方法）
+
+```cpp
+static bool IsContiguousMask(UInt32 mask) noexcept
+```
+
+判断掩码是否为从左到右连续的 1 后接连续的 0。
+
+- 参数 `mask`：待判定掩码。
+- 返回：连续掩码返回 true。
+#### `SubnetMaskOps::HostCount`（方法）
+
+```cpp
+static UInt64 HostCount(Int32 prefix) noexcept
+```
+
+计算 CIDR 子网内 IP 总数（含网络与广播地址）。
+
+- 参数 `prefix`：CIDR 前缀长度。
+- 返回：地址总数；非法前缀返回 0。
 ## ASL/Net/Syslog.h
 
 #### `SyslogParameter`（类型）
@@ -11317,6 +14700,77 @@ static bool Format(const SyslogMessage& message, std::string& output)
 - 参数 `message`：报文结构。
 - 参数 `output`：输出文本（覆盖旧内容）。
 - 返回：字段合法时返回 true。
+## ASL/Net/TcpFrameFraming.h
+
+#### `TcpFrameFraming`（类型）
+
+```cpp
+class TcpFrameFraming final {
+```
+
+长度前缀 TCP 帧编解码工具。
+
+#### `TcpFrameFraming::TcpFrameFraming`（方法）
+
+```cpp
+TcpFrameFraming()
+```
+
+静态工具类，禁止实例化。
+
+#### `TcpFrameFraming::Encode`（方法）
+
+```cpp
+static String Encode(StringView payload) noexcept
+```
+
+将负载编码为 4 字节大端长度前缀加负载的帧。
+
+- 参数 `payload`：帧负载。
+- 返回：完整帧字节串。
+#### `TcpFrameFraming::TryDecode`（方法）
+
+```cpp
+static bool TryDecode(StringView buffer, StringView& payload, SizeType& consumed) noexcept
+```
+
+从接收缓冲尝试解析一帧。
+
+- 参数 `buffer`：累计接收字节。
+- 参数 `payload`：输出负载视图。
+- 参数 `consumed`：输出已消费字节数。
+- 返回：完整帧可用返回 true；数据不足返回 false。
+#### `TcpFrameFraming::ReadLength`（方法）
+
+```cpp
+static UInt32 ReadLength(StringView buffer) noexcept
+```
+
+读取帧头中声明的负载长度。
+
+- 参数 `buffer`：至少含 4 字节帧头的缓冲。
+- 返回：负载长度；不足 4 字节返回 0。
+#### `TcpFrameFraming::IsWithinLimit`（方法）
+
+```cpp
+static bool IsWithinLimit(UInt32 length, UInt32 maxFrameBytes) noexcept
+```
+
+判断帧长度是否低于最大帧限制。
+
+- 参数 `length`：声明的帧负载长度。
+- 参数 `maxFrameBytes`：允许的最大字节数。
+- 返回：未超限返回 true。
+#### `TcpFrameFraming::CountCompleteFrames`（方法）
+
+```cpp
+static SizeType CountCompleteFrames(StringView buffer) noexcept
+```
+
+统计缓冲中可立即解析的完整帧数（不越界）。
+
+- 参数 `buffer`：接收缓冲。
+- 返回：完整帧数量。
 ## ASL/Net/TftpPacket.h
 
 #### `TftpOpcode`（类型）
@@ -11486,6 +14940,145 @@ static bool Write(const TftpPacket& packet, std::vector<UInt8>& output)
 - 参数 `packet`：报文内容。
 - 参数 `output`：输出字节（覆盖旧内容）。
 - 返回：字段合法时返回 true。
+## ASL/Net/TlsCertFingerprint.h
+
+#### `TlsCertFingerprint`（类型）
+
+```cpp
+class TlsCertFingerprint final {
+```
+
+TLS 证书指纹格式化与比对工具。
+
+#### `TlsCertFingerprint::TlsCertFingerprint`（方法）
+
+```cpp
+TlsCertFingerprint()
+```
+
+静态工具类，禁止实例化。
+
+#### `TlsCertFingerprint::FormatSha256`（方法）
+
+```cpp
+static String FormatSha256(const UInt8 digest[32]) noexcept
+```
+
+将 32 字节 SHA-256 摘要格式化为冒号分隔十六进制指纹。
+
+- 参数 `digest`：32 字节摘要。
+- 返回：大写冒号分隔指纹。
+#### `TlsCertFingerprint::FormatPinned`（方法）
+
+```cpp
+static String FormatPinned(const UInt8 digest[32]) noexcept
+```
+
+将摘要格式化为 base64 证书固定值。
+
+- 参数 `digest`：32 字节摘要。
+- 返回：Base64 文本。
+#### `TlsCertFingerprint::EqualsDigest`（方法）
+
+```cpp
+static bool EqualsDigest(const UInt8 a[32], const UInt8 b[32]) noexcept
+```
+
+常量时间比较两个 32 字节摘要。
+
+- 参数 `a`：左侧摘要。
+- 参数 `b`：右侧摘要。
+- 返回：完全相同返回 true。
+#### `TlsCertFingerprint::ParseHex`（方法）
+
+```cpp
+static bool ParseHex(StringView text, UInt8 digest[32]) noexcept
+```
+
+解析冒号分隔或无分隔的十六进制指纹。
+
+- 参数 `text`：指纹文本。
+- 参数 `digest`：输出 32 字节摘要。
+- 返回：解析成功返回 true。
+#### `TlsCertFingerprint::MatchesPinned`（方法）
+
+```cpp
+static bool MatchesPinned(const UInt8 digest[32], StringView pinned) noexcept
+```
+
+比对摘要与十六进制或 Base64 固定值。
+
+- 参数 `digest`：证书摘要。
+- 参数 `pinned`：固定指纹文本。
+- 返回：匹配返回 true。
+## ASL/Net/TlsCipherSuite.h
+
+#### `TlsCipherSuite`（类型）
+
+```cpp
+class TlsCipherSuite final {
+```
+
+TLS 加密套件名称解析与分类工具。
+
+#### `TlsCipherSuite::TlsCipherSuite`（方法）
+
+```cpp
+TlsCipherSuite()
+```
+
+静态工具类，禁止实例化。
+
+#### `TlsCipherSuite::IsKnownSuite`（方法）
+
+```cpp
+static bool IsKnownSuite(StringView name) noexcept
+```
+
+判断是否为常见 TLS 加密套件名。
+
+- 参数 `name`：套件名，如 TLS_AES_128_GCM_SHA256。
+- 返回：已知套件返回 true。
+#### `TlsCipherSuite::IsTls13Suite`（方法）
+
+```cpp
+static bool IsTls13Suite(StringView name) noexcept
+```
+
+判断是否为 TLS 1.3 套件。
+
+- 参数 `name`：套件名。
+- 返回：TLS 1.3 套件返回 true。
+#### `TlsCipherSuite::IsAead`（方法）
+
+```cpp
+static bool IsAead(StringView name) noexcept
+```
+
+判断是否使用 AEAD 认证加密模式。
+
+- 参数 `name`：套件名。
+- 返回：含 GCM 或 CHACHA20 返回 true。
+#### `TlsCipherSuite::KeyBits`（方法）
+
+```cpp
+static Int32 KeyBits(StringView name) noexcept
+```
+
+从套件名推断对称密钥位数。
+
+- 参数 `name`：套件名。
+- 返回：128 或 256；未知返回 0。
+#### `TlsCipherSuite::IsWeak`（方法）
+
+```cpp
+static bool IsWeak(StringView name) noexcept
+```
+
+判断套件是否为已不推荐的弱算法。
+
+- 参数 `name`：套件名。
+- 返回：含 RC4、DES、3DES、NULL 或 MD5 返回 true。
 ## ASL/Net/TurnMessage.h
 
 #### `TurnTransport`（类型）
@@ -12268,6 +15861,147 @@ SizeType GetHashCode() const noexcept
 获取 `GetHashCode` 对应的值；只读，不改变对象状态。
 
 - 返回：返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。
+## ASL/Net/UrlAuthorityParse.h
+
+#### `UrlAuthorityParse`（类型）
+
+```cpp
+class UrlAuthorityParse final {
+```
+
+URI authority 拆分与校验工具。
+
+#### `UrlAuthorityParse::UrlAuthorityParse`（方法）
+
+```cpp
+UrlAuthorityParse()
+```
+
+静态工具类，禁止实例化。
+
+#### `UrlAuthorityParse::Split`（方法）
+
+```cpp
+static bool Split(StringView authority, String& userinfo, String& host, UInt16& port) noexcept
+```
+
+拆分 authority 为用户信息、主机与端口。
+
+- 参数 `authority`：authority 文本。
+- 参数 `userinfo`：输出用户信息。
+- 参数 `host`：输出主机。
+- 参数 `port`：输出端口。
+- 返回：拆分成功返回 true。
+#### `UrlAuthorityParse::HasUserInfo`（方法）
+
+```cpp
+static bool HasUserInfo(StringView authority) noexcept
+```
+
+判断 authority 是否含用户信息。
+
+- 参数 `authority`：authority 文本。
+- 返回：含 at 符号返回 true。
+#### `UrlAuthorityParse::HostOnly`（方法）
+
+```cpp
+static String HostOnly(StringView authority) noexcept
+```
+
+提取不含用户信息、方括号与端口的主机名。
+
+- 参数 `authority`：authority 文本。
+- 返回：主机名；非法返回空串。
+#### `UrlAuthorityParse::PortOnly`（方法）
+
+```cpp
+static UInt16 PortOnly(StringView authority) noexcept
+```
+
+提取 authority 中显式指定的端口。
+
+- 参数 `authority`：authority 文本。
+- 返回：端口号；未指定或非法返回 0。
+#### `UrlAuthorityParse::IsValidPortText`（方法）
+
+```cpp
+static bool IsValidPortText(StringView text) noexcept
+```
+
+校验端口文本合法性。
+
+- 参数 `text`：端口文本。
+- 返回：合法返回 true。
+## ASL/Net/UrlBaseResolve.h
+
+#### `UrlBaseResolve`（类型）
+
+```cpp
+class UrlBaseResolve final {
+```
+
+相对 URI 解析与同源判断工具。
+
+#### `UrlBaseResolve::UrlBaseResolve`（方法）
+
+```cpp
+UrlBaseResolve()
+```
+
+静态工具类，禁止实例化。
+
+#### `UrlBaseResolve::IsAbsolute`（方法）
+
+```cpp
+static bool IsAbsolute(StringView uri) noexcept
+```
+
+判断 URI 是否带有合法 scheme。
+
+- 参数 `uri`：URI 文本。
+- 返回：绝对 URI 返回 true。
+#### `UrlBaseResolve::StripQueryAndFragment`（方法）
+
+```cpp
+static String StripQueryAndFragment(StringView uri) noexcept
+```
+
+去除 URI 中的查询串与片段。
+
+- 参数 `uri`：完整 URI。
+- 返回：不含查询与片段的 URI。
+#### `UrlBaseResolve::DirectoryOf`（方法）
+
+```cpp
+static String DirectoryOf(StringView uri) noexcept
+```
+
+返回基础 URI 的目录部分（到最后一个斜杠为止）。
+
+- 参数 `uri`：基础 URI。
+- 返回：目录 URI 文本。
+#### `UrlBaseResolve::Resolve`（方法）
+
+```cpp
+static String Resolve(StringView base, StringView relative) noexcept
+```
+
+按 RFC3986 基础规则解析相对 URI 引用。
+
+- 参数 `base`：基础绝对 URI。
+- 参数 `relative`：相对引用。
+- 返回：解析后的绝对 URI。
+#### `UrlBaseResolve::SameOrigin`（方法）
+
+```cpp
+static bool SameOrigin(StringView a, StringView b) noexcept
+```
+
+判断两个 URI 是否同源。
+
+- 参数 `a`：URI A。
+- 参数 `b`：URI B。
+- 返回：同源返回 true。
 ## ASL/Net/UrlDecodeKernels.h
 
 #### `UrlDecodeKernels`（类型）
@@ -12318,6 +16052,149 @@ static bool DecodeComponent(StringView text, String& output)
 - 参数 `text`：输入文本。
 - 参数 `output`：输出字符串（先清空）。
 - 返回：序列合法返回 true。
+## ASL/Net/UrlEmailParse.h
+
+#### `UrlEmailParse`（类型）
+
+```cpp
+class UrlEmailParse final {
+```
+
+mailto URI 与邮箱地址解析工具。
+
+#### `UrlEmailParse::UrlEmailParse`（方法）
+
+```cpp
+UrlEmailParse()
+```
+
+静态工具类，禁止实例化。
+
+#### `UrlEmailParse::ParseMailto`（方法）
+
+```cpp
+static bool ParseMailto(StringView uri, String& address, String& subject) noexcept
+```
+
+解析 mailto URI 与 subject 查询参数。
+
+- 参数 `uri`：mailto 文本。
+- 参数 `address`：输出邮箱地址。
+- 参数 `subject`：输出主题。
+- 返回：解析成功返回 true。
+#### `UrlEmailParse::SplitAddress`（方法）
+
+```cpp
+static bool SplitAddress(StringView email, String& local, String& domain) noexcept
+```
+
+拆分邮箱地址本地部分与域名。
+
+- 参数 `email`：邮箱地址。
+- 参数 `local`：输出本地部分。
+- 参数 `domain`：输出域名。
+- 返回：存在唯一 at 符号且两侧非空返回 true。
+#### `UrlEmailParse::IsValidAddress`（方法）
+
+```cpp
+static bool IsValidAddress(StringView email) noexcept
+```
+
+执行邮箱地址的基础语法校验。
+
+- 参数 `email`：邮箱地址。
+- 返回：本地部分与域名合法返回 true。
+#### `UrlEmailParse::BuildMailto`（方法）
+
+```cpp
+static String BuildMailto(StringView address, StringView subject) noexcept
+```
+
+构造 mailto URI，必要时百分号编码主题。
+
+- 参数 `address`：邮箱地址。
+- 参数 `subject`：主题文本。
+- 返回：mailto URI。
+#### `UrlEmailParse::ExtractParam`（方法）
+
+```cpp
+static StringView ExtractParam(StringView query, StringView key) noexcept
+```
+
+从查询串中提取指定键的原始值。
+
+- 参数 `query`：查询串。
+- 参数 `key`：参数名。
+- 返回：参数值视图；未找到返回空视图。
+## ASL/Net/UrlFragmentParse.h
+
+#### `UrlFragmentParse`（类型）
+
+```cpp
+class UrlFragmentParse final {
+```
+
+URI 片段解析与剔除工具。
+
+#### `UrlFragmentParse::UrlFragmentParse`（方法）
+
+```cpp
+UrlFragmentParse()
+```
+
+静态工具类，禁止实例化。
+
+#### `UrlFragmentParse::Extract`（方法）
+
+```cpp
+static StringView Extract(StringView uri) noexcept
+```
+
+提取 URI 中井号后的片段视图。
+
+- 参数 `uri`：完整 URI。
+- 返回：片段视图；无片段返回空视图。
+#### `UrlFragmentParse::Strip`（方法）
+
+```cpp
+static String Strip(StringView uri) noexcept
+```
+
+返回去掉片段部分的 URI 文本。
+
+- 参数 `uri`：完整 URI。
+- 返回：不含片段的 URI。
+#### `UrlFragmentParse::KeyValue`（方法）
+
+```cpp
+static StringView KeyValue(StringView fragment, StringView key) noexcept
+```
+
+在查询样式的片段中按键取值。
+
+- 参数 `fragment`：片段文本。
+- 参数 `key`：参数名。
+- 返回：参数值视图；未找到返回空视图。
+#### `UrlFragmentParse::ParamCount`（方法）
+
+```cpp
+static SizeType ParamCount(StringView fragment) noexcept
+```
+
+统计片段中的参数个数。
+
+- 参数 `fragment`：片段文本。
+- 返回：参数个数。
+#### `UrlFragmentParse::HasFragment`（方法）
+
+```cpp
+static bool HasFragment(StringView uri) noexcept
+```
+
+判断 URI 是否含非空片段。
+
+- 参数 `uri`：完整 URI。
+- 返回：含非空片段返回 true。
 ## ASL/Net/UrlHostExtract.h
 
 #### `UrlHostExtract`（类型）
@@ -12347,6 +16224,143 @@ static bool Extract(StringView url, String& host)
 - 参数 `url`：绝对 URL 文本。
 - 参数 `host`：输出主机（IPv6 不含方括号）。
 - 返回：含合法 scheme 与主机返回 true。
+## ASL/Net/UrlHostLabelCheck.h
+
+#### `UrlHostLabelCheck`（类型）
+
+```cpp
+class UrlHostLabelCheck final {
+```
+
+DNS 主机名标签合法性校验工具。
+
+#### `UrlHostLabelCheck::UrlHostLabelCheck`（方法）
+
+```cpp
+UrlHostLabelCheck()
+```
+
+静态工具类，禁止实例化。
+
+#### `UrlHostLabelCheck::IsValidLabel`（方法）
+
+```cpp
+static bool IsValidLabel(StringView label) noexcept
+```
+
+按 LDH 规则校验单个主机名标签。
+
+- 参数 `label`：标签文本。
+- 返回：长度 1-63 且首尾为字母数字、中间可含连字符返回 true。
+#### `UrlHostLabelCheck::IsValidHostname`（方法）
+
+```cpp
+static bool IsValidHostname(StringView host) noexcept
+```
+
+校验完整主机名（允许单个结尾根点）。
+
+- 参数 `host`：主机名文本。
+- 返回：合法返回 true。
+#### `UrlHostLabelCheck::LabelCount`（方法）
+
+```cpp
+static SizeType LabelCount(StringView host) noexcept
+```
+
+统计主机名标签数量（忽略结尾根点）。
+
+- 参数 `host`：主机名文本。
+- 返回：标签数量。
+#### `UrlHostLabelCheck::TotalLength`（方法）
+
+```cpp
+static SizeType TotalLength(StringView host) noexcept
+```
+
+返回主机名去除结尾根点后的长度。
+
+- 参数 `host`：主机名文本。
+- 返回：有效长度。
+#### `UrlHostLabelCheck::IsIpv4Literal`（方法）
+
+```cpp
+static bool IsIpv4Literal(StringView host) noexcept
+```
+
+判断主机名是否为 IPv4 字面量。
+
+- 参数 `host`：主机名文本。
+- 返回：是 IPv4 字面量返回 true。
+## ASL/Net/UrlPathCombine.h
+
+#### `UrlPathCombine`（类型）
+
+```cpp
+class UrlPathCombine final {
+```
+
+URL 路径拼接与点段规范化工具。
+
+#### `UrlPathCombine::UrlPathCombine`（方法）
+
+```cpp
+UrlPathCombine()
+```
+
+静态工具类，禁止实例化。
+
+#### `UrlPathCombine::Normalize`（方法）
+
+```cpp
+static String Normalize(StringView path) noexcept
+```
+
+按 RFC3986 remove_dot_segments 规范化路径。
+
+- 参数 `path`：路径文本。
+- 返回：规范化后的路径。
+#### `UrlPathCombine::Join`（方法）
+
+```cpp
+static String Join(StringView base, StringView child) noexcept
+```
+
+以 base 为基准拼接相对路径并规范化。
+
+- 参数 `base`：基础路径。
+- 参数 `child`：相对路径。
+- 返回：拼接后的规范路径。
+#### `UrlPathCombine::HasTraversal`（方法）
+
+```cpp
+static bool HasTraversal(StringView path) noexcept
+```
+
+检测路径中是否存在会越过根目录的上行段。
+
+- 参数 `path`：待检测路径。
+- 返回：存在越界上行段返回 true。
+#### `UrlPathCombine::EndsWithSlash`（方法）
+
+```cpp
+static bool EndsWithSlash(StringView path) noexcept
+```
+
+判断路径是否以斜杠结尾。
+
+- 参数 `path`：路径文本。
+- 返回：以斜杠结尾返回 true。
+#### `UrlPathCombine::SegmentCount`（方法）
+
+```cpp
+static SizeType SegmentCount(StringView path) noexcept
+```
+
+统计规范化路径中的非空路径段数。
+
+- 参数 `path`：路径文本。
+- 返回：路径段数量。
 ## ASL/Net/UrlPathNormalize.h
 
 #### `UrlPathNormalize`（类型）
@@ -12445,6 +16459,76 @@ static bool Decode(StringView text, String& output)
 - 参数 `text`：编码文本。
 - 参数 `output`：输出字符串（先清空）。
 - 返回：编码合法返回 true；失败时清空输出并返回 false。
+## ASL/Net/UrlPercentFast.h
+
+#### `UrlPercentFast`（类型）
+
+```cpp
+class UrlPercentFast final {
+```
+
+URL 百分号编解码工具。
+
+#### `UrlPercentFast::UrlPercentFast`（方法）
+
+```cpp
+UrlPercentFast()
+```
+
+静态工具类，禁止实例化。
+
+#### `UrlPercentFast::Encode`（方法）
+
+```cpp
+static String Encode(StringView text, bool plusForSpace) noexcept
+```
+
+对 URL 组件做百分号编码。
+
+- 参数 `text`：原始文本。
+- 参数 `plusForSpace`：是否将空格编码为加号。
+- 返回：编码后的 ASCII 文本。
+#### `UrlPercentFast::Decode`（方法）
+
+```cpp
+static String Decode(StringView text, bool plusToSpace) noexcept
+```
+
+解码百分号转义序列。
+
+- 参数 `text`：编码文本。
+- 参数 `plusToSpace`：是否将加号还原为空格。
+- 返回：解码后的文本；非法转义保持原样。
+#### `UrlPercentFast::NeedsEncoding`（方法）
+
+```cpp
+static bool NeedsEncoding(StringView text) noexcept
+```
+
+判断文本是否包含需要百分号编码的字节。
+
+- 参数 `text`：原始文本。
+- 返回：需要编码返回 true。
+#### `UrlPercentFast::HexValue`（方法）
+
+```cpp
+static Int32 HexValue(char ch) noexcept
+```
+
+将单个十六进制字符转换为 0-15 数值。
+
+- 参数 `ch`：十六进制字符。
+- 返回：数值；非法字符返回 -1。
+#### `UrlPercentFast::CountEscapes`（方法）
+
+```cpp
+static SizeType CountEscapes(StringView text) noexcept
+```
+
+统计合法的百分号转义序列数量。
+
+- 参数 `text`：编码文本。
+- 返回：合法转义数量。
 ## ASL/Net/UrlPortNormalize.h
 
 #### `UrlPortNormalize`（类型）
@@ -12503,6 +16587,151 @@ static bool Contains(StringView query, StringView key)
 - 参数 `query`：查询串，可带或不带 '?' 前缀。
 - 参数 `key`：待检测的键名。
 - 返回：键存在返回 true。
+## ASL/Net/UrlQueryMerge.h
+
+#### `UrlQueryMerge`（类型）
+
+```cpp
+class UrlQueryMerge final {
+```
+
+URL 查询串增删改查工具。
+
+#### `UrlQueryMerge::UrlQueryMerge`（方法）
+
+```cpp
+UrlQueryMerge()
+```
+
+静态工具类，禁止实例化。
+
+#### `UrlQueryMerge::Append`（方法）
+
+```cpp
+static String Append(StringView query, StringView key, StringView value) noexcept
+```
+
+向查询串追加一个键值对，保留已有重复键。
+
+- 参数 `query`：原查询串（可不含前导问号）。
+- 参数 `key`：参数名。
+- 参数 `value`：参数值。
+- 返回：追加后的查询串。
+#### `UrlQueryMerge::Set`（方法）
+
+```cpp
+static String Set(StringView query, StringView key, StringView value) noexcept
+```
+
+设置查询参数，覆盖首个同名键并移除其余同名键。
+
+- 参数 `query`：原查询串。
+- 参数 `key`：参数名。
+- 参数 `value`：参数值。
+- 返回：更新后的查询串。
+#### `UrlQueryMerge::Remove`（方法）
+
+```cpp
+static String Remove(StringView query, StringView key) noexcept
+```
+
+移除查询串中所有同名参数。
+
+- 参数 `query`：原查询串。
+- 参数 `key`：参数名。
+- 返回：移除后的查询串。
+#### `UrlQueryMerge::Count`（方法）
+
+```cpp
+static SizeType Count(StringView query) noexcept
+```
+
+统计查询串中的键值对个数。
+
+- 参数 `query`：查询串。
+- 返回：非空键值对数量。
+#### `UrlQueryMerge::HasKey`（方法）
+
+```cpp
+static bool HasKey(StringView query, StringView key) noexcept
+```
+
+判断查询串是否包含指定参数名。
+
+- 参数 `query`：查询串。
+- 参数 `key`：参数名。
+- 返回：包含返回 true。
+## ASL/Net/UrlQuerySort.h
+
+#### `UrlQuerySort`（类型）
+
+```cpp
+class UrlQuerySort final {
+```
+
+URL 查询串排序与去重工具。
+
+#### `UrlQuerySort::UrlQuerySort`（方法）
+
+```cpp
+UrlQuerySort()
+```
+
+静态工具类，禁止实例化。
+
+#### `UrlQuerySort::Sort`（方法）
+
+```cpp
+static String Sort(StringView query) noexcept
+```
+
+按键名字典序稳定排序查询串。
+
+- 参数 `query`：查询串（不含前导问号）。
+- 返回：排序后的查询串。
+#### `UrlQuerySort::KeysEqual`（方法）
+
+```cpp
+static bool KeysEqual(StringView a, StringView b) noexcept
+```
+
+判断两个查询串是否包含相同键集合（忽略顺序与值）。
+
+- 参数 `a`：查询串 A。
+- 参数 `b`：查询串 B。
+- 返回：键集合相同返回 true。
+#### `UrlQuerySort::CountUniqueKeys`（方法）
+
+```cpp
+static SizeType CountUniqueKeys(StringView query) noexcept
+```
+
+统计查询串中不同键的个数。
+
+- 参数 `query`：查询串。
+- 返回：唯一键数量。
+#### `UrlQuerySort::FirstValue`（方法）
+
+```cpp
+static StringView FirstValue(StringView query, StringView key) noexcept
+```
+
+取查询串中指定键的第一个值。
+
+- 参数 `query`：查询串。
+- 参数 `key`：参数名。
+- 返回：值视图；未找到返回空视图。
+#### `UrlQuerySort::ToEntries`（方法）
+
+```cpp
+static void ToEntries(StringView query, Collections::List<std::pair<String, String>>& out) noexcept
+```
+
+将查询串解析为键值对列表。
+
+- 参数 `query`：查询串。
+- 参数 `out`：输出键值对列表（追加）。
+- 返回：无返回值。
 ## ASL/Net/UrlScanKernels.h
 
 #### `UrlScanKernels`（类型）
@@ -12696,6 +16925,76 @@ static bool SchemeIs(const char* url, SizeType length, const char* scheme) noexc
 - 参数 `length`：长度。
 - 参数 `scheme`：待比较的方案。
 - 返回：相同返回 true。
+## ASL/Net/UrlSchemeValidate.h
+
+#### `UrlSchemeValidate`（类型）
+
+```cpp
+class UrlSchemeValidate final {
+```
+
+URI scheme 校验与默认端口工具。
+
+#### `UrlSchemeValidate::UrlSchemeValidate`（方法）
+
+```cpp
+UrlSchemeValidate()
+```
+
+静态工具类，禁止实例化。
+
+#### `UrlSchemeValidate::IsValidScheme`（方法）
+
+```cpp
+static bool IsValidScheme(StringView scheme) noexcept
+```
+
+按 RFC3986 校验 scheme 语法。
+
+- 参数 `scheme`：协议名文本。
+- 返回：首字符为字母且仅含字母、数字、加号、点、连字符返回 true。
+#### `UrlSchemeValidate::IsHierarchical`（方法）
+
+```cpp
+static bool IsHierarchical(StringView scheme) noexcept
+```
+
+判断是否为常见分层 URI scheme。
+
+- 参数 `scheme`：协议名文本。
+- 返回：分层 scheme 返回 true。
+#### `UrlSchemeValidate::DefaultPort`（方法）
+
+```cpp
+static UInt16 DefaultPort(StringView scheme) noexcept
+```
+
+返回 scheme 对应的标准默认端口。
+
+- 参数 `scheme`：协议名文本。
+- 返回：默认端口；未知返回 0。
+#### `UrlSchemeValidate::EqualsAscii`（方法）
+
+```cpp
+static bool EqualsAscii(StringView a, StringView b) noexcept
+```
+
+ASCII 大小写不敏感比较 URI 字符串。
+
+- 参数 `a`：左侧文本。
+- 参数 `b`：右侧文本。
+- 返回：忽略大小写相等返回 true。
+#### `UrlSchemeValidate::ExtractScheme`（方法）
+
+```cpp
+static bool ExtractScheme(StringView uri, String& scheme) noexcept
+```
+
+从完整 URI 中提取 scheme 部分。
+
+- 参数 `uri`：完整 URI。
+- 参数 `scheme`：输出小写 scheme。
+- 返回：存在合法 scheme 返回 true。
 ## ASL/Net/UrlUserInfoSplit.h
 
 #### `UrlUserInfoSplit`（类型）
@@ -14287,6 +18586,87 @@ Collections::List<Byte> UploadFile(const String& address, const String& fileName
 
 上传文件内容（POST）
 
+## ASL/Net/WebSocketFrameLite.h
+
+#### `WebSocketFrameLite`（类型）
+
+```cpp
+class WebSocketFrameLite final {
+```
+
+WebSocket 帧编解码与掩码工具。
+
+#### `WebSocketFrameLite::WebSocketFrameLite`（方法）
+
+```cpp
+WebSocketFrameLite()
+```
+
+静态工具类，禁止实例化。
+
+#### `WebSocketFrameLite::EncodeHeader`（方法）
+
+```cpp
+static UInt64 EncodeHeader(bool fin, UInt8 opcode, bool masked, SizeType length) noexcept
+```
+
+编码 WebSocket 帧头为 64 位小端整数（含 2-8 字节扩展长度）。
+
+- 参数 `fin`：是否最后一帧。
+- 参数 `opcode`：4 位操作码。
+- 参数 `masked`：是否带掩码。
+- 参数 `length`：负载长度。
+- 返回：按内存字节序排布的帧头整数。
+#### `WebSocketFrameLite::ParseHeader`（方法）
+
+```cpp
+static bool ParseHeader(StringView data, bool& fin, UInt8& opcode, bool& masked, UInt64& length, SizeType& headerSize) noexcept
+```
+
+解析 WebSocket 帧头。
+
+- 参数 `data`：帧起始字节。
+- 参数 `fin`：输出 FIN 标志。
+- 参数 `opcode`：输出操作码。
+- 参数 `masked`：输出掩码标志。
+- 参数 `length`：输出负载长度。
+- 参数 `headerSize`：输出帧头字节数（不含掩码键）。
+- 返回：帧头足够返回 true。
+#### `WebSocketFrameLite::IsControlOpcode`（方法）
+
+```cpp
+static bool IsControlOpcode(UInt8 opcode) noexcept
+```
+
+判断是否为 WebSocket 控制帧操作码。
+
+- 参数 `opcode`：4 位操作码。
+- 返回：控制帧返回 true。
+#### `WebSocketFrameLite::ApplyMask`（方法）
+
+```cpp
+static void ApplyMask(UInt8* payload, SizeType length, const UInt8 key[4]) noexcept
+```
+
+对负载原地应用或解除 WebSocket 4 字节掩码。
+
+- 参数 `payload`：负载起始指针。
+- 参数 `length`：负载字节数。
+- 参数 `key`：4 字节掩码键。
+- 返回：无返回值。
+#### `WebSocketFrameLite::IsValidClientFrame`（方法）
+
+```cpp
+static bool IsValidClientFrame(bool fin, UInt8 opcode, bool masked, UInt64 length) noexcept
+```
+
+校验客户端发送帧的基本协议约束。
+
+- 参数 `fin`：FIN 标志。
+- 参数 `opcode`：操作码。
+- 参数 `masked`：掩码标志。
+- 参数 `length`：负载长度。
+- 返回：合法返回 true。
 ## ASL/Net/Html/HtmlParser.h
 
 #### `HtmlEntity`（类型）

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CircuitBreakerState::NextFailureCount（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Net.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Net.html">Net</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CircuitBreakerState::NextFailureCount</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Net/CircuitBreakerState.h</code> · 第 55 行 · 命名空间 <code>ASL::Net</code></p>
+<h2>签名</h2>
+<pre><code>static SizeType NextFailureCount(SizeType current, bool succeeded, SizeType cap) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按请求结果更新连续失败计数。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::NextFailureCount(...)</code> 直接调用，无需实例。 返回类型：<code>SizeType</code>。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>current</code></td><td><code>SizeType</code></td><td>当前连续失败数。</td></tr><tr><td><code>succeeded</code></td><td><code>bool</code></td><td>本次是否成功。</td></tr><tr><td><code>cap</code></td><td><code>SizeType</code></td><td>计数上限。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：更新后的失败计数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Net/CircuitBreakerState.h&quot;
+
+ASL::Net::CircuitBreakerState::NextFailureCount(1, true, 1);</code></pre>
+<h2>预期结果</h2>
+<p>更新后的失败计数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Net/method/CircuitBreakerState_CircuitBreakerState~1780372970.html">CircuitBreakerState::CircuitBreakerState</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CircuitBreakerState_ShouldOpen~554f150093.html">CircuitBreakerState::ShouldOpen</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CircuitBreakerState_ShouldHalfOpen~9a4630ab9e.html">CircuitBreakerState::ShouldHalfOpen</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CircuitBreakerState_ShouldClose~a1e31b8690.html">CircuitBreakerState::ShouldClose</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CircuitBreakerState_NextFailureCount~e4bc0dd747.html">CircuitBreakerState::NextFailureCount</a> <span class="badge">方法</span></li><li><a href="../../Net/method/CircuitBreakerState_AllowsRequest~884244c38b.html">CircuitBreakerState::AllowsRequest</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

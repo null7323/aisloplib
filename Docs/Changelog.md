@@ -2,6 +2,13 @@
 
 本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。
 
+## 2026-12-29（网络库大规模扩充：60 批、301 个方法）
+
+- **工作目录迁移**：原 `D:/DeepSeek Harness Workspace/AISlopLibrary` 已迁移至 `D:/Agent Workspace/ASL`，仓库与 `origin/main` 完整保留，基准报告中的绝对路径已同步切换。
+- **第 2288–2347 批（每批独立提交推送）**：新增 60 个 `ASL/Net` 静态工具类、301 个方法，全部带完整 XML 文档并加入 `ASL/Net/Net.h`、`ASL/ASL.h`。覆盖 IPv4/IPv6 地址与子网、CIDR 与端口范围、MAC 与字节序、URI/查询串/百分号编解码、HTTP 头/状态/协商/缓存/重试/Range/Multipart/Cookie/Trailer/日期/认证/媒体类型、Basic/Bearer/TLS/证书指纹/安全响应头/同源策略、长度前缀与行帧/WebSocket、连接池/令牌桶/滑动窗口/熔断/负载均衡、DNS/MQTT/STUN/RTP/SNTP/SMTP/SSH/Git Smart HTTP/代理/SOCKS5/PROXY v2。详见 [Docs/Net.md](Net.md)。
+- **命名与文档修复**：新增 `UrlPathCombine` 避免与 `Net.h` 中既有 `UrlPathJoin` 类重名（原 API 不变）；修复 4 处 XML 注释中的尖括号。
+- **验证**：60 个新头均通过单头自包含检查；398 项新增回归断言在 debug/release 全过。跳过既有的 `TestGraphicsUi`（新环境下图形设备相关段错误，与网络扩充无关）后，全量 debug/release 均 **113,839 checks**、7 项既有环境失败（1 项 Windows 注册表、6 项临时目录 IO），新增轮次 0 失败；四项文档门禁全过（XML 69,217 块非法 0、占位注释 0、2,501 头、56,595 符号 100% 已文档化、逐符号网页缺失 0）。
+
 ## 2026-12-27（WebUi 功能与性能升级）
 
 - **HTML 生成加速**：`Html::Escape` / `EscapeTo` 改为 AVX2 32 字节、SSE2 16 字节单次位掩码扫描（无特殊字符整块拷贝、混合文本按位图逐项转义），并新增 `AppendAttribute` / `AppendAttributes` / `AppendTagStart` / `AppendTagEnd` / `TextElement` / `Element`/`VoidElement` 预拼属性重载与 `IsSafeName` 安全校验；全部元素拼接改为 `StringBuilder` 直写，消除临时 `List<HtmlAttribute>` 与中间字符串。
