@@ -4379,3 +4379,4 @@
 #include "Net/SocketAddressFormat.h"
 #include "Net/SubnetMaskOps.h"
 #include "Net/UrlSchemeValidate.h"
+#include "Net/UrlPathJoin.h"
