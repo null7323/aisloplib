@@ -2507,3 +2507,4 @@ namespace ASL::Net
 #include "OriginPolicyCheck.h"
 #include "TcpFrameFraming.h"
 #include "LineDelimiterFraming.h"
+#include "WebSocketFrameLite.h"
