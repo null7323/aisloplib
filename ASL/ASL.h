@@ -4395,3 +4395,4 @@
 #include "Net/HttpAcceptParse.h"
 #include "Net/HttpCacheKey.h"
 #include "Net/HttpRetryPolicy.h"
+#include "Net/HttpRangeMerge.h"
