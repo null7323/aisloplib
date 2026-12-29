@@ -4380,3 +4380,4 @@
 #include "Net/SubnetMaskOps.h"
 #include "Net/UrlSchemeValidate.h"
 #include "Net/UrlPathJoin.h"
+#include "Net/UrlQueryMerge.h"

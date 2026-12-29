@@ -2477,3 +2477,4 @@ namespace ASL::Net
 #include "SubnetMaskOps.h"
 #include "UrlSchemeValidate.h"
 #include "UrlPathJoin.h"
+#include "UrlQueryMerge.h"
