@@ -177,7 +177,10 @@ namespace ASL::Scripting
                 (lastInstruction.Op == OpCode::Jump ||
                  lastInstruction.Op == OpCode::JumpIfFalse ||
                  lastInstruction.Op == OpCode::JumpIfFalseKeep ||
-                 lastInstruction.Op == OpCode::JumpIfTrueKeep) &&
+                 lastInstruction.Op == OpCode::JumpIfTrueKeep ||
+                 lastInstruction.Op == OpCode::IncLocalJump ||
+                 lastInstruction.Op == OpCode::AddLocalConstJump ||
+                 lastInstruction.Op == OpCode::AddGlobalConstJump) &&
                 lastInstruction.A == static_cast<Int32>(headerIp);
             if (!lastIsBackJump)
             {
@@ -445,6 +448,212 @@ namespace ASL::Scripting
                     stackState.pop_back();
                     stackState.back() = ValueBoolean;
                     break;
+                case OpCode::AddLocalConst:
+                    if (!recordLocal(in.A) || in.B < 0 ||
+                        static_cast<SizeType>(in.B) >= chunk.Constants.Count() ||
+                        chunk.Constants[static_cast<SizeType>(in.B)].Type() != ScriptType::Number)
+                    {
+                        return nullptr;
+                    }
+                    break;
+                case OpCode::AddGlobalLocal:
+                    if (!recordGlobal(in.A) || !recordLocal(in.B))
+                    {
+                        return nullptr;
+                    }
+                    break;
+                case OpCode::AddGlobalGlobal:
+                    if (!recordGlobal(in.A) || !recordGlobal(in.B))
+                    {
+                        return nullptr;
+                    }
+                    break;
+                case OpCode::AddGlobalConst:
+                    if (!recordGlobal(in.A) || in.B < 0 ||
+                        static_cast<SizeType>(in.B) >= chunk.Constants.Count() ||
+                        chunk.Constants[static_cast<SizeType>(in.B)].Type() != ScriptType::Number)
+                    {
+                        return nullptr;
+                    }
+                    break;
+                case OpCode::CalcLocalConst:
+                {
+                    const OpCode arithmetic = static_cast<OpCode>(in.C);
+                    const bool validArithmetic = arithmetic == OpCode::Add ||
+                        arithmetic == OpCode::Sub || arithmetic == OpCode::Mul ||
+                        arithmetic == OpCode::Div;
+                    if (!recordLocal(in.A) || !validArithmetic || in.B < 0 ||
+                        static_cast<SizeType>(in.B) >= chunk.Constants.Count() ||
+                        chunk.Constants[static_cast<SizeType>(in.B)].Type() != ScriptType::Number)
+                    {
+                        return nullptr;
+                    }
+                    stackState.push_back(ValueNumber);
+                    break;
+                }
+                case OpCode::Dup2:
+                {
+                    if (stackState.size() < 2) { return nullptr; }
+                    const UInt8 second = stackState[stackState.size() - 1];
+                    const UInt8 first = stackState[stackState.size() - 2];
+                    stackState.push_back(first);
+                    stackState.push_back(second);
+                    break;
+                }
+                case OpCode::AddLocalConstJump:
+                    if (!stackState.empty() || in.A < 0 ||
+                        static_cast<SizeType>(in.A) > chunk.Code.size() ||
+                        !recordLocal(in.B) || in.C < 0 ||
+                        static_cast<SizeType>(in.C) >= chunk.Constants.Count() ||
+                        chunk.Constants[static_cast<SizeType>(in.C)].Type() != ScriptType::Number)
+                    {
+                        return nullptr;
+                    }
+                    {
+                        const std::vector<UInt8> emptyState;
+                        if (!pushState(static_cast<SizeType>(in.A), emptyState))
+                        {
+                            return nullptr;
+                        }
+                    }
+                    continue;
+                case OpCode::AddGlobalConstJump:
+                    if (!stackState.empty() || in.A < 0 ||
+                        static_cast<SizeType>(in.A) > chunk.Code.size() ||
+                        !recordGlobal(in.B) || in.C < 0 ||
+                        static_cast<SizeType>(in.C) >= chunk.Constants.Count() ||
+                        chunk.Constants[static_cast<SizeType>(in.C)].Type() != ScriptType::Number)
+                    {
+                        return nullptr;
+                    }
+                    {
+                        const std::vector<UInt8> emptyState;
+                        if (!pushState(static_cast<SizeType>(in.A), emptyState))
+                        {
+                            return nullptr;
+                        }
+                    }
+                    continue;
+                case OpCode::AddIndexConst:
+                case OpCode::CallGlobalZero:
+                case OpCode::CallLocalZero:
+                case OpCode::IndexUpdateAdd:
+                    return nullptr;
+                case OpCode::CalcLocalLocal:
+                {
+                    const OpCode arithmetic = static_cast<OpCode>(in.C);
+                    const bool validArithmetic = arithmetic == OpCode::Add ||
+                        arithmetic == OpCode::Sub || arithmetic == OpCode::Mul ||
+                        arithmetic == OpCode::Div;
+                    if (!recordLocal(in.A) || !recordLocal(in.B) || !validArithmetic)
+                    {
+                        return nullptr;
+                    }
+                    stackState.push_back(ValueNumber);
+                    break;
+                }
+                case OpCode::LocalBinaryStore:
+                case OpCode::GlobalBinaryStore:
+                {
+                    const OpCode arithmetic = static_cast<OpCode>(in.B);
+                    const bool validArithmetic = arithmetic == OpCode::Add ||
+                        arithmetic == OpCode::Sub || arithmetic == OpCode::Mul ||
+                        arithmetic == OpCode::Div;
+                    if (!validArithmetic || stackState.size() < 2 ||
+                        stackState[stackState.size() - 2] != ValueNumber ||
+                        stackState[stackState.size() - 1] != ValueNumber)
+                    {
+                        return nullptr;
+                    }
+                    if (in.Op == OpCode::LocalBinaryStore)
+                    {
+                        if (!recordLocal(in.A)) { return nullptr; }
+                    }
+                    else if (!recordGlobal(in.A))
+                    {
+                        return nullptr;
+                    }
+                    stackState.pop_back();
+                    stackState.pop_back();
+                    break;
+                }
+                case OpCode::JumpIfLocalCompareFalse:
+                case OpCode::JumpIfGlobalCompareFalse:
+                {
+                    if (!stackState.empty() || in.A < 0 ||
+                        static_cast<SizeType>(in.A) > chunk.Code.size() || in.C < 0 ||
+                        static_cast<SizeType>(static_cast<UInt32>(in.C) >> 4) >=
+                            chunk.Constants.Count() ||
+                        (static_cast<UInt32>(in.C) & 0xFu) > 7u)
+                    {
+                        return nullptr;
+                    }
+                    if (in.Op == OpCode::JumpIfLocalCompareFalse)
+                    {
+                        if (!recordLocal(in.B)) { return nullptr; }
+                    }
+                    else if (!recordGlobal(in.B))
+                    {
+                        return nullptr;
+                    }
+                    const SizeType constantIndex =
+                        static_cast<SizeType>(static_cast<UInt32>(in.C) >> 4);
+                    if (chunk.Constants[constantIndex].Type() != ScriptType::Number)
+                    {
+                        return nullptr;
+                    }
+                    const std::vector<UInt8> emptyState;
+                    if (!pushState(static_cast<SizeType>(in.A), emptyState))
+                    {
+                        return nullptr;
+                    }
+                    if (ip != backEdgeIp && !pushState(ip + 1, emptyState))
+                    {
+                        return nullptr;
+                    }
+                    continue;
+                }
+                case OpCode::JumpIfCompareFalse:
+                {
+                    if (stackState.size() != 2 || stackState[0] != ValueNumber ||
+                        stackState[1] != ValueNumber || in.A < 0 ||
+                        static_cast<SizeType>(in.A) > chunk.Code.size())
+                    {
+                        return nullptr;
+                    }
+                    const OpCode compare = static_cast<OpCode>(in.B);
+                    const bool validCompare =
+                        compare == OpCode::Less || compare == OpCode::LessEqual ||
+                        compare == OpCode::Greater || compare == OpCode::GreaterEqual ||
+                        compare == OpCode::Equal || compare == OpCode::NotEqual ||
+                        compare == OpCode::StrictEqual || compare == OpCode::StrictNotEqual;
+                    if (!validCompare) { return nullptr; }
+                    const std::vector<UInt8> emptyState;
+                    if (!pushState(static_cast<SizeType>(in.A), emptyState))
+                    {
+                        return nullptr;
+                    }
+                    if (ip != backEdgeIp && !pushState(ip + 1, emptyState))
+                    {
+                        return nullptr;
+                    }
+                    continue;
+                }
+                case OpCode::IncLocalJump:
+                    if (!stackState.empty() || in.A < 0 ||
+                        static_cast<SizeType>(in.A) > chunk.Code.size() ||
+                        !recordLocal(in.B))
+                    {
+                        return nullptr;
+                    }
+                    {
+                        const std::vector<UInt8> emptyState;
+                        if (!pushState(static_cast<SizeType>(in.A), emptyState))
+                        {
+                            return nullptr;
+                        }
+                    }
+                    continue;
                 case OpCode::Jump:
                     if (!stackState.empty() || in.A < 0 ||
                         static_cast<SizeType>(in.A) > chunk.Code.size())
@@ -596,6 +805,44 @@ namespace ASL::Scripting
                     break;
                 case OpCode::IncLocal:
                     addScore(in.A, 3);
+                    break;
+                case OpCode::IncLocalJump:
+                case OpCode::AddLocalConstJump:
+                    addScore(in.B, 3);
+                    break;
+                case OpCode::AddGlobalConstJump:
+                    addScore(localSlotBase + in.B, 3);
+                    break;
+                case OpCode::CalcLocalConst:
+                case OpCode::CalcLocalLocal:
+                    addScore(in.A, 2);
+                    if (in.Op == OpCode::CalcLocalLocal) { addScore(in.B, 1); }
+                    break;
+                case OpCode::LocalBinaryStore:
+                    addScore(in.A, 3);
+                    break;
+                case OpCode::GlobalBinaryStore:
+                    addScore(localSlotBase + in.A, 3);
+                    break;
+                case OpCode::AddLocalConst:
+                    addScore(in.A, 3);
+                    break;
+                case OpCode::AddGlobalLocal:
+                    addScore(localSlotBase + in.A, 3);
+                    addScore(in.B, 1);
+                    break;
+                case OpCode::AddGlobalGlobal:
+                    addScore(localSlotBase + in.A, 3);
+                    addScore(localSlotBase + in.B, 1);
+                    break;
+                case OpCode::AddGlobalConst:
+                    addScore(localSlotBase + in.A, 3);
+                    break;
+                case OpCode::JumpIfLocalCompareFalse:
+                    addScore(in.B, 2);
+                    break;
+                case OpCode::JumpIfGlobalCompareFalse:
+                    addScore(localSlotBase + in.B, 2);
                     break;
                 case OpCode::AddLocalLocal:
                 case OpCode::SubLocalLocal:
@@ -1598,6 +1845,154 @@ namespace ASL::Scripting
                     assembler.Jump(branchTargetLabel(static_cast<Int64>(in.A)));
                     break;
                 }
+                case OpCode::AddLocalConst:
+                {
+                    if (in.A < 0 || in.A >= localSlotBase) { return nullptr; }
+                    const Int32 constantIndex = mapChunkConstant(in.B);
+                    if (constantIndex < 0) { return nullptr; }
+                    materializeSlotRefs(in.A);
+                    if (encodeFailed) { return nullptr; }
+                    const ValueLoc result =
+                        emitArithmetic(OpCode::Add, MakeSlotLoc(in.A),
+                                       MakeConstLoc(constantIndex));
+                    emitStoreSlotValue(in.A, result);
+                    releaseLoc(result);
+                    break;
+                }
+                case OpCode::AddGlobalLocal:
+                {
+                    const Int32 targetSlot = localSlotBase + in.A;
+                    if (in.A < 0 || in.B < 0 || in.B >= localSlotBase ||
+                        targetSlot >= totalSlots)
+                    {
+                        return nullptr;
+                    }
+                    materializeSlotRefs(targetSlot);
+                    if (encodeFailed) { return nullptr; }
+                    const ValueLoc result =
+                        emitArithmetic(OpCode::Add, MakeSlotLoc(targetSlot),
+                                       MakeSlotLoc(in.B));
+                    emitStoreSlotValue(targetSlot, result);
+                    releaseLoc(result);
+                    break;
+                }
+                case OpCode::AddGlobalGlobal:
+                {
+                    const Int32 targetSlot = localSlotBase + in.A;
+                    const Int32 rhsSlot = localSlotBase + in.B;
+                    if (in.A < 0 || in.B < 0 || targetSlot >= totalSlots ||
+                        rhsSlot >= totalSlots)
+                    {
+                        return nullptr;
+                    }
+                    materializeSlotRefs(targetSlot);
+                    if (encodeFailed) { return nullptr; }
+                    const ValueLoc result =
+                        emitArithmetic(OpCode::Add, MakeSlotLoc(targetSlot),
+                                       MakeSlotLoc(rhsSlot));
+                    emitStoreSlotValue(targetSlot, result);
+                    releaseLoc(result);
+                    break;
+                }
+                case OpCode::AddGlobalConst:
+                {
+                    const Int32 targetSlot = localSlotBase + in.A;
+                    if (in.A < 0 || targetSlot >= totalSlots) { return nullptr; }
+                    const Int32 constantIndex = mapChunkConstant(in.B);
+                    if (constantIndex < 0) { return nullptr; }
+                    materializeSlotRefs(targetSlot);
+                    if (encodeFailed) { return nullptr; }
+                    const ValueLoc result =
+                        emitArithmetic(OpCode::Add, MakeSlotLoc(targetSlot),
+                                       MakeConstLoc(constantIndex));
+                    emitStoreSlotValue(targetSlot, result);
+                    releaseLoc(result);
+                    break;
+                }
+                case OpCode::JumpIfLocalCompareFalse:
+                case OpCode::JumpIfGlobalCompareFalse:
+                {
+                    if (!vstack.empty() || in.A < 0 ||
+                        static_cast<SizeType>(in.A) > chunk.Code.size())
+                    {
+                        return nullptr;
+                    }
+                    const Int32 slot = in.Op == OpCode::JumpIfLocalCompareFalse
+                                           ? in.B : localSlotBase + in.B;
+                    if (slot < 0 || slot >= totalSlots) { return nullptr; }
+                    const UInt32 packed = static_cast<UInt32>(in.C);
+                    const Int32 constantIndex =
+                        mapChunkConstant(static_cast<Int32>(packed >> 4));
+                    if (constantIndex < 0) { return nullptr; }
+                    emitConditionalJump(packed & 0xFu, MakeSlotLoc(slot),
+                                        MakeConstLoc(constantIndex), false,
+                                        branchTargetLabel(static_cast<Int64>(in.A)));
+                    break;
+                }
+                case OpCode::JumpIfCompareFalse:
+                {
+                    if (vstack.size() < 2 || in.A < 0 ||
+                        static_cast<SizeType>(in.A) > chunk.Code.size())
+                    {
+                        return nullptr;
+                    }
+                    const OpCode compare = static_cast<OpCode>(in.B);
+                    const ValueLoc rhs = vstack.back();
+                    vstack.pop_back();
+                    const ValueLoc lhs = vstack.back();
+                    vstack.pop_back();
+                    emitConditionalJump(compareKindOf(compare), lhs, rhs, false,
+                                        branchTargetLabel(static_cast<Int64>(in.A)));
+                    releaseLoc(lhs);
+                    releaseLoc(rhs);
+                    break;
+                }
+                case OpCode::IncLocalJump:
+                {
+                    if (!vstack.empty() || in.A < 0 ||
+                        static_cast<SizeType>(in.A) > chunk.Code.size() ||
+                        in.B < 0 || in.B >= localSlotBase)
+                    {
+                        return nullptr;
+                    }
+                    const Int32 deltaIndex = internConstant(static_cast<Float64>(in.C));
+                    materializeSlotRefs(in.B);
+                    if (encodeFailed) { return nullptr; }
+                    const Int32 slotReg = slotXmm[static_cast<SizeType>(in.B)];
+                    if (slotReg >= 0)
+                    {
+                        if (useAvx2)
+                        {
+                            assembler.Vaddsd(XmmOf(slotReg), XmmOf(slotReg),
+                                             ConstantMemory(deltaIndex));
+                        }
+                        else
+                        {
+                            assembler.Addsd(XmmOf(slotReg), ConstantMemory(deltaIndex));
+                        }
+                    }
+                    else
+                    {
+                        const Int32 temp = acquireTemp();
+                        if (encodeFailed) { return nullptr; }
+                        if (useAvx2)
+                        {
+                            assembler.Vmovsd(XmmOf(temp), SlotMemory(in.B));
+                            assembler.Vaddsd(XmmOf(temp), XmmOf(temp),
+                                             ConstantMemory(deltaIndex));
+                            assembler.Vmovsd(SlotMemory(in.B), XmmOf(temp));
+                        }
+                        else
+                        {
+                            assembler.Movsd(XmmOf(temp), SlotMemory(in.B));
+                            assembler.Addsd(XmmOf(temp), ConstantMemory(deltaIndex));
+                            assembler.Movsd(SlotMemory(in.B), XmmOf(temp));
+                        }
+                        releaseTemp(temp);
+                    }
+                    assembler.Jump(branchTargetLabel(static_cast<Int64>(in.A)));
+                    break;
+                }
                 case OpCode::JumpIfFalse:
                 {
                     if (vstack.size() != 1 || in.A < 0 ||
@@ -1610,6 +2005,120 @@ namespace ASL::Scripting
                     emitBoolJump(condition, false,
                                  branchTargetLabel(static_cast<Int64>(in.A)));
                     releaseLoc(condition);
+                    break;
+                }
+                case OpCode::CalcLocalConst:
+                {
+                    if (in.A < 0 || in.A >= localSlotBase) { return nullptr; }
+                    const Int32 constantIndex = mapChunkConstant(in.B);
+                    if (constantIndex < 0) { return nullptr; }
+                    const OpCode arithmetic = static_cast<OpCode>(in.C);
+                    if (arithmetic != OpCode::Add && arithmetic != OpCode::Sub &&
+                        arithmetic != OpCode::Mul && arithmetic != OpCode::Div)
+                    {
+                        return nullptr;
+                    }
+                    const ValueLoc result =
+                        emitArithmetic(arithmetic, MakeSlotLoc(in.A),
+                                       MakeConstLoc(constantIndex));
+                    vstack.push_back(result);
+                    break;
+                }
+                case OpCode::Dup2:
+                {
+                    if (vstack.size() < 2) { return nullptr; }
+                    const ValueLoc first = vstack[vstack.size() - 2];
+                    const ValueLoc second = vstack[vstack.size() - 1];
+                    auto duplicate = [&](const ValueLoc& loc) -> bool
+                    {
+                        if (loc.Kind == LocKind::ConstMem)
+                        {
+                            vstack.push_back(loc);
+                            return true;
+                        }
+                        const Int32 temp = acquireTemp();
+                        if (encodeFailed) { return false; }
+                        emitLoadReg(temp, loc);
+                        vstack.push_back(MakeTempLoc(temp));
+                        return true;
+                    };
+                    if (!duplicate(first) || !duplicate(second)) { return nullptr; }
+                    break;
+                }
+                case OpCode::CalcLocalLocal:
+                {
+                    if (in.A < 0 || in.A >= localSlotBase || in.B < 0 ||
+                        in.B >= localSlotBase)
+                    {
+                        return nullptr;
+                    }
+                    const OpCode arithmetic = static_cast<OpCode>(in.C);
+                    if (arithmetic != OpCode::Add && arithmetic != OpCode::Sub &&
+                        arithmetic != OpCode::Mul && arithmetic != OpCode::Div)
+                    {
+                        return nullptr;
+                    }
+                    const ValueLoc result =
+                        emitArithmetic(arithmetic, MakeSlotLoc(in.A), MakeSlotLoc(in.B));
+                    vstack.push_back(result);
+                    break;
+                }
+                case OpCode::LocalBinaryStore:
+                case OpCode::GlobalBinaryStore:
+                {
+                    if (vstack.size() < 2)
+                    {
+                        return nullptr;
+                    }
+                    const OpCode arithmetic = static_cast<OpCode>(in.B);
+                    if (arithmetic != OpCode::Add && arithmetic != OpCode::Sub &&
+                        arithmetic != OpCode::Mul && arithmetic != OpCode::Div)
+                    {
+                        return nullptr;
+                    }
+                    const bool global = in.Op == OpCode::GlobalBinaryStore;
+                    const Int32 targetSlot = global ? localSlotBase + in.A : in.A;
+                    if (in.A < 0 || targetSlot < 0 || targetSlot >= totalSlots ||
+                        (!global && in.A >= localSlotBase))
+                    {
+                        return nullptr;
+                    }
+                    const ValueLoc rhs = vstack.back();
+                    vstack.pop_back();
+                    const ValueLoc lhs = vstack.back();
+                    vstack.pop_back();
+                    const ValueLoc result = emitArithmetic(arithmetic, lhs, rhs);
+                    materializeSlotRefs(targetSlot);
+                    if (encodeFailed) { return nullptr; }
+                    emitStoreSlotValue(targetSlot, result);
+                    releaseLoc(result);
+                    break;
+                }
+                case OpCode::AddLocalConstJump:
+                case OpCode::AddGlobalConstJump:
+                {
+                    if (!vstack.empty() || in.A < 0 ||
+                        static_cast<SizeType>(in.A) > chunk.Code.size())
+                    {
+                        return nullptr;
+                    }
+                    const bool global = in.Op == OpCode::AddGlobalConstJump;
+                    const Int32 targetSlot = global ? localSlotBase + in.B : in.B;
+                    if (in.B < 0 || targetSlot < 0 || targetSlot >= totalSlots ||
+                        (!global && in.B >= localSlotBase))
+                    {
+                        return nullptr;
+                    }
+                    const Int32 constantIndex = mapChunkConstant(in.C);
+                    if (constantIndex < 0) { return nullptr; }
+                    materializeSlotRefs(targetSlot);
+                    if (encodeFailed) { return nullptr; }
+                    const ValueLoc result =
+                        emitArithmetic(OpCode::Add, MakeSlotLoc(targetSlot),
+                                       MakeConstLoc(constantIndex));
+                    emitStoreSlotValue(targetSlot, result);
+                    releaseLoc(result);
+                    assembler.Jump(branchTargetLabel(static_cast<Int64>(in.A)));
                     break;
                 }
                 default:
@@ -1844,7 +2353,8 @@ namespace ASL::Scripting
             {
                 const Instruction& live = chunk.Code[block.HeaderIp + i];
                 const Instruction& cached = block.Region[i];
-                if (live.Op != cached.Op || live.A != cached.A || live.B != cached.B)
+                if (live.Op != cached.Op || live.A != cached.A ||
+                    live.B != cached.B || live.C != cached.C)
                 {
                     return false;
                 }

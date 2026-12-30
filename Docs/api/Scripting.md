@@ -6,11 +6,11 @@
 |---|---:|
 | 头文件 | 57 |
 | 类型 / 别名 | 166 |
-| 方法 / 函数 | 869 |
-| 字段 | 275 |
-| 枚举值 | 208 |
-| 符号总数 | 1518 |
-| 已文档化 | 1518 |
+| 方法 / 函数 | 875 |
+| 字段 | 276 |
+| 枚举值 | 230 |
+| 符号总数 | 1547 |
+| 已文档化 | 1547 |
 
 ## 头文件
 
@@ -935,6 +935,183 @@ PopHandler
 
 弹出最近压入的异常处理器。
 
+#### `AddLocalConst`（枚举值）
+
+```cpp
+AddLocalConst
+```
+
+局部槽加常量：A 为槽号（同时是目标与左值），B 为常量下标。
+
+- 说明：由优化器把 `GetLocal a; Constant c; Add; SetLocalDiscard a` 融合而来， 保留 Add 的字符串左值拼接语义；字符串缓冲唯一持有时原地追加。
+#### `AddGlobalLocal`（枚举值）
+
+```cpp
+AddGlobalLocal
+```
+
+全局槽加局部槽：A 为全局槽（目标与左值），B 为局部槽号。
+
+#### `AddGlobalGlobal`（枚举值）
+
+```cpp
+AddGlobalGlobal
+```
+
+全局槽加全局槽：A 为目标/左值全局槽，B 为右值全局槽。
+
+#### `AddGlobalConst`（枚举值）
+
+```cpp
+AddGlobalConst
+```
+
+全局槽加常量：A 为全局槽（目标与左值），B 为常量下标。
+
+#### `GetIndexLocalToGlobal`（枚举值）
+
+```cpp
+GetIndexLocalToGlobal
+```
+
+局部槽下标取值写入全局槽：A 为目标全局槽，B 高 16 位为数组槽、低 16 位为索引槽。
+
+#### `ModLocalToLocal`（枚举值）
+
+```cpp
+ModLocalToLocal
+```
+
+局部槽取模后写入局部槽：A 为目标槽，B 为源槽，C 为常量下标。
+
+#### `AddFieldGlobalConst`（枚举值）
+
+```cpp
+AddFieldGlobalConst
+```
+
+对象字段加常量写回：A 为对象所在全局槽，B 为字段名 ID，C 为常量下标。
+
+#### `JumpIfLocalCompareFalse`（枚举值）
+
+```cpp
+JumpIfLocalCompareFalse
+```
+
+局部槽与常量比较为假时跳转：A 为跳转目标，B 为局部槽，C 为打包的常量下标与比较种类。
+
+#### `JumpIfGlobalCompareFalse`（枚举值）
+
+```cpp
+JumpIfGlobalCompareFalse
+```
+
+全局槽与常量比较为假时跳转：A 为跳转目标，B 为全局槽，C 为打包的常量下标与比较种类。
+
+#### `JumpIfCompareFalse`（枚举值）
+
+```cpp
+JumpIfCompareFalse
+```
+
+栈顶两个值比较为假时跳转：A 为跳转目标，B 为比较操作码。
+
+#### `IncLocalJump`（枚举值）
+
+```cpp
+IncLocalJump
+```
+
+局部槽自增后无条件跳转：A 为跳转目标，B 为局部槽，C 为增量。
+
+#### `CalcLocalConst`（枚举值）
+
+```cpp
+CalcLocalConst
+```
+
+局部槽与常量算术运算并压入结果：A 为局部槽，B 为常量下标，C 为运算操作码。
+
+#### `Dup2`（枚举值）
+
+```cpp
+Dup2
+```
+
+复制栈顶两个值：... x y → ... x y x y。
+
+#### `AddIndexConst`（枚举值）
+
+```cpp
+AddIndexConst
+```
+
+下标元素加常量写回：栈为 target,index,value；A 为常量下标。
+
+#### `AddLocalConstJump`（枚举值）
+
+```cpp
+AddLocalConstJump
+```
+
+局部槽加常量后无条件跳转：A 为跳转目标，B 为局部槽，C 为常量下标。
+
+#### `AddGlobalConstJump`（枚举值）
+
+```cpp
+AddGlobalConstJump
+```
+
+全局槽加常量后无条件跳转：A 为跳转目标，B 为全局槽，C 为常量下标。
+
+#### `CallGlobalZero`（枚举值）
+
+```cpp
+CallGlobalZero
+```
+
+零参全局函数调用并把结果写入全局槽：A 为被调全局槽，B 为目标全局槽。
+
+#### `CallLocalZero`（枚举值）
+
+```cpp
+CallLocalZero
+```
+
+零参局部函数调用并把结果写入局部槽：A 为被调局部槽，B 为目标局部槽（调用者窗口）。
+
+#### `CalcLocalLocal`（枚举值）
+
+```cpp
+CalcLocalLocal
+```
+
+两局部槽算术并压入结果：A 为左槽，B 为右槽，C 为运算操作码。
+
+#### `LocalBinaryStore`（枚举值）
+
+```cpp
+LocalBinaryStore
+```
+
+算术结果写入局部槽：A 为局部槽，B 为运算操作码；栈顶两值出栈。
+
+#### `GlobalBinaryStore`（枚举值）
+
+```cpp
+GlobalBinaryStore
+```
+
+算术结果写入全局槽：A 为全局槽，B 为运算操作码；栈顶两值出栈。
+
+#### `IndexUpdateAdd`（枚举值）
+
+```cpp
+IndexUpdateAdd
+```
+
+复合下标更新：栈为 t1,i1,t2,i2；A 为常量下标；t1[i1] = t2[i2] + const。
+
 #### `Halt`（枚举值）
 
 ```cpp
@@ -974,6 +1151,14 @@ Int32 B
 ```
 
 备用操作数。
+
+#### `Instruction::C`（字段）
+
+```cpp
+Int32 C
+```
+
+第三操作数（融合指令的常量下标 / 比较种类 / 增量等）。
 
 #### `ScriptSwitchTable`（类型）
 
@@ -1834,6 +2019,14 @@ static bool IsJump(OpCode op) noexcept
 ```
 
 是否为带 A 目标的条件/无条件跳转。
+
+#### `BytecodeMetrics::IsUnconditionalJump`（方法）
+
+```cpp
+static bool IsUnconditionalJump(OpCode op) noexcept
+```
+
+是否为不落空的无条件跳转。
 
 #### `BytecodeMetrics::Analyze`（方法）
 
@@ -9433,6 +9626,26 @@ ASL_FORCEINLINE void SetGlobalSlot(UInt32 slot, const ScriptValue& value)
 
 - 参数 `slot`：槽下标。
 - 参数 `value`：值。
+#### `ScriptGlobals::SlotRefRead`（方法）
+
+```cpp
+ASL_FORCEINLINE const ScriptValue& SlotRefRead(UInt32 slot) const
+```
+
+按槽取得只读引用（VM 热路径）：不创建动态槽，未解析时返回静态 undefined。
+
+- 参数 `slot`：槽下标。
+- 返回：值引用。
+#### `ScriptGlobals::SlotRef`（方法）
+
+```cpp
+ASL_FORCEINLINE ScriptValue& SlotRef(UInt32 slot)
+```
+
+按槽取得可写引用（VM 热路径）：缺失时按需创建动态槽。
+
+- 参数 `slot`：槽下标。
+- 返回：可写值引用。
 #### `ScriptGlobals::GlobalCount`（方法）
 
 ```cpp
@@ -10108,6 +10321,26 @@ void SetGlobalSlot(UInt32 slot, const ScriptValue& value)
 
 - 参数 `slot`：槽下标。
 - 参数 `value`：值。
+#### `ScriptRuntime::ReadGlobalRef`（方法）
+
+```cpp
+ASL_FORCEINLINE const ScriptValue& ReadGlobalRef(UInt32 slot) const
+```
+
+读全局槽引用（VM 热路径，不复制、不创建动态槽）。
+
+- 参数 `slot`：槽下标。
+- 返回：值引用。
+#### `ScriptRuntime::WriteGlobalRef`（方法）
+
+```cpp
+ASL_FORCEINLINE ScriptValue& WriteGlobalRef(UInt32 slot)
+```
+
+写全局槽引用（VM 热路径，缺失时按需创建）。
+
+- 参数 `slot`：槽下标。
+- 返回：可写引用。
 #### `ScriptRuntime::GetField`（方法）
 
 ```cpp
@@ -10163,6 +10396,17 @@ void SetFieldById(const ScriptValue& target, UInt32 id, const ScriptValue& value
 - 参数 `target`：目标值。
 - 参数 `id`：名字 id。
 - 参数 `value`：值。
+#### `ScriptRuntime::FindFieldById`（方法）
+
+```cpp
+ScriptValue* FindFieldById(const ScriptValue& target, UInt32 id)
+```
+
+按驻留 id 查找对象字段的可写指针（热路径原地更新用）。
+
+- 参数 `target`：目标值。
+- 参数 `id`：名字 id。
+- 返回：字段值指针；目标非对象或字段不存在时返回 nullptr。
 #### `ScriptRuntime::DeleteField`（方法）
 
 ```cpp

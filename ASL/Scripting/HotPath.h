@@ -50,7 +50,13 @@ namespace ASL::Scripting
                     instruction.Op == OpCode::JumpIfFalseKeep ||
                     instruction.Op == OpCode::JumpIfTrueKeep ||
                     instruction.Op == OpCode::JumpIfNotNullishKeep ||
-                    instruction.Op == OpCode::JumpIfIndexBeyondLength)
+                    instruction.Op == OpCode::JumpIfIndexBeyondLength ||
+                    instruction.Op == OpCode::JumpIfLocalCompareFalse ||
+                    instruction.Op == OpCode::JumpIfGlobalCompareFalse ||
+                    instruction.Op == OpCode::JumpIfCompareFalse ||
+                    instruction.Op == OpCode::IncLocalJump ||
+                    instruction.Op == OpCode::AddLocalConstJump ||
+                    instruction.Op == OpCode::AddGlobalConstJump)
                 {
                     if (instruction.A >= 0 &&
                         static_cast<SizeType>(instruction.A) <= chunk.Code.size())
@@ -102,7 +108,13 @@ namespace ASL::Scripting
                     if ((instruction.Op == OpCode::Jump ||
                          instruction.Op == OpCode::JumpIfFalse ||
                          instruction.Op == OpCode::JumpIfFalseKeep ||
-                         instruction.Op == OpCode::JumpIfTrueKeep) &&
+                         instruction.Op == OpCode::JumpIfTrueKeep ||
+                         instruction.Op == OpCode::JumpIfLocalCompareFalse ||
+                         instruction.Op == OpCode::JumpIfGlobalCompareFalse ||
+                         instruction.Op == OpCode::JumpIfCompareFalse ||
+                         instruction.Op == OpCode::IncLocalJump ||
+                         instruction.Op == OpCode::AddLocalConstJump ||
+                         instruction.Op == OpCode::AddGlobalConstJump) &&
                         instruction.A >= 0 && static_cast<SizeType>(instruction.A) <= j)
                     {
                         block.HasBackEdge = true;

@@ -52,15 +52,42 @@ namespace ASL::Scripting
                     Compact(chunk, foldRemoved);
                 }
 
-                std::vector<UInt8> removed(chunk.Code.Count(), 0);
-                const std::vector<UInt8> landings = JumpLandings(chunk);
-                FuseIncrements(chunk, removed, landings);
-                FuseLocalArithmetic(chunk, removed, landings);
-                FuseGetIndexLocal(chunk, removed, landings);
-                FuseModLocalConst(chunk, removed, landings);
-                FuseCompareLocalConst(chunk, removed, landings);
-                FuseDiscard(chunk, removed, landings);
-                Compact(chunk, removed);
+                // 每个融合 pass 之后立即压缩，使后续 pass 看到连续的指令流，
+                // 也让跳转落点表始终与当前下标一致。融合只依赖相邻指令形态，
+                // 逐 pass 压缩不改变语义，反而避免多个 pass 共用删除标记时
+                // 需要反复跨越已删除槽位。
+                const auto runPass = [&](auto&& pass)
+                {
+                    std::vector<UInt8> removed(chunk.Code.Count(), 0);
+                    const std::vector<UInt8> landings = JumpLandings(chunk);
+                    pass(chunk, removed, landings);
+                    Compact(chunk, removed);
+                };
+                runPass(FuseIncrements);
+                runPass(FuseLocalArithmetic);
+                runPass(FuseCalcLocalLocal);
+                runPass(FuseLocalConstArithmetic);
+                runPass(FuseGlobalArithmetic);
+                runPass(FuseCallZero);
+                runPass(FuseFieldIncrement);
+                runPass(FuseGetIndexLocal);
+                runPass(FuseGetIndexLocalToGlobal);
+                runPass(FuseModLocalConst);
+                runPass(FuseModLocalStore);
+                runPass(FuseLocalConstExpression);
+                runPass(FuseDupPair);
+                runPass(FuseAddIndexConst);
+                runPass(FuseCompareLocalConst);
+                runPass(FuseGlobalCompareJump);
+                runPass(FuseCompareLocalConstJump);
+                runPass([&](ScriptChunk& c, std::vector<UInt8>& r, const std::vector<UInt8>& l)
+                         { FuseJumpIfIndexBeyondLength(module, c, r, l); });
+                runPass(FuseStackCompareJump);
+                runPass(FuseIncLocalJump);
+                runPass(FuseAddConstJump);
+                runPass(FuseBinaryStore);
+                runPass(FuseIndexUpdateAdd);
+                runPass(FuseDiscard);
                 ThreadJumps(chunk);
                 SortSwitchTables(chunk);
             }
@@ -271,6 +298,12 @@ namespace ASL::Scripting
             case OpCode::JumpIfTrueKeep:
             case OpCode::JumpIfNotNullishKeep:
             case OpCode::JumpIfIndexBeyondLength:
+            case OpCode::JumpIfLocalCompareFalse:
+            case OpCode::JumpIfGlobalCompareFalse:
+            case OpCode::JumpIfCompareFalse:
+            case OpCode::IncLocalJump:
+            case OpCode::AddLocalConstJump:
+            case OpCode::AddGlobalConstJump:
                 return true;
             default:
                 return false;
@@ -619,6 +652,765 @@ namespace ASL::Scripting
                 // Pop 若是跳转目标，删除后重映射会改变语义。
                 if (HasLandingIn(landings, i + 1, i + 1)) { continue; }
                 code[i].Op = discard;
+                removed[i + 1] = 1;
+                ++i;
+            }
+        }
+
+        /// <summary>匹配「写入全局槽 dst 并结束语句」：SetGlobalDiscard，或 SetGlobal + Pop。</summary>
+        /// <returns>返回该序列最后一条指令下标；不匹配返回 -1。</returns>
+        [[nodiscard]] static Int32 MatchGlobalStore(const ScriptChunk& chunk, SizeType index,
+                                                    Int32 dst) noexcept
+        {
+            if (index >= chunk.Code.Count()) { return -1; }
+            if (chunk.Code[index].Op == OpCode::SetGlobalDiscard &&
+                chunk.Code[index].A == dst)
+            {
+                return static_cast<Int32>(index);
+            }
+            if (chunk.Code[index].Op == OpCode::SetGlobal && chunk.Code[index].A == dst &&
+                index + 1 < chunk.Code.Count() && chunk.Code[index + 1].Op == OpCode::Pop)
+            {
+                return static_cast<Int32>(index + 1);
+            }
+            return -1;
+        }
+
+        /// <summary>匹配「写入局部槽 dst 并结束语句」：SetLocalDiscard，或 SetLocal + Pop。</summary>
+        /// <returns>返回该序列最后一条指令下标；不匹配返回 -1。</returns>
+        [[nodiscard]] static Int32 MatchLocalStore(const ScriptChunk& chunk, SizeType index,
+                                                   Int32 dst) noexcept
+        {
+            if (index >= chunk.Code.Count()) { return -1; }
+            if (chunk.Code[index].Op == OpCode::SetLocalDiscard && chunk.Code[index].A == dst)
+            {
+                return static_cast<Int32>(index);
+            }
+            if (chunk.Code[index].Op == OpCode::SetLocal && chunk.Code[index].A == dst &&
+                index + 1 < chunk.Code.Count() && chunk.Code[index + 1].Op == OpCode::Pop)
+            {
+                return static_cast<Int32>(index + 1);
+            }
+            return -1;
+        }
+
+        /// <summary>把比较操作码映射为 0..7 的比较种类；非比较返回 -1。</summary>
+        [[nodiscard]] static Int32 CompareKindOf(OpCode op) noexcept
+        {
+            switch (op)
+            {
+            case OpCode::Less:           return 0;
+            case OpCode::LessEqual:      return 1;
+            case OpCode::Greater:        return 2;
+            case OpCode::GreaterEqual:   return 3;
+            case OpCode::Equal:          return 4;
+            case OpCode::NotEqual:       return 5;
+            case OpCode::StrictEqual:    return 6;
+            case OpCode::StrictNotEqual: return 7;
+            default:                     return -1;
+            }
+        }
+
+        /// <summary>融合局部槽加法写回：GetLocal a; Constant c; Add; SetLocalDiscard a。</summary>
+        /// <remarks>字符串常量左值按原地追加处理；语义与 Add 完全一致。</remarks>
+        static void FuseLocalConstArithmetic(ScriptChunk& chunk, std::vector<UInt8>& removed,
+                                             const std::vector<UInt8>& landings)
+        {
+            auto& code = chunk.Code;
+            const SizeType count = code.Count();
+            for (SizeType i = 0; i + 3 < count; ++i)
+            {
+                if (removed[i] != 0) { continue; }
+                if (code[i].Op != OpCode::GetLocal) { continue; }
+                const Int32 slot = code[i].A;
+                if (slot < 0) { continue; }
+                if (code[i + 1].Op != OpCode::Constant || code[i + 2].Op != OpCode::Add)
+                {
+                    continue;
+                }
+                const Int32 constantIndex = code[i + 1].A;
+                if (constantIndex < 0 ||
+                    static_cast<SizeType>(constantIndex) >= chunk.Constants.Count())
+                {
+                    continue;
+                }
+                const Int32 last = MatchLocalStore(chunk, i + 3, slot);
+                if (last < 0) { continue; }
+                if (HasLandingIn(landings, i + 1, static_cast<SizeType>(last))) { continue; }
+                code[i].Op = OpCode::AddLocalConst;
+                code[i].A = slot;
+                code[i].B = constantIndex;
+                code[i].C = 0;
+                for (SizeType k = i + 1; k <= static_cast<SizeType>(last); ++k)
+                {
+                    removed[k] = 1;
+                }
+                i = static_cast<SizeType>(last);
+            }
+        }
+
+        /// <summary>融合全局槽加法写回（g = g + 局部/全局/常量）。</summary>
+        static void FuseGlobalArithmetic(ScriptChunk& chunk, std::vector<UInt8>& removed,
+                                         const std::vector<UInt8>& landings)
+        {
+            auto& code = chunk.Code;
+            const SizeType count = code.Count();
+            for (SizeType i = 0; i + 3 < count; ++i)
+            {
+                if (removed[i] != 0) { continue; }
+                if (code[i].Op != OpCode::GetGlobal) { continue; }
+                const Int32 dst = code[i].A;
+                if (dst < 0) { continue; }
+                if (code[i + 2].Op != OpCode::Add) { continue; }
+                OpCode fused = OpCode::Halt;
+                Int32 rhsOperand = 0;
+                if (code[i + 1].Op == OpCode::GetGlobal)
+                {
+                    fused = OpCode::AddGlobalGlobal;
+                    rhsOperand = code[i + 1].A;
+                    if (rhsOperand < 0) { continue; }
+                }
+                else if (code[i + 1].Op == OpCode::GetLocal)
+                {
+                    fused = OpCode::AddGlobalLocal;
+                    rhsOperand = code[i + 1].A;
+                    if (rhsOperand < 0 || rhsOperand > 0x7FFF) { continue; }
+                }
+                else if (code[i + 1].Op == OpCode::Constant)
+                {
+                    fused = OpCode::AddGlobalConst;
+                    rhsOperand = code[i + 1].A;
+                    if (rhsOperand < 0 ||
+                        static_cast<SizeType>(rhsOperand) >= chunk.Constants.Count())
+                    {
+                        continue;
+                    }
+                }
+                else
+                {
+                    continue;
+                }
+                const Int32 last = MatchGlobalStore(chunk, i + 3, dst);
+                if (last < 0) { continue; }
+                if (HasLandingIn(landings, i + 1, static_cast<SizeType>(last))) { continue; }
+                code[i].Op = fused;
+                code[i].A = dst;
+                code[i].B = rhsOperand;
+                code[i].C = 0;
+                for (SizeType k = i + 1; k <= static_cast<SizeType>(last); ++k)
+                {
+                    removed[k] = 1;
+                }
+                i = static_cast<SizeType>(last);
+            }
+        }
+
+        /// <summary>融合对象字段自增写法 o.x = o.x + c（目标为全局变量）。</summary>
+        static void FuseFieldIncrement(ScriptChunk& chunk, std::vector<UInt8>& removed,
+                                       const std::vector<UInt8>& landings)
+        {
+            auto& code = chunk.Code;
+            const SizeType count = code.Count();
+            for (SizeType i = 0; i + 5 < count; ++i)
+            {
+                if (removed[i] != 0) { continue; }
+                if (code[i].Op != OpCode::GetGlobal) { continue; }
+                const Int32 objectSlot = code[i].A;
+                if (objectSlot < 0) { continue; }
+                if (code[i + 1].Op != OpCode::GetGlobal || code[i + 1].A != objectSlot)
+                {
+                    continue;
+                }
+                if (code[i + 2].Op != OpCode::GetField ||
+                    code[i + 3].Op != OpCode::Constant || code[i + 4].Op != OpCode::Add)
+                {
+                    continue;
+                }
+                const Int32 fieldId = code[i + 2].A;
+                const Int32 constantIndex = code[i + 3].A;
+                if (fieldId < 0 || constantIndex < 0 ||
+                    static_cast<SizeType>(constantIndex) >= chunk.Constants.Count())
+                {
+                    continue;
+                }
+                SizeType last = 0;
+                if (code[i + 5].Op == OpCode::SetFieldDiscard && code[i + 5].A == fieldId)
+                {
+                    last = i + 5;
+                }
+                else if (code[i + 5].Op == OpCode::SetField && code[i + 5].A == fieldId &&
+                         i + 6 < count && code[i + 6].Op == OpCode::Pop)
+                {
+                    last = i + 6;
+                }
+                else
+                {
+                    continue;
+                }
+                if (HasLandingIn(landings, i + 1, last)) { continue; }
+                code[i].Op = OpCode::AddFieldGlobalConst;
+                code[i].A = objectSlot;
+                code[i].B = fieldId;
+                code[i].C = constantIndex;
+                for (SizeType k = i + 1; k <= last; ++k) { removed[k] = 1; }
+                i = last;
+            }
+        }
+
+        /// <summary>融合「局部数组局部下标取值写入全局：GetLocal a; GetLocal i; GetIndex; SetGlobalDiscard g」。</summary>
+        static void FuseGetIndexLocalToGlobal(ScriptChunk& chunk, std::vector<UInt8>& removed,
+                                              const std::vector<UInt8>& landings)
+        {
+            constexpr UInt32 SlotLimit = 0x7FFFu;
+            auto& code = chunk.Code;
+            const SizeType count = code.Count();
+            for (SizeType i = 0; i + 3 < count; ++i)
+            {
+                if (removed[i] != 0) { continue; }
+                if (code[i].Op != OpCode::GetLocal || code[i + 1].Op != OpCode::GetLocal ||
+                    code[i + 2].Op != OpCode::GetIndex)
+                {
+                    continue;
+                }
+                const Int32 arraySlot = code[i].A;
+                const Int32 indexSlot = code[i + 1].A;
+                if (arraySlot < 0 || indexSlot < 0 ||
+                    static_cast<UInt32>(arraySlot) > SlotLimit ||
+                    static_cast<UInt32>(indexSlot) > SlotLimit)
+                {
+                    continue;
+                }
+                if ((code[i + 3].Op != OpCode::SetGlobalDiscard &&
+                     code[i + 3].Op != OpCode::SetGlobal) || code[i + 3].A < 0)
+                {
+                    continue;
+                }
+                const Int32 dst = code[i + 3].A;
+                const Int32 last = MatchGlobalStore(chunk, i + 3, dst);
+                if (last < 0) { continue; }
+                if (HasLandingIn(landings, i + 1, static_cast<SizeType>(last))) { continue; }
+                code[i].Op = OpCode::GetIndexLocalToGlobal;
+                code[i].A = dst;
+                code[i].B = static_cast<Int32>((static_cast<UInt32>(arraySlot) << 16) |
+                                               static_cast<UInt32>(indexSlot));
+                code[i].C = 0;
+                for (SizeType k = i + 1; k <= static_cast<SizeType>(last); ++k)
+                {
+                    removed[k] = 1;
+                }
+                i = static_cast<SizeType>(last);
+            }
+        }
+
+        /// <summary>融合「局部槽取模后写入局部槽：ModLocalConst; SetLocalDiscard」。</summary>
+        static void FuseModLocalStore(ScriptChunk& chunk, std::vector<UInt8>& removed,
+                                      const std::vector<UInt8>& landings)
+        {
+            auto& code = chunk.Code;
+            const SizeType count = code.Count();
+            for (SizeType i = 0; i + 1 < count; ++i)
+            {
+                if (removed[i] != 0) { continue; }
+                if (code[i].Op != OpCode::ModLocalConst) { continue; }
+                if (code[i + 1].A < 0) { continue; }
+                const Int32 dst = code[i + 1].A;
+                const Int32 last = MatchLocalStore(chunk, i + 1, dst);
+                if (last < 0) { continue; }
+                if (HasLandingIn(landings, i + 1, static_cast<SizeType>(last))) { continue; }
+                const Int32 constantIndex = code[i].B;
+                const Int32 sourceSlot = code[i].A;
+                code[i].Op = OpCode::ModLocalToLocal;
+                code[i].A = dst;
+                code[i].B = sourceSlot;
+                code[i].C = constantIndex;
+                for (SizeType k = i + 1; k <= static_cast<SizeType>(last); ++k)
+                {
+                    removed[k] = 1;
+                }
+                i = static_cast<SizeType>(last);
+            }
+        }
+
+        /// <summary>融合全局槽与常量比较后接 JumpIfFalse：GetGlobal g; Constant c; &lt;比较&gt;; JumpIfFalse。</summary>
+        static void FuseGlobalCompareJump(ScriptChunk& chunk, std::vector<UInt8>& removed,
+                                          const std::vector<UInt8>& landings)
+        {
+            constexpr Int32 SlotLimit = 0xFFFF;
+            constexpr Int32 ConstantLimit = 1 << 28;
+            auto& code = chunk.Code;
+            const SizeType count = code.Count();
+            for (SizeType i = 0; i + 3 < count; ++i)
+            {
+                if (removed[i] != 0) { continue; }
+                if (code[i].Op != OpCode::GetGlobal || code[i + 1].Op != OpCode::Constant)
+                {
+                    continue;
+                }
+                const Int32 kind = CompareKindOf(code[i + 2].Op);
+                if (kind < 0 || code[i + 3].Op != OpCode::JumpIfFalse) { continue; }
+                const Int32 slot = code[i].A;
+                const Int32 constantIndex = code[i + 1].A;
+                if (slot < 0 || slot > SlotLimit || constantIndex < 0 ||
+                    constantIndex >= ConstantLimit)
+                {
+                    continue;
+                }
+                if (HasLandingIn(landings, i + 1, i + 3)) { continue; }
+                const Int32 target = code[i + 3].A;
+                if (target < 0) { continue; }
+                code[i].Op = OpCode::JumpIfGlobalCompareFalse;
+                code[i].A = target;
+                code[i].B = slot;
+                code[i].C = static_cast<Int32>((static_cast<UInt32>(constantIndex) << 4) |
+                                               static_cast<UInt32>(kind));
+                removed[i + 1] = 1;
+                removed[i + 2] = 1;
+                removed[i + 3] = 1;
+                i += 3;
+            }
+        }
+
+        /// <summary>融合 CompareLocalConst 后接 JumpIfFalse 为单条条件跳转。</summary>
+        static void FuseCompareLocalConstJump(ScriptChunk& chunk, std::vector<UInt8>& removed,
+                                              const std::vector<UInt8>& landings)
+        {
+            auto& code = chunk.Code;
+            const SizeType count = code.Count();
+            for (SizeType i = 0; i + 1 < count; ++i)
+            {
+                if (removed[i] != 0) { continue; }
+                if (code[i].Op != OpCode::CompareLocalConst ||
+                    code[i + 1].Op != OpCode::JumpIfFalse)
+                {
+                    continue;
+                }
+                if (HasLandingIn(landings, i + 1, i + 1)) { continue; }
+                const Int32 target = code[i + 1].A;
+                if (target < 0) { continue; }
+                const Int32 slot = code[i].A;
+                const Int32 packed = code[i].B;
+                code[i].Op = OpCode::JumpIfLocalCompareFalse;
+                code[i].A = target;
+                code[i].B = slot;
+                code[i].C = packed;
+                removed[i + 1] = 1;
+                ++i;
+            }
+        }
+
+        /// <summary>融合通用比较指令后接 JumpIfFalse 为单条条件跳转。</summary>
+        static void FuseStackCompareJump(ScriptChunk& chunk, std::vector<UInt8>& removed,
+                                         const std::vector<UInt8>& landings)
+        {
+            auto& code = chunk.Code;
+            const SizeType count = code.Count();
+            for (SizeType i = 0; i + 1 < count; ++i)
+            {
+                if (removed[i] != 0) { continue; }
+                if (CompareKindOf(code[i].Op) < 0 || code[i + 1].Op != OpCode::JumpIfFalse)
+                {
+                    continue;
+                }
+                if (HasLandingIn(landings, i + 1, i + 1)) { continue; }
+                const Int32 target = code[i + 1].A;
+                if (target < 0) { continue; }
+                const Int32 compareOp = static_cast<Int32>(code[i].Op);
+                code[i].Op = OpCode::JumpIfCompareFalse;
+                code[i].A = target;
+                code[i].B = compareOp;
+                code[i].C = 0;
+                removed[i + 1] = 1;
+                ++i;
+            }
+        }
+
+        /// <summary>融合 for...of / Python range 边界检查五连为 JumpIfIndexBeyondLength。</summary>
+        template <typename ModuleType>
+        static void FuseJumpIfIndexBeyondLength(const ModuleType& module, ScriptChunk& chunk,
+                                                std::vector<UInt8>& removed,
+                                                const std::vector<UInt8>& landings)
+        {
+            constexpr UInt32 SlotLimit = 0x7FFFu;
+            auto& code = chunk.Code;
+            const SizeType count = code.Count();
+            for (SizeType i = 0; i + 4 < count; ++i)
+            {
+                if (removed[i] != 0) { continue; }
+                if (code[i].Op != OpCode::GetLocal || code[i + 1].Op != OpCode::GetLocal ||
+                    code[i + 2].Op != OpCode::GetField || code[i + 3].Op != OpCode::Less ||
+                    code[i + 4].Op != OpCode::JumpIfFalse)
+                {
+                    continue;
+                }
+                const Int32 indexSlot = code[i].A;
+                const Int32 arraySlot = code[i + 1].A;
+                const Int32 nameId = code[i + 2].A;
+                const Int32 target = code[i + 4].A;
+                if (indexSlot < 0 || arraySlot < 0 ||
+                    static_cast<UInt32>(indexSlot) > SlotLimit ||
+                    static_cast<UInt32>(arraySlot) > SlotLimit ||
+                    nameId < 0 || target < 0)
+                {
+                    continue;
+                }
+                if (module.Names.View(static_cast<UInt32>(nameId)) != "length") { continue; }
+                if (HasLandingIn(landings, i + 1, i + 4)) { continue; }
+                code[i].Op = OpCode::JumpIfIndexBeyondLength;
+                code[i].A = target;
+                code[i].B = static_cast<Int32>((static_cast<UInt32>(indexSlot) << 16) |
+                                               static_cast<UInt32>(arraySlot));
+                code[i].C = 0;
+                removed[i + 1] = 1;
+                removed[i + 2] = 1;
+                removed[i + 3] = 1;
+                removed[i + 4] = 1;
+                i += 4;
+            }
+        }
+
+        /// <summary>融合局部槽自增后接无条件跳转：IncLocal; Jump → IncLocalJump。</summary>
+        static void FuseIncLocalJump(ScriptChunk& chunk, std::vector<UInt8>& removed,
+                                     const std::vector<UInt8>& landings)
+        {
+            auto& code = chunk.Code;
+            const SizeType count = code.Count();
+            for (SizeType i = 0; i + 1 < count; ++i)
+            {
+                if (removed[i] != 0) { continue; }
+                if (code[i].Op != OpCode::IncLocal || code[i + 1].Op != OpCode::Jump)
+                {
+                    continue;
+                }
+                if (HasLandingIn(landings, i + 1, i + 1)) { continue; }
+                const Int32 target = code[i + 1].A;
+                if (target < 0) { continue; }
+                const Int32 slot = code[i].A;
+                const Int32 delta = code[i].B;
+                code[i].Op = OpCode::IncLocalJump;
+                code[i].A = target;
+                code[i].B = slot;
+                code[i].C = delta;
+                removed[i + 1] = 1;
+                ++i;
+            }
+        }
+
+        /// <summary>判断指令是否为纯压栈（无副作用、栈净增 1），用于公共子表达式复用。</summary>
+        [[nodiscard]] static bool IsPurePush(const Instruction& in) noexcept
+        {
+            switch (in.Op)
+            {
+            case OpCode::GetLocal:
+            case OpCode::GetGlobal:
+            case OpCode::Constant:
+            case OpCode::ModLocalConst:
+            case OpCode::GetCapture:
+            case OpCode::GetLocalCapture:
+                return true;
+            default:
+                return false;
+            }
+        }
+
+        /// <summary>融合零参函数调用并写回：GetGlobal/GetLocal; Call 0; SetGlobal/SetLocal。</summary>
+        static void FuseCallZero(ScriptChunk& chunk, std::vector<UInt8>& removed,
+                                 const std::vector<UInt8>& landings)
+        {
+            auto& code = chunk.Code;
+            const SizeType count = code.Count();
+            for (SizeType i = 0; i + 2 < count; ++i)
+            {
+                if (removed[i] != 0) { continue; }
+                if (code[i].Op != OpCode::GetGlobal && code[i].Op != OpCode::GetLocal)
+                {
+                    continue;
+                }
+                if (code[i + 1].Op != OpCode::Call || code[i + 1].A != 0) { continue; }
+                const bool global = code[i].Op == OpCode::GetGlobal;
+                const Int32 calleeSlot = code[i].A;
+                if (calleeSlot < 0) { continue; }
+                Int32 dstSlot = -1;
+                Int32 last = -1;
+                if (global)
+                {
+                    if (code[i + 2].Op == OpCode::SetGlobalDiscard)
+                    {
+                        dstSlot = code[i + 2].A;
+                        last = static_cast<Int32>(i + 2);
+                    }
+                    else if (code[i + 2].Op == OpCode::SetGlobal && i + 3 < count &&
+                             code[i + 3].Op == OpCode::Pop)
+                    {
+                        dstSlot = code[i + 2].A;
+                        last = static_cast<Int32>(i + 3);
+                    }
+                }
+                else
+                {
+                    if (code[i + 2].Op == OpCode::SetLocalDiscard)
+                    {
+                        dstSlot = code[i + 2].A;
+                        last = static_cast<Int32>(i + 2);
+                    }
+                    else if (code[i + 2].Op == OpCode::SetLocal && i + 3 < count &&
+                             code[i + 3].Op == OpCode::Pop)
+                    {
+                        dstSlot = code[i + 2].A;
+                        last = static_cast<Int32>(i + 3);
+                    }
+                }
+                if (dstSlot < 0) { continue; }
+                if (HasLandingIn(landings, i + 1, static_cast<SizeType>(last))) { continue; }
+                code[i].Op = global ? OpCode::CallGlobalZero : OpCode::CallLocalZero;
+                code[i].A = calleeSlot;
+                code[i].B = dstSlot;
+                code[i].C = 0;
+                for (SizeType k = i + 1; k <= static_cast<SizeType>(last); ++k)
+                {
+                    removed[k] = 1;
+                }
+                i = static_cast<SizeType>(last);
+            }
+        }
+
+        /// <summary>把「局部槽; 常量; 算术」三连融合成 CalcLocalConst（结果压栈）。</summary>
+        static void FuseLocalConstExpression(ScriptChunk& chunk, std::vector<UInt8>& removed,
+                                             const std::vector<UInt8>& landings)
+        {
+            auto& code = chunk.Code;
+            const SizeType count = code.Count();
+            for (SizeType i = 0; i + 2 < count; ++i)
+            {
+                if (removed[i] != 0) { continue; }
+                if (code[i].Op != OpCode::GetLocal || code[i + 1].Op != OpCode::Constant)
+                {
+                    continue;
+                }
+                const OpCode arithmetic = code[i + 2].Op;
+                if (arithmetic != OpCode::Add && arithmetic != OpCode::Sub &&
+                    arithmetic != OpCode::Mul && arithmetic != OpCode::Div)
+                {
+                    continue;
+                }
+                const Int32 slot = code[i].A;
+                const Int32 constantIndex = code[i + 1].A;
+                if (slot < 0 || constantIndex < 0 ||
+                    static_cast<SizeType>(constantIndex) >= chunk.Constants.Count())
+                {
+                    continue;
+                }
+                if (HasLandingIn(landings, i + 1, i + 2)) { continue; }
+                code[i].Op = OpCode::CalcLocalConst;
+                code[i].A = slot;
+                code[i].B = constantIndex;
+                code[i].C = static_cast<Int32>(arithmetic);
+                removed[i + 1] = 1;
+                removed[i + 2] = 1;
+                i += 2;
+            }
+        }
+
+        /// <summary>相邻两对相同纯压栈指令复用为 A B Dup2。</summary>
+        static void FuseDupPair(ScriptChunk& chunk, std::vector<UInt8>& removed,
+                                const std::vector<UInt8>& landings)
+        {
+            auto& code = chunk.Code;
+            const SizeType count = code.Count();
+            for (SizeType i = 0; i + 3 < count; ++i)
+            {
+                if (removed[i] != 0) { continue; }
+                if (!IsPurePush(code[i]) || !IsPurePush(code[i + 1])) { continue; }
+                if (code[i].Op != code[i + 2].Op || code[i].A != code[i + 2].A ||
+                    code[i].B != code[i + 2].B || code[i].C != code[i + 2].C)
+                {
+                    continue;
+                }
+                if (code[i + 1].Op != code[i + 3].Op || code[i + 1].A != code[i + 3].A ||
+                    code[i + 1].B != code[i + 3].B || code[i + 1].C != code[i + 3].C)
+                {
+                    continue;
+                }
+                if (HasLandingIn(landings, i + 2, i + 3)) { continue; }
+                code[i + 2].Op = OpCode::Dup2;
+                code[i + 2].A = 0;
+                code[i + 2].B = 0;
+                code[i + 2].C = 0;
+                removed[i + 3] = 1;
+                i += 3;
+            }
+        }
+
+        /// <summary>融合「Constant; Add; SetIndexDiscard」为 AddIndexConst。</summary>
+        static void FuseAddIndexConst(ScriptChunk& chunk, std::vector<UInt8>& removed,
+                                      const std::vector<UInt8>& landings)
+        {
+            auto& code = chunk.Code;
+            const SizeType count = code.Count();
+            for (SizeType i = 0; i + 2 < count; ++i)
+            {
+                if (removed[i] != 0) { continue; }
+                if (code[i].Op != OpCode::Constant || code[i + 1].Op != OpCode::Add)
+                {
+                    continue;
+                }
+                Int32 last = -1;
+                if (code[i + 2].Op == OpCode::SetIndexDiscard)
+                {
+                    last = static_cast<Int32>(i + 2);
+                }
+                else if (code[i + 2].Op == OpCode::SetIndex && i + 3 < count &&
+                         code[i + 3].Op == OpCode::Pop)
+                {
+                    last = static_cast<Int32>(i + 3);
+                }
+                if (last < 0) { continue; }
+                const Int32 constantIndex = code[i].A;
+                if (constantIndex < 0 ||
+                    static_cast<SizeType>(constantIndex) >= chunk.Constants.Count())
+                {
+                    continue;
+                }
+                if (HasLandingIn(landings, i + 1, static_cast<SizeType>(last))) { continue; }
+                code[i].Op = OpCode::AddIndexConst;
+                code[i].A = constantIndex;
+                code[i].B = 0;
+                code[i].C = 0;
+                for (SizeType k = i + 1; k <= static_cast<SizeType>(last); ++k)
+                {
+                    removed[k] = 1;
+                }
+                i = static_cast<SizeType>(last);
+            }
+        }
+
+        /// <summary>融合「AddLocalConst/AddGlobalConst 后接 Jump」为带跳转的累加指令。</summary>
+        static void FuseAddConstJump(ScriptChunk& chunk, std::vector<UInt8>& removed,
+                                     const std::vector<UInt8>& landings)
+        {
+            auto& code = chunk.Code;
+            const SizeType count = code.Count();
+            for (SizeType i = 0; i + 1 < count; ++i)
+            {
+                if (removed[i] != 0) { continue; }
+                if (code[i].Op != OpCode::AddLocalConst &&
+                    code[i].Op != OpCode::AddGlobalConst)
+                {
+                    continue;
+                }
+                if (code[i + 1].Op != OpCode::Jump) { continue; }
+                if (HasLandingIn(landings, i + 1, i + 1)) { continue; }
+                const Int32 target = code[i + 1].A;
+                if (target < 0) { continue; }
+                const bool global = code[i].Op == OpCode::AddGlobalConst;
+                const Int32 slot = code[i].A;
+                const Int32 constantIndex = code[i].B;
+                code[i].Op = global ? OpCode::AddGlobalConstJump : OpCode::AddLocalConstJump;
+                code[i].A = target;
+                code[i].B = slot;
+                code[i].C = constantIndex;
+                removed[i + 1] = 1;
+                ++i;
+            }
+        }
+
+        /// <summary>两局部槽算术压栈融合：GetLocal a; GetLocal b; Add|Sub|Mul|Div。</summary>
+        static void FuseCalcLocalLocal(ScriptChunk& chunk, std::vector<UInt8>& removed,
+                                       const std::vector<UInt8>& landings)
+        {
+            auto& code = chunk.Code;
+            const SizeType count = code.Count();
+            for (SizeType i = 0; i + 2 < count; ++i)
+            {
+                if (removed[i] != 0) { continue; }
+                if (code[i].Op != OpCode::GetLocal || code[i + 1].Op != OpCode::GetLocal)
+                {
+                    continue;
+                }
+                const OpCode arithmetic = code[i + 2].Op;
+                if (arithmetic != OpCode::Add && arithmetic != OpCode::Sub &&
+                    arithmetic != OpCode::Mul && arithmetic != OpCode::Div)
+                {
+                    continue;
+                }
+                if (code[i].A < 0 || code[i + 1].A < 0) { continue; }
+                if (HasLandingIn(landings, i + 1, i + 2)) { continue; }
+                code[i].Op = OpCode::CalcLocalLocal;
+                code[i].B = code[i + 1].A;
+                code[i].C = static_cast<Int32>(arithmetic);
+                removed[i + 1] = 1;
+                removed[i + 2] = 1;
+                i += 2;
+            }
+        }
+
+        /// <summary>算术指令后接写回融合为 LocalBinaryStore / GlobalBinaryStore。</summary>
+        static void FuseBinaryStore(ScriptChunk& chunk, std::vector<UInt8>& removed,
+                                    const std::vector<UInt8>& landings)
+        {
+            auto& code = chunk.Code;
+            const SizeType count = code.Count();
+            for (SizeType i = 0; i + 1 < count; ++i)
+            {
+                if (removed[i] != 0) { continue; }
+                const OpCode arithmetic = code[i].Op;
+                if (arithmetic != OpCode::Add && arithmetic != OpCode::Sub &&
+                    arithmetic != OpCode::Mul && arithmetic != OpCode::Div)
+                {
+                    continue;
+                }
+                if (code[i + 1].Op != OpCode::SetLocalDiscard &&
+                    code[i + 1].Op != OpCode::SetLocal &&
+                    code[i + 1].Op != OpCode::SetGlobalDiscard &&
+                    code[i + 1].Op != OpCode::SetGlobal)
+                {
+                    continue;
+                }
+                const bool local = code[i + 1].Op == OpCode::SetLocalDiscard ||
+                                   code[i + 1].Op == OpCode::SetLocal;
+                const bool discard = code[i + 1].Op == OpCode::SetLocalDiscard ||
+                                     code[i + 1].Op == OpCode::SetGlobalDiscard;
+                Int32 last = static_cast<Int32>(i + 1);
+                if (!discard)
+                {
+                    if (i + 2 >= count || code[i + 2].Op != OpCode::Pop) { continue; }
+                    last = static_cast<Int32>(i + 2);
+                }
+                const Int32 dst = code[i + 1].A;
+                if (dst < 0) { continue; }
+                if (HasLandingIn(landings, i + 1, static_cast<SizeType>(last))) { continue; }
+                code[i].Op = local ? OpCode::LocalBinaryStore : OpCode::GlobalBinaryStore;
+                code[i].A = dst;
+                code[i].B = static_cast<Int32>(arithmetic);
+                code[i].C = 0;
+                for (SizeType k = i + 1; k <= static_cast<SizeType>(last); ++k)
+                {
+                    removed[k] = 1;
+                }
+                i = static_cast<SizeType>(last);
+            }
+        }
+
+        /// <summary>融合 GetIndex; AddIndexConst 为 IndexUpdateAdd。</summary>
+        static void FuseIndexUpdateAdd(ScriptChunk& chunk, std::vector<UInt8>& removed,
+                                       const std::vector<UInt8>& landings)
+        {
+            auto& code = chunk.Code;
+            const SizeType count = code.Count();
+            for (SizeType i = 0; i + 1 < count; ++i)
+            {
+                if (removed[i] != 0) { continue; }
+                if (code[i].Op != OpCode::GetIndex ||
+                    code[i + 1].Op != OpCode::AddIndexConst)
+                {
+                    continue;
+                }
+                if (HasLandingIn(landings, i + 1, i + 1)) { continue; }
+                const Int32 constantIndex = code[i + 1].A;
+                if (constantIndex < 0) { continue; }
+                code[i].Op = OpCode::IndexUpdateAdd;
+                code[i].A = constantIndex;
+                code[i].B = 0;
+                code[i].C = 0;
                 removed[i + 1] = 1;
                 ++i;
             }

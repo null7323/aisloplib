@@ -71,6 +71,14 @@ namespace ASL::Scripting
         {
             /// <summary>当前字节码块。</summary>
             const ScriptChunk* Chunk = nullptr;
+            /// <summary>指令数组首地址（PushFrame 时缓存，热循环免一次间接寻址）。</summary>
+            const Instruction* Code = nullptr;
+            /// <summary>指令条数。</summary>
+            SizeType CodeSize = 0;
+            /// <summary>常量池首地址。</summary>
+            const ScriptValue* Constants = nullptr;
+            /// <summary>常量个数。</summary>
+            SizeType ConstantCount = 0;
             /// <summary>指令指针。</summary>
             SizeType Ip = 0;
             /// <summary>返回时截断到的栈位置（callee 所在下标）。</summary>
@@ -83,8 +91,16 @@ namespace ASL::Scripting
             UInt32 LocalEnvironment = ScriptValue::InvalidHandle;
             /// <summary>当前字节码块在所属模块中的下标（跨模块调用时为原模块下标）。</summary>
             UInt32 ChunkIndex = InvalidChunkIndex;
-            /// <summary>优化模式下的 JIT 块状态下标（-1 表示未启用）。</summary>
+            /// <summary>优化模式下的 JIT 块状态下标（-1 表示该块没有循环或未启用）。</summary>
             Int32 JitChunk = -1;
+            /// <summary>按 IP 索引的循环提示表（大于 0 为循环头，小于 0 为回边，0 为无）。</summary>
+            Int32* LoopHints = nullptr;
+            /// <summary>循环提示表长度。</summary>
+            SizeType LoopHintCount = 0;
+            /// <summary>返回值交付方式：0 压入操作数栈，1 写全局槽，2 写调用者局部槽。</summary>
+            UInt8 ReturnKind = 0;
+            /// <summary>ReturnKind 非 0 时的目标槽号。</summary>
+            Int32 ReturnSlot = -1;
 
             /// <summary>异常处理器：catch 入口与抛出时恢复到的操作数栈深度。</summary>
             struct Handler final
@@ -132,10 +148,8 @@ namespace ASL::Scripting
             const ScriptChunk* Chunk = nullptr;
             /// <summary>是否发现至少一个循环候选。</summary>
             bool HasLoops = false;
-            /// <summary>按 IP 索引的循环头表（-1 表示非循环头）。</summary>
-            std::vector<Int32> HeaderAt;
-            /// <summary>按 IP 索引的回边表（-1 表示非回边）。</summary>
-            std::vector<Int32> BackEdgeAt;
+            /// <summary>按 IP 索引的循环提示：大于 0 为循环头（下标+1），小于 0 为回边（-(下标+1)），0 为无。</summary>
+            std::vector<Int32> Hints;
             /// <summary>循环状态。</summary>
             std::vector<JitLoopState> Loops;
         };
@@ -143,6 +157,14 @@ namespace ASL::Scripting
         std::vector<JitChunkState> jitChunks;
         /// <summary>字节码块指针到 jitChunks 下标的映射。</summary>
         std::vector<std::pair<const ScriptChunk*, Int32>> jitChunkLookup;
+        /// <summary>最近一次解析的字节码块（函数调用热路径复用）。</summary>
+        const ScriptChunk* lastJitChunk = nullptr;
+        /// <summary>最近一次解析得到的 jitChunks 下标。</summary>
+        Int32 lastJitIndex = -1;
+        /// <summary>最近解析块的循环提示表（无循环时为 nullptr）。</summary>
+        Int32* lastJitHints = nullptr;
+        /// <summary>最近解析块的循环提示表长度。</summary>
+        SizeType lastJitHintCount = 0;
         /// <summary>原生循环调用复用的数值槽快照缓冲。</summary>
         std::vector<Float64> jitNumbers;
         /// <summary>操作数栈（局部槽窗口也在这里）。</summary>
@@ -242,6 +264,12 @@ namespace ASL::Scripting
             case OpCode::JumpIfFalseKeep:
             case OpCode::JumpIfTrueKeep:
             case OpCode::JumpIfNotNullishKeep:
+            case OpCode::JumpIfLocalCompareFalse:
+            case OpCode::JumpIfGlobalCompareFalse:
+            case OpCode::JumpIfCompareFalse:
+            case OpCode::IncLocalJump:
+            case OpCode::AddLocalConstJump:
+            case OpCode::AddGlobalConstJump:
                 // 目标不前进即为回边（循环），是局部 JIT 的主要候选。
                 if (instruction.A >= 0 && static_cast<SizeType>(instruction.A) <= ipIndex)
                 {
@@ -291,13 +319,17 @@ namespace ASL::Scripting
             runtime.BeginExecution();
             jitChunks.clear();
             jitChunkLookup.clear();
+            lastJitChunk = nullptr;
+            lastJitIndex = -1;
+            lastJitHints = nullptr;
+            lastJitHintCount = 0;
             if (profilerEnabled) { PrepareProfile(); }
 
             // 复用 VM 内部容量：常见脚本不再在每次执行时重复申请栈/帧缓冲。
             stack.clear();
             frames.clear();
             stack.reserve(512);
-            frames.reserve(16);
+            frames.reserve(128);
             chunkCache.assign(module.Chunks.size(),
                               Memory::SharedPointer<const ScriptChunk>());
             PushFrame(module.Chunks[0], 0, 0, ScriptValue::InvalidHandle,
@@ -331,6 +363,128 @@ namespace ASL::Scripting
         }
 
     private:
+        /// <summary>结束当前帧并交付返回值（按 ReturnKind 压栈或写入目标槽）。</summary>
+        /// <param name="returned">返回值。</param>
+        void CompleteReturn(ScriptValue returned)
+        {
+            const Frame& frame = frames.back();
+            const SizeType target = frame.ReturnBase;
+            const UInt8 kind = frame.ReturnKind;
+            const Int32 slot = frame.ReturnSlot;
+            frames.pop_back();
+            stack.resize(target);
+            if (kind == 1)
+            {
+                runtime.WriteGlobalRef(static_cast<UInt32>(slot)) = returned;
+                return;
+            }
+            if (kind == 2)
+            {
+                if (!frames.empty() && slot >= 0)
+                {
+                    const SizeType index =
+                        frames.back().LocalBase + static_cast<SizeType>(slot);
+                    if (index < stack.size()) { stack[index] = returned; }
+                }
+                return;
+            }
+            stack.push_back(std::move(returned));
+        }
+
+        /// <summary>零参调用并把结果写入指定槽（不经过操作数栈）。</summary>
+        /// <param name="callee">被调值。</param>
+        /// <param name="destKind">交付方式：1 全局槽，2 调用者局部槽。</param>
+        /// <param name="destSlot">目标槽号。</param>
+        /// <param name="error">错误输出。</param>
+        /// <returns>是否成功。</returns>
+        bool CallZeroInto(const ScriptValue& callee, UInt8 destKind, Int32 destSlot,
+                          std::string& error)
+        {
+            if (frames.size() >= 128)
+            {
+                error = "call depth exceeded";
+                return false;
+            }
+            if (callee.Type() == ScriptType::Native)
+            {
+                const UInt32 handle = callee.HandleValue();
+                const ScriptValue returned = runtime.CallHost(handle, nullptr, 0);
+                if (runtime.HostError().Length() != 0)
+                {
+                    const String& message = runtime.HostError();
+                    error.assign(message.Data(), message.Length());
+                    runtime.ClearHostError();
+                    return false;
+                }
+                if (destKind == 1)
+                {
+                    runtime.WriteGlobalRef(static_cast<UInt32>(destSlot)) = returned;
+                }
+                else if (!frames.empty() && destSlot >= 0)
+                {
+                    const SizeType index =
+                        frames.back().LocalBase + static_cast<SizeType>(destSlot);
+                    if (index < stack.size()) { stack[index] = returned; }
+                }
+                return true;
+            }
+            if (callee.Type() != ScriptType::Function)
+            {
+                error = "value is not callable";
+                return false;
+            }
+            const ScriptRuntime::FunctionInfo* info =
+                runtime.GetFunction(callee.HandleValue());
+            if (info == nullptr)
+            {
+                error = "invalid function handle";
+                return false;
+            }
+            if (!info->Body && info->ChunkIndex >= module.Chunks.size())
+            {
+                error = "function chunk out of range";
+                return false;
+            }
+            const ScriptChunk& target =
+                info->Body ? *info->Body : module.Chunks[info->ChunkIndex];
+            const SizeType stackBase = stack.size();
+            PushFrame(target, stackBase, stackBase, info->Environment,
+                      ScriptValue::InvalidHandle, info->ChunkIndex, destKind, destSlot);
+            return true;
+        }
+
+        /// <summary>零参全局函数调用并把结果写入全局槽。</summary>
+        bool ExecCallGlobalZero(Int32 calleeSlot, Int32 destSlot, std::string& error)
+        {
+            if (calleeSlot < 0 || destSlot < 0)
+            {
+                error = "global slot out of range";
+                return false;
+            }
+            const ScriptValue callee =
+                runtime.ReadGlobalRef(static_cast<UInt32>(calleeSlot));
+            return CallZeroInto(callee, 1, destSlot, error);
+        }
+
+        /// <summary>零参局部函数调用并把结果写入调用者局部槽。</summary>
+        bool ExecCallLocalZero(const Frame& frame, Int32 calleeSlot, Int32 destSlot,
+                               std::string& error)
+        {
+            if (calleeSlot < 0 || destSlot < 0)
+            {
+                error = "local slot out of range";
+                return false;
+            }
+            const SizeType index = frame.LocalBase + static_cast<SizeType>(calleeSlot);
+            if (index >= stack.size())
+            {
+                error = "local slot out of range";
+                return false;
+            }
+            const ScriptValue callee = stack[index];
+            return CallZeroInto(callee, 2, destSlot, error);
+        }
+
         /// <summary>把「被调值 + 实参」组织成一次调用并跑到返回。</summary>
         /// <remarks>
         /// 支持**嵌套**：脚本正跑到一半时宿主回调进来（典型场景是窗口消息循环里
@@ -376,10 +530,14 @@ namespace ASL::Scripting
             runtime.BeginExecution();
             jitChunks.clear();
             jitChunkLookup.clear();
+            lastJitChunk = nullptr;
+            lastJitIndex = -1;
+            lastJitHints = nullptr;
+            lastJitHintCount = 0;
             stack.clear();
             frames.clear();
             stack.reserve(512);
-            frames.reserve(16);
+            frames.reserve(128);
 
             // Call 的约定：栈上是「被调值 + 实参」，它负责建立帧。
             stack.push_back(function);
@@ -413,25 +571,39 @@ namespace ASL::Scripting
             {
                 return -1;
             }
+            if (lastJitChunk == &chunk)
+            {
+                return lastJitIndex;
+            }
             for (const std::pair<const ScriptChunk*, Int32>& entry : jitChunkLookup)
             {
                 if (entry.first == &chunk)
                 {
+                    lastJitChunk = &chunk;
+                    lastJitIndex = entry.second;
+                    JitChunkState& cached = jitChunks[static_cast<SizeType>(entry.second)];
+                    lastJitHints = cached.HasLoops ? cached.Hints.data() : nullptr;
+                    lastJitHintCount = cached.HasLoops ? cached.Hints.size() : 0;
                     return entry.second;
                 }
             }
             JitChunkState state;
             state.Chunk = &chunk;
             const SizeType codeSize = chunk.Code.size();
-            state.HeaderAt.assign(codeSize, -1);
-            state.BackEdgeAt.assign(codeSize, -1);
+            state.Hints.assign(codeSize, 0);
             std::vector<std::pair<SizeType, SizeType>> candidates;
             for (SizeType ip = 0; ip < codeSize; ++ip)
             {
                 const Instruction& in = chunk.Code[ip];
                 const bool branch = in.Op == OpCode::Jump || in.Op == OpCode::JumpIfFalse ||
                                     in.Op == OpCode::JumpIfFalseKeep ||
-                                    in.Op == OpCode::JumpIfTrueKeep;
+                                    in.Op == OpCode::JumpIfTrueKeep ||
+                                    in.Op == OpCode::IncLocalJump ||
+                                    in.Op == OpCode::AddLocalConstJump ||
+                                    in.Op == OpCode::AddGlobalConstJump ||
+                                    in.Op == OpCode::JumpIfLocalCompareFalse ||
+                                    in.Op == OpCode::JumpIfGlobalCompareFalse ||
+                                    in.Op == OpCode::JumpIfCompareFalse;
                 if (!branch || in.A < 0)
                 {
                     continue;
@@ -464,14 +636,46 @@ namespace ASL::Scripting
                 loop.Block = jitCache->Find(chunk, loop.HeaderIp, loop.BackEdgeIp);
                 const Int32 index = static_cast<Int32>(state.Loops.size());
                 state.Loops.push_back(loop);
-                state.HeaderAt[loop.HeaderIp] = index;
-                state.BackEdgeAt[loop.BackEdgeIp] = index;
+                state.Hints[loop.BackEdgeIp] = -(index + 1);
+                state.Hints[loop.HeaderIp] = index + 1;
             }
             state.HasLoops = !state.Loops.empty();
             const Int32 index = static_cast<Int32>(jitChunks.size());
             jitChunks.push_back(std::move(state));
             jitChunkLookup.emplace_back(&chunk, index);
+            lastJitChunk = &chunk;
+            lastJitIndex = index;
+            JitChunkState& stored = jitChunks.back();
+            lastJitHints = stored.HasLoops ? stored.Hints.data() : nullptr;
+            lastJitHintCount = stored.HasLoops ? stored.Hints.size() : 0;
             return index;
+        }
+
+        /// <summary>把已失效循环的提示清零；若 chunk 内没有仍可能编译/运行的循环则关闭本帧 JIT 检查。</summary>
+        /// <param name="frame">当前调用帧。</param>
+        /// <param name="loop">已禁用或编译失败的循环。</param>
+        void DeactivateFrameLoopHint(Frame& frame, const JitLoopState& loop)
+        {
+            if (frame.LoopHints != nullptr)
+            {
+                frame.LoopHints[loop.HeaderIp] = 0;
+                frame.LoopHints[loop.BackEdgeIp] = 0;
+            }
+            if (frame.JitChunk < 0)
+            {
+                return;
+            }
+            const JitChunkState& jitState = jitChunks[static_cast<SizeType>(frame.JitChunk)];
+            for (const JitLoopState& candidate : jitState.Loops)
+            {
+                if (!candidate.Disabled &&
+                    (candidate.Block != nullptr || !candidate.CompileAttempted))
+                {
+                    return;
+                }
+            }
+            frame.JitChunk = -1;
+            frame.LoopHints = nullptr;
         }
 
         /// <summary>在回边处做插装计数，达到阈值时触发循环编译。</summary>
@@ -627,48 +831,56 @@ namespace ASL::Scripting
         /// <returns>是否成功。</returns>
         bool DispatchLoop(ScriptValue& result, std::string& error)
         {
+            // 步数预算批量化：循环内用寄存器计数，只有进入 JIT / 调用宿主 /
+            // 交给冷路径 Step 时才写回 runtime，语义与逐条 Tick 完全一致。
+            SizeType localSteps = runtime.Steps();
+            const SizeType maxSteps = runtime.MaxSteps();
             for (;;)
             {
-                if (!runtime.Tick())
+                if (++localSteps > maxSteps)
                 {
                     runtime.EndExecution();
                     error = "execution budget exceeded (possible infinite loop)";
                     return false;
                 }
-                if (frames.empty())
-                {
-                    result = stack.empty() ? lastPopped : stack.back();
-                    runtime.EndExecution(&result);
-                    return true;
-                }
 
                 Frame& frame = frames.back();
-                if (frame.Ip >= frame.Chunk->Code.size())
+                if (frame.Ip >= frame.CodeSize)
                 {
                     // 函数体自然结束：等价于 return undefined
-                    const SizeType target = frame.ReturnBase;
-                    frames.pop_back();
-                    stack.resize(target);
-                    stack.push_back(ScriptValue::Undefined());
+                    CompleteReturn(ScriptValue::Undefined());
+                    if (frames.empty())
+                    {
+                        result = stack.empty() ? lastPopped : stack.back();
+                        runtime.EndExecution(&result);
+                        return true;
+                    }
                     continue;
                 }
-                if (jitCache != nullptr && !profilerEnabled && frame.JitChunk >= 0)
+                const SizeType ipIndex = frame.Ip;
+                if (frame.JitChunk >= 0)
                 {
-                    JitChunkState& jitChunk = jitChunks[static_cast<SizeType>(frame.JitChunk)];
-                    if (jitChunk.HasLoops && frame.Ip < jitChunk.HeaderAt.size())
+                    const Int32 hint = frame.LoopHints[ipIndex];
+                    if (hint != 0)
                     {
-                        const Int32 headerLoop = jitChunk.HeaderAt[frame.Ip];
-                        if (headerLoop >= 0)
+                        JitLoopState& loop =
+                            jitChunks[static_cast<SizeType>(frame.JitChunk)]
+                                .Loops[static_cast<SizeType>(hint > 0 ? hint - 1 : -hint - 1)];
+                        if (hint > 0)
                         {
-                            JitLoopState& loop =
-                                jitChunk.Loops[static_cast<SizeType>(headerLoop)];
                             if (loop.Block != nullptr && !loop.Disabled)
                             {
+                                runtime.RestoreSteps(localSteps);
                                 bool ran = false;
                                 if (!TryRunJitLoop(frame, loop, error, ran))
                                 {
                                     runtime.EndExecution();
                                     return false;
+                                }
+                                localSteps = runtime.Steps();
+                                if (loop.Disabled)
+                                {
+                                    DeactivateFrameLoopHint(frame, loop);
                                 }
                                 if (ran)
                                 {
@@ -676,21 +888,20 @@ namespace ASL::Scripting
                                 }
                             }
                         }
-                        else
+                        else if (!loop.Disabled && !loop.CompileAttempted)
                         {
-                            const Int32 backLoop = jitChunk.BackEdgeAt[frame.Ip];
-                            if (backLoop >= 0)
+                            InstrumentJitBackEdge(*frame.Chunk, loop);
+                            if (loop.CompileAttempted && loop.Block == nullptr)
                             {
-                                JitLoopState& loop =
-                                    jitChunk.Loops[static_cast<SizeType>(backLoop)];
-                                InstrumentJitBackEdge(*frame.Chunk, loop);
+                                // 不可编译的循环清掉提示；整个 chunk 没有可编译循环时
+                                // 直接关闭本帧的 JIT 检查，优化模式退回与一般模式同速。
+                                DeactivateFrameLoopHint(frame, loop);
                             }
                         }
                     }
                 }
 
-                const SizeType ipIndex = frame.Ip;
-                const Instruction& instruction = frame.Chunk->Code[frame.Ip];
+                const Instruction& instruction = frame.Code[ipIndex];
                 ++frame.Ip;
                 if (profilerEnabled) { RecordInstruction(frame, instruction, ipIndex); }
                 // ---- 热指令直通路径 --------------------------------------
@@ -763,7 +974,7 @@ namespace ASL::Scripting
                         break;
                     }
                     case OpCode::GetGlobal:
-                        stack.push_back(runtime.GetGlobalSlot(static_cast<UInt32>(hotA)));
+                        stack.push_back(runtime.ReadGlobalRef(static_cast<UInt32>(hotA)));
                         break;
                     case OpCode::SetGlobal:
                     case OpCode::SetGlobalDiscard:
@@ -773,7 +984,7 @@ namespace ASL::Scripting
                             runtime.EndExecution();
                             return false;
                         }
-                        runtime.SetGlobalSlot(static_cast<UInt32>(hotA), stack.back());
+                        runtime.WriteGlobalRef(static_cast<UInt32>(hotA)) = stack.back();
                         if (instruction.Op == OpCode::SetGlobalDiscard) { stack.pop_back(); }
                         break;
                     case OpCode::IncLocal:
@@ -799,6 +1010,7 @@ namespace ASL::Scripting
                     case OpCode::Add:
                     case OpCode::Sub:
                     case OpCode::Mul:
+                    case OpCode::Div:
                     case OpCode::Mod:
                     {
                         if (!Need(2))
@@ -822,10 +1034,91 @@ namespace ASL::Scripting
                         case OpCode::Add: value = x + y; break;
                         case OpCode::Sub: value = x - y; break;
                         case OpCode::Mul: value = x * y; break;
+                        case OpCode::Div: value = x / y; break;
                         default: value = ModuloValues(x, y, luaMode); break;
                         }
                         stack.pop_back();
                         stack.back() = ScriptValue::Number(value);
+                        break;
+                    }
+                    case OpCode::Neg:
+                    {
+                        if (!Need(1))
+                        {
+                            error = "operand stack underflow";
+                            runtime.EndExecution();
+                            return false;
+                        }
+                        if (stack.back().Type() != ScriptType::Number)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        stack.back() = ScriptValue::Number(-stack.back().AsNumber());
+                        break;
+                    }
+                    case OpCode::Less:
+                    case OpCode::LessEqual:
+                    case OpCode::Greater:
+                    case OpCode::GreaterEqual:
+                    case OpCode::Equal:
+                    case OpCode::NotEqual:
+                    case OpCode::StrictEqual:
+                    case OpCode::StrictNotEqual:
+                    {
+                        if (!Need(2))
+                        {
+                            error = "operand stack underflow";
+                            runtime.EndExecution();
+                            return false;
+                        }
+                        const SizeType top = stack.size();
+                        if (stack[top - 2].Type() != ScriptType::Number ||
+                            stack[top - 1].Type() != ScriptType::Number)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const Float64 x = stack[top - 2].AsNumber();
+                        const Float64 y = stack[top - 1].AsNumber();
+                        bool result = false;
+                        switch (instruction.Op)
+                        {
+                        case OpCode::Less:           result = x < y; break;
+                        case OpCode::LessEqual:      result = x <= y; break;
+                        case OpCode::Greater:        result = x > y; break;
+                        case OpCode::GreaterEqual:   result = x >= y; break;
+                        case OpCode::Equal:
+                        case OpCode::StrictEqual:    result = x == y; break;
+                        default:                     result = x != y; break;
+                        }
+                        stack.pop_back();
+                        stack.back() = ScriptValue::Boolean(result);
+                        break;
+                    }
+                    case OpCode::JumpIfFalseKeep:
+                    case OpCode::JumpIfTrueKeep:
+                    {
+                        if (!Need(1))
+                        {
+                            error = "operand stack underflow";
+                            runtime.EndExecution();
+                            return false;
+                        }
+                        const ScriptValue& condition = stack.back();
+                        bool truthy;
+                        if (condition.Type() == ScriptType::Number)
+                        {
+                            const Float64 number = condition.AsNumber();
+                            truthy = luaMode ? true : (number != 0.0 && !std::isnan(number));
+                        }
+                        else
+                        {
+                            truthy = luaMode ? ScriptRuntime::LuaTruthy(condition)
+                                             : ScriptRuntime::JavaScriptTruthy(condition);
+                        }
+                        const bool take = instruction.Op == OpCode::JumpIfTrueKeep ? truthy : !truthy;
+                        if (take && hotA >= 0) { frame.Ip = static_cast<SizeType>(hotA); }
                         break;
                     }
                     case OpCode::CompareLocalConst:
@@ -895,6 +1188,934 @@ namespace ASL::Scripting
                         if (!truthy && hotA >= 0) { frame.Ip = static_cast<SizeType>(hotA); }
                         break;
                     }
+                    case OpCode::ModLocalConst:
+                    {
+                        if (hotA < 0 || instruction.B < 0) { hotHandled = false; break; }
+                        const SizeType constantIndex = static_cast<SizeType>(instruction.B);
+                        const SizeType slot = frame.LocalBase + static_cast<SizeType>(hotA);
+                        if (slot >= stack.size() || constantIndex >= hotChunk.Constants.Count())
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const ScriptValue& divisor = hotChunk.Constants[constantIndex];
+                        if (stack[slot].Type() != ScriptType::Number ||
+                            divisor.Type() != ScriptType::Number)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        stack.push_back(ScriptValue::Number(
+                            ModuloValues(stack[slot].AsNumber(), divisor.AsNumber(), luaMode)));
+                        break;
+                    }
+                    case OpCode::ModLocalToLocal:
+                    {
+                        if (hotA < 0 || instruction.B < 0 || instruction.C < 0)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const SizeType constantIndex = static_cast<SizeType>(instruction.C);
+                        const SizeType dstSlot = frame.LocalBase + static_cast<SizeType>(hotA);
+                        const SizeType srcSlot = frame.LocalBase + static_cast<SizeType>(instruction.B);
+                        if (dstSlot >= stack.size() || srcSlot >= stack.size() ||
+                            constantIndex >= hotChunk.Constants.Count())
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const ScriptValue& divisor = hotChunk.Constants[constantIndex];
+                        if (stack[srcSlot].Type() != ScriptType::Number ||
+                            divisor.Type() != ScriptType::Number)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        stack[dstSlot] = ScriptValue::Number(
+                            ModuloValues(stack[srcSlot].AsNumber(), divisor.AsNumber(), luaMode));
+                        break;
+                    }
+                    case OpCode::AddLocalConst:
+                    {
+                        if (hotA < 0 || instruction.B < 0) { hotHandled = false; break; }
+                        const SizeType constantIndex = static_cast<SizeType>(instruction.B);
+                        const SizeType slot = frame.LocalBase + static_cast<SizeType>(hotA);
+                        if (slot >= stack.size() || constantIndex >= hotChunk.Constants.Count())
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        ScriptValue& dst = stack[slot];
+                        const ScriptValue& right = hotChunk.Constants[constantIndex];
+                        if (dst.Type() == ScriptType::Number && right.Type() == ScriptType::Number)
+                        {
+                            dst = ScriptValue::Number(dst.AsNumber() + right.AsNumber());
+                        }
+                        else if (dst.Type() == ScriptType::String && right.Type() == ScriptType::String)
+                        {
+                            if (!dst.TryAppendInPlace(right)) { dst = runtime.Add(dst, right); }
+                        }
+                        else
+                        {
+                            hotHandled = false;
+                        }
+                        break;
+                    }
+                    case OpCode::AddGlobalLocal:
+                    {
+                        if (hotA < 0 || instruction.B < 0) { hotHandled = false; break; }
+                        const SizeType localSlot = frame.LocalBase + static_cast<SizeType>(instruction.B);
+                        if (localSlot >= stack.size()) { hotHandled = false; break; }
+                        ScriptValue& dst = runtime.WriteGlobalRef(static_cast<UInt32>(hotA));
+                        const ScriptValue& right = stack[localSlot];
+                        if (dst.Type() == ScriptType::Number && right.Type() == ScriptType::Number)
+                        {
+                            dst = ScriptValue::Number(dst.AsNumber() + right.AsNumber());
+                        }
+                        else if (dst.Type() == ScriptType::String && right.Type() == ScriptType::String)
+                        {
+                            if (!dst.TryAppendInPlace(right)) { dst = runtime.Add(dst, right); }
+                        }
+                        else
+                        {
+                            hotHandled = false;
+                        }
+                        break;
+                    }
+                    case OpCode::AddGlobalGlobal:
+                    {
+                        if (hotA < 0 || instruction.B < 0) { hotHandled = false; break; }
+                        ScriptValue& dst = runtime.WriteGlobalRef(static_cast<UInt32>(hotA));
+                        const ScriptValue& right =
+                            runtime.ReadGlobalRef(static_cast<UInt32>(instruction.B));
+                        if (&dst == &right)
+                        {
+                            if (dst.Type() == ScriptType::Number)
+                            {
+                                dst = ScriptValue::Number(dst.AsNumber() * 2.0);
+                            }
+                            else
+                            {
+                                const ScriptValue copy = dst;
+                                dst = runtime.Add(copy, copy);
+                            }
+                        }
+                        else if (dst.Type() == ScriptType::Number && right.Type() == ScriptType::Number)
+                        {
+                            dst = ScriptValue::Number(dst.AsNumber() + right.AsNumber());
+                        }
+                        else if (dst.Type() == ScriptType::String && right.Type() == ScriptType::String)
+                        {
+                            if (!dst.TryAppendInPlace(right)) { dst = runtime.Add(dst, right); }
+                        }
+                        else
+                        {
+                            hotHandled = false;
+                        }
+                        break;
+                    }
+                    case OpCode::AddGlobalConst:
+                    {
+                        if (hotA < 0 || instruction.B < 0) { hotHandled = false; break; }
+                        const SizeType constantIndex = static_cast<SizeType>(instruction.B);
+                        if (constantIndex >= hotChunk.Constants.Count()) { hotHandled = false; break; }
+                        ScriptValue& dst = runtime.WriteGlobalRef(static_cast<UInt32>(hotA));
+                        const ScriptValue& right = hotChunk.Constants[constantIndex];
+                        if (dst.Type() == ScriptType::Number && right.Type() == ScriptType::Number)
+                        {
+                            dst = ScriptValue::Number(dst.AsNumber() + right.AsNumber());
+                        }
+                        else if (dst.Type() == ScriptType::String && right.Type() == ScriptType::String)
+                        {
+                            if (!dst.TryAppendInPlace(right)) { dst = runtime.Add(dst, right); }
+                        }
+                        else
+                        {
+                            hotHandled = false;
+                        }
+                        break;
+                    }
+                    case OpCode::JumpIfLocalCompareFalse:
+                    {
+                        if (hotA < 0 || hotA > static_cast<Int32>(hotChunk.Code.size()) ||
+                            instruction.B < 0 || instruction.C < 0)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const UInt32 packed = static_cast<UInt32>(instruction.C);
+                        const SizeType constantIndex = static_cast<SizeType>(packed >> 4);
+                        const SizeType slot = frame.LocalBase + static_cast<SizeType>(instruction.B);
+                        if (slot >= stack.size() || constantIndex >= hotChunk.Constants.Count())
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const ScriptValue& leftValue = stack[slot];
+                        const ScriptValue& rightValue = hotChunk.Constants[constantIndex];
+                        if (leftValue.Type() != ScriptType::Number ||
+                            rightValue.Type() != ScriptType::Number)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const Float64 x = leftValue.AsNumber();
+                        const Float64 y = rightValue.AsNumber();
+                        bool result = false;
+                        switch (packed & 0xFu)
+                        {
+                        case 0: result = x < y; break;
+                        case 1: result = x <= y; break;
+                        case 2: result = x > y; break;
+                        case 3: result = x >= y; break;
+                        case 4: case 6: result = x == y; break;
+                        default: result = x != y; break;
+                        }
+                        if (!result) { frame.Ip = static_cast<SizeType>(hotA); }
+                        break;
+                    }
+                    case OpCode::JumpIfGlobalCompareFalse:
+                    {
+                        if (hotA < 0 || hotA > static_cast<Int32>(hotChunk.Code.size()) ||
+                            instruction.B < 0 || instruction.C < 0)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const UInt32 packed = static_cast<UInt32>(instruction.C);
+                        const SizeType constantIndex = static_cast<SizeType>(packed >> 4);
+                        if (constantIndex >= hotChunk.Constants.Count())
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const ScriptValue& leftValue =
+                            runtime.ReadGlobalRef(static_cast<UInt32>(instruction.B));
+                        const ScriptValue& rightValue = hotChunk.Constants[constantIndex];
+                        if (leftValue.Type() != ScriptType::Number ||
+                            rightValue.Type() != ScriptType::Number)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const Float64 x = leftValue.AsNumber();
+                        const Float64 y = rightValue.AsNumber();
+                        bool result = false;
+                        switch (packed & 0xFu)
+                        {
+                        case 0: result = x < y; break;
+                        case 1: result = x <= y; break;
+                        case 2: result = x > y; break;
+                        case 3: result = x >= y; break;
+                        case 4: case 6: result = x == y; break;
+                        default: result = x != y; break;
+                        }
+                        if (!result) { frame.Ip = static_cast<SizeType>(hotA); }
+                        break;
+                    }
+                    case OpCode::JumpIfCompareFalse:
+                    {
+                        if (hotA < 0 || hotA > static_cast<Int32>(hotChunk.Code.size()))
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        if (!Need(2))
+                        {
+                            error = "operand stack underflow";
+                            runtime.EndExecution();
+                            return false;
+                        }
+                        const SizeType top = stack.size();
+                        const OpCode compareOp = static_cast<OpCode>(instruction.B);
+                        if (stack[top - 2].Type() != ScriptType::Number ||
+                            stack[top - 1].Type() != ScriptType::Number)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const Float64 x = stack[top - 2].AsNumber();
+                        const Float64 y = stack[top - 1].AsNumber();
+                        bool result = false;
+                        bool valid = true;
+                        switch (compareOp)
+                        {
+                        case OpCode::Less:           result = x < y; break;
+                        case OpCode::LessEqual:      result = x <= y; break;
+                        case OpCode::Greater:        result = x > y; break;
+                        case OpCode::GreaterEqual:   result = x >= y; break;
+                        case OpCode::Equal:
+                        case OpCode::StrictEqual:    result = x == y; break;
+                        case OpCode::NotEqual:
+                        case OpCode::StrictNotEqual: result = x != y; break;
+                        default: valid = false; break;
+                        }
+                        if (!valid)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        stack.pop_back();
+                        stack.pop_back();
+                        if (!result) { frame.Ip = static_cast<SizeType>(hotA); }
+                        break;
+                    }
+                    case OpCode::IncLocalJump:
+                    {
+                        if (hotA < 0 || hotA > static_cast<Int32>(hotChunk.Code.size()) ||
+                            instruction.B < 0)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const SizeType slot = frame.LocalBase + static_cast<SizeType>(instruction.B);
+                        if (slot >= stack.size() || stack[slot].Type() != ScriptType::Number)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        stack[slot] = ScriptValue::Number(
+                            stack[slot].AsNumber() + static_cast<Float64>(instruction.C));
+                        frame.Ip = static_cast<SizeType>(hotA);
+                        break;
+                    }
+                    case OpCode::SwitchJump:
+                    {
+                        if (hotA < 0 ||
+                            static_cast<SizeType>(hotA) >= hotChunk.SwitchTables.size())
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const ScriptSwitchTable& table =
+                            hotChunk.SwitchTables[static_cast<SizeType>(hotA)];
+                        const SizeType slot =
+                            frame.LocalBase + static_cast<SizeType>(table.SubjectSlot);
+                        if (slot >= stack.size() || stack[slot].Type() != ScriptType::Number)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const Float64 key = stack[slot].AsNumber();
+                        Int32 target = table.DefaultTarget;
+                        if (table.SortedByNumber)
+                        {
+                            SizeType low = 0;
+                            SizeType high = (std::min)(table.Keys.size(), table.Targets.size());
+                            while (low < high)
+                            {
+                                const SizeType mid = low + (high - low) / 2;
+                                if (table.Keys[mid].AsNumber() < key) { low = mid + 1; }
+                                else { high = mid; }
+                            }
+                            if (low < table.Keys.size() && low < table.Targets.size() &&
+                                table.Keys[low].AsNumber() == key)
+                            {
+                                target = table.Targets[low];
+                            }
+                        }
+                        else
+                        {
+                            const SizeType count =
+                                (std::min)(table.Keys.size(), table.Targets.size());
+                            for (SizeType index = 0; index < count; ++index)
+                            {
+                                if (table.Keys[index].Type() == ScriptType::Number &&
+                                    table.Keys[index].AsNumber() == key)
+                                {
+                                    target = table.Targets[index];
+                                    break;
+                                }
+                            }
+                        }
+                        if (target < 0 ||
+                            static_cast<SizeType>(target) > hotChunk.Code.size())
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        frame.Ip = static_cast<SizeType>(target);
+                        break;
+                    }
+                    case OpCode::JumpIfIndexBeyondLength:
+                    {
+                        if (hotA < 0 || hotA > static_cast<Int32>(hotChunk.Code.size()) ||
+                            instruction.B < 0)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const UInt32 packed = static_cast<UInt32>(instruction.B);
+                        const SizeType indexSlot =
+                            frame.LocalBase + static_cast<SizeType>(packed >> 16);
+                        const SizeType arraySlot =
+                            frame.LocalBase + static_cast<SizeType>(packed & 0xFFFFu);
+                        if (indexSlot >= stack.size() || arraySlot >= stack.size() ||
+                            stack[indexSlot].Type() != ScriptType::Number ||
+                            stack[arraySlot].Type() != ScriptType::Array)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const UInt32 handle = stack[arraySlot].HandleValue();
+                        const auto& arrays = runtime.Arrays();
+                        if (handle >= arrays.size())
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const Float64 length = static_cast<Float64>(arrays[handle].Items.size());
+                        if (!(stack[indexSlot].AsNumber() < length))
+                        {
+                            frame.Ip = static_cast<SizeType>(hotA);
+                        }
+                        break;
+                    }
+                    case OpCode::AddFieldGlobalConst:
+                    {
+                        if (hotA < 0 || instruction.B < 0 || instruction.C < 0)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const SizeType constantIndex = static_cast<SizeType>(instruction.C);
+                        if (constantIndex >= hotChunk.Constants.Count())
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const ScriptValue object = runtime.ReadGlobalRef(static_cast<UInt32>(hotA));
+                        if (object.Type() != ScriptType::Object)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        ScriptValue* field = runtime.FindFieldById(object, static_cast<UInt32>(instruction.B));
+                        const ScriptValue& constant = hotChunk.Constants[constantIndex];
+                        if (field == nullptr || field->Type() != ScriptType::Number ||
+                            constant.Type() != ScriptType::Number)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        *field = ScriptValue::Number(field->AsNumber() + constant.AsNumber());
+                        break;
+                    }
+                    case OpCode::GetIndexLocalToGlobal:
+                    {
+                        if (hotA < 0 || instruction.B < 0) { hotHandled = false; break; }
+                        const UInt32 packed = static_cast<UInt32>(instruction.B);
+                        const SizeType arraySlot = frame.LocalBase +
+                            static_cast<SizeType>((packed >> 16) & 0xFFFFu);
+                        const SizeType indexSlot =
+                            frame.LocalBase + static_cast<SizeType>(packed & 0xFFFFu);
+                        const SizeType windowEnd = frame.LocalBase + frame.Chunk->LocalCount;
+                        if (arraySlot >= windowEnd || indexSlot >= windowEnd ||
+                            arraySlot >= stack.size() || indexSlot >= stack.size())
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const ScriptValue& target = stack[arraySlot];
+                        const ScriptValue& index = stack[indexSlot];
+                        if (target.Type() != ScriptType::Array ||
+                            index.Type() != ScriptType::Number)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const UInt32 handle = target.HandleValue();
+                        const auto& arrays = runtime.Arrays();
+                        if (handle >= arrays.size()) { hotHandled = false; break; }
+                        const auto& items = arrays[handle].Items;
+                        const Float64 position = index.AsNumber();
+                        if (!(position >= 0.0) ||
+                            !(position < static_cast<Float64>(items.size())))
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        runtime.WriteGlobalRef(static_cast<UInt32>(hotA)) =
+                            items[static_cast<SizeType>(position)];
+                        break;
+                    }
+                    case OpCode::GetField:
+                    case OpCode::GetFieldKeep:
+                        if (!Need(1))
+                        {
+                            error = "operand stack underflow";
+                            runtime.EndExecution();
+                            return false;
+                        }
+                        {
+                            const ScriptValue value =
+                                runtime.GetFieldById(stack.back(), static_cast<UInt32>(hotA));
+                            if (instruction.Op == OpCode::GetField) { stack.back() = value; }
+                            else { stack.push_back(value); }
+                        }
+                        break;
+                    case OpCode::SetField:
+                    case OpCode::SetFieldDiscard:
+                    {
+                        if (!Need(2))
+                        {
+                            error = "operand stack underflow";
+                            runtime.EndExecution();
+                            return false;
+                        }
+                        const SizeType top = stack.size();
+                        const ScriptValue value = stack[top - 1];
+                        const ScriptValue target = stack[top - 2];
+                        stack.resize(top - 2);
+                        runtime.SetFieldById(target, static_cast<UInt32>(hotA), value);
+                        if (instruction.Op == OpCode::SetField) { stack.push_back(value); }
+                        break;
+                    }
+                    case OpCode::GetIndex:
+                    case OpCode::GetIndexKeep:
+                    {
+                        if (!Need(2))
+                        {
+                            error = "operand stack underflow";
+                            runtime.EndExecution();
+                            return false;
+                        }
+                        const SizeType top = stack.size();
+                        const ScriptValue indexValue = stack[top - 1];
+                        const ScriptValue targetValue = stack[top - 2];
+                        const ScriptValue value = runtime.GetIndex(targetValue, indexValue);
+                        if (instruction.Op == OpCode::GetIndex)
+                        {
+                            stack.pop_back();
+                            stack.back() = value;
+                        }
+                        else
+                        {
+                            stack.push_back(value);
+                        }
+                        break;
+                    }
+                    case OpCode::GetIndexLocalLocal:
+                    {
+                        if (hotA < 0 || instruction.B < 0) { hotHandled = false; break; }
+                        const UInt32 packed = static_cast<UInt32>(instruction.B);
+                        const SizeType arraySlot = frame.LocalBase +
+                            static_cast<SizeType>((packed >> 16) & 0xFFFFu);
+                        const SizeType indexSlot =
+                            frame.LocalBase + static_cast<SizeType>(packed & 0xFFFFu);
+                        const SizeType dstSlot = frame.LocalBase + static_cast<SizeType>(hotA);
+                        const SizeType windowEnd = frame.LocalBase + frame.Chunk->LocalCount;
+                        if (arraySlot >= windowEnd || indexSlot >= windowEnd ||
+                            dstSlot >= windowEnd || dstSlot >= stack.size() ||
+                            arraySlot >= stack.size() || indexSlot >= stack.size())
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const ScriptValue& arrayValue = stack[arraySlot];
+                        const ScriptValue& indexValue = stack[indexSlot];
+                        if (arrayValue.Type() == ScriptType::Array &&
+                            indexValue.Type() == ScriptType::Number)
+                        {
+                            const UInt32 handle = arrayValue.HandleValue();
+                            const auto& arrays = runtime.Arrays();
+                            if (handle < arrays.size())
+                            {
+                                const auto& items = arrays[handle].Items;
+                                const Float64 position = indexValue.AsNumber();
+                                if (position >= 0.0 && std::isfinite(position) &&
+                                    position < static_cast<Float64>(items.size()))
+                                {
+                                    stack[dstSlot] = items[static_cast<SizeType>(position)];
+                                    break;
+                                }
+                                stack[dstSlot] = ScriptValue::Undefined();
+                                break;
+                            }
+                        }
+                        stack[dstSlot] = runtime.GetIndex(arrayValue, indexValue);
+                        break;
+                    }
+                    case OpCode::SetIndex:
+                    case OpCode::SetIndexDiscard:
+                    {
+                        if (!Need(3))
+                        {
+                            error = "operand stack underflow";
+                            runtime.EndExecution();
+                            return false;
+                        }
+                        const SizeType top = stack.size();
+                        const ScriptValue value = stack[top - 1];
+                        const ScriptValue indexValue = stack[top - 2];
+                        const ScriptValue targetValue = stack[top - 3];
+                        stack.resize(top - 3);
+                        runtime.SetIndex(targetValue, indexValue, value);
+                        if (instruction.Op == OpCode::SetIndex) { stack.push_back(value); }
+                        break;
+                    }
+                    case OpCode::GetCapture:
+                        if (hotA < 0 || frame.Environment == ScriptValue::InvalidHandle)
+                        {
+                            error = "capture slot out of range";
+                            runtime.EndExecution();
+                            return false;
+                        }
+                        stack.push_back(runtime.GetCapture(frame.Environment, static_cast<UInt32>(hotA)));
+                        break;
+                    case OpCode::GetLocalCapture:
+                        if (hotA < 0 || frame.LocalEnvironment == ScriptValue::InvalidHandle)
+                        {
+                            error = "local capture out of range";
+                            runtime.EndExecution();
+                            return false;
+                        }
+                        stack.push_back(runtime.GetCapture(frame.LocalEnvironment, static_cast<UInt32>(hotA)));
+                        break;
+                    case OpCode::SetCapture:
+                    case OpCode::SetCaptureDiscard:
+                        if (hotA < 0 || frame.Environment == ScriptValue::InvalidHandle || !Need(1))
+                        {
+                            error = "capture slot out of range";
+                            runtime.EndExecution();
+                            return false;
+                        }
+                        runtime.SetCapture(frame.Environment, static_cast<UInt32>(hotA), stack.back());
+                        if (instruction.Op == OpCode::SetCaptureDiscard) { stack.pop_back(); }
+                        break;
+                    case OpCode::SetLocalCapture:
+                    case OpCode::SetLocalCaptureDiscard:
+                        if (hotA < 0 || frame.LocalEnvironment == ScriptValue::InvalidHandle || !Need(1))
+                        {
+                            error = "local capture out of range";
+                            runtime.EndExecution();
+                            return false;
+                        }
+                        runtime.SetCapture(frame.LocalEnvironment, static_cast<UInt32>(hotA), stack.back());
+                        if (instruction.Op == OpCode::SetLocalCaptureDiscard) { stack.pop_back(); }
+                        break;
+                    case OpCode::Call:
+                        runtime.RestoreSteps(localSteps);
+                        if (!Call(static_cast<SizeType>(hotA), error))
+                        {
+                            runtime.EndExecution();
+                            return false;
+                        }
+                        localSteps = runtime.Steps();
+                        break;
+                    case OpCode::Return:
+                    {
+                        if (frames.size() <= 1)
+                        {
+                            result = TakeResult();
+                            runtime.EndExecution(&result);
+                            return true;
+                        }
+                        ScriptValue returned = stack.empty()
+                            ? ScriptValue::Undefined() : std::move(stack.back());
+                        if (!stack.empty()) { stack.pop_back(); }
+                        CompleteReturn(std::move(returned));
+                        break;
+                    }
+                    case OpCode::CalcLocalConst:
+                    {
+                        if (hotA < 0 || instruction.B < 0 || instruction.C < 0)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const SizeType slot = frame.LocalBase + static_cast<SizeType>(hotA);
+                        const SizeType constantIndex = static_cast<SizeType>(instruction.B);
+                        const OpCode arithmetic = static_cast<OpCode>(instruction.C);
+                        if (slot >= stack.size() || constantIndex >= hotChunk.Constants.Count() ||
+                            stack[slot].Type() != ScriptType::Number ||
+                            hotChunk.Constants[constantIndex].Type() != ScriptType::Number)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const Float64 x = stack[slot].AsNumber();
+                        const Float64 y = hotChunk.Constants[constantIndex].AsNumber();
+                        Float64 value = 0.0;
+                        switch (arithmetic)
+                        {
+                        case OpCode::Add: value = x + y; break;
+                        case OpCode::Sub: value = x - y; break;
+                        case OpCode::Mul: value = x * y; break;
+                        case OpCode::Div: value = x / y; break;
+                        default: hotHandled = false; break;
+                        }
+                        if (!hotHandled) { break; }
+                        stack.push_back(ScriptValue::Number(value));
+                        break;
+                    }
+                    case OpCode::Dup2:
+                    {
+                        if (!Need(2))
+                        {
+                            error = "operand stack underflow";
+                            runtime.EndExecution();
+                            return false;
+                        }
+                        const ScriptValue first = stack[stack.size() - 2];
+                        const ScriptValue second = stack[stack.size() - 1];
+                        stack.push_back(first);
+                        stack.push_back(second);
+                        break;
+                    }
+                    case OpCode::AddIndexConst:
+                    {
+                        if (hotA < 0 ||
+                            static_cast<SizeType>(hotA) >= hotChunk.Constants.Count() || !Need(3))
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const SizeType top = stack.size();
+                        const ScriptValue& target = stack[top - 3];
+                        const ScriptValue& indexValue = stack[top - 2];
+                        const ScriptValue& value = stack[top - 1];
+                        const ScriptValue& constant = hotChunk.Constants[static_cast<SizeType>(hotA)];
+                        if (target.Type() != ScriptType::Array ||
+                            indexValue.Type() != ScriptType::Number ||
+                            value.Type() != ScriptType::Number ||
+                            constant.Type() != ScriptType::Number)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const UInt32 handle = target.HandleValue();
+                        if (handle >= runtime.Arrays().size())
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const Float64 position = indexValue.AsNumber();
+                        if (!(position >= 0.0) || !std::isfinite(position) ||
+                            position >= 2147483647.0)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const ScriptValue updated =
+                            ScriptValue::Number(value.AsNumber() + constant.AsNumber());
+                        const ScriptValue targetCopy = target;
+                        const ScriptValue indexCopy = indexValue;
+                        stack.resize(top - 3);
+                        runtime.SetIndex(targetCopy, indexCopy, updated);
+                        break;
+                    }
+                    case OpCode::AddLocalConstJump:
+                    case OpCode::AddGlobalConstJump:
+                    {
+                        if (hotA < 0 || hotA > static_cast<Int32>(hotChunk.Code.size()) ||
+                            instruction.B < 0 || instruction.C < 0)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const SizeType constantIndex = static_cast<SizeType>(instruction.C);
+                        if (constantIndex >= hotChunk.Constants.Count())
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const ScriptValue& right = hotChunk.Constants[constantIndex];
+                        ScriptValue* destination = nullptr;
+                        if (instruction.Op == OpCode::AddGlobalConstJump)
+                        {
+                            destination = &runtime.WriteGlobalRef(static_cast<UInt32>(instruction.B));
+                        }
+                        else
+                        {
+                            const SizeType slot =
+                                frame.LocalBase + static_cast<SizeType>(instruction.B);
+                            if (slot >= stack.size()) { hotHandled = false; break; }
+                            destination = &stack[slot];
+                        }
+                        ScriptValue& dst = *destination;
+                        if (dst.Type() == ScriptType::Number && right.Type() == ScriptType::Number)
+                        {
+                            dst = ScriptValue::Number(dst.AsNumber() + right.AsNumber());
+                        }
+                        else if (dst.Type() == ScriptType::String &&
+                                 right.Type() == ScriptType::String)
+                        {
+                            if (!dst.TryAppendInPlace(right)) { dst = runtime.Add(dst, right); }
+                        }
+                        else
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        frame.Ip = static_cast<SizeType>(hotA);
+                        break;
+                    }
+                    case OpCode::CallGlobalZero:
+                        if (!ExecCallGlobalZero(hotA, instruction.B, error))
+                        {
+                            runtime.EndExecution();
+                            return false;
+                        }
+                        break;
+                    case OpCode::CallLocalZero:
+                        if (!ExecCallLocalZero(frame, hotA, instruction.B, error))
+                        {
+                            runtime.EndExecution();
+                            return false;
+                        }
+                        break;
+                    case OpCode::CalcLocalLocal:
+                    {
+                        if (hotA < 0 || instruction.B < 0 || instruction.C < 0)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const SizeType leftSlot = frame.LocalBase + static_cast<SizeType>(hotA);
+                        const SizeType rightSlot =
+                            frame.LocalBase + static_cast<SizeType>(instruction.B);
+                        const OpCode arithmetic = static_cast<OpCode>(instruction.C);
+                        if (leftSlot >= stack.size() || rightSlot >= stack.size() ||
+                            stack[leftSlot].Type() != ScriptType::Number ||
+                            stack[rightSlot].Type() != ScriptType::Number)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const Float64 x = stack[leftSlot].AsNumber();
+                        const Float64 y = stack[rightSlot].AsNumber();
+                        Float64 value = 0.0;
+                        switch (arithmetic)
+                        {
+                        case OpCode::Add: value = x + y; break;
+                        case OpCode::Sub: value = x - y; break;
+                        case OpCode::Mul: value = x * y; break;
+                        case OpCode::Div: value = x / y; break;
+                        default: hotHandled = false; break;
+                        }
+                        if (!hotHandled) { break; }
+                        stack.push_back(ScriptValue::Number(value));
+                        break;
+                    }
+                    case OpCode::LocalBinaryStore:
+                    case OpCode::GlobalBinaryStore:
+                    {
+                        if (hotA < 0 || instruction.B < 0 || !Need(2))
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const OpCode arithmetic = static_cast<OpCode>(instruction.B);
+                        if (arithmetic != OpCode::Add && arithmetic != OpCode::Sub &&
+                            arithmetic != OpCode::Mul && arithmetic != OpCode::Div)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const SizeType top = stack.size();
+                        if (stack[top - 2].Type() != ScriptType::Number ||
+                            stack[top - 1].Type() != ScriptType::Number)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const Float64 x = stack[top - 2].AsNumber();
+                        const Float64 y = stack[top - 1].AsNumber();
+                        Float64 value = 0.0;
+                        switch (arithmetic)
+                        {
+                        case OpCode::Add: value = x + y; break;
+                        case OpCode::Sub: value = x - y; break;
+                        case OpCode::Mul: value = x * y; break;
+                        default: value = x / y; break;
+                        }
+                        const ScriptValue result = ScriptValue::Number(value);
+                        if (instruction.Op == OpCode::LocalBinaryStore)
+                        {
+                            const SizeType slot =
+                                frame.LocalBase + static_cast<SizeType>(hotA);
+                            if (slot >= top - 2)
+                            {
+                                hotHandled = false;
+                                break;
+                            }
+                            stack.resize(top - 2);
+                            stack[slot] = result;
+                        }
+                        else
+                        {
+                            stack.resize(top - 2);
+                            runtime.WriteGlobalRef(static_cast<UInt32>(hotA)) = result;
+                        }
+                        break;
+                    }
+                    case OpCode::IndexUpdateAdd:
+                    {
+                        if (hotA < 0 ||
+                            static_cast<SizeType>(hotA) >= hotChunk.Constants.Count() ||
+                            !Need(4))
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const SizeType top = stack.size();
+                        const ScriptValue& target1 = stack[top - 4];
+                        const ScriptValue& index1 = stack[top - 3];
+                        const ScriptValue& target2 = stack[top - 2];
+                        const ScriptValue& index2 = stack[top - 1];
+                        const ScriptValue& constant =
+                            hotChunk.Constants[static_cast<SizeType>(hotA)];
+                        if (target1.Type() != ScriptType::Array ||
+                            index1.Type() != ScriptType::Number ||
+                            target2.Type() != ScriptType::Array ||
+                            index2.Type() != ScriptType::Number ||
+                            constant.Type() != ScriptType::Number)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const UInt32 handle2 = target2.HandleValue();
+                        const UInt32 handle1 = target1.HandleValue();
+                        auto& arrays = runtime.Arrays();
+                        if (handle2 >= arrays.size() || handle1 >= arrays.size())
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const Float64 readPosition = index2.AsNumber();
+                        const auto& sourceItems = arrays[handle2].Items;
+                        if (!(readPosition >= 0.0) ||
+                            !(readPosition < static_cast<Float64>(sourceItems.size())))
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const ScriptValue& old = sourceItems[static_cast<SizeType>(readPosition)];
+                        if (old.Type() != ScriptType::Number)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const Float64 writePosition = index1.AsNumber();
+                        if (!(writePosition >= 0.0) || !std::isfinite(writePosition) ||
+                            writePosition >= 2147483647.0)
+                        {
+                            hotHandled = false;
+                            break;
+                        }
+                        const Float64 updatedValue = old.AsNumber() + constant.AsNumber();
+                        stack.resize(top - 4);
+                        auto& targetItems = runtime.Arrays()[handle1].Items;
+                        const SizeType position = static_cast<SizeType>(writePosition);
+                        if (position >= targetItems.size())
+                        {
+                            targetItems.resize(position + 1u, ScriptValue::Undefined());
+                        }
+                        targetItems[position] = ScriptValue::Number(updatedValue);
+                        break;
+                    }
                     default:
                         hotHandled = false;
                         break;
@@ -905,11 +2126,13 @@ namespace ASL::Scripting
                 // 执行后 frames.size() 也可能变成 1，不能据此当成顶层返回。
                 const bool topLevelReturn =
                     instruction.Op == OpCode::Return && frames.size() <= 1;
+                runtime.RestoreSteps(localSteps);
                 if (!Step(instruction, error))
                 {
                     runtime.EndExecution();
                     return false;
                 }
+                localSteps = runtime.Steps();
                 if (instruction.Op == OpCode::Halt || topLevelReturn)
                 {
                     result = TakeResult();
@@ -940,18 +2163,14 @@ namespace ASL::Scripting
         void PushFrame(const ScriptChunk& chunk, SizeType returnBase, SizeType localBase,
                        UInt32 environment = ScriptValue::InvalidHandle,
                        UInt32 localEnvironment = ScriptValue::InvalidHandle,
-                       UInt32 chunkIndex = InvalidChunkIndex)
+                       UInt32 chunkIndex = InvalidChunkIndex,
+                       UInt8 returnKind = 0, Int32 returnSlot = -1)
         {
             if (stack.size() < localBase)
             {
                 stack.resize(localBase, ScriptValue::Undefined());
             }
             stack.resize(localBase + chunk.LocalCount, ScriptValue::Undefined());
-            Frame frame;
-            frame.Chunk = &chunk;
-            frame.ReturnBase = returnBase;
-            frame.LocalBase = localBase;
-            frame.Environment = environment;
             if (localEnvironment == ScriptValue::InvalidHandle && chunk.LocalEnvironmentCount != 0)
             {
                 localEnvironment = runtime.CreateEnvironment(chunk.LocalEnvironmentCount);
@@ -971,10 +2190,37 @@ namespace ASL::Scripting
             {
                 localEnvironment = environment;
             }
+            // 原地构造帧：避免 Frame 含 Handlers vector 时整体拷贝。
+            frames.emplace_back();
+            Frame& frame = frames.back();
+            frame.Chunk = &chunk;
+            frame.Code = chunk.Code.Data();
+            frame.CodeSize = chunk.Code.Count();
+            frame.Constants = chunk.Constants.Data();
+            frame.ConstantCount = chunk.Constants.Count();
+            frame.ReturnBase = returnBase;
+            frame.LocalBase = localBase;
+            frame.Environment = environment;
             frame.LocalEnvironment = localEnvironment;
             frame.ChunkIndex = chunkIndex;
-            frame.JitChunk = ResolveJitChunk(chunk);
-            frames.push_back(frame);
+            frame.JitChunk = -1;
+            frame.LoopHints = nullptr;
+            frame.LoopHintCount = 0;
+            if (jitCache != nullptr && !profilerEnabled)
+            {
+                if (lastJitChunk != &chunk)
+                {
+                    (void)ResolveJitChunk(chunk);
+                }
+                if (lastJitChunk == &chunk && lastJitHints != nullptr)
+                {
+                    frame.JitChunk = lastJitIndex;
+                    frame.LoopHints = lastJitHints;
+                    frame.LoopHintCount = lastJitHintCount;
+                }
+            }
+            frame.ReturnKind = returnKind;
+            frame.ReturnSlot = returnSlot;
         }
 
         /// <summary>栈深是否足够。</summary>
@@ -998,7 +2244,7 @@ namespace ASL::Scripting
         /// <param name="instruction">指令。</param>
         /// <param name="error">错误输出。</param>
         /// <returns>是否成功。</returns>
-        ASL_FORCEINLINE bool Step(const Instruction& instruction, std::string& error)
+        ASL_NOINLINE bool Step(const Instruction& instruction, std::string& error)
         {
             Frame& frame = frames.back();
             const ScriptChunk& chunk = *frame.Chunk;
@@ -1598,12 +2844,14 @@ namespace ASL::Scripting
                     error = "for-of slot out of range";
                     return false;
                 }
-                const Float64 index = ScriptRuntime::ToNumber(stack[indexSlot]);
-                // 沿用原字节码的语义：每轮读取 target.length 再转数值，
-                // 因此循环体内修改数组会立刻反映到下一轮判断。
-                const Float64 length = ScriptRuntime::ToNumber(
-                    runtime.GetField(stack[arraySlot], "length"));
-                if (!(index < length)) { frame.Ip = static_cast<SizeType>(a); }
+                // 与原始五连（GetLocal idx; GetLocal arr; GetField length;
+                // Less; JumpIfFalse）完全等价：每轮读取 length，并走通用 Less
+                // 比较（两侧均为数值时走数值快路径，字符串等类型保持原语义）。
+                const ScriptValue lengthValue = runtime.GetField(stack[arraySlot], "length");
+                if (!CompareValues(OpCode::Less, stack[indexSlot], lengthValue))
+                {
+                    frame.Ip = static_cast<SizeType>(a);
+                }
                 return true;
             }
             case OpCode::MakeArray:
@@ -1768,10 +3016,7 @@ namespace ASL::Scripting
                 {
                     ScriptValue returned =
                         stack.empty() ? ScriptValue::Undefined() : Pop();
-                    const SizeType target = frame.ReturnBase;
-                    frames.pop_back();
-                    stack.resize(target);
-                    stack.push_back(std::move(returned));
+                    CompleteReturn(std::move(returned));
                 }
                 return true;
             case OpCode::ObjectKeys:
@@ -1787,6 +3032,590 @@ namespace ASL::Scripting
             case OpCode::PopHandler:
                 if (!frame.Handlers.empty()) { frame.Handlers.pop_back(); }
                 return true;
+            case OpCode::AddLocalConst:
+            {
+                if (a < 0 || instruction.B < 0)
+                {
+                    error = "local slot or constant out of range";
+                    return false;
+                }
+                const SizeType slot = frame.LocalBase + static_cast<SizeType>(a);
+                const SizeType constantIndex = static_cast<SizeType>(instruction.B);
+                if (slot >= stack.size() || constantIndex >= chunk.Constants.Count())
+                {
+                    error = "local slot or constant out of range";
+                    return false;
+                }
+                ScriptValue& dst = stack[slot];
+                const ScriptValue& right = chunk.Constants[constantIndex];
+                if (dst.Type() == ScriptType::Number && right.Type() == ScriptType::Number)
+                {
+                    dst = ScriptValue::Number(dst.AsNumber() + right.AsNumber());
+                }
+                else if (dst.Type() == ScriptType::String &&
+                         right.Type() == ScriptType::String && dst.TryAppendInPlace(right))
+                {
+                    // 原地追加完成
+                }
+                else
+                {
+                    dst = runtime.Add(dst, right);
+                }
+                return true;
+            }
+            case OpCode::AddGlobalLocal:
+            {
+                if (a < 0 || instruction.B < 0)
+                {
+                    error = "global or local slot out of range";
+                    return false;
+                }
+                const SizeType localSlot =
+                    frame.LocalBase + static_cast<SizeType>(instruction.B);
+                if (localSlot >= stack.size())
+                {
+                    error = "local slot out of range";
+                    return false;
+                }
+                ScriptValue& dst = runtime.WriteGlobalRef(static_cast<UInt32>(a));
+                const ScriptValue& right = stack[localSlot];
+                if (dst.Type() == ScriptType::Number && right.Type() == ScriptType::Number)
+                {
+                    dst = ScriptValue::Number(dst.AsNumber() + right.AsNumber());
+                }
+                else if (dst.Type() == ScriptType::String &&
+                         right.Type() == ScriptType::String && dst.TryAppendInPlace(right))
+                {
+                }
+                else
+                {
+                    dst = runtime.Add(dst, right);
+                }
+                return true;
+            }
+            case OpCode::AddGlobalGlobal:
+            {
+                if (a < 0 || instruction.B < 0)
+                {
+                    error = "global slot out of range";
+                    return false;
+                }
+                ScriptValue& dst = runtime.WriteGlobalRef(static_cast<UInt32>(a));
+                const ScriptValue& right =
+                    runtime.ReadGlobalRef(static_cast<UInt32>(instruction.B));
+                if (&dst == &right)
+                {
+                    if (dst.Type() == ScriptType::Number)
+                    {
+                        dst = ScriptValue::Number(dst.AsNumber() + dst.AsNumber());
+                    }
+                    else
+                    {
+                        const ScriptValue copy = dst;
+                        dst = runtime.Add(copy, copy);
+                    }
+                }
+                else if (dst.Type() == ScriptType::Number &&
+                         right.Type() == ScriptType::Number)
+                {
+                    dst = ScriptValue::Number(dst.AsNumber() + right.AsNumber());
+                }
+                else if (dst.Type() == ScriptType::String &&
+                         right.Type() == ScriptType::String && dst.TryAppendInPlace(right))
+                {
+                }
+                else
+                {
+                    dst = runtime.Add(dst, right);
+                }
+                return true;
+            }
+            case OpCode::AddGlobalConst:
+            {
+                if (a < 0 || instruction.B < 0)
+                {
+                    error = "global slot or constant out of range";
+                    return false;
+                }
+                const SizeType constantIndex = static_cast<SizeType>(instruction.B);
+                if (constantIndex >= chunk.Constants.Count())
+                {
+                    error = "constant index out of range";
+                    return false;
+                }
+                ScriptValue& dst = runtime.WriteGlobalRef(static_cast<UInt32>(a));
+                const ScriptValue& right = chunk.Constants[constantIndex];
+                if (dst.Type() == ScriptType::Number && right.Type() == ScriptType::Number)
+                {
+                    dst = ScriptValue::Number(dst.AsNumber() + right.AsNumber());
+                }
+                else if (dst.Type() == ScriptType::String &&
+                         right.Type() == ScriptType::String && dst.TryAppendInPlace(right))
+                {
+                }
+                else
+                {
+                    dst = runtime.Add(dst, right);
+                }
+                return true;
+            }
+            case OpCode::GetIndexLocalToGlobal:
+            {
+                if (a < 0 || instruction.B < 0)
+                {
+                    error = "local slot or global slot out of range";
+                    return false;
+                }
+                const UInt32 packed = static_cast<UInt32>(instruction.B);
+                const SizeType arraySlot = frame.LocalBase +
+                    static_cast<SizeType>((packed >> 16) & 0xFFFFu);
+                const SizeType indexSlot =
+                    frame.LocalBase + static_cast<SizeType>(packed & 0xFFFFu);
+                const SizeType windowEnd = frame.LocalBase + frame.Chunk->LocalCount;
+                if (arraySlot >= windowEnd || indexSlot >= windowEnd ||
+                    arraySlot >= stack.size() || indexSlot >= stack.size())
+                {
+                    error = "local slot out of range";
+                    return false;
+                }
+                const ScriptValue value = runtime.GetIndex(stack[arraySlot], stack[indexSlot]);
+                runtime.WriteGlobalRef(static_cast<UInt32>(a)) = value;
+                return true;
+            }
+            case OpCode::ModLocalToLocal:
+            {
+                if (a < 0 || instruction.B < 0 || instruction.C < 0)
+                {
+                    error = "local slot or constant out of range";
+                    return false;
+                }
+                const SizeType dstSlot = frame.LocalBase + static_cast<SizeType>(a);
+                const SizeType srcSlot = frame.LocalBase + static_cast<SizeType>(instruction.B);
+                const SizeType constantIndex = static_cast<SizeType>(instruction.C);
+                if (dstSlot >= stack.size() || srcSlot >= stack.size() ||
+                    constantIndex >= chunk.Constants.Count())
+                {
+                    error = "local slot or constant out of range";
+                    return false;
+                }
+                const Float64 x = ScriptRuntime::ToNumber(stack[srcSlot]);
+                const Float64 y = ScriptRuntime::ToNumber(chunk.Constants[constantIndex]);
+                stack[dstSlot] = ScriptValue::Number(ModuloValues(x, y, luaMode));
+                return true;
+            }
+            case OpCode::AddFieldGlobalConst:
+            {
+                if (a < 0 || instruction.B < 0 || instruction.C < 0)
+                {
+                    error = "field operand out of range";
+                    return false;
+                }
+                const SizeType constantIndex = static_cast<SizeType>(instruction.C);
+                if (constantIndex >= chunk.Constants.Count())
+                {
+                    error = "constant index out of range";
+                    return false;
+                }
+                const ScriptValue object = runtime.ReadGlobalRef(static_cast<UInt32>(a));
+                const ScriptValue& constant = chunk.Constants[constantIndex];
+                const ScriptValue old = runtime.GetFieldById(object, static_cast<UInt32>(instruction.B));
+                ScriptValue updated;
+                if (old.Type() == ScriptType::Number && constant.Type() == ScriptType::Number)
+                {
+                    updated = ScriptValue::Number(old.AsNumber() + constant.AsNumber());
+                }
+                else
+                {
+                    updated = runtime.Add(old, constant);
+                }
+                runtime.SetFieldById(object, static_cast<UInt32>(instruction.B), updated);
+                return true;
+            }
+            case OpCode::JumpIfLocalCompareFalse:
+            {
+                if (a < 0 || a > static_cast<Int32>(chunk.Code.size()) ||
+                    instruction.B < 0 || instruction.C < 0)
+                {
+                    error = "local slot or constant out of range";
+                    return false;
+                }
+                const UInt32 packed = static_cast<UInt32>(instruction.C);
+                const SizeType constantIndex = static_cast<SizeType>(packed >> 4);
+                const SizeType slot = frame.LocalBase + static_cast<SizeType>(instruction.B);
+                if (slot >= stack.size() || constantIndex >= chunk.Constants.Count())
+                {
+                    error = "local slot or constant out of range";
+                    return false;
+                }
+                const bool result = CompareValues(
+                    CompareKindToOp(packed & 0xFu), stack[slot],
+                    chunk.Constants[constantIndex]);
+                if (!result) { frame.Ip = static_cast<SizeType>(a); }
+                return true;
+            }
+            case OpCode::JumpIfGlobalCompareFalse:
+            {
+                if (a < 0 || a > static_cast<Int32>(chunk.Code.size()) ||
+                    instruction.B < 0 || instruction.C < 0)
+                {
+                    error = "global slot or constant out of range";
+                    return false;
+                }
+                const UInt32 packed = static_cast<UInt32>(instruction.C);
+                const SizeType constantIndex = static_cast<SizeType>(packed >> 4);
+                if (constantIndex >= chunk.Constants.Count())
+                {
+                    error = "constant index out of range";
+                    return false;
+                }
+                const ScriptValue& left = runtime.ReadGlobalRef(static_cast<UInt32>(instruction.B));
+                const bool result = CompareValues(
+                    CompareKindToOp(packed & 0xFu), left,
+                    chunk.Constants[constantIndex]);
+                if (!result) { frame.Ip = static_cast<SizeType>(a); }
+                return true;
+            }
+            case OpCode::JumpIfCompareFalse:
+            {
+                if (a < 0 || a > static_cast<Int32>(chunk.Code.size()))
+                {
+                    error = "jump target out of range";
+                    return false;
+                }
+                if (!Need(2))
+                {
+                    error = "operand stack underflow";
+                    return false;
+                }
+                const OpCode compare = static_cast<OpCode>(instruction.B);
+                const bool validCompare =
+                    compare == OpCode::Less || compare == OpCode::LessEqual ||
+                    compare == OpCode::Greater || compare == OpCode::GreaterEqual ||
+                    compare == OpCode::Equal || compare == OpCode::NotEqual ||
+                    compare == OpCode::StrictEqual || compare == OpCode::StrictNotEqual;
+                if (!validCompare)
+                {
+                    error = "unknown compare opcode";
+                    return false;
+                }
+                const SizeType top = stack.size();
+                const bool result = CompareValues(compare, stack[top - 2], stack[top - 1]);
+                stack.pop_back();
+                stack.pop_back();
+                if (!result) { frame.Ip = static_cast<SizeType>(a); }
+                return true;
+            }
+            case OpCode::IncLocalJump:
+            {
+                if (a < 0 || a > static_cast<Int32>(chunk.Code.size()) || instruction.B < 0)
+                {
+                    error = "local slot out of range";
+                    return false;
+                }
+                const SizeType slot = frame.LocalBase + static_cast<SizeType>(instruction.B);
+                if (slot >= stack.size())
+                {
+                    error = "local slot out of range";
+                    return false;
+                }
+                const Float64 delta = static_cast<Float64>(instruction.C);
+                if (instruction.C >= 0)
+                {
+                    if (stack[slot].Type() == ScriptType::Number)
+                    {
+                        stack[slot] = ScriptValue::Number(stack[slot].AsNumber() + delta);
+                    }
+                    else
+                    {
+                        stack[slot] = runtime.Add(stack[slot], ScriptValue::Number(delta));
+                    }
+                }
+                else
+                {
+                    stack[slot] = ScriptValue::Number(
+                        ScriptRuntime::ToNumber(stack[slot]) + delta);
+                }
+                frame.Ip = static_cast<SizeType>(a);
+                return true;
+            }
+            case OpCode::CalcLocalConst:
+            {
+                if (a < 0 || instruction.B < 0 || instruction.C < 0)
+                {
+                    error = "local slot or constant out of range";
+                    return false;
+                }
+                const SizeType slot = frame.LocalBase + static_cast<SizeType>(a);
+                const SizeType constantIndex = static_cast<SizeType>(instruction.B);
+                const OpCode arithmetic = static_cast<OpCode>(instruction.C);
+                if (slot >= stack.size() || constantIndex >= chunk.Constants.Count())
+                {
+                    error = "local slot or constant out of range";
+                    return false;
+                }
+                const ScriptValue& left = stack[slot];
+                const ScriptValue& right = chunk.Constants[constantIndex];
+                if (arithmetic == OpCode::Add)
+                {
+                    if (left.Type() == ScriptType::Number &&
+                        right.Type() == ScriptType::Number)
+                    {
+                        stack.push_back(ScriptValue::Number(left.AsNumber() + right.AsNumber()));
+                    }
+                    else
+                    {
+                        stack.push_back(runtime.Add(left, right));
+                    }
+                    return true;
+                }
+                const Float64 x = ScriptRuntime::ToNumber(left);
+                const Float64 y = ScriptRuntime::ToNumber(right);
+                Float64 value = 0.0;
+                switch (arithmetic)
+                {
+                case OpCode::Sub: value = x - y; break;
+                case OpCode::Mul: value = x * y; break;
+                case OpCode::Div: value = x / y; break;
+                default:
+                    error = "unknown arithmetic opcode";
+                    return false;
+                }
+                stack.push_back(ScriptValue::Number(value));
+                return true;
+            }
+            case OpCode::Dup2:
+            {
+                if (!Need(2))
+                {
+                    error = "operand stack underflow";
+                    return false;
+                }
+                const ScriptValue first = stack[stack.size() - 2];
+                const ScriptValue second = stack[stack.size() - 1];
+                stack.push_back(first);
+                stack.push_back(second);
+                return true;
+            }
+            case OpCode::AddIndexConst:
+            {
+                if (a < 0 || static_cast<SizeType>(a) >= chunk.Constants.Count())
+                {
+                    error = "constant index out of range";
+                    return false;
+                }
+                if (!Need(3))
+                {
+                    error = "operand stack underflow";
+                    return false;
+                }
+                const SizeType top = stack.size();
+                ScriptValue value = std::move(stack[top - 1]);
+                ScriptValue indexValue = std::move(stack[top - 2]);
+                ScriptValue target = std::move(stack[top - 3]);
+                stack.resize(top - 3);
+                ScriptValue updated;
+                const ScriptValue& constant = chunk.Constants[static_cast<SizeType>(a)];
+                if (value.Type() == ScriptType::Number &&
+                    constant.Type() == ScriptType::Number)
+                {
+                    updated = ScriptValue::Number(value.AsNumber() + constant.AsNumber());
+                }
+                else
+                {
+                    updated = runtime.Add(value, constant);
+                }
+                runtime.SetIndex(target, indexValue, updated);
+                return true;
+            }
+            case OpCode::AddLocalConstJump:
+            case OpCode::AddGlobalConstJump:
+            {
+                if (a < 0 || a > static_cast<Int32>(chunk.Code.size()) ||
+                    instruction.B < 0 || instruction.C < 0)
+                {
+                    error = "slot or constant out of range";
+                    return false;
+                }
+                const SizeType constantIndex = static_cast<SizeType>(instruction.C);
+                if (constantIndex >= chunk.Constants.Count())
+                {
+                    error = "constant index out of range";
+                    return false;
+                }
+                const ScriptValue& right = chunk.Constants[constantIndex];
+                const bool global = instruction.Op == OpCode::AddGlobalConstJump;
+                ScriptValue* destination = nullptr;
+                if (global)
+                {
+                    destination = &runtime.WriteGlobalRef(static_cast<UInt32>(instruction.B));
+                }
+                else
+                {
+                    const SizeType slot =
+                        frame.LocalBase + static_cast<SizeType>(instruction.B);
+                    if (slot >= stack.size())
+                    {
+                        error = "local slot out of range";
+                        return false;
+                    }
+                    destination = &stack[slot];
+                }
+                ScriptValue& dst = *destination;
+                if (dst.Type() == ScriptType::Number && right.Type() == ScriptType::Number)
+                {
+                    dst = ScriptValue::Number(dst.AsNumber() + right.AsNumber());
+                }
+                else if (dst.Type() == ScriptType::String &&
+                         right.Type() == ScriptType::String && dst.TryAppendInPlace(right))
+                {
+                }
+                else
+                {
+                    dst = runtime.Add(dst, right);
+                }
+                frame.Ip = static_cast<SizeType>(a);
+                return true;
+            }
+            case OpCode::CallGlobalZero:
+                return ExecCallGlobalZero(a, instruction.B, error);
+            case OpCode::CallLocalZero:
+                return ExecCallLocalZero(frame, a, instruction.B, error);
+            case OpCode::CalcLocalLocal:
+            {
+                if (a < 0 || instruction.B < 0 || instruction.C < 0)
+                {
+                    error = "local slot out of range";
+                    return false;
+                }
+                const SizeType leftSlot = frame.LocalBase + static_cast<SizeType>(a);
+                const SizeType rightSlot = frame.LocalBase + static_cast<SizeType>(instruction.B);
+                const OpCode arithmetic = static_cast<OpCode>(instruction.C);
+                if (leftSlot >= stack.size() || rightSlot >= stack.size())
+                {
+                    error = "local slot out of range";
+                    return false;
+                }
+                const ScriptValue& left = stack[leftSlot];
+                const ScriptValue& right = stack[rightSlot];
+                if (arithmetic == OpCode::Add)
+                {
+                    if (left.Type() == ScriptType::Number &&
+                        right.Type() == ScriptType::Number)
+                    {
+                        stack.push_back(
+                            ScriptValue::Number(left.AsNumber() + right.AsNumber()));
+                    }
+                    else
+                    {
+                        stack.push_back(runtime.Add(left, right));
+                    }
+                    return true;
+                }
+                const Float64 x = ScriptRuntime::ToNumber(left);
+                const Float64 y = ScriptRuntime::ToNumber(right);
+                Float64 value = 0.0;
+                switch (arithmetic)
+                {
+                case OpCode::Sub: value = x - y; break;
+                case OpCode::Mul: value = x * y; break;
+                case OpCode::Div: value = x / y; break;
+                default:
+                    error = "unknown arithmetic opcode";
+                    return false;
+                }
+                stack.push_back(ScriptValue::Number(value));
+                return true;
+            }
+            case OpCode::LocalBinaryStore:
+            case OpCode::GlobalBinaryStore:
+            {
+                const OpCode arithmetic = static_cast<OpCode>(instruction.B);
+                if (instruction.B < 0 || a < 0 || !Need(2))
+                {
+                    error = instruction.B < 0 ? "unknown arithmetic opcode"
+                                              : "operand stack underflow";
+                    return false;
+                }
+                const SizeType top = stack.size();
+                ScriptValue right = std::move(stack[top - 1]);
+                ScriptValue left = std::move(stack[top - 2]);
+                stack.resize(top - 2);
+                ScriptValue result;
+                if (arithmetic == OpCode::Add)
+                {
+                    if (left.Type() == ScriptType::Number &&
+                        right.Type() == ScriptType::Number)
+                    {
+                        result = ScriptValue::Number(left.AsNumber() + right.AsNumber());
+                    }
+                    else
+                    {
+                        result = runtime.Add(left, right);
+                    }
+                }
+                else
+                {
+                    const Float64 x = ScriptRuntime::ToNumber(left);
+                    const Float64 y = ScriptRuntime::ToNumber(right);
+                    switch (arithmetic)
+                    {
+                    case OpCode::Sub: result = ScriptValue::Number(x - y); break;
+                    case OpCode::Mul: result = ScriptValue::Number(x * y); break;
+                    case OpCode::Div: result = ScriptValue::Number(x / y); break;
+                    default:
+                        error = "unknown arithmetic opcode";
+                        return false;
+                    }
+                }
+                if (instruction.Op == OpCode::LocalBinaryStore)
+                {
+                    const SizeType slot = frame.LocalBase + static_cast<SizeType>(a);
+                    if (slot >= stack.size())
+                    {
+                        error = "local slot out of range";
+                        return false;
+                    }
+                    stack[slot] = result;
+                }
+                else
+                {
+                    runtime.WriteGlobalRef(static_cast<UInt32>(a)) = result;
+                }
+                return true;
+            }
+            case OpCode::IndexUpdateAdd:
+            {
+                if (a < 0 || static_cast<SizeType>(a) >= chunk.Constants.Count())
+                {
+                    error = "constant index out of range";
+                    return false;
+                }
+                if (!Need(4))
+                {
+                    error = "operand stack underflow";
+                    return false;
+                }
+                const SizeType top = stack.size();
+                ScriptValue index2 = std::move(stack[top - 1]);
+                ScriptValue target2 = std::move(stack[top - 2]);
+                ScriptValue index1 = std::move(stack[top - 3]);
+                ScriptValue target1 = std::move(stack[top - 4]);
+                stack.resize(top - 4);
+                const ScriptValue old = runtime.GetIndex(target2, index2);
+                const ScriptValue& constant = chunk.Constants[static_cast<SizeType>(a)];
+                ScriptValue updated;
+                if (old.Type() == ScriptType::Number &&
+                    constant.Type() == ScriptType::Number)
+                {
+                    updated = ScriptValue::Number(old.AsNumber() + constant.AsNumber());
+                }
+                else
+                {
+                    updated = runtime.Add(old, constant);
+                }
+                runtime.SetIndex(target1, index1, updated);
+                return true;
+            }
             case OpCode::Halt:
                 return true;
             }

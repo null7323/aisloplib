@@ -2,6 +2,14 @@
 
 本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。
 
+## 2026-12-31（Scripting 深度优化：22 条融合指令、解释器热路径与跨语言同写法基准）
+
+- **编译期融合**：`Instruction` 增加第三操作数 `C`；`Optimizer` 新增 18 个融合 pass（局部/全局常量与双局部算术写回、`CalcLocalConst`/`CalcLocalLocal`、`LocalBinaryStore`/`GlobalBinaryStore`、比较+跳转融合、`IncLocalJump`、`AddLocalConstJump`/`AddGlobalConstJump`、`Dup2` 公共子表达式复用、对象字段 `o.x = o.x + c`、数组 `a[i] = a[i] + c` 的 `Dup2`+`IndexUpdateAdd`、零参调用 `CallGlobalZero`/`CallLocalZero`、`for...of`/Python range 边界 `JumpIfIndexBeyondLength`），每 pass 后立即压缩并重映射跳转；`BytecodeVerifier`/`ChunkCompactor`/`BytecodeMetrics`/`HotPathPlanner`/`Disassembler` 与 JIT 全部同步支持。
+- **解释器**：步数预算寄存器批量化；`frames.reserve(128)`、帧原地构造并缓存字节码/常量池指针；冷路径 `Step` 改为 `ASL_NOINLINE`；`ReadGlobalRef`/`WriteGlobalRef` 消除全局槽复制；局部/全局/对象字段字符串在唯一持有时原地追加（字符串拼接 O(n²)→O(n)）；热直通路径覆盖数值比较、`Div`/`Neg`、`ModLocalConst`/`ModLocalToLocal`、`SwitchJump`、字段/下标/捕获/调用返回与所有新融合指令，数组读写与对象字段数值更新内联。
+- **优化模式**：JIT 支持全部数值循环新融合指令（修复临时寄存器释放与缓存比较 `C`）；循环提示表 `Hints` + 帧内缓存与失败/禁用循环清除，使不可 JIT 脚本在优化模式下与一般模式基本同速；`CallGlobalZero`/`CallLocalZero` 配合 `Frame::ReturnKind/ReturnSlot` 定向交付返回值，`ResolveJitChunk` 增加最近块缓存。
+- **跨语言基准**：新增 `bench/ASL_ScriptLangBenchmark.cpp`、`bench/lang/script/{javascript,python,lua,csharp}/` 与 `run_all.sh`/`summarize.py`，9 个用例（for/while/fib/嵌套/闭包/switch/数组/对象/字符串拼接）在 ASL 一般、ASL 优化、Node 22、CPython 3.13、Lua 5.4、.NET 11 上同写法对照；结果见 `Docs/Benchmarks/SCRIPT_LANGUAGES.md`。ASL 优化模式数值循环约 0.2 ms/10 万次（比一般模式快 12~20 倍、比 CPython 快 25~32 倍），ASL 一般模式相比优化前各场景提升约 1.7~4.5 倍、字符串拼接提升约 40 倍以上。
+- **验证**：新增 `TestScriptFusionOptimizations` 覆盖融合指令双模式语义、字符串别名、字段/数组字符串回退、零参脚本/宿主调用与预算边界；全量 debug/release **114,656~114,658 checks**，仅 7 项既有环境失败；四项文档门禁全过（XML 69,665 块非法 0、占位注释 0、2,420 头、56,917 符号 100% 已文档化、逐符号网页缺失 0）。
+
 ## 2026-12-30（Scripting JIT 进一步优化：AVX2/VEX 路径 + 寄存器虚拟栈 + 比较分支融合）
 
 - **AVX2 / VEX 指令路径**：`X64Assembler` 新增 `Vmovsd`（内存装载/写回）、`Vmovapd`、`Vaddsd`/`Vsubsd`/`Vmulsd`/`Vdivsd`、`Vucomisd`、`Vxorpd` 的 3 操作数 VEX 编码，以及 SSE2 的算术/比较/异或内存源重载；`ScriptJitCompiler` 通过 `Avx2Available()`（`Detail::RuntimeHasAvx2()`）在编译时选择 AVX2 VEX 或 SSE2 编码，新增 `ScriptJitStatistics::Avx2CompiledLoops` 与 `ScriptJitBlock::UsesAvx2`。

@@ -1,0 +1,9 @@
+RESULT	Lua	native	for_sum	0.8000	4999950000
+RESULT	Lua	native	while_sum	1.7667	4999950000
+RESULT	Lua	native	fib_rec	0.8000	6765
+RESULT	Lua	native	nested_loop	1.0667	2011522500
+RESULT	Lua	native	closure_counter	4.3333	100000
+RESULT	Lua	native	switch_dispatch	2.7000	250000
+RESULT	Lua	native	array_update	3.1333	25000
+RESULT	Lua	native	object_update	2.2000	100000
+RESULT	Lua	native	string_concat	5.4500	10000

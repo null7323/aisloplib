@@ -123,7 +123,7 @@ int main()
     std::printf("--------------------------------------------------------------\n");
     for (const BenchmarkCase& benchmark : cases)
     {
-        RunCase(benchmark, 5);
+        RunCase(benchmark, 15);
     }
     return 0;
 }

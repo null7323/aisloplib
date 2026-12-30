@@ -270,6 +270,54 @@ namespace ASL::Scripting
         PushHandler,
         /// <summary>弹出最近压入的异常处理器。</summary>
         PopHandler,
+        /// <summary>局部槽加常量：A 为槽号（同时是目标与左值），B 为常量下标。</summary>
+        /// <remarks>
+        /// 由优化器把 `GetLocal a; Constant c; Add; SetLocalDiscard a` 融合而来，
+        /// 保留 Add 的字符串左值拼接语义；字符串缓冲唯一持有时原地追加。
+        /// </remarks>
+        AddLocalConst,
+        /// <summary>全局槽加局部槽：A 为全局槽（目标与左值），B 为局部槽号。</summary>
+        AddGlobalLocal,
+        /// <summary>全局槽加全局槽：A 为目标/左值全局槽，B 为右值全局槽。</summary>
+        AddGlobalGlobal,
+        /// <summary>全局槽加常量：A 为全局槽（目标与左值），B 为常量下标。</summary>
+        AddGlobalConst,
+        /// <summary>局部槽下标取值写入全局槽：A 为目标全局槽，B 高 16 位为数组槽、低 16 位为索引槽。</summary>
+        GetIndexLocalToGlobal,
+        /// <summary>局部槽取模后写入局部槽：A 为目标槽，B 为源槽，C 为常量下标。</summary>
+        ModLocalToLocal,
+        /// <summary>对象字段加常量写回：A 为对象所在全局槽，B 为字段名 ID，C 为常量下标。</summary>
+        AddFieldGlobalConst,
+        /// <summary>局部槽与常量比较为假时跳转：A 为跳转目标，B 为局部槽，C 为打包的常量下标与比较种类。</summary>
+        JumpIfLocalCompareFalse,
+        /// <summary>全局槽与常量比较为假时跳转：A 为跳转目标，B 为全局槽，C 为打包的常量下标与比较种类。</summary>
+        JumpIfGlobalCompareFalse,
+        /// <summary>栈顶两个值比较为假时跳转：A 为跳转目标，B 为比较操作码。</summary>
+        JumpIfCompareFalse,
+        /// <summary>局部槽自增后无条件跳转：A 为跳转目标，B 为局部槽，C 为增量。</summary>
+        IncLocalJump,
+        /// <summary>局部槽与常量算术运算并压入结果：A 为局部槽，B 为常量下标，C 为运算操作码。</summary>
+        CalcLocalConst,
+        /// <summary>复制栈顶两个值：... x y → ... x y x y。</summary>
+        Dup2,
+        /// <summary>下标元素加常量写回：栈为 target,index,value；A 为常量下标。</summary>
+        AddIndexConst,
+        /// <summary>局部槽加常量后无条件跳转：A 为跳转目标，B 为局部槽，C 为常量下标。</summary>
+        AddLocalConstJump,
+        /// <summary>全局槽加常量后无条件跳转：A 为跳转目标，B 为全局槽，C 为常量下标。</summary>
+        AddGlobalConstJump,
+        /// <summary>零参全局函数调用并把结果写入全局槽：A 为被调全局槽，B 为目标全局槽。</summary>
+        CallGlobalZero,
+        /// <summary>零参局部函数调用并把结果写入局部槽：A 为被调局部槽，B 为目标局部槽（调用者窗口）。</summary>
+        CallLocalZero,
+        /// <summary>两局部槽算术并压入结果：A 为左槽，B 为右槽，C 为运算操作码。</summary>
+        CalcLocalLocal,
+        /// <summary>算术结果写入局部槽：A 为局部槽，B 为运算操作码；栈顶两值出栈。</summary>
+        LocalBinaryStore,
+        /// <summary>算术结果写入全局槽：A 为全局槽，B 为运算操作码；栈顶两值出栈。</summary>
+        GlobalBinaryStore,
+        /// <summary>复合下标更新：栈为 t1,i1,t2,i2；A 为常量下标；t1[i1] = t2[i2] + const。</summary>
+        IndexUpdateAdd,
         /// <summary>停机。</summary>
         Halt,
     };
@@ -283,6 +331,8 @@ namespace ASL::Scripting
         Int32 A = 0;
         /// <summary>备用操作数。</summary>
         Int32 B = 0;
+        /// <summary>第三操作数（融合指令的常量下标 / 比较种类 / 增量等）。</summary>
+        Int32 C = 0;
     };
 
     // ScriptCapture 定义位于 ScriptValue.h（ScriptRuntime::FunctionInfo 持有它）

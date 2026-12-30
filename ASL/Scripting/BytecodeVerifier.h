@@ -210,6 +210,225 @@ namespace ASL::Scripting
                     return false;
                 }
                 break;
+            case OpCode::AddLocalConst:
+                if (!LocalIndexValid(chunk, a) || instruction.B < 0 ||
+                    static_cast<SizeType>(instruction.B) >= chunk.Constants.size())
+                {
+                    error = "local/constant operand out of range";
+                    return false;
+                }
+                break;
+            case OpCode::AddGlobalLocal:
+                if (!NameIndexValid(module, a) || !LocalIndexValid(chunk, instruction.B))
+                {
+                    error = "global/local operand out of range";
+                    return false;
+                }
+                break;
+            case OpCode::AddGlobalGlobal:
+                if (!NameIndexValid(module, a) || !NameIndexValid(module, instruction.B))
+                {
+                    error = "global operand out of range";
+                    return false;
+                }
+                break;
+            case OpCode::AddGlobalConst:
+                if (!NameIndexValid(module, a) || instruction.B < 0 ||
+                    static_cast<SizeType>(instruction.B) >= chunk.Constants.size())
+                {
+                    error = "global/constant operand out of range";
+                    return false;
+                }
+                break;
+            case OpCode::GetIndexLocalToGlobal:
+                if (!NameIndexValid(module, a) || instruction.B < 0 ||
+                    (static_cast<UInt32>(instruction.B) >> 16) >= chunk.LocalCount ||
+                    (static_cast<UInt32>(instruction.B) & 0xFFFFu) >= chunk.LocalCount)
+                {
+                    error = "indexed global assignment operand out of range";
+                    return false;
+                }
+                break;
+            case OpCode::ModLocalToLocal:
+                if (!LocalIndexValid(chunk, a) || !LocalIndexValid(chunk, instruction.B) ||
+                    instruction.C < 0 ||
+                    static_cast<SizeType>(instruction.C) >= chunk.Constants.size())
+                {
+                    error = "modulo local/constant operand out of range";
+                    return false;
+                }
+                break;
+            case OpCode::AddFieldGlobalConst:
+                if (!NameIndexValid(module, a) || !NameIndexValid(module, instruction.B) ||
+                    instruction.C < 0 ||
+                    static_cast<SizeType>(instruction.C) >= chunk.Constants.size())
+                {
+                    error = "field/constant operand out of range";
+                    return false;
+                }
+                break;
+            case OpCode::JumpIfLocalCompareFalse:
+                if (!JumpTargetValid(chunk, a) || !LocalIndexValid(chunk, instruction.B) ||
+                    instruction.C < 0 ||
+                    static_cast<SizeType>(static_cast<UInt32>(instruction.C) >> 4) >=
+                        chunk.Constants.size() ||
+                    (static_cast<UInt32>(instruction.C) & 0xFu) > 7u)
+                {
+                    error = "fused compare jump operand out of range";
+                    return false;
+                }
+                break;
+            case OpCode::JumpIfGlobalCompareFalse:
+                if (!JumpTargetValid(chunk, a) || !NameIndexValid(module, instruction.B) ||
+                    instruction.C < 0 ||
+                    static_cast<SizeType>(static_cast<UInt32>(instruction.C) >> 4) >=
+                        chunk.Constants.size() ||
+                    (static_cast<UInt32>(instruction.C) & 0xFu) > 7u)
+                {
+                    error = "fused global compare jump operand out of range";
+                    return false;
+                }
+                break;
+            case OpCode::JumpIfCompareFalse:
+            {
+                if (!JumpTargetValid(chunk, a))
+                {
+                    error = "jump target out of range";
+                    return false;
+                }
+                const OpCode compare = static_cast<OpCode>(instruction.B);
+                const bool validCompare =
+                    compare == OpCode::Less || compare == OpCode::LessEqual ||
+                    compare == OpCode::Greater || compare == OpCode::GreaterEqual ||
+                    compare == OpCode::Equal || compare == OpCode::NotEqual ||
+                    compare == OpCode::StrictEqual || compare == OpCode::StrictNotEqual;
+                if (!validCompare)
+                {
+                    error = "fused compare opcode out of range";
+                    return false;
+                }
+                break;
+            }
+            case OpCode::IncLocalJump:
+                if (!JumpTargetValid(chunk, a) || !LocalIndexValid(chunk, instruction.B))
+                {
+                    error = "increment jump operand out of range";
+                    return false;
+                }
+                break;
+            case OpCode::CalcLocalConst:
+                if (!LocalIndexValid(chunk, a) || instruction.B < 0 ||
+                    static_cast<SizeType>(instruction.B) >= chunk.Constants.size())
+                {
+                    error = "calc local/constant operand out of range";
+                    return false;
+                }
+                {
+                    const OpCode arithmetic = static_cast<OpCode>(instruction.C);
+                    const bool valid = arithmetic == OpCode::Add ||
+                        arithmetic == OpCode::Sub || arithmetic == OpCode::Mul ||
+                        arithmetic == OpCode::Div;
+                    if (!valid)
+                    {
+                        error = "calc local/constant opcode out of range";
+                        return false;
+                    }
+                }
+                break;
+            case OpCode::Dup2:
+                break;
+            case OpCode::AddIndexConst:
+                if (a < 0 || static_cast<SizeType>(a) >= chunk.Constants.size())
+                {
+                    error = "index add constant out of range";
+                    return false;
+                }
+                break;
+            case OpCode::AddLocalConstJump:
+                if (!JumpTargetValid(chunk, a) || !LocalIndexValid(chunk, instruction.B) ||
+                    instruction.C < 0 ||
+                    static_cast<SizeType>(instruction.C) >= chunk.Constants.size())
+                {
+                    error = "local add constant jump operand out of range";
+                    return false;
+                }
+                break;
+            case OpCode::AddGlobalConstJump:
+                if (!JumpTargetValid(chunk, a) || !NameIndexValid(module, instruction.B) ||
+                    instruction.C < 0 ||
+                    static_cast<SizeType>(instruction.C) >= chunk.Constants.size())
+                {
+                    error = "global add constant jump operand out of range";
+                    return false;
+                }
+                break;
+            case OpCode::CallGlobalZero:
+                if (!NameIndexValid(module, a) || !NameIndexValid(module, instruction.B))
+                {
+                    error = "zero-arg global call slot out of range";
+                    return false;
+                }
+                break;
+            case OpCode::CallLocalZero:
+                if (!LocalIndexValid(chunk, a) || instruction.B < 0 ||
+                    static_cast<UInt32>(instruction.B) >= chunk.LocalCount)
+                {
+                    error = "zero-arg local call slot out of range";
+                    return false;
+                }
+                break;
+            case OpCode::CalcLocalLocal:
+                if (!LocalIndexValid(chunk, a) || !LocalIndexValid(chunk, instruction.B))
+                {
+                    error = "local slot out of range";
+                    return false;
+                }
+                {
+                    const OpCode arithmetic = static_cast<OpCode>(instruction.C);
+                    const bool valid = arithmetic == OpCode::Add ||
+                        arithmetic == OpCode::Sub || arithmetic == OpCode::Mul ||
+                        arithmetic == OpCode::Div;
+                    if (!valid)
+                    {
+                        error = "calc local/local opcode out of range";
+                        return false;
+                    }
+                }
+                break;
+            case OpCode::LocalBinaryStore:
+            case OpCode::GlobalBinaryStore:
+            {
+                if (instruction.Op == OpCode::LocalBinaryStore)
+                {
+                    if (!LocalIndexValid(chunk, a))
+                    {
+                        error = "local slot out of range";
+                        return false;
+                    }
+                }
+                else if (!NameIndexValid(module, a))
+                {
+                    error = "global slot out of range";
+                    return false;
+                }
+                const OpCode arithmetic = static_cast<OpCode>(instruction.B);
+                const bool valid = arithmetic == OpCode::Add ||
+                    arithmetic == OpCode::Sub || arithmetic == OpCode::Mul ||
+                    arithmetic == OpCode::Div;
+                if (!valid)
+                {
+                    error = "binary store opcode out of range";
+                    return false;
+                }
+                break;
+            }
+            case OpCode::IndexUpdateAdd:
+                if (a < 0 || static_cast<SizeType>(a) >= chunk.Constants.size())
+                {
+                    error = "index update constant out of range";
+                    return false;
+                }
+                break;
             case OpCode::MakeArray:
             case OpCode::MakeObject:
             case OpCode::Call:

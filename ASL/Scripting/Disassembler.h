@@ -141,6 +141,28 @@ namespace ASL::Scripting
             case OpCode::Throw: return "Throw";
             case OpCode::PushHandler: return "PushHandler";
             case OpCode::PopHandler: return "PopHandler";
+            case OpCode::AddLocalConst: return "AddLocalConst";
+            case OpCode::AddGlobalLocal: return "AddGlobalLocal";
+            case OpCode::AddGlobalGlobal: return "AddGlobalGlobal";
+            case OpCode::AddGlobalConst: return "AddGlobalConst";
+            case OpCode::GetIndexLocalToGlobal: return "GetIndexLocalToGlobal";
+            case OpCode::ModLocalToLocal: return "ModLocalToLocal";
+            case OpCode::AddFieldGlobalConst: return "AddFieldGlobalConst";
+            case OpCode::JumpIfLocalCompareFalse: return "JumpIfLocalCmpFalse";
+            case OpCode::JumpIfGlobalCompareFalse: return "JumpIfGlobalCmpFalse";
+            case OpCode::JumpIfCompareFalse: return "JumpIfCmpFalse";
+            case OpCode::IncLocalJump: return "IncLocalJump";
+            case OpCode::CalcLocalConst: return "CalcLocalConst";
+            case OpCode::Dup2: return "Dup2";
+            case OpCode::AddIndexConst: return "AddIndexConst";
+            case OpCode::AddLocalConstJump: return "AddLocalConstJump";
+            case OpCode::AddGlobalConstJump: return "AddGlobalConstJump";
+            case OpCode::CallGlobalZero: return "CallGlobalZero";
+            case OpCode::CallLocalZero: return "CallLocalZero";
+            case OpCode::CalcLocalLocal: return "CalcLocalLocal";
+            case OpCode::LocalBinaryStore: return "LocalBinaryStore";
+            case OpCode::GlobalBinaryStore: return "GlobalBinaryStore";
+            case OpCode::IndexUpdateAdd: return "IndexUpdateAdd";
             case OpCode::Halt: return "Halt";
             }
             return "Unknown";

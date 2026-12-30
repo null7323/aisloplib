@@ -574,6 +574,48 @@ namespace ASL::Scripting
             slots[slot] = value;
         }
 
+        /// <summary>按槽取得只读引用（VM 热路径）：不创建动态槽，未解析时返回静态 undefined。</summary>
+        /// <param name="slot">槽下标。</param>
+        /// <returns>值引用。</returns>
+        [[nodiscard]] ASL_FORCEINLINE const ScriptValue& SlotRefRead(UInt32 slot) const
+        {
+            if (slot < boundNames.size())
+            {
+                const SizeType dynamicIndex = boundDynamicIndices[slot];
+                if (dynamicIndex != MissingDynamicIndex)
+                {
+                    return dynamicValues[dynamicIndex];
+                }
+            }
+            else if (slot < slots.size())
+            {
+                return slots[slot];
+            }
+            static const ScriptValue undefined;
+            return undefined;
+        }
+
+        /// <summary>按槽取得可写引用（VM 热路径）：缺失时按需创建动态槽。</summary>
+        /// <param name="slot">槽下标。</param>
+        /// <returns>可写值引用。</returns>
+        [[nodiscard]] ASL_FORCEINLINE ScriptValue& SlotRef(UInt32 slot)
+        {
+            if (slot < boundNames.size())
+            {
+                SizeType& dynamicIndex = boundDynamicIndices[slot];
+                if (dynamicIndex == MissingDynamicIndex)
+                {
+                    dynamicIndex = StoreGlobal(boundNames[slot], ScriptValue::Undefined());
+                }
+                return dynamicValues[dynamicIndex];
+            }
+            if (slot >= slots.size())
+            {
+                slots.resize(static_cast<SizeType>(slot) + 1u, ScriptValue::Undefined());
+            }
+            return slots[slot];
+        }
+
         /// <summary>全局数量（仅名字键控的动态全局，不含模块局部名）。</summary>
         /// <returns>数量。</returns>
         [[nodiscard]] SizeType GlobalCount() const noexcept { return dynamicNames.size(); }
@@ -1236,6 +1278,22 @@ namespace ASL::Scripting
             globals.SetGlobalSlot(slot, value);
         }
 
+        /// <summary>读全局槽引用（VM 热路径，不复制、不创建动态槽）。</summary>
+        /// <param name="slot">槽下标。</param>
+        /// <returns>值引用。</returns>
+        [[nodiscard]] ASL_FORCEINLINE const ScriptValue& ReadGlobalRef(UInt32 slot) const
+        {
+            return globals.SlotRefRead(slot);
+        }
+
+        /// <summary>写全局槽引用（VM 热路径，缺失时按需创建）。</summary>
+        /// <param name="slot">槽下标。</param>
+        /// <returns>可写引用。</returns>
+        [[nodiscard]] ASL_FORCEINLINE ScriptValue& WriteGlobalRef(UInt32 slot)
+        {
+            return globals.SlotRef(slot);
+        }
+
         // ---- 属性与下标 -----------------------------------------------------
 
         /// <summary>读属性（length 特判 + 数组下标名）。</summary>
@@ -1415,6 +1473,33 @@ namespace ASL::Scripting
             field.Id = key;
             field.Value = value;
             object.Fields.Add(std::move(field));
+        }
+
+        /// <summary>按驻留 id 查找对象字段的可写指针（热路径原地更新用）。</summary>
+        /// <param name="target">目标值。</param>
+        /// <param name="id">名字 id。</param>
+        /// <returns>字段值指针；目标非对象或字段不存在时返回 nullptr。</returns>
+        [[nodiscard]] ScriptValue* FindFieldById(const ScriptValue& target, UInt32 id)
+        {
+            if (target.Type() != ScriptType::Object || target.HandleValue() >= objects.size())
+            {
+                return nullptr;
+            }
+            ScriptObject& object = objects[target.HandleValue()];
+            const Int32 key = static_cast<Int32>(id);
+            for (SizeType i = 0; i < object.Fields.Count(); ++i)
+            {
+                if (object.Fields[i].Id == key) { return &object.Fields[i].Value; }
+            }
+            const std::string_view name = globals.NameOf(id);
+            for (SizeType i = 0; i < object.Fields.Count(); ++i)
+            {
+                if (std::string_view(object.Fields[i].Key) == name)
+                {
+                    return &object.Fields[i].Value;
+                }
+            }
+            return nullptr;
         }
 
         /// <summary>删除对象字段（对应 JS 的 delete 运算符）。</summary>

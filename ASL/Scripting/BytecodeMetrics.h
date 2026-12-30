@@ -63,10 +63,23 @@ namespace ASL::Scripting
             case OpCode::JumpIfTrueKeep:
             case OpCode::JumpIfNotNullishKeep:
             case OpCode::JumpIfIndexBeyondLength:
+            case OpCode::JumpIfLocalCompareFalse:
+            case OpCode::JumpIfGlobalCompareFalse:
+            case OpCode::JumpIfCompareFalse:
+            case OpCode::IncLocalJump:
+            case OpCode::AddLocalConstJump:
+            case OpCode::AddGlobalConstJump:
                 return true;
             default:
                 return false;
             }
+        }
+
+        /// <summary>是否为不落空的无条件跳转。</summary>
+        [[nodiscard]] static bool IsUnconditionalJump(OpCode op) noexcept
+        {
+            return op == OpCode::Jump || op == OpCode::IncLocalJump ||
+                   op == OpCode::AddLocalConstJump || op == OpCode::AddGlobalConstJump;
         }
 
         /// <summary>分析一个字节码块。</summary>
@@ -169,7 +182,7 @@ namespace ASL::Scripting
                 if (IsJump(instruction.Op))
                 {
                     mark(instruction.A);
-                    if (instruction.Op != OpCode::Jump && index + 1 < count)
+                    if (!IsUnconditionalJump(instruction.Op) && index + 1 < count)
                     {
                         mark(static_cast<Int32>(index + 1));
                     }

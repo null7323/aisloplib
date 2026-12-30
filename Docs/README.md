@@ -71,6 +71,7 @@ python Docs/build_site.py        # 生成 Docs/web 静态站点
 | [ApiReference.md](ApiReference.md) | 全量 API 参考（每个类型/函数/方法/字段/枚举值） |
 | [Changelog.md](Changelog.md) | 近期功能、修复与验证摘要 |
 | [Benchmarks/LANGUAGES.md](Benchmarks/LANGUAGES.md) | 跨语言基准（ASL vs C#/.NET 11 vs Python 3.13）与脚本 VM 对照 |
+| [Benchmarks/SCRIPT_LANGUAGES.md](Benchmarks/SCRIPT_LANGUAGES.md) | 脚本引擎跨语言同写法基准（ASL 一般/优化 vs JavaScript/Python/Lua/C#） |
 
 ## 目录结构
 

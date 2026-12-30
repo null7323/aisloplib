@@ -215,7 +215,10 @@ engine.ResetJitCache();
   `if` 等结构满足）。含函数调用、属性/下标访问、字符串常量、取模（`%`）、异常、
   `JumpIfFalseKeep`/`JumpIfTrueKeep` 短路形式或临时寄存器不足的循环不编译（计入
   `UnsupportedLoops`），照常解释执行；入口守卫发现槽不是 Number 时回退解释器并累计
-  `NativeDeopts`。`JitCode` 使用 W^X 代码页，原生函数只使用易失寄存器，遵循
+  `NativeDeopts`。优化器融合得到的 `AddLocalConst`、`AddGlobalLocal`/`AddGlobalGlobal`/
+  `AddGlobalConst`、`JumpIfLocalCompareFalse`/`JumpIfGlobalCompareFalse`/`JumpIfCompareFalse`、
+  `IncLocalJump`、`CalcLocalConst`/`CalcLocalLocal`、`LocalBinaryStore`/`GlobalBinaryStore`、
+  `Dup2`、`AddLocalConstJump`/`AddGlobalConstJump` 等新指令同样有对应的原生生成路径。`JitCode` 使用 W^X 代码页，原生函数只使用易失寄存器，遵循
   Windows x64 / System V AMD64 ABI。
 - **缓存**：`ScriptJitCache` 按「循环区域字节码 + 引用常量位模式」校验复用编译结果，不持有模块指针；
   `ResetJitCache()` 清空代码与统计。同时开启 `SetHotPathProfiling(true)` 时，为保持逐指令采样报告完整，
@@ -232,3 +235,112 @@ engine.ResetJitCache();
   覆盖 SSE2/AVX2 指令执行、双模式结果对照、缓存复用/重置、函数内循环、NaN 比较、
   `i++`/复合赋值/多槽别名、deopt 回退、预算让出与热点采样并存；扩展差分与预算探针在
   AVX2 路径与 `-DASL_DISABLE_AVX2`（SSE2 路径）下均通过。
+
+## 12. Scripting 深度优化与跨语言同写法基准（2026-12-31）
+
+本轮在不改变脚本语义的前提下，对**一般模式的解释器**与**优化模式的 JIT**同时做了大幅优化，
+并新增与其他语言同写法的基准套件（`bench/lang/script/`、`./build.sh scriptlangbench`）。
+
+### 12.1 编译期融合（`Optimizer` / `Bytecode.h`）
+
+- 指令结构增加第三操作数 `C`（`Instruction` 16 字节），新增 22 条融合指令：
+  - **算术/写回**：`AddLocalConst`、`AddGlobalLocal`、`AddGlobalGlobal`、`AddGlobalConst`、
+    `CalcLocalConst`、`CalcLocalLocal`、`LocalBinaryStore`、`GlobalBinaryStore`、
+    `ModLocalToLocal`、`GetIndexLocalToGlobal`、`AddFieldGlobalConst`、`AddIndexConst`、
+    `IndexUpdateAdd`；
+  - **比较/控制流**：`JumpIfLocalCompareFalse`、`JumpIfGlobalCompareFalse`、
+    `JumpIfCompareFalse`、`IncLocalJump`、`AddLocalConstJump`、`AddGlobalConstJump`、
+    优化器将 `for...of` / Python `range` 边界五连融合为 `JumpIfIndexBeyondLength`；
+  - **栈与调用**：`Dup2`（相邻两对相同纯压栈指令复用）、`CallGlobalZero`、`CallLocalZero`
+    （零参调用并把返回值直接写入全局/局部槽，配合调用帧的 `ReturnKind`/`ReturnSlot` 定向交付）。
+- 每个融合 pass 后立即压缩并重映射所有跳转目标（新跳转指令统一把目标放在 `A`），
+  `JumpLandings` 保护跳转落点不被误融合；`BytecodeVerifier`、`ChunkCompactor`、
+  `BytecodeMetrics`、`HotPathPlanner`、`Disassembler` 与 JIT 均同步识别新指令。
+- 典型数值循环从 9~15 条字节码压缩到 3~5 条，例如：
+
+```text
+; 优化前（9 条）                           ; 优化后（3 条）
+0004 CompareLocalConst 0                   0004 JumpIfLocalCmpFalse 7
+0005 JumpIfFalse 12                        0005 AddGlobalLocal 0
+0006 GetGlobal 0  ; s                      0006 IncLocalJump 4
+0007 GetLocal 0   ; i
+0008 Add
+0009 SetGlobalDiscard 0
+0010 IncLocal 0
+0011 Jump 4
+```
+
+### 12.2 解释器热路径（`VirtualMachine`）
+
+- **步数预算批量化**：`DispatchLoop` 用寄存器变量逐条累计，仅在进入 JIT、调用宿主或交给冷路径
+  `Step` 时写回 `ScriptRuntime`，预算判定与逐条 `Tick` 完全等价（预算边界对照 0 差异）。
+- **帧与栈**：`frames.reserve(128)` 避免递归扩容；`PushFrame` 原地构造帧并缓存字节码首地址/
+  长度与常量池首地址/长度（`Frame::Code/CodeSize/Constants/ConstantCount`）；冷路径 `Step`
+  改为 `ASL_NOINLINE` 缩小热循环代码体积。
+- **全局槽与字符串**：`ScriptRuntime::ReadGlobalRef/WriteGlobalRef` 直接返回槽引用，避免每次
+  读写复制 `ScriptValue`；局部/全局/对象字段的 `s = s + x` 在字符串缓冲唯一持有时**原地追加**
+  （`TryAppendInPlace`），字符串拼接从 O(n²) 降为 O(n) 摊还。
+- **热直通路径扩展**：数值比较、`Div`/`Neg`、`ModLocalConst`、`ModLocalToLocal`、
+  `SwitchJump`（数值键二分/线性）、`GetField`/`SetField`、`GetIndex`/`SetIndex`（数组+数值下标
+  直接内联读写）、`GetIndexLocalLocal`、捕获读写、`Call`/`Return` 以及全部新融合指令。
+- **对象字段原地更新**：`ScriptRuntime::FindFieldById` 返回字段值指针，
+  `AddFieldGlobalConst` 数值路径直接原地加并写回，省去一次查找与复制。
+
+### 12.3 优化模式与 JIT（`ScriptJit`）
+
+- JIT 校验与代码生成支持全部新增的数值循环融合指令（`AddLocalConst`、`AddGlobalLocal`/
+  `AddGlobalGlobal`/`AddGlobalConst`、`JumpIfLocalCompareFalse`/`JumpIfGlobalCompareFalse`/
+  `JumpIfCompareFalse`、`IncLocalJump`、`CalcLocalConst`/`CalcLocalLocal`、
+  `LocalBinaryStore`/`GlobalBinaryStore`、`Dup2`、`AddLocalConstJump`/`AddGlobalConstJump`），
+  并修复临时寄存器释放顺序、缓存匹配补充比较 `Instruction::C`。
+- **循环提示表**：每个字节码块生成紧凑 `Hints` 数组（正值为循环头、负值为回边、0 为无），
+  帧内缓存提示表指针；编译失败或 deopt 禁用的循环会清除提示，整个块无活跃循环时关闭该帧
+  JIT 检查，使优化模式在不可 JIT 的脚本上回到与一般模式基本同速。
+- **零参调用直通**：`CallGlobalZero`/`CallLocalZero` 不经过操作数栈，直接建立帧并在
+  `Return`/自然结束时把返回值写入目标槽；`ResolveJitChunk` 增加最近块缓存，消除每次函数调用
+  的循环解析开销。
+- **增量收益**：在 AVX2/VEX 路径基础上，融合后的 3 指令循环（`for`、`while`、Lua `for`、
+  Python `while`、嵌套循环）优化模式约 0.14~0.27 ms/10 万次，相比上一轮 JIT 再快约 1.3~2 倍；
+  `ScriptJitCompiler` 仍对动态语义（调用、字段/下标、字符串、取模）安全回退解释器。
+
+### 12.4 跨语言同写法基准（`bench/lang/script/`）
+
+脚本用例与 JavaScript（Node.js）、Python、Lua、C# 使用相同写法和迭代次数；`run_all.sh` 依次
+运行 `./build.sh scriptlangbench`、各语言 runner 与 `summarize.py`，结果见
+`Docs/Benchmarks/SCRIPT_LANGUAGES.md`。本机（Windows x64）实测摘要（单次执行毫秒，取 7 轮最小值）：
+
+<!-- SCRIPT_LANG_BENCH_BEGIN -->
+| 用例 | ASL 一般 | ASL 优化 | JavaScript | Python | Lua | C# |
+|---|---:|---:|---:|---:|---:|---:|
+| `for_sum` | 3.260 ms | 0.186 ms | 0.108 ms | 5.313 ms | 0.800 ms | 0.133 ms |
+| `while_sum` | 4.116 ms | 0.249 ms | 0.109 ms | 7.126 ms | 1.767 ms | 0.121 ms |
+| `fib_rec` | 1.707 ms | 1.686 ms | 0.131 ms | 1.534 ms | 0.800 ms | 0.059 ms |
+| `nested_loop` | 4.604 ms | 0.163 ms | 0.089 ms | 5.226 ms | 1.067 ms | 0.152 ms |
+| `closure_counter` | 8.761 ms | 9.105 ms | 0.283 ms | 8.793 ms | 4.333 ms | 0.144 ms |
+| `switch_dispatch` | 5.996 ms | 6.063 ms | 0.239 ms | 12.828 ms | 2.700 ms | 0.252 ms |
+| `array_update` | 7.010 ms | 7.290 ms | 0.228 ms | 11.375 ms | 3.133 ms | 0.172 ms |
+| `object_update` | 3.317 ms | 3.218 ms | 0.182 ms | 11.715 ms | 2.200 ms | 0.075 ms |
+| `string_concat` | 0.263 ms | 0.263 ms | 0.085 ms | 1.801 ms | 5.450 ms | 17.149 ms |
+
+以 ASL 优化模式为基准（1.00x），其余列为相对耗时（大于 1 表示更慢）：
+
+| 用例 | ASL 一般 / 优化 | JavaScript / 优化 | Python / 优化 | Lua / 优化 | C# / 优化 |
+|---|---:|---:|---:|---:|---:|
+| `for_sum` | 17.50x | 0.58x | 28.52x | 4.29x | 0.71x |
+| `while_sum` | 16.50x | 0.44x | 28.57x | 7.08x | 0.49x |
+| `fib_rec` | 1.01x | 0.08x | 0.91x | 0.47x | 0.03x |
+| `nested_loop` | 28.30x | 0.55x | 32.12x | 6.56x | 0.94x |
+| `closure_counter` | 0.96x | 0.03x | 0.97x | 0.48x | 0.02x |
+| `switch_dispatch` | 0.99x | 0.04x | 2.12x | 0.45x | 0.04x |
+| `array_update` | 0.96x | 0.03x | 1.56x | 0.43x | 0.02x |
+| `object_update` | 1.03x | 0.06x | 3.64x | 0.68x | 0.02x |
+| `string_concat` | 1.00x | 0.32x | 6.85x | 20.73x | 65.23x |
+<!-- SCRIPT_LANG_BENCH_END -->
+
+### 12.5 验证
+
+- 新增 `TestScriptFusionOptimizations`：双模式结果对照（`for`/`while`/嵌套/switch/步进 2 循环/
+  Lua/Python/后缀自增/数组/对象/字符串别名/字段字符串/零参脚本与宿主调用/预算边界 1..60），
+  覆盖所有融合指令与回退路径；扩展差分与预算探针在 AVX2 与 SSE2 路径 0 差异。
+- 全量 `debug` / `release`：114,656（release）/ 114,658（debug）项检查，仅保留 7 项既有环境失败
+  （1 注册表 + 6 临时目录 IO），新增轮次零失败。

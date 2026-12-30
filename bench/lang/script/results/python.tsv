@@ -1,0 +1,9 @@
+RESULT	Python	native	for_sum	5.3126	4999950000
+RESULT	Python	native	while_sum	7.1257	4999950000
+RESULT	Python	native	fib_rec	1.5342	6765
+RESULT	Python	native	nested_loop	5.2261	2011522500
+RESULT	Python	native	closure_counter	8.7932	100000
+RESULT	Python	native	switch_dispatch	12.8283	250000
+RESULT	Python	native	array_update	11.3751	25000
+RESULT	Python	native	object_update	11.7150	100000
+RESULT	Python	native	string_concat	1.8007	10000

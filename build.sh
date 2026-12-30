@@ -15,6 +15,7 @@
 #      ./build.sh bench        # 编译并运行性能冒烟测试
 #      ./build.sh hotbench     # 高频路径扫描（自带 std 基线，找热点用）
 #      ./build.sh scriptbench    # 脚本 VM 多场景基准
+#      ./build.sh scriptlangbench # 脚本引擎跨语言同写法基准（ASL + JS/Python/Lua/C#）
 #      ./build.sh langbench      # 跨语言对照基准（ASL vs C# vs Python 同工作负载）
 #      ./build.sh stringbench   # String/SSO/Builder 基准
 #      ./build.sh listbench     # List 前向区间构造基准
@@ -185,6 +186,9 @@ elif [ "${MODE}" = "rgbench" ]; then
 elif [ "${MODE}" = "scriptbench" ]; then
     SOURCE="${WORKDIR}/bench/ASL_ScriptBenchmark.cpp"
     OUTPUT="${WORKDIR}/build/ASL_ScriptBenchmark.exe"
+elif [ "${MODE}" = "scriptlangbench" ]; then
+    SOURCE="${WORKDIR}/bench/ASL_ScriptLangBenchmark.cpp"
+    OUTPUT="${WORKDIR}/build/ASL_ScriptLangBenchmark.exe"
 elif [ "${MODE}" = "webuibench" ]; then
     SOURCE="${WORKDIR}/bench/ASL_WebUiBenchmark.cpp"
     OUTPUT="${WORKDIR}/build/ASL_WebUiBenchmark.exe"

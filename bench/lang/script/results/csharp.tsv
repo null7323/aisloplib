@@ -1,0 +1,9 @@
+RESULT	C#	native	for_sum	0.1330	4999950000
+RESULT	C#	native	while_sum	0.1215	4999950000
+RESULT	C#	native	fib_rec	0.0585	6765
+RESULT	C#	native	nested_loop	0.1522	2011522500
+RESULT	C#	native	closure_counter	0.1441	100000
+RESULT	C#	native	switch_dispatch	0.2516	250000
+RESULT	C#	native	array_update	0.1719	25000
+RESULT	C#	native	object_update	0.0746	100000
+RESULT	C#	native	string_concat	17.1488	10000
