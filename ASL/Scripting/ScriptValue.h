@@ -1087,6 +1087,17 @@ namespace ASL::Scripting
             return ScriptValue::Undefined();
         }
 
+        /// <summary>
+        /// 闭包环境的单元数组（JIT 内联闭包体时直接读写数值单元用）。
+        /// </summary>
+        /// <param name="environment">环境句柄。</param>
+        /// <returns>单元数组指针；句柄无效时返回 nullptr。</returns>
+        [[nodiscard]] std::vector<ScriptValue>* EnvironmentSlots(UInt32 environment) noexcept
+        {
+            if (environment >= environments.size()) { return nullptr; }
+            return &environments[environment];
+        }
+
         /// <summary>写环境单元。</summary>
         /// <param name="environment">环境句柄。</param>
         /// <param name="slot">单元槽。</param>

@@ -171,6 +171,8 @@ namespace ASL::Scripting
         std::vector<const ScriptValue*> jitFieldValues;
         /// <summary>原生循环调用复用的数组元素首地址缓冲。</summary>
         std::vector<const ScriptValue*> jitArrayItems;
+        /// <summary>原生循环调用复用的捕获单元地址缓冲。</summary>
+        std::vector<const ScriptValue*> jitCaptureCells;
         /// <summary>操作数栈（局部槽窗口也在这里）。</summary>
         std::vector<ScriptValue> stack;
         /// <summary>调用帧栈。</summary>
@@ -699,8 +701,27 @@ namespace ASL::Scripting
                 return;
             }
             loop.CompileAttempted = true;
-            const ScriptJitBlock* block =
-                jitCache->FindOrCompile(chunk, loop.HeaderIp, loop.BackEdgeIp);
+            // 解析循环内零参闭包调用的被调函数体（供整段内联进原生循环）。
+            ScriptJitCompiler::InlineTarget targets[4];
+            SizeType targetCount = 0;
+            for (SizeType ip = loop.HeaderIp;
+                 ip <= loop.BackEdgeIp && ip < chunk.Code.size() && targetCount < 4; ++ip)
+            {
+                if (chunk.Code[ip].Op != OpCode::CallGlobalZero) { continue; }
+                const Int32 slot = chunk.Code[ip].A;
+                if (slot < 0) { continue; }
+                const ScriptValue callee = runtime.GetGlobalSlot(static_cast<UInt32>(slot));
+                if (callee.Type() != ScriptType::Function) { continue; }
+                const ScriptRuntime::FunctionInfo* info =
+                    runtime.GetFunction(callee.HandleValue());
+                if (info == nullptr || !info->Body) { continue; }
+                targets[targetCount].CalleeGlobal = slot;
+                targets[targetCount].Body = info->Body.Get();
+                ++targetCount;
+            }
+            const ScriptJitBlock* block = jitCache->FindOrCompile(
+                chunk, loop.HeaderIp, loop.BackEdgeIp,
+                targetCount == 0 ? nullptr : targets, targetCount);
             if (block == nullptr)
             {
                 ++jitCache->statistics_.UnsupportedLoops;
@@ -857,6 +878,97 @@ namespace ASL::Scripting
                     jitArrayItems[index] = items.data();
                 }
             }
+            // 内联闭包绑定：被调函数体结构一致、环境单元都是 Number。
+            const SizeType inlineCount = block.Inlines.size();
+            if (numeric && inlineCount > 0)
+            {
+                if (jitCaptureCells.size() <
+                    static_cast<SizeType>(block.CaptureCellCount))
+                {
+                    jitCaptureCells.resize(static_cast<SizeType>(block.CaptureCellCount));
+                }
+                for (SizeType index = 0; index < inlineCount && numeric; ++index)
+                {
+                    const ScriptJitBlock::InlineBinding& binding = block.Inlines[index];
+                    const ScriptValue callee =
+                        runtime.GetGlobalSlot(static_cast<UInt32>(binding.CalleeGlobal));
+                    if (callee.Type() != ScriptType::Function)
+                    {
+                        numeric = false;
+                        break;
+                    }
+                    const ScriptRuntime::FunctionInfo* info =
+                        runtime.GetFunction(callee.HandleValue());
+                    if (info == nullptr || !info->Body ||
+                        info->Environment == ScriptRuntime::InvalidEnvironment)
+                    {
+                        numeric = false;
+                        break;
+                    }
+                    const ScriptChunk& body = *info->Body;
+                    if (body.Code.size() != binding.Body.size())
+                    {
+                        numeric = false;
+                        break;
+                    }
+                    for (const std::pair<Int32, UInt64>& literal : binding.ConstantLiterals)
+                    {
+                        if (literal.first < 0 ||
+                            static_cast<SizeType>(literal.first) >= body.Constants.Count())
+                        {
+                            numeric = false;
+                            break;
+                        }
+                        const Float64 value =
+                            body.Constants[static_cast<SizeType>(literal.first)].AsNumber();
+                        UInt64 bits = 0;
+                        std::memcpy(&bits, &value, sizeof(bits));
+                        if (bits != literal.second)
+                        {
+                            numeric = false;
+                            break;
+                        }
+                    }
+                    if (!numeric) { break; }
+                    if (binding.Source != &body)
+                    {
+                        for (SizeType ip = 0; ip < binding.Body.size(); ++ip)
+                        {
+                            const Instruction& left = binding.Body[ip];
+                            const Instruction& right = body.Code[ip];
+                            if (left.Op != right.Op || left.A != right.A ||
+                                left.B != right.B || left.C != right.C)
+                            {
+                                numeric = false;
+                                break;
+                            }
+                        }
+                        if (!numeric) { break; }
+                    }
+                    std::vector<ScriptValue>* cells =
+                        runtime.EnvironmentSlots(info->Environment);
+                    if (cells == nullptr ||
+                        cells->size() < static_cast<SizeType>(binding.CaptureCount))
+                    {
+                        numeric = false;
+                        break;
+                    }
+                    for (Int32 cell = 0; cell < binding.CaptureCount; ++cell)
+                    {
+                        if ((*cells)[static_cast<SizeType>(cell)].Type() != ScriptType::Number)
+                        {
+                            numeric = false;
+                            break;
+                        }
+                    }
+                    if (!numeric) { break; }
+                    for (Int32 cell = 0; cell < binding.CaptureCount; ++cell)
+                    {
+                        jitCaptureCells[static_cast<SizeType>(binding.CaptureBase + cell)] =
+                            &(*cells)[static_cast<SizeType>(cell)];
+                    }
+                }
+            }
             if (!numeric)
             {
                 ++loop.Deopts;
@@ -871,7 +983,8 @@ namespace ASL::Scripting
             callFrame.Slots = jitNumbers.data();
             callFrame.Constants = block.Constants.data();
             callFrame.FieldValues = jitFieldValues.data();
-            callFrame.ArrayItems = jitArrayItems.data();            callFrame.ExitIp = static_cast<Int64>(block.HeaderIp);
+            callFrame.ArrayItems = jitArrayItems.data();
+            callFrame.CaptureCells = jitCaptureCells.data();            callFrame.ExitIp = static_cast<Int64>(block.HeaderIp);
             callFrame.StepsConsumed = 0;
             callFrame.StepLimit = available - block.RegionLength;
             (void)block.Function(&callFrame);

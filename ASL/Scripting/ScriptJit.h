@@ -108,6 +108,8 @@ namespace ASL::Scripting
         const ScriptValue** FieldValues = nullptr;
         /// <summary>数组元素首地址表（入口守卫解析；每个数组槽一格）。</summary>
         const ScriptValue** ArrayItems = nullptr;
+        /// <summary>捕获单元地址表（内联闭包用；每个内联绑定占用连续若干格）。</summary>
+        const ScriptValue** CaptureCells = nullptr;
     };
 
     /// <summary>原生循环函数指针签名（参数为调用帧，返回值为退出 IP，-1 表示因预算临近让出）。</summary>
@@ -163,6 +165,30 @@ namespace ASL::Scripting
         };
         /// <summary>数组绑定表；下标与生成代码里的数组槽号一致。</summary>
         std::vector<ArrayBinding> Arrays;
+        /// <summary>循环内被内联的零参闭包调用。</summary>
+        struct InlineBinding final
+        {
+            /// <summary>被调函数所在的全局槽。</summary>
+            Int32 CalleeGlobal = 0;
+            /// <summary>返回值写入的全局槽。</summary>
+            Int32 DestinationGlobal = 0;
+            /// <summary>捕获单元地址在调用帧里的起始下标。</summary>
+            Int32 CaptureBase = 0;
+            /// <summary>内联函数体的捕获单元数量。</summary>
+            Int32 CaptureCount = 0;
+            /// <summary>内联函数体的指令条数（原生路径按此记账步数）。</summary>
+            Int32 BodyLength = 0;
+            /// <summary>内联函数体的指令副本（缓存命中与入口守卫校验）。</summary>
+            std::vector<Instruction> Body;
+            /// <summary>函数体引用的模块常量（下标与位模式）。</summary>
+            std::vector<std::pair<Int32, UInt64>> ConstantLiterals;
+            /// <summary>被内联的函数体指针（只做指针同一性比较，不解引用）。</summary>
+            const ScriptChunk* Source = nullptr;
+        };
+        /// <summary>零参闭包内联绑定表。</summary>
+        std::vector<InlineBinding> Inlines;
+        /// <summary>内联体用到的捕获单元总数（调用帧 CaptureCells 长度）。</summary>
+        Int32 CaptureCellCount = 0;
         /// <summary>循环头字节码 IP。</summary>
         SizeType HeaderIp = 0;
         /// <summary>回边指令字节码 IP（循环区域最后一格）。</summary>
@@ -187,6 +213,87 @@ namespace ASL::Scripting
         /// <summary>静态工具类，禁止实例化。</summary>
         ScriptJitCompiler() = delete;
 
+        /// <summary>循环 JIT 可见的内联候选：全局槽 → 函数体。</summary>
+        struct InlineTarget final
+        {
+            /// <summary>被调函数所在的全局槽。</summary>
+            Int32 CalleeGlobal = 0;
+            /// <summary>函数体（生命周期由调用方保证）。</summary>
+            const ScriptChunk* Body = nullptr;
+        };
+
+        /// <summary>
+        /// 零参闭包内联体的接受条件：只读写捕获单元的直线数值代码。
+        /// </summary>
+        /// <param name="body">被调函数体。</param>
+        /// <returns>可整段内联到循环原生代码时为 true。</returns>
+        [[nodiscard]] static bool InlineBodySupported(const ScriptChunk& body) noexcept
+        {
+            constexpr Int32 MaxCaptureCount = 8;
+            constexpr Int32 MaxBodyLength = 64;
+            if (body.ParameterCount != 0 || body.LocalCount != 0 || body.CaptureCount == 0 ||
+                body.CaptureCount > static_cast<UInt32>(MaxCaptureCount) ||
+                !body.LocalCaptureSlots.empty() || body.Code.size() == 0 ||
+                body.Code.size() > static_cast<SizeType>(MaxBodyLength))
+            {
+                return false;
+            }
+            Int32 depth = 0;
+            for (SizeType index = 0; index < body.Code.size(); ++index)
+            {
+                const Instruction& in = body.Code[index];
+                if (in.Op == OpCode::Return)
+                {
+                    return index + 1 == body.Code.size() && depth == 1;
+                }
+                switch (in.Op)
+                {
+                case OpCode::Constant:
+                    if (in.A < 0 || static_cast<SizeType>(in.A) >= body.Constants.Count() ||
+                        body.Constants[static_cast<SizeType>(in.A)].Type() != ScriptType::Number)
+                    {
+                        return false;
+                    }
+                    ++depth;
+                    break;
+                case OpCode::GetCapture:
+                    if (in.A < 0 || static_cast<UInt32>(in.A) >= body.CaptureCount)
+                    {
+                        return false;
+                    }
+                    ++depth;
+                    break;
+                case OpCode::SetCapture:
+                case OpCode::SetCaptureDiscard:
+                    if (in.A < 0 || static_cast<UInt32>(in.A) >= body.CaptureCount || depth < 1)
+                    {
+                        return false;
+                    }
+                    if (in.Op == OpCode::SetCaptureDiscard) { --depth; }
+                    break;
+                case OpCode::Add:
+                case OpCode::Sub:
+                case OpCode::Mul:
+                case OpCode::Div:
+                    if (depth < 2) { return false; }
+                    --depth;
+                    break;
+                case OpCode::Dup:
+                    if (depth < 1) { return false; }
+                    ++depth;
+                    break;
+                case OpCode::Pop:
+                    if (depth < 1) { return false; }
+                    --depth;
+                    break;
+                default:
+                    return false;
+                }
+                if (depth > 8) { return false; }
+            }
+            return false;
+        }
+
         /// <summary>当前进程是否检测到 AVX2（决定生成 VEX 还是 SSE2 指令路径）。</summary>
         /// <returns>支持 AVX2 时为 true。</returns>
         [[nodiscard]] static bool Avx2Available() noexcept
@@ -198,9 +305,12 @@ namespace ASL::Scripting
         /// <param name="chunk">字节码块。</param>
         /// <param name="headerIp">循环头 IP。</param>
         /// <param name="backEdgeIp">回边指令 IP。</param>
+        /// <param name="inlineTargets">零参闭包内联候选表（可为 nullptr）。</param>
+        /// <param name="inlineTargetCount">内联候选个数。</param>
         /// <returns>编译成功时返回代码块；不支持或平台不可用时返回空指针。</returns>
         [[nodiscard]] static std::unique_ptr<ScriptJitBlock> Compile(
-            const ScriptChunk& chunk, SizeType headerIp, SizeType backEdgeIp)
+            const ScriptChunk& chunk, SizeType headerIp, SizeType backEdgeIp,
+            const InlineTarget* inlineTargets = nullptr, SizeType inlineTargetCount = 0)
         {
             if (headerIp > backEdgeIp || backEdgeIp >= chunk.Code.size() ||
                 headerIp > 0x7FFFFFFFu || backEdgeIp > 0x7FFFFFFFu)
@@ -291,6 +401,9 @@ namespace ASL::Scripting
                 case OpCode::SetGlobal:
                 case OpCode::SetGlobalDiscard:
                     rejectSlot(slotKey(true, in.A));
+                    break;
+                case OpCode::CallGlobalZero:
+                    rejectSlot(slotKey(true, in.B));
                     break;
                 case OpCode::AddLocalConst:
                     if (!constantIsIntegral(in.B)) { rejectSlot(slotKey(false, in.A)); }
@@ -852,8 +965,27 @@ namespace ASL::Scripting
                     stackState.pop_back();
                     break;
                 }
-                case OpCode::AddIndexConst:
                 case OpCode::CallGlobalZero:
+                {
+                    if (!stackState.empty() || in.A < 0 || in.B < 0) { return nullptr; }
+                    const ScriptChunk* calleeBody = nullptr;
+                    for (SizeType index = 0; index < inlineTargetCount; ++index)
+                    {
+                        if (inlineTargets[index].CalleeGlobal == in.A &&
+                            inlineTargets[index].Body != nullptr)
+                        {
+                            calleeBody = inlineTargets[index].Body;
+                            break;
+                        }
+                    }
+                    if (calleeBody == nullptr || !InlineBodySupported(*calleeBody) ||
+                        !recordGlobal(in.B))
+                    {
+                        return nullptr;
+                    }
+                    break;
+                }
+                case OpCode::AddIndexConst:
                 case OpCode::CallLocalZero:
                     return nullptr;
                 case OpCode::CalcLocalLocal:
@@ -1342,6 +1474,8 @@ namespace ASL::Scripting
             };
             std::vector<ValueLoc> vstack;
             std::vector<ScriptJitBlock::FieldBinding> fieldBindings;
+            std::vector<ScriptJitBlock::InlineBinding> inlines;
+            Int32 captureCellCount = 0;
             auto materializeSlotRefs = [&](Int32 slot)
             {
                 for (ValueLoc& loc : vstack)
@@ -2662,6 +2796,170 @@ namespace ASL::Scripting
                     if (acquiredIndex) { releaseTemp(indexReg); }
                     break;
                 }
+                case OpCode::CallGlobalZero:
+                {
+                    if (!vstack.empty() || in.A < 0 || in.B < 0) { return nullptr; }
+                    const ScriptChunk* calleeBody = nullptr;
+                    for (SizeType index = 0; index < inlineTargetCount; ++index)
+                    {
+                        if (inlineTargets[index].CalleeGlobal == in.A &&
+                            inlineTargets[index].Body != nullptr)
+                        {
+                            calleeBody = inlineTargets[index].Body;
+                            break;
+                        }
+                    }
+                    if (calleeBody == nullptr || !InlineBodySupported(*calleeBody))
+                    {
+                        return nullptr;
+                    }
+                    const ScriptChunk& callee = *calleeBody;
+                    const Int32 captureBase = captureCellCount;
+                    ScriptJitBlock::InlineBinding binding;
+                    binding.CalleeGlobal = in.A;
+                    binding.DestinationGlobal = in.B;
+                    binding.CaptureBase = captureBase;
+                    binding.CaptureCount = static_cast<Int32>(callee.CaptureCount);
+                    binding.BodyLength = static_cast<Int32>(callee.Code.size());
+                    binding.Source = &callee;
+                    binding.Body.reserve(callee.Code.size());
+                    for (SizeType index = 0; index < callee.Code.size(); ++index)
+                    {
+                        binding.Body.push_back(callee.Code[index]);
+                    }
+                    auto mapCalleeConstant = [&](Int32 index) -> Int32
+                    {
+                        if (index < 0 ||
+                            static_cast<SizeType>(index) >= callee.Constants.Count())
+                        {
+                            return -1;
+                        }
+                        const ScriptValue& value = callee.Constants[static_cast<SizeType>(index)];
+                        if (value.Type() != ScriptType::Number) { return -1; }
+                        const Float64 number = value.AsNumber();
+                        UInt64 bits = 0;
+                        std::memcpy(&bits, &number, sizeof(bits));
+                        bool recorded = false;
+                        for (const std::pair<Int32, UInt64>& item : binding.ConstantLiterals)
+                        {
+                            if (item.first == index) { recorded = true; break; }
+                        }
+                        if (!recorded) { binding.ConstantLiterals.emplace_back(index, bits); }
+                        return internConstant(number);
+                    };
+                    // 内联体：逐条按其虚拟栈发射（捕获单元通过调用帧的地址表间接访问）。
+                    for (SizeType index = 0; index + 1 < callee.Code.size(); ++index)
+                    {
+                        const Instruction& inner = callee.Code[index];
+                        switch (inner.Op)
+                        {
+                        case OpCode::Constant:
+                        {
+                            const Int32 constantIndex = mapCalleeConstant(inner.A);
+                            if (constantIndex < 0) { return nullptr; }
+                            const Int32 temp = acquireTemp();
+                            if (encodeFailed) { return nullptr; }
+                            emitLoadConstant(temp, constantIndex);
+                            vstack.push_back(MakeTempLoc(temp));
+                            break;
+                        }
+                        case OpCode::GetCapture:
+                        {
+                            if (inner.A < 0) { return nullptr; }
+                            const Int32 temp = acquireTemp();
+                            if (encodeFailed) { return nullptr; }
+                            assembler.Mov(X64Register::Rax, X64Memory::At(argRegister, 56));
+                            assembler.Mov(X64Register::Rax,
+                                          X64Memory::At(X64Register::Rax,
+                                                        (captureBase + inner.A) * 8));
+                            assembler.Movsd(XmmOf(temp),
+                                            X64Memory::At(X64Register::Rax,
+                                                          ValuePayloadOffset));
+                            vstack.push_back(MakeTempLoc(temp));
+                            break;
+                        }
+                        case OpCode::SetCapture:
+                        case OpCode::SetCaptureDiscard:
+                        {
+                            if (vstack.empty() || inner.A < 0) { return nullptr; }
+                            const ValueLoc top = vstack.back();
+                            if (inner.Op == OpCode::SetCaptureDiscard) { vstack.pop_back(); }
+                            Int32 sourceReg = 0;
+                            bool acquired = false;
+                            if (top.Kind == LocKind::Temp || top.Kind == LocKind::SlotReg)
+                            {
+                                sourceReg = top.Reg;
+                            }
+                            else
+                            {
+                                sourceReg = acquireTemp();
+                                if (encodeFailed) { return nullptr; }
+                                emitLoadReg(sourceReg, top);
+                                acquired = true;
+                            }
+                            assembler.Mov(X64Register::Rax, X64Memory::At(argRegister, 56));
+                            assembler.Mov(X64Register::Rax,
+                                          X64Memory::At(X64Register::Rax,
+                                                        (captureBase + inner.A) * 8));
+                            assembler.Movsd(X64Memory::At(X64Register::Rax,
+                                                          ValuePayloadOffset),
+                                            XmmOf(sourceReg));
+                            if (acquired) { releaseTemp(sourceReg); }
+                            releaseLoc(top);
+                            break;
+                        }
+                        case OpCode::Add:
+                        case OpCode::Sub:
+                        case OpCode::Mul:
+                        case OpCode::Div:
+                        {
+                            if (vstack.size() < 2) { return nullptr; }
+                            const ValueLoc right = vstack.back();
+                            vstack.pop_back();
+                            const ValueLoc left = vstack.back();
+                            vstack.pop_back();
+                            const ValueLoc result = emitArithmetic(inner.Op, left, right);
+                            releaseLoc(left);
+                            releaseLoc(right);
+                            if (encodeFailed) { return nullptr; }
+                            vstack.push_back(result);
+                            break;
+                        }
+                        case OpCode::Dup:
+                        {
+                            if (vstack.empty()) { return nullptr; }
+                            const ValueLoc top = vstack.back();
+                            const Int32 temp = acquireTemp();
+                            if (encodeFailed) { return nullptr; }
+                            emitLoadReg(temp, top);
+                            vstack.push_back(MakeTempLoc(temp));
+                            break;
+                        }
+                        case OpCode::Pop:
+                        {
+                            if (vstack.empty()) { return nullptr; }
+                            const ValueLoc top = vstack.back();
+                            vstack.pop_back();
+                            releaseLoc(top);
+                            break;
+                        }
+                        default:
+                            return nullptr;
+                        }
+                        if (encodeFailed || assembler.Failed()) { return nullptr; }
+                    }
+                    if (vstack.size() != 1) { return nullptr; }
+                    {
+                        const ValueLoc result = vstack.back();
+                        vstack.pop_back();
+                        emitStoreSlotValue(localSlotBase + in.B, result);
+                        releaseLoc(result);
+                    }
+                    captureCellCount += static_cast<Int32>(callee.CaptureCount);
+                    inlines.push_back(std::move(binding));
+                    assembler.AddImm(X64Register::R9, binding.BodyLength);
+                    break;
+                }
                 default:
                     return nullptr;
                 }
@@ -2734,6 +3032,8 @@ namespace ASL::Scripting
             block->LocalSlotBase = localSlotBase;
             block->GlobalSlotCount = globalSlotCount;
             block->Fields = std::move(fieldBindings);
+            block->Inlines = std::move(inlines);
+            block->CaptureCellCount = captureCellCount;
             std::vector<ScriptJitBlock::ArrayBinding> arrayBindings;
             arrayBindings.reserve(arraySlotKeys.size());
             for (SizeType index = 0; index < arraySlotKeys.size(); ++index)
@@ -3614,17 +3914,24 @@ namespace ASL::Scripting
         /// <param name="chunk">字节码块。</param>
         /// <param name="headerIp">循环头 IP。</param>
         /// <param name="backEdgeIp">回边 IP。</param>
+        /// <param name="inlineTargets">零参闭包内联候选表（可为 nullptr）。</param>
+        /// <param name="inlineTargetCount">内联候选个数。</param>
         /// <returns>编译结果；不支持时返回 nullptr。</returns>
-        [[nodiscard]] const ScriptJitBlock* FindOrCompile(const ScriptChunk& chunk,
-                                                          SizeType headerIp,
-                                                          SizeType backEdgeIp) noexcept
+        [[nodiscard]] const ScriptJitBlock* FindOrCompile(
+            const ScriptChunk& chunk, SizeType headerIp, SizeType backEdgeIp,
+            const ScriptJitCompiler::InlineTarget* inlineTargets = nullptr,
+            SizeType inlineTargetCount = 0) noexcept
         {
             if (const ScriptJitBlock* found = Find(chunk, headerIp, backEdgeIp))
             {
-                return found;
+                if (InlineMatches(*found, inlineTargetCount == 0 ? nullptr : inlineTargets,
+                                  inlineTargetCount))
+                {
+                    return found;
+                }
             }
-            std::unique_ptr<ScriptJitBlock> compiled =
-                ScriptJitCompiler::Compile(chunk, headerIp, backEdgeIp);
+            std::unique_ptr<ScriptJitBlock> compiled = ScriptJitCompiler::Compile(
+                chunk, headerIp, backEdgeIp, inlineTargets, inlineTargetCount);
             if (!compiled)
             {
                 return nullptr;
@@ -3640,6 +3947,41 @@ namespace ASL::Scripting
         }
 
     private:
+        /// <summary>检查缓存块的内联绑定与当前解析结果一致。</summary>
+        /// <param name="block">缓存块。</param>
+        /// <param name="targets">当前内联候选表。</param>
+        /// <param name="count">候选个数。</param>
+        /// <returns>一致时为 true。</returns>
+        [[nodiscard]] static bool InlineMatches(
+            const ScriptJitBlock& block,
+            const ScriptJitCompiler::InlineTarget* targets, SizeType count) noexcept
+        {
+            if (block.Inlines.size() != count) { return false; }
+            for (SizeType index = 0; index < count; ++index)
+            {
+                const ScriptJitBlock::InlineBinding& binding = block.Inlines[index];
+                if (targets[index].CalleeGlobal != binding.CalleeGlobal ||
+                    targets[index].Body == nullptr)
+                {
+                    return false;
+                }
+                const ScriptChunk& body = *targets[index].Body;
+                if (body.Code.size() != binding.Body.size()) { return false; }
+                if (binding.Source == &body) { continue; }
+                for (SizeType ip = 0; ip < binding.Body.size(); ++ip)
+                {
+                    const Instruction& left = binding.Body[ip];
+                    const Instruction& right = body.Code[ip];
+                    if (left.Op != right.Op || left.A != right.A || left.B != right.B ||
+                        left.C != right.C)
+                    {
+                        return false;
+                    }
+                }
+            }
+            return true;
+        }
+
         friend class VirtualMachine;
 
         /// <summary>检查缓存块与当前字节码结构、引用常量是否一致。</summary>

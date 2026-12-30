@@ -2,17 +2,18 @@
 
 本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。
 
-## 2026-12-31（Scripting JIT 第二批：整数取模/跳转表、数组与对象字段内联、数值函数整函数 JIT）
+## 2026-12-31（Scripting JIT 第二批：整数取模/跳转表、数组与对象字段内联、数值函数整函数 JIT、闭包调用内联）
 
 - **指令集扩展**：`X64Assembler` 新增 `Cvttsd2si`（`F2 0F 2C`）、`Cvtsi2sd`（`F2 0F 2A`）与无符号 `Div`（`F7 /6`），供循环 JIT 在原生代码里做整数取模。
-- **整数取模（`ModLocalConst` / `ModLocalToLocal`）**：新增「整数安全槽」分析——槽在循环内只被保值指令（自增、加减乘整数常量、对整数安全槽取整数模）写入时，入口守卫一次「非负整数」即可保证整段循环成立；原生代码走 `CVTTSD2SI` + 按位与（2 的幂除数）或 `DIV`，非整数/负数场景由守卫失败自动回退解释器。新增 `ScriptJitBlock::IntegerSlots`。
+- **整数取模（`ModLocalConst` / `ModLocalToLocal`）**：新增「整数安全槽」分析——槽在循环内只被保值指令（自增、加减乘整数常量、对整数安全槽取整数模）写入时，入口守卫一次「非负整数」即可保证整段循环成立；原生代码走 `CVTTSD2SI` + 按位与（2 的幂除数，绕开 20+ 周期的整数 `DIV`）或 `DIV`，非整数/负数场景由守卫失败自动回退解释器。新增 `ScriptJitBlock::IntegerSlots`。
 - **跳转表（`SwitchJump`）**：把 case 常量内联进 JIT 常量池，生成比较链直接分支（`UCOMISD` + 条件跳转，NaN 语义与解释器一致），switch 派发循环整段进原生代码。
 - **数组元素读写（`GetLocal/GetGlobal` + `ModLocalConst` + `Dup2` + `IndexUpdateAdd`）**：识别该 4 指令窗口后登记「数组绑定」，入口守卫校验「是 Array、长度 ≥ 除数、前「除数」个元素都是 Number」，于是循环内下标必然落在 `[0, 除数)`，原生代码省略边界与类型检查，直接按 `ScriptValue` 载荷偏移读写元素（`ScriptJitCallFrame::ArrayItems`）。新增 `ScriptJitBlock::Arrays`。
 - **对象字段读改写（`AddFieldGlobalConst`）**：入口守卫把对象句柄解析成字段值地址（`ScriptJitCallFrame::FieldValues`），原生代码只读写载荷 8 字节，不改变类型标签。新增 `ScriptJitBlock::Fields`。
-- **数值函数整函数 JIT（`ScriptJitFunctionCompiler` / `ScriptJitFunctionBlock`）**：把「纯数值函数」（形参 ≤ 4、无闭包捕获、局部槽先写后读、只有数值常量/算术/比较/条件跳转/`return` 与 `GetGlobal`+`Call` 形式的本函数自递归）整体编译为原生函数：局部槽与操作数栈落在原生栈帧、常量池与步数/递归深度通过 `ScriptJitFunctionFrame` 传递、递归深度与步数预算在入口/出口检查并以返回码交回解释器报错。`VirtualMachine::TryNativeFunctionCall` 在 `Call` 路径按「廉价预筛 → 缓存查找/编译 → 自递归全局守卫 → 全数值实参」顺序接入，非纯数值函数（含闭包）自动回退解释器。
-- **缓存**：`ScriptJitCache` 新增 `FindOrCompileFunction`（指针同一性快路径 + 结构校验 + 失败结果记忆），统计增加 `CompiledFunctions`/`FunctionInvocations`。
-- **性能**（同机同轮 `./build.sh scriptlangbench`，优化模式，10 万次/相应规模）：`switch_dispatch` 4.41→0.289 ms（**15.3x**）、`array_update` 5.81→0.492 ms（**11.8x**）、`object_update` 2.57→0.301 ms（**8.5x**）、`fib_rec` 1.22→0.152 ms（**8.0x**）；数值循环（for/while/嵌套）与字符串拼接保持不变。相对 V8 的弱项从 13~32 倍收窄到 1.6~6.4 倍，仅剩闭包调用（`closure_counter`，仍需跨函数内联）为 27.9 倍。
-- **验证**：`Batch_ScriptJit` 更新新增用例（数组下标、switch+取模、对象字段、非 2 的幂取模、fib 整函数 JIT 与闭包回退/缓存复用），`ASL_TEST_ONLY=Script` **1,348 checks 全过**；`Build_Script` 门禁通过。
+- **数值函数整函数 JIT（`ScriptJitFunctionCompiler` / `ScriptJitFunctionBlock`）**：把「纯数值函数」（形参 ≤ 4、无闭包捕获、局部槽先写后读、只有数值常量/算术/比较/条件跳转/`return` 与 `GetGlobal`+`Call` 形式的本函数自递归）整体编译为原生函数：局部槽与操作数栈落在原生栈帧、常量池与步数/递归深度通过 `ScriptJitFunctionFrame` 传递、递归深度与步数预算在入口/出口检查并以返回码交回解释器报错。`VirtualMachine::TryNativeFunctionCall` 在 `Call` 路径按「廉价预筛 → 缓存查找/编译 → 自递归全局守卫 → 全数值实参」接入，非纯数值函数（含闭包）自动回退解释器。
+- **零参闭包调用内联（`CallGlobalZero`）**：`ScriptJitCompiler::InlineBodySupported` 判定「只读写捕获单元的直线数值体」（`GetCapture`/`SetCapture(Discard)`/常量/四则/`Dup`/`Pop`/`return`，无跳转、无局部槽），`Compile` 增加 `InlineTarget` 候选参数把该函数体整段内联进循环原生代码；捕获单元地址经 `ScriptJitCallFrame::CaptureCells` 传入，入口守卫校验「被调仍是同一个函数体、常量位模式一致、环境单元都是 Number」，任一不满足即回退解释器。`ScriptRuntime::EnvironmentSlots` 提供单元数组访问。
+- **缓存**：`ScriptJitCache` 新增 `FindOrCompileFunction`（指针同一性快路径 + 结构校验 + 失败结果记忆）与循环块的内联绑定校验 `InlineMatches`；统计增加 `CompiledFunctions`/`FunctionInvocations`。
+- **性能**（同机同轮 `./build.sh scriptlangbench`，优化模式，10 万次/相应规模）：`closure_counter` 6.62→0.335 ms（**19.7x**）、`switch_dispatch` 3.97→0.278 ms（**14.3x**）、`array_update` 5.60→0.466 ms（**12.0x**）、`object_update` 2.35→0.305 ms（**7.7x**）、`fib_rec` 1.287→0.167 ms（**7.7x**）；数值循环（for/while/嵌套）与字符串拼接保持不变。相对 V8 的弱项从 13~32 倍收窄到 **1.4~3.5 倍**，9 个用例全部进入 4 倍以内。
+- **验证**：`Batch_ScriptJit` 新增/更新 7 组用例（数组下标、switch+取模、对象字段、非 2 的幂取模、闭包计数内联、被调替换后的守卫回退、fib 整函数 JIT 与缓存复用），`ASL_TEST_ONLY=Script` **1,367 checks 全过**；`Build_Script` 门禁通过。
 
 ## 2026-12-31（Scripting 深度优化：22 条融合指令、解释器热路径与跨语言同写法基准）
 
