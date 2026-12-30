@@ -71,6 +71,81 @@ namespace ASL::SignalProcessing
             return sum;
         }
 
+        /// <summary>
+        /// 三角窗递推填充：用旋转递推生成 cos(kθ)，再用切比雪夫多项式导出各阶谐波，
+        /// 把每个样本 1~4 次 <c>std::cos</c> 调用降低为常数次乘加。
+        /// </summary>
+        /// <param name="type">窗类型（Hann / Hamming / Blackman / BlackmanHarris / FlatTop）。</param>
+        /// <param name="length">窗长度。</param>
+        /// <param name="phaseStep">相邻样本的相位增量（2π/(N-1) 或 2π/N）。</param>
+        /// <param name="out">长度已就绪的输出数组。</param>
+        /// <remarks>
+        /// 旋转矩阵正交，舍入误差随样本数线性增长（N = 10^6 时约 1e-10 相对量级），
+        /// 对窗系数的用途远小于双精度有效位；索引 0 的 cos 恒为 1，端点值仍然精确。
+        /// </remarks>
+        static void FillTrigWindow(WindowType type, SizeType length, Float64 phaseStep,
+                                   Collections::List<Float64>& out)
+        {
+            const Float64 cosStep = std::cos(phaseStep);
+            const Float64 sinStep = std::sin(phaseStep);
+            Float64 cosCurrent = 1.0;
+            Float64 sinCurrent = 0.0;
+            for (SizeType index = 0; index < length; ++index)
+            {
+                Float64 value = 1.0;
+                switch (type)
+                {
+                case WindowType::Hann:
+                    value = 0.5 - 0.5 * cosCurrent;
+                    break;
+                case WindowType::Hamming:
+                    value = 0.54 - 0.46 * cosCurrent;
+                    break;
+                case WindowType::Blackman:
+                {
+                    const Float64 cos2 = 2.0 * cosCurrent * cosCurrent - 1.0;
+                    value = 0.42 - 0.5 * cosCurrent + 0.08 * cos2;
+                    break;
+                }
+                case WindowType::BlackmanHarris:
+                {
+                    const Float64 square = cosCurrent * cosCurrent;
+                    const Float64 cos2 = 2.0 * square - 1.0;
+                    const Float64 cos3 = cosCurrent * (4.0 * square - 3.0);
+                    value = 0.35875 - 0.48829 * cosCurrent + 0.14128 * cos2 - 0.01168 * cos3;
+                    break;
+                }
+                case WindowType::FlatTop:
+                {
+                    const Float64 square = cosCurrent * cosCurrent;
+                    const Float64 cos2 = 2.0 * square - 1.0;
+                    const Float64 cos3 = cosCurrent * (4.0 * square - 3.0);
+                    const Float64 cos4 = 8.0 * square * square - 8.0 * square + 1.0;
+                    value = (1.0 - 1.93 * cosCurrent + 1.29 * cos2 - 0.388 * cos3 +
+                             0.028 * cos4) /
+                            4.636;
+                    break;
+                }
+                default:
+                    break;
+                }
+                out[index] = value;
+                const Float64 nextCos = cosCurrent * cosStep - sinCurrent * sinStep;
+                sinCurrent = sinCurrent * cosStep + cosCurrent * sinStep;
+                cosCurrent = nextCos;
+            }
+        }
+
+        /// <summary>该窗类型是否可用三角递推填充（只有纯余弦组合的窗适用）。</summary>
+        /// <param name="type">窗类型。</param>
+        /// <returns>适用时返回 true。</returns>
+        [[nodiscard]] static bool IsTrigWindow(WindowType type) noexcept
+        {
+            return type == WindowType::Hann || type == WindowType::Hamming ||
+                   type == WindowType::Blackman || type == WindowType::BlackmanHarris ||
+                   type == WindowType::FlatTop;
+        }
+
         /// <summary>生成长度为 length 的对称窗。</summary>
         /// <param name="type">窗类型。</param>
         /// <param name="length">采样点数。</param>
@@ -96,36 +171,20 @@ namespace ASL::SignalProcessing
             const Float64 sigma = parameter > 0.0 ? parameter : 0.4;
             const Float64 i0Beta = BesselI0(beta);
 
+            if (IsTrigWindow(type))
+            {
+                FillTrigWindow(type, length, twoPi / denominator, result);
+                return result;
+            }
+
             for (SizeType index = 0; index < length; ++index)
             {
                 const Float64 n = static_cast<Float64>(index);
-                const Float64 phase = twoPi * n / denominator;
                 Float64 value = 1.0;
                 switch (type)
                 {
                 case WindowType::Bartlett:
                     value = 1.0 - std::fabs((2.0 * n - denominator) / denominator);
-                    break;
-                case WindowType::Hann:
-                    value = 0.5 - 0.5 * std::cos(phase);
-                    break;
-                case WindowType::Hamming:
-                    value = 0.54 - 0.46 * std::cos(phase);
-                    break;
-                case WindowType::Blackman:
-                    value = 0.42 - 0.5 * std::cos(phase) + 0.08 * std::cos(2.0 * phase);
-                    break;
-                case WindowType::BlackmanHarris:
-                    value = 0.35875 - 0.48829 * std::cos(phase) +
-                            0.14128 * std::cos(2.0 * phase) -
-                            0.01168 * std::cos(3.0 * phase);
-                    break;
-                case WindowType::FlatTop:
-                    // 五项系数在中心的和为 4.636；归一化到峰值 1，
-                    // 使所有窗都落在 [0,1]，便于直接用于幅度校正。
-                    value = (1.0 - 1.93 * std::cos(phase) + 1.29 * std::cos(2.0 * phase) -
-                             0.388 * std::cos(3.0 * phase) + 0.028 * std::cos(4.0 * phase)) /
-                            4.636;
                     break;
                 case WindowType::Kaiser:
                 {

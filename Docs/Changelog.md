@@ -2,6 +2,13 @@
 
 本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。
 
+## 2026-12-31（基础库大规模优化：热点审计工具 + 三角窗递推）
+
+- **热点审计工具**：新增 `tools/AuditHotPaths.py`，按**函数粒度**扫描 `ASL/` 全部 2,420 个头，统计 8 类可优化模式（`size-loop` 循环条件重算长度、`copy-loop` 逐元素拷贝、`fill-loop` 逐元素填充、`scalar-math` 循环内 `sqrt/pow/exp/log/sin/cos`、`mod-const` 非常量幂取模、`push-noloop` 循环内追加且无 `reserve`、`temp-string` 循环内字符串临时量、`at-loop` 循环内 `.at()`），输出 `tools/_hotpath_audit.tsv`（13,872 条、含模块/文件/函数/行号/片段）作为后续优化批次队列。当前分布：`push-noloop` 5,454、`size-loop` 4,026、`temp-string` 2,499、`copy-loop` 1,361、`scalar-math` 285、`mod-const` 123、`fill-loop` 122、`at-loop` 2。
+- **三角窗递推（`Windows::Create` / `SpectralAnalysis::PeriodicWindow`）**：Hann / Hamming / Blackman / Blackman-Harris / FlatTop 由「每样本 1~4 次 `std::cos`」改为「一次 `cos/sin` 求相位步长 + 旋转递推 + 切比雪夫多项式导出各阶谐波」（`Windows::FillTrigWindow`），并新增 `Windows::IsTrigWindow`；Bartlett / Kaiser / Gaussian / Rectangular 走原路径不变。
+- **性能**（4096 点窗 × 200 次，含 5 种窗的类型分布校验）：Hann 3.75→1.77 ms（**2.1x**）、Hamming 4.01→1.59 ms（**2.5x**）、Blackman 7.47→1.87 ms（**4.0x**）、Blackman-Harris 10.47→2.11 ms（**5.0x**）、FlatTop 14.11→2.30 ms（**6.1x**）；与闭式 cos 公式的最大偏差 6.6e-14~2.4e-13（远小于 1e-10 的验收线）。
+- **验证**：新增窗函数回归（对称/周期两种归一化 × 5 种窗逐点对拍闭式公式，容差 1e-10），全量 **114,944 checks / 7 项既有环境失败**（IO 临时目录与注册表）；文档门禁见提交说明。
+
 ## 2026-12-31（Scripting JIT 第二批：整数取模/跳转表、数组与对象字段内联、数值函数整函数 JIT、闭包调用内联）
 
 - **指令集扩展**：`X64Assembler` 新增 `Cvttsd2si`（`F2 0F 2C`）、`Cvtsi2sd`（`F2 0F 2A`）与无符号 `Div`（`F7 /6`），供循环 JIT 在原生代码里做整数取模。

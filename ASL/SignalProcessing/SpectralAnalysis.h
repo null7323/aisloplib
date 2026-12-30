@@ -141,34 +141,20 @@ namespace ASL::SignalProcessing
             const Float64 beta = parameter;
             const Float64 sigma = parameter > 0.0 ? parameter : 0.4;
             const Float64 i0Beta = Windows::BesselI0(beta);
+            if (Windows::IsTrigWindow(type))
+            {
+                // 三角窗：用旋转递推替代逐点 std::cos（与对称版本共用实现）。
+                Windows::FillTrigWindow(type, length, twoPi / period, shape);
+                return shape;
+            }
             for (SizeType index = 0; index < length; ++index)
             {
                 const Float64 n = static_cast<Float64>(index);
-                const Float64 phase = twoPi * n / period;
                 Float64 value = 1.0;
                 switch (type)
                 {
                 case WindowType::Bartlett:
                     value = 1.0 - std::fabs((2.0 * n - period) / period);
-                    break;
-                case WindowType::Hann:
-                    value = 0.5 - 0.5 * std::cos(phase);
-                    break;
-                case WindowType::Hamming:
-                    value = 0.54 - 0.46 * std::cos(phase);
-                    break;
-                case WindowType::Blackman:
-                    value = 0.42 - 0.5 * std::cos(phase) + 0.08 * std::cos(2.0 * phase);
-                    break;
-                case WindowType::BlackmanHarris:
-                    value = 0.35875 - 0.48829 * std::cos(phase) +
-                            0.14128 * std::cos(2.0 * phase) -
-                            0.01168 * std::cos(3.0 * phase);
-                    break;
-                case WindowType::FlatTop:
-                    value = (1.0 - 1.93 * std::cos(phase) + 1.29 * std::cos(2.0 * phase) -
-                             0.388 * std::cos(3.0 * phase) + 0.028 * std::cos(4.0 * phase)) /
-                            4.636;
                     break;
                 case WindowType::Kaiser:
                 {
