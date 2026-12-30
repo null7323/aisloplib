@@ -1063,6 +1063,231 @@ namespace ASL::Scripting
             EmitXmmRegReg(0x66, 0x57, destination, source);
         }
 
+        /// <summary>标量双精度加法（SSE2 内存源）：dest += m64。</summary>
+        /// <param name="destination">目标寄存器。</param>
+        /// <param name="source">源内存操作数。</param>
+        void Addsd(X64XmmRegister destination, const X64Memory& source)
+        {
+            EmitXmmMemoryArithmetic(0x58, destination, source);
+        }
+
+        /// <summary>标量双精度减法（SSE2 内存源）：dest -= m64。</summary>
+        /// <param name="destination">目标寄存器。</param>
+        /// <param name="source">源内存操作数。</param>
+        void Subsd(X64XmmRegister destination, const X64Memory& source)
+        {
+            EmitXmmMemoryArithmetic(0x5C, destination, source);
+        }
+
+        /// <summary>标量双精度乘法（SSE2 内存源）：dest *= m64。</summary>
+        /// <param name="destination">目标寄存器。</param>
+        /// <param name="source">源内存操作数。</param>
+        void Mulsd(X64XmmRegister destination, const X64Memory& source)
+        {
+            EmitXmmMemoryArithmetic(0x59, destination, source);
+        }
+
+        /// <summary>标量双精度除法（SSE2 内存源）：dest /= m64。</summary>
+        /// <param name="destination">目标寄存器。</param>
+        /// <param name="source">源内存操作数。</param>
+        void Divsd(X64XmmRegister destination, const X64Memory& source)
+        {
+            EmitXmmMemoryArithmetic(0x5E, destination, source);
+        }
+
+        /// <summary>标量双精度比较（SSE2 内存源）：UCOMISD left, m64。</summary>
+        /// <param name="left">左操作数寄存器。</param>
+        /// <param name="right">右操作数内存。</param>
+        void Ucomisd(X64XmmRegister left, const X64Memory& right)
+        {
+            if (!IsValidXmm(left))
+            {
+                Fail();
+                return;
+            }
+            EmitXmmMemory(0x66, 0x2E, left, right);
+        }
+
+        /// <summary>按位异或（SSE2 m128 源）：用于符号位翻转（低 64 位有效）。</summary>
+        /// <param name="destination">目标寄存器。</param>
+        /// <param name="source">源内存操作数（16 字节可读）。</param>
+        void Xorpd(X64XmmRegister destination, const X64Memory& source)
+        {
+            if (!IsValidXmm(destination))
+            {
+                Fail();
+                return;
+            }
+            EmitXmmMemory(0x66, 0x57, destination, source);
+        }
+
+        // ---- AVX / AVX2 VEX 编码（3 操作数标量双精度，运行期检测通过后使用） ----
+
+        /// <summary>AVX 标量双精度装载：VEX.LIG.F2.0F 10 /r（vmovsd xmm, m64）。</summary>
+        /// <param name="destination">目标寄存器。</param>
+        /// <param name="source">源内存操作数。</param>
+        void Vmovsd(X64XmmRegister destination, const X64Memory& source)
+        {
+            if (!IsValidXmm(destination))
+            {
+                Fail();
+                return;
+            }
+            EmitVexMemory(3, destination, X64XmmRegister::Xmm0, 0x10, source);
+        }
+
+        /// <summary>AVX 标量双精度写回：VEX.LIG.F2.0F 11 /r（vmovsd m64, xmm）。</summary>
+        /// <param name="destination">目标内存操作数。</param>
+        /// <param name="source">源寄存器。</param>
+        void Vmovsd(const X64Memory& destination, X64XmmRegister source)
+        {
+            if (!IsValidXmm(source))
+            {
+                Fail();
+                return;
+            }
+            EmitVexMemory(3, source, X64XmmRegister::Xmm0, 0x11, destination);
+        }
+
+        /// <summary>AVX 寄存器复制：VEX.128.66.0F 28 /r（vmovapd xmm, xmm）。</summary>
+        /// <param name="destination">目标寄存器。</param>
+        /// <param name="source">源寄存器。</param>
+        void Vmovapd(X64XmmRegister destination, X64XmmRegister source)
+        {
+            if (!IsValidXmm(destination) || !IsValidXmm(source))
+            {
+                Fail();
+                return;
+            }
+            EmitVexRegReg(1, destination, X64XmmRegister::Xmm0, source, 0x28);
+        }
+
+        /// <summary>AVX 标量双精度加法：dest = src1 + src2（vaddsd）。</summary>
+        /// <param name="destination">目标寄存器。</param>
+        /// <param name="source1">第一源寄存器。</param>
+        /// <param name="source2">第二源寄存器。</param>
+        void Vaddsd(X64XmmRegister destination, X64XmmRegister source1, X64XmmRegister source2)
+        {
+            EmitVexArithmeticReg(0x58, destination, source1, source2);
+        }
+
+        /// <summary>AVX 标量双精度加法（内存源）：dest = src1 + m64。</summary>
+        /// <param name="destination">目标寄存器。</param>
+        /// <param name="source1">第一源寄存器。</param>
+        /// <param name="source2">第二源内存操作数。</param>
+        void Vaddsd(X64XmmRegister destination, X64XmmRegister source1, const X64Memory& source2)
+        {
+            EmitVexArithmeticMem(0x58, destination, source1, source2);
+        }
+
+        /// <summary>AVX 标量双精度减法：dest = src1 - src2（vsubsd）。</summary>
+        /// <param name="destination">目标寄存器。</param>
+        /// <param name="source1">第一源寄存器。</param>
+        /// <param name="source2">第二源寄存器。</param>
+        void Vsubsd(X64XmmRegister destination, X64XmmRegister source1, X64XmmRegister source2)
+        {
+            EmitVexArithmeticReg(0x5C, destination, source1, source2);
+        }
+
+        /// <summary>AVX 标量双精度减法（内存源）：dest = src1 - m64。</summary>
+        /// <param name="destination">目标寄存器。</param>
+        /// <param name="source1">第一源寄存器。</param>
+        /// <param name="source2">第二源内存操作数。</param>
+        void Vsubsd(X64XmmRegister destination, X64XmmRegister source1, const X64Memory& source2)
+        {
+            EmitVexArithmeticMem(0x5C, destination, source1, source2);
+        }
+
+        /// <summary>AVX 标量双精度乘法：dest = src1 * src2（vmulsd）。</summary>
+        /// <param name="destination">目标寄存器。</param>
+        /// <param name="source1">第一源寄存器。</param>
+        /// <param name="source2">第二源寄存器。</param>
+        void Vmulsd(X64XmmRegister destination, X64XmmRegister source1, X64XmmRegister source2)
+        {
+            EmitVexArithmeticReg(0x59, destination, source1, source2);
+        }
+
+        /// <summary>AVX 标量双精度乘法（内存源）：dest = src1 * m64。</summary>
+        /// <param name="destination">目标寄存器。</param>
+        /// <param name="source1">第一源寄存器。</param>
+        /// <param name="source2">第二源内存操作数。</param>
+        void Vmulsd(X64XmmRegister destination, X64XmmRegister source1, const X64Memory& source2)
+        {
+            EmitVexArithmeticMem(0x59, destination, source1, source2);
+        }
+
+        /// <summary>AVX 标量双精度除法：dest = src1 / src2（vdivsd）。</summary>
+        /// <param name="destination">目标寄存器。</param>
+        /// <param name="source1">第一源寄存器。</param>
+        /// <param name="source2">第二源寄存器。</param>
+        void Vdivsd(X64XmmRegister destination, X64XmmRegister source1, X64XmmRegister source2)
+        {
+            EmitVexArithmeticReg(0x5E, destination, source1, source2);
+        }
+
+        /// <summary>AVX 标量双精度除法（内存源）：dest = src1 / m64。</summary>
+        /// <param name="destination">目标寄存器。</param>
+        /// <param name="source1">第一源寄存器。</param>
+        /// <param name="source2">第二源内存操作数。</param>
+        void Vdivsd(X64XmmRegister destination, X64XmmRegister source1, const X64Memory& source2)
+        {
+            EmitVexArithmeticMem(0x5E, destination, source1, source2);
+        }
+
+        /// <summary>AVX 标量双精度无序比较：VUCOMISD left, right。</summary>
+        /// <param name="left">左操作数。</param>
+        /// <param name="right">右操作数。</param>
+        void Vucomisd(X64XmmRegister left, X64XmmRegister right)
+        {
+            if (!IsValidXmm(left) || !IsValidXmm(right))
+            {
+                Fail();
+                return;
+            }
+            EmitVexRegReg(1, left, X64XmmRegister::Xmm0, right, 0x2E);
+        }
+
+        /// <summary>AVX 标量双精度无序比较（内存源）：VUCOMISD left, m64。</summary>
+        /// <param name="left">左操作数寄存器。</param>
+        /// <param name="right">右操作数内存。</param>
+        void Vucomisd(X64XmmRegister left, const X64Memory& right)
+        {
+            if (!IsValidXmm(left))
+            {
+                Fail();
+                return;
+            }
+            EmitVexMemory(1, left, X64XmmRegister::Xmm0, 0x2E, right);
+        }
+
+        /// <summary>AVX 128 位按位异或：dest = src1 ^ src2（vxorpd）。</summary>
+        /// <param name="destination">目标寄存器。</param>
+        /// <param name="source1">第一源寄存器。</param>
+        /// <param name="source2">第二源寄存器。</param>
+        void Vxorpd(X64XmmRegister destination, X64XmmRegister source1, X64XmmRegister source2)
+        {
+            if (!IsValidXmm(destination) || !IsValidXmm(source1) || !IsValidXmm(source2))
+            {
+                Fail();
+                return;
+            }
+            EmitVexRegReg(1, destination, source1, source2, 0x57);
+        }
+
+        /// <summary>AVX 128 位按位异或（内存源）：dest = src1 ^ m128（符号位翻转）。</summary>
+        /// <param name="destination">目标寄存器。</param>
+        /// <param name="source1">第一源寄存器。</param>
+        /// <param name="source2">第二源内存操作数（16 字节可读）。</param>
+        void Vxorpd(X64XmmRegister destination, X64XmmRegister source1, const X64Memory& source2)
+        {
+            if (!IsValidXmm(destination) || !IsValidXmm(source1))
+            {
+                Fail();
+                return;
+            }
+            EmitVexMemory(1, destination, source1, 0x57, source2);
+        }
+
         /// <summary>返回（RET）。</summary>
         void Ret()
         {
@@ -1449,6 +1674,113 @@ namespace ASL::Scripting
                 return;
             }
             EmitXmmRegReg(0xF2, opcode, destination, source);
+        }
+
+        /// <summary>发射 SSE 标量双精度算术（内存源）。</summary>
+        /// <param name="opcode">算术操作码。</param>
+        /// <param name="destination">目标寄存器。</param>
+        /// <param name="source">源内存操作数。</param>
+        void EmitXmmMemoryArithmetic(UInt8 opcode, X64XmmRegister destination,
+                                     const X64Memory& source)
+        {
+            if (!IsValidXmm(destination))
+            {
+                Fail();
+                return;
+            }
+            EmitXmmMemory(0xF2, opcode, destination, source);
+        }
+
+        /// <summary>发射 3 字节 VEX 前缀（map=0F）。</summary>
+        /// <param name="pp">强制前缀：1=66，3=F2。</param>
+        /// <param name="regHigh">ModRM.reg 寄存器是否使用高位（Xmm8..15）。</param>
+        /// <param name="xBit">SIB.index 是否使用高位。</param>
+        /// <param name="bBit">rm（寄存器或基址）是否使用高位。</param>
+        /// <param name="vvvv">VEX.vvvv 逻辑源寄存器（编码时取反；保留位传 Xmm0 得编码 1111）。</param>
+        /// <param name="opcode">0F 后的操作码。</param>
+        void EmitVex3(UInt8 pp, bool regHigh, bool xBit, bool bBit,
+                      X64XmmRegister vvvv, UInt8 opcode)
+        {
+            const UInt8 byte1 = static_cast<UInt8>((regHigh ? 0u : 0x80u) |
+                                                   (xBit ? 0u : 0x40u) |
+                                                   (bBit ? 0u : 0x20u) | 0x01u);
+            const UInt8 invertedSource =
+                static_cast<UInt8>((~static_cast<UInt8>(vvvv)) & 0x0Fu);
+            const UInt8 byte2 = static_cast<UInt8>((invertedSource << 3) | (pp & 0x03u));
+            Emit8(0xC4);
+            Emit8(byte1);
+            Emit8(byte2);
+            Emit8(opcode);
+        }
+
+        /// <summary>发射 VEX 寄存器-寄存器指令。</summary>
+        /// <param name="pp">强制前缀：1=66，3=F2。</param>
+        /// <param name="reg">ModRM.reg 字段寄存器。</param>
+        /// <param name="vvvv">VEX.vvvv 源寄存器（保留位传 Xmm0）。</param>
+        /// <param name="rm">ModRM.rm 字段寄存器。</param>
+        /// <param name="opcode">0F 后的操作码。</param>
+        void EmitVexRegReg(UInt8 pp, X64XmmRegister reg, X64XmmRegister vvvv,
+                           X64XmmRegister rm, UInt8 opcode)
+        {
+            if (!IsValidXmm(reg) || !IsValidXmm(vvvv) || !IsValidXmm(rm))
+            {
+                Fail();
+                return;
+            }
+            EmitVex3(pp, IsHighXmm(reg), false, IsHighXmm(rm), vvvv, opcode);
+            Emit8(static_cast<UInt8>(0xC0 | (Low3Xmm(reg) << 3) | Low3Xmm(rm)));
+        }
+
+        /// <summary>发射 VEX 寄存器-内存指令。</summary>
+        /// <param name="pp">强制前缀：1=66，3=F2。</param>
+        /// <param name="reg">ModRM.reg 字段寄存器。</param>
+        /// <param name="vvvv">VEX.vvvv 源寄存器（保留位传 Xmm0）。</param>
+        /// <param name="opcode">0F 后的操作码。</param>
+        /// <param name="memory">内存操作数。</param>
+        void EmitVexMemory(UInt8 pp, X64XmmRegister reg, X64XmmRegister vvvv,
+                           UInt8 opcode, const X64Memory& memory)
+        {
+            bool xBit = false;
+            bool bBit = false;
+            if (!IsValidXmm(reg) || !IsValidXmm(vvvv) || !PrepareMemory(memory, xBit, bBit))
+            {
+                Fail();
+                return;
+            }
+            EmitVex3(pp, IsHighXmm(reg), xBit, bBit, vvvv, opcode);
+            EmitModRmMemory(Low3Xmm(reg), memory);
+        }
+
+        /// <summary>发射 VEX 3 操作数标量双精度算术（寄存器源）。</summary>
+        /// <param name="opcode">算术操作码。</param>
+        /// <param name="destination">目标寄存器。</param>
+        /// <param name="source1">第一源寄存器。</param>
+        /// <param name="source2">第二源寄存器。</param>
+        void EmitVexArithmeticReg(UInt8 opcode, X64XmmRegister destination,
+                                  X64XmmRegister source1, X64XmmRegister source2)
+        {
+            if (!IsValidXmm(destination) || !IsValidXmm(source1) || !IsValidXmm(source2))
+            {
+                Fail();
+                return;
+            }
+            EmitVexRegReg(3, destination, source1, source2, opcode);
+        }
+
+        /// <summary>发射 VEX 3 操作数标量双精度算术（内存源）。</summary>
+        /// <param name="opcode">算术操作码。</param>
+        /// <param name="destination">目标寄存器。</param>
+        /// <param name="source1">第一源寄存器。</param>
+        /// <param name="source2">第二源内存操作数。</param>
+        void EmitVexArithmeticMem(UInt8 opcode, X64XmmRegister destination,
+                                  X64XmmRegister source1, const X64Memory& source2)
+        {
+            if (!IsValidXmm(destination) || !IsValidXmm(source1))
+            {
+                Fail();
+                return;
+            }
+            EmitVexMemory(3, destination, source1, opcode, source2);
         }
 
         /// <summary>发射带内存操作数的完整指令（前缀 + REX + 操作码 + ModRM/SIB/位移）。</summary>

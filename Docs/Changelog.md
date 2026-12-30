@@ -2,6 +2,14 @@
 
 本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。
 
+## 2026-12-30（Scripting JIT 进一步优化：AVX2/VEX 路径 + 寄存器虚拟栈 + 比较分支融合）
+
+- **AVX2 / VEX 指令路径**：`X64Assembler` 新增 `Vmovsd`（内存装载/写回）、`Vmovapd`、`Vaddsd`/`Vsubsd`/`Vmulsd`/`Vdivsd`、`Vucomisd`、`Vxorpd` 的 3 操作数 VEX 编码，以及 SSE2 的算术/比较/异或内存源重载；`ScriptJitCompiler` 通过 `Avx2Available()`（`Detail::RuntimeHasAvx2()`）在编译时选择 AVX2 VEX 或 SSE2 编码，新增 `ScriptJitStatistics::Avx2CompiledLoops` 与 `ScriptJitBlock::UsesAvx2`。
+- **寄存器虚拟栈**：热点循环的 3 个最热局部/全局槽固定在 XMM3..XMM5，其余槽与常量以内存操作数直接参与算术/比较；操作数栈由临时寄存器池（XMM0..XMM2 等）承载，不再把中间值写入原生栈槽；槽覆盖前自动物化仍在栈上的旧值引用，正确处理 `i++`、复合赋值与多槽依赖。
+- **比较 + 分支融合**：`CompareLocalConst` / 栈比较指令与紧随的 `JumpIfFalse` 合并为直接条件分支，不物化布尔值；NaN 下的 `< <= > >= == !=` 语义逐条按 `UCOMISD` 标志位处理；分支边界要求栈深度为空（Keep 短路形式回退解释器），大幅减少循环内指令数与临时寄存器压力。
+- **性能**（Windows x64 release，AVX2 路径；括号为 SSE2 路径）：`for` 10 万 4.44→0.19 ms（0.20，约 23x）、`while` 10 万 8.49→0.32 ms（0.43，约 26x）、嵌套 300×300 4.61→0.21 ms（0.21，约 22x）、Lua `for` 3.59→0.16 ms（0.21，约 22x）、Python `while` 8.66→0.33 ms（0.48，约 26x）；相比上一轮优化路径再快约 1.9–4.4 倍。
+- **正确性与验证**：`-DASL_DISABLE_AVX2` 构建的 SSE2 路径与 AVX2 路径均通过扩展差分测试（含 `i++`、复合赋值、5 槽依赖、`5 < i` 常量在左、`!==`、`Neg`、嵌套 `if/else`）和 3000 个步数边界的预算对照（0 差异）；新增 AVX VEX 执行测试与 2 个模式用例，`TestX64SseInstructions` + `TestScriptJitExecutionModes` 共 280 项检查全过；全量 debug/release 114,468 checks / 7 项既有环境失败；四项文档门禁全过（XML 69,597 块非法 0、占位注释 0、2,420 头、56,888 符号 100% 已文档化、逐符号网页缺失 0）。
+
 ## 2026-12-30（一般脚本 / 优化双模式：插装 + 热点数值循环 x86-64 JIT）
 
 - **执行模式**：`ScriptEngine` 新增 `SetExecutionMode(ScriptExecutionMode::General | Optimized)` 与 `ExecutionMode()`；默认 `General` 保持纯解释执行 + 静态优化。`Optimized` 启用回边插装、数值类型特化与热点循环机器码 JIT，支持 `SetJitHotThreshold`、`SetJitMaxDeopts`、`JitStatistics()`、`ResetJitCache()`；`VirtualMachine::Execute/Invoke` 增加可选 `ScriptJitCache*` 参数，`ScriptRuntime` 增加 `AdvanceSteps` 用于批量步数记账。

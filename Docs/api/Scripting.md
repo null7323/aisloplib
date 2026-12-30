@@ -6,11 +6,11 @@
 |---|---:|
 | 头文件 | 57 |
 | 类型 / 别名 | 166 |
-| 方法 / 函数 | 847 |
-| 字段 | 273 |
+| 方法 / 函数 | 869 |
+| 字段 | 275 |
 | 枚举值 | 208 |
-| 符号总数 | 1494 |
-| 已文档化 | 1494 |
+| 符号总数 | 1518 |
+| 已文档化 | 1518 |
 
 ## 头文件
 
@@ -7694,6 +7694,14 @@ UInt64 CompiledLoops
 
 成功编译并加入缓存的循环数量。
 
+#### `ScriptJitStatistics::Avx2CompiledLoops`（字段）
+
+```cpp
+UInt64 Avx2CompiledLoops
+```
+
+其中使用 AVX2/VEX 路径编译的循环数量。
+
 #### `ScriptJitStatistics::UnsupportedLoops`（字段）
 
 ```cpp
@@ -7830,6 +7838,14 @@ ScriptJitLoopFunction Function = nullptr
 
 原生函数入口。
 
+#### `ScriptJitBlock::UsesAvx2`（字段）
+
+```cpp
+bool UsesAvx2 = false
+```
+
+该循环是否使用 AVX2/VEX 指令路径生成（否则为 SSE2 路径）。
+
 #### `ScriptJitBlock::Constants`（字段）
 
 ```cpp
@@ -7927,6 +7943,15 @@ ScriptJitCompiler()
 
 静态工具类，禁止实例化。
 
+#### `ScriptJitCompiler::Avx2Available`（方法）
+
+```cpp
+static bool Avx2Available() noexcept
+```
+
+当前进程是否检测到 AVX2（决定生成 VEX 还是 SSE2 指令路径）。
+
+- 返回：支持 AVX2 时为 true。
 #### `ScriptJitCompiler::Compile`（方法）
 
 ```cpp
@@ -13635,6 +13660,226 @@ void Xorpd(X64XmmRegister destination, X64XmmRegister source)
 
 - 参数 `destination`：目标寄存器。
 - 参数 `source`：源寄存器。
+#### `X64Assembler::Addsd`（方法）
+
+```cpp
+void Addsd(X64XmmRegister destination, const X64Memory& source)
+```
+
+标量双精度加法（SSE2 内存源）：dest += m64。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source`：源内存操作数。
+#### `X64Assembler::Subsd`（方法）
+
+```cpp
+void Subsd(X64XmmRegister destination, const X64Memory& source)
+```
+
+标量双精度减法（SSE2 内存源）：dest -= m64。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source`：源内存操作数。
+#### `X64Assembler::Mulsd`（方法）
+
+```cpp
+void Mulsd(X64XmmRegister destination, const X64Memory& source)
+```
+
+标量双精度乘法（SSE2 内存源）：dest *= m64。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source`：源内存操作数。
+#### `X64Assembler::Divsd`（方法）
+
+```cpp
+void Divsd(X64XmmRegister destination, const X64Memory& source)
+```
+
+标量双精度除法（SSE2 内存源）：dest /= m64。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source`：源内存操作数。
+#### `X64Assembler::Ucomisd`（方法）
+
+```cpp
+void Ucomisd(X64XmmRegister left, const X64Memory& right)
+```
+
+标量双精度比较（SSE2 内存源）：UCOMISD left, m64。
+
+- 参数 `left`：左操作数寄存器。
+- 参数 `right`：右操作数内存。
+#### `X64Assembler::Xorpd`（方法）
+
+```cpp
+void Xorpd(X64XmmRegister destination, const X64Memory& source)
+```
+
+按位异或（SSE2 m128 源）：用于符号位翻转（低 64 位有效）。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source`：源内存操作数（16 字节可读）。
+#### `X64Assembler::Vmovsd`（方法）
+
+```cpp
+void Vmovsd(X64XmmRegister destination, const X64Memory& source)
+```
+
+AVX 标量双精度装载：VEX.LIG.F2.0F 10 /r（vmovsd xmm, m64）。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source`：源内存操作数。
+#### `X64Assembler::Vmovsd`（方法）
+
+```cpp
+void Vmovsd(const X64Memory& destination, X64XmmRegister source)
+```
+
+AVX 标量双精度写回：VEX.LIG.F2.0F 11 /r（vmovsd m64, xmm）。
+
+- 参数 `destination`：目标内存操作数。
+- 参数 `source`：源寄存器。
+#### `X64Assembler::Vmovapd`（方法）
+
+```cpp
+void Vmovapd(X64XmmRegister destination, X64XmmRegister source)
+```
+
+AVX 寄存器复制：VEX.128.66.0F 28 /r（vmovapd xmm, xmm）。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source`：源寄存器。
+#### `X64Assembler::Vaddsd`（方法）
+
+```cpp
+void Vaddsd(X64XmmRegister destination, X64XmmRegister source1, X64XmmRegister source2)
+```
+
+AVX 标量双精度加法：dest = src1 + src2（vaddsd）。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source1`：第一源寄存器。
+- 参数 `source2`：第二源寄存器。
+#### `X64Assembler::Vaddsd`（方法）
+
+```cpp
+void Vaddsd(X64XmmRegister destination, X64XmmRegister source1, const X64Memory& source2)
+```
+
+AVX 标量双精度加法（内存源）：dest = src1 + m64。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source1`：第一源寄存器。
+- 参数 `source2`：第二源内存操作数。
+#### `X64Assembler::Vsubsd`（方法）
+
+```cpp
+void Vsubsd(X64XmmRegister destination, X64XmmRegister source1, X64XmmRegister source2)
+```
+
+AVX 标量双精度减法：dest = src1 - src2（vsubsd）。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source1`：第一源寄存器。
+- 参数 `source2`：第二源寄存器。
+#### `X64Assembler::Vsubsd`（方法）
+
+```cpp
+void Vsubsd(X64XmmRegister destination, X64XmmRegister source1, const X64Memory& source2)
+```
+
+AVX 标量双精度减法（内存源）：dest = src1 - m64。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source1`：第一源寄存器。
+- 参数 `source2`：第二源内存操作数。
+#### `X64Assembler::Vmulsd`（方法）
+
+```cpp
+void Vmulsd(X64XmmRegister destination, X64XmmRegister source1, X64XmmRegister source2)
+```
+
+AVX 标量双精度乘法：dest = src1 * src2（vmulsd）。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source1`：第一源寄存器。
+- 参数 `source2`：第二源寄存器。
+#### `X64Assembler::Vmulsd`（方法）
+
+```cpp
+void Vmulsd(X64XmmRegister destination, X64XmmRegister source1, const X64Memory& source2)
+```
+
+AVX 标量双精度乘法（内存源）：dest = src1 * m64。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source1`：第一源寄存器。
+- 参数 `source2`：第二源内存操作数。
+#### `X64Assembler::Vdivsd`（方法）
+
+```cpp
+void Vdivsd(X64XmmRegister destination, X64XmmRegister source1, X64XmmRegister source2)
+```
+
+AVX 标量双精度除法：dest = src1 / src2（vdivsd）。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source1`：第一源寄存器。
+- 参数 `source2`：第二源寄存器。
+#### `X64Assembler::Vdivsd`（方法）
+
+```cpp
+void Vdivsd(X64XmmRegister destination, X64XmmRegister source1, const X64Memory& source2)
+```
+
+AVX 标量双精度除法（内存源）：dest = src1 / m64。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source1`：第一源寄存器。
+- 参数 `source2`：第二源内存操作数。
+#### `X64Assembler::Vucomisd`（方法）
+
+```cpp
+void Vucomisd(X64XmmRegister left, X64XmmRegister right)
+```
+
+AVX 标量双精度无序比较：VUCOMISD left, right。
+
+- 参数 `left`：左操作数。
+- 参数 `right`：右操作数。
+#### `X64Assembler::Vucomisd`（方法）
+
+```cpp
+void Vucomisd(X64XmmRegister left, const X64Memory& right)
+```
+
+AVX 标量双精度无序比较（内存源）：VUCOMISD left, m64。
+
+- 参数 `left`：左操作数寄存器。
+- 参数 `right`：右操作数内存。
+#### `X64Assembler::Vxorpd`（方法）
+
+```cpp
+void Vxorpd(X64XmmRegister destination, X64XmmRegister source1, X64XmmRegister source2)
+```
+
+AVX 128 位按位异或：dest = src1 ^ src2（vxorpd）。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source1`：第一源寄存器。
+- 参数 `source2`：第二源寄存器。
+#### `X64Assembler::Vxorpd`（方法）
+
+```cpp
+void Vxorpd(X64XmmRegister destination, X64XmmRegister source1, const X64Memory& source2)
+```
+
+AVX 128 位按位异或（内存源）：dest = src1 ^ m128（符号位翻转）。
+
+- 参数 `destination`：目标寄存器。
+- 参数 `source1`：第一源寄存器。
+- 参数 `source2`：第二源内存操作数（16 字节可读）。
 #### `X64Assembler::Ret`（方法）
 
 ```cpp

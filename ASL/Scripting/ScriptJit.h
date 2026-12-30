@@ -62,6 +62,8 @@ namespace ASL::Scripting
         UInt64 InstrumentedBackEdges = 0;
         /// <summary>成功编译并加入缓存的循环数量。</summary>
         UInt64 CompiledLoops = 0;
+        /// <summary>其中使用 AVX2/VEX 路径编译的循环数量。</summary>
+        UInt64 Avx2CompiledLoops = 0;
         /// <summary>因超出受支持指令集而放弃编译的循环尝试次数。</summary>
         UInt64 UnsupportedLoops = 0;
         /// <summary>成功进入原生机器码执行的次数。</summary>
@@ -109,6 +111,8 @@ namespace ASL::Scripting
         JitCode Code;
         /// <summary>原生函数入口。</summary>
         ScriptJitLoopFunction Function = nullptr;
+        /// <summary>该循环是否使用 AVX2/VEX 指令路径生成（否则为 SSE2 路径）。</summary>
+        bool UsesAvx2 = false;
         /// <summary>常量池（双精度值；用于原生代码的常量装载）。</summary>
         std::vector<Float64> Constants;
         /// <summary>循环内使用的局部槽下标（升序去重）。</summary>
@@ -142,6 +146,13 @@ namespace ASL::Scripting
     public:
         /// <summary>静态工具类，禁止实例化。</summary>
         ScriptJitCompiler() = delete;
+
+        /// <summary>当前进程是否检测到 AVX2（决定生成 VEX 还是 SSE2 指令路径）。</summary>
+        /// <returns>支持 AVX2 时为 true。</returns>
+        [[nodiscard]] static bool Avx2Available() noexcept
+        {
+            return ASL::Detail::RuntimeHasAvx2();
+        }
 
         /// <summary>编译一个循环区域。</summary>
         /// <param name="chunk">字节码块。</param>
@@ -435,45 +446,37 @@ namespace ASL::Scripting
                     stackState.back() = ValueBoolean;
                     break;
                 case OpCode::Jump:
-                    if (in.A < 0 || static_cast<SizeType>(in.A) > chunk.Code.size() ||
-                        !pushState(static_cast<SizeType>(in.A), stackState))
+                    if (!stackState.empty() || in.A < 0 ||
+                        static_cast<SizeType>(in.A) > chunk.Code.size())
+                    {
+                        return nullptr;
+                    }
+                    if (!pushState(static_cast<SizeType>(in.A), stackState))
                     {
                         return nullptr;
                     }
                     continue;
                 case OpCode::JumpIfFalse:
-                case OpCode::JumpIfFalseKeep:
-                case OpCode::JumpIfTrueKeep:
                 {
-                    if (stackState.empty() || stackState.back() != ValueBoolean)
+                    if (stackState.size() != 1 || stackState[0] != ValueBoolean ||
+                        in.A < 0 || static_cast<SizeType>(in.A) > chunk.Code.size())
                     {
                         return nullptr;
                     }
-                    std::vector<UInt8> takenState = stackState;
-                    if (in.Op == OpCode::JumpIfFalse)
-                    {
-                        takenState.pop_back();
-                    }
-                    if (in.A < 0 || static_cast<SizeType>(in.A) > chunk.Code.size() ||
-                        !pushState(static_cast<SizeType>(in.A), takenState))
+                    const std::vector<UInt8> emptyState;
+                    if (!pushState(static_cast<SizeType>(in.A), emptyState))
                     {
                         return nullptr;
                     }
-                    std::vector<UInt8> fallState =
-                        in.Op == OpCode::JumpIfFalse ? takenState : stackState;
-                    if (ip == backEdgeIp)
-                    {
-                        if (!fallState.empty())
-                        {
-                            return nullptr;
-                        }
-                    }
-                    else if (!pushState(ip + 1, fallState))
+                    if (ip != backEdgeIp && !pushState(ip + 1, emptyState))
                     {
                         return nullptr;
                     }
                     continue;
                 }
+                case OpCode::JumpIfFalseKeep:
+                case OpCode::JumpIfTrueKeep:
+                    return nullptr;
                 default:
                     return nullptr;
                 }
@@ -515,12 +518,15 @@ namespace ASL::Scripting
                 return nullptr;
             }
 
-            // ---------------- 原生代码生成 ----------------
+            // ---------------- 原生代码生成（寄存器虚拟栈 + AVX2 / SSE2 双路径） ----------------
+            const bool useAvx2 = ASL::Detail::RuntimeHasAvx2();
             X64Assembler assembler;
-            assembler.Reserve(regionLength * 24 + 128);
+            assembler.Reserve(regionLength * 20 + 128);
 
+            // 常量池：0=0.0，1=1.0，2=符号位掩码（-0.0；后随 padding 供 128 位内存操作），
+            // 之后是循环引用的数值常量。
             std::vector<Float64> constantPool;
-            constantPool.reserve(8);
+            constantPool.reserve(16);
             constantPool.push_back(0.0);
             constantPool.push_back(1.0);
             {
@@ -529,6 +535,7 @@ namespace ASL::Scripting
                 std::memcpy(&signMask, &signBits, sizeof(signMask));
                 constantPool.push_back(signMask);
             }
+            constantPool.push_back(0.0);
             auto internConstant = [&](Float64 value) -> Int32
             {
                 UInt64 bits = 0;
@@ -566,144 +573,615 @@ namespace ASL::Scripting
                 return chunkConstantMap[static_cast<SizeType>(chunkIndex)];
             };
 
-            SizeType maxStackDepth = 0;
-            for (const std::vector<UInt8>& state : states)
+            const Int32 totalSlots = localSlotBase + globalSlotCount;
+            // 统计槽访问频度，最多把 3 个最热槽固定到 XMM3..XMM5；其余槽保持内存位置。
+            std::vector<Int32> slotScore(static_cast<SizeType>(totalSlots), 0);
+            auto addScore = [&](Int32 slot, Int32 weight)
             {
-                if (state.size() > maxStackDepth)
+                if (slot >= 0 && slot < totalSlots)
                 {
-                    maxStackDepth = state.size();
+                    slotScore[static_cast<SizeType>(slot)] += weight;
                 }
-            }
-            const SizeType frameSize = ((maxStackDepth * 8 + 15) / 16) * 16;
-            const X64Register argRegister = X64Abi::ArgumentRegister(0);
-
-            std::vector<SizeType> ipLabels(regionLength);
+            };
             for (SizeType i = 0; i < regionLength; ++i)
             {
-                ipLabels[i] = assembler.CreateLabel();
-            }
-            const SizeType epilogueLabel = assembler.CreateLabel();
-            const SizeType yieldLabel = assembler.CreateLabel();
-
-            // 序言：R10 = 槽数组，R11 = 常量池，R8 = 步数上限阈值，R9 = 已执行步数。
-            assembler.Mov(X64Register::R10, X64Memory::At(argRegister, 0));
-            assembler.Mov(X64Register::R11, X64Memory::At(argRegister, 8));
-            assembler.Mov(X64Register::R8, X64Memory::At(argRegister, 32));
-            assembler.Xor(X64Register::R9, X64Register::R9);
-            if (frameSize > 0)
-            {
-                assembler.SubImm(X64Register::Rsp, static_cast<Int64>(frameSize));
-            }
-
-            auto loadSlot = [&](X64XmmRegister xmm, Int32 slot)
-            {
-                assembler.Movsd(xmm, X64Memory::At(X64Register::R10,
-                                                   static_cast<Int32>(slot * 8)));
-            };
-            auto storeSlot = [&](Int32 slot, X64XmmRegister xmm)
-            {
-                assembler.Movsd(X64Memory::At(X64Register::R10,
-                                              static_cast<Int32>(slot * 8)),
-                                xmm);
-            };
-            auto loadConstant = [&](X64XmmRegister xmm, Int32 index)
-            {
-                assembler.Movsd(xmm, X64Memory::At(X64Register::R11,
-                                                   static_cast<Int32>(index * 8)));
-            };
-            auto loadStack = [&](X64XmmRegister xmm, Int32 depth)
-            {
-                assembler.Movsd(xmm, X64Memory::At(X64Register::Rsp,
-                                                   static_cast<Int32>(depth * 8)));
-            };
-            auto storeStack = [&](Int32 depth, X64XmmRegister xmm)
-            {
-                assembler.Movsd(X64Memory::At(X64Register::Rsp,
-                                              static_cast<Int32>(depth * 8)),
-                                xmm);
-            };
-            auto emitExit = [&](Int64 targetIp)
-            {
-                assembler.MovImm(X64Register::Rax, targetIp);
-                assembler.Mov(X64Memory::At(argRegister, 16), X64Register::Rax);
-                assembler.Jump(epilogueLabel);
-            };
-            auto emitBranchTo = [&](Int32 targetIp)
-            {
-                if (targetIp >= static_cast<Int32>(headerIp) &&
-                    targetIp <= static_cast<Int32>(backEdgeIp))
+                const Instruction& in = chunk.Code[headerIp + i];
+                switch (in.Op)
                 {
-                    if (static_cast<SizeType>(targetIp) == headerIp)
+                case OpCode::GetLocal:
+                case OpCode::SetLocal:
+                case OpCode::SetLocalDiscard:
+                case OpCode::CompareLocalConst:
+                    addScore(in.A, 2);
+                    break;
+                case OpCode::IncLocal:
+                    addScore(in.A, 3);
+                    break;
+                case OpCode::AddLocalLocal:
+                case OpCode::SubLocalLocal:
+                case OpCode::MulLocalLocal:
+                {
+                    const UInt32 packed = static_cast<UInt32>(in.B);
+                    addScore(in.A, 3);
+                    addScore(static_cast<Int32>((packed >> 16) & 0xFFFFu), 1);
+                    addScore(static_cast<Int32>(packed & 0xFFFFu), 1);
+                    break;
+                }
+                case OpCode::GetGlobal:
+                case OpCode::SetGlobal:
+                case OpCode::SetGlobalDiscard:
+                    addScore(localSlotBase + in.A, 2);
+                    break;
+                default:
+                    break;
+                }
+            }
+            std::vector<Int32> slotOrder;
+            for (Int32 slot = 0; slot < totalSlots; ++slot)
+            {
+                if (slotScore[static_cast<SizeType>(slot)] > 0)
+                {
+                    slotOrder.push_back(slot);
+                }
+            }
+            std::sort(slotOrder.begin(), slotOrder.end(),
+                      [&](Int32 a, Int32 b)
+                      { return slotScore[static_cast<SizeType>(a)] >
+                               slotScore[static_cast<SizeType>(b)]; });
+            std::vector<Int32> slotXmm(static_cast<SizeType>(totalSlots), -1);
+            std::vector<Int32> registerSlots;
+            bool reservedRegister[6] = {false, false, false, false, false, false};
+            for (Int32 slot : slotOrder)
+            {
+                if (registerSlots.size() >= 3)
+                {
+                    break;
+                }
+                const Int32 xmmIndex = 5 - static_cast<Int32>(registerSlots.size());
+                slotXmm[static_cast<SizeType>(slot)] = xmmIndex;
+                reservedRegister[xmmIndex] = true;
+                registerSlots.push_back(slot);
+            }
+            bool tempUsed[6] = {false, false, false, false, false, false};
+            bool encodeFailed = false;
+            auto XmmOf = [](Int32 index) noexcept
+            { return static_cast<X64XmmRegister>(index); };
+            auto acquireTemp = [&]() -> Int32
+            {
+                for (Int32 index = 0; index < 6; ++index)
+                {
+                    if (!reservedRegister[index] && !tempUsed[index])
                     {
-                        // 回边预算检查：R9 > StepLimit 时让出给解释器精确记账。
-                        assembler.Cmp(X64Register::R9, X64Register::R8);
-                        assembler.JumpIf(X64Condition::Above, yieldLabel);
+                        tempUsed[index] = true;
+                        return index;
                     }
-                    assembler.Jump(ipLabels[static_cast<SizeType>(targetIp) - headerIp]);
+                }
+                encodeFailed = true;
+                return 0;
+            };
+            auto releaseTemp = [&](Int32 index)
+            {
+                if (index >= 0 && index < 6 && !reservedRegister[index])
+                {
+                    tempUsed[index] = false;
+                }
+            };
+
+            enum class LocKind : UInt8
+            {
+                SlotReg,
+                SlotMem,
+                Temp,
+                ConstMem,
+            };
+            struct ValueLoc final
+            {
+                LocKind Kind = LocKind::Temp;
+                Int32 Slot = 0;
+                Int32 Reg = 0;
+                Int32 ConstIndex = 0;
+            };
+            auto MakeSlotLoc = [&](Int32 slot) -> ValueLoc
+            {
+                const Int32 xmmIndex = slotXmm[static_cast<SizeType>(slot)];
+                if (xmmIndex >= 0)
+                {
+                    return ValueLoc{LocKind::SlotReg, slot, xmmIndex, 0};
+                }
+                return ValueLoc{LocKind::SlotMem, slot, 0, 0};
+            };
+            auto MakeTempLoc = [](Int32 reg) -> ValueLoc
+            { return ValueLoc{LocKind::Temp, 0, reg, 0}; };
+            auto MakeConstLoc = [](Int32 index) -> ValueLoc
+            { return ValueLoc{LocKind::ConstMem, 0, 0, index}; };
+            auto LocMemory = [&](const ValueLoc& loc) -> X64Memory
+            {
+                if (loc.Kind == LocKind::SlotMem)
+                {
+                    return X64Memory::At(X64Register::R10, loc.Slot * 8);
+                }
+                return X64Memory::At(X64Register::R11, loc.ConstIndex * 8);
+            };
+            auto SlotMemory = [](Int32 slot) -> X64Memory
+            { return X64Memory::At(X64Register::R10, slot * 8); };
+            auto ConstantMemory = [](Int32 index) -> X64Memory
+            { return X64Memory::At(X64Register::R11, index * 8); };
+
+            auto emitMoveReg = [&](Int32 destination, Int32 source)
+            {
+                if (destination == source)
+                {
+                    return;
+                }
+                if (useAvx2)
+                {
+                    assembler.Vmovapd(XmmOf(destination), XmmOf(source));
                 }
                 else
                 {
-                    emitExit(static_cast<Int64>(static_cast<SizeType>(targetIp)));
+                    assembler.Movsd(XmmOf(destination), XmmOf(source));
                 }
             };
-            auto emitCompareBranch = [&](UInt32 kind, X64XmmRegister left,
-                                         X64XmmRegister right, SizeType trueLabel,
-                                         SizeType falseLabel)
+            auto emitLoadReg = [&](Int32 destination, const ValueLoc& loc)
             {
+                if (loc.Kind == LocKind::Temp || loc.Kind == LocKind::SlotReg)
+                {
+                    emitMoveReg(destination, loc.Reg);
+                    return;
+                }
+                if (useAvx2)
+                {
+                    assembler.Vmovsd(XmmOf(destination), LocMemory(loc));
+                }
+                else
+                {
+                    assembler.Movsd(XmmOf(destination), LocMemory(loc));
+                }
+            };
+            auto emitLoadConstant = [&](Int32 destination, Int32 constantIndex)
+            {
+                if (useAvx2)
+                {
+                    assembler.Vmovsd(XmmOf(destination), ConstantMemory(constantIndex));
+                }
+                else
+                {
+                    assembler.Movsd(XmmOf(destination), ConstantMemory(constantIndex));
+                }
+            };
+            auto releaseLoc = [&](const ValueLoc& loc)
+            {
+                if (loc.Kind == LocKind::Temp)
+                {
+                    releaseTemp(loc.Reg);
+                }
+            };
+            std::vector<ValueLoc> vstack;
+            auto materializeSlotRefs = [&](Int32 slot)
+            {
+                for (ValueLoc& loc : vstack)
+                {
+                    if ((loc.Kind == LocKind::SlotReg || loc.Kind == LocKind::SlotMem) &&
+                        loc.Slot == slot)
+                    {
+                        const Int32 temp = acquireTemp();
+                        if (encodeFailed)
+                        {
+                            return;
+                        }
+                        emitLoadReg(temp, loc);
+                        loc = MakeTempLoc(temp);
+                    }
+                }
+            };
+            auto emitStoreSlotValue = [&](Int32 slot, const ValueLoc& value)
+            {
+                const bool sameSlotLoc =
+                    (value.Kind == LocKind::SlotReg || value.Kind == LocKind::SlotMem) &&
+                    value.Slot == slot;
+                if (sameSlotLoc)
+                {
+                    return;
+                }
+                const Int32 slotReg = slotXmm[static_cast<SizeType>(slot)];
+                const X64Memory slotMem = SlotMemory(slot);
+                if (slotReg >= 0)
+                {
+                    if (value.Kind == LocKind::SlotReg || value.Kind == LocKind::Temp)
+                    {
+                        emitMoveReg(slotReg, value.Reg);
+                    }
+                    else if (useAvx2)
+                    {
+                        assembler.Vmovsd(XmmOf(slotReg), LocMemory(value));
+                    }
+                    else
+                    {
+                        assembler.Movsd(XmmOf(slotReg), LocMemory(value));
+                    }
+                    return;
+                }
+                if (value.Kind == LocKind::SlotReg || value.Kind == LocKind::Temp)
+                {
+                    if (useAvx2)
+                    {
+                        assembler.Vmovsd(slotMem, XmmOf(value.Reg));
+                    }
+                    else
+                    {
+                        assembler.Movsd(slotMem, XmmOf(value.Reg));
+                    }
+                    return;
+                }
+                const Int32 temp = acquireTemp();
+                if (encodeFailed)
+                {
+                    return;
+                }
+                emitLoadReg(temp, value);
+                if (useAvx2)
+                {
+                    assembler.Vmovsd(slotMem, XmmOf(temp));
+                }
+                else
+                {
+                    assembler.Movsd(slotMem, XmmOf(temp));
+                }
+                releaseTemp(temp);
+            };
+
+            auto emitArithmetic = [&](OpCode op, ValueLoc lhs, ValueLoc rhs) -> ValueLoc
+            {
+                Int32 lhsReg = 0;
+                bool lhsOwnedTemp = false;
+                if (lhs.Kind == LocKind::Temp || lhs.Kind == LocKind::SlotReg)
+                {
+                    lhsReg = lhs.Reg;
+                    lhsOwnedTemp = (lhs.Kind == LocKind::Temp);
+                }
+                else
+                {
+                    lhsReg = acquireTemp();
+                    if (encodeFailed)
+                    {
+                        return MakeTempLoc(0);
+                    }
+                    emitLoadReg(lhsReg, lhs);
+                    lhsOwnedTemp = true;
+                }
+                Int32 dest = 0;
+                bool transferredRhsTemp = false;
+                if (lhsOwnedTemp)
+                {
+                    dest = lhsReg;
+                }
+                else if (useAvx2 && rhs.Kind == LocKind::Temp)
+                {
+                    dest = rhs.Reg;
+                    transferredRhsTemp = true;
+                }
+                else
+                {
+                    dest = acquireTemp();
+                    if (encodeFailed)
+                    {
+                        return MakeTempLoc(0);
+                    }
+                    if (!useAvx2)
+                    {
+                        emitMoveReg(dest, lhsReg);
+                        lhsReg = dest;
+                    }
+                }
+                const bool rhsIsMemory =
+                    rhs.Kind == LocKind::SlotMem || rhs.Kind == LocKind::ConstMem;
+                switch (op)
+                {
+                case OpCode::Add:
+                    if (useAvx2)
+                    {
+                        if (rhsIsMemory)
+                        {
+                            assembler.Vaddsd(XmmOf(dest), XmmOf(lhsReg), LocMemory(rhs));
+                        }
+                        else
+                        {
+                            assembler.Vaddsd(XmmOf(dest), XmmOf(lhsReg), XmmOf(rhs.Reg));
+                        }
+                    }
+                    else if (rhsIsMemory)
+                    {
+                        assembler.Addsd(XmmOf(dest), LocMemory(rhs));
+                    }
+                    else
+                    {
+                        assembler.Addsd(XmmOf(dest), XmmOf(rhs.Reg));
+                    }
+                    break;
+                case OpCode::Sub:
+                    if (useAvx2)
+                    {
+                        if (rhsIsMemory)
+                        {
+                            assembler.Vsubsd(XmmOf(dest), XmmOf(lhsReg), LocMemory(rhs));
+                        }
+                        else
+                        {
+                            assembler.Vsubsd(XmmOf(dest), XmmOf(lhsReg), XmmOf(rhs.Reg));
+                        }
+                    }
+                    else if (rhsIsMemory)
+                    {
+                        assembler.Subsd(XmmOf(dest), LocMemory(rhs));
+                    }
+                    else
+                    {
+                        assembler.Subsd(XmmOf(dest), XmmOf(rhs.Reg));
+                    }
+                    break;
+                case OpCode::Mul:
+                    if (useAvx2)
+                    {
+                        if (rhsIsMemory)
+                        {
+                            assembler.Vmulsd(XmmOf(dest), XmmOf(lhsReg), LocMemory(rhs));
+                        }
+                        else
+                        {
+                            assembler.Vmulsd(XmmOf(dest), XmmOf(lhsReg), XmmOf(rhs.Reg));
+                        }
+                    }
+                    else if (rhsIsMemory)
+                    {
+                        assembler.Mulsd(XmmOf(dest), LocMemory(rhs));
+                    }
+                    else
+                    {
+                        assembler.Mulsd(XmmOf(dest), XmmOf(rhs.Reg));
+                    }
+                    break;
+                default:
+                    if (useAvx2)
+                    {
+                        if (rhsIsMemory)
+                        {
+                            assembler.Vdivsd(XmmOf(dest), XmmOf(lhsReg), LocMemory(rhs));
+                        }
+                        else
+                        {
+                            assembler.Vdivsd(XmmOf(dest), XmmOf(lhsReg), XmmOf(rhs.Reg));
+                        }
+                    }
+                    else if (rhsIsMemory)
+                    {
+                        assembler.Divsd(XmmOf(dest), LocMemory(rhs));
+                    }
+                    else
+                    {
+                        assembler.Divsd(XmmOf(dest), XmmOf(rhs.Reg));
+                    }
+                    break;
+                }
+                if (rhs.Kind == LocKind::Temp && !transferredRhsTemp)
+                {
+                    releaseTemp(rhs.Reg);
+                }
+                return MakeTempLoc(dest);
+            };
+
+            auto emitUnaryNeg = [&](ValueLoc value) -> ValueLoc
+            {
+                Int32 dest = 0;
+                if (value.Kind == LocKind::Temp)
+                {
+                    dest = value.Reg;
+                }
+                else
+                {
+                    dest = acquireTemp();
+                    if (encodeFailed)
+                    {
+                        return MakeTempLoc(0);
+                    }
+                    emitLoadReg(dest, value);
+                }
+                const X64Memory maskMemory = ConstantMemory(2);
+                if (useAvx2)
+                {
+                    assembler.Vxorpd(XmmOf(dest), XmmOf(dest), maskMemory);
+                }
+                else
+                {
+                    assembler.Xorpd(XmmOf(dest), maskMemory);
+                }
+                return MakeTempLoc(dest);
+            };
+
+            auto emitConditionalJump = [&](UInt32 kind, ValueLoc lhs, ValueLoc rhs,
+                                           bool jumpWhenTrue, SizeType targetLabel)
+            {
+                Int32 leftReg = 0;
+                Int32 acquired = -1;
+                if (lhs.Kind == LocKind::Temp || lhs.Kind == LocKind::SlotReg)
+                {
+                    leftReg = lhs.Reg;
+                }
+                else
+                {
+                    acquired = acquireTemp();
+                    if (encodeFailed)
+                    {
+                        return;
+                    }
+                    leftReg = acquired;
+                    emitLoadReg(acquired, lhs);
+                }
+                const bool rhsIsMemory =
+                    rhs.Kind == LocKind::SlotMem || rhs.Kind == LocKind::ConstMem;
+                if (useAvx2)
+                {
+                    if (rhsIsMemory)
+                    {
+                        assembler.Vucomisd(XmmOf(leftReg), LocMemory(rhs));
+                    }
+                    else
+                    {
+                        assembler.Vucomisd(XmmOf(leftReg), XmmOf(rhs.Reg));
+                    }
+                }
+                else if (rhsIsMemory)
+                {
+                    assembler.Ucomisd(XmmOf(leftReg), LocMemory(rhs));
+                }
+                else
+                {
+                    assembler.Ucomisd(XmmOf(leftReg), XmmOf(rhs.Reg));
+                }
+                auto jumpTarget = [&](X64Condition condition)
+                { assembler.JumpIf(condition, targetLabel); };
+                auto jumpIf = [&](X64Condition condition, SizeType label)
+                { assembler.JumpIf(condition, label); };
                 switch (kind)
                 {
                 case 0:  // <
-                    assembler.Ucomisd(right, left);
-                    assembler.JumpIf(X64Condition::Above, trueLabel);
-                    assembler.Jump(falseLabel);
+                    if (jumpWhenTrue)
+                    {
+                        const SizeType skip = assembler.CreateLabel();
+                        jumpIf(X64Condition::Parity, skip);
+                        jumpTarget(X64Condition::Below);
+                        (void)assembler.BindLabel(skip);
+                    }
+                    else
+                    {
+                        jumpTarget(X64Condition::Parity);
+                        jumpTarget(X64Condition::AboveOrEqual);
+                    }
                     break;
                 case 1:  // <=
-                    assembler.Ucomisd(right, left);
-                    assembler.JumpIf(X64Condition::AboveOrEqual, trueLabel);
-                    assembler.Jump(falseLabel);
+                    if (jumpWhenTrue)
+                    {
+                        const SizeType skip = assembler.CreateLabel();
+                        jumpIf(X64Condition::Parity, skip);
+                        jumpTarget(X64Condition::BelowOrEqual);
+                        (void)assembler.BindLabel(skip);
+                    }
+                    else
+                    {
+                        jumpTarget(X64Condition::Parity);
+                        jumpTarget(X64Condition::Above);
+                    }
                     break;
                 case 2:  // >
-                    assembler.Ucomisd(left, right);
-                    assembler.JumpIf(X64Condition::Above, trueLabel);
-                    assembler.Jump(falseLabel);
+                    if (jumpWhenTrue)
+                    {
+                        jumpTarget(X64Condition::Above);
+                    }
+                    else
+                    {
+                        jumpTarget(X64Condition::Parity);
+                        jumpTarget(X64Condition::BelowOrEqual);
+                    }
                     break;
                 case 3:  // >=
-                    assembler.Ucomisd(left, right);
-                    assembler.JumpIf(X64Condition::AboveOrEqual, trueLabel);
-                    assembler.Jump(falseLabel);
+                    if (jumpWhenTrue)
+                    {
+                        jumpTarget(X64Condition::AboveOrEqual);
+                    }
+                    else
+                    {
+                        jumpTarget(X64Condition::Below);
+                    }
                     break;
                 case 4:
                 case 6:  // == / ===
-                    assembler.Ucomisd(left, right);
-                    assembler.JumpIf(X64Condition::Parity, falseLabel);
-                    assembler.JumpIf(X64Condition::Equal, trueLabel);
-                    assembler.Jump(falseLabel);
+                    if (jumpWhenTrue)
+                    {
+                        const SizeType skip = assembler.CreateLabel();
+                        jumpIf(X64Condition::Parity, skip);
+                        jumpTarget(X64Condition::Equal);
+                        (void)assembler.BindLabel(skip);
+                    }
+                    else
+                    {
+                        jumpTarget(X64Condition::Parity);
+                        jumpTarget(X64Condition::NotEqual);
+                    }
                     break;
-                case 5:
-                case 7:  // != / !==
-                    assembler.Ucomisd(left, right);
-                    assembler.JumpIf(X64Condition::Parity, trueLabel);
-                    assembler.JumpIf(X64Condition::NotEqual, trueLabel);
-                    assembler.Jump(falseLabel);
-                    break;
-                default:
-                    assembler.Jump(falseLabel);
+                default:  // != / !==
+                    if (jumpWhenTrue)
+                    {
+                        jumpTarget(X64Condition::Parity);
+                        jumpTarget(X64Condition::NotEqual);
+                    }
+                    else
+                    {
+                        const SizeType skip = assembler.CreateLabel();
+                        jumpIf(X64Condition::NotEqual, skip);
+                        jumpIf(X64Condition::Parity, skip);
+                        assembler.Jump(targetLabel);
+                        (void)assembler.BindLabel(skip);
+                    }
                     break;
                 }
+                if (acquired >= 0)
+                {
+                    releaseTemp(acquired);
+                }
             };
-            auto emitCompareBool = [&](UInt32 kind, X64XmmRegister left,
-                                       X64XmmRegister right, Int32 outputDepth)
+
+            auto emitCompareResult = [&](UInt32 kind, ValueLoc lhs, ValueLoc rhs) -> ValueLoc
             {
-                loadConstant(X64XmmRegister::Xmm2, 0);
-                storeStack(outputDepth, X64XmmRegister::Xmm2);
+                const Int32 dest = acquireTemp();
+                if (encodeFailed)
+                {
+                    return MakeTempLoc(0);
+                }
+                emitLoadConstant(dest, 0);
                 const SizeType trueLabel = assembler.CreateLabel();
                 const SizeType endLabel = assembler.CreateLabel();
-                emitCompareBranch(kind, left, right, trueLabel, endLabel);
+                emitConditionalJump(kind, lhs, rhs, true, trueLabel);
+                assembler.Jump(endLabel);
                 (void)assembler.BindLabel(trueLabel);
-                loadConstant(X64XmmRegister::Xmm2, 1);
-                storeStack(outputDepth, X64XmmRegister::Xmm2);
+                emitLoadConstant(dest, 1);
                 (void)assembler.BindLabel(endLabel);
+                return MakeTempLoc(dest);
             };
+
+            auto emitBoolJump = [&](ValueLoc condition, bool jumpWhenTrue, SizeType targetLabel)
+            {
+                Int32 reg = 0;
+                Int32 acquired = -1;
+                if (condition.Kind == LocKind::Temp || condition.Kind == LocKind::SlotReg)
+                {
+                    reg = condition.Reg;
+                }
+                else
+                {
+                    acquired = acquireTemp();
+                    if (encodeFailed)
+                    {
+                        return;
+                    }
+                    reg = acquired;
+                    emitLoadReg(acquired, condition);
+                }
+                if (useAvx2)
+                {
+                    assembler.Vucomisd(XmmOf(reg), ConstantMemory(0));
+                }
+                else
+                {
+                    assembler.Ucomisd(XmmOf(reg), ConstantMemory(0));
+                }
+                assembler.JumpIf(jumpWhenTrue ? X64Condition::NotEqual
+                                              : X64Condition::Equal,
+                                 targetLabel);
+                if (acquired >= 0)
+                {
+                    releaseTemp(acquired);
+                }
+            };
+
             auto compareKindOf = [](OpCode op) -> UInt32
             {
                 switch (op)
@@ -718,14 +1196,151 @@ namespace ASL::Scripting
                 default: return 7;
                 }
             };
+            auto isCompareOp = [](OpCode op) -> bool
+            {
+                switch (op)
+                {
+                case OpCode::Less:
+                case OpCode::LessEqual:
+                case OpCode::Greater:
+                case OpCode::GreaterEqual:
+                case OpCode::Equal:
+                case OpCode::NotEqual:
+                case OpCode::StrictEqual:
+                case OpCode::StrictNotEqual:
+                    return true;
+                default:
+                    return false;
+                }
+            };
 
+            const X64Register argRegister = X64Abi::ArgumentRegister(0);
+            std::vector<SizeType> ipLabels(regionLength);
             for (SizeType i = 0; i < regionLength; ++i)
+            {
+                ipLabels[i] = assembler.CreateLabel();
+            }
+            const SizeType epilogueLabel = assembler.CreateLabel();
+            const SizeType yieldLabel = assembler.CreateLabel();
+            const SizeType noLabel = static_cast<SizeType>(-1);
+            SizeType headerLanderLabel = noLabel;
+            std::vector<std::pair<Int64, SizeType>> exitStubs;
+            auto exitStubLabel = [&](Int64 targetIp) -> SizeType
+            {
+                for (const std::pair<Int64, SizeType>& stub : exitStubs)
+                {
+                    if (stub.first == targetIp)
+                    {
+                        return stub.second;
+                    }
+                }
+                const SizeType label = assembler.CreateLabel();
+                exitStubs.emplace_back(targetIp, label);
+                return label;
+            };
+            auto branchTargetLabel = [&](Int64 targetIp) -> SizeType
+            {
+                if (targetIp >= static_cast<Int64>(headerIp) &&
+                    targetIp <= static_cast<Int64>(backEdgeIp))
+                {
+                    if (static_cast<SizeType>(targetIp) == headerIp)
+                    {
+                        if (headerLanderLabel == noLabel)
+                        {
+                            headerLanderLabel = assembler.CreateLabel();
+                        }
+                        return headerLanderLabel;
+                    }
+                    return ipLabels[static_cast<SizeType>(targetIp) - headerIp];
+                }
+                return exitStubLabel(targetIp);
+            };
+
+            // 序言：R10 = 槽数组，R11 = 常量池，R8 = 步数上限阈值，R9 = 已执行步数；
+            // 已分配的槽寄存器从槽数组装载。
+            assembler.Mov(X64Register::R10, X64Memory::At(argRegister, 0));
+            assembler.Mov(X64Register::R11, X64Memory::At(argRegister, 8));
+            assembler.Mov(X64Register::R8, X64Memory::At(argRegister, 32));
+            assembler.Xor(X64Register::R9, X64Register::R9);
+            for (Int32 slot : registerSlots)
+            {
+                const Int32 xmmIndex = slotXmm[static_cast<SizeType>(slot)];
+                if (useAvx2)
+                {
+                    assembler.Vmovsd(XmmOf(xmmIndex), SlotMemory(slot));
+                }
+                else
+                {
+                    assembler.Movsd(XmmOf(xmmIndex), SlotMemory(slot));
+                }
+            }
+
+            SizeType i = 0;
+            while (i < regionLength)
             {
                 const SizeType ip = headerIp + i;
                 const Instruction& in = chunk.Code[ip];
-                const Int32 depth = static_cast<Int32>(states[i].size());
                 (void)assembler.BindLabel(ipLabels[i]);
-                assembler.AddImm(X64Register::R9, 1);  // 插装：每条指令记一步
+                if (vstack.size() != states[i].size())
+                {
+                    return nullptr;
+                }
+
+                // ---- 融合：比较 + JumpIfFalse 直接条件分支，不物化布尔值 ----
+                if (i + 1 < regionLength &&
+                    chunk.Code[headerIp + i + 1].Op == OpCode::JumpIfFalse &&
+                    (in.Op == OpCode::CompareLocalConst || isCompareOp(in.Op)))
+                {
+                    (void)assembler.BindLabel(ipLabels[i + 1]);
+                    assembler.AddImm(X64Register::R9, 2);
+                    const Instruction& branch = chunk.Code[headerIp + i + 1];
+                    if (branch.A < 0 ||
+                        static_cast<SizeType>(branch.A) > chunk.Code.size())
+                    {
+                        return nullptr;
+                    }
+                    const SizeType targetLabel =
+                        branchTargetLabel(static_cast<Int64>(branch.A));
+                    if (in.Op == OpCode::CompareLocalConst)
+                    {
+                        const UInt32 packed = static_cast<UInt32>(in.B);
+                        const Int32 constantIndex =
+                            mapChunkConstant(static_cast<Int32>(packed >> 4));
+                        if (constantIndex < 0)
+                        {
+                            return nullptr;
+                        }
+                        emitConditionalJump(packed & 0xFu, MakeSlotLoc(in.A),
+                                            MakeConstLoc(constantIndex), false, targetLabel);
+                    }
+                    else
+                    {
+                        if (vstack.size() < 2)
+                        {
+                            return nullptr;
+                        }
+                        const ValueLoc rhs = vstack.back();
+                        vstack.pop_back();
+                        const ValueLoc lhs = vstack.back();
+                        vstack.pop_back();
+                        emitConditionalJump(compareKindOf(in.Op), lhs, rhs, false,
+                                            targetLabel);
+                        releaseLoc(lhs);
+                        releaseLoc(rhs);
+                    }
+                    if (encodeFailed || assembler.Failed())
+                    {
+                        return nullptr;
+                    }
+                    if (!vstack.empty())
+                    {
+                        return nullptr;
+                    }
+                    i += 2;
+                    continue;
+                }
+
+                assembler.AddImm(X64Register::R9, 1);
                 switch (in.Op)
                 {
                 case OpCode::Constant:
@@ -735,46 +1350,151 @@ namespace ASL::Scripting
                     {
                         return nullptr;
                     }
-                    loadConstant(X64XmmRegister::Xmm0, index);
-                    storeStack(depth, X64XmmRegister::Xmm0);
+                    vstack.push_back(MakeConstLoc(index));
                     break;
                 }
                 case OpCode::True:
+                    vstack.push_back(MakeConstLoc(1));
+                    break;
                 case OpCode::False:
-                    loadConstant(X64XmmRegister::Xmm0, in.Op == OpCode::True ? 1 : 0);
-                    storeStack(depth, X64XmmRegister::Xmm0);
-                    break;
-                case OpCode::Dup:
-                    loadStack(X64XmmRegister::Xmm0, depth - 1);
-                    storeStack(depth, X64XmmRegister::Xmm0);
-                    break;
-                case OpCode::Pop:
+                    vstack.push_back(MakeConstLoc(0));
                     break;
                 case OpCode::GetLocal:
-                    loadSlot(X64XmmRegister::Xmm0, in.A);
-                    storeStack(depth, X64XmmRegister::Xmm0);
+                    vstack.push_back(MakeSlotLoc(in.A));
                     break;
                 case OpCode::GetGlobal:
-                    loadSlot(X64XmmRegister::Xmm0, localSlotBase + in.A);
-                    storeStack(depth, X64XmmRegister::Xmm0);
+                    vstack.push_back(MakeSlotLoc(localSlotBase + in.A));
                     break;
+                case OpCode::Dup:
+                {
+                    if (vstack.empty())
+                    {
+                        return nullptr;
+                    }
+                    const ValueLoc top = vstack.back();
+                    if (top.Kind == LocKind::ConstMem)
+                    {
+                        vstack.push_back(top);
+                    }
+                    else
+                    {
+                        const Int32 temp = acquireTemp();
+                        if (encodeFailed)
+                        {
+                            return nullptr;
+                        }
+                        emitLoadReg(temp, top);
+                        vstack.push_back(MakeTempLoc(temp));
+                    }
+                    break;
+                }
+                case OpCode::Pop:
+                {
+                    if (vstack.empty())
+                    {
+                        return nullptr;
+                    }
+                    const ValueLoc top = vstack.back();
+                    vstack.pop_back();
+                    releaseLoc(top);
+                    break;
+                }
                 case OpCode::SetLocal:
                 case OpCode::SetLocalDiscard:
-                    loadStack(X64XmmRegister::Xmm0, depth - 1);
-                    storeSlot(in.A, X64XmmRegister::Xmm0);
-                    break;
                 case OpCode::SetGlobal:
                 case OpCode::SetGlobalDiscard:
-                    loadStack(X64XmmRegister::Xmm0, depth - 1);
-                    storeSlot(localSlotBase + in.A, X64XmmRegister::Xmm0);
+                {
+                    const bool discard = in.Op == OpCode::SetLocalDiscard ||
+                                         in.Op == OpCode::SetGlobalDiscard;
+                    const bool global = in.Op == OpCode::SetGlobal ||
+                                        in.Op == OpCode::SetGlobalDiscard;
+                    const Int32 targetSlot = global ? localSlotBase + in.A : in.A;
+                    if (targetSlot < 0 || targetSlot >= totalSlots || vstack.empty())
+                    {
+                        return nullptr;
+                    }
+                    const ValueLoc value = vstack.back();
+                    const bool sameSlotRef =
+                        (value.Kind == LocKind::SlotReg || value.Kind == LocKind::SlotMem) &&
+                        value.Slot == targetSlot;
+                    if (discard)
+                    {
+                        vstack.pop_back();
+                    }
+                    if (!sameSlotRef)
+                    {
+                        materializeSlotRefs(targetSlot);
+                        if (encodeFailed)
+                        {
+                            return nullptr;
+                        }
+                        emitStoreSlotValue(targetSlot, value);
+                    }
+                    if (discard)
+                    {
+                        releaseLoc(value);
+                    }
                     break;
+                }
                 case OpCode::IncLocal:
                 {
+                    if (in.A < 0 || in.A >= localSlotBase)
+                    {
+                        return nullptr;
+                    }
                     const Int32 deltaIndex = internConstant(static_cast<Float64>(in.B));
-                    loadSlot(X64XmmRegister::Xmm0, in.A);
-                    loadConstant(X64XmmRegister::Xmm1, deltaIndex);
-                    assembler.Addsd(X64XmmRegister::Xmm0, X64XmmRegister::Xmm1);
-                    storeSlot(in.A, X64XmmRegister::Xmm0);
+                    materializeSlotRefs(in.A);
+                    if (encodeFailed)
+                    {
+                        return nullptr;
+                    }
+                    const Int32 slotReg = slotXmm[static_cast<SizeType>(in.A)];
+                    if (slotReg >= 0)
+                    {
+                        if (useAvx2)
+                        {
+                            assembler.Vaddsd(XmmOf(slotReg), XmmOf(slotReg),
+                                             ConstantMemory(deltaIndex));
+                        }
+                        else
+                        {
+                            assembler.Addsd(XmmOf(slotReg), ConstantMemory(deltaIndex));
+                        }
+                    }
+                    else
+                    {
+                        const Int32 temp = acquireTemp();
+                        if (encodeFailed)
+                        {
+                            return nullptr;
+                        }
+                        if (useAvx2)
+                        {
+                            assembler.Vmovsd(XmmOf(temp), SlotMemory(in.A));
+                        }
+                        else
+                        {
+                            assembler.Movsd(XmmOf(temp), SlotMemory(in.A));
+                        }
+                        if (useAvx2)
+                        {
+                            assembler.Vaddsd(XmmOf(temp), XmmOf(temp),
+                                             ConstantMemory(deltaIndex));
+                        }
+                        else
+                        {
+                            assembler.Addsd(XmmOf(temp), ConstantMemory(deltaIndex));
+                        }
+                        if (useAvx2)
+                        {
+                            assembler.Vmovsd(SlotMemory(in.A), XmmOf(temp));
+                        }
+                        else
+                        {
+                            assembler.Movsd(SlotMemory(in.A), XmmOf(temp));
+                        }
+                        releaseTemp(temp);
+                    }
                     break;
                 }
                 case OpCode::AddLocalLocal:
@@ -782,37 +1502,38 @@ namespace ASL::Scripting
                 case OpCode::MulLocalLocal:
                 {
                     const UInt32 packed = static_cast<UInt32>(in.B);
-                    const Int32 lhs = static_cast<Int32>((packed >> 16) & 0xFFFFu);
-                    const Int32 rhs = static_cast<Int32>(packed & 0xFFFFu);
-                    loadSlot(X64XmmRegister::Xmm0, lhs);
-                    loadSlot(X64XmmRegister::Xmm1, rhs);
-                    if (in.Op == OpCode::AddLocalLocal)
+                    const Int32 lhsSlot = static_cast<Int32>((packed >> 16) & 0xFFFFu);
+                    const Int32 rhsSlot = static_cast<Int32>(packed & 0xFFFFu);
+                    if (in.A < 0 || in.A >= localSlotBase || lhsSlot >= localSlotBase ||
+                        rhsSlot >= localSlotBase)
                     {
-                        assembler.Addsd(X64XmmRegister::Xmm0, X64XmmRegister::Xmm1);
+                        return nullptr;
                     }
-                    else if (in.Op == OpCode::SubLocalLocal)
+                    materializeSlotRefs(in.A);
+                    if (encodeFailed)
                     {
-                        assembler.Subsd(X64XmmRegister::Xmm0, X64XmmRegister::Xmm1);
+                        return nullptr;
                     }
-                    else
-                    {
-                        assembler.Mulsd(X64XmmRegister::Xmm0, X64XmmRegister::Xmm1);
-                    }
-                    storeSlot(in.A, X64XmmRegister::Xmm0);
+                    const OpCode arith = in.Op == OpCode::AddLocalLocal ? OpCode::Add
+                                       : in.Op == OpCode::SubLocalLocal ? OpCode::Sub
+                                                                        : OpCode::Mul;
+                    const ValueLoc result =
+                        emitArithmetic(arith, MakeSlotLoc(lhsSlot), MakeSlotLoc(rhsSlot));
+                    emitStoreSlotValue(in.A, result);
+                    releaseLoc(result);
                     break;
                 }
                 case OpCode::CompareLocalConst:
                 {
                     const UInt32 packed = static_cast<UInt32>(in.B);
-                    const Int32 constantIndex = mapChunkConstant(static_cast<Int32>(packed >> 4));
+                    const Int32 constantIndex =
+                        mapChunkConstant(static_cast<Int32>(packed >> 4));
                     if (constantIndex < 0)
                     {
                         return nullptr;
                     }
-                    loadSlot(X64XmmRegister::Xmm0, in.A);
-                    loadConstant(X64XmmRegister::Xmm1, constantIndex);
-                    emitCompareBool(packed & 0xFu, X64XmmRegister::Xmm0,
-                                    X64XmmRegister::Xmm1, depth);
+                    vstack.push_back(emitCompareResult(packed & 0xFu, MakeSlotLoc(in.A),
+                                                        MakeConstLoc(constantIndex)));
                     break;
                 }
                 case OpCode::Add:
@@ -820,33 +1541,18 @@ namespace ASL::Scripting
                 case OpCode::Mul:
                 case OpCode::Div:
                 {
-                    loadStack(X64XmmRegister::Xmm0, depth - 2);
-                    loadStack(X64XmmRegister::Xmm1, depth - 1);
-                    if (in.Op == OpCode::Add)
+                    if (vstack.size() < 2)
                     {
-                        assembler.Addsd(X64XmmRegister::Xmm0, X64XmmRegister::Xmm1);
+                        return nullptr;
                     }
-                    else if (in.Op == OpCode::Sub)
-                    {
-                        assembler.Subsd(X64XmmRegister::Xmm0, X64XmmRegister::Xmm1);
-                    }
-                    else if (in.Op == OpCode::Mul)
-                    {
-                        assembler.Mulsd(X64XmmRegister::Xmm0, X64XmmRegister::Xmm1);
-                    }
-                    else
-                    {
-                        assembler.Divsd(X64XmmRegister::Xmm0, X64XmmRegister::Xmm1);
-                    }
-                    storeStack(depth - 2, X64XmmRegister::Xmm0);
+                    const ValueLoc rhs = vstack.back();
+                    vstack.pop_back();
+                    const ValueLoc lhs = vstack.back();
+                    vstack.pop_back();
+                    const ValueLoc result = emitArithmetic(in.Op, lhs, rhs);
+                    vstack.push_back(result);
                     break;
                 }
-                case OpCode::Neg:
-                    loadStack(X64XmmRegister::Xmm0, depth - 1);
-                    loadConstant(X64XmmRegister::Xmm1, 2);  // 符号位掩码
-                    assembler.Xorpd(X64XmmRegister::Xmm0, X64XmmRegister::Xmm1);
-                    storeStack(depth - 1, X64XmmRegister::Xmm0);
-                    break;
                 case OpCode::Less:
                 case OpCode::LessEqual:
                 case OpCode::Greater:
@@ -855,55 +1561,103 @@ namespace ASL::Scripting
                 case OpCode::NotEqual:
                 case OpCode::StrictEqual:
                 case OpCode::StrictNotEqual:
-                    loadStack(X64XmmRegister::Xmm0, depth - 2);
-                    loadStack(X64XmmRegister::Xmm1, depth - 1);
-                    emitCompareBool(compareKindOf(in.Op), X64XmmRegister::Xmm0,
-                                    X64XmmRegister::Xmm1, depth - 2);
-                    break;
-                case OpCode::Jump:
-                    emitBranchTo(in.A);
-                    break;
-                case OpCode::JumpIfFalse:
-                case OpCode::JumpIfFalseKeep:
                 {
-                    loadStack(X64XmmRegister::Xmm0, depth - 1);
-                    loadConstant(X64XmmRegister::Xmm1, 0);
-                    assembler.Ucomisd(X64XmmRegister::Xmm0, X64XmmRegister::Xmm1);
-                    const SizeType skipLabel = assembler.CreateLabel();
-                    assembler.JumpIf(X64Condition::NotEqual, skipLabel);
-                    emitBranchTo(in.A);
-                    (void)assembler.BindLabel(skipLabel);
+                    if (vstack.size() < 2)
+                    {
+                        return nullptr;
+                    }
+                    const ValueLoc rhs = vstack.back();
+                    vstack.pop_back();
+                    const ValueLoc lhs = vstack.back();
+                    vstack.pop_back();
+                    const ValueLoc result =
+                        emitCompareResult(compareKindOf(in.Op), lhs, rhs);
+                    releaseLoc(lhs);
+                    releaseLoc(rhs);
+                    vstack.push_back(result);
                     break;
                 }
-                case OpCode::JumpIfTrueKeep:
+                case OpCode::Neg:
                 {
-                    loadStack(X64XmmRegister::Xmm0, depth - 1);
-                    loadConstant(X64XmmRegister::Xmm1, 0);
-                    assembler.Ucomisd(X64XmmRegister::Xmm0, X64XmmRegister::Xmm1);
-                    const SizeType skipLabel = assembler.CreateLabel();
-                    assembler.JumpIf(X64Condition::Equal, skipLabel);
-                    emitBranchTo(in.A);
-                    (void)assembler.BindLabel(skipLabel);
+                    if (vstack.empty())
+                    {
+                        return nullptr;
+                    }
+                    const ValueLoc value = vstack.back();
+                    vstack.pop_back();
+                    vstack.push_back(emitUnaryNeg(value));
+                    break;
+                }
+                case OpCode::Jump:
+                {
+                    if (!vstack.empty() || in.A < 0 ||
+                        static_cast<SizeType>(in.A) > chunk.Code.size())
+                    {
+                        return nullptr;
+                    }
+                    assembler.Jump(branchTargetLabel(static_cast<Int64>(in.A)));
+                    break;
+                }
+                case OpCode::JumpIfFalse:
+                {
+                    if (vstack.size() != 1 || in.A < 0 ||
+                        static_cast<SizeType>(in.A) > chunk.Code.size())
+                    {
+                        return nullptr;
+                    }
+                    const ValueLoc condition = vstack.back();
+                    vstack.pop_back();
+                    emitBoolJump(condition, false,
+                                 branchTargetLabel(static_cast<Int64>(in.A)));
+                    releaseLoc(condition);
                     break;
                 }
                 default:
                     return nullptr;
                 }
+                if (encodeFailed || assembler.Failed())
+                {
+                    return nullptr;
+                }
+                ++i;
             }
-            emitExit(static_cast<Int64>(backEdgeIp + 1));
 
+            // 区域末尾的自然落下（正常情况下是回边跳转后的不可达路径）。
+            assembler.Jump(exitStubLabel(static_cast<Int64>(backEdgeIp + 1)));
+
+            if (headerLanderLabel != noLabel)
+            {
+                (void)assembler.BindLabel(headerLanderLabel);
+                assembler.Cmp(X64Register::R9, X64Register::R8);
+                assembler.JumpIf(X64Condition::Above, yieldLabel);
+                assembler.Jump(ipLabels[0]);
+            }
+            for (const std::pair<Int64, SizeType>& stub : exitStubs)
+            {
+                (void)assembler.BindLabel(stub.second);
+                assembler.MovImm(X64Register::Rax, stub.first);
+                assembler.Mov(X64Memory::At(argRegister, 16), X64Register::Rax);
+                assembler.Jump(epilogueLabel);
+            }
             (void)assembler.BindLabel(yieldLabel);
             assembler.MovImm(X64Register::Rax, -1);
             assembler.Mov(X64Memory::At(argRegister, 16), X64Register::Rax);
 
             (void)assembler.BindLabel(epilogueLabel);
-            assembler.Mov(X64Memory::At(argRegister, 24), X64Register::R9);
-            if (frameSize > 0)
+            for (Int32 slot : registerSlots)
             {
-                assembler.AddImm(X64Register::Rsp, static_cast<Int64>(frameSize));
+                const Int32 xmmIndex = slotXmm[static_cast<SizeType>(slot)];
+                if (useAvx2)
+                {
+                    assembler.Vmovsd(SlotMemory(slot), XmmOf(xmmIndex));
+                }
+                else
+                {
+                    assembler.Movsd(SlotMemory(slot), XmmOf(xmmIndex));
+                }
             }
+            assembler.Mov(X64Memory::At(argRegister, 24), X64Register::R9);
             assembler.Ret();
-
             if (assembler.Failed() || assembler.HasUnboundLabels())
             {
                 return nullptr;
@@ -921,6 +1675,7 @@ namespace ASL::Scripting
 
             auto block = std::make_unique<ScriptJitBlock>();
             block->Function = function;
+            block->UsesAvx2 = useAvx2;
             block->Code = std::move(code);
             block->Constants = std::move(constantPool);
             block->LocalSlots = std::move(usedLocals);
@@ -1060,6 +1815,10 @@ namespace ASL::Scripting
                 return nullptr;
             }
             statistics_.CompiledLoops++;
+            if (compiled->UsesAvx2)
+            {
+                statistics_.Avx2CompiledLoops++;
+            }
             statistics_.CompiledBytes += compiled->Code.Size();
             blocks_.push_back(std::move(compiled));
             return blocks_.back().get();

@@ -170,7 +170,7 @@ if (code.IsValid())
 没有其他线程执行其中代码；宿主若启用 CFG/ACG 需自行注册代码目标。`TestJitExecution` 覆盖
 298 项断言（分配/W^X/改写、编码错误、各宽度算术、内存寻址、16 种条件码、栈帧与跨 JIT 调用）。
 
-## 11. 一般脚本与优化模式（插装 + 机器码 JIT，2026-12-30）
+## 11. 一般脚本与优化模式（插装 + 机器码 JIT + AVX2，2026-12-30）
 
 `ScriptEngine` 提供两种执行模式，二者对受支持脚本产生完全相同的结果，可按需切换：
 
@@ -186,8 +186,9 @@ engine.SetJitHotThreshold(64);   // 回边命中多少次后尝试编译，默�
 engine.SetJitMaxDeopts(4);       // 入口守卫失败上限，默认 4
 // ... Execute / Invoke ...
 const ScriptJitStatistics& stats = engine.JitStatistics();
-// stats.CompiledLoops / NativeInvocations / NativeExits / NativeYields /
-//       NativeDeopts / InstrumentedBackEdges / UnsupportedLoops / CompiledBytes
+// stats.CompiledLoops / Avx2CompiledLoops / NativeInvocations / NativeExits /
+//       NativeYields / NativeDeopts / InstrumentedBackEdges / UnsupportedLoops /
+//       CompiledBytes
 engine.ResetJitCache();
 ```
 
@@ -197,24 +198,37 @@ engine.ResetJitCache();
   `ScriptJitCompiler::Compile`。原生代码为每条字节码指令累加一步计数，在回边处检查
   剩余步数预算；临近 `SetMaxSteps` 上限时返回让出状态，由解释器精确记账继续执行，
   因此死循环仍会被预算终止，且一般/优化模式的步数边界一致。
-- **机器码 JIT 范围**：全部使用数值 / 布尔操作的简单循环。局部槽与全局槽在进入时做
-  Number 类型守卫并快照到双精度数组，循环内使用 SSE2 标量双精度（XMM0..XMM2）；
-  支持 `Constant`、`True`/`False`、`GetLocal`/`SetLocal`/`SetLocalDiscard`、
+- **AVX2 / SSE2 双路径**：`ScriptJitCompiler::Avx2Available()`（`Detail::RuntimeHasAvx2()`）
+  检测到 AVX2 时生成 VEX 3 操作数标量双精度指令（`vmovsd` / `vmovapd` / `vaddsd` /
+  `vsubsd` / `vmulsd` / `vdivsd` / `vucomisd` / `vxorpd`），源操作数可与非破坏性目标不同，
+  省去寄存器复制并减少代码字节；不支持 AVX2 时自动退回 SSE2 编码，语义完全一致。
+- **寄存器虚拟栈**：最热的 3 个局部/全局槽固定到 XMM3..XMM5，其余槽以 `[R10+off]`
+  内存操作数直接参与运算（`GetLocal`/`GetGlobal` 不再发射加载指令，常量作为
+  `[R11+off]` 操作数按需读取）；操作数栈在寄存器池中按临时值管理（XMM0..XMM2 等），
+  槽被覆盖前会把仍在栈上的旧值引用物化到临时寄存器，保证 `i++` / 复合赋值等取值旧值语义。
+  比较与随后的 `JumpIfFalse` 融合为直接条件分支（不物化布尔值），NaN 的六种比较/不等
+  语义逐条按 `UCOMISD` 标志位处理。
+- **支持与回退**：支持 `Constant`、`True`/`False`、`GetLocal`/`SetLocal`/`SetLocalDiscard`、
   `GetGlobal`/`SetGlobal`/`SetGlobalDiscard`、`IncLocal`、`AddLocalLocal`/
-  `SubLocalLocal`/`MulLocalLocal`、`CompareLocalConst`、`Add`/`Sub`/`Mul`/`Div`、
-  `Neg`、比较类指令、`Dup`/`Pop`、`Jump`/`JumpIfFalse`/`JumpIfFalseKeep`/`JumpIfTrueKeep`
-  （`break`/`continue`/`if` 等条件跳转在栈深度一致时同样可编译）。循环退出时一次性写回
-  `ScriptValue::Number`。
-- **回退与安全**：含函数调用、属性/下标访问、字符串常量、取模（`%`）、异常或栈深度不一致的循环
-  不编译（计入 `UnsupportedLoops`），照常解释执行；入口守卫发现槽不是 Number 时回退解释器并累计
-  `NativeDeopts`，保证字符串拼接、对象/数组操作等动态语义完全不变。`JitCode` 使用 W^X 代码页，
-  原生函数只使用易失寄存器并恢复 RSP，遵循 Windows x64 / System V AMD64 ABI。
+  `SubLocalLocal`/`MulLocalLocal`、`CompareLocalConst`、`Add`/`Sub`/`Mul`/`Div`、`Neg`、
+  比较类指令、`Dup`/`Pop`、`Jump`/`JumpIfFalse`（跳转边界栈深度必须为空；`break`/`continue`/
+  `if` 等结构满足）。含函数调用、属性/下标访问、字符串常量、取模（`%`）、异常、
+  `JumpIfFalseKeep`/`JumpIfTrueKeep` 短路形式或临时寄存器不足的循环不编译（计入
+  `UnsupportedLoops`），照常解释执行；入口守卫发现槽不是 Number 时回退解释器并累计
+  `NativeDeopts`。`JitCode` 使用 W^X 代码页，原生函数只使用易失寄存器，遵循
+  Windows x64 / System V AMD64 ABI。
 - **缓存**：`ScriptJitCache` 按「循环区域字节码 + 引用常量位模式」校验复用编译结果，不持有模块指针；
   `ResetJitCache()` 清空代码与统计。同时开启 `SetHotPathProfiling(true)` 时，为保持逐指令采样报告完整，
   VM 自动不执行 JIT（JIT 统计为 0）。
-- **实测（Windows x64，release，同源脚本）**：`for` 10 万循环 3.57 → 0.84 ms（约 4.2x）、
-  `while` 10 万 6.95 → 0.83 ms（约 8.4x）、嵌套 300×300 4.39 → 0.67 ms（约 6.5x）、
-  Lua `for` 3.22 → 0.30 ms（约 10.7x）、Python `while` 6.73 → 0.75 ms（约 9.0x）；
+- **实测（Windows x64，release，同源脚本；AVX2 路径 / 括号内为 SSE2 路径）**：
+  `for` 10 万循环 4.44 → 0.19 ms（0.20 ms，约 23x）、
+  `while` 10 万 8.49 → 0.32 ms（0.43 ms，约 26x）、
+  嵌套 300×300 4.61 → 0.21 ms（0.21 ms，约 22x）、
+  Lua `for` 3.59 → 0.16 ms（0.21 ms，约 22x）、
+  Python `while` 8.66 → 0.33 ms（0.48 ms，约 26x）。
+  相比上一轮 SSE2+内存栈实现，寄存器虚拟栈与分支融合使优化路径再快约 1.9–4.4 倍；
   字符串拼接、数组下标等回退路径结果与一般模式一致。
-- **验证**：`TestX64SseInstructions` 与 `TestScriptJitExecutionModes` 覆盖 SSE2 指令执行、
-  双模式结果对照、缓存复用/重置、函数内循环、NaN 比较、deopt 回退、预算让出与热点采样并存。
+- **验证**：`TestX64SseInstructions`（含 AVX VEX 执行段）与 `TestScriptJitExecutionModes`
+  覆盖 SSE2/AVX2 指令执行、双模式结果对照、缓存复用/重置、函数内循环、NaN 比较、
+  `i++`/复合赋值/多槽别名、deopt 回退、预算让出与热点采样并存；扩展差分与预算探针在
+  AVX2 路径与 `-DASL_DISABLE_AVX2`（SSE2 路径）下均通过。
