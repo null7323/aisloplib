@@ -97,16 +97,16 @@
     <article><h1 id="asl-api-参考--threading">ASL API 参考 · Threading</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>32</td></tr>
-<tr><td>类型 / 别名</td><td>121</td></tr>
-<tr><td>方法 / 函数</td><td>717</td></tr>
+<tr><td>头文件</td><td>25</td></tr>
+<tr><td>类型 / 别名</td><td>122</td></tr>
+<tr><td>方法 / 函数</td><td>721</td></tr>
 <tr><td>字段</td><td>68</td></tr>
 <tr><td>枚举值</td><td>5</td></tr>
-<tr><td>符号总数</td><td>911</td></tr>
-<tr><td>已文档化</td><td>911</td></tr>
+<tr><td>符号总数</td><td>916</td></tr>
+<tr><td>已文档化</td><td>916</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Threading/AsyncEnumerable.h</code></li><li><code>ASL/Threading/Barrier.h</code></li><li><code>ASL/Threading/CancellationToken.h</code></li><li><code>ASL/Threading/ChannelMpmc.h</code></li><li><code>ASL/Threading/ConcurrentQueue.h</code></li><li><code>ASL/Threading/Context.h</code></li><li><code>ASL/Threading/CountDownLatch.h</code></li><li><code>ASL/Threading/CountdownEvent.h</code></li><li><code>ASL/Threading/CountingSemaphore.h</code></li><li><code>ASL/Threading/CyclicBarrier.h</code></li><li><code>ASL/Threading/Deadline.h</code></li><li><code>ASL/Threading/FuturePromiseLite.h</code></li><li><code>ASL/Threading/HazardPointer.h</code></li><li><code>ASL/Threading/Interlocked.h</code></li><li><code>ASL/Threading/Lock.h</code></li><li><code>ASL/Threading/Parallel.h</code></li><li><code>ASL/Threading/RateLimitedQueue.h</code></li><li><code>ASL/Threading/RateLimiting.h</code></li><li><code>ASL/Threading/ResiliencePatterns.h</code></li><li><code>ASL/Threading/SequenceLock.h</code></li><li><code>ASL/Threading/Slim.h</code></li><li><code>ASL/Threading/SpinLock.h</code></li><li><code>ASL/Threading/Synchronization.h</code></li><li><code>ASL/Threading/Task.h</code></li><li><code>ASL/Threading/TaskExtensions.h</code></li><li><code>ASL/Threading/Thread.h</code></li><li><code>ASL/Threading/ThreadPool.h</code></li><li><code>ASL/Threading/ThreadPrimitives.h</code></li><li><code>ASL/Threading/Threading.h</code></li><li><code>ASL/Threading/TokenBucketLimiter.h</code></li><li><code>ASL/Threading/WorkStealingPool.h</code></li><li><code>ASL/Threading/Tasks/Dataflow/Dataflow.h</code></li></ul>
+<ul><li><code>ASL/Threading/AsyncEnumerable.h</code></li><li><code>ASL/Threading/Barrier.h</code></li><li><code>ASL/Threading/CancellationToken.h</code></li><li><code>ASL/Threading/ChannelMpmc.h</code></li><li><code>ASL/Threading/ConcurrentQueue.h</code></li><li><code>ASL/Threading/Context.h</code></li><li><code>ASL/Threading/CountdownEvent.h</code></li><li><code>ASL/Threading/Deadline.h</code></li><li><code>ASL/Threading/Interlocked.h</code></li><li><code>ASL/Threading/Parallel.h</code></li><li><code>ASL/Threading/RateLimitedQueue.h</code></li><li><code>ASL/Threading/RateLimiting.h</code></li><li><code>ASL/Threading/ResiliencePatterns.h</code></li><li><code>ASL/Threading/Slim.h</code></li><li><code>ASL/Threading/SpinLock.h</code></li><li><code>ASL/Threading/SyncBitsPerfKernels.h</code></li><li><code>ASL/Threading/Synchronization.h</code></li><li><code>ASL/Threading/Task.h</code></li><li><code>ASL/Threading/TaskExtensions.h</code></li><li><code>ASL/Threading/Thread.h</code></li><li><code>ASL/Threading/ThreadPool.h</code></li><li><code>ASL/Threading/ThreadPrimitives.h</code></li><li><code>ASL/Threading/Threading.h</code></li><li><code>ASL/Threading/WorkStealingPool.h</code></li><li><code>ASL/Threading/Tasks/Dataflow/Dataflow.h</code></li></ul>
 <h2 id="asl-threading-asyncenumerableh">ASL/Threading/AsyncEnumerable.h</h2>
 <h4 id="readytask方法"><code>ReadyTask</code>（方法）</h4>
 <pre><code class="language-cpp">inline Task&lt;T&gt; ReadyTask(T value)</code></pre>
@@ -2235,6 +2235,25 @@
 <pre><code class="language-cpp">Scope EnterScope()</code></pre>
 <p>提供 <code>EnterScope</code> 相关的功能；具体语义见实现。</p>
 <ul><li>返回：返回操作结果或计算值；失败条件见方法说明。</li></ul>
+<h2 id="asl-threading-syncbitsperfkernelsh">ASL/Threading/SyncBitsPerfKernels.h</h2>
+<h4 id="syncbitsperfkernels类型"><code>SyncBitsPerfKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class SyncBitsPerfKernels final {</code></pre>
+<p>同步位图与等待统计内核。</p>
+<h4 id="syncbitsperfkernelssyncbitsperfkernels方法"><code>SyncBitsPerfKernels::SyncBitsPerfKernels</code>（方法）</h4>
+<pre><code class="language-cpp">SyncBitsPerfKernels()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="syncbitsperfkernelssyncbitsperfkernelspopcountwords方法"><code>SyncBitsPerfKernels::SyncBitsPerfKernelsPopCountWords</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType SyncBitsPerfKernelsPopCountWords(const UInt64* words, SizeType count) noexcept</code></pre>
+<p>批量 64 位字置位统计（AVX2 半字节查表 + SWAR 兜底，对比逐位循环）。</p>
+<ul><li>参数 <code>words</code>：64 位字数组。</li><li>参数 <code>count</code>：字个数。</li><li>返回：置位总数。</li></ul>
+<h4 id="syncbitsperfkernelssyncbitsperfkernelstrailingzeros64方法"><code>SyncBitsPerfKernels::SyncBitsPerfKernelsTrailingZeros64</code>（方法）</h4>
+<pre><code class="language-cpp">static int SyncBitsPerfKernelsTrailingZeros64(UInt64 value) noexcept</code></pre>
+<p>64 位尾部零计数（De Bruijn 乘法查表，O(1) 无循环）。</p>
+<ul><li>参数 <code>value</code>：输入 64 位字。</li><li>返回：尾部连续零位个数；输入 0 返回 64。</li></ul>
+<h4 id="syncbitsperfkernelssyncbitsperfkernelsslidingsum方法"><code>SyncBitsPerfKernels::SyncBitsPerfKernelsSlidingSum</code>（方法）</h4>
+<pre><code class="language-cpp">static void SyncBitsPerfKernelsSlidingSum(const double* src, SizeType length, SizeType window, double* dst) noexcept</code></pre>
+<p>定长滑动窗口和（运行累加器 O(n)，对比逐窗重算 O(n·w)）。</p>
+<ul><li>参数 <code>src</code>：输入数组。</li><li>参数 <code>length</code>：数组长度。</li><li>参数 <code>window</code>：窗口宽度。</li><li>参数 <code>dst</code>：输出数组。</li><li>返回：无。</li></ul>
 <h2 id="asl-threading-synchronizationh">ASL/Threading/Synchronization.h</h2>
 <h4 id="tochrono方法"><code>ToChrono</code>（方法）</h4>
 <pre><code class="language-cpp">inline std::chrono::nanoseconds ToChrono(const Time::TimeSpan&amp; span) noexcept</code></pre>

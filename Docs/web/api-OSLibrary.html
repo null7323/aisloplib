@@ -97,16 +97,161 @@
     <article><h1 id="asl-api-参考--oslibrary">ASL API 参考 · OSLibrary</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>29</td></tr>
-<tr><td>类型 / 别名</td><td>100</td></tr>
-<tr><td>方法 / 函数</td><td>458</td></tr>
+<tr><td>头文件</td><td>31</td></tr>
+<tr><td>类型 / 别名</td><td>103</td></tr>
+<tr><td>方法 / 函数</td><td>495</td></tr>
 <tr><td>字段</td><td>217</td></tr>
 <tr><td>枚举值</td><td>236</td></tr>
-<tr><td>符号总数</td><td>1011</td></tr>
-<tr><td>已文档化</td><td>1011</td></tr>
+<tr><td>符号总数</td><td>1051</td></tr>
+<tr><td>已文档化</td><td>1051</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/OSLibrary/OSLibrary.h</code></li><li><code>ASL/OSLibrary/Windows/Certificates.h</code></li><li><code>ASL/OSLibrary/Windows/Clipboard.h</code></li><li><code>ASL/OSLibrary/Windows/ConsoleScreen.h</code></li><li><code>ASL/OSLibrary/Windows/Debugger.h</code></li><li><code>ASL/OSLibrary/Windows/Dialogs.h</code></li><li><code>ASL/OSLibrary/Windows/Environment.h</code></li><li><code>ASL/OSLibrary/Windows/Error.h</code></li><li><code>ASL/OSLibrary/Windows/FileVersion.h</code></li><li><code>ASL/OSLibrary/Windows/Handles.h</code></li><li><code>ASL/OSLibrary/Windows/InputDevices.h</code></li><li><code>ASL/OSLibrary/Windows/KernelObjects.h</code></li><li><code>ASL/OSLibrary/Windows/Memory.h</code></li><li><code>ASL/OSLibrary/Windows/Modules.h</code></li><li><code>ASL/OSLibrary/Windows/NamedPipe.h</code></li><li><code>ASL/OSLibrary/Windows/NetworkInterfaces.h</code></li><li><code>ASL/OSLibrary/Windows/ProcessMemory.h</code></li><li><code>ASL/OSLibrary/Windows/Processes.h</code></li><li><code>ASL/OSLibrary/Windows/Registry.h</code></li><li><code>ASL/OSLibrary/Windows/Services.h</code></li><li><code>ASL/OSLibrary/Windows/SharedMemory.h</code></li><li><code>ASL/OSLibrary/Windows/Shell.h</code></li><li><code>ASL/OSLibrary/Windows/SyncWait.h</code></li><li><code>ASL/OSLibrary/Windows/SystemInformation.h</code></li><li><code>ASL/OSLibrary/Windows/Volumes.h</code></li><li><code>ASL/OSLibrary/Windows/Windowing.h</code></li><li><code>ASL/OSLibrary/Windows/WindowsApi.h</code></li><li><code>ASL/OSLibrary/Windows/Internal/Api.h</code></li><li><code>ASL/OSLibrary/Windows/Internal/StripWindowsMacros.h</code></li></ul>
+<ul><li><code>ASL/OSLibrary/ExecutableMemory.h</code></li><li><code>ASL/OSLibrary/OSLibrary.h</code></li><li><code>ASL/OSLibrary/SysInfoPerfKernels.h</code></li><li><code>ASL/OSLibrary/Windows/Certificates.h</code></li><li><code>ASL/OSLibrary/Windows/Clipboard.h</code></li><li><code>ASL/OSLibrary/Windows/ConsoleScreen.h</code></li><li><code>ASL/OSLibrary/Windows/Debugger.h</code></li><li><code>ASL/OSLibrary/Windows/Dialogs.h</code></li><li><code>ASL/OSLibrary/Windows/Environment.h</code></li><li><code>ASL/OSLibrary/Windows/Error.h</code></li><li><code>ASL/OSLibrary/Windows/FileVersion.h</code></li><li><code>ASL/OSLibrary/Windows/Handles.h</code></li><li><code>ASL/OSLibrary/Windows/InputDevices.h</code></li><li><code>ASL/OSLibrary/Windows/KernelObjects.h</code></li><li><code>ASL/OSLibrary/Windows/Memory.h</code></li><li><code>ASL/OSLibrary/Windows/Modules.h</code></li><li><code>ASL/OSLibrary/Windows/NamedPipe.h</code></li><li><code>ASL/OSLibrary/Windows/NetworkInterfaces.h</code></li><li><code>ASL/OSLibrary/Windows/ProcessMemory.h</code></li><li><code>ASL/OSLibrary/Windows/Processes.h</code></li><li><code>ASL/OSLibrary/Windows/Registry.h</code></li><li><code>ASL/OSLibrary/Windows/Services.h</code></li><li><code>ASL/OSLibrary/Windows/SharedMemory.h</code></li><li><code>ASL/OSLibrary/Windows/Shell.h</code></li><li><code>ASL/OSLibrary/Windows/SyncWait.h</code></li><li><code>ASL/OSLibrary/Windows/SystemInformation.h</code></li><li><code>ASL/OSLibrary/Windows/Volumes.h</code></li><li><code>ASL/OSLibrary/Windows/Windowing.h</code></li><li><code>ASL/OSLibrary/Windows/WindowsApi.h</code></li><li><code>ASL/OSLibrary/Windows/Internal/Api.h</code></li><li><code>ASL/OSLibrary/Windows/Internal/StripWindowsMacros.h</code></li></ul>
+<h2 id="asl-oslibrary-executablememoryh">ASL/OSLibrary/ExecutableMemory.h</h2>
+<h4 id="virtualalloc方法"><code>VirtualAlloc</code>（方法）</h4>
+<pre><code class="language-cpp">void* __stdcall VirtualAlloc(void* address, decltype(sizeof(0)) size, unsigned long allocationType, unsigned long protect)</code></pre>
+<p>Win32 VirtualAlloc 声明（参数类型与 SDK 一致）。</p>
+<h4 id="virtualfree方法"><code>VirtualFree</code>（方法）</h4>
+<pre><code class="language-cpp">int __stdcall VirtualFree(void* address, decltype(sizeof(0)) size, unsigned long freeType)</code></pre>
+<p>Win32 VirtualFree 声明。</p>
+<h4 id="virtualprotect方法"><code>VirtualProtect</code>（方法）</h4>
+<pre><code class="language-cpp">int __stdcall VirtualProtect(void* address, decltype(sizeof(0)) size, unsigned long newProtect, unsigned long* oldProtect)</code></pre>
+<p>Win32 VirtualProtect 声明。</p>
+<h4 id="flushinstructioncache方法"><code>FlushInstructionCache</code>（方法）</h4>
+<pre><code class="language-cpp">int __stdcall FlushInstructionCache(void* process, const void* address, decltype(sizeof(0)) size)</code></pre>
+<p>Win32 FlushInstructionCache 声明。</p>
+<h4 id="getcurrentprocess方法"><code>GetCurrentProcess</code>（方法）</h4>
+<pre><code class="language-cpp">void* __stdcall GetCurrentProcess()</code></pre>
+<p>Win32 GetCurrentProcess 声明。</p>
+<h4 id="executablememory类型"><code>ExecutableMemory</code>（类型）</h4>
+<pre><code class="language-cpp">class ExecutableMemory final {</code></pre>
+<p>可执行内存的底层操作系统门面：分配、释放、W^X 保护切换与指令缓存刷新。</p>
+<ul><li>说明：分配返回的内存按页对齐、初始为可读写且不可执行；MakeExecutable 之后 变为可执行只读，MakeWritable 再切回可读写。Windows 使用 VirtualAlloc/VirtualProtect/FlushInstructionCache，POSIX 使用 mmap/mprotect 与编译器指令缓存栅栏。</li></ul>
+<h4 id="executablememoryexecutablememory方法"><code>ExecutableMemory::ExecutableMemory</code>（方法）</h4>
+<pre><code class="language-cpp">ExecutableMemory()</code></pre>
+<p>静态门面，禁止实例化。</p>
+<h4 id="executablememorypagesize方法"><code>ExecutableMemory::PageSize</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt32 PageSize() noexcept</code></pre>
+<p>系统页大小（字节）。</p>
+<ul><li>返回：页大小；无法查询时返回 4096。</li></ul>
+<h4 id="executablememoryroundtopage方法"><code>ExecutableMemory::RoundToPage</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType RoundToPage(SizeType bytes) noexcept</code></pre>
+<p>按系统页大小向上取整（带溢出保护）。</p>
+<ul><li>参数 <code>bytes</code>：字节数。</li><li>返回：取整后的字节数；溢出或页大小无效时返回 0。</li></ul>
+<h4 id="executablememoryallocate方法"><code>ExecutableMemory::Allocate</code>（方法）</h4>
+<pre><code class="language-cpp">static void* Allocate(SizeType bytes) noexcept</code></pre>
+<p>分配一块可读写、尚不可执行的内存。</p>
+<ul><li>参数 <code>bytes</code>：请求字节数（按页向上取整）。</li><li>返回：内存起始地址；失败或平台不支持时返回 nullptr。</li></ul>
+<h4 id="executablememoryfree方法"><code>ExecutableMemory::Free</code>（方法）</h4>
+<pre><code class="language-cpp">static bool Free(void* address, SizeType bytes) noexcept</code></pre>
+<p>释放由 Allocate 返回的内存。</p>
+<ul><li>参数 <code>address</code>：起始地址。</li><li>参数 <code>bytes</code>：申请时的页对齐字节数（POSIX 的 munmap 需要）。</li><li>返回：成功时为 true。</li></ul>
+<h4 id="executablememorymakeexecutable方法"><code>ExecutableMemory::MakeExecutable</code>（方法）</h4>
+<pre><code class="language-cpp">static bool MakeExecutable(void* address, SizeType bytes) noexcept</code></pre>
+<p>把一段内存切到可执行只读（W^X 的 X 侧），并刷新指令缓存。</p>
+<ul><li>参数 <code>address</code>：起始地址。</li><li>参数 <code>bytes</code>：字节数（按页处理）。</li><li>返回：保护切换与指令缓存刷新均成功时为 true。</li></ul>
+<h4 id="executablememorymakewritable方法"><code>ExecutableMemory::MakeWritable</code>（方法）</h4>
+<pre><code class="language-cpp">static bool MakeWritable(void* address, SizeType bytes) noexcept</code></pre>
+<p>把一段内存切回可读写（W^X 的 W 侧）。</p>
+<ul><li>参数 <code>address</code>：起始地址。</li><li>参数 <code>bytes</code>：字节数（按页处理）。</li><li>返回：成功时为 true。</li></ul>
+<h4 id="executablememoryflushinstructioncache方法"><code>ExecutableMemory::FlushInstructionCache</code>（方法）</h4>
+<pre><code class="language-cpp">static bool FlushInstructionCache(const void* address, SizeType bytes) noexcept</code></pre>
+<p>刷新指定地址范围的指令缓存。</p>
+<ul><li>参数 <code>address</code>：代码起始地址。</li><li>参数 <code>bytes</code>：字节数。</li><li>返回：成功时为 true。</li></ul>
+<h4 id="executablebuffer类型"><code>ExecutableBuffer</code>（类型）</h4>
+<pre><code class="language-cpp">class ExecutableBuffer final {</code></pre>
+<p>一块可执行内存的 RAII 持有者：写入代码、切换 W^X、刷新指令缓存。</p>
+<ul><li>说明：构造后处于可读写状态，用 Write() 写入机器码，MakeExecutable() 切到 可执行只读；需要改写时 MakeWritable()，改完再 MakeExecutable()。 不可拷贝、可移动，析构自动释放。</li></ul>
+<h4 id="executablebufferexecutablebuffer方法"><code>ExecutableBuffer::ExecutableBuffer</code>（方法）</h4>
+<pre><code class="language-cpp">ExecutableBuffer() noexcept</code></pre>
+<p>构造空对象。</p>
+<h4 id="executablebufferexecutablebuffer方法"><code>ExecutableBuffer::ExecutableBuffer</code>（方法）</h4>
+<pre><code class="language-cpp">explicit ExecutableBuffer(SizeType bytes) noexcept</code></pre>
+<p>按字节数分配一块可读写内存（失败时对象无效）。</p>
+<ul><li>参数 <code>bytes</code>：请求字节数。</li></ul>
+<h4 id="executablebufferexecutablebuffer方法"><code>ExecutableBuffer::ExecutableBuffer</code>（方法）</h4>
+<pre><code class="language-cpp">ExecutableBuffer(const ExecutableBuffer&amp;)</code></pre>
+<p>禁止拷贝构造。</p>
+<h4 id="executablebufferoperator方法"><code>ExecutableBuffer::operator</code>（方法）</h4>
+<pre><code class="language-cpp">ExecutableBuffer&amp; operator=(const ExecutableBuffer&amp;)</code></pre>
+<p>禁止拷贝赋值。</p>
+<h4 id="executablebufferexecutablebuffer方法"><code>ExecutableBuffer::ExecutableBuffer</code>（方法）</h4>
+<pre><code class="language-cpp">ExecutableBuffer(ExecutableBuffer&amp;&amp; other) noexcept : data_(other.data_), capacity_(other.capacity_), executable_(other.executable_)</code></pre>
+<p>移动构造：接管内存，源对象变为空。</p>
+<ul><li>参数 <code>other</code>：源对象。</li></ul>
+<h4 id="executablebufferoperator方法"><code>ExecutableBuffer::operator</code>（方法）</h4>
+<pre><code class="language-cpp">ExecutableBuffer&amp; operator=(ExecutableBuffer&amp;&amp; other) noexcept</code></pre>
+<p>移动赋值：释放自身后接管内存。</p>
+<ul><li>参数 <code>other</code>：源对象。</li><li>返回：自身引用。</li></ul>
+<h4 id="executablebufferexecutablebuffer方法"><code>ExecutableBuffer::~ExecutableBuffer</code>（方法）</h4>
+<pre><code class="language-cpp">~ExecutableBuffer()</code></pre>
+<p>析构：释放内存。</p>
+<h4 id="executablebufferallocate方法"><code>ExecutableBuffer::Allocate</code>（方法）</h4>
+<pre><code class="language-cpp">bool Allocate(SizeType bytes) noexcept</code></pre>
+<p>重新分配一块可读写内存，原有内容被释放。</p>
+<ul><li>参数 <code>bytes</code>：请求字节数（按页向上取整）。</li><li>返回：成功时为 true。</li></ul>
+<h4 id="executablebufferfree方法"><code>ExecutableBuffer::Free</code>（方法）</h4>
+<pre><code class="language-cpp">void Free() noexcept</code></pre>
+<p>释放内存并回到空对象状态。</p>
+<h4 id="executablebufferisvalid方法"><code>ExecutableBuffer::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid() const noexcept</code></pre>
+<p>是否持有内存。</p>
+<ul><li>返回：持有内存时为 true。</li></ul>
+<h4 id="executablebufferisexecutable方法"><code>ExecutableBuffer::IsExecutable</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsExecutable() const noexcept</code></pre>
+<p>当前是否处于可执行只读状态。</p>
+<ul><li>返回：可执行时为 true。</li></ul>
+<h4 id="executablebufferdata方法"><code>ExecutableBuffer::Data</code>（方法）</h4>
+<pre><code class="language-cpp">Byte* Data() noexcept</code></pre>
+<p>可写数据指针（仅可读写状态下有效）；只读用途应改用只读重载。</p>
+<ul><li>返回：内存起始地址；无效时返回 nullptr。</li></ul>
+<h4 id="executablebufferdata方法"><code>ExecutableBuffer::Data</code>（方法）</h4>
+<pre><code class="language-cpp">const Byte* Data() const noexcept</code></pre>
+<p>只读数据指针（可执行状态下也可读取）。</p>
+<ul><li>返回：内存起始地址；无效时返回 nullptr。</li></ul>
+<h4 id="executablebuffercapacity方法"><code>ExecutableBuffer::Capacity</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Capacity() const noexcept</code></pre>
+<p>已映射的字节数（页对齐容量）。</p>
+<ul><li>返回：字节数；无效时返回 0。</li></ul>
+<h4 id="executablebuffercontains方法"><code>ExecutableBuffer::Contains</code>（方法）</h4>
+<pre><code class="language-cpp">bool Contains(const void* address) const noexcept</code></pre>
+<p>判断某个地址是否落在本缓冲区内。</p>
+<ul><li>参数 <code>address</code>：待判断地址。</li><li>返回：落在内部时为 true。</li></ul>
+<h4 id="executablebufferwrite方法"><code>ExecutableBuffer::Write</code>（方法）</h4>
+<pre><code class="language-cpp">bool Write(SizeType offset, const void* source, SizeType bytes) noexcept</code></pre>
+<p>在可读写状态下向指定偏移写入字节。</p>
+<ul><li>参数 <code>offset</code>：相对起始地址的偏移。</li><li>参数 <code>source</code>：源数据。</li><li>参数 <code>bytes</code>：字节数。</li><li>返回：写入成功时为 true；越界、可执行状态或空指针返回 false。</li></ul>
+<h4 id="executablebuffermakeexecutable方法"><code>ExecutableBuffer::MakeExecutable</code>（方法）</h4>
+<pre><code class="language-cpp">bool MakeExecutable() noexcept</code></pre>
+<p>切换到可执行只读状态并刷新指令缓存。</p>
+<ul><li>返回：成功时为 true（已经可执行时直接返回 true）。</li></ul>
+<h4 id="executablebuffermakewritable方法"><code>ExecutableBuffer::MakeWritable</code>（方法）</h4>
+<pre><code class="language-cpp">bool MakeWritable() noexcept</code></pre>
+<p>切回可读写状态，以便改写代码。</p>
+<ul><li>返回：成功时为 true（已经可写时直接返回 true）。</li></ul>
+<h4 id="executablebufferflushinstructioncache方法"><code>ExecutableBuffer::FlushInstructionCache</code>（方法）</h4>
+<pre><code class="language-cpp">bool FlushInstructionCache() const noexcept</code></pre>
+<p>刷新本缓冲区覆盖地址的指令缓存。</p>
+<ul><li>返回：成功时为 true；空对象返回 false。</li></ul>
+<h2 id="asl-oslibrary-sysinfoperfkernelsh">ASL/OSLibrary/SysInfoPerfKernels.h</h2>
+<h4 id="sysinfoperfkernels类型"><code>SysInfoPerfKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class SysInfoPerfKernels final {</code></pre>
+<p>系统信息文本分类内核。</p>
+<h4 id="sysinfoperfkernelssysinfoperfkernels方法"><code>SysInfoPerfKernels::SysInfoPerfKernels</code>（方法）</h4>
+<pre><code class="language-cpp">SysInfoPerfKernels()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="sysinfoperfkernelssysinfoperfkernelscountasciiclasses方法"><code>SysInfoPerfKernels::SysInfoPerfKernelsCountAsciiClasses</code>（方法）</h4>
+<pre><code class="language-cpp">static void SysInfoPerfKernelsCountAsciiClasses(const UInt8* data, SizeType length, SizeType* classes) noexcept</code></pre>
+<p>单遍统计 ASCII 数字/大写/小写/空白数量（AVX2 32 字节比较，对比多趟分支遍历）。</p>
+<ul><li>参数 <code>data</code>：输入字节缓冲区。</li><li>参数 <code>length</code>：缓冲区长度。</li><li>参数 <code>classes</code>：4 项输出计数。</li><li>返回：无。</li></ul>
+<h4 id="sysinfoperfkernelssysinfoperfkernelsparseuint32方法"><code>SysInfoPerfKernels::SysInfoPerfKernelsParseUInt32</code>（方法）</h4>
+<pre><code class="language-cpp">static bool SysInfoPerfKernelsParseUInt32(const char* text, SizeType length, UInt32&amp; out) noexcept</code></pre>
+<p>零分配无符号整数解析（指针扫描与溢出前置检查，对比 substr + stoul）。</p>
+<ul><li>参数 <code>text</code>：十进制数字视图。</li><li>参数 <code>length</code>：字符个数。</li><li>参数 <code>out</code>：解析结果输出。</li><li>返回：解析成功返回 true。</li></ul>
+<h4 id="sysinfoperfkernelssysinfoperfkernelshash64方法"><code>SysInfoPerfKernels::SysInfoPerfKernelsHash64</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 SysInfoPerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept</code></pre>
+<p>64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。</p>
+<ul><li>参数 <code>data</code>：输入字节序列。</li><li>参数 <code>length</code>：字节个数。</li><li>参数 <code>seed</code>：初始种子。</li><li>返回：64 位哈希值。</li></ul>
 <h2 id="asl-oslibrary-windows-certificatesh">ASL/OSLibrary/Windows/Certificates.h</h2>
 <h4 id="certificateinfo类型"><code>CertificateInfo</code>（类型）</h4>
 <pre><code class="language-cpp">struct CertificateInfo final {</code></pre>
@@ -1556,6 +1701,10 @@
 <pre><code class="language-cpp">static bool Protect(void* address, SizeType bytes, PageProtection protection, PageProtection* previous = nullptr) noexcept</code></pre>
 <p>修改保护属性。</p>
 <ul><li>参数 <code>address</code>：起始地址。</li><li>参数 <code>bytes</code>：字节数。</li><li>参数 <code>protection</code>：新属性。</li><li>参数 <code>previous</code>：可选输出：旧属性。</li><li>返回：成功时为 true。</li></ul>
+<h4 id="virtualmemoryflushinstructioncache方法"><code>VirtualMemory::FlushInstructionCache</code>（方法）</h4>
+<pre><code class="language-cpp">static bool FlushInstructionCache(const void* address, SizeType bytes) noexcept</code></pre>
+<p>刷新一段代码地址的指令缓存（<code>FlushInstructionCache</code>）。</p>
+<ul><li>参数 <code>address</code>：代码起始地址。</li><li>参数 <code>bytes</code>：字节数。</li><li>返回：成功时为 true。</li><li>说明：x86-64 的指令缓存与数据缓存硬件保持一致，但 Windows 仍要求 JIT 在写入代码或切换可执行保护之后调用本接口；ARM64 上它是必须的。</li></ul>
 <h4 id="virtualmemoryquery方法"><code>VirtualMemory::Query</code>（方法）</h4>
 <pre><code class="language-cpp">static bool Query(const void* address, VirtualRegionInfo&amp; info) noexcept</code></pre>
 <p>查询地址所在区域。</p>

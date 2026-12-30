@@ -97,16 +97,16 @@
     <article><h1 id="asl-api-参考--reverseengineering">ASL API 参考 · ReverseEngineering</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>10</td></tr>
-<tr><td>类型 / 别名</td><td>46</td></tr>
-<tr><td>方法 / 函数</td><td>73</td></tr>
+<tr><td>头文件</td><td>11</td></tr>
+<tr><td>类型 / 别名</td><td>47</td></tr>
+<tr><td>方法 / 函数</td><td>77</td></tr>
 <tr><td>字段</td><td>168</td></tr>
 <tr><td>枚举值</td><td>126</td></tr>
-<tr><td>符号总数</td><td>413</td></tr>
-<tr><td>已文档化</td><td>413</td></tr>
+<tr><td>符号总数</td><td>418</td></tr>
+<tr><td>已文档化</td><td>418</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/ReverseEngineering/Arm32Decoder.h</code></li><li><code>ASL/ReverseEngineering/Arm64Decoder.h</code></li><li><code>ASL/ReverseEngineering/BytePattern.h</code></li><li><code>ASL/ReverseEngineering/CoffSymbols.h</code></li><li><code>ASL/ReverseEngineering/DwarfLineTable.h</code></li><li><code>ASL/ReverseEngineering/ElfSections.h</code></li><li><code>ASL/ReverseEngineering/MachOSections.h</code></li><li><code>ASL/ReverseEngineering/PeSections.h</code></li><li><code>ASL/ReverseEngineering/ReverseEngineering.h</code></li><li><code>ASL/ReverseEngineering/StringExtractor.h</code></li></ul>
+<ul><li><code>ASL/ReverseEngineering/Arm32Decoder.h</code></li><li><code>ASL/ReverseEngineering/Arm64Decoder.h</code></li><li><code>ASL/ReverseEngineering/BinaryPatternPerfKernels.h</code></li><li><code>ASL/ReverseEngineering/BytePattern.h</code></li><li><code>ASL/ReverseEngineering/CoffSymbols.h</code></li><li><code>ASL/ReverseEngineering/DwarfLineTable.h</code></li><li><code>ASL/ReverseEngineering/ElfSections.h</code></li><li><code>ASL/ReverseEngineering/MachOSections.h</code></li><li><code>ASL/ReverseEngineering/PeSections.h</code></li><li><code>ASL/ReverseEngineering/ReverseEngineering.h</code></li><li><code>ASL/ReverseEngineering/StringExtractor.h</code></li></ul>
 <h2 id="asl-reverseengineering-arm32decoderh">ASL/ReverseEngineering/Arm32Decoder.h</h2>
 <h4 id="armstate类型"><code>ArmState</code>（类型）</h4>
 <pre><code class="language-cpp">enum class ArmState : UInt8 {</code></pre>
@@ -487,6 +487,25 @@
 <pre><code class="language-cpp">static bool IsBlockTerminator(const Arm64Instruction&amp; instruction, UInt64 address)</code></pre>
 <p>判断一条指令是否是「控制流结束」（可用于基本块切分）。</p>
 <ul><li>参数 <code>instruction</code>：已解码的指令。</li><li>返回：是终结指令返回 true。</li><li>说明：这里的判据只包含<strong>无条件</strong>的终结：<code>ret</code>、<code>br</code>、以及指向非下一条的 无条件 <code>b</code>。条件分支、<code>bl</code>/<code>blr</code> 是<strong>不</strong>终结基本块的 —— 它们都还有一条「不跳」的后继。把条件分支当终结会让基本块切分 凭空少一半后继，后续的数据流分析随之全错。</li></ul>
+<h2 id="asl-reverseengineering-binarypatternperfkernelsh">ASL/ReverseEngineering/BinaryPatternPerfKernels.h</h2>
+<h4 id="binarypatternperfkernels类型"><code>BinaryPatternPerfKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class BinaryPatternPerfKernels final {</code></pre>
+<p>二进制模式扫描与编码内核。</p>
+<h4 id="binarypatternperfkernelsbinarypatternperfkernels方法"><code>BinaryPatternPerfKernels::BinaryPatternPerfKernels</code>（方法）</h4>
+<pre><code class="language-cpp">BinaryPatternPerfKernels()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="binarypatternperfkernelsbinarypatternperfkernelsfindfirstinset方法"><code>BinaryPatternPerfKernels::BinaryPatternPerfKernelsFindFirstInSet</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType BinaryPatternPerfKernelsFindFirstInSet(const UInt8* data, SizeType length, const UInt8* candidates, SizeType count) noexcept</code></pre>
+<p>在字节流中定位首个属于候选集合的位置（AVX2 双半字节查表 / SSE2 多候选 / 位图兜底）。</p>
+<ul><li>参数 <code>data</code>：输入字节缓冲区。</li><li>参数 <code>length</code>：缓冲区长度。</li><li>参数 <code>candidates</code>：候选字节集合。</li><li>参数 <code>count</code>：候选个数。</li><li>返回：首个命中下标；未命中返回 length。</li></ul>
+<h4 id="binarypatternperfkernelsbinarypatternperfkernelsencodehex方法"><code>BinaryPatternPerfKernels::BinaryPatternPerfKernelsEncodeHex</code>（方法）</h4>
+<pre><code class="language-cpp">static void BinaryPatternPerfKernelsEncodeHex(const UInt8* src, SizeType length, char* dst) noexcept</code></pre>
+<p>把字节序列编码为大写十六进制文本（AVX2 半字节查表，对比格式化输出）。</p>
+<ul><li>参数 <code>src</code>：源字节序列。</li><li>参数 <code>length</code>：字节个数。</li><li>参数 <code>dst</code>：输出缓冲，长度至少 2 * length。</li><li>返回：无。</li></ul>
+<h4 id="binarypatternperfkernelsbinarypatternperfkernelscountbyte方法"><code>BinaryPatternPerfKernels::BinaryPatternPerfKernelsCountByte</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType BinaryPatternPerfKernelsCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept</code></pre>
+<p>统计缓冲区中目标字节出现次数（AVX2 32 字节比较 + SWAR 兜底，无分支）。</p>
+<ul><li>参数 <code>data</code>：输入字节缓冲区。</li><li>参数 <code>length</code>：缓冲区长度。</li><li>参数 <code>target</code>：目标字节。</li><li>返回：目标字节出现次数。</li></ul>
 <h2 id="asl-reverseengineering-bytepatternh">ASL/ReverseEngineering/BytePattern.h</h2>
 <h4 id="compiledpattern类型"><code>CompiledPattern</code>（类型）</h4>
 <pre><code class="language-cpp">struct CompiledPattern final {</code></pre>

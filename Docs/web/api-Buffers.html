@@ -97,16 +97,16 @@
     <article><h1 id="asl-api-参考--buffers">ASL API 参考 · Buffers</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>32</td></tr>
-<tr><td>类型 / 别名</td><td>71</td></tr>
-<tr><td>方法 / 函数</td><td>586</td></tr>
+<tr><td>头文件</td><td>33</td></tr>
+<tr><td>类型 / 别名</td><td>72</td></tr>
+<tr><td>方法 / 函数</td><td>595</td></tr>
 <tr><td>字段</td><td>19</td></tr>
 <tr><td>枚举值</td><td>6</td></tr>
-<tr><td>符号总数</td><td>682</td></tr>
-<tr><td>已文档化</td><td>682</td></tr>
+<tr><td>符号总数</td><td>692</td></tr>
+<tr><td>已文档化</td><td>692</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Buffers/ArrayBufferWriter.h</code></li><li><code>ASL/Buffers/ArrayPool.h</code></li><li><code>ASL/Buffers/ArrayPoolBufferWriter.h</code></li><li><code>ASL/Buffers/Buffers.h</code></li><li><code>ASL/Buffers/ByteHistogramLite.h</code></li><li><code>ASL/Buffers/ByteSwapBlocks.h</code></li><li><code>ASL/Buffers/MemRotateBlocks.h</code></li><li><code>ASL/Buffers/MemoryExtensions.h</code></li><li><code>ASL/Buffers/MemoryPool.h</code></li><li><code>ASL/Buffers/NibbleSwap.h</code></li><li><code>ASL/Buffers/OperationStatus.h</code></li><li><code>ASL/Buffers/RolBytes.h</code></li><li><code>ASL/Buffers/ScopedBuffer.h</code></li><li><code>ASL/Buffers/SearchValues.h</code></li><li><code>ASL/Buffers/Sequence.h</code></li><li><code>ASL/Buffers/VariableLength.h</code></li><li><code>ASL/Buffers/XorMaskBytes.h</code></li><li><code>ASL/Buffers/Binary/Binary.h</code></li><li><code>ASL/Buffers/Binary/BinaryPrimitives.h</code></li><li><code>ASL/Buffers/Binary/BitStream.h</code></li><li><code>ASL/Buffers/Binary/ByteStuffing.h</code></li><li><code>ASL/Buffers/Binary/Endian.h</code></li><li><code>ASL/Buffers/Binary/PrimitiveReaderWriter.h</code></li><li><code>ASL/Buffers/Text/Base16.h</code></li><li><code>ASL/Buffers/Text/Base32.h</code></li><li><code>ASL/Buffers/Text/Base58.h</code></li><li><code>ASL/Buffers/Text/Base64.h</code></li><li><code>ASL/Buffers/Text/Base64Url.h</code></li><li><code>ASL/Buffers/Text/QuotedPrintable.h</code></li><li><code>ASL/Buffers/Text/Text.h</code></li><li><code>ASL/Buffers/Text/Utf8Formatter.h</code></li><li><code>ASL/Buffers/Text/Utf8Parser.h</code></li></ul>
+<ul><li><code>ASL/Buffers/ArrayBufferWriter.h</code></li><li><code>ASL/Buffers/ArrayPool.h</code></li><li><code>ASL/Buffers/ArrayPoolBufferWriter.h</code></li><li><code>ASL/Buffers/BufferPerfKernels.h</code></li><li><code>ASL/Buffers/Buffers.h</code></li><li><code>ASL/Buffers/ByteHistogramLite.h</code></li><li><code>ASL/Buffers/ByteSwapBlocks.h</code></li><li><code>ASL/Buffers/MemRotateBlocks.h</code></li><li><code>ASL/Buffers/MemoryExtensions.h</code></li><li><code>ASL/Buffers/MemoryPool.h</code></li><li><code>ASL/Buffers/NibbleSwap.h</code></li><li><code>ASL/Buffers/OperationStatus.h</code></li><li><code>ASL/Buffers/RolBytes.h</code></li><li><code>ASL/Buffers/ScopedBuffer.h</code></li><li><code>ASL/Buffers/SearchValues.h</code></li><li><code>ASL/Buffers/Sequence.h</code></li><li><code>ASL/Buffers/VariableLength.h</code></li><li><code>ASL/Buffers/XorMaskBytes.h</code></li><li><code>ASL/Buffers/Binary/Binary.h</code></li><li><code>ASL/Buffers/Binary/BinaryPrimitives.h</code></li><li><code>ASL/Buffers/Binary/BitStream.h</code></li><li><code>ASL/Buffers/Binary/ByteStuffing.h</code></li><li><code>ASL/Buffers/Binary/Endian.h</code></li><li><code>ASL/Buffers/Binary/PrimitiveReaderWriter.h</code></li><li><code>ASL/Buffers/Text/Base16.h</code></li><li><code>ASL/Buffers/Text/Base32.h</code></li><li><code>ASL/Buffers/Text/Base58.h</code></li><li><code>ASL/Buffers/Text/Base64.h</code></li><li><code>ASL/Buffers/Text/Base64Url.h</code></li><li><code>ASL/Buffers/Text/QuotedPrintable.h</code></li><li><code>ASL/Buffers/Text/Text.h</code></li><li><code>ASL/Buffers/Text/Utf8Formatter.h</code></li><li><code>ASL/Buffers/Text/Utf8Parser.h</code></li></ul>
 <h2 id="asl-buffers-arraybufferwriterh">ASL/Buffers/ArrayBufferWriter.h</h2>
 <h4 id="arraybufferwriter类型"><code>ArrayBufferWriter</code>（类型）</h4>
 <pre><code class="language-cpp">class ArrayBufferWriter {</code></pre>
@@ -308,6 +308,25 @@
 <pre><code class="language-cpp">void Clear() noexcept</code></pre>
 <p>清空已写内容（保留底层缓冲，供下一轮复用）</p>
 <ul><li>返回：返回计数、长度或容量；空对象返回 0。</li></ul>
+<h2 id="asl-buffers-bufferperfkernelsh">ASL/Buffers/BufferPerfKernels.h</h2>
+<h4 id="bufferperfkernels类型"><code>BufferPerfKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class BufferPerfKernels final {</code></pre>
+<p>缓冲视图扫描与编码内核。</p>
+<h4 id="bufferperfkernelsbufferperfkernels方法"><code>BufferPerfKernels::BufferPerfKernels</code>（方法）</h4>
+<pre><code class="language-cpp">BufferPerfKernels()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="bufferperfkernelsbufferperfkernelscountbyte方法"><code>BufferPerfKernels::BufferPerfKernelsCountByte</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType BufferPerfKernelsCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept</code></pre>
+<p>统计缓冲区中目标字节出现次数（AVX2 32 字节比较 + SWAR 兜底，无分支）。</p>
+<ul><li>参数 <code>data</code>：输入字节缓冲区。</li><li>参数 <code>length</code>：缓冲区长度。</li><li>参数 <code>target</code>：目标字节。</li><li>返回：目标字节出现次数。</li></ul>
+<h4 id="bufferperfkernelsbufferperfkernelsencodehex方法"><code>BufferPerfKernels::BufferPerfKernelsEncodeHex</code>（方法）</h4>
+<pre><code class="language-cpp">static void BufferPerfKernelsEncodeHex(const UInt8* src, SizeType length, char* dst) noexcept</code></pre>
+<p>把字节序列编码为大写十六进制文本（AVX2 半字节查表，对比格式化输出）。</p>
+<ul><li>参数 <code>src</code>：源字节序列。</li><li>参数 <code>length</code>：字节个数。</li><li>参数 <code>dst</code>：输出缓冲，长度至少 2 * length。</li><li>返回：无。</li></ul>
+<h4 id="bufferperfkernelsbufferperfkernelshash64方法"><code>BufferPerfKernels::BufferPerfKernelsHash64</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 BufferPerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept</code></pre>
+<p>64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。</p>
+<ul><li>参数 <code>data</code>：输入字节序列。</li><li>参数 <code>length</code>：字节个数。</li><li>参数 <code>seed</code>：初始种子。</li><li>返回：64 位哈希值。</li></ul>
 <h2 id="asl-buffers-buffersh">ASL/Buffers/Buffers.h</h2>
 <h4 id="bufferdiff类型"><code>BufferDiff</code>（类型）</h4>
 <pre><code class="language-cpp">class BufferDiff final {</code></pre>
@@ -833,6 +852,21 @@
 <p>把指针按环形缓冲语义换算（读落后于写时跨过末尾）。</p>
 <ul><li>参数 <code>index</code>：逻辑下标。</li><li>参数 <code>capacity</code>：容量。</li><li>返回：实际下标。</li></ul>
 <h2 id="asl-buffers-memoryextensionsh">ASL/Buffers/MemoryExtensions.h</h2>
+<h4 id="countvalueavx2方法"><code>CountValueAvx2</code>（方法）</h4>
+<pre><code class="language-cpp">ASL_AVX2_TARGET inline SizeType CountValueAvx2(const T* data, SizeType count, T value) noexcept</code></pre>
+<p>AVX2 统计元素值出现次数（1/2/4 字节整数，32 字节块）。</p>
+<h4 id="firstnotequalavx2方法"><code>FirstNotEqualAvx2</code>（方法）</h4>
+<pre><code class="language-cpp">ASL_AVX2_TARGET inline SizeType FirstNotEqualAvx2(const T* data, SizeType count, T value) noexcept</code></pre>
+<p>AVX2 查找首个不等于给定值的元素下标。</p>
+<h4 id="firstdifferenceavx2方法"><code>FirstDifferenceAvx2</code>（方法）</h4>
+<pre><code class="language-cpp">ASL_AVX2_TARGET inline SizeType FirstDifferenceAvx2(const T* left, const T* right, SizeType count) noexcept</code></pre>
+<p>AVX2 查找两段序列首个不同元素的下标（1/2/4 字节整数）。</p>
+<h4 id="commonsuffixavx2方法"><code>CommonSuffixAvx2</code>（方法）</h4>
+<pre><code class="language-cpp">ASL_AVX2_TARGET inline SizeType CommonSuffixAvx2(const T* left, const T* right, SizeType count) noexcept</code></pre>
+<p>AVX2 统计两个序列从尾端对齐的相同元素个数（1/2/4 字节整数）。</p>
+<h4 id="replacevalueavx2方法"><code>ReplaceValueAvx2</code>（方法）</h4>
+<pre><code class="language-cpp">ASL_AVX2_TARGET inline void ReplaceValueAvx2(T* data, SizeType count, T oldValue, T newValue) noexcept</code></pre>
+<p>AVX2 原地把等于旧值的元素替换为新值（1/2/4 字节整数）。</p>
 <h4 id="memoryextensions类型"><code>MemoryExtensions</code>（类型）</h4>
 <pre><code class="language-cpp">class MemoryExtensions {</code></pre>
 <p>类型 <code>MemoryExtensions</code>：职责与用法见下列公开成员。</p>

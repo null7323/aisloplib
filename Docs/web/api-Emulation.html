@@ -97,16 +97,16 @@
     <article><h1 id="asl-api-参考--emulation">ASL API 参考 · Emulation</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>34</td></tr>
-<tr><td>类型 / 别名</td><td>101</td></tr>
-<tr><td>方法 / 函数</td><td>444</td></tr>
+<tr><td>头文件</td><td>35</td></tr>
+<tr><td>类型 / 别名</td><td>102</td></tr>
+<tr><td>方法 / 函数</td><td>448</td></tr>
 <tr><td>字段</td><td>290</td></tr>
 <tr><td>枚举值</td><td>229</td></tr>
-<tr><td>符号总数</td><td>1064</td></tr>
-<tr><td>已文档化</td><td>1064</td></tr>
+<tr><td>符号总数</td><td>1069</td></tr>
+<tr><td>已文档化</td><td>1069</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Emulation/Chip8.h</code></li><li><code>ASL/Emulation/Chip8Disassembler.h</code></li><li><code>ASL/Emulation/Emulation.h</code></li><li><code>ASL/Emulation/ProcessScheduler.h</code></li><li><code>ASL/Emulation/Cisc/Eflags.h</code></li><li><code>ASL/Emulation/Cisc/MicrocodeRom.h</code></li><li><code>ASL/Emulation/Cisc/Scoreboard.h</code></li><li><code>ASL/Emulation/Cisc/X86Decoder.h</code></li><li><code>ASL/Emulation/Risc/DependencyScheduler.h</code></li><li><code>ASL/Emulation/Risc/MipsDecoder.h</code></li><li><code>ASL/Emulation/Risc/RvcDecoder.h</code></li><li><code>ASL/Emulation/Risc/ThumbDecoder.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Assembler.h</code></li><li><code>ASL/Emulation/RiscV/Rv32CodeBuilder.h</code></li><li><code>ASL/Emulation/RiscV/Rv32ControlFlow.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Cpu.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Debugger.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Disassembler.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Dominance.h</code></li><li><code>ASL/Emulation/RiscV/Rv32ElfLoader.h</code></li><li><code>ASL/Emulation/RiscV/Rv32ElfWriter.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Encoder.h</code></li><li><code>ASL/Emulation/RiscV/Rv32ExprCompiler.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Host.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Linker.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Memory.h</code></li><li><code>ASL/Emulation/RiscV/Rv32MiniCompiler.h</code></li><li><code>ASL/Emulation/RiscV/Rv32PeepholeOptimizer.h</code></li><li><code>ASL/Emulation/Wasm/Leb128.h</code></li><li><code>ASL/Emulation/Wasm/WasmInterpreter.h</code></li><li><code>ASL/Emulation/Wasm/WasmModule.h</code></li><li><code>ASL/Emulation/Wasm/WasmMvpInterpreter.h</code></li><li><code>ASL/Emulation/Wasm/WasmSectionParser.h</code></li><li><code>ASL/Emulation/Wasm/WasmValidator.h</code></li></ul>
+<ul><li><code>ASL/Emulation/Chip8.h</code></li><li><code>ASL/Emulation/Chip8Disassembler.h</code></li><li><code>ASL/Emulation/DecodePerfKernels.h</code></li><li><code>ASL/Emulation/Emulation.h</code></li><li><code>ASL/Emulation/ProcessScheduler.h</code></li><li><code>ASL/Emulation/Cisc/Eflags.h</code></li><li><code>ASL/Emulation/Cisc/MicrocodeRom.h</code></li><li><code>ASL/Emulation/Cisc/Scoreboard.h</code></li><li><code>ASL/Emulation/Cisc/X86Decoder.h</code></li><li><code>ASL/Emulation/Risc/DependencyScheduler.h</code></li><li><code>ASL/Emulation/Risc/MipsDecoder.h</code></li><li><code>ASL/Emulation/Risc/RvcDecoder.h</code></li><li><code>ASL/Emulation/Risc/ThumbDecoder.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Assembler.h</code></li><li><code>ASL/Emulation/RiscV/Rv32CodeBuilder.h</code></li><li><code>ASL/Emulation/RiscV/Rv32ControlFlow.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Cpu.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Debugger.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Disassembler.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Dominance.h</code></li><li><code>ASL/Emulation/RiscV/Rv32ElfLoader.h</code></li><li><code>ASL/Emulation/RiscV/Rv32ElfWriter.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Encoder.h</code></li><li><code>ASL/Emulation/RiscV/Rv32ExprCompiler.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Host.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Linker.h</code></li><li><code>ASL/Emulation/RiscV/Rv32Memory.h</code></li><li><code>ASL/Emulation/RiscV/Rv32MiniCompiler.h</code></li><li><code>ASL/Emulation/RiscV/Rv32PeepholeOptimizer.h</code></li><li><code>ASL/Emulation/Wasm/Leb128.h</code></li><li><code>ASL/Emulation/Wasm/WasmInterpreter.h</code></li><li><code>ASL/Emulation/Wasm/WasmModule.h</code></li><li><code>ASL/Emulation/Wasm/WasmMvpInterpreter.h</code></li><li><code>ASL/Emulation/Wasm/WasmSectionParser.h</code></li><li><code>ASL/Emulation/Wasm/WasmValidator.h</code></li></ul>
 <h2 id="asl-emulation-chip8h">ASL/Emulation/Chip8.h</h2>
 <h4 id="chip8类型"><code>Chip8</code>（类型）</h4>
 <pre><code class="language-cpp">class Chip8 final {</code></pre>
@@ -246,6 +246,25 @@
 <pre><code class="language-cpp">static String Disassemble(const Chip8&amp; chip, UInt16 start, SizeType count)</code></pre>
 <p>反汇编内存区间（每行一条，末尾换行）。</p>
 <ul><li>参数 <code>chip</code>：模拟器实例。</li><li>参数 <code>start</code>：起始地址。</li><li>参数 <code>count</code>：最多解码的指令条数。</li><li>返回：多行文本；区间无效或 count 为 0 时为空的。</li></ul>
+<h2 id="asl-emulation-decodeperfkernelsh">ASL/Emulation/DecodePerfKernels.h</h2>
+<h4 id="decodeperfkernels类型"><code>DecodePerfKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class DecodePerfKernels final {</code></pre>
+<p>指令解码与状态哈希内核。</p>
+<h4 id="decodeperfkernelsdecodeperfkernels方法"><code>DecodePerfKernels::DecodePerfKernels</code>（方法）</h4>
+<pre><code class="language-cpp">DecodePerfKernels()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="decodeperfkernelsdecodeperfkernelsfindfirstinset方法"><code>DecodePerfKernels::DecodePerfKernelsFindFirstInSet</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType DecodePerfKernelsFindFirstInSet(const UInt8* data, SizeType length, const UInt8* candidates, SizeType count) noexcept</code></pre>
+<p>在字节流中定位首个属于候选集合的位置（AVX2 双半字节查表 / SSE2 多候选 / 位图兜底）。</p>
+<ul><li>参数 <code>data</code>：输入字节缓冲区。</li><li>参数 <code>length</code>：缓冲区长度。</li><li>参数 <code>candidates</code>：候选字节集合。</li><li>参数 <code>count</code>：候选个数。</li><li>返回：首个命中下标；未命中返回 length。</li></ul>
+<h4 id="decodeperfkernelsdecodeperfkernelshash64方法"><code>DecodePerfKernels::DecodePerfKernelsHash64</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 DecodePerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept</code></pre>
+<p>64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。</p>
+<ul><li>参数 <code>data</code>：输入字节序列。</li><li>参数 <code>length</code>：字节个数。</li><li>参数 <code>seed</code>：初始种子。</li><li>返回：64 位哈希值。</li></ul>
+<h4 id="decodeperfkernelsdecodeperfkernelstrailingzeros64方法"><code>DecodePerfKernels::DecodePerfKernelsTrailingZeros64</code>（方法）</h4>
+<pre><code class="language-cpp">static int DecodePerfKernelsTrailingZeros64(UInt64 value) noexcept</code></pre>
+<p>64 位尾部零计数（De Bruijn 乘法查表，O(1) 无循环）。</p>
+<ul><li>参数 <code>value</code>：输入 64 位字。</li><li>返回：尾部连续零位个数；输入 0 返回 64。</li></ul>
 <h2 id="asl-emulation-processschedulerh">ASL/Emulation/ProcessScheduler.h</h2>
 <h4 id="scheduledprocess类型"><code>ScheduledProcess</code>（类型）</h4>
 <pre><code class="language-cpp">struct ScheduledProcess final {</code></pre>

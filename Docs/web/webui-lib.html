@@ -95,48 +95,100 @@
 <a href="../webui/index.html">WebUI 演示</a></nav>
   <main id="content">
     <article><h1 id="webui用-asl-编写-webui-程序">WebUi：用 ASL 编写 WebUI 程序</h1>
-<p><code>ASL/WebUi</code> 提供<strong>编写 WebUI 程序</strong>所需的最小服务端能力：HTML/控件生成、请求路由、响应值，以及到现有 <code>Net/Http</code> 响应模型的桥接。它不自带监听循环，线程与网络 I/O 由调用方选择，便于接入已有服务或事件循环。</p>
+<p><code>ASL/WebUi</code> 提供<strong>编写 WebUI 程序</strong>所需的服务端能力：SIMD 加速的 HTML 生成与转义、流式构建器、模板渲染、常用控件、哈希表路由（含路径参数与通配符）、中间件、Cookie/JSON 辅助、静态文件服务，以及到现有 <code>Net/Http</code> 响应模型的桥接。它不自带监听循环，线程与网络 I/O 由调用方选择，便于接入已有服务或事件循环。</p>
 <h2 id="分层">分层</h2>
 <div class="table-wrap"><table><thead><tr><th>头文件</th><th>职责</th></tr></thead><tbody>
-<tr><td><code>Html.h</code></td><td><code>Escape</code> / <code>Attribute</code> / <code>Element</code> / <code>VoidElement</code> / <code>Document</code>，所有动态文本默认转义</td></tr>
-<tr><td><code>Controls.h</code></td><td><code>Button</code> / <code>TextBox</code> / <code>CheckBox</code> / <code>Select</code> / <code>Table</code> / <code>Form</code> / <code>Page</code></td></tr>
-<tr><td><code>WebApp.h</code></td><td><code>WebResponse</code>（HTML/JSON/Redirect）、精确路径路由、查询串解析、HTTP 响应桥接</td></tr>
+<tr><td><code>Html.h</code></td><td><code>Escape</code> / <code>EscapeTo</code> / <code>Attribute</code> / <code>Element</code> / <code>TextElement</code> / <code>VoidElement</code> / <code>Document</code>；<code>HtmlBuilder</code> 流式构建；<code>HtmlTemplate</code> 模板渲染；属性名安全校验</td></tr>
+<tr><td><code>Controls.h</code></td><td>表单与展示控件：<code>Button</code> / <code>TextBox</code> / <code>PasswordBox</code> / <code>NumberBox</code> / <code>EmailBox</code> / <code>TextArea</code> / <code>HiddenInput</code> / <code>CheckBox</code> / <code>Radio</code> / <code>Select</code> / <code>Label</code> / <code>Link</code> / <code>Image</code> / <code>Div</code> / <code>Span</code> / <code>Heading</code> / <code>Paragraph</code> / <code>List</code> / <code>Table</code> / <code>Form</code> / <code>Alert</code> / <code>Card</code> / <code>Nav</code> / <code>Script</code> / <code>Style</code> / <code>Page</code></td></tr>
+<tr><td><code>WebApp.h</code></td><td><code>WebResponse</code>（HTML/JSON/文本/CSS/JS/文件/重定向/错误页/自定义头）、<code>WebCookie</code>、<code>WebJson</code>、<code>RouteParams</code>、<code>WebApp</code>（O(1) 哈希路由、参数路径、通配符、中间件、静态文件）、查询串与 Cookie 解析、<code>ToHttpResponse()</code> 桥接</td></tr>
+<tr><td><code>MarkupPerfKernels.h</code></td><td>标记文本扫描与编码的硬件内核（共享 <code>PerfKernelCommon.h</code>）</td></tr>
 </tbody></table></div>
 <pre><code class="language-cpp">#include &quot;ASL/WebUi/WebUi.h&quot;</code></pre>
-<h2 id="最小示例">最小示例</h2>
+<h2 id="快速上手">快速上手</h2>
 <pre><code class="language-cpp">using namespace ASL;
 using namespace ASL::WebUi;
 namespace Http = ASL::Net::Http;
 
 WebApp app;
-app.Route(Http::HttpMethod::Get(), String(&quot;/hello&quot;),
-          [](const Http::HttpServerRequest&amp;)
-          {
-              const String body =
-                  Controls::Element(StringView(&quot;h1&quot;), String(&quot;Hello ASL&quot;)) +
-                  Controls::Button(String(&quot;Submit&quot;));
-              return WebResponse::Html(Controls::Page(String(&quot;首页&quot;), body));
-          });
+app.SetDefaultHeader(StringView(&quot;X-Frame-Options&quot;), StringView(&quot;DENY&quot;))
+   .Use([](const Http::HttpServerRequest&amp; r, WebResponse&amp; out) -&gt; bool
+   {
+       if (r.Target.StartsWith(StringView(&quot;/admin&quot;)) &amp;&amp;
+           WebApp::CookieValue(StringView(r.Headers.GetOrEmpty(String(&quot;Cookie&quot;))),
+                               StringView(&quot;role&quot;), out.Body) &amp;&amp;
+           out.Body != String(&quot;admin&quot;))
+       {
+           out = WebResponse::Forbidden();
+           return true;   // 短路后续路由
+       }
+       return false;
+   })
+   .UseAfter([](const Http::HttpServerRequest&amp;, WebResponse&amp; out) -&gt; bool
+   {
+       out.SetHeader(StringView(&quot;X-Powered-By&quot;), StringView(&quot;ASL&quot;));
+       return false;
+   });
 
-app.Route(Http::HttpMethod::Post(), String(&quot;/submit&quot;),
-          [](const Http::HttpServerRequest&amp; request)
-          {
-              const auto values = WebApp::ParseQuery(StringView(request.BodyAsString()));
-              const String name = values.IsEmpty() ? String() : values[0].second;
-              return WebResponse::Json(String(&quot;{\&quot;name\&quot;:\&quot;&quot;) + name + String(&quot;\&quot;}&quot;));
-          });
+app.Get(String(&quot;/hello&quot;), [](const Http::HttpServerRequest&amp;)
+{
+    HtmlBuilder b;
+    b.Open(StringView(&quot;h1&quot;)).EndBegin().Text(StringView(&quot;Hello ASL&quot;)).Close(StringView(&quot;h1&quot;))
+     .Raw(StringView(Controls::Button(String(&quot;提交&quot;), String(&quot;submit&quot;), String(&quot; class=\&quot;primary\&quot;&quot;))));
+    return WebResponse::Html(Controls::Page(String(&quot;首页&quot;), String(b.ToStringMove())));
+});
+
+app.GetWithParams(String(&quot;/users/{id}&quot;),
+    [](const Http::HttpServerRequest&amp;, const RouteParams&amp; params)
+    {
+        return WebResponse::Json(
+            WebJson::Object({{&quot;id&quot;, WebJson::Quote(StringView(params.GetOrEmpty(StringView(&quot;id&quot;))))}}));
+    });
+
+app.Post(String(&quot;/submit&quot;), [](const Http::HttpServerRequest&amp; request)
+{
+    String name;
+    (void)WebApp::QueryValue(StringView(request.BodyAsString()), StringView(&quot;name&quot;), name);
+    return WebResponse::Json(WebJson::Object({{&quot;name&quot;, WebJson::Quote(StringView(name))}}));
+});
+
+app.ServeStatic(StringView(&quot;/static/&quot;), StringView(&quot;wwwroot&quot;));
 
 Http::HttpServerRequest request;
 request.Method = Http::HttpMethod::Get();
 request.Target = String(&quot;/hello&quot;);
 const WebResponse response = app.Handle(request);
 const Http::HttpResponseMessage message = WebApp::ToHttpResponse(response);</code></pre>
+<h2 id="主要能力">主要能力</h2>
+<h3 id="1-html-生成与流式构建">1. HTML 生成与流式构建</h3>
+<ul><li><code>Html::EscapeTo(StringBuilder&amp;, StringView)</code> 单次 SIMD 扫描：AVX2 32 字节 / SSE2 16 字节位掩码，无特殊字符时整块拷贝，混合文本按位图逐项转义。</li><li><code>Html::AppendAttribute</code> 校验属性名（仅 ASCII 字母、数字、<code>_</code>、<code>-</code>、<code>:</code>），拒绝非法属性名以防属性注入；<code>Html::TextElement</code> 自动转义文本内容。</li><li><code>HtmlBuilder</code> 用 <code>Begin</code>/<code>Attr</code>/<code>EndBegin</code>/<code>Text</code>/<code>Raw</code>/<code>Close</code>/<code>Void</code>/<code>Open</code> 链式书写嵌套标签，全过程零中间字符串：</li></ul>
+<pre><code class="language-cpp">HtmlBuilder b(512);
+b.Begin(StringView(&quot;ul&quot;)).Attr(StringView(&quot;class&quot;), StringView(&quot;nav&quot;)).EndBegin()
+ .Open(StringView(&quot;li&quot;)).EndBegin().Text(StringView(&quot;A &amp; B&quot;)).Close(StringView(&quot;li&quot;))
+ .Close(StringView(&quot;ul&quot;));
+// &lt;ul class=&quot;nav&quot;&gt;&lt;li&gt;A &amp;amp; B&lt;/li&gt;&lt;/ul&gt;</code></pre>
+<h3 id="2-模板渲染">2. 模板渲染</h3>
+<p><code>HtmlTemplate::Render</code> 支持 <code>{{name}}</code>（自动转义）与 <code>{{{name}}}</code>（原始片段，用于已生成的 HTML），未知占位符输出空串；提供 <code>List&lt;pair&lt;String,String&gt;&gt;</code>、零拷贝 <code>List&lt;pair&lt;StringView,StringView&gt;&gt;</code> 与 <code>Dictionary&lt;String,String&gt;</code> 三种输入。不执行表达式或脚本，避免模板注入。</p>
+<h3 id="3-路由与中间件">3. 路由与中间件</h3>
+<ul><li>精确定位使用 <code>Collections::Dictionary&lt;String, PathRoutes&gt;</code>，哈希 O(1) 查找并保留「路径存在但方法不符 → 405」语义；路径不存在返回 404。</li><li>方法快捷注册：<code>Get</code> / <code>Post</code> / <code>Put</code> / <code>Delete</code> / <code>Patch</code> / <code>Head</code> 均返回 <code>WebApp&amp;</code> 可链式调用；带路径参数使用 <code>GetWithParams</code> 或 <code>RouteWithParams(method, path, ParamHandler)</code>。</li><li>路径模板：<code>/users/{id}</code> 匹配单个路径段并百分号解码到 <code>RouteParams</code>；结尾 <code>/files/<em></code> 为通配符，剩余路径保存在 <code></em></code> 参数中。精确路由优先于参数路由。</li><li>前置中间件 <code>Use</code>：返回 <code>true</code> 时直接使用传入的 <code>WebResponse</code> 短路（鉴权、CORS 预检、限流）；后置中间件 <code>UseAfter</code> 可统一追加响应头，返回 <code>true</code> 停止后续后置中间件。</li><li><code>SetDefaultHeader</code> 统一注入安全头（不覆盖处理器已设置的同名头）；<code>SetNotFoundHandler</code> / <code>SetMethodNotAllowedHandler</code> 定制错误页。</li><li><code>ServeStatic(urlPrefix, rootDir, indexFile)</code> 挂载静态目录：自动推断 MIME、拒绝 <code>..</code> 与盘符路径穿越、目录请求回退到 <code>index.html</code>。</li></ul>
+<h3 id="4-请求与响应辅助">4. 请求与响应辅助</h3>
+<ul><li><code>WebResponse</code> 工厂：<code>Html</code> / <code>Json</code> / <code>Text</code> / <code>Css</code> / <code>JavaScript</code> / <code>Bytes</code> / <code>File</code> / <code>Redirect</code> / <code>NoContent</code> / <code>Created</code> / <code>Error</code> / <code>NotFound</code> / <code>BadRequest</code> / <code>Unauthorized</code> / <code>Forbidden</code> / <code>InternalServerError</code>，并提供 <code>SetHeader</code> / <code>AddHeader</code> / <code>GetHeader</code> / <code>HasHeader</code> / <code>SetCookie</code>。</li><li><code>WebCookie::ToHeader()</code> 生成带百分号编码值、<code>Path</code>、<code>Domain</code>、<code>Max-Age</code>、<code>HttpOnly</code>、<code>Secure</code>、<code>SameSite</code> 的 <code>Set-Cookie</code>；<code>WebApp::CookieValue</code> 从 <code>Cookie</code> 头读取。</li><li><code>WebJson::Escape</code> / <code>Quote</code> / <code>Object</code> / <code>Array</code> 提供 SIMD 加速的 JSON 文本拼装；转义控制字符为 <code>\u00XX</code>。</li><li><code>WebApp::ParseQuery</code> 单遍解析查询串或 <code>application/x-www-form-urlencoded</code>；<code>QueryValue</code> 直接定位单个键，不构造完整列表。</li></ul>
 <h2 id="安全与边界">安全与边界</h2>
-<ul><li><code>Html::Escape</code> 对 <code>&amp; &lt; &gt; " '</code> 做转义；<code>Controls</code> 中所有文本字段都经过转义，</li></ul>
-<p>但调用方自行拼接的 <code>body</code> 片段需确保已经安全；</p>
-<ul><li>路由是<strong>方法 + 精确路径</strong>，查询串不参与匹配；路径存在但方法不符返回 405；</li><li><code>WebResponse</code> 是纯值类型，没有共享所有权开销；只有 <code>ToHttpResponse()</code> 桥接层</li></ul>
-<p>才创建 <code>StringContent</code>（与 <code>Net/Http</code> 的既有模型保持一致）；</p>
-<ul><li><code>ParseQuery</code> 对键和值做百分号解码，适用于查询串与 <code>application/x-www-form-urlencoded</code> 正文；</li><li>会话、鉴权、模板引擎、静态文件服务可组合 <code>Net/Http</code>、<code>OSLibrary</code> 与 <code>Extension</code> 实现。</li></ul>
+<ul><li><code>Html::Escape</code>（及 <code>EscapeTo</code>）对 <code>&amp; &lt; &gt; " '</code> 做转义；<code>Controls</code> 中所有文本字段默认转义，但调用方自行拼接的 <code>body</code> 片段需确保已经安全；</li><li>属性名与标签名经 <code>Html::IsSafeName</code> 校验，非法名称被忽略；</li><li>静态文件服务对百分号解码后的每一段做 <code>..</code> / <code>\\</code> / <code>:</code> 检查，防止路径穿越；</li><li>路由精确匹配优先于参数/通配匹配，查询串不参与匹配；路径存在但方法不符返回 405；</li><li><code>WebResponse</code> 是纯值类型，没有共享所有权开销；只有 <code>ToHttpResponse()</code> 桥接层才创建 <code>StringContent</code>（与 <code>Net/Http</code> 的既有模型保持一致）；</li><li>模板引擎只做变量替换，不解析表达式；需要逻辑分支时请在 C++ 侧生成片段或视图模型。</li></ul>
+<h2 id="性能-buildsh-webuibench">性能（<code>./build.sh webuibench</code>）</h2>
+<p>同机对比旧的逐字符转义 + String 拼接 + 线性路由扫描，数值为每次调用纳秒（越小越好）：</p>
+<div class="table-wrap"><table><thead><tr><th>场景</th><th>旧实现</th><th>新实现</th><th>加速比</th></tr></thead><tbody>
+<tr><td>无特殊字符转义 2KB</td><td>3757 ns</td><td>198 ns</td><td>18.94x</td></tr>
+<tr><td>混合特殊字符转义 2KB</td><td>4617 ns</td><td>3058 ns</td><td>1.51x</td></tr>
+<tr><td>短串转义</td><td>78 ns</td><td>15 ns</td><td>5.32x</td></tr>
+<tr><td>2 个属性拼接</td><td>245 ns</td><td>129 ns</td><td>1.90x</td></tr>
+<tr><td>10×20 表格</td><td>29928 ns</td><td>7886 ns</td><td>3.79x</td></tr>
+<tr><td>20 控件表单</td><td>8989 ns</td><td>5053 ns</td><td>1.78x</td></tr>
+<tr><td>500 条路由查找</td><td>1721 ns</td><td>338 ns</td><td>5.09x</td></tr>
+<tr><td>64 字段查询取值</td><td>3659 ns</td><td>863 ns</td><td>4.24x</td></tr>
+<tr><td>JSON 转义 1KB</td><td>2240 ns</td><td>995 ns</td><td>2.25x</td></tr>
+<tr><td>模板渲染 3 变量</td><td>171 ns</td><td>256 ns</td><td>0.67x（动态解析 vs 手写标记）</td></tr>
+</tbody></table></div>
+<p>详细日志见 <code>Docs/Benchmarks/webuibench.log</code>，完整基准汇总见 <a href="Benchmarks/REPORT.html">REPORT.md</a>。</p>
 <h2 id="与文档站-webui-演示的区别">与文档站 WebUI 演示的区别</h2>
 <p><code>Docs/webui/index.html</code> 是零依赖的浏览器端演示页，用于浏览模块、示意控件与演练工具链； <code>ASL/WebUi</code> 是<strong>库代码</strong>，用于在 C++ 程序中真正生成页面和处理请求。二者互补，互不依赖。</p></article>
     <nav class="pager"><a class="prev" href="extensions.html"><small>上一页</small>‹ 扩展</a><a class="next" href="build.html"><small>下一页</small>构建与测试 ›</a></nav>

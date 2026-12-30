@@ -97,16 +97,16 @@
     <article><h1 id="asl-api-参考--drawing">ASL API 参考 · Drawing</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>26</td></tr>
-<tr><td>类型 / 别名</td><td>64</td></tr>
-<tr><td>方法 / 函数</td><td>494</td></tr>
+<tr><td>头文件</td><td>27</td></tr>
+<tr><td>类型 / 别名</td><td>65</td></tr>
+<tr><td>方法 / 函数</td><td>498</td></tr>
 <tr><td>字段</td><td>100</td></tr>
 <tr><td>枚举值</td><td>69</td></tr>
-<tr><td>符号总数</td><td>727</td></tr>
-<tr><td>已文档化</td><td>727</td></tr>
+<tr><td>符号总数</td><td>732</td></tr>
+<tr><td>已文档化</td><td>732</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Drawing/Bitmap.h</code></li><li><code>ASL/Drawing/Color.h</code></li><li><code>ASL/Drawing/Dithering.h</code></li><li><code>ASL/Drawing/Drawing.h</code></li><li><code>ASL/Drawing/Font.h</code></li><li><code>ASL/Drawing/Graphics.h</code></li><li><code>ASL/Drawing/ImageAttributes.h</code></li><li><code>ASL/Drawing/ImageFormat.h</code></li><li><code>ASL/Drawing/Primitives.h</code></li><li><code>ASL/Drawing/Quantization.h</code></li><li><code>ASL/Drawing/TrueType.h</code></li><li><code>ASL/Drawing/Codecs/BmpCodec.h</code></li><li><code>ASL/Drawing/Codecs/GifCodec.h</code></li><li><code>ASL/Drawing/Codecs/IconCodec.h</code></li><li><code>ASL/Drawing/Codecs/JpegCodec.h</code></li><li><code>ASL/Drawing/Codecs/MetafileCodec.h</code></li><li><code>ASL/Drawing/Codecs/PngCodec.h</code></li><li><code>ASL/Drawing/Codecs/TgaCodec.h</code></li><li><code>ASL/Drawing/Codecs/TiffCodec.h</code></li><li><code>ASL/Drawing/Drawing2D/GradientBrush.h</code></li><li><code>ASL/Drawing/Drawing2D/GraphicsPath.h</code></li><li><code>ASL/Drawing/Drawing2D/Matrix.h</code></li><li><code>ASL/Drawing/Drawing2D/Region.h</code></li><li><code>Extension/Drawing/AccessiblePalette.h</code></li><li><code>Extension/Drawing/ColorSpaces.h</code></li><li><code>Extension/Drawing/ThemeExport.h</code></li></ul>
+<ul><li><code>ASL/Drawing/Bitmap.h</code></li><li><code>ASL/Drawing/Color.h</code></li><li><code>ASL/Drawing/Dithering.h</code></li><li><code>ASL/Drawing/Drawing.h</code></li><li><code>ASL/Drawing/Font.h</code></li><li><code>ASL/Drawing/Graphics.h</code></li><li><code>ASL/Drawing/ImageAttributes.h</code></li><li><code>ASL/Drawing/ImageFormat.h</code></li><li><code>ASL/Drawing/Primitives.h</code></li><li><code>ASL/Drawing/Quantization.h</code></li><li><code>ASL/Drawing/RasterPerfKernels.h</code></li><li><code>ASL/Drawing/TrueType.h</code></li><li><code>ASL/Drawing/Codecs/BmpCodec.h</code></li><li><code>ASL/Drawing/Codecs/GifCodec.h</code></li><li><code>ASL/Drawing/Codecs/IconCodec.h</code></li><li><code>ASL/Drawing/Codecs/JpegCodec.h</code></li><li><code>ASL/Drawing/Codecs/MetafileCodec.h</code></li><li><code>ASL/Drawing/Codecs/PngCodec.h</code></li><li><code>ASL/Drawing/Codecs/TgaCodec.h</code></li><li><code>ASL/Drawing/Codecs/TiffCodec.h</code></li><li><code>ASL/Drawing/Drawing2D/GradientBrush.h</code></li><li><code>ASL/Drawing/Drawing2D/GraphicsPath.h</code></li><li><code>ASL/Drawing/Drawing2D/Matrix.h</code></li><li><code>ASL/Drawing/Drawing2D/Region.h</code></li><li><code>Extension/Drawing/AccessiblePalette.h</code></li><li><code>Extension/Drawing/ColorSpaces.h</code></li><li><code>Extension/Drawing/ThemeExport.h</code></li></ul>
 <h2 id="asl-drawing-bitmaph">ASL/Drawing/Bitmap.h</h2>
 <h4 id="rotatefliptype类型"><code>RotateFlipType</code>（类型）</h4>
 <pre><code class="language-cpp">enum class RotateFlipType : UInt8 {</code></pre>
@@ -1540,6 +1540,25 @@
 <pre><code class="language-cpp">static void MapToPalette(const UInt32* pixels, SizeType count, const Collections::List&lt;UInt32&gt;&amp; palette, Collections::List&lt;UInt8&gt;&amp; indices)</code></pre>
 <p>把像素映射到给定调色板（不修改调色板）。</p>
 <ul><li>参数 <code>pixels</code>：ARGB 像素数组。</li><li>参数 <code>count</code>：像素数。</li><li>参数 <code>palette</code>：调色板，最多 256 项。</li><li>参数 <code>indices</code>：输出索引列表（会被重置）。</li></ul>
+<h2 id="asl-drawing-rasterperfkernelsh">ASL/Drawing/RasterPerfKernels.h</h2>
+<h4 id="rasterperfkernels类型"><code>RasterPerfKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class RasterPerfKernels final {</code></pre>
+<p>光栅像素缩放与编码内核。</p>
+<h4 id="rasterperfkernelsrasterperfkernels方法"><code>RasterPerfKernels::RasterPerfKernels</code>（方法）</h4>
+<pre><code class="language-cpp">RasterPerfKernels()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="rasterperfkernelsrasterperfkernelsprefixsum方法"><code>RasterPerfKernels::RasterPerfKernelsPrefixSum</code>（方法）</h4>
+<pre><code class="language-cpp">static void RasterPerfKernelsPrefixSum(const double* src, SizeType length, double* dst) noexcept</code></pre>
+<p>就地前缀和（单次运行累加 O(n)，对比逐位置重算 O(n^2)）。</p>
+<ul><li>参数 <code>src</code>：输入数组。</li><li>参数 <code>length</code>：数组长度。</li><li>参数 <code>dst</code>：输出前缀和数组。</li><li>返回：无。</li></ul>
+<h4 id="rasterperfkernelsrasterperfkernelsencodehex方法"><code>RasterPerfKernels::RasterPerfKernelsEncodeHex</code>（方法）</h4>
+<pre><code class="language-cpp">static void RasterPerfKernelsEncodeHex(const UInt8* src, SizeType length, char* dst) noexcept</code></pre>
+<p>把字节序列编码为大写十六进制文本（AVX2 半字节查表，对比格式化输出）。</p>
+<ul><li>参数 <code>src</code>：源字节序列。</li><li>参数 <code>length</code>：字节个数。</li><li>参数 <code>dst</code>：输出缓冲，长度至少 2 * length。</li><li>返回：无。</li></ul>
+<h4 id="rasterperfkernelsrasterperfkernelscountbyte方法"><code>RasterPerfKernels::RasterPerfKernelsCountByte</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType RasterPerfKernelsCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept</code></pre>
+<p>统计缓冲区中目标字节出现次数（AVX2 32 字节比较 + SWAR 兜底，无分支）。</p>
+<ul><li>参数 <code>data</code>：输入字节缓冲区。</li><li>参数 <code>length</code>：缓冲区长度。</li><li>参数 <code>target</code>：目标字节。</li><li>返回：目标字节出现次数。</li></ul>
 <h2 id="asl-drawing-truetypeh">ASL/Drawing/TrueType.h</h2>
 <h4 id="truetypefont类型"><code>TrueTypeFont</code>（类型）</h4>
 <pre><code class="language-cpp">class TrueTypeFont {</code></pre>

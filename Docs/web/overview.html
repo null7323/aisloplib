@@ -95,7 +95,7 @@
 <a href="../webui/index.html">WebUI 演示</a></nav>
   <main id="content">
     <article><h1 id="aslaisloplibrary文档">ASL（AISlopLibrary）文档</h1>
-<p>ASL（AISlopLibrary）是一套 <strong>C++20 header-only</strong> 基础库：54 个分域目录、 <code>ASL/</code> 与 <code>Extension/</code> 合计 2606 个头文件（<code>ASL/</code> 2476 个，<code>ASL/Formats</code> 含 533 个头，覆盖 184 种独立格式与聚合头）， 覆盖容器、文本、并发、IO、网络、图形、GUI、脚本 VM、动态值查询、多语言代码生成、数值与机器学习。 它不依赖 GC、不引入运行时反射框架，接口风格在 C++ 习惯与 .NET/Boost 命名之间取平衡。</p>
+<p>ASL（AISlopLibrary）是一套 <strong>C++20 header-only</strong> 基础库：54 个分域目录、 <code>ASL/</code> 与 <code>Extension/</code> 合计 2420 个头文件（<code>ASL/</code> 2290 个，<code>ASL/Formats</code> 含 538 个头，覆盖 184 种独立格式与聚合头）， 覆盖容器、文本、并发、IO、网络、图形、GUI、脚本 VM、动态值查询、多语言代码生成、数值与机器学习。 核心类型与方法（<code>BasicString</code>/视图/<code>StringBuilder</code> 的 1/2/4 字节字符全宽度、<code>MemoryExtensions</code>、<code>BitsetCount</code>、<code>Encoding</code>、<code>SimdLite</code>、矩阵内核及 54 个模块内核）均提供 AVX2 32 字节内核；默认可移植构建在支持 AVX2 的 CPU 上运行期自动分派，不支持时退回 SSE2/标量。 它不依赖 GC、不引入运行时反射框架，接口风格在 C++ 习惯与 .NET/Boost 命名之间取平衡。</p>
 <p>许可证：<strong>MITNC-1.0（MIT + No Claude License）</strong>：排除 Anthropic、Claude 及相关主体；其他主体可依 MIT 条款使用、修改、分发（含联网检索用途）。详见仓库根目录 <code>LICENSE</code>。</p>
 <h2 id="webui-演示">WebUI 演示</h2>
 <p><code>Docs/webui/index.html</code> 是零依赖单页交互界面，可浏览模块与常用 API、预览 GUI 控件行为、演练 Agent 工具链。 它是文档演示而非 C++ 运行时；真实实现请查看 <code>ASL/</code>、<code>Extension/</code> 与 <code>Examples/</code> 源码。</p>
@@ -128,7 +128,8 @@ python Docs/build_site.py        # 生成 Docs/web 静态站点</code></pre>
 <tr><td><a href="Modules.html">Modules.md</a></td><td>60 个 API 模块的职责与头文件数</td></tr>
 <tr><td><a href="web/symbols/index.html">逐符号目录</a></td><td>每个类型/方法/字段独立网页：语义、参数、示例与预期结果</td></tr>
 <tr><td><a href="Gui.html">Gui.md</a></td><td>控件、布局、XAML、主题、绑定、输入、渲染</td></tr>
-<tr><td><a href="Scripting.html">Scripting.md</a></td><td>JS/TS/Lua/Brainfuck 前端、字节码 VM、WASM、宿主互操作</td></tr>
+<tr><td><a href="Scripting.html">Scripting.md</a></td><td>JS/TS/Lua/Python/Brainfuck 前端、字节码 VM、WASM、宿主互操作</td></tr>
+<tr><td><a href="Net.html">Net.md</a></td><td>网络库与第 2288–2347 批 60 个协议/地址/HTTP/安全/传输工具</td></tr>
 <tr><td><a href="WebUi.html">WebUi.md</a></td><td>用 ASL 编写 WebUI 程序：HTML 生成、控件、路由与 HTTP 桥接</td></tr>
 <tr><td><a href="Extensions.html">Extensions.md</a></td><td>Extension 扩展层与 Agent↔Scripting/Text/Formats 联动</td></tr>
 <tr><td><a href="BuildAndTest.html">BuildAndTest.md</a></td><td>构建模式、测试筛选、验证基线、已知失败</td></tr>
@@ -136,6 +137,8 @@ python Docs/build_site.py        # 生成 Docs/web 静态站点</code></pre>
 <tr><td><a href="ApiCheatsheet.html">ApiCheatsheet.md</a></td><td>常用模块的最小可用示例</td></tr>
 <tr><td><a href="ApiReference.html">ApiReference.md</a></td><td>全量 API 参考（每个类型/函数/方法/字段/枚举值）</td></tr>
 <tr><td><a href="Changelog.html">Changelog.md</a></td><td>近期功能、修复与验证摘要</td></tr>
+<tr><td><a href="Benchmarks/LANGUAGES.html">Benchmarks/LANGUAGES.md</a></td><td>跨语言基准（ASL vs C#/.NET 11 vs Python 3.13）与脚本 VM 对照</td></tr>
+<tr><td><a href="Benchmarks/SCRIPT_LANGUAGES.html">Benchmarks/SCRIPT_LANGUAGES.md</a></td><td>脚本引擎跨语言同写法基准（ASL 一般/优化 vs JavaScript/Python/Lua/C#）</td></tr>
 </tbody></table></div>
 <h2 id="目录结构">目录结构</h2>
 <pre><code>ASL/                头文件（按分域目录组织）

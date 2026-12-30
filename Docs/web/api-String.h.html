@@ -99,15 +99,30 @@
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
 <tr><td>头文件</td><td>1</td></tr>
 <tr><td>类型 / 别名</td><td>50</td></tr>
-<tr><td>方法 / 函数</td><td>330</td></tr>
+<tr><td>方法 / 函数</td><td>340</td></tr>
 <tr><td>字段</td><td>2</td></tr>
 <tr><td>枚举值</td><td>0</td></tr>
-<tr><td>符号总数</td><td>382</td></tr>
-<tr><td>已文档化</td><td>382</td></tr>
+<tr><td>符号总数</td><td>392</td></tr>
+<tr><td>已文档化</td><td>392</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
 <ul><li><code>ASL/String.h</code></li></ul>
 <h2 id="asl-stringh">ASL/String.h</h2>
+<h4 id="findcharacteravx2方法"><code>FindCharacterAvx2</code>（方法）</h4>
+<pre><code class="language-cpp">ASL_AVX2_TARGET inline const CharT* FindCharacterAvx2(const CharT* text, SizeType count, CharT target) noexcept</code></pre>
+<p>AVX2 单字符首次查找内核（32 字节步进，覆盖 1/2/4 字节字符）。</p>
+<h4 id="findlastcharacteravx2方法"><code>FindLastCharacterAvx2</code>（方法）</h4>
+<pre><code class="language-cpp">ASL_AVX2_TARGET inline const CharT* FindLastCharacterAvx2(const CharT* text, SizeType count, CharT target) noexcept</code></pre>
+<p>AVX2 从尾部向前查找字符的内核。</p>
+<h4 id="findanycharacteravx2方法"><code>FindAnyCharacterAvx2</code>（方法）</h4>
+<pre><code class="language-cpp">ASL_AVX2_TARGET inline const CharT* FindAnyCharacterAvx2(const CharT* text, SizeType count, const CharT* targets, SizeType targetCount) noexcept</code></pre>
+<p>AVX2 多候选首次查找内核（最多 8 个候选，覆盖 1/2/4 字节字符）。</p>
+<h4 id="findlastanycharacteravx2方法"><code>FindLastAnyCharacterAvx2</code>（方法）</h4>
+<pre><code class="language-cpp">ASL_AVX2_TARGET inline const CharT* FindLastAnyCharacterAvx2(const CharT* text, SizeType count, const CharT* targets, SizeType targetCount) noexcept</code></pre>
+<p>AVX2 多候选反向查找内核（最多 8 个候选，覆盖 1/2/4 字节字符）。</p>
+<h4 id="lowerupperasciiavx2方法"><code>LowerUpperAsciiAvx2</code>（方法）</h4>
+<pre><code class="language-cpp">ASL_AVX2_TARGET inline void LowerUpperAsciiAvx2(CharT* destination, const CharT* source, SizeType count, bool toUpper) noexcept</code></pre>
+<p>AVX2 ASCII 大小写折叠内核（覆盖 1/2/4 字节字符，仅改 ASCII 字母）。</p>
 <h4 id="findcharacter方法"><code>FindCharacter</code>（方法）</h4>
 <pre><code class="language-cpp">inline const CharT* FindCharacter(const CharT* text, SizeType count, CharT target) noexcept</code></pre>
 <p>在 [text, text + count) 中查找一个字符。 单/双字节字符走 AVX2，其余（char32_t / 32 位 wchar_t）走标量。 为什么不用 memchr：实测过，并不划算。目标放在末尾的最坏情况下， 16 字节时 memchr 10.2ms、手写 AVX2 8.8ms；4KB 时 1.9ms 对 1.1ms。 memchr 的调用开销和小长度的尾部处理吃掉了它的优势，而这里是 IndexOf 的内层循环（每个候选位置都要调一次），敏感度很高。</p>
@@ -138,6 +153,12 @@
 <pre><code class="language-cpp">inline void LowerUpperAscii(CharT* destination, const CharT* source, SizeType count, bool toUpper) noexcept</code></pre>
 <p>ToLower / ToUpper 的 AVX2 内核：只处理 ASCII 字母区间， 0x80 以上的字节（UTF-8 续接字节 / 首字节）保持不变。</p>
 <ul><li>参数 <code>destination</code>：输出缓冲区，须能容纳 count 个字符；可与 source 相同以原地转换。</li><li>参数 <code>source</code>：源字符缓冲区，支持任意字符类型。</li><li>参数 <code>count</code>：要转换的字符数。</li><li>参数 <code>toUpper</code>：true 转大写、false 转小写；只作用于 ASCII 字母，0x80 以上的字节保持不变。</li><li>说明：无返回值；1 字节字符走 AVX2/SSE2 批量路径，宽字符走标量循环。</li></ul>
+<h4 id="scansplitavx2方法"><code>ScanSplitAvx2</code>（方法）</h4>
+<pre><code class="language-cpp">ASL_AVX2_TARGET inline void ScanSplitAvx2(const CharT* data, SizeType length, CharT separator, Emit&amp;&amp; emit) noexcept</code></pre>
+<p>AVX2 单分隔符整块扫描内核（覆盖 1/2/4 字节字符）。</p>
+<h4 id="scansplitanyavx2方法"><code>ScanSplitAnyAvx2</code>（方法）</h4>
+<pre><code class="language-cpp">ASL_AVX2_TARGET inline void ScanSplitAnyAvx2(const CharT* data, SizeType length, const CharT* separators, SizeType separatorCount, Emit&amp;&amp; emit) noexcept</code></pre>
+<p>AVX2 多分隔符整块扫描内核（最多 8 个候选，覆盖 1/2/4 字节字符）。</p>
 <h4 id="chartraits类型"><code>CharTraits</code>（类型）</h4>
 <pre><code class="language-cpp">class CharTraits {</code></pre>
 <p>类型 <code>CharTraits</code>：职责与用法见下列公开成员。</p>
@@ -585,7 +606,7 @@
 <p>从字符数组构造。 注意：char 缓冲区（如 char[32]）也会匹配到这个重载， 因此长度必须按"遇到 '\0' 为止"计算，而不是直接取 N-1， 否则把局部缓冲当作字符串字面量会得到多余的长度。</p>
 <ul><li>参数 <code>literal</code>：字符数组，长度按遇到第一个 '\0' 计算，而非 N-1。</li><li>说明：无返回值；也接受局部 char 缓冲区，不会把未使用的数组尾巴算进长度。</li></ul>
 <h4 id="basicstringbasicstring方法"><code>BasicString::BasicString</code>（方法）</h4>
-<pre><code class="language-cpp">explicit BasicString(ViewType view)</code></pre>
+<pre><code class="language-cpp">explicit BasicString(ViewType view) : BasicString(view.Data(), view.Length())</code></pre>
 <p>从只读视图构造（拷贝内容）。</p>
 <ul><li>参数 <code>view</code>：源视图，可为空。</li><li>说明：无返回值；显式构造，按视图内容深拷贝。</li></ul>
 <h4 id="basicstringbasicstring方法"><code>BasicString::BasicString</code>（方法）</h4>
@@ -709,11 +730,15 @@
 <p>改长度：变短即截断，变长用 填充。</p>
 <ul><li>参数 <code>newLength</code>：新的字符数；变短时直接截断并补结尾空字符。</li><li>参数 <code>fill</code>：扩展时用于填充新增位置的字符，默认 '\0'。</li><li>说明：无返回值；必要时扩容，1 字节字符的填充走 memset。</li></ul>
 <h4 id="basicstringpushback方法"><code>BasicString::PushBack</code>（方法）</h4>
-<pre><code class="language-cpp">void PushBack(CharT value)</code></pre>
+<pre><code class="language-cpp">ASL_FORCEINLINE void PushBack(CharT value)</code></pre>
 <p>追加一个字符。</p>
 <ul><li>参数 <code>value</code>：要追加的字符。</li><li>说明：无返回值；必要时扩容，追加后重新写入结尾空字符。</li></ul>
+<h4 id="basicstringpushbackslow方法"><code>BasicString::PushBackSlow</code>（方法）</h4>
+<pre><code class="language-cpp">void PushBackSlow(CharT value)</code></pre>
+<p>PushBack 的慢路径：容量不足时扩容后再写入。</p>
+<ul><li>参数 <code>value</code>：要追加的字符。</li></ul>
 <h4 id="basicstringappend方法"><code>BasicString::Append</code>（方法）</h4>
-<pre><code class="language-cpp">BasicString&amp; Append(const CharT* text, SizeType length)</code></pre>
+<pre><code class="language-cpp">ASL_FORCEINLINE BasicString&amp; Append(const CharT* text, SizeType length)</code></pre>
 <p>追加一段内容（处理自追加）。</p>
 <ul><li>参数 <code>text</code>：源起始位置。</li><li>参数 <code>length</code>：字符数。</li><li>返回：自身引用。</li></ul>
 <h4 id="basicstringappend方法"><code>BasicString::Append</code>（方法）</h4>
@@ -1377,6 +1402,10 @@
 <p>追加一段文本。</p>
 <ul><li>参数 <code>text</code>：源起始位置。</li><li>参数 <code>length</code>：字符数。</li><li>返回：自身引用。</li></ul>
 <h4 id="basicstringbuilderappend方法"><code>BasicStringBuilder::Append</code>（方法）</h4>
+<pre><code class="language-cpp">BasicStringBuilder&amp; Append(const CharT (&amp;literal)[N])</code></pre>
+<p>追加字符串字面量（编译期长度，免 strlen）。</p>
+<ul><li>参数 <code>literal</code>：字符数组；长度按遇到第一个空字符为止计算。</li><li>类型参数 <code>N</code>：字符数组长度（含结尾空字符）。</li><li>返回：自身引用。</li></ul>
+<h4 id="basicstringbuilderappend方法"><code>BasicStringBuilder::Append</code>（方法）</h4>
 <pre><code class="language-cpp">BasicStringBuilder&amp; Append(const CharT* text)</code></pre>
 <p>追加 C 字符串。</p>
 <ul><li>参数 <code>text</code>：源文本。</li><li>返回：自身引用。</li></ul>
@@ -1412,9 +1441,13 @@
 <pre><code class="language-cpp">BasicStringBuilder&amp; Append(UInt32 value)</code></pre>
 <p>追加无符号十进制整数。</p>
 <ul><li>参数 <code>value</code>：数值。</li><li>返回：自身引用。</li></ul>
+<h4 id="basicstringbuilderformatdecimal方法"><code>BasicStringBuilder::FormatDecimal</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType FormatDecimal(CharT (&amp;buffer)[24], UInt64 value) noexcept</code></pre>
+<p>把无符号十进制整数写进 24 字符缓冲尾部。</p>
+<ul><li>参数 <code>buffer</code>：24 字符目标缓冲。</li><li>参数 <code>value</code>：非负数值。</li><li>返回：数字起始下标（高位方向）。</li></ul>
 <h4 id="basicstringbuilderappend方法"><code>BasicStringBuilder::Append</code>（方法）</h4>
 <pre><code class="language-cpp">BasicStringBuilder&amp; Append(Int64 value)</code></pre>
-<p>追加十进制整数（带符号）。</p>
+<p>追加十进制整数（带符号；符号与数字一次追加）。</p>
 <ul><li>参数 <code>value</code>：数值。</li><li>返回：自身引用。</li></ul>
 <h4 id="basicstringbuilderappend方法"><code>BasicStringBuilder::Append</code>（方法）</h4>
 <pre><code class="language-cpp">BasicStringBuilder&amp; Append(UInt64 value)</code></pre>
@@ -1422,8 +1455,8 @@
 <ul><li>参数 <code>value</code>：数值。</li><li>返回：自身引用。</li></ul>
 <h4 id="basicstringbuilderappend方法"><code>BasicStringBuilder::Append</code>（方法）</h4>
 <pre><code class="language-cpp">BasicStringBuilder&amp; Append(double value)</code></pre>
-<p>追加浮点数（%.17g 对 double 往返安全）。</p>
-<ul><li>参数 <code>value</code>：数值。</li><li>返回：自身引用。</li></ul>
+<p>追加浮点数（17 位有效数字一般格式，对 double 往返安全）。</p>
+<ul><li>参数 <code>value</code>：数值。</li><li>返回：自身引用。</li><li>说明：用 std::to_chars 取代 snprintf：实测 append double 快约 3 倍。</li></ul>
 <h4 id="basicstringbuilderappend方法"><code>BasicStringBuilder::Append</code>（方法）</h4>
 <pre><code class="language-cpp">BasicStringBuilder&amp; Append(float value)</code></pre>
 <p>追加单精度浮点数。</p>

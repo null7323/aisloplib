@@ -97,16 +97,16 @@
     <article><h1 id="asl-api-参考--webui">ASL API 参考 · WebUi</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>4</td></tr>
-<tr><td>类型 / 别名</td><td>6</td></tr>
-<tr><td>方法 / 函数</td><td>21</td></tr>
-<tr><td>字段</td><td>5</td></tr>
+<tr><td>头文件</td><td>5</td></tr>
+<tr><td>类型 / 别名</td><td>14</td></tr>
+<tr><td>方法 / 函数</td><td>121</td></tr>
+<tr><td>字段</td><td>14</td></tr>
 <tr><td>枚举值</td><td>0</td></tr>
-<tr><td>符号总数</td><td>32</td></tr>
-<tr><td>已文档化</td><td>32</td></tr>
+<tr><td>符号总数</td><td>149</td></tr>
+<tr><td>已文档化</td><td>149</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/WebUi/Controls.h</code></li><li><code>ASL/WebUi/Html.h</code></li><li><code>ASL/WebUi/WebApp.h</code></li><li><code>ASL/WebUi/WebUi.h</code></li></ul>
+<ul><li><code>ASL/WebUi/Controls.h</code></li><li><code>ASL/WebUi/Html.h</code></li><li><code>ASL/WebUi/MarkupPerfKernels.h</code></li><li><code>ASL/WebUi/WebApp.h</code></li><li><code>ASL/WebUi/WebUi.h</code></li></ul>
 <h2 id="asl-webui-controlsh">ASL/WebUi/Controls.h</h2>
 <h4 id="controls类型"><code>Controls</code>（类型）</h4>
 <pre><code class="language-cpp">class Controls final {</code></pre>
@@ -115,30 +115,126 @@
 <pre><code class="language-cpp">static String Button(const String&amp; text, const String&amp; type = String(&quot;button&quot;))</code></pre>
 <p>按钮。</p>
 <ul><li>参数 <code>text</code>：按钮文字。</li><li>参数 <code>type</code>：type 属性（button/submit）。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="controlsbutton方法"><code>Controls::Button</code>（方法）</h4>
+<pre><code class="language-cpp">static String Button(const String&amp; text, const String&amp; type, StringView attributes)</code></pre>
+<p>带附加属性的按钮。</p>
+<ul><li>参数 <code>text</code>：按钮文字。</li><li>参数 <code>type</code>：type 属性。</li><li>参数 <code>attributes</code>：预拼属性片段（如 <code> class="primary" id="ok"</code>）。</li><li>返回：HTML 片段。</li></ul>
 <h4 id="controlstextbox方法"><code>Controls::TextBox</code>（方法）</h4>
 <pre><code class="language-cpp">static String TextBox(const String&amp; name, const String&amp; value, const String&amp; placeholder = String())</code></pre>
 <p>文本输入框。</p>
 <ul><li>参数 <code>name</code>：字段名。</li><li>参数 <code>value</code>：当前值。</li><li>参数 <code>placeholder</code>：占位文字。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="controlspasswordbox方法"><code>Controls::PasswordBox</code>（方法）</h4>
+<pre><code class="language-cpp">static String PasswordBox(StringView name, StringView value, StringView attributes = StringView())</code></pre>
+<p>密码输入框。</p>
+<ul><li>参数 <code>name</code>：字段名。</li><li>参数 <code>value</code>：当前值（通常为空）。</li><li>参数 <code>attributes</code>：预拼属性片段。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="controlsnumberbox方法"><code>Controls::NumberBox</code>（方法）</h4>
+<pre><code class="language-cpp">static String NumberBox(StringView name, StringView value, StringView attributes = StringView())</code></pre>
+<p>数字输入框。</p>
+<ul><li>参数 <code>name</code>：字段名。</li><li>参数 <code>value</code>：当前值。</li><li>参数 <code>attributes</code>：预拼属性片段（如 <code> min="0" max="100"</code>）。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="controlsemailbox方法"><code>Controls::EmailBox</code>（方法）</h4>
+<pre><code class="language-cpp">static String EmailBox(StringView name, StringView value, StringView attributes = StringView())</code></pre>
+<p>邮箱输入框。</p>
+<ul><li>参数 <code>name</code>：字段名。</li><li>参数 <code>value</code>：当前值。</li><li>参数 <code>attributes</code>：预拼属性片段。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="controlshiddeninput方法"><code>Controls::HiddenInput</code>（方法）</h4>
+<pre><code class="language-cpp">static String HiddenInput(StringView name, StringView value)</code></pre>
+<p>隐藏字段。</p>
+<ul><li>参数 <code>name</code>：字段名。</li><li>参数 <code>value</code>：字段值。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="controlstextarea方法"><code>Controls::TextArea</code>（方法）</h4>
+<pre><code class="language-cpp">static String TextArea(StringView name, StringView value, StringView attributes = StringView())</code></pre>
+<p>多行文本输入框。</p>
+<ul><li>参数 <code>name</code>：字段名。</li><li>参数 <code>value</code>：初始内容，自动转义。</li><li>参数 <code>attributes</code>：预拼属性片段（如 <code> rows="5"</code>）。</li><li>返回：HTML 片段。</li></ul>
 <h4 id="controlscheckbox方法"><code>Controls::CheckBox</code>（方法）</h4>
 <pre><code class="language-cpp">static String CheckBox(const String&amp; name, const String&amp; label, bool checked)</code></pre>
 <p>复选框。</p>
 <ul><li>参数 <code>name</code>：字段名。</li><li>参数 <code>label</code>：显示文字。</li><li>参数 <code>checked</code>：是否勾选。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="controlsradio方法"><code>Controls::Radio</code>（方法）</h4>
+<pre><code class="language-cpp">static String Radio(StringView name, StringView value, StringView label, bool checked)</code></pre>
+<p>单选按钮。</p>
+<ul><li>参数 <code>name</code>：字段名。</li><li>参数 <code>value</code>：选项值。</li><li>参数 <code>label</code>：显示文字。</li><li>参数 <code>checked</code>：是否选中。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="controlslabel方法"><code>Controls::Label</code>（方法）</h4>
+<pre><code class="language-cpp">static String Label(StringView forId, StringView text, StringView attributes = StringView())</code></pre>
+<p>表单标签。</p>
+<ul><li>参数 <code>forId</code>：关联控件 id。</li><li>参数 <code>text</code>：标签文字。</li><li>参数 <code>attributes</code>：预拼属性片段。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="controlslink方法"><code>Controls::Link</code>（方法）</h4>
+<pre><code class="language-cpp">static String Link(StringView href, StringView text, StringView attributes = StringView())</code></pre>
+<p>超链接。</p>
+<ul><li>参数 <code>href</code>：目标地址。</li><li>参数 <code>text</code>：链接文字。</li><li>参数 <code>attributes</code>：预拼属性片段。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="controlsimage方法"><code>Controls::Image</code>（方法）</h4>
+<pre><code class="language-cpp">static String Image(StringView src, StringView alt, StringView attributes = StringView())</code></pre>
+<p>图片。</p>
+<ul><li>参数 <code>src</code>：图片地址。</li><li>参数 <code>alt</code>：替代文字。</li><li>参数 <code>attributes</code>：预拼属性片段。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="controlsdiv方法"><code>Controls::Div</code>（方法）</h4>
+<pre><code class="language-cpp">static String Div(StringView content, StringView attributes = StringView())</code></pre>
+<p>块容器 div（内容为已生成的片段）。</p>
+<ul><li>参数 <code>content</code>：HTML 片段。</li><li>参数 <code>attributes</code>：预拼属性片段。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="controlsspan方法"><code>Controls::Span</code>（方法）</h4>
+<pre><code class="language-cpp">static String Span(StringView text, StringView attributes = StringView())</code></pre>
+<p>行内容器 span（文本自动转义）。</p>
+<ul><li>参数 <code>text</code>：纯文本。</li><li>参数 <code>attributes</code>：预拼属性片段。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="controlsheading方法"><code>Controls::Heading</code>（方法）</h4>
+<pre><code class="language-cpp">static String Heading(int level, StringView text, StringView attributes = StringView())</code></pre>
+<p>标题 h1..h6（层级自动钳制到 1..6）。</p>
+<ul><li>参数 <code>level</code>：标题层级。</li><li>参数 <code>text</code>：标题文字。</li><li>参数 <code>attributes</code>：预拼属性片段。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="controlsparagraph方法"><code>Controls::Paragraph</code>（方法）</h4>
+<pre><code class="language-cpp">static String Paragraph(StringView text, StringView attributes = StringView())</code></pre>
+<p>段落（文本自动转义）。</p>
+<ul><li>参数 <code>text</code>：纯文本。</li><li>参数 <code>attributes</code>：预拼属性片段。</li><li>返回：HTML 片段。</li></ul>
 <h4 id="controlsselect方法"><code>Controls::Select</code>（方法）</h4>
 <pre><code class="language-cpp">static String Select( const String&amp; name, const Collections::List&lt;std::pair&lt;String, String&gt;&gt;&amp; options, const String&amp; selected = String())</code></pre>
 <p>下拉选择。</p>
 <ul><li>参数 <code>name</code>：字段名。</li><li>参数 <code>options</code>：值/显示文字对。</li><li>参数 <code>selected</code>：当前选中值。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="controlslist方法"><code>Controls::List</code>（方法）</h4>
+<pre><code class="language-cpp">static String List(bool ordered, const Collections::List&lt;String&gt;&amp; items, StringView attributes = StringView())</code></pre>
+<p>列表（ul 或 ol）。</p>
+<ul><li>参数 <code>ordered</code>：为 true 生成 ol，否则生成 ul。</li><li>参数 <code>items</code>：列表项文本（逐项转义）。</li><li>参数 <code>attributes</code>：预拼属性片段。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="controlsalert方法"><code>Controls::Alert</code>（方法）</h4>
+<pre><code class="language-cpp">static String Alert(StringView message, StringView kind = StringView(&quot;info&quot;))</code></pre>
+<p>提示条。</p>
+<ul><li>参数 <code>message</code>：提示文字，自动转义。</li><li>参数 <code>kind</code>：样式类别（info/success/warning/error）。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="controlscard方法"><code>Controls::Card</code>（方法）</h4>
+<pre><code class="language-cpp">static String Card(StringView title, StringView body)</code></pre>
+<p>卡片容器（标题与内容）。</p>
+<ul><li>参数 <code>title</code>：卡片标题，自动转义。</li><li>参数 <code>body</code>：卡片正文（已生成的片段）。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="controlsnav方法"><code>Controls::Nav</code>（方法）</h4>
+<pre><code class="language-cpp">static String Nav( const Collections::List&lt;std::pair&lt;String, String&gt;&gt;&amp; links)</code></pre>
+<p>导航栏。</p>
+<ul><li>参数 <code>links</code>：显示文字与 URL 对。</li><li>返回：HTML 片段。</li></ul>
 <h4 id="controlstable方法"><code>Controls::Table</code>（方法）</h4>
 <pre><code class="language-cpp">static String Table( const Collections::List&lt;String&gt;&amp; headers, const Collections::List&lt;Collections::List&lt;String&gt;&gt;&amp; rows)</code></pre>
 <p>表格。</p>
 <ul><li>参数 <code>headers</code>：表头文字。</li><li>参数 <code>rows</code>：行数据；每个元素为一行的单元格文本。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="controlstable方法"><code>Controls::Table</code>（方法）</h4>
+<pre><code class="language-cpp">static String Table( const Collections::List&lt;String&gt;&amp; headers, const Collections::List&lt;Collections::List&lt;String&gt;&gt;&amp; rows, StringView attributes)</code></pre>
+<p>带表格属性的表格。</p>
+<ul><li>参数 <code>headers</code>：表头文字。</li><li>参数 <code>rows</code>：行数据。</li><li>参数 <code>attributes</code>：预拼属性片段。</li><li>返回：HTML 片段。</li></ul>
 <h4 id="controlsform方法"><code>Controls::Form</code>（方法）</h4>
 <pre><code class="language-cpp">static String Form(const String&amp; action, const String&amp; content, const String&amp; method = String(&quot;POST&quot;))</code></pre>
 <p>表单。</p>
 <ul><li>参数 <code>action</code>：提交路径。</li><li>参数 <code>content</code>：表单内容（已生成的控件片段）。</li><li>参数 <code>method</code>：HTTP 方法（默认 POST）。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="controlsscript方法"><code>Controls::Script</code>（方法）</h4>
+<pre><code class="language-cpp">static String Script(StringView code)</code></pre>
+<p>内联脚本块（内容按原样写入）。</p>
+<ul><li>参数 <code>code</code>：JavaScript 代码。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="controlsstyle方法"><code>Controls::Style</code>（方法）</h4>
+<pre><code class="language-cpp">static String Style(StringView css)</code></pre>
+<p>内联样式块（内容按原样写入）。</p>
+<ul><li>参数 <code>css</code>：CSS 文本。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="controlsbreak方法"><code>Controls::Break</code>（方法）</h4>
+<pre><code class="language-cpp">static String Break()</code></pre>
+<p>换行元素。</p>
+<ul><li>返回：HTML 片段。</li></ul>
+<h4 id="controlshorizontalrule方法"><code>Controls::HorizontalRule</code>（方法）</h4>
+<pre><code class="language-cpp">static String HorizontalRule()</code></pre>
+<p>水平分隔线。</p>
+<ul><li>返回：HTML 片段。</li></ul>
 <h4 id="controlspage方法"><code>Controls::Page</code>（方法）</h4>
 <pre><code class="language-cpp">static String Page(const String&amp; title, const String&amp; body)</code></pre>
 <p>完整页面（带最小可读样式）。</p>
 <ul><li>参数 <code>title</code>：标题。</li><li>参数 <code>body</code>：正文片段。</li><li>返回：完整 HTML 文档。</li></ul>
+<h4 id="controlspage方法"><code>Controls::Page</code>（方法）</h4>
+<pre><code class="language-cpp">static String Page(const String&amp; title, const String&amp; body, StringView extraStyles)</code></pre>
+<p>完整页面并附加自定义样式。</p>
+<ul><li>参数 <code>title</code>：标题。</li><li>参数 <code>body</code>：正文片段。</li><li>参数 <code>extraStyles</code>：追加到默认样式之后的 CSS。</li><li>返回：完整 HTML 文档。</li></ul>
 <h2 id="asl-webui-htmlh">ASL/WebUi/Html.h</h2>
 <h4 id="htmlattribute类型"><code>HtmlAttribute</code>（类型）</h4>
 <pre><code class="language-cpp">struct HtmlAttribute final {</code></pre>
@@ -156,23 +252,187 @@
 <pre><code class="language-cpp">static String Escape(StringView text)</code></pre>
 <p>转义 HTML 特殊字符（&amp; &lt; &gt; &amp;quot; &amp;apos;）。</p>
 <ul><li>参数 <code>text</code>：原文。</li><li>返回：可安全放入文本节点或属性值的字符串。</li></ul>
+<h4 id="htmlescapeto方法"><code>Html::EscapeTo</code>（方法）</h4>
+<pre><code class="language-cpp">static StringBuilder&amp; EscapeTo(StringBuilder&amp; builder, StringView text)</code></pre>
+<p>把转义后的文本追加到已有构建器，避免中间字符串分配。</p>
+<ul><li>参数 <code>builder</code>：目标构建器。</li><li>参数 <code>text</code>：原文。</li><li>返回：自身构建器引用，便于链式调用。</li><li>说明：单次扫描 32/16 字节块：先做 5 路 SIMD 比较得到命中位图， 无命中整块拷贝，有命中按位图逐项转义，避免每个特殊字符都重新分派查找内核。</li></ul>
+<h4 id="htmlissafename方法"><code>Html::IsSafeName</code>（方法）</h4>
+<pre><code class="language-cpp">static bool IsSafeName(StringView name) noexcept</code></pre>
+<p>属性名安全检查：仅允许 ASCII 字母、数字、下划线、连字符与冒号。</p>
+<ul><li>参数 <code>name</code>：待检查的属性名。</li><li>返回：可用作 HTML 属性名时返回 true。</li></ul>
+<h4 id="htmlappendattribute方法"><code>Html::AppendAttribute</code>（方法）</h4>
+<pre><code class="language-cpp">static bool AppendAttribute(StringBuilder&amp; builder, StringView name, StringView value)</code></pre>
+<p>向构建器追加一个转义后的属性片段（含前导空格）。</p>
+<ul><li>参数 <code>builder</code>：目标构建器。</li><li>参数 <code>name</code>：属性名；非安全名称会被忽略。</li><li>参数 <code>value</code>：属性值，自动做 HTML 转义。</li><li>返回：写入成功返回 true，属性名非法时返回 false。</li></ul>
+<h4 id="htmlappendattributes方法"><code>Html::AppendAttributes</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType AppendAttributes( StringBuilder&amp; builder, const Collections::List&lt;HtmlAttribute&gt;&amp; attributes)</code></pre>
+<p>向构建器追加属性值列表（每个属性含前导空格）。</p>
+<ul><li>参数 <code>builder</code>：目标构建器。</li><li>参数 <code>attributes</code>：属性名值对。</li><li>返回：写入的属性个数。</li></ul>
 <h4 id="htmlattribute方法"><code>Html::Attribute</code>（方法）</h4>
 <pre><code class="language-cpp">static String Attribute(const HtmlAttribute&amp; attribute)</code></pre>
 <p>构造一个属性片段（含前导空格）。</p>
-<ul><li>参数 <code>attribute</code>：属性。</li><li>返回：<code> name="escaped-value"</code>。</li></ul>
+<ul><li>参数 <code>attribute</code>：属性。</li><li>返回：<code> name="escaped-value"</code>，属性名非法时为空串。</li></ul>
+<h4 id="htmlappendtagstart方法"><code>Html::AppendTagStart</code>（方法）</h4>
+<pre><code class="language-cpp">static bool AppendTagStart(StringBuilder&amp; builder, StringView tag, StringView attributes = StringView())</code></pre>
+<p>向构建器写入已含属性的开始标签（不含结尾的 &gt;）。</p>
+<ul><li>参数 <code>builder</code>：目标构建器。</li><li>参数 <code>tag</code>：标签名。</li><li>参数 <code>attributes</code>：预拼好的属性片段（每个属性以空格开头）。</li><li>返回：写入成功返回 true；标签名非法时返回 false。</li></ul>
+<h4 id="htmlappendtagend方法"><code>Html::AppendTagEnd</code>（方法）</h4>
+<pre><code class="language-cpp">static void AppendTagEnd(StringBuilder&amp; builder, StringView tag)</code></pre>
+<p>向构建器写入结束标签。</p>
+<ul><li>参数 <code>builder</code>：目标构建器。</li><li>参数 <code>tag</code>：标签名。</li><li>返回：无。</li></ul>
 <h4 id="htmlelement方法"><code>Html::Element</code>（方法）</h4>
 <pre><code class="language-cpp">static String Element( StringView tag, const String&amp; content, const Collections::List&lt;HtmlAttribute&gt;&amp; attributes = {})</code></pre>
 <p>构造普通元素。</p>
 <ul><li>参数 <code>tag</code>：标签名。</li><li>参数 <code>content</code>：已生成的内容（不会再次转义）。</li><li>参数 <code>attributes</code>：属性列表。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="htmlelement方法"><code>Html::Element</code>（方法）</h4>
+<pre><code class="language-cpp">static String Element( StringView tag, StringView content, StringView attributes = StringView())</code></pre>
+<p>用预拼属性文本构造元素，免属性列表分配。</p>
+<ul><li>参数 <code>tag</code>：标签名。</li><li>参数 <code>content</code>：已生成的内容（不会再次转义）。</li><li>参数 <code>attributes</code>：预拼属性片段（如 <code> class="card"</code>）。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="htmltextelement方法"><code>Html::TextElement</code>（方法）</h4>
+<pre><code class="language-cpp">static String TextElement( StringView tag, StringView text, StringView attributes = StringView())</code></pre>
+<p>构造文本元素：标签之间的内容自动转义。</p>
+<ul><li>参数 <code>tag</code>：标签名。</li><li>参数 <code>text</code>：纯文本内容。</li><li>参数 <code>attributes</code>：预拼属性片段。</li><li>返回：HTML 片段。</li></ul>
 <h4 id="htmlvoidelement方法"><code>Html::VoidElement</code>（方法）</h4>
 <pre><code class="language-cpp">static String VoidElement( StringView tag, const Collections::List&lt;HtmlAttribute&gt;&amp; attributes = {})</code></pre>
 <p>构造空元素（input/br/img 等）。</p>
 <ul><li>参数 <code>tag</code>：标签名。</li><li>参数 <code>attributes</code>：属性列表。</li><li>返回：HTML 片段。</li></ul>
+<h4 id="htmlvoidelement方法"><code>Html::VoidElement</code>（方法）</h4>
+<pre><code class="language-cpp">static String VoidElement(StringView tag, StringView attributes)</code></pre>
+<p>用预拼属性文本构造空元素。</p>
+<ul><li>参数 <code>tag</code>：标签名。</li><li>参数 <code>attributes</code>：预拼属性片段。</li><li>返回：HTML 片段。</li></ul>
 <h4 id="htmldocument方法"><code>Html::Document</code>（方法）</h4>
 <pre><code class="language-cpp">static String Document(StringView title, const String&amp; body, StringView styles = StringView())</code></pre>
 <p>生成完整 HTML 文档。</p>
-<ul><li>参数 <code>title</code>：标题（转义后写入 &lt;title&gt;）。</li><li>参数 <code>body</code>：正文片段。</li><li>参数 <code>styles</code>：可选内联 CSS（原样写入 &lt;style&gt;）。</li><li>返回：完整文档字符串。</li></ul>
+<ul><li>参数 <code>title</code>：标题（转义后写入 title 元素）。</li><li>参数 <code>body</code>：正文片段。</li><li>参数 <code>styles</code>：可选内联 CSS（原样写入 style 元素）。</li><li>返回：完整文档字符串。</li></ul>
+<h4 id="htmlbuilder类型"><code>HtmlBuilder</code>（类型）</h4>
+<pre><code class="language-cpp">class HtmlBuilder final {</code></pre>
+<p>流式 HTML 构建器：链式打开/关闭标签、写文本与属性，零中间字符串。</p>
+<h4 id="htmlbuilderhtmlbuilder方法"><code>HtmlBuilder::HtmlBuilder</code>（方法）</h4>
+<pre><code class="language-cpp">HtmlBuilder()</code></pre>
+<p>构造空构建器。</p>
+<h4 id="htmlbuilderhtmlbuilder方法"><code>HtmlBuilder::HtmlBuilder</code>（方法）</h4>
+<pre><code class="language-cpp">explicit HtmlBuilder(SizeType initialCapacity)</code></pre>
+<p>构造并预留输出容量。</p>
+<ul><li>参数 <code>initialCapacity</code>：预期字符容量。</li></ul>
+<h4 id="htmlbuilderbegin方法"><code>HtmlBuilder::Begin</code>（方法）</h4>
+<pre><code class="language-cpp">HtmlBuilder&amp; Begin(StringView tag)</code></pre>
+<p>开始一个标签但不闭合尖括号，随后可链式调用 Attr()。</p>
+<ul><li>参数 <code>tag</code>：标签名。</li><li>返回：自身引用。</li></ul>
+<h4 id="htmlbuilderattr方法"><code>HtmlBuilder::Attr</code>（方法）</h4>
+<pre><code class="language-cpp">HtmlBuilder&amp; Attr(StringView name, StringView value)</code></pre>
+<p>为当前未闭合的开始标签追加一个属性。</p>
+<ul><li>参数 <code>name</code>：属性名。</li><li>参数 <code>value</code>：属性值，自动转义。</li><li>返回：自身引用。</li></ul>
+<h4 id="htmlbuilderattrraw方法"><code>HtmlBuilder::AttrRaw</code>（方法）</h4>
+<pre><code class="language-cpp">HtmlBuilder&amp; AttrRaw(StringView attributes)</code></pre>
+<p>追加预拼属性片段。</p>
+<ul><li>参数 <code>attributes</code>：以空格开头的属性文本。</li><li>返回：自身引用。</li></ul>
+<h4 id="htmlbuilderendbegin方法"><code>HtmlBuilder::EndBegin</code>（方法）</h4>
+<pre><code class="language-cpp">HtmlBuilder&amp; EndBegin()</code></pre>
+<p>闭合当前开始标签的尖括号。</p>
+<ul><li>返回：自身引用。</li></ul>
+<h4 id="htmlbuilderopen方法"><code>HtmlBuilder::Open</code>（方法）</h4>
+<pre><code class="language-cpp">HtmlBuilder&amp; Open(StringView tag, StringView attributes = StringView())</code></pre>
+<p>一次写入带可选属性的开始标签。</p>
+<ul><li>参数 <code>tag</code>：标签名。</li><li>参数 <code>attributes</code>：预拼属性片段。</li><li>返回：自身引用。</li></ul>
+<h4 id="htmlbuilderclose方法"><code>HtmlBuilder::Close</code>（方法）</h4>
+<pre><code class="language-cpp">HtmlBuilder&amp; Close(StringView tag)</code></pre>
+<p>写入闭合标签。</p>
+<ul><li>参数 <code>tag</code>：标签名。</li><li>返回：自身引用。</li></ul>
+<h4 id="htmlbuildervoid方法"><code>HtmlBuilder::Void</code>（方法）</h4>
+<pre><code class="language-cpp">HtmlBuilder&amp; Void(StringView tag, StringView attributes = StringView())</code></pre>
+<p>写入一个空元素。</p>
+<ul><li>参数 <code>tag</code>：标签名。</li><li>参数 <code>attributes</code>：预拼属性片段。</li><li>返回：自身引用。</li></ul>
+<h4 id="htmlbuildertext方法"><code>HtmlBuilder::Text</code>（方法）</h4>
+<pre><code class="language-cpp">HtmlBuilder&amp; Text(StringView text)</code></pre>
+<p>写入自动转义的文本。</p>
+<ul><li>参数 <code>text</code>：纯文本。</li><li>返回：自身引用。</li></ul>
+<h4 id="htmlbuilderraw方法"><code>HtmlBuilder::Raw</code>（方法）</h4>
+<pre><code class="language-cpp">HtmlBuilder&amp; Raw(StringView markup)</code></pre>
+<p>写入原始 HTML 片段（不转义）。</p>
+<ul><li>参数 <code>markup</code>：HTML 片段。</li><li>返回：自身引用。</li></ul>
+<h4 id="htmlbuilderlength方法"><code>HtmlBuilder::Length</code>（方法）</h4>
+<pre><code class="language-cpp">SizeType Length() const noexcept</code></pre>
+<p>当前已生成的字符数。</p>
+<ul><li>返回：字符数。</li></ul>
+<h4 id="htmlbuilderclear方法"><code>HtmlBuilder::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">HtmlBuilder&amp; Clear() noexcept</code></pre>
+<p>清空内容但保留容量。</p>
+<ul><li>返回：自身引用。</li></ul>
+<h4 id="htmlbuildertostring方法"><code>HtmlBuilder::ToString</code>（方法）</h4>
+<pre><code class="language-cpp">String ToString() const</code></pre>
+<p>复制成字符串（构建器保持可用）。</p>
+<ul><li>返回：生成的 HTML 文本。</li></ul>
+<h4 id="htmlbuildertostringmove方法"><code>HtmlBuilder::ToStringMove</code>（方法）</h4>
+<pre><code class="language-cpp">String ToStringMove() noexcept</code></pre>
+<p>移出字符串（零拷贝，构建器变为空）。</p>
+<ul><li>返回：生成的 HTML 文本。</li></ul>
+<h4 id="htmltemplate类型"><code>HtmlTemplate</code>（类型）</h4>
+<pre><code class="language-cpp">class HtmlTemplate final {</code></pre>
+<p>轻量模板引擎：用双花括号占位符替换变量并自动转义。</p>
+<ul><li>说明：<code>{{name}}</code> 替换为转义后的值，<code>{{{name}}}</code> 替换为原始值（用于已生成的 HTML 片段）， 未知占位符替换为空串；不执行脚本或表达式，避免模板注入。</li></ul>
+<h4 id="htmltemplaterender方法"><code>HtmlTemplate::Render</code>（方法）</h4>
+<pre><code class="language-cpp">static String Render( StringView pattern, const Collections::List&lt;std::pair&lt;String, String&gt;&gt;&amp; values)</code></pre>
+<p>按键值列表渲染模板。</p>
+<ul><li>参数 <code>pattern</code>：模板文本。</li><li>参数 <code>values</code>：变量名与取值列表。</li><li>返回：渲染后的 HTML 文本。</li></ul>
+<h4 id="htmltemplaterender方法"><code>HtmlTemplate::Render</code>（方法）</h4>
+<pre><code class="language-cpp">static String Render( StringView pattern, const Collections::List&lt;std::pair&lt;StringView, StringView&gt;&gt;&amp; values)</code></pre>
+<p>用零拷贝视图键值列表渲染模板（免键名与值拷贝）。</p>
+<ul><li>参数 <code>pattern</code>：模板文本。</li><li>参数 <code>values</code>：变量名与取值的只读视图对。</li><li>返回：渲染后的 HTML 文本。</li></ul>
+<h4 id="htmltemplaterender方法"><code>HtmlTemplate::Render</code>（方法）</h4>
+<pre><code class="language-cpp">static String Render( StringView pattern, const Collections::Dictionary&lt;String, String&gt;&amp; values)</code></pre>
+<p>按键值字典渲染模板。</p>
+<ul><li>参数 <code>pattern</code>：模板文本。</li><li>参数 <code>values</code>：变量名到取值的映射。</li><li>返回：渲染后的 HTML 文本。</li></ul>
+<h2 id="asl-webui-markupperfkernelsh">ASL/WebUi/MarkupPerfKernels.h</h2>
+<h4 id="markupperfkernels类型"><code>MarkupPerfKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class MarkupPerfKernels final {</code></pre>
+<p>标记文本扫描与编码内核。</p>
+<h4 id="markupperfkernelsmarkupperfkernels方法"><code>MarkupPerfKernels::MarkupPerfKernels</code>（方法）</h4>
+<pre><code class="language-cpp">MarkupPerfKernels()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="markupperfkernelsmarkupperfkernelscountbyte方法"><code>MarkupPerfKernels::MarkupPerfKernelsCountByte</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType MarkupPerfKernelsCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept</code></pre>
+<p>统计缓冲区中目标字节出现次数（AVX2 32 字节比较 + SWAR 兜底，无分支）。</p>
+<ul><li>参数 <code>data</code>：输入字节缓冲区。</li><li>参数 <code>length</code>：缓冲区长度。</li><li>参数 <code>target</code>：目标字节。</li><li>返回：目标字节出现次数。</li></ul>
+<h4 id="markupperfkernelsmarkupperfkernelsfindfirstinset方法"><code>MarkupPerfKernels::MarkupPerfKernelsFindFirstInSet</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType MarkupPerfKernelsFindFirstInSet(const UInt8* data, SizeType length, const UInt8* candidates, SizeType count) noexcept</code></pre>
+<p>在字节流中定位首个属于候选集合的位置（AVX2 双半字节查表 / SSE2 多候选 / 位图兜底）。</p>
+<ul><li>参数 <code>data</code>：输入字节缓冲区。</li><li>参数 <code>length</code>：缓冲区长度。</li><li>参数 <code>candidates</code>：候选字节集合。</li><li>参数 <code>count</code>：候选个数。</li><li>返回：首个命中下标；未命中返回 length。</li></ul>
+<h4 id="markupperfkernelsmarkupperfkernelsencodehex方法"><code>MarkupPerfKernels::MarkupPerfKernelsEncodeHex</code>（方法）</h4>
+<pre><code class="language-cpp">static void MarkupPerfKernelsEncodeHex(const UInt8* src, SizeType length, char* dst) noexcept</code></pre>
+<p>把字节序列编码为大写十六进制文本（AVX2 半字节查表，对比格式化输出）。</p>
+<ul><li>参数 <code>src</code>：源字节序列。</li><li>参数 <code>length</code>：字节个数。</li><li>参数 <code>dst</code>：输出缓冲，长度至少 2 * length。</li><li>返回：无。</li></ul>
 <h2 id="asl-webui-webapph">ASL/WebUi/WebApp.h</h2>
+<h4 id="webcookie类型"><code>WebCookie</code>（类型）</h4>
+<pre><code class="language-cpp">struct WebCookie final {</code></pre>
+<p>HTTP Cookie 描述，可写入 Set-Cookie 响应头。</p>
+<h4 id="webcookiename字段"><code>WebCookie::Name</code>（字段）</h4>
+<pre><code class="language-cpp">String Name</code></pre>
+<p>Cookie 名称。</p>
+<h4 id="webcookievalue字段"><code>WebCookie::Value</code>（字段）</h4>
+<pre><code class="language-cpp">String Value</code></pre>
+<p>Cookie 值（写出时做百分号编码）。</p>
+<h4 id="webcookiepath字段"><code>WebCookie::Path</code>（字段）</h4>
+<pre><code class="language-cpp">String Path</code></pre>
+<p>作用路径；为空时不写 Path 属性。</p>
+<h4 id="webcookiedomain字段"><code>WebCookie::Domain</code>（字段）</h4>
+<pre><code class="language-cpp">String Domain</code></pre>
+<p>作用域名；为空时不写 Domain 属性。</p>
+<h4 id="webcookiestring方法"><code>WebCookie::String</code>（方法）</h4>
+<pre><code class="language-cpp">String SameSite = String(&quot;Lax&quot;)</code></pre>
+<p>SameSite 属性（Lax / Strict / None）；为空时不写。</p>
+<h4 id="webcookiemaxage字段"><code>WebCookie::MaxAge</code>（字段）</h4>
+<pre><code class="language-cpp">Int32 MaxAge = -1</code></pre>
+<p>有效期（秒）；负数表示会话 Cookie。</p>
+<h4 id="webcookiehttponly字段"><code>WebCookie::HttpOnly</code>（字段）</h4>
+<pre><code class="language-cpp">bool HttpOnly = true</code></pre>
+<p>是否禁止脚本读取。</p>
+<h4 id="webcookiesecure字段"><code>WebCookie::Secure</code>（字段）</h4>
+<pre><code class="language-cpp">bool Secure = false</code></pre>
+<p>是否仅通过 HTTPS 发送。</p>
+<h4 id="webcookietoheader方法"><code>WebCookie::ToHeader</code>（方法）</h4>
+<pre><code class="language-cpp">String ToHeader() const</code></pre>
+<p>生成 Set-Cookie 头的值。</p>
+<ul><li>返回：可直接作为 Set-Cookie 头写入的文本文本；非法名称或属性返回空串。</li></ul>
 <h4 id="webresponse类型"><code>WebResponse</code>（类型）</h4>
 <pre><code class="language-cpp">struct WebResponse final {</code></pre>
 <p>应用层 HTTP 响应（值语义）。</p>
@@ -188,6 +448,29 @@
 <h4 id="webresponselocation字段"><code>WebResponse::Location</code>（字段）</h4>
 <pre><code class="language-cpp">String Location</code></pre>
 <p>重定向目标（非空时写入 Location 头）。</p>
+<h4 id="webresponseheaders字段"><code>WebResponse::Headers</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;std::pair&lt;String, String&gt;&gt; Headers</code></pre>
+<p>附加响应头（不含 Content-Type 与 Location）。</p>
+<h4 id="webresponsehasheader方法"><code>WebResponse::HasHeader</code>（方法）</h4>
+<pre><code class="language-cpp">bool HasHeader(StringView name) const noexcept</code></pre>
+<p>判断是否存在指定响应头（忽略大小写）。</p>
+<ul><li>参数 <code>name</code>：响应头名称。</li><li>返回：存在时返回 true。</li></ul>
+<h4 id="webresponsegetheader方法"><code>WebResponse::GetHeader</code>（方法）</h4>
+<pre><code class="language-cpp">String GetHeader(StringView name) const</code></pre>
+<p>读取指定响应头的值（忽略大小写）。</p>
+<ul><li>参数 <code>name</code>：响应头名称。</li><li>返回：找到时返回其值，否则返回空串。</li></ul>
+<h4 id="webresponsesetheader方法"><code>WebResponse::SetHeader</code>（方法）</h4>
+<pre><code class="language-cpp">WebResponse&amp; SetHeader(StringView name, StringView value)</code></pre>
+<p>覆盖或追加响应头（忽略大小写）。</p>
+<ul><li>参数 <code>name</code>：响应头名称。</li><li>参数 <code>value</code>：响应头值。</li><li>返回：自身引用，便于链式设置。</li></ul>
+<h4 id="webresponseaddheader方法"><code>WebResponse::AddHeader</code>（方法）</h4>
+<pre><code class="language-cpp">WebResponse&amp; AddHeader(StringView name, StringView value)</code></pre>
+<p>追加同名响应头（允许重复头）。</p>
+<ul><li>参数 <code>name</code>：响应头名称。</li><li>参数 <code>value</code>：响应头值。</li><li>返回：自身引用。</li></ul>
+<h4 id="webresponsesetcookie方法"><code>WebResponse::SetCookie</code>（方法）</h4>
+<pre><code class="language-cpp">WebResponse&amp; SetCookie(const WebCookie&amp; cookie)</code></pre>
+<p>写入 Set-Cookie 头。</p>
+<ul><li>参数 <code>cookie</code>：Cookie 描述。</li><li>返回：自身引用。</li></ul>
 <h4 id="webresponsehtml方法"><code>WebResponse::Html</code>（方法）</h4>
 <pre><code class="language-cpp">static WebResponse Html(const String&amp; body, Int32 status = 200)</code></pre>
 <p>构造 HTML 响应。</p>
@@ -196,36 +479,203 @@
 <pre><code class="language-cpp">static WebResponse Json(const String&amp; json, Int32 status = 200)</code></pre>
 <p>构造 JSON 响应。</p>
 <ul><li>参数 <code>json</code>：JSON 文本。</li><li>参数 <code>status</code>：状态码（默认 200）。</li><li>返回：响应值。</li></ul>
+<h4 id="webresponsetext方法"><code>WebResponse::Text</code>（方法）</h4>
+<pre><code class="language-cpp">static WebResponse Text(const String&amp; text, Int32 status = 200)</code></pre>
+<p>构造纯文本响应。</p>
+<ul><li>参数 <code>text</code>：纯文本内容。</li><li>参数 <code>status</code>：状态码（默认 200）。</li><li>返回：响应值。</li></ul>
+<h4 id="webresponsecss方法"><code>WebResponse::Css</code>（方法）</h4>
+<pre><code class="language-cpp">static WebResponse Css(const String&amp; css)</code></pre>
+<p>构造 CSS 样式表响应。</p>
+<ul><li>参数 <code>css</code>：CSS 文本。</li><li>返回：响应值。</li></ul>
+<h4 id="webresponsejavascript方法"><code>WebResponse::JavaScript</code>（方法）</h4>
+<pre><code class="language-cpp">static WebResponse JavaScript(const String&amp; script)</code></pre>
+<p>构造 JavaScript 脚本响应。</p>
+<ul><li>参数 <code>script</code>：脚本文本。</li><li>返回：响应值。</li></ul>
+<h4 id="webresponsebytes方法"><code>WebResponse::Bytes</code>（方法）</h4>
+<pre><code class="language-cpp">static WebResponse Bytes( const Collections::List&lt;Byte&gt;&amp; bytes, StringView contentType = StringView(&quot;application/octet-stream&quot;), Int32 status = 200)</code></pre>
+<p>构造二进制字节响应。</p>
+<ul><li>参数 <code>bytes</code>：原始字节。</li><li>参数 <code>contentType</code>：MIME 类型。</li><li>参数 <code>status</code>：状态码（默认 200）。</li><li>返回：响应值。</li></ul>
+<h4 id="webresponsefile方法"><code>WebResponse::File</code>（方法）</h4>
+<pre><code class="language-cpp">static WebResponse File(const String&amp; filePath, StringView contentType = StringView())</code></pre>
+<p>从磁盘读取文件并构造下载响应；文件不存在返回 404。</p>
+<ul><li>参数 <code>filePath</code>：文件路径。</li><li>参数 <code>contentType</code>：MIME 类型；为空时按扩展名推断。</li><li>返回：响应值。</li></ul>
 <h4 id="webresponseredirect方法"><code>WebResponse::Redirect</code>（方法）</h4>
 <pre><code class="language-cpp">static WebResponse Redirect(const String&amp; target, Int32 status = 302)</code></pre>
 <p>构造重定向响应。</p>
 <ul><li>参数 <code>target</code>：目标路径。</li><li>参数 <code>status</code>：状态码（默认 302）。</li><li>返回：响应值。</li></ul>
+<h4 id="webresponsenocontent方法"><code>WebResponse::NoContent</code>（方法）</h4>
+<pre><code class="language-cpp">static WebResponse NoContent()</code></pre>
+<p>构造无内容响应（204）。</p>
+<ul><li>返回：响应值。</li></ul>
+<h4 id="webresponseerror方法"><code>WebResponse::Error</code>（方法）</h4>
+<pre><code class="language-cpp">static WebResponse Error(Int32 status, StringView message)</code></pre>
+<p>构造常见错误页响应（HTML）。</p>
+<ul><li>参数 <code>status</code>：HTTP 状态码。</li><li>参数 <code>message</code>：错误说明。</li><li>返回：响应值。</li></ul>
+<h4 id="webresponsenotfound方法"><code>WebResponse::NotFound</code>（方法）</h4>
+<pre><code class="language-cpp">static WebResponse NotFound()</code></pre>
+<p>构造 404 响应。</p>
+<ul><li>返回：响应值。</li></ul>
+<h4 id="webresponsebadrequest方法"><code>WebResponse::BadRequest</code>（方法）</h4>
+<pre><code class="language-cpp">static WebResponse BadRequest()</code></pre>
+<p>构造 400 响应。</p>
+<ul><li>返回：响应值。</li></ul>
+<h4 id="webresponseunauthorized方法"><code>WebResponse::Unauthorized</code>（方法）</h4>
+<pre><code class="language-cpp">static WebResponse Unauthorized()</code></pre>
+<p>构造 401 响应。</p>
+<ul><li>返回：响应值。</li></ul>
+<h4 id="webresponseforbidden方法"><code>WebResponse::Forbidden</code>（方法）</h4>
+<pre><code class="language-cpp">static WebResponse Forbidden()</code></pre>
+<p>构造 403 响应。</p>
+<ul><li>返回：响应值。</li></ul>
+<h4 id="webresponseinternalservererror方法"><code>WebResponse::InternalServerError</code>（方法）</h4>
+<pre><code class="language-cpp">static WebResponse InternalServerError()</code></pre>
+<p>构造 500 响应。</p>
+<ul><li>返回：响应值。</li></ul>
+<h4 id="webresponsecreated方法"><code>WebResponse::Created</code>（方法）</h4>
+<pre><code class="language-cpp">static WebResponse Created(const String&amp; body, const String&amp; location = String())</code></pre>
+<p>构造 201 Created 响应。</p>
+<ul><li>参数 <code>body</code>：响应正文。</li><li>参数 <code>location</code>：新资源的 Location 地址。</li><li>返回：响应值。</li></ul>
+<h4 id="webjson类型"><code>WebJson</code>（类型）</h4>
+<pre><code class="language-cpp">class WebJson final {</code></pre>
+<p>JSON 文本辅助：转义与最小对象/数组拼装。</p>
+<h4 id="webjsonescape方法"><code>WebJson::Escape</code>（方法）</h4>
+<pre><code class="language-cpp">static String Escape(StringView text)</code></pre>
+<p>转义 JSON 字符串内容（不含两侧引号）。</p>
+<ul><li>参数 <code>text</code>：原文。</li><li>返回：可安全放在 JSON 字符串字面量中的文本。</li></ul>
+<h4 id="webjsonquote方法"><code>WebJson::Quote</code>（方法）</h4>
+<pre><code class="language-cpp">static String Quote(StringView text)</code></pre>
+<p>生成带引号的 JSON 字符串字面量。</p>
+<ul><li>参数 <code>text</code>：原文。</li><li>返回：带首尾双引号的 JSON 字符串。</li></ul>
+<h4 id="webjsonobject方法"><code>WebJson::Object</code>（方法）</h4>
+<pre><code class="language-cpp">static String Object( const Collections::List&lt;std::pair&lt;String, String&gt;&gt;&amp; fields)</code></pre>
+<p>把文本拼装为 JSON 对象（值必须是已序列化的 JSON 片段）。</p>
+<ul><li>参数 <code>fields</code>：键名与原始 JSON 值对。</li><li>返回：JSON 对象文本。</li></ul>
+<h4 id="webjsonarray方法"><code>WebJson::Array</code>（方法）</h4>
+<pre><code class="language-cpp">static String Array(const Collections::List&lt;String&gt;&amp; items)</code></pre>
+<p>把已序列化的 JSON 片段拼装为数组。</p>
+<ul><li>参数 <code>items</code>：原始 JSON 值列表。</li><li>返回：JSON 数组文本。</li></ul>
+<h4 id="routeparams类型"><code>RouteParams</code>（类型）</h4>
+<pre><code class="language-cpp">struct RouteParams final {</code></pre>
+<p>路径参数集合（名为花括号占位符，值为百分号解码后的文本）。</p>
+<h4 id="routeparamsitems字段"><code>RouteParams::Items</code>（字段）</h4>
+<pre><code class="language-cpp">Collections::List&lt;std::pair&lt;String, String&gt;&gt; Items</code></pre>
+<p>参数名值对。</p>
+<h4 id="routeparamstryget方法"><code>RouteParams::TryGet</code>（方法）</h4>
+<pre><code class="language-cpp">bool TryGet(StringView name, String&amp; value) const</code></pre>
+<p>按名称查找参数。</p>
+<ul><li>参数 <code>name</code>：参数名。</li><li>参数 <code>value</code>：命中时写入参数值。</li><li>返回：找到返回 true。</li></ul>
+<h4 id="routeparamsgetorempty方法"><code>RouteParams::GetOrEmpty</code>（方法）</h4>
+<pre><code class="language-cpp">String GetOrEmpty(StringView name) const</code></pre>
+<p>按名称读取参数，不存在时返回空串。</p>
+<ul><li>参数 <code>name</code>：参数名。</li><li>返回：参数值或空串。</li></ul>
 <h4 id="webapp类型"><code>WebApp</code>（类型）</h4>
 <pre><code class="language-cpp">class WebApp final {</code></pre>
 <p>请求到响应的路由应用。</p>
 <h4 id="webapphandler别名"><code>WebApp::Handler</code>（别名）</h4>
 <pre><code class="language-cpp">using Handler = Delegate&lt;WebResponse(const Net::Http::HttpServerRequest&amp;)&gt;</code></pre>
-<p>请求处理器。</p>
+<p>普通请求处理器。</p>
+<h4 id="webappparamhandler别名"><code>WebApp::ParamHandler</code>（别名）</h4>
+<pre><code class="language-cpp">using ParamHandler = Delegate&lt;WebResponse( const Net::Http::HttpServerRequest&amp;, const RouteParams&amp;)&gt;</code></pre>
+<p>带路径参数的请求处理器。</p>
+<h4 id="webappmiddleware别名"><code>WebApp::Middleware</code>（别名）</h4>
+<pre><code class="language-cpp">using Middleware = Delegate&lt;bool(const Net::Http::HttpServerRequest&amp;, WebResponse&amp;)&gt;</code></pre>
+<p>中间件：返回 true 时短路后续处理，响应取自 response 参数。</p>
 <h4 id="webapproute方法"><code>WebApp::Route</code>（方法）</h4>
 <pre><code class="language-cpp">bool Route(const Net::Http::HttpMethod&amp; method, const String&amp; path, Handler handler)</code></pre>
-<p>注册精确路径路由（同名同方法重复注册返回 false）。</p>
-<ul><li>参数 <code>method</code>：HTTP 方法。</li><li>参数 <code>path</code>：请求路径（不含查询串）。</li><li>参数 <code>handler</code>：处理器。</li><li>返回：注册成功返回 true。</li></ul>
+<p>注册精确路径或参数路径路由（方法+路径重复注册返回 false）。</p>
+<ul><li>参数 <code>method</code>：HTTP 方法。</li><li>参数 <code>path</code>：请求路径（不含查询串），支持 <code>{name}</code> 与结尾 <code>*</code>。</li><li>参数 <code>handler</code>：普通处理器。</li><li>返回：注册成功返回 true。</li></ul>
+<h4 id="webapproutewithparams方法"><code>WebApp::RouteWithParams</code>（方法）</h4>
+<pre><code class="language-cpp">bool RouteWithParams(const Net::Http::HttpMethod&amp; method, const String&amp; path, ParamHandler handler)</code></pre>
+<p>注册带路径参数的路由（用独立方法名避免 lambdas 与 Handler 重载歧义）。</p>
+<ul><li>参数 <code>method</code>：HTTP 方法。</li><li>参数 <code>path</code>：请求路径模板。</li><li>参数 <code>handler</code>：带路径参数的处理器。</li><li>返回：注册成功返回 true。</li></ul>
+<h4 id="webappget方法"><code>WebApp::Get</code>（方法）</h4>
+<pre><code class="language-cpp">WebApp&amp; Get(const String&amp; path, Handler handler)</code></pre>
+<p>注册 GET 精确/参数路径路由（支持链式调用）。</p>
+<ul><li>参数 <code>path</code>：请求路径模板。</li><li>参数 <code>handler</code>：处理器。</li><li>返回：自身引用。</li></ul>
+<h4 id="webappgetwithparams方法"><code>WebApp::GetWithParams</code>（方法）</h4>
+<pre><code class="language-cpp">WebApp&amp; GetWithParams(const String&amp; path, ParamHandler handler)</code></pre>
+<p>注册 GET 路由并接收路径参数（链式）。</p>
+<ul><li>参数 <code>path</code>：请求路径模板。</li><li>参数 <code>handler</code>：带参数处理器。</li><li>返回：自身引用。</li></ul>
+<h4 id="webapppost方法"><code>WebApp::Post</code>（方法）</h4>
+<pre><code class="language-cpp">WebApp&amp; Post(const String&amp; path, Handler handler)</code></pre>
+<p>注册 POST 路由。</p>
+<ul><li>参数 <code>path</code>：请求路径模板。</li><li>参数 <code>handler</code>：处理器。</li><li>返回：自身引用。</li></ul>
+<h4 id="webappput方法"><code>WebApp::Put</code>（方法）</h4>
+<pre><code class="language-cpp">WebApp&amp; Put(const String&amp; path, Handler handler)</code></pre>
+<p>注册 PUT 路由。</p>
+<ul><li>参数 <code>path</code>：请求路径模板。</li><li>参数 <code>handler</code>：处理器。</li><li>返回：自身引用。</li></ul>
+<h4 id="webappdelete方法"><code>WebApp::Delete</code>（方法）</h4>
+<pre><code class="language-cpp">WebApp&amp; Delete(const String&amp; path, Handler handler)</code></pre>
+<p>注册 DELETE 路由。</p>
+<ul><li>参数 <code>path</code>：请求路径模板。</li><li>参数 <code>handler</code>：处理器。</li><li>返回：自身引用。</li></ul>
+<h4 id="webapppatch方法"><code>WebApp::Patch</code>（方法）</h4>
+<pre><code class="language-cpp">WebApp&amp; Patch(const String&amp; path, Handler handler)</code></pre>
+<p>注册 PATCH 路由。</p>
+<ul><li>参数 <code>path</code>：请求路径模板。</li><li>参数 <code>handler</code>：处理器。</li><li>返回：自身引用。</li></ul>
+<h4 id="webapphead方法"><code>WebApp::Head</code>（方法）</h4>
+<pre><code class="language-cpp">WebApp&amp; Head(const String&amp; path, Handler handler)</code></pre>
+<p>注册 HEAD 路由。</p>
+<ul><li>参数 <code>path</code>：请求路径模板。</li><li>参数 <code>handler</code>：处理器。</li><li>返回：自身引用。</li></ul>
+<h4 id="webappuse方法"><code>WebApp::Use</code>（方法）</h4>
+<pre><code class="language-cpp">WebApp&amp; Use(Middleware middleware)</code></pre>
+<p>注册前置中间件：可用于鉴权、限流、CORS 预检短路。</p>
+<ul><li>参数 <code>middleware</code>：中间件；返回 true 时使用 response 直接返回。</li><li>返回：自身引用。</li></ul>
+<h4 id="webappuseafter方法"><code>WebApp::UseAfter</code>（方法）</h4>
+<pre><code class="language-cpp">WebApp&amp; UseAfter(Middleware middleware)</code></pre>
+<p>注册后置中间件：可用于统一追加安全头、日志与统计。</p>
+<ul><li>参数 <code>middleware</code>：中间件；返回 true 时停止后续后置中间件。</li><li>返回：自身引用。</li></ul>
+<h4 id="webappsetdefaultheader方法"><code>WebApp::SetDefaultHeader</code>（方法）</h4>
+<pre><code class="language-cpp">WebApp&amp; SetDefaultHeader(StringView name, StringView value)</code></pre>
+<p>设置默认响应头（若响应未显式设置同名头则自动追加）。</p>
+<ul><li>参数 <code>name</code>：响应头名称。</li><li>参数 <code>value</code>：响应头值。</li><li>返回：自身引用。</li></ul>
+<h4 id="webappsetnotfoundhandler方法"><code>WebApp::SetNotFoundHandler</code>（方法）</h4>
+<pre><code class="language-cpp">WebApp&amp; SetNotFoundHandler(Handler handler)</code></pre>
+<p>设置自定义 404 处理器。</p>
+<ul><li>参数 <code>handler</code>：处理器。</li><li>返回：自身引用。</li></ul>
+<h4 id="webappsetmethodnotallowedhandler方法"><code>WebApp::SetMethodNotAllowedHandler</code>（方法）</h4>
+<pre><code class="language-cpp">WebApp&amp; SetMethodNotAllowedHandler(Handler handler)</code></pre>
+<p>设置自定义 405 处理器。</p>
+<ul><li>参数 <code>handler</code>：处理器。</li><li>返回：自身引用。</li></ul>
+<h4 id="webappservestatic方法"><code>WebApp::ServeStatic</code>（方法）</h4>
+<pre><code class="language-cpp">WebApp&amp; ServeStatic(StringView urlPrefix, StringView rootDir, StringView indexFile = StringView(&quot;index.html&quot;))</code></pre>
+<p>挂载静态文件目录（GET/HEAD，含路径穿越防护与 MIME 推断）。</p>
+<ul><li>参数 <code>urlPrefix</code>：URL 前缀，如 <code>/static/</code>。</li><li>参数 <code>rootDir</code>：磁盘根目录。</li><li>参数 <code>indexFile</code>：目录默认文件，默认 index.html。</li><li>返回：自身引用。</li></ul>
 <h4 id="webapphandle方法"><code>WebApp::Handle</code>（方法）</h4>
 <pre><code class="language-cpp">WebResponse Handle( const Net::Http::HttpServerRequest&amp; request) const</code></pre>
-<p>处理请求：优先精确匹配，路径存在但方法不符时返回 405。</p>
+<p>处理请求：先前置中间件，再精确路由、参数路由，最后后置中间件。</p>
 <ul><li>参数 <code>request</code>：HTTP 服务端请求。</li><li>返回：应用层响应。</li></ul>
 <h4 id="webappparsequery方法"><code>WebApp::ParseQuery</code>（方法）</h4>
 <pre><code class="language-cpp">static Collections::List&lt;std::pair&lt;String, String&gt;&gt; ParseQuery( StringView query)</code></pre>
 <p>解析查询串或 form-urlencoded 正文。</p>
 <ul><li>参数 <code>query</code>：不含前导 ? 的查询串。</li><li>返回：百分号解码后的键值列表。</li></ul>
+<h4 id="webappqueryvalue方法"><code>WebApp::QueryValue</code>（方法）</h4>
+<pre><code class="language-cpp">static bool QueryValue(StringView query, StringView key, String&amp; value)</code></pre>
+<p>从查询串或表单正文中取出指定键（不构造完整键值列表）。</p>
+<ul><li>参数 <code>query</code>：查询串。</li><li>参数 <code>key</code>：目标键名。</li><li>参数 <code>value</code>：命中时写入解码后的值。</li><li>返回：找到返回 true。</li></ul>
+<h4 id="webappcookievalue方法"><code>WebApp::CookieValue</code>（方法）</h4>
+<pre><code class="language-cpp">static bool CookieValue(StringView header, StringView name, String&amp; value)</code></pre>
+<p>从 Cookie 请求头中读取指定名称的值。</p>
+<ul><li>参数 <code>header</code>：Cookie 头原文。</li><li>参数 <code>name</code>：Cookie 名称。</li><li>参数 <code>value</code>：命中时写入解码后的值。</li><li>返回：找到返回 true。</li></ul>
+<h4 id="webappmimetype方法"><code>WebApp::MimeType</code>（方法）</h4>
+<pre><code class="language-cpp">static String MimeType(StringView path)</code></pre>
+<p>按文件扩展名推断常见 MIME 类型。</p>
+<ul><li>参数 <code>path</code>：文件路径或 URL。</li><li>返回：Content-Type 字符串；未知类型返回 application/octet-stream。</li></ul>
 <h4 id="webapptohttpresponse方法"><code>WebApp::ToHttpResponse</code>（方法）</h4>
 <pre><code class="language-cpp">static Net::Http::HttpResponseMessage ToHttpResponse( const WebResponse&amp; response)</code></pre>
 <p>把应用层响应转换为 HTTP 响应消息。</p>
 <ul><li>参数 <code>response</code>：应用层响应。</li><li>返回：可交给 HttpResponseWriter 的消息。</li></ul>
 <h4 id="webapproutecount方法"><code>WebApp::RouteCount</code>（方法）</h4>
 <pre><code class="language-cpp">SizeType RouteCount() const noexcept</code></pre>
-<p>已注册路由数。</p>
-<ul><li>返回：路由数。</li></ul></article>
+<p>已注册路由总数（精确 + 参数/通配）。</p>
+<ul><li>返回：路由数。</li></ul>
+<h4 id="webapproutelist方法"><code>WebApp::RouteList</code>（方法）</h4>
+<pre><code class="language-cpp">Collections::List&lt;String&gt; RouteList() const</code></pre>
+<p>列出已注册路由模板（便于调试页面展示）。</p>
+<ul><li>返回：形如 <code>GET /users/{id}</code> 的路由描述列表。</li></ul>
+<h4 id="file方法"><code>File</code>（方法）</h4>
+<pre><code class="language-cpp">inline WebResponse WebResponse::File(const String&amp; filePath, StringView contentType)</code></pre>
+<p>从磁盘读取文件并构造下载响应；文件不存在返回 404。</p>
+<ul><li>参数 <code>filePath</code>：文件路径。</li><li>参数 <code>contentType</code>：MIME 类型；为空时按扩展名推断。</li><li>返回：响应值。</li></ul></article>
     
     <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
   </main>

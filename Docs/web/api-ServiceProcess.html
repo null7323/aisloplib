@@ -97,16 +97,16 @@
     <article><h1 id="asl-api-参考--serviceprocess">ASL API 参考 · ServiceProcess</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>2</td></tr>
-<tr><td>类型 / 别名</td><td>11</td></tr>
-<tr><td>方法 / 函数</td><td>35</td></tr>
+<tr><td>头文件</td><td>3</td></tr>
+<tr><td>类型 / 别名</td><td>12</td></tr>
+<tr><td>方法 / 函数</td><td>39</td></tr>
 <tr><td>字段</td><td>12</td></tr>
 <tr><td>枚举值</td><td>23</td></tr>
-<tr><td>符号总数</td><td>81</td></tr>
-<tr><td>已文档化</td><td>81</td></tr>
+<tr><td>符号总数</td><td>86</td></tr>
+<tr><td>已文档化</td><td>86</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/ServiceProcess/ServiceController.h</code></li><li><code>ASL/ServiceProcess/ServiceMonitor.h</code></li></ul>
+<ul><li><code>ASL/ServiceProcess/ServiceController.h</code></li><li><code>ASL/ServiceProcess/ServiceMonitor.h</code></li><li><code>ASL/ServiceProcess/ServicePerfKernels.h</code></li></ul>
 <h2 id="asl-serviceprocess-servicecontrollerh">ASL/ServiceProcess/ServiceController.h</h2>
 <h4 id="servicecontrollerstatus类型"><code>ServiceControllerStatus</code>（类型）</h4>
 <pre><code class="language-cpp">enum class ServiceControllerStatus : Int32 {</code></pre>
@@ -383,7 +383,26 @@
 <h4 id="servicefailureactionsdescribe方法"><code>ServiceFailureActions::Describe</code>（方法）</h4>
 <pre><code class="language-cpp">static String Describe(SERVICE_FAILURE_ACTIONS* actions)</code></pre>
 <p>把 QueryServiceConfig2 返回的失败动作结构描述成单行文本。</p>
-<ul><li>参数 <code>actions</code>：已填充的失败动作结构，可以为空指针。</li><li>返回：包含复位周期与各动作的文本；输入为空时返回空串。</li><li>说明：只读取传入结构，不访问 SCM、不修改内容。若字段在旧 SDK 中不存在， 对应片段会被跳过并在注释处说明，函数仍返回其余可用信息。</li></ul></article>
+<ul><li>参数 <code>actions</code>：已填充的失败动作结构，可以为空指针。</li><li>返回：包含复位周期与各动作的文本；输入为空时返回空串。</li><li>说明：只读取传入结构，不访问 SCM、不修改内容。若字段在旧 SDK 中不存在， 对应片段会被跳过并在注释处说明，函数仍返回其余可用信息。</li></ul>
+<h2 id="asl-serviceprocess-serviceperfkernelsh">ASL/ServiceProcess/ServicePerfKernels.h</h2>
+<h4 id="serviceperfkernels类型"><code>ServicePerfKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class ServicePerfKernels final {</code></pre>
+<p>服务状态文本与窗口内核。</p>
+<h4 id="serviceperfkernelsserviceperfkernels方法"><code>ServicePerfKernels::ServicePerfKernels</code>（方法）</h4>
+<pre><code class="language-cpp">ServicePerfKernels()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="serviceperfkernelsserviceperfkernelscountasciiclasses方法"><code>ServicePerfKernels::ServicePerfKernelsCountAsciiClasses</code>（方法）</h4>
+<pre><code class="language-cpp">static void ServicePerfKernelsCountAsciiClasses(const UInt8* data, SizeType length, SizeType* classes) noexcept</code></pre>
+<p>单遍统计 ASCII 数字/大写/小写/空白数量（AVX2 32 字节比较，对比多趟分支遍历）。</p>
+<ul><li>参数 <code>data</code>：输入字节缓冲区。</li><li>参数 <code>length</code>：缓冲区长度。</li><li>参数 <code>classes</code>：4 项输出计数。</li><li>返回：无。</li></ul>
+<h4 id="serviceperfkernelsserviceperfkernelsslidingsum方法"><code>ServicePerfKernels::ServicePerfKernelsSlidingSum</code>（方法）</h4>
+<pre><code class="language-cpp">static void ServicePerfKernelsSlidingSum(const double* src, SizeType length, SizeType window, double* dst) noexcept</code></pre>
+<p>定长滑动窗口和（运行累加器 O(n)，对比逐窗重算 O(n·w)）。</p>
+<ul><li>参数 <code>src</code>：输入数组。</li><li>参数 <code>length</code>：数组长度。</li><li>参数 <code>window</code>：窗口宽度。</li><li>参数 <code>dst</code>：输出数组。</li><li>返回：无。</li></ul>
+<h4 id="serviceperfkernelsserviceperfkernelshash64方法"><code>ServicePerfKernels::ServicePerfKernelsHash64</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 ServicePerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept</code></pre>
+<p>64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。</p>
+<ul><li>参数 <code>data</code>：输入字节序列。</li><li>参数 <code>length</code>：字节个数。</li><li>参数 <code>seed</code>：初始种子。</li><li>返回：64 位哈希值。</li></ul></article>
     
     <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
   </main>

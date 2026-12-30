@@ -167,6 +167,10 @@ namespace ASL::Scripting
         SizeType lastJitHintCount = 0;
         /// <summary>原生循环调用复用的数值槽快照缓冲。</summary>
         std::vector<Float64> jitNumbers;
+        /// <summary>原生循环调用复用的对象字段值地址缓冲。</summary>
+        std::vector<const ScriptValue*> jitFieldValues;
+        /// <summary>原生循环调用复用的数组元素首地址缓冲。</summary>
+        std::vector<const ScriptValue*> jitArrayItems;
         /// <summary>操作数栈（局部槽窗口也在这里）。</summary>
         std::vector<ScriptValue> stack;
         /// <summary>调用帧栈。</summary>
@@ -761,6 +765,98 @@ namespace ASL::Scripting
                                static_cast<SizeType>(slot)] = value.AsNumber();
                 }
             }
+            // 整数取模的语义前提：这些槽必须是非负整数（原生代码用无符号 DIV）。
+            if (numeric)
+            {
+                for (Int32 slot : block.IntegerSlots)
+                {
+                    const Float64 value = jitNumbers[static_cast<SizeType>(slot)];
+                    if (!(value >= 0.0) || value > 9007199254740992.0 ||
+                        value != std::floor(value))
+                    {
+                        numeric = false;
+                        break;
+                    }
+                }
+            }
+            // 对象字段绑定：对象必须是 Object、字段必须已存在且为 Number，
+            // 原生代码随后直接读写该字段的 8 字节载荷。
+            const SizeType fieldCount = block.Fields.size();
+            if (numeric && fieldCount > 0)
+            {
+                if (jitFieldValues.size() < fieldCount)
+                {
+                    jitFieldValues.resize(fieldCount);
+                }
+                for (SizeType index = 0; index < fieldCount; ++index)
+                {
+                    const ScriptJitBlock::FieldBinding& binding = block.Fields[index];
+                    const ScriptValue object =
+                        runtime.GetGlobalSlot(static_cast<UInt32>(binding.GlobalSlot));
+                    const ScriptValue* field =
+                        runtime.FindFieldById(object, binding.KeyId);
+                    if (field == nullptr || field->Type() != ScriptType::Number)
+                    {
+                        numeric = false;
+                        break;
+                    }
+                    jitFieldValues[index] = field;
+                }
+            }
+            // 数组绑定：必须是 Array、长度不小于下标上界、前 CheckCount 个元素都是 Number。
+            // 满足后原生代码里 idx ∈ [0, CheckCount) 必然合法，可省掉边界与类型检查。
+            const SizeType arrayCount = block.Arrays.size();
+            if (numeric && arrayCount > 0)
+            {
+                if (jitArrayItems.size() < arrayCount)
+                {
+                    jitArrayItems.resize(arrayCount);
+                }
+                for (SizeType index = 0; index < arrayCount; ++index)
+                {
+                    const ScriptJitBlock::ArrayBinding& binding = block.Arrays[index];
+                    ScriptValue value;
+                    if (binding.Slot < block.LocalSlotBase)
+                    {
+                        const SizeType stackIndex =
+                            frame.LocalBase + static_cast<SizeType>(binding.Slot);
+                        if (stackIndex < stack.size()) { value = stack[stackIndex]; }
+                    }
+                    else
+                    {
+                        value = runtime.GetGlobalSlot(static_cast<UInt32>(
+                            binding.Slot - block.LocalSlotBase));
+                    }
+                    std::vector<ScriptRuntime::ScriptArray>& arrays = runtime.Arrays();
+                    if (value.Type() != ScriptType::Array ||
+                        value.HandleValue() >= arrays.size())
+                    {
+                        numeric = false;
+                        break;
+                    }
+                    std::vector<ScriptValue>& items = arrays[value.HandleValue()].Items;
+                    if (items.size() < static_cast<SizeType>(binding.CheckCount))
+                    {
+                        numeric = false;
+                        break;
+                    }
+                    bool allNumbers = true;
+                    for (Int32 item = 0; item < binding.CheckCount; ++item)
+                    {
+                        if (items[static_cast<SizeType>(item)].Type() != ScriptType::Number)
+                        {
+                            allNumbers = false;
+                            break;
+                        }
+                    }
+                    if (!allNumbers)
+                    {
+                        numeric = false;
+                        break;
+                    }
+                    jitArrayItems[index] = items.data();
+                }
+            }
             if (!numeric)
             {
                 ++loop.Deopts;
@@ -774,7 +870,8 @@ namespace ASL::Scripting
             ScriptJitCallFrame callFrame;
             callFrame.Slots = jitNumbers.data();
             callFrame.Constants = block.Constants.data();
-            callFrame.ExitIp = static_cast<Int64>(block.HeaderIp);
+            callFrame.FieldValues = jitFieldValues.data();
+            callFrame.ArrayItems = jitArrayItems.data();            callFrame.ExitIp = static_cast<Int64>(block.HeaderIp);
             callFrame.StepsConsumed = 0;
             callFrame.StepLimit = available - block.RegionLength;
             (void)block.Function(&callFrame);
@@ -3827,9 +3924,93 @@ namespace ASL::Scripting
             // 优先用函数自带的函数体：它可能来自另一个模块，甚至原模块已销毁。
             const ScriptChunk& target =
                 info->Body ? *info->Body : module.Chunks[info->ChunkIndex];
+            // 纯数值函数：优化模式下走整函数原生代码（含自递归）。
+            if (jitCache != nullptr && argumentCount <= 4)
+            {
+                bool handled = false;
+                if (!TryNativeFunctionCall(target, stackBase, argumentCount, error, handled))
+                {
+                    return false;
+                }
+                if (handled) { return true; }
+            }
             // 形参已经在栈上占住窗口的前几格，只需把窗口补到 LocalCount
             PushFrame(target, stackBase, stackBase + 1, info->Environment,
                       ScriptValue::InvalidHandle, info->ChunkIndex);
+            return true;
+        }
+
+        /// <summary>尝试用已编译的数值函数执行一次调用。</summary>
+        /// <param name="target">被调函数的字节码块。</param>
+        /// <param name="stackBase">操作数栈上 callee 所在下标。</param>
+        /// <param name="argumentCount">实参个数。</param>
+        /// <param name="error">失败原因输出。</param>
+        /// <param name="handled">输出：是否已由原生代码完成调用。</param>
+        /// <returns>发生致命错误返回 false。</returns>
+        bool TryNativeFunctionCall(const ScriptChunk& target, SizeType stackBase,
+                                   SizeType argumentCount, std::string& error, bool& handled)
+        {
+            handled = false;
+            // 廉价预筛：带捕获环境、形参过多或没有局部槽的函数不属于纯数值函数。
+            if (target.CaptureCount != 0 || target.LocalEnvironmentCount != 0 ||
+                target.ParameterCount > 4 || target.LocalCount == 0 ||
+                argumentCount != target.ParameterCount)
+            {
+                return true;
+            }
+            const ScriptJitFunctionBlock* block = jitCache->FindOrCompileFunction(target);
+            if (block == nullptr || argumentCount != block->ParameterCount)
+            {
+                return true;
+            }
+            Float64 arguments[4] = {0.0, 0.0, 0.0, 0.0};
+            for (SizeType index = 0; index < argumentCount; ++index)
+            {
+                const ScriptValue& value = stack[stackBase + 1 + index];
+                if (value.Type() != ScriptType::Number) { return true; }
+                arguments[index] = value.AsNumber();
+            }
+            // 自递归守卫：这些全局槽必须仍指向同一个函数体，否则回退解释执行。
+            for (Int32 slot : block->SelfGlobals)
+            {
+                const ScriptValue value = runtime.GetGlobalSlot(static_cast<UInt32>(slot));
+                if (value.Type() != ScriptType::Function) { return true; }
+                const ScriptRuntime::FunctionInfo* info = runtime.GetFunction(value.HandleValue());
+                if (info == nullptr) { return true; }
+                if (!info->Body || info->Body.Get() != &target) { return true; }
+            }
+            UInt64 steps = 0;
+            Int64 depth = 0;
+            ScriptJitFunctionFrame frame;
+            frame.Args = arguments;
+            frame.ArgumentCount = static_cast<UInt32>(argumentCount);
+            frame.Steps = &steps;
+            frame.StepLimit = runtime.Steps() <= runtime.MaxSteps()
+                                  ? runtime.MaxSteps() - runtime.Steps() : 0;
+            frame.Depth = &depth;
+            frame.MaxDepth = static_cast<Int64>(128 - frames.size());
+            frame.Self = reinterpret_cast<void*>(block->Function);
+            frame.Constants = block->Constants.data();
+            const Int64 code = block->Function(&frame);
+            if (!runtime.AdvanceSteps(static_cast<SizeType>(steps)))
+            {
+                error = "execution budget exceeded (possible infinite loop)";
+                return false;
+            }
+            if (code == 1)
+            {
+                error = "execution budget exceeded (possible infinite loop)";
+                return false;
+            }
+            if (code == 2)
+            {
+                error = "call depth exceeded";
+                return false;
+            }
+            ++jitCache->statistics_.FunctionInvocations;
+            stack.resize(stackBase);
+            stack.push_back(ScriptValue::Number(frame.Result));
+            handled = true;
             return true;
         }
     };

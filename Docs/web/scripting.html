@@ -101,6 +101,7 @@
 <tr><td><code>JavaScript</code></td><td>ES5 子集：函数、闭包、对象/数组、原型链、异常、<code>for-in</code>、位运算</td></tr>
 <tr><td><code>TypeScript</code></td><td>类型注解擦除 + 可选静态类型检查</td></tr>
 <tr><td><code>Lua</code></td><td>子集：表、元表、闭包、可变参数、位运算与幂运算</td></tr>
+<tr><td><code>Python</code></td><td>Python 3 子集：缩进块、<code>def</code>、闭包、列表/字典、f 字符串、<code>//</code> 与 <code>**</code></td></tr>
 <tr><td><code>Brainfuck</code></td><td>直接解释执行，<code>Run</code> 输出文本；<code>Compile</code> 会显式拒绝</td></tr>
 </tbody></table></div>
 <h2 id="2-最小示例">2. 最小示例</h2>
@@ -122,6 +123,16 @@ if (!engine.Run(ScriptLanguage::JavaScript, StringView(
 }
 const Float64 sum = result.Value.AsNumber();   // 6</code></pre>
 <ul><li><code>Compile</code> → <code>ScriptModule</code>：移植后可在不同全局变量下重复 <code>Execute</code>。</li><li><code>Run</code> = <code>Compile</code> + <code>Execute</code>。</li><li><code>InvokeByName(module, "main", result)</code>：调用脚本函数。</li><li><code>RunBrainfuck(program, input, result)</code>：带输入执行 BF，<code>result.Output</code> 为输出。</li></ul>
+<h3 id="python-3-子集示例">Python 3 子集示例</h3>
+<pre><code class="language-cpp">ScriptEngine engine;
+ScriptResult result;
+engine.Run(ScriptLanguage::Python, StringView(
+    &quot;def fib(n):\n&quot;
+    &quot;    if n &lt; 2:\n&quot;
+    &quot;        return n\n&quot;
+    &quot;    return fib(n - 1) + fib(n - 2)\n&quot;
+    &quot;x = fib(10)\n&quot;), result);</code></pre>
+<p><code>PythonCompiler</code> 采用缩进敏感词法（Indent / Dedent）、单遍递归下降直接发射与 JavaScript / Lua 共用的字节码；支持 <code>def</code> 与词法闭包、<code>if/elif/else</code>、<code>while</code>、 <code>for ... in ...</code>、<code>break/continue/return/pass</code>、赋值与增强赋值、列表/字典字面量、 f 字符串（<code>f"sum={2 + 3}"</code>）、<code>True/False/None</code> 与 <code>//</code>、<code>**</code>、位运算、短路 <code>and/or</code>。运行时启用 Python 真值表与向下取整取模，并复用标准库 （<code>print/len/range/str/sum/min/max/abs/int/float/bool/sorted/list/dict/round/pow</code>）。 <code>ScriptRepl</code> 的 <code>:language py</code> 与 <code>ScriptModuleCache</code> 的 <code>py:</code> 缓存键前缀同步支持。</p>
 <h2 id="3-宿主函数与互操作">3. 宿主函数与互操作</h2>
 <pre><code class="language-cpp">// 类型安全绑定：自动做参数个数检查与标量/容器转换
 auto add = HostBindings::BindFunction(+[](double a, double b) { return a + b; });
@@ -151,7 +162,135 @@ engine.RegisterFunction(StringView(&quot;sum&quot;), total);</code></pre>
 <ul><li><code>ScriptEngine::Functions()</code> / <code>Globals()</code>（按版本命名）用于列出可调用项。</li><li><code>Disassembler::Dump(module)</code> 输出可读指令。</li><li><code>ScriptResult::Diagnostics</code> 保留编译期行列号与消息。</li></ul>
 <h2 id="9-工具链与代码生成2026-12-19">9. 工具链与代码生成（2026-12-19）</h2>
 <p>本轮集中扩充既有模块（Round 769–798），新增头文件均保持 header-only 与失败不改输出：</p>
-<ul><li><strong>Scripting 工具链</strong>：<code>ScriptSourceMap</code>（行列索引与摘录）、<code>ScriptDiagnosticFormatter</code>（三行/紧凑诊断）、<code>ScriptRepl</code>（冒号命令与语言切换）、<code>ScriptModuleCache</code>（LRU 编译缓存）、<code>ScriptTemplate</code>（模板表达式）、<code>ScriptAssert</code>（断言运行器）、<code>ScriptBenchmark</code>（迭代计时）、<code>ScriptBatchRunner</code>（批处理）、<code>BytecodeDiff</code>（模块差异）、<code>ScriptValueFormatter</code>（缩进/排序/循环检测）、<code>RegisterOptimizer</code>（可达性分析与窥孔优化）、<code>ScriptSession</code>（命名模块会话）。</li><li><strong>Dynamic 工具箱</strong>：<code>DynamicQuery</code>（过滤/投影/排序/分组）、<code>DynamicDiff</code>（结构差异与补丁）、<code>DynamicTemplate</code>（上下文模板）、<code>VariantJson</code>、<code>VariantFormat</code>、<code>DynamicCoercion</code>。</li><li><strong>CodeDom 生成器</strong>：<code>GoEmitter</code>、<code>RustEmitter</code>、<code>PythonEmitter</code>、<code>JavaEmitter</code>、<code>CHeaderEmitter</code>、<code>JsonSchemaEmitter</code>、<code>GraphQlEmitter</code>、<code>OpenApiEmitter</code>、<code>MermaidEmitter</code>、<code>MarkdownDocEmitter</code>。</li><li><strong>Emulation 辅助</strong>：<code>Chip8Disassembler</code>（35 条标准指令）、<code>WasmSectionParser</code>（段目录与长度校验）。</li></ul></article>
+<ul><li><strong>Scripting 工具链</strong>：<code>ScriptSourceMap</code>（行列索引与摘录）、<code>ScriptDiagnosticFormatter</code>（三行/紧凑诊断）、<code>ScriptRepl</code>（冒号命令与语言切换）、<code>ScriptModuleCache</code>（LRU 编译缓存）、<code>ScriptTemplate</code>（模板表达式）、<code>ScriptAssert</code>（断言运行器）、<code>ScriptBenchmark</code>（迭代计时）、<code>ScriptBatchRunner</code>（批处理）、<code>BytecodeDiff</code>（模块差异）、<code>ScriptValueFormatter</code>（缩进/排序/循环检测）、<code>RegisterOptimizer</code>（可达性分析与窥孔优化）、<code>ScriptSession</code>（命名模块会话）。</li><li><strong>Dynamic 工具箱</strong>：<code>DynamicQuery</code>（过滤/投影/排序/分组）、<code>DynamicDiff</code>（结构差异与补丁）、<code>DynamicTemplate</code>（上下文模板）、<code>VariantJson</code>、<code>VariantFormat</code>、<code>DynamicCoercion</code>。</li><li><strong>CodeDom 生成器</strong>：<code>GoEmitter</code>、<code>RustEmitter</code>、<code>PythonEmitter</code>、<code>JavaEmitter</code>、<code>CHeaderEmitter</code>、<code>JsonSchemaEmitter</code>、<code>GraphQlEmitter</code>、<code>OpenApiEmitter</code>、<code>MermaidEmitter</code>、<code>MarkdownDocEmitter</code>。</li><li><strong>Emulation 辅助</strong>：<code>Chip8Disassembler</code>（35 条标准指令）、<code>WasmSectionParser</code>（段目录与长度校验）。</li></ul>
+<h2 id="10-原生代码生成与执行基础2026-12-30">10. 原生代码生成与执行基础（2026-12-30）</h2>
+<p>为后续 Scripting 热点局部 JIT 准备的完整基础设施：<code>X64Assembler</code> 生成 x86-64 机器码， <code>JitCode</code> 把它放进可执行内存并转成函数指针；操作系统相关的可执行页申请、W^X 保护切换与 指令缓存刷新统一收在 <code>ASL/OSLibrary/ExecutableMemory.h</code>。</p>
+<ul><li><strong><code>OSLibrary::ExecutableMemory</code> / <code>ExecutableBuffer</code></strong>：分配初始可读写、不可执行的页；</li></ul>
+<p><code>MakeExecutable()</code> 切到可执行只读并刷新指令缓存，<code>MakeWritable()</code> 切回可写； <code>Write()</code> 做边界检查并拒绝在可执行状态下写入。Windows 走 <code>VirtualAlloc</code>/<code>VirtualProtect</code>/<code>FlushInstructionCache</code>，POSIX 走 <code>mmap</code>/<code>mprotect</code> 与编译器栅栏； 关闭平台绑定时退化为安全空实现（<code>ASL_EXECUTABLE_MEMORY_AVAILABLE == 0</code>）。</p>
+<ul><li><strong><code>Scripting::X64Assembler</code></strong>：整数搬运/算术/位运算/比较、内存寻址（基址 + 变址 × 1/2/4/8 + 位移）、</li></ul>
+<p>标签与前向/后向 rel32 跳转、16 种条件码、<code>LEA</code>、<code>PUSH/POP</code>、寄存器/绝对地址 <code>CALL/JMP</code>、<code>RET</code>； 所有编码错误都会置 <code>Failed()</code> 且不写出非法字节，未绑定标签由 <code>HasUnboundLabels()</code> 报告。</p>
+<ul><li><strong><code>Scripting::X64Abi</code></strong>：参数寄存器与调用约定常量（Windows x64：4 个参数寄存器 + 32 字节影子空间；</li></ul>
+<p>System V AMD64：6 个参数寄存器）。</p>
+<ul><li><strong><code>Scripting::JitCode</code></strong>：<code>FromAssembler</code> / <code>FromBytes</code> 将代码复制进 W^X 页、切可执行并刷新缓存；</li></ul>
+<p><code>Entry&lt;Fn&gt;()</code> 转函数指针，<code>Contains</code> / <code>Size</code> / <code>Code</code> / <code>EntryPoint</code> 用于查询；不可拷贝、可移动。</p>
+<pre><code class="language-cpp">X64Assembler assembler;
+const auto arg0 = X64Abi::ArgumentRegister(0);
+const auto arg1 = X64Abi::ArgumentRegister(1);
+assembler.Mov(X64Register::Rax, arg0);
+assembler.Add(X64Register::Rax, arg1);
+assembler.Ret();
+
+const JitCode code = JitCode::FromAssembler(assembler);
+if (code.IsValid())
+{
+    auto add = code.Entry&lt;Int64 (*)(Int64, Int64)&gt;();
+    // add(3, 4) == 7
+}</code></pre>
+<p>约定与边界：生成代码遵循本机 x64 ABI（Windows x64 / System V）；调用 C++ 辅助函数前由调用方 保证 RSP 16 字节对齐并预留影子空间；64 位算术立即数仅支持符号扩展 imm32，超出请用 <code>MovImm64</code> 或先装入寄存器；8 位寄存器指 al..r15b（不支持 ah/ch/dh/bh）；W^X 切换要求同一缓冲在切换期间 没有其他线程执行其中代码；宿主若启用 CFG/ACG 需自行注册代码目标。<code>TestJitExecution</code> 覆盖 298 项断言（分配/W^X/改写、编码错误、各宽度算术、内存寻址、16 种条件码、栈帧与跨 JIT 调用）。</p>
+<h2 id="11-一般脚本与优化模式插装--机器码-jit--avx22026-12-30">11. 一般脚本与优化模式（插装 + 机器码 JIT + AVX2，2026-12-30）</h2>
+<p><code>ScriptEngine</code> 提供两种执行模式，二者对受支持脚本产生完全相同的结果，可按需切换：</p>
+<div class="table-wrap"><table><thead><tr><th>模式</th><th>行为</th></tr></thead><tbody>
+<tr><td><code>ScriptExecutionMode::General</code>（默认）</td><td>一般脚本：解释执行 + 编译期静态优化（<code>Optimizer</code>），不做运行期插装、不申请可执行页、不缓存 JIT 代码</td></tr>
+<tr><td><code>ScriptExecutionMode::Optimized</code></td><td>优化脚本：回边插装（热点计数与步数记账）、数值类型特化；热点循环编译为 x86-64 机器码（<code>X64Assembler</code> + <code>JitCode</code>）并缓存；入口守卫失败自动回退解释器并累计 deopt，超过上限禁用该循环 JIT</td></tr>
+</tbody></table></div>
+<pre><code class="language-cpp">ScriptEngine engine;
+engine.SetExecutionMode(ScriptExecutionMode::Optimized);
+engine.SetJitHotThreshold(64);   // 回边命中多少次后尝试编译，默认 256
+engine.SetJitMaxDeopts(4);       // 入口守卫失败上限，默认 4
+// ... Execute / Invoke ...
+const ScriptJitStatistics&amp; stats = engine.JitStatistics();
+// stats.CompiledLoops / Avx2CompiledLoops / NativeInvocations / NativeExits /
+//       NativeYields / NativeDeopts / InstrumentedBackEdges / UnsupportedLoops /
+//       CompiledBytes
+engine.ResetJitCache();</code></pre>
+<p>实现要点：</p>
+<ul><li><strong>插装</strong>：解释器在循环回边累计热点命中（<code>InstrumentedBackEdges</code>），达到阈值后调用</li></ul>
+<p><code>ScriptJitCompiler::Compile</code>。原生代码为每条字节码指令累加一步计数，在回边处检查 剩余步数预算；临近 <code>SetMaxSteps</code> 上限时返回让出状态，由解释器精确记账继续执行， 因此死循环仍会被预算终止，且一般/优化模式的步数边界一致。</p>
+<ul><li><strong>AVX2 / SSE2 双路径</strong>：<code>ScriptJitCompiler::Avx2Available()</code>（<code>Detail::RuntimeHasAvx2()</code>）</li></ul>
+<p>检测到 AVX2 时生成 VEX 3 操作数标量双精度指令（<code>vmovsd</code> / <code>vmovapd</code> / <code>vaddsd</code> / <code>vsubsd</code> / <code>vmulsd</code> / <code>vdivsd</code> / <code>vucomisd</code> / <code>vxorpd</code>），源操作数可与非破坏性目标不同， 省去寄存器复制并减少代码字节；不支持 AVX2 时自动退回 SSE2 编码，语义完全一致。</p>
+<ul><li><strong>寄存器虚拟栈</strong>：最热的 3 个局部/全局槽固定到 XMM3..XMM5，其余槽以 <code>[R10+off]</code></li></ul>
+<p>内存操作数直接参与运算（<code>GetLocal</code>/<code>GetGlobal</code> 不再发射加载指令，常量作为 <code>[R11+off]</code> 操作数按需读取）；操作数栈在寄存器池中按临时值管理（XMM0..XMM2 等）， 槽被覆盖前会把仍在栈上的旧值引用物化到临时寄存器，保证 <code>i++</code> / 复合赋值等取值旧值语义。 比较与随后的 <code>JumpIfFalse</code> 融合为直接条件分支（不物化布尔值），NaN 的六种比较/不等 语义逐条按 <code>UCOMISD</code> 标志位处理。</p>
+<ul><li><strong>支持与回退</strong>：支持 <code>Constant</code>、<code>True</code>/<code>False</code>、<code>GetLocal</code>/<code>SetLocal</code>/<code>SetLocalDiscard</code>、</li></ul>
+<p><code>GetGlobal</code>/<code>SetGlobal</code>/<code>SetGlobalDiscard</code>、<code>IncLocal</code>、<code>AddLocalLocal</code>/ <code>SubLocalLocal</code>/<code>MulLocalLocal</code>、<code>CompareLocalConst</code>、<code>Add</code>/<code>Sub</code>/<code>Mul</code>/<code>Div</code>、<code>Neg</code>、 比较类指令、<code>Dup</code>/<code>Pop</code>、<code>Jump</code>/<code>JumpIfFalse</code>（跳转边界栈深度必须为空；<code>break</code>/<code>continue</code>/ <code>if</code> 等结构满足）。含函数调用、属性/下标访问、字符串常量、取模（<code>%</code>）、异常、 <code>JumpIfFalseKeep</code>/<code>JumpIfTrueKeep</code> 短路形式或临时寄存器不足的循环不编译（计入 <code>UnsupportedLoops</code>），照常解释执行；入口守卫发现槽不是 Number 时回退解释器并累计 <code>NativeDeopts</code>。优化器融合得到的 <code>AddLocalConst</code>、<code>AddGlobalLocal</code>/<code>AddGlobalGlobal</code>/ <code>AddGlobalConst</code>、<code>JumpIfLocalCompareFalse</code>/<code>JumpIfGlobalCompareFalse</code>/<code>JumpIfCompareFalse</code>、 <code>IncLocalJump</code>、<code>CalcLocalConst</code>/<code>CalcLocalLocal</code>、<code>LocalBinaryStore</code>/<code>GlobalBinaryStore</code>、 <code>Dup2</code>、<code>AddLocalConstJump</code>/<code>AddGlobalConstJump</code> 等新指令同样有对应的原生生成路径。<code>JitCode</code> 使用 W^X 代码页，原生函数只使用易失寄存器，遵循 Windows x64 / System V AMD64 ABI。</p>
+<ul><li><strong>缓存</strong>：<code>ScriptJitCache</code> 按「循环区域字节码 + 引用常量位模式」校验复用编译结果，不持有模块指针；</li></ul>
+<p><code>ResetJitCache()</code> 清空代码与统计。同时开启 <code>SetHotPathProfiling(true)</code> 时，为保持逐指令采样报告完整， VM 自动不执行 JIT（JIT 统计为 0）。</p>
+<ul><li><strong>实测（Windows x64，release，同源脚本；AVX2 路径 / 括号内为 SSE2 路径）</strong>：</li></ul>
+<p><code>for</code> 10 万循环 4.44 → 0.19 ms（0.20 ms，约 23x）、 <code>while</code> 10 万 8.49 → 0.32 ms（0.43 ms，约 26x）、 嵌套 300×300 4.61 → 0.21 ms（0.21 ms，约 22x）、 Lua <code>for</code> 3.59 → 0.16 ms（0.21 ms，约 22x）、 Python <code>while</code> 8.66 → 0.33 ms（0.48 ms，约 26x）。 相比上一轮 SSE2+内存栈实现，寄存器虚拟栈与分支融合使优化路径再快约 1.9–4.4 倍； 字符串拼接、数组下标等回退路径结果与一般模式一致。</p>
+<ul><li><strong>验证</strong>：<code>TestX64SseInstructions</code>（含 AVX VEX 执行段）与 <code>TestScriptJitExecutionModes</code></li></ul>
+<p>覆盖 SSE2/AVX2 指令执行、双模式结果对照、缓存复用/重置、函数内循环、NaN 比较、 <code>i++</code>/复合赋值/多槽别名、deopt 回退、预算让出与热点采样并存；扩展差分与预算探针在 AVX2 路径与 <code>-DASL_DISABLE_AVX2</code>（SSE2 路径）下均通过。</p>
+<h2 id="12-scripting-深度优化与跨语言同写法基准2026-12-31">12. Scripting 深度优化与跨语言同写法基准（2026-12-31）</h2>
+<p>本轮在不改变脚本语义的前提下，对<strong>一般模式的解释器</strong>与<strong>优化模式的 JIT</strong>同时做了大幅优化， 并新增与其他语言同写法的基准套件（<code>bench/lang/script/</code>、<code>./build.sh scriptlangbench</code>）。</p>
+<h3 id="121-编译期融合optimizer---bytecodeh">12.1 编译期融合（<code>Optimizer</code> / <code>Bytecode.h</code>）</h3>
+<ul><li>指令结构增加第三操作数 <code>C</code>（<code>Instruction</code> 16 字节），新增 22 条融合指令：</li><li><strong>算术/写回</strong>：<code>AddLocalConst</code>、<code>AddGlobalLocal</code>、<code>AddGlobalGlobal</code>、<code>AddGlobalConst</code>、</li></ul>
+<p><code>CalcLocalConst</code>、<code>CalcLocalLocal</code>、<code>LocalBinaryStore</code>、<code>GlobalBinaryStore</code>、 <code>ModLocalToLocal</code>、<code>GetIndexLocalToGlobal</code>、<code>AddFieldGlobalConst</code>、<code>AddIndexConst</code>、 <code>IndexUpdateAdd</code>；</p>
+<ul><li><strong>比较/控制流</strong>：<code>JumpIfLocalCompareFalse</code>、<code>JumpIfGlobalCompareFalse</code>、</li></ul>
+<p><code>JumpIfCompareFalse</code>、<code>IncLocalJump</code>、<code>AddLocalConstJump</code>、<code>AddGlobalConstJump</code>、 优化器将 <code>for...of</code> / Python <code>range</code> 边界五连融合为 <code>JumpIfIndexBeyondLength</code>；</p>
+<ul><li><strong>栈与调用</strong>：<code>Dup2</code>（相邻两对相同纯压栈指令复用）、<code>CallGlobalZero</code>、<code>CallLocalZero</code></li></ul>
+<p>（零参调用并把返回值直接写入全局/局部槽，配合调用帧的 <code>ReturnKind</code>/<code>ReturnSlot</code> 定向交付）。</p>
+<ul><li>每个融合 pass 后立即压缩并重映射所有跳转目标（新跳转指令统一把目标放在 <code>A</code>），</li></ul>
+<p><code>JumpLandings</code> 保护跳转落点不被误融合；<code>BytecodeVerifier</code>、<code>ChunkCompactor</code>、 <code>BytecodeMetrics</code>、<code>HotPathPlanner</code>、<code>Disassembler</code> 与 JIT 均同步识别新指令。</p>
+<ul><li>典型数值循环从 9~15 条字节码压缩到 3~5 条，例如：</li></ul>
+<pre><code class="language-text">; 优化前（9 条）                           ; 优化后（3 条）
+0004 CompareLocalConst 0                   0004 JumpIfLocalCmpFalse 7
+0005 JumpIfFalse 12                        0005 AddGlobalLocal 0
+0006 GetGlobal 0  ; s                      0006 IncLocalJump 4
+0007 GetLocal 0   ; i
+0008 Add
+0009 SetGlobalDiscard 0
+0010 IncLocal 0
+0011 Jump 4</code></pre>
+<h3 id="122-解释器热路径virtualmachine">12.2 解释器热路径（<code>VirtualMachine</code>）</h3>
+<ul><li><strong>步数预算批量化</strong>：<code>DispatchLoop</code> 用寄存器变量逐条累计，仅在进入 JIT、调用宿主或交给冷路径</li></ul>
+<p><code>Step</code> 时写回 <code>ScriptRuntime</code>，预算判定与逐条 <code>Tick</code> 完全等价（预算边界对照 0 差异）。</p>
+<ul><li><strong>帧与栈</strong>：<code>frames.reserve(128)</code> 避免递归扩容；<code>PushFrame</code> 原地构造帧并缓存字节码首地址/</li></ul>
+<p>长度与常量池首地址/长度（<code>Frame::Code/CodeSize/Constants/ConstantCount</code>）；冷路径 <code>Step</code> 改为 <code>ASL_NOINLINE</code> 缩小热循环代码体积。</p>
+<ul><li><strong>全局槽与字符串</strong>：<code>ScriptRuntime::ReadGlobalRef/WriteGlobalRef</code> 直接返回槽引用，避免每次</li></ul>
+<p>读写复制 <code>ScriptValue</code>；局部/全局/对象字段的 <code>s = s + x</code> 在字符串缓冲唯一持有时<strong>原地追加</strong> （<code>TryAppendInPlace</code>），字符串拼接从 O(n²) 降为 O(n) 摊还。</p>
+<ul><li><strong>热直通路径扩展</strong>：数值比较、<code>Div</code>/<code>Neg</code>、<code>ModLocalConst</code>、<code>ModLocalToLocal</code>、</li></ul>
+<p><code>SwitchJump</code>（数值键二分/线性）、<code>GetField</code>/<code>SetField</code>、<code>GetIndex</code>/<code>SetIndex</code>（数组+数值下标 直接内联读写）、<code>GetIndexLocalLocal</code>、捕获读写、<code>Call</code>/<code>Return</code> 以及全部新融合指令。</p>
+<ul><li><strong>对象字段原地更新</strong>：<code>ScriptRuntime::FindFieldById</code> 返回字段值指针，</li></ul>
+<p><code>AddFieldGlobalConst</code> 数值路径直接原地加并写回，省去一次查找与复制。</p>
+<h3 id="123-优化模式与-jitscriptjit">12.3 优化模式与 JIT（<code>ScriptJit</code>）</h3>
+<ul><li>JIT 校验与代码生成支持全部新增的数值循环融合指令（<code>AddLocalConst</code>、<code>AddGlobalLocal</code>/</li></ul>
+<p><code>AddGlobalGlobal</code>/<code>AddGlobalConst</code>、<code>JumpIfLocalCompareFalse</code>/<code>JumpIfGlobalCompareFalse</code>/ <code>JumpIfCompareFalse</code>、<code>IncLocalJump</code>、<code>CalcLocalConst</code>/<code>CalcLocalLocal</code>、 <code>LocalBinaryStore</code>/<code>GlobalBinaryStore</code>、<code>Dup2</code>、<code>AddLocalConstJump</code>/<code>AddGlobalConstJump</code>）， 并修复临时寄存器释放顺序、缓存匹配补充比较 <code>Instruction::C</code>。</p>
+<ul><li><strong>循环提示表</strong>：每个字节码块生成紧凑 <code>Hints</code> 数组（正值为循环头、负值为回边、0 为无），</li></ul>
+<p>帧内缓存提示表指针；编译失败或 deopt 禁用的循环会清除提示，整个块无活跃循环时关闭该帧 JIT 检查，使优化模式在不可 JIT 的脚本上回到与一般模式基本同速。</p>
+<ul><li><strong>零参调用直通</strong>：<code>CallGlobalZero</code>/<code>CallLocalZero</code> 不经过操作数栈，直接建立帧并在</li></ul>
+<p><code>Return</code>/自然结束时把返回值写入目标槽；<code>ResolveJitChunk</code> 增加最近块缓存，消除每次函数调用 的循环解析开销。</p>
+<ul><li><strong>增量收益</strong>：在 AVX2/VEX 路径基础上，融合后的 3 指令循环（<code>for</code>、<code>while</code>、Lua <code>for</code>、</li></ul>
+<p>Python <code>while</code>、嵌套循环）优化模式约 0.14~0.27 ms/10 万次，相比上一轮 JIT 再快约 1.3~2 倍； <code>ScriptJitCompiler</code> 仍对动态语义（调用、字段/下标、字符串、取模）安全回退解释器。</p>
+<h3 id="124-跨语言同写法基准bench-lang-script">12.4 跨语言同写法基准（<code>bench/lang/script/</code>）</h3>
+<p>脚本用例与 JavaScript（Node.js）、Python、Lua、C# 使用相同写法和迭代次数；<code>run_all.sh</code> 依次 运行 <code>./build.sh scriptlangbench</code>、各语言 runner 与 <code>summarize.py</code>，结果见 <code>Docs/Benchmarks/SCRIPT_LANGUAGES.md</code>。本机（Windows x64）实测摘要（单次执行毫秒，取 7 轮最小值）：</p>
+<p>&lt;!-- SCRIPT_LANG_BENCH_BEGIN --&gt;</p>
+<div class="table-wrap"><table><thead><tr><th>用例</th><th>ASL 一般</th><th>ASL 优化</th><th>JavaScript</th><th>Python</th><th>Lua</th><th>C#</th></tr></thead><tbody>
+<tr><td><code>for_sum</code></td><td>3.260 ms</td><td>0.186 ms</td><td>0.108 ms</td><td>5.313 ms</td><td>0.800 ms</td><td>0.133 ms</td></tr>
+<tr><td><code>while_sum</code></td><td>4.116 ms</td><td>0.249 ms</td><td>0.109 ms</td><td>7.126 ms</td><td>1.767 ms</td><td>0.121 ms</td></tr>
+<tr><td><code>fib_rec</code></td><td>1.707 ms</td><td>1.686 ms</td><td>0.131 ms</td><td>1.534 ms</td><td>0.800 ms</td><td>0.059 ms</td></tr>
+<tr><td><code>nested_loop</code></td><td>4.604 ms</td><td>0.163 ms</td><td>0.089 ms</td><td>5.226 ms</td><td>1.067 ms</td><td>0.152 ms</td></tr>
+<tr><td><code>closure_counter</code></td><td>8.761 ms</td><td>9.105 ms</td><td>0.283 ms</td><td>8.793 ms</td><td>4.333 ms</td><td>0.144 ms</td></tr>
+<tr><td><code>switch_dispatch</code></td><td>5.996 ms</td><td>6.063 ms</td><td>0.239 ms</td><td>12.828 ms</td><td>2.700 ms</td><td>0.252 ms</td></tr>
+<tr><td><code>array_update</code></td><td>7.010 ms</td><td>7.290 ms</td><td>0.228 ms</td><td>11.375 ms</td><td>3.133 ms</td><td>0.172 ms</td></tr>
+<tr><td><code>object_update</code></td><td>3.317 ms</td><td>3.218 ms</td><td>0.182 ms</td><td>11.715 ms</td><td>2.200 ms</td><td>0.075 ms</td></tr>
+<tr><td><code>string_concat</code></td><td>0.263 ms</td><td>0.263 ms</td><td>0.085 ms</td><td>1.801 ms</td><td>5.450 ms</td><td>17.149 ms</td></tr>
+</tbody></table></div>
+<p>以 ASL 优化模式为基准（1.00x），其余列为相对耗时（大于 1 表示更慢）：</p>
+<div class="table-wrap"><table><thead><tr><th>用例</th><th>ASL 一般 / 优化</th><th>JavaScript / 优化</th><th>Python / 优化</th><th>Lua / 优化</th><th>C# / 优化</th></tr></thead><tbody>
+<tr><td><code>for_sum</code></td><td>17.50x</td><td>0.58x</td><td>28.52x</td><td>4.29x</td><td>0.71x</td></tr>
+<tr><td><code>while_sum</code></td><td>16.50x</td><td>0.44x</td><td>28.57x</td><td>7.08x</td><td>0.49x</td></tr>
+<tr><td><code>fib_rec</code></td><td>1.01x</td><td>0.08x</td><td>0.91x</td><td>0.47x</td><td>0.03x</td></tr>
+<tr><td><code>nested_loop</code></td><td>28.30x</td><td>0.55x</td><td>32.12x</td><td>6.56x</td><td>0.94x</td></tr>
+<tr><td><code>closure_counter</code></td><td>0.96x</td><td>0.03x</td><td>0.97x</td><td>0.48x</td><td>0.02x</td></tr>
+<tr><td><code>switch_dispatch</code></td><td>0.99x</td><td>0.04x</td><td>2.12x</td><td>0.45x</td><td>0.04x</td></tr>
+<tr><td><code>array_update</code></td><td>0.96x</td><td>0.03x</td><td>1.56x</td><td>0.43x</td><td>0.02x</td></tr>
+<tr><td><code>object_update</code></td><td>1.03x</td><td>0.06x</td><td>3.64x</td><td>0.68x</td><td>0.02x</td></tr>
+<tr><td><code>string_concat</code></td><td>1.00x</td><td>0.32x</td><td>6.85x</td><td>20.73x</td><td>65.23x</td></tr>
+</tbody></table></div>
+<p>&lt;!-- SCRIPT_LANG_BENCH_END --&gt;</p>
+<h3 id="125-验证">12.5 验证</h3>
+<ul><li>新增 <code>TestScriptFusionOptimizations</code>：双模式结果对照（<code>for</code>/<code>while</code>/嵌套/switch/步进 2 循环/</li></ul>
+<p>Lua/Python/后缀自增/数组/对象/字符串别名/字段字符串/零参脚本与宿主调用/预算边界 1..60）， 覆盖所有融合指令与回退路径；扩展差分与预算探针在 AVX2 与 SSE2 路径 0 差异。</p>
+<ul><li>全量 <code>debug</code> / <code>release</code>：114,656（release）/ 114,658（debug）项检查，仅保留 7 项既有环境失败</li></ul>
+<p>（1 注册表 + 6 临时目录 IO），新增轮次零失败。</p></article>
     <nav class="pager"><a class="prev" href="gui.html"><small>上一页</small>‹ GUI</a><a class="next" href="extensions.html"><small>下一页</small>扩展 ›</a></nav>
     <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
   </main>

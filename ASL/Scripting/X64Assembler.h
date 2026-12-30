@@ -819,6 +819,22 @@ namespace ASL::Scripting
             EmitUnaryFF(1, destination, width);
         }
 
+        /// <summary>无符号除法（DIV r/m8|16|32|64）：RDX:RAX 除以 source，商在 RAX、余数在 RDX。</summary>
+        /// <param name="source">除数寄存器。</param>
+        /// <param name="width">操作宽度，默认 64 位。</param>
+        void Div(X64Register source, X64Width width = X64Width::Qword)
+        {
+            if (!IsValidRegister(source) || width == X64Width::Byte)
+            {
+                Fail();
+                return;
+            }
+            EmitLegacyPrefix(width);
+            EmitRex(width == X64Width::Qword, false, false, IsHigh(source), false);
+            Emit8(0xF7);
+            EmitModRmReg(6, source);
+        }
+
         /// <summary>移位 / 循环移位（立即数计数）。</summary>
         /// <param name="shift">移位种类。</param>
         /// <param name="destination">目标寄存器。</param>
@@ -1061,6 +1077,40 @@ namespace ASL::Scripting
                 return;
             }
             EmitXmmRegReg(0x66, 0x57, destination, source);
+        }
+
+        /// <summary>标量双精度按向零取整截断为 64 位整数（CVTTSD2SI r64, xmm）。</summary>
+        /// <param name="destination">目标通用寄存器。</param>
+        /// <param name="source">源 XMM 寄存器。</param>
+        void Cvttsd2si(X64Register destination, X64XmmRegister source)
+        {
+            if (!IsValidRegister(destination) || !IsValidXmm(source))
+            {
+                Fail();
+                return;
+            }
+            Emit8(0xF2);
+            EmitRex(true, IsHigh(destination), false, IsHighXmm(source), false);
+            Emit8(0x0F);
+            Emit8(0x2C);
+            Emit8(static_cast<UInt8>(0xC0 | (Low3(destination) << 3) | Low3Xmm(source)));
+        }
+
+        /// <summary>64 位整数转换为标量双精度（CVTSI2SD xmm, r64）。</summary>
+        /// <param name="destination">目标 XMM 寄存器。</param>
+        /// <param name="source">源通用寄存器。</param>
+        void Cvtsi2sd(X64XmmRegister destination, X64Register source)
+        {
+            if (!IsValidXmm(destination) || !IsValidRegister(source))
+            {
+                Fail();
+                return;
+            }
+            Emit8(0xF2);
+            EmitRex(true, IsHighXmm(destination), false, IsHigh(source), false);
+            Emit8(0x0F);
+            Emit8(0x2A);
+            Emit8(static_cast<UInt8>(0xC0 | (Low3Xmm(destination) << 3) | Low3(source)));
         }
 
         /// <summary>标量双精度加法（SSE2 内存源）：dest += m64。</summary>

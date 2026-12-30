@@ -97,16 +97,16 @@
     <article><h1 id="asl-api-参考--linq">ASL API 参考 · Linq</h1>
 <blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
-<tr><td>头文件</td><td>4</td></tr>
-<tr><td>类型 / 别名</td><td>21</td></tr>
-<tr><td>方法 / 函数</td><td>182</td></tr>
+<tr><td>头文件</td><td>5</td></tr>
+<tr><td>类型 / 别名</td><td>22</td></tr>
+<tr><td>方法 / 函数</td><td>186</td></tr>
 <tr><td>字段</td><td>11</td></tr>
 <tr><td>枚举值</td><td>25</td></tr>
-<tr><td>符号总数</td><td>239</td></tr>
-<tr><td>已文档化</td><td>239</td></tr>
+<tr><td>符号总数</td><td>244</td></tr>
+<tr><td>已文档化</td><td>244</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
-<ul><li><code>ASL/Linq/Enumerable.h</code></li><li><code>ASL/Linq/EnumerableExtensions.h</code></li><li><code>ASL/Linq/EnumerableMore.h</code></li><li><code>ASL/Linq/Expressions/Expression.h</code></li></ul>
+<ul><li><code>ASL/Linq/Enumerable.h</code></li><li><code>ASL/Linq/EnumerableExtensions.h</code></li><li><code>ASL/Linq/EnumerableMore.h</code></li><li><code>ASL/Linq/QueryPerfKernels.h</code></li><li><code>ASL/Linq/Expressions/Expression.h</code></li></ul>
 <h2 id="asl-linq-enumerableh">ASL/Linq/Enumerable.h</h2>
 <h4 id="elementof别名"><code>ElementOf</code>（别名）</h4>
 <pre><code class="language-cpp">using ElementOf = std::decay_t&lt;decltype(*std::declval&lt;const TContainer&amp;&gt;().Begin())&gt;</code></pre>
@@ -414,6 +414,25 @@
 <pre><code class="language-cpp">static Collections::List&lt;Implementation::ElementType&lt;TFirst&gt;&gt; Interleave(const TFirst&amp; first, const TSecond&amp; second)</code></pre>
 <p>交替取 first 与 second 的元素：f0、s0、f1、s1 ……，直到两方都耗尽。 一方提前耗尽时只继续输出另一方剩余元素；两输入均为空返回空列表。 两容器元素类型须一致，由编译期 static_assert 检查。</p>
 <ul><li>参数 <code>first</code>：提供左侧元素的容器，须支持 Begin() 与 End()。</li><li>参数 <code>second</code>：提供右侧元素的容器，须支持 Begin() 与 End()。</li><li>返回：交替排列后的元素列表。</li></ul>
+<h2 id="asl-linq-queryperfkernelsh">ASL/Linq/QueryPerfKernels.h</h2>
+<h4 id="queryperfkernels类型"><code>QueryPerfKernels</code>（类型）</h4>
+<pre><code class="language-cpp">class QueryPerfKernels final {</code></pre>
+<p>查询流窗口与聚合内核。</p>
+<h4 id="queryperfkernelsqueryperfkernels方法"><code>QueryPerfKernels::QueryPerfKernels</code>（方法）</h4>
+<pre><code class="language-cpp">QueryPerfKernels()</code></pre>
+<p>静态类，禁止实例化。</p>
+<h4 id="queryperfkernelsqueryperfkernelsslidingsum方法"><code>QueryPerfKernels::QueryPerfKernelsSlidingSum</code>（方法）</h4>
+<pre><code class="language-cpp">static void QueryPerfKernelsSlidingSum(const double* src, SizeType length, SizeType window, double* dst) noexcept</code></pre>
+<p>定长滑动窗口和（运行累加器 O(n)，对比逐窗重算 O(n·w)）。</p>
+<ul><li>参数 <code>src</code>：输入数组。</li><li>参数 <code>length</code>：数组长度。</li><li>参数 <code>window</code>：窗口宽度。</li><li>参数 <code>dst</code>：输出数组。</li><li>返回：无。</li></ul>
+<h4 id="queryperfkernelsqueryperfkernelscountbyte方法"><code>QueryPerfKernels::QueryPerfKernelsCountByte</code>（方法）</h4>
+<pre><code class="language-cpp">static SizeType QueryPerfKernelsCountByte(const UInt8* data, SizeType length, UInt8 target) noexcept</code></pre>
+<p>统计缓冲区中目标字节出现次数（AVX2 32 字节比较 + SWAR 兜底，无分支）。</p>
+<ul><li>参数 <code>data</code>：输入字节缓冲区。</li><li>参数 <code>length</code>：缓冲区长度。</li><li>参数 <code>target</code>：目标字节。</li><li>返回：目标字节出现次数。</li></ul>
+<h4 id="queryperfkernelsqueryperfkernelshash64方法"><code>QueryPerfKernels::QueryPerfKernelsHash64</code>（方法）</h4>
+<pre><code class="language-cpp">static UInt64 QueryPerfKernelsHash64(const UInt8* data, SizeType length, UInt64 seed) noexcept</code></pre>
+<p>64 位块哈希（AVX2 4 路 64 位混合 + 88 位雪崩尾部，对比逐字节 FNV-1a）。</p>
+<ul><li>参数 <code>data</code>：输入字节序列。</li><li>参数 <code>length</code>：字节个数。</li><li>参数 <code>seed</code>：初始种子。</li><li>返回：64 位哈希值。</li></ul>
 <h2 id="asl-linq-expressions-expressionh">ASL/Linq/Expressions/Expression.h</h2>
 <h4 id="expressiontype类型"><code>ExpressionType</code>（类型）</h4>
 <pre><code class="language-cpp">enum class ExpressionType : UInt8 {</code></pre>

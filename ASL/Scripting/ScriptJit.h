@@ -39,6 +39,7 @@
 #include "X64Assembler.h"
 
 #include <algorithm>
+#include <cmath>
 #include <cstring>
 #include <memory>
 #include <utility>
@@ -76,6 +77,10 @@ namespace ASL::Scripting
         UInt64 NativeDeopts = 0;
         /// <summary>已缓存的原生代码总字节数。</summary>
         UInt64 CompiledBytes = 0;
+        /// <summary>成功编译为原生代码的数值函数数量。</summary>
+        UInt64 CompiledFunctions = 0;
+        /// <summary>数值函数被原生执行的次数。</summary>
+        UInt64 FunctionInvocations = 0;
 
         /// <summary>把全部统计清零。</summary>
         void Reset() noexcept
@@ -99,6 +104,10 @@ namespace ASL::Scripting
         UInt64 StepsConsumed = 0;
         /// <summary>输入：本次原生执行允许消耗的步数上限（不超过剩余预算）。</summary>
         UInt64 StepLimit = 0;
+        /// <summary>对象字段值地址表（入口守卫解析；每个绑定一格）。</summary>
+        const ScriptValue** FieldValues = nullptr;
+        /// <summary>数组元素首地址表（入口守卫解析；每个数组槽一格）。</summary>
+        const ScriptValue** ArrayItems = nullptr;
     };
 
     /// <summary>原生循环函数指针签名（参数为调用帧，返回值为退出 IP，-1 表示因预算临近让出）。</summary>
@@ -123,6 +132,37 @@ namespace ASL::Scripting
         Int32 LocalSlotBase = 0;
         /// <summary>全局槽数量（最大全局槽下标 + 1；未使用全局时为 0）。</summary>
         Int32 GlobalSlotCount = 0;
+        /// <summary>
+        /// 入口必须守卫为「非负整数」的槽（局部槽在前、全局槽用 LocalSlotBase + 下标）。
+        /// </summary>
+        /// <remarks>
+        /// 整数取模在原生代码里走 CVTTSD2SI + 无符号 DIV；只有被除数是「非负整数」
+        /// 时该序列才与脚本的 <c>%</c> 语义一致。这些槽在循环内只被保值指令写入
+        /// （自增、加整数常量、对整数安全槽取整模），因此入口守卫一次即可。
+        /// </remarks>
+        std::vector<Int32> IntegerSlots;
+        /// <summary>原生代码直接读写的对象字段绑定（入口守卫解析出字段值地址）。</summary>
+        struct FieldBinding final
+        {
+            /// <summary>对象所在的全局槽下标。</summary>
+            Int32 GlobalSlot = 0;
+            /// <summary>编译期驻留的字段键 id。</summary>
+            UInt32 KeyId = 0;
+            /// <summary>加数在 JIT 常量池中的下标。</summary>
+            Int32 Constant = 0;
+        };
+        /// <summary>对象字段绑定表；下标与生成代码里的字段槽号一致。</summary>
+        std::vector<FieldBinding> Fields;
+        /// <summary>原生代码直接读写的数组绑定（入口守卫解析元素首地址）。</summary>
+        struct ArrayBinding final
+        {
+            /// <summary>数组所在的槽（局部槽下标，或 LocalSlotBase + 全局槽下标）。</summary>
+            Int32 Slot = 0;
+            /// <summary>下标上界（= 取模的除数），同时要求前 CheckCount 个元素都是数值。</summary>
+            Int32 CheckCount = 0;
+        };
+        /// <summary>数组绑定表；下标与生成代码里的数组槽号一致。</summary>
+        std::vector<ArrayBinding> Arrays;
         /// <summary>循环头字节码 IP。</summary>
         SizeType HeaderIp = 0;
         /// <summary>回边指令字节码 IP（循环区域最后一格）。</summary>
@@ -186,14 +226,194 @@ namespace ASL::Scripting
             {
                 return nullptr;
             }
+            // ScriptValue 布局探针：原生对象字段读写假定「双精度载荷在偏移 8」。
+            constexpr Int32 ValuePayloadOffset = 8;
+            {
+                const ScriptValue probe = ScriptValue::Number(1.0);
+                Float64 payload = 0.0;
+                std::memcpy(&payload, reinterpret_cast<const unsigned char*>(&probe) + 8,
+                            sizeof(payload));
+                if (payload != 1.0)
+                {
+                    return nullptr;
+                }
+            }
 
             // ---------------- 数据流分析：栈深度 / 槽类型 / 可支持性 ----------------
             enum : UInt8
             {
                 ValueNumber = 1,
                 ValueBoolean = 2,
+                /// <summary>数组引用（不进入数值快照，由数组绑定守卫）。</summary>
+                ValueArrayRef = 4,
             };
             constexpr SizeType MaxStackDepth = 64;
+
+            // ---- 整数安全槽分析 ----
+            // 原生整数取模（CVTTSD2SI + 无符号 DIV）要求被除数是非负整数。若某槽在
+            // 循环内只被「保持整数性」的指令写入（自增、加减乘整数常量、对整数安全
+            // 槽取整数模），入口守卫一次即可保证整个循环内始终成立。
+            auto slotKey = [](bool global, Int32 slot) -> Int64
+            { return global ? static_cast<Int64>(slot) + 65536 : static_cast<Int64>(slot); };
+            std::vector<Int64> rejectedSlots;
+            std::vector<std::pair<Int64, Int64>> moduloEdges;
+            auto isRejected = [&](Int64 key) -> bool
+            { return std::find(rejectedSlots.begin(), rejectedSlots.end(), key) != rejectedSlots.end(); };
+            auto rejectSlot = [&](Int64 key)
+            {
+                if (!isRejected(key)) { rejectedSlots.push_back(key); }
+            };
+            auto constantIsIntegral = [&](Int32 index) -> bool
+            {
+                if (index < 0 || static_cast<SizeType>(index) >= chunk.Constants.Count())
+                {
+                    return false;
+                }
+                const ScriptValue& value = chunk.Constants[static_cast<SizeType>(index)];
+                if (value.Type() != ScriptType::Number) { return false; }
+                const Float64 number = value.AsNumber();
+                return number == std::floor(number) &&
+                       std::fabs(number) <= 9007199254740992.0;
+            };
+            auto arithmeticKeepsIntegral = [](OpCode op) -> bool
+            {
+                return op == OpCode::Add || op == OpCode::Sub || op == OpCode::Mul;
+            };
+            for (SizeType index = 0; index < regionLength; ++index)
+            {
+                const Instruction& in = chunk.Code[headerIp + index];
+                switch (in.Op)
+                {
+                case OpCode::SetLocal:
+                case OpCode::SetLocalDiscard:
+                    rejectSlot(slotKey(false, in.A));
+                    break;
+                case OpCode::SetGlobal:
+                case OpCode::SetGlobalDiscard:
+                    rejectSlot(slotKey(true, in.A));
+                    break;
+                case OpCode::AddLocalConst:
+                    if (!constantIsIntegral(in.B)) { rejectSlot(slotKey(false, in.A)); }
+                    break;
+                case OpCode::AddLocalConstJump:
+                    if (!constantIsIntegral(in.C)) { rejectSlot(slotKey(false, in.B)); }
+                    break;
+                case OpCode::AddGlobalConst:
+                    if (!constantIsIntegral(in.B)) { rejectSlot(slotKey(true, in.A)); }
+                    break;
+                case OpCode::AddGlobalConstJump:
+                    if (!constantIsIntegral(in.C)) { rejectSlot(slotKey(true, in.B)); }
+                    break;
+                case OpCode::AddGlobalLocal:
+                case OpCode::AddGlobalGlobal:
+                    rejectSlot(slotKey(true, in.A));
+                    break;
+                case OpCode::CalcLocalConst:
+                    if (!arithmeticKeepsIntegral(static_cast<OpCode>(in.C)) ||
+                        !constantIsIntegral(in.B))
+                    {
+                        rejectSlot(slotKey(false, in.A));
+                    }
+                    break;
+                case OpCode::CalcLocalLocal:
+                case OpCode::LocalBinaryStore:
+                    rejectSlot(slotKey(false, in.A));
+                    break;
+                case OpCode::GlobalBinaryStore:
+                    rejectSlot(slotKey(true, in.A));
+                    break;
+                case OpCode::ModLocalToLocal:
+                    if (in.A >= 0 && in.B >= 0)
+                    {
+                        moduloEdges.emplace_back(slotKey(false, in.A), slotKey(false, in.B));
+                    }
+                    else
+                    {
+                        rejectSlot(slotKey(false, in.A));
+                    }
+                    break;
+                default:
+                    break;
+                }
+            }
+            for (int round = 0; round < 4; ++round)
+            {
+                bool changed = false;
+                for (const std::pair<Int64, Int64>& edge : moduloEdges)
+                {
+                    if (isRejected(edge.second) && !isRejected(edge.first))
+                    {
+                        rejectedSlots.push_back(edge.first);
+                        changed = true;
+                    }
+                }
+                if (!changed) { break; }
+            }
+            std::vector<Int32> integerLocals;
+            std::vector<Int32> integerGlobals;
+            auto requireIntegral = [&](bool global, Int32 slot) -> bool
+            {
+                if (slot < 0 || slot > 65535) { return false; }
+                if (isRejected(slotKey(global, slot))) { return false; }
+                if (global) { integerGlobals.push_back(slot); }
+                else { integerLocals.push_back(slot); }
+                return true;
+            };
+            // 正整数常量除数（返回 0 表示不是可用作整数取模的常量）。
+            auto integralDivisor = [&](Int32 index) -> Int32
+            {
+                if (!constantIsIntegral(index)) { return 0; }
+                const Float64 divisor =
+                    chunk.Constants[static_cast<SizeType>(index)].AsNumber();
+                if (!(divisor >= 1.0) || divisor > 1048576.0) { return 0; }
+                return static_cast<Int32>(divisor);
+            };
+
+            // ---- 数组槽识别 ----
+            // 目前只支持 `a[idx] = a[idx] + k` 一种数组访问形态（Optimizer 把它融合成
+            // GetLocal/GetGlobal + ModLocalConst + Dup2 + IndexUpdateAdd 四条指令）。
+            // 识别出窗口后登记数组槽：入口守卫检查数组类型、长度 ≥ 除数、前「除数」个
+            // 元素都是 Number；于是循环内 idx ∈ [0, 除数) 必然合法，可省略边界与类型检查。
+            std::vector<Int64> arraySlotKeys;
+            std::vector<Int32> arrayCheckCounts;
+            auto arraySlotKey = [](bool global, Int32 slot) -> Int64
+            { return global ? static_cast<Int64>(slot) + 65536 : static_cast<Int64>(slot); };
+            for (SizeType index = 3; index < regionLength; ++index)
+            {
+                if (chunk.Code[headerIp + index].Op != OpCode::IndexUpdateAdd) { continue; }
+                const Instruction& source = chunk.Code[headerIp + index - 3];
+                const Instruction& modulo = chunk.Code[headerIp + index - 2];
+                const Instruction& duplicate = chunk.Code[headerIp + index - 1];
+                if ((source.Op != OpCode::GetLocal && source.Op != OpCode::GetGlobal) ||
+                    modulo.Op != OpCode::ModLocalConst || duplicate.Op != OpCode::Dup2 ||
+                    source.A < 0)
+                {
+                    return nullptr;
+                }
+                const Int32 checkCount = integralDivisor(modulo.B);
+                if (checkCount <= 0 || checkCount > 256) { return nullptr; }
+                const Int64 key = arraySlotKey(source.Op == OpCode::GetGlobal, source.A);
+                const auto found = std::find(arraySlotKeys.begin(), arraySlotKeys.end(), key);
+                if (found == arraySlotKeys.end())
+                {
+                    arraySlotKeys.push_back(key);
+                    arrayCheckCounts.push_back(checkCount);
+                }
+                else
+                {
+                    Int32& existing =
+                        arrayCheckCounts[static_cast<SizeType>(found - arraySlotKeys.begin())];
+                    if (existing < checkCount) { existing = checkCount; }
+                }
+            }
+            auto arraySlotIndex = [&](bool global, Int32 slot) -> Int32
+            {
+                const Int64 key = arraySlotKey(global, slot);
+                const auto found = std::find(arraySlotKeys.begin(), arraySlotKeys.end(), key);
+                if (found == arraySlotKeys.end()) { return -1; }
+                return static_cast<Int32>(found - arraySlotKeys.begin());
+            };
+
             std::vector<std::vector<UInt8>> states(regionLength);
             std::vector<bool> reached(regionLength, false);
             std::vector<SizeType> work;
@@ -274,8 +494,6 @@ namespace ASL::Scripting
                 case OpCode::IncFieldDiscard:
                 case OpCode::IncIndex:
                 case OpCode::IncIndexDiscard:
-                case OpCode::ModLocalConst:
-                case OpCode::SwitchJump:
                 case OpCode::JumpIfIndexBeyondLength:
                 case OpCode::GetField:
                 case OpCode::GetFieldKeep:
@@ -336,6 +554,11 @@ namespace ASL::Scripting
                     stackState.pop_back();
                     break;
                 case OpCode::GetLocal:
+                    if (arraySlotIndex(false, in.A) >= 0)
+                    {
+                        stackState.push_back(ValueArrayRef);
+                        break;
+                    }
                     if (!recordLocal(in.A))
                     {
                         return nullptr;
@@ -343,6 +566,11 @@ namespace ASL::Scripting
                     stackState.push_back(ValueNumber);
                     break;
                 case OpCode::GetGlobal:
+                    if (arraySlotIndex(true, in.A) >= 0)
+                    {
+                        stackState.push_back(ValueArrayRef);
+                        break;
+                    }
                     if (!recordGlobal(in.A))
                     {
                         return nullptr;
@@ -476,6 +704,17 @@ namespace ASL::Scripting
                         return nullptr;
                     }
                     break;
+                case OpCode::AddFieldGlobalConst:
+                {
+                    // 对象本身不是数值槽：不做 recordGlobal，改由字段绑定在入口守卫。
+                    if (in.A < 0 || in.B < 0 || in.C < 0 ||
+                        static_cast<SizeType>(in.C) >= chunk.Constants.Count() ||
+                        chunk.Constants[static_cast<SizeType>(in.C)].Type() != ScriptType::Number)
+                    {
+                        return nullptr;
+                    }
+                    break;
+                }
                 case OpCode::CalcLocalConst:
                 {
                     const OpCode arithmetic = static_cast<OpCode>(in.C);
@@ -499,6 +738,67 @@ namespace ASL::Scripting
                     stackState.push_back(first);
                     stackState.push_back(second);
                     break;
+                }
+                case OpCode::ModLocalToLocal:
+                {
+                    const Int32 divisor = integralDivisor(in.C);
+                    if (in.A < 0 || in.B < 0 || divisor <= 0 || !recordLocal(in.A) ||
+                        !recordLocal(in.B) || !requireIntegral(false, in.B))
+                    {
+                        return nullptr;
+                    }
+                    break;
+                }
+                case OpCode::ModLocalConst:
+                {
+                    const Int32 divisor = integralDivisor(in.B);
+                    if (in.A < 0 || divisor <= 0 || !recordLocal(in.A) ||
+                        !requireIntegral(false, in.A))
+                    {
+                        return nullptr;
+                    }
+                    stackState.push_back(ValueNumber);
+                    break;
+                }
+                case OpCode::SwitchJump:
+                {
+                    if (!stackState.empty() || in.A < 0 ||
+                        static_cast<SizeType>(in.A) >= chunk.SwitchTables.size())
+                    {
+                        return nullptr;
+                    }
+                    const ScriptSwitchTable& table =
+                        chunk.SwitchTables[static_cast<SizeType>(in.A)];
+                    if (table.SubjectSlot > 65535u ||
+                        table.Keys.size() != table.Targets.size() ||
+                        table.DefaultTarget < 0 ||
+                        static_cast<SizeType>(table.DefaultTarget) > chunk.Code.size())
+                    {
+                        return nullptr;
+                    }
+                    for (const ScriptValue& key : table.Keys)
+                    {
+                        if (key.Type() != ScriptType::Number) { return nullptr; }
+                    }
+                    if (!recordLocal(static_cast<Int32>(table.SubjectSlot)))
+                    {
+                        return nullptr;
+                    }
+                    const std::vector<UInt8> emptyState;
+                    for (Int32 target : table.Targets)
+                    {
+                        if (target < 0 ||
+                            static_cast<SizeType>(target) > chunk.Code.size() ||
+                            !pushState(static_cast<SizeType>(target), emptyState))
+                        {
+                            return nullptr;
+                        }
+                    }
+                    if (!pushState(static_cast<SizeType>(table.DefaultTarget), emptyState))
+                    {
+                        return nullptr;
+                    }
+                    continue;
                 }
                 case OpCode::AddLocalConstJump:
                     if (!stackState.empty() || in.A < 0 ||
@@ -534,10 +834,27 @@ namespace ASL::Scripting
                         }
                     }
                     continue;
+                case OpCode::IndexUpdateAdd:
+                {
+                    if (in.A < 0 || static_cast<SizeType>(in.A) >= chunk.Constants.Count() ||
+                        chunk.Constants[static_cast<SizeType>(in.A)].Type() != ScriptType::Number ||
+                        stackState.size() < 4 ||
+                        stackState[stackState.size() - 4] != ValueArrayRef ||
+                        stackState[stackState.size() - 3] != ValueNumber ||
+                        stackState[stackState.size() - 2] != ValueArrayRef ||
+                        stackState[stackState.size() - 1] != ValueNumber)
+                    {
+                        return nullptr;
+                    }
+                    stackState.pop_back();
+                    stackState.pop_back();
+                    stackState.pop_back();
+                    stackState.pop_back();
+                    break;
+                }
                 case OpCode::AddIndexConst:
                 case OpCode::CallGlobalZero:
                 case OpCode::CallLocalZero:
-                case OpCode::IndexUpdateAdd:
                     return nullptr;
                 case OpCode::CalcLocalLocal:
                 {
@@ -818,6 +1135,24 @@ namespace ASL::Scripting
                     addScore(in.A, 2);
                     if (in.Op == OpCode::CalcLocalLocal) { addScore(in.B, 1); }
                     break;
+                case OpCode::ModLocalToLocal:
+                    addScore(in.A, 3);
+                    addScore(in.B, 2);
+                    break;
+                case OpCode::ModLocalConst:
+                    addScore(in.A, 2);
+                    break;
+                case OpCode::SwitchJump:
+                {
+                    if (in.A >= 0 && static_cast<SizeType>(in.A) < chunk.SwitchTables.size())
+                    {
+                        addScore(static_cast<Int32>(
+                                     chunk.SwitchTables[static_cast<SizeType>(in.A)]
+                                         .SubjectSlot),
+                                 2);
+                    }
+                    break;
+                }
                 case OpCode::LocalBinaryStore:
                     addScore(in.A, 3);
                     break;
@@ -920,6 +1255,8 @@ namespace ASL::Scripting
                 SlotMem,
                 Temp,
                 ConstMem,
+                /// <summary>数组元素首地址绑定下标（Slot 字段存绑定号，不占寄存器）。</summary>
+                ArrayRef,
             };
             struct ValueLoc final
             {
@@ -1004,6 +1341,7 @@ namespace ASL::Scripting
                 }
             };
             std::vector<ValueLoc> vstack;
+            std::vector<ScriptJitBlock::FieldBinding> fieldBindings;
             auto materializeSlotRefs = [&](Int32 slot)
             {
                 for (ValueLoc& loc : vstack)
@@ -1462,6 +1800,52 @@ namespace ASL::Scripting
             };
 
             const X64Register argRegister = X64Abi::ArgumentRegister(0);
+
+            // 整数取模：trunc(src) % divisor，余数留在 RDX 后转回双精度。
+            // src 由入口守卫保证是非负整数（VM 侧 IntegerSlots 检查），
+            // 因此无符号 DIV 与脚本 `%` 的结果一致；RBX 作为除数暂存（序言已保存）。
+            auto emitIntegerModulo = [&](const ValueLoc& source, Int32 divisor) -> ValueLoc
+            {
+                Int32 srcReg = 0;
+                bool acquiredSource = false;
+                if (source.Kind == LocKind::Temp || source.Kind == LocKind::SlotReg)
+                {
+                    srcReg = source.Reg;
+                }
+                else
+                {
+                    srcReg = acquireTemp();
+                    if (encodeFailed) { return MakeTempLoc(0); }
+                    emitLoadReg(srcReg, source);
+                    acquiredSource = true;
+                }
+                assembler.Cvttsd2si(X64Register::Rax, XmmOf(srcReg));
+                // 2 的幂除数（含最常见的 2/4/8）用按位与代替 DIV：整数 DIV 的
+                // 延迟在 20 个周期以上，而 `x % 2^k == x & (2^k - 1)` 对非负整数恒成立。
+                if ((divisor & (divisor - 1)) == 0)
+                {
+                    assembler.AndImm(X64Register::Rax,
+                                     static_cast<Int64>(divisor - 1));
+                }
+                else
+                {
+                    assembler.MovImm(X64Register::Rbx, static_cast<Int64>(divisor));
+                    assembler.Xor(X64Register::Rdx, X64Register::Rdx);
+                    assembler.Div(X64Register::Rbx);
+                }
+                const Int32 destination = acquireTemp();
+                if (encodeFailed)
+                {
+                    if (acquiredSource) { releaseTemp(srcReg); }
+                    return MakeTempLoc(0);
+                }
+                assembler.Cvtsi2sd(XmmOf(destination),
+                                   (divisor & (divisor - 1)) == 0 ? X64Register::Rax
+                                                                  : X64Register::Rdx);
+                if (acquiredSource) { releaseTemp(srcReg); }
+                return MakeTempLoc(destination);
+            };
+
             std::vector<SizeType> ipLabels(regionLength);
             for (SizeType i = 0; i < regionLength; ++i)
             {
@@ -1504,7 +1888,8 @@ namespace ASL::Scripting
             };
 
             // 序言：R10 = 槽数组，R11 = 常量池，R8 = 步数上限阈值，R9 = 已执行步数；
-            // 已分配的槽寄存器从槽数组装载。
+            // 已分配的槽寄存器从槽数组装载。RBX 在整数取模里作除数暂存，先保存。
+            assembler.Push(X64Register::Rbx);
             assembler.Mov(X64Register::R10, X64Memory::At(argRegister, 0));
             assembler.Mov(X64Register::R11, X64Memory::At(argRegister, 8));
             assembler.Mov(X64Register::R8, X64Memory::At(argRegister, 32));
@@ -1607,11 +1992,27 @@ namespace ASL::Scripting
                     vstack.push_back(MakeConstLoc(0));
                     break;
                 case OpCode::GetLocal:
+                {
+                    const Int32 binding = arraySlotIndex(false, in.A);
+                    if (binding >= 0)
+                    {
+                        vstack.push_back(ValueLoc{LocKind::ArrayRef, binding, 0, 0});
+                        break;
+                    }
                     vstack.push_back(MakeSlotLoc(in.A));
                     break;
+                }
                 case OpCode::GetGlobal:
+                {
+                    const Int32 binding = arraySlotIndex(true, in.A);
+                    if (binding >= 0)
+                    {
+                        vstack.push_back(ValueLoc{LocKind::ArrayRef, binding, 0, 0});
+                        break;
+                    }
                     vstack.push_back(MakeSlotLoc(localSlotBase + in.A));
                     break;
+                }
                 case OpCode::Dup:
                 {
                     if (vstack.empty())
@@ -1619,7 +2020,7 @@ namespace ASL::Scripting
                         return nullptr;
                     }
                     const ValueLoc top = vstack.back();
-                    if (top.Kind == LocKind::ConstMem)
+                    if (top.Kind == LocKind::ConstMem || top.Kind == LocKind::ArrayRef)
                     {
                         vstack.push_back(top);
                     }
@@ -2031,7 +2432,7 @@ namespace ASL::Scripting
                     const ValueLoc second = vstack[vstack.size() - 1];
                     auto duplicate = [&](const ValueLoc& loc) -> bool
                     {
-                        if (loc.Kind == LocKind::ConstMem)
+                        if (loc.Kind == LocKind::ConstMem || loc.Kind == LocKind::ArrayRef)
                         {
                             vstack.push_back(loc);
                             return true;
@@ -2121,6 +2522,146 @@ namespace ASL::Scripting
                     assembler.Jump(branchTargetLabel(static_cast<Int64>(in.A)));
                     break;
                 }
+                case OpCode::ModLocalToLocal:
+                {
+                    if (in.A < 0 || in.B < 0 || in.A >= localSlotBase ||
+                        in.B >= localSlotBase)
+                    {
+                        return nullptr;
+                    }
+                    const Int32 divisor = integralDivisor(in.C);
+                    if (divisor <= 0) { return nullptr; }
+                    materializeSlotRefs(in.A);
+                    if (encodeFailed) { return nullptr; }
+                    const ValueLoc result = emitIntegerModulo(MakeSlotLoc(in.B), divisor);
+                    if (encodeFailed) { return nullptr; }
+                    emitStoreSlotValue(in.A, result);
+                    releaseLoc(result);
+                    break;
+                }
+                case OpCode::ModLocalConst:
+                {
+                    if (in.A < 0 || in.A >= localSlotBase) { return nullptr; }
+                    const Int32 divisor = integralDivisor(in.B);
+                    if (divisor <= 0) { return nullptr; }
+                    const ValueLoc result = emitIntegerModulo(MakeSlotLoc(in.A), divisor);
+                    if (encodeFailed) { return nullptr; }
+                    vstack.push_back(result);
+                    break;
+                }
+                case OpCode::SwitchJump:
+                {
+                    if (!vstack.empty() || in.A < 0 ||
+                        static_cast<SizeType>(in.A) >= chunk.SwitchTables.size())
+                    {
+                        return nullptr;
+                    }
+                    const ScriptSwitchTable& table =
+                        chunk.SwitchTables[static_cast<SizeType>(in.A)];
+                    const Int32 subjectSlot = static_cast<Int32>(table.SubjectSlot);
+                    if (subjectSlot < 0 || subjectSlot >= localSlotBase) { return nullptr; }
+                    const Int32 subjectTemp = acquireTemp();
+                    if (encodeFailed) { return nullptr; }
+                    emitLoadReg(subjectTemp, MakeSlotLoc(subjectSlot));
+                    for (SizeType index = 0; index < table.Keys.size(); ++index)
+                    {
+                        const Int32 target = table.Targets[index];
+                        if (target < 0 || static_cast<SizeType>(target) > chunk.Code.size())
+                        {
+                            releaseTemp(subjectTemp);
+                            return nullptr;
+                        }
+                        const Int32 keyConstant =
+                            internConstant(table.Keys[index].AsNumber());
+                        emitConditionalJump(4, MakeTempLoc(subjectTemp),
+                                            MakeConstLoc(keyConstant), true,
+                                            branchTargetLabel(static_cast<Int64>(target)));
+                    }
+                    assembler.Jump(
+                        branchTargetLabel(static_cast<Int64>(table.DefaultTarget)));
+                    releaseTemp(subjectTemp);
+                    break;
+                }
+                case OpCode::AddFieldGlobalConst:
+                {
+                    if (!vstack.empty() || in.A < 0 || in.C < 0) { return nullptr; }
+                    const Int32 constantIndex = mapChunkConstant(in.C);
+                    if (constantIndex < 0) { return nullptr; }
+                    const Int32 bindingIndex = static_cast<Int32>(fieldBindings.size());
+                    ScriptJitBlock::FieldBinding binding;
+                    binding.GlobalSlot = in.A;
+                    binding.KeyId = static_cast<UInt32>(in.B);
+                    binding.Constant = constantIndex;
+                    fieldBindings.push_back(binding);
+                    const Int32 temp = acquireTemp();
+                    if (encodeFailed) { return nullptr; }
+                    // RAX = FieldValues[绑定下标]；字段载荷在 ScriptValue 偏移 8，
+                    // 类型字节不动（入口已守卫为 Number），因此只读写 8 字节。
+                    assembler.Mov(X64Register::Rax, X64Memory::At(argRegister, 40));
+                    assembler.Mov(X64Register::Rax,
+                                  X64Memory::At(X64Register::Rax, bindingIndex * 8));
+                    assembler.Movsd(XmmOf(temp), X64Memory::At(X64Register::Rax, 8));
+                    assembler.Addsd(XmmOf(temp), ConstantMemory(constantIndex));
+                    assembler.Movsd(X64Memory::At(X64Register::Rax, 8), XmmOf(temp));
+                    releaseTemp(temp);
+                    break;
+                }
+                case OpCode::IndexUpdateAdd:
+                {
+                    if (vstack.size() < 4 || in.A < 0) { return nullptr; }
+                    const ValueLoc target1 = vstack[vstack.size() - 4];
+                    const ValueLoc index1 = vstack[vstack.size() - 3];
+                    const ValueLoc target2 = vstack[vstack.size() - 2];
+                    const ValueLoc index2 = vstack[vstack.size() - 1];
+                    vstack.resize(vstack.size() - 4);
+                    releaseLoc(index1);
+                    releaseLoc(index2);
+                    if (target1.Kind != LocKind::ArrayRef || target2.Kind != LocKind::ArrayRef ||
+                        target1.Slot != target2.Slot || index1.Kind == LocKind::ArrayRef)
+                    {
+                        return nullptr;
+                    }
+                    const Int32 constantIndex = mapChunkConstant(in.A);
+                    if (constantIndex < 0) { return nullptr; }
+                    Int32 indexReg = 0;
+                    bool acquiredIndex = false;
+                    if (index1.Kind == LocKind::Temp || index1.Kind == LocKind::SlotReg)
+                    {
+                        indexReg = index1.Reg;
+                    }
+                    else
+                    {
+                        indexReg = acquireTemp();
+                        if (encodeFailed) { return nullptr; }
+                        emitLoadReg(indexReg, index1);
+                        acquiredIndex = true;
+                    }
+                    const Int32 valueTemp = acquireTemp();
+                    if (encodeFailed)
+                    {
+                        if (acquiredIndex) { releaseTemp(indexReg); }
+                        return nullptr;
+                    }
+                    // 索引已由 ModLocalConst 算成 [0, 除数) 的整数，数组长度与前「除数」
+                    // 个元素的类型由入口守卫保证，因此这里不做边界与类型检查。
+                    assembler.Cvttsd2si(X64Register::Rdx, XmmOf(indexReg));
+                    assembler.Shift(X64Shift::ShiftLeft, X64Register::Rdx, 4);
+                    assembler.Mov(X64Register::Rax, X64Memory::At(argRegister, 48));
+                    assembler.Mov(X64Register::Rax,
+                                  X64Memory::At(X64Register::Rax, target1.Slot * 8));
+                    assembler.Movsd(
+                        XmmOf(valueTemp),
+                        X64Memory::Indexed(X64Register::Rax, X64Register::Rdx, 1,
+                                           ValuePayloadOffset));
+                    assembler.Addsd(XmmOf(valueTemp), ConstantMemory(constantIndex));
+                    assembler.Movsd(
+                        X64Memory::Indexed(X64Register::Rax, X64Register::Rdx, 1,
+                                           ValuePayloadOffset),
+                        XmmOf(valueTemp));
+                    releaseTemp(valueTemp);
+                    if (acquiredIndex) { releaseTemp(indexReg); }
+                    break;
+                }
                 default:
                     return nullptr;
                 }
@@ -2166,6 +2707,7 @@ namespace ASL::Scripting
                 }
             }
             assembler.Mov(X64Memory::At(argRegister, 24), X64Register::R9);
+            assembler.Pop(X64Register::Rbx);
             assembler.Ret();
             if (assembler.Failed() || assembler.HasUnboundLabels())
             {
@@ -2191,6 +2733,32 @@ namespace ASL::Scripting
             block->GlobalSlots = std::move(usedGlobals);
             block->LocalSlotBase = localSlotBase;
             block->GlobalSlotCount = globalSlotCount;
+            block->Fields = std::move(fieldBindings);
+            std::vector<ScriptJitBlock::ArrayBinding> arrayBindings;
+            arrayBindings.reserve(arraySlotKeys.size());
+            for (SizeType index = 0; index < arraySlotKeys.size(); ++index)
+            {
+                ScriptJitBlock::ArrayBinding binding;
+                const Int64 key = arraySlotKeys[index];
+                binding.Slot = key >= 65536
+                                   ? localSlotBase + static_cast<Int32>(key - 65536)
+                                   : static_cast<Int32>(key);
+                binding.CheckCount = arrayCheckCounts[index];
+                arrayBindings.push_back(binding);
+            }
+            block->Arrays = std::move(arrayBindings);
+            std::sort(integerLocals.begin(), integerLocals.end());
+            integerLocals.erase(std::unique(integerLocals.begin(), integerLocals.end()),
+                                integerLocals.end());
+            std::sort(integerGlobals.begin(), integerGlobals.end());
+            integerGlobals.erase(std::unique(integerGlobals.begin(), integerGlobals.end()),
+                                 integerGlobals.end());
+            block->IntegerSlots.reserve(integerLocals.size() + integerGlobals.size());
+            for (Int32 slot : integerLocals) { block->IntegerSlots.push_back(slot); }
+            for (Int32 slot : integerGlobals)
+            {
+                block->IntegerSlots.push_back(localSlotBase + slot);
+            }
             block->HeaderIp = headerIp;
             block->BackEdgeIp = backEdgeIp;
             block->RegionLength = regionLength;
@@ -2207,6 +2775,689 @@ namespace ASL::Scripting
                 }
                 const Float64 number =
                     chunk.Constants[index].AsNumber();
+                UInt64 bits = 0;
+                std::memcpy(&bits, &number, sizeof(bits));
+                block->ConstantLiterals.emplace_back(static_cast<Int32>(index), bits);
+            }
+            return block;
+        }
+    };
+
+    // ========================================================================
+    //  数值函数 JIT —— 整函数编译与原生自递归
+    // ========================================================================
+
+    /// <summary>数值函数原生调用帧。</summary>
+    /// <remarks>
+    /// 字段顺序即机器码里的偏移：Args 0、ArgumentCount 8、Result 16、Steps 24、
+    /// StepLimit 32、Depth 40、MaxDepth 48、Self 56、Constants 64。
+    /// </remarks>
+    struct ScriptJitFunctionFrame final
+    {
+        /// <summary>实参数组（双精度）。</summary>
+        const Float64* Args = nullptr;
+        /// <summary>实参个数。</summary>
+        UInt32 ArgumentCount = 0;
+        /// <summary>输出：返回值。</summary>
+        Float64 Result = 0.0;
+        /// <summary>共享步数计数器（原生代码按执行的字节码条数累加）。</summary>
+        UInt64* Steps = nullptr;
+        /// <summary>累计步数上限（剩余预算）。</summary>
+        UInt64 StepLimit = 0;
+        /// <summary>共享递归深度计数器。</summary>
+        Int64* Depth = nullptr;
+        /// <summary>允许的最大递归深度。</summary>
+        Int64 MaxDepth = 0;
+        /// <summary>本函数的原生入口（自递归调用用）。</summary>
+        void* Self = nullptr;
+        /// <summary>常量池首地址。</summary>
+        const Float64* Constants = nullptr;
+    };
+
+    /// <summary>数值函数原生入口签名；返回值 0 = 正常、1 = 步数超限、2 = 递归过深。</summary>
+    using ScriptJitFunctionPointer = Int64 (*)(ScriptJitFunctionFrame*);
+
+    /// <summary>一个已编译的数值函数。</summary>
+    struct ScriptJitFunctionBlock final
+    {
+        /// <summary>W^X 可执行代码对象。</summary>
+        JitCode Code;
+        /// <summary>原生函数入口。</summary>
+        ScriptJitFunctionPointer Function = nullptr;
+        /// <summary>是否使用 AVX2/VEX 指令路径（函数 JIT 当前只用 SSE2）。</summary>
+        bool UsesAvx2 = false;
+        /// <summary>常量池（0 = 0.0、1 = 1.0，其后为函数体引用的数值常量）。</summary>
+        std::vector<Float64> Constants;
+        /// <summary>形参个数。</summary>
+        UInt32 ParameterCount = 0;
+        /// <summary>局部槽总数。</summary>
+        UInt32 LocalCount = 0;
+        /// <summary>编译来源字节码块（只做指针同一性比较，不解引用）。</summary>
+        const ScriptChunk* Source = nullptr;
+        /// <summary>编译时的指令副本，用于缓存命中校验。</summary>
+        std::vector<Instruction> Body;
+        /// <summary>自递归引用的全局槽（入口守卫要求仍指向本函数体）。</summary>
+        std::vector<Int32> SelfGlobals;
+        /// <summary>引用的模块常量（下标与位模式）。</summary>
+        std::vector<std::pair<Int32, UInt64>> ConstantLiterals;
+    };
+
+    /// <summary>把「纯数值函数」整函数编译为 x86-64 机器码（含自递归原生调用）。</summary>
+    /// <remarks>
+    /// 支持范围：形参 ≤ 4、无闭包捕获、局部槽都在被读之前写入、指令只涉及数值常量 /
+    /// 局部槽算术 / 数值比较 / 条件跳转 / <c>return</c>，以及 <c>GetGlobal</c> +
+    /// <c>Call</c> 形式的本函数自递归。局部槽与操作数栈都落在原生栈帧里，常量池与
+    /// 步数计数通过调用帧传递；递归深度与步数预算在入口 / 出口检查，超限时按返回码
+    /// 交回解释器报错，语义与解释执行一致。
+    /// </remarks>
+    class ScriptJitFunctionCompiler final
+    {
+    public:
+        /// <summary>静态工具类，禁止实例化。</summary>
+        ScriptJitFunctionCompiler() = delete;
+
+        /// <summary>编译一个数值函数体。</summary>
+        /// <param name="chunk">函数体字节码块。</param>
+        /// <returns>编译成功时返回函数块；不满足纯数值约束时返回空指针。</returns>
+        [[nodiscard]] static std::unique_ptr<ScriptJitFunctionBlock> Compile(
+            const ScriptChunk& chunk)
+        {
+            constexpr Int32 MaxValueDepth = 8;
+            constexpr Int32 MaxLocals = 64;
+            constexpr Int32 MaxArguments = 4;
+            constexpr Int32 ValuePayloadOffset = 8;
+            const SizeType bodyLength = chunk.Code.size();
+            if (bodyLength == 0 || bodyLength > 512)
+            {
+                return nullptr;
+            }
+            if (chunk.ParameterCount > static_cast<UInt32>(MaxArguments) ||
+                chunk.LocalCount == 0 || chunk.LocalCount > static_cast<UInt32>(MaxLocals))
+            {
+                return nullptr;
+            }
+            if (chunk.CaptureCount != 0 || chunk.LocalEnvironmentCount != 0 ||
+                !chunk.LocalCaptureSlots.empty() || !chunk.Captures.empty())
+            {
+                return nullptr;
+            }
+            {
+                const ScriptValue probe = ScriptValue::Number(1.0);
+                Float64 payload = 0.0;
+                std::memcpy(&payload,
+                            reinterpret_cast<const unsigned char*>(&probe) + ValuePayloadOffset,
+                            sizeof(payload));
+                if (payload != 1.0) { return nullptr; }
+            }
+            const Int32 localCount = static_cast<Int32>(chunk.LocalCount);
+            const Int32 argumentCount = static_cast<Int32>(chunk.ParameterCount);
+
+            // ---------------- 分析：栈深度 / 局部槽初始化 / 可支持性 ----------------
+            struct State final
+            {
+                /// <summary>栈深度，-1 表示未到达。</summary>
+                Int32 Depth = -1;
+                /// <summary>已写入的局部槽位图。</summary>
+                UInt64 Locals = 0;
+                /// <summary>栈上「自函数引用」位置位图。</summary>
+                UInt64 SelfRefs = 0;
+            };
+            std::vector<State> states(bodyLength);
+            std::vector<SizeType> work;
+            std::vector<Int32> selfGlobals;
+            states[0].Depth = 0;
+            states[0].Locals = argumentCount >= 64 ? ~0ull : ((1ull << argumentCount) - 1);
+            work.push_back(0);
+            Int32 maxDepth = 0;
+            auto reach = [&](SizeType ip, const State& state) -> bool
+            {
+                if (ip >= bodyLength || state.Depth < 0 || state.Depth > MaxValueDepth)
+                {
+                    return false;
+                }
+                if (states[ip].Depth < 0)
+                {
+                    states[ip] = state;
+                    work.push_back(ip);
+                    return true;
+                }
+                return states[ip].Depth == state.Depth && states[ip].Locals == state.Locals &&
+                       states[ip].SelfRefs == state.SelfRefs;
+            };
+            auto constantIsNumber = [&](Int32 index) -> bool
+            {
+                return index >= 0 && static_cast<SizeType>(index) < chunk.Constants.Count() &&
+                       chunk.Constants[static_cast<SizeType>(index)].Type() == ScriptType::Number;
+            };
+            auto hasLocal = [](const State& state, Int32 slot) -> bool
+            {
+                return slot >= 0 && slot < 64 && (state.Locals & (1ull << slot)) != 0;
+            };
+            while (!work.empty())
+            {
+                const SizeType ip = work.back();
+                work.pop_back();
+                const State state = states[ip];
+                const Instruction& in = chunk.Code[ip];
+                State next = state;
+                if (state.Depth > maxDepth) { maxDepth = state.Depth; }
+                switch (in.Op)
+                {
+                case OpCode::Constant:
+                    if (!constantIsNumber(in.A)) { return nullptr; }
+                    next.Depth = state.Depth + 1;
+                    break;
+                case OpCode::GetLocal:
+                    if (!hasLocal(state, in.A)) { return nullptr; }
+                    next.Depth = state.Depth + 1;
+                    break;
+                case OpCode::SetLocal:
+                case OpCode::SetLocalDiscard:
+                    if (state.Depth < 1 || in.A < 0 || in.A >= localCount) { return nullptr; }
+                    next.Locals = state.Locals | (1ull << in.A);
+                    if (in.Op == OpCode::SetLocalDiscard) { --next.Depth; }
+                    break;
+                case OpCode::IncLocal:
+                    if (!hasLocal(state, in.A)) { return nullptr; }
+                    break;
+                case OpCode::AddLocalConst:
+                    if (!hasLocal(state, in.A) || !constantIsNumber(in.B)) { return nullptr; }
+                    break;
+                case OpCode::CalcLocalConst:
+                {
+                    const OpCode arithmetic = static_cast<OpCode>(in.C);
+                    if (!hasLocal(state, in.A) || !constantIsNumber(in.B) ||
+                        (arithmetic != OpCode::Add && arithmetic != OpCode::Sub &&
+                         arithmetic != OpCode::Mul && arithmetic != OpCode::Div))
+                    {
+                        return nullptr;
+                    }
+                    next.Depth = state.Depth + 1;
+                    break;
+                }
+                case OpCode::Add:
+                case OpCode::Sub:
+                case OpCode::Mul:
+                case OpCode::Div:
+                case OpCode::Less:
+                case OpCode::LessEqual:
+                case OpCode::Greater:
+                case OpCode::GreaterEqual:
+                    if (state.Depth < 2) { return nullptr; }
+                    --next.Depth;
+                    break;
+                case OpCode::CompareLocalConst:
+                {
+                    const UInt32 packed = static_cast<UInt32>(in.B);
+                    if (!hasLocal(state, in.A) ||
+                        !constantIsNumber(static_cast<Int32>(packed >> 4)))
+                    {
+                        return nullptr;
+                    }
+                    next.Depth = state.Depth + 1;
+                    break;
+                }
+                case OpCode::Dup:
+                    if (state.Depth < 1 || state.Depth >= 63) { return nullptr; }
+                    if ((state.SelfRefs & (1ull << (state.Depth - 1))) != 0)
+                    {
+                        next.SelfRefs = state.SelfRefs | (1ull << state.Depth);
+                    }
+                    next.Depth = state.Depth + 1;
+                    break;
+                case OpCode::Pop:
+                    if (state.Depth < 1) { return nullptr; }
+                    next.Depth = state.Depth - 1;
+                    next.SelfRefs = state.SelfRefs & ((1ull << next.Depth) - 1);
+                    break;
+                case OpCode::GetGlobal:
+                    if (in.A < 0 || state.Depth >= 63) { return nullptr; }
+                    next.SelfRefs = state.SelfRefs | (1ull << state.Depth);
+                    next.Depth = state.Depth + 1;
+                    if (std::find(selfGlobals.begin(), selfGlobals.end(), in.A) ==
+                        selfGlobals.end())
+                    {
+                        selfGlobals.push_back(in.A);
+                    }
+                    break;
+                case OpCode::Call:
+                {
+                    const Int32 count = in.A;
+                    if (count != argumentCount || state.Depth < count + 1) { return nullptr; }
+                    const Int32 calleeSlot = state.Depth - count - 1;
+                    if ((state.SelfRefs & (1ull << calleeSlot)) == 0) { return nullptr; }
+                    next.Depth = state.Depth - count;
+                    next.SelfRefs =
+                        next.Depth <= 0 ? 0ull
+                                        : (state.SelfRefs & ((1ull << next.Depth) - 1));
+                    if (next.Depth > 0) { next.SelfRefs &= ~(1ull << (next.Depth - 1)); }
+                    break;
+                }
+                case OpCode::Jump:
+                    if (in.A < 0 || static_cast<SizeType>(in.A) >= bodyLength) { return nullptr; }
+                    if (!reach(static_cast<SizeType>(in.A), state)) { return nullptr; }
+                    continue;
+                case OpCode::JumpIfFalse:
+                    if (state.Depth < 1 || in.A < 0 ||
+                        static_cast<SizeType>(in.A) >= bodyLength)
+                    {
+                        return nullptr;
+                    }
+                    next.Depth = state.Depth - 1;
+                    next.SelfRefs = state.SelfRefs & ((1ull << next.Depth) - 1);
+                    if (!reach(static_cast<SizeType>(in.A), next)) { return nullptr; }
+                    break;
+                case OpCode::JumpIfLocalCompareFalse:
+                {
+                    const UInt32 packed = static_cast<UInt32>(in.C);
+                    if (!hasLocal(state, in.B) ||
+                        !constantIsNumber(static_cast<Int32>(packed >> 4)) || in.A < 0 ||
+                        static_cast<SizeType>(in.A) >= bodyLength || (packed & 0xFu) > 3u)
+                    {
+                        return nullptr;
+                    }
+                    if (!reach(static_cast<SizeType>(in.A), state)) { return nullptr; }
+                    break;
+                }
+                case OpCode::Return:
+                    if (state.Depth != 1) { return nullptr; }
+                    continue;
+                default:
+                    return nullptr;
+                }
+                if (!reach(ip + 1, next)) { return nullptr; }
+            }
+            for (SizeType ip = 0; ip < bodyLength; ++ip)
+            {
+                if (states[ip].Depth < 0) { return nullptr; }
+            }
+
+            // ---------------- 常量池 ----------------
+            std::vector<Float64> constantPool;
+            constantPool.push_back(0.0);
+            constantPool.push_back(1.0);
+            std::vector<Int32> chunkConstantMap(chunk.Constants.Count(), -1);
+            auto mapConstant = [&](Int32 index) -> Int32
+            {
+                if (!constantIsNumber(index)) { return -1; }
+                if (chunkConstantMap[static_cast<SizeType>(index)] < 0)
+                {
+                    const Float64 value =
+                        chunk.Constants[static_cast<SizeType>(index)].AsNumber();
+                    Int32 found = -1;
+                    for (SizeType i = 0; i < constantPool.size(); ++i)
+                    {
+                        if (constantPool[i] == value)
+                        {
+                            found = static_cast<Int32>(i);
+                            break;
+                        }
+                    }
+                    if (found < 0)
+                    {
+                        constantPool.push_back(value);
+                        found = static_cast<Int32>(constantPool.size() - 1);
+                    }
+                    chunkConstantMap[static_cast<SizeType>(index)] = found;
+                }
+                return chunkConstantMap[static_cast<SizeType>(index)];
+            };
+
+            // ---------------- 代码生成 ----------------
+            const X64Register argRegister = X64Abi::ArgumentRegister(0);
+            const Int32 localBytes = 8 * (localCount + 1);
+            const Int32 stackBytes = 8 * (maxDepth + 2);
+            const Int32 childBase = localBytes + stackBytes;
+            const Int32 frameBytes = ((childBase + 8 * 9) + 15) & ~15;
+            auto LocalMem = [&](Int32 slot)
+            { return X64Memory::At(X64Register::Rbp, -(8 * (slot + 1))); };
+            auto StackMem = [&](Int32 position)
+            { return X64Memory::At(X64Register::Rbp, -(localBytes + 8 * (position + 1))); };
+            // 子帧按「低地址在前」排布：ChildMem(0) 是帧首地址，字段 i 在 +8*i，
+            // 这样递归调用把帧首放进 RCX 后，被调方按固定偏移读字段即可。
+            auto ChildMem = [&](Int32 field)
+            {
+                return X64Memory::At(X64Register::Rbp,
+                                     -(childBase + 8 * 9) + 8 * field);
+            };
+            auto ConstantMem = [](Int32 index)
+            { return X64Memory::At(X64Register::R12, index * 8); };
+            const X64XmmRegister xmmValue = X64XmmRegister::Xmm0;
+            const X64XmmRegister xmmOther = X64XmmRegister::Xmm1;
+
+            X64Assembler assembler;
+            assembler.Reserve(bodyLength * 32 + 256);
+            std::vector<SizeType> ipLabels(bodyLength);
+            for (SizeType ip = 0; ip < bodyLength; ++ip)
+            {
+                ipLabels[ip] = assembler.CreateLabel();
+            }
+            const SizeType returnLabel = assembler.CreateLabel();
+            const SizeType propagateLabel = assembler.CreateLabel();
+            const SizeType budgetLabel = assembler.CreateLabel();
+            const SizeType depthFailLabel = assembler.CreateLabel();
+            const SizeType epilogueLabel = assembler.CreateLabel();
+
+            // 序言：保存 RBX/R12/R13/R15（4 个 push 保持 16 字节对齐），
+            // RBX = 调用帧、R12 = 常量池、R15 = 步数累计。
+            assembler.Push(X64Register::Rbp);
+            assembler.Mov(X64Register::Rbp, X64Register::Rsp);
+            assembler.SubImm(X64Register::Rsp, frameBytes);
+            assembler.Push(X64Register::Rbx);
+            assembler.Push(X64Register::R12);
+            assembler.Push(X64Register::R13);
+            assembler.Push(X64Register::R15);
+            assembler.Mov(X64Register::Rbx, argRegister);
+            assembler.Mov(X64Register::R12, X64Memory::At(X64Register::Rbx, 64));
+            assembler.Xor(X64Register::R15, X64Register::R15);
+            // 递归深度守卫
+            assembler.Mov(X64Register::Rax, X64Memory::At(X64Register::Rbx, 40));
+            assembler.Mov(X64Register::Rcx, X64Memory::At(X64Register::Rax, 0));
+            assembler.Inc(X64Register::Rcx);
+            assembler.Mov(X64Memory::At(X64Register::Rax, 0), X64Register::Rcx);
+            assembler.Mov(X64Register::Rdx, X64Memory::At(X64Register::Rbx, 48));
+            assembler.Cmp(X64Register::Rcx, X64Register::Rdx);
+            assembler.JumpIf(X64Condition::Greater, depthFailLabel);
+            // 实参装载到局部槽窗口
+            assembler.Mov(X64Register::Rdx, X64Memory::At(X64Register::Rbx, 0));
+            for (Int32 index = 0; index < argumentCount; ++index)
+            {
+                assembler.Movsd(xmmValue, X64Memory::At(X64Register::Rdx, index * 8));
+                assembler.Movsd(LocalMem(index), xmmValue);
+            }
+            // 子帧不变量（Steps/StepLimit/Depth/MaxDepth/Self/Constants）
+            assembler.Mov(X64Register::Rax, X64Memory::At(X64Register::Rbx, 24));
+            assembler.Mov(ChildMem(3), X64Register::Rax);
+            assembler.Mov(X64Register::Rax, X64Memory::At(X64Register::Rbx, 32));
+            assembler.Mov(ChildMem(4), X64Register::Rax);
+            assembler.Mov(X64Register::Rax, X64Memory::At(X64Register::Rbx, 40));
+            assembler.Mov(ChildMem(5), X64Register::Rax);
+            assembler.Mov(X64Register::Rax, X64Memory::At(X64Register::Rbx, 48));
+            assembler.Mov(ChildMem(6), X64Register::Rax);
+            assembler.Mov(X64Register::Rax, X64Memory::At(X64Register::Rbx, 56));
+            assembler.Mov(ChildMem(7), X64Register::Rax);
+            assembler.Mov(X64Register::Rax, X64Memory::At(X64Register::Rbx, 64));
+            assembler.Mov(ChildMem(8), X64Register::Rax);
+
+            for (SizeType ip = 0; ip < bodyLength; ++ip)
+            {
+                const Instruction& in = chunk.Code[ip];
+                (void)assembler.BindLabel(ipLabels[ip]);
+                Int32 depth = states[ip].Depth;
+                assembler.AddImm(X64Register::R15, 1);
+                switch (in.Op)
+                {
+                case OpCode::Constant:
+                {
+                    const Int32 index = mapConstant(in.A);
+                    if (index < 0) { return nullptr; }
+                    assembler.Movsd(xmmValue, ConstantMem(index));
+                    assembler.Movsd(StackMem(depth), xmmValue);
+                    ++depth;
+                    break;
+                }
+                case OpCode::GetLocal:
+                    assembler.Movsd(xmmValue, LocalMem(in.A));
+                    assembler.Movsd(StackMem(depth), xmmValue);
+                    ++depth;
+                    break;
+                case OpCode::SetLocal:
+                case OpCode::SetLocalDiscard:
+                    assembler.Movsd(xmmValue, StackMem(depth - 1));
+                    assembler.Movsd(LocalMem(in.A), xmmValue);
+                    if (in.Op == OpCode::SetLocalDiscard) { --depth; }
+                    break;
+                case OpCode::IncLocal:
+                    assembler.Movsd(xmmValue, LocalMem(in.A));
+                    assembler.Addsd(xmmValue, ConstantMem(1));
+                    assembler.Movsd(LocalMem(in.A), xmmValue);
+                    break;
+                case OpCode::AddLocalConst:
+                {
+                    const Int32 index = mapConstant(in.B);
+                    if (index < 0) { return nullptr; }
+                    assembler.Movsd(xmmValue, LocalMem(in.A));
+                    assembler.Addsd(xmmValue, ConstantMem(index));
+                    assembler.Movsd(LocalMem(in.A), xmmValue);
+                    break;
+                }
+                case OpCode::CalcLocalConst:
+                {
+                    const Int32 index = mapConstant(in.B);
+                    if (index < 0) { return nullptr; }
+                    assembler.Movsd(xmmValue, LocalMem(in.A));
+                    const X64Memory constant = ConstantMem(index);
+                    switch (static_cast<OpCode>(in.C))
+                    {
+                    case OpCode::Add: assembler.Addsd(xmmValue, constant); break;
+                    case OpCode::Sub: assembler.Subsd(xmmValue, constant); break;
+                    case OpCode::Mul: assembler.Mulsd(xmmValue, constant); break;
+                    default: assembler.Divsd(xmmValue, constant); break;
+                    }
+                    assembler.Movsd(StackMem(depth), xmmValue);
+                    ++depth;
+                    break;
+                }
+                case OpCode::Add:
+                case OpCode::Sub:
+                case OpCode::Mul:
+                case OpCode::Div:
+                {
+                    assembler.Movsd(xmmValue, StackMem(depth - 2));
+                    const X64Memory right = StackMem(depth - 1);
+                    switch (in.Op)
+                    {
+                    case OpCode::Add: assembler.Addsd(xmmValue, right); break;
+                    case OpCode::Sub: assembler.Subsd(xmmValue, right); break;
+                    case OpCode::Mul: assembler.Mulsd(xmmValue, right); break;
+                    default: assembler.Divsd(xmmValue, right); break;
+                    }
+                    assembler.Movsd(StackMem(depth - 2), xmmValue);
+                    --depth;
+                    break;
+                }
+                case OpCode::Less:
+                case OpCode::LessEqual:
+                case OpCode::Greater:
+                case OpCode::GreaterEqual:
+                {
+                    const SizeType trueLabel = assembler.CreateLabel();
+                    const SizeType doneLabel = assembler.CreateLabel();
+                    assembler.Movsd(xmmValue, StackMem(depth - 2));
+                    assembler.Movsd(xmmOther, ConstantMem(0));
+                    assembler.Ucomisd(xmmValue, StackMem(depth - 1));
+                    switch (in.Op)
+                    {
+                    case OpCode::Less:
+                        assembler.JumpIf(X64Condition::Parity, doneLabel);
+                        assembler.JumpIf(X64Condition::Below, trueLabel);
+                        break;
+                    case OpCode::LessEqual:
+                        assembler.JumpIf(X64Condition::Parity, doneLabel);
+                        assembler.JumpIf(X64Condition::BelowOrEqual, trueLabel);
+                        break;
+                    case OpCode::Greater:
+                        assembler.JumpIf(X64Condition::Parity, doneLabel);
+                        assembler.JumpIf(X64Condition::Above, trueLabel);
+                        break;
+                    default:
+                        assembler.JumpIf(X64Condition::Parity, doneLabel);
+                        assembler.JumpIf(X64Condition::AboveOrEqual, trueLabel);
+                        break;
+                    }
+                    assembler.Jump(doneLabel);
+                    (void)assembler.BindLabel(trueLabel);
+                    assembler.Movsd(xmmOther, ConstantMem(1));
+                    (void)assembler.BindLabel(doneLabel);
+                    assembler.Movsd(StackMem(depth - 2), xmmOther);
+                    --depth;
+                    break;
+                }
+                case OpCode::CompareLocalConst:
+                {
+                    const UInt32 packed = static_cast<UInt32>(in.B);
+                    const Int32 index = mapConstant(static_cast<Int32>(packed >> 4));
+                    if (index < 0) { return nullptr; }
+                    const SizeType trueLabel = assembler.CreateLabel();
+                    const SizeType doneLabel = assembler.CreateLabel();
+                    assembler.Movsd(xmmValue, LocalMem(in.A));
+                    assembler.Movsd(xmmOther, ConstantMem(0));
+                    assembler.Ucomisd(xmmValue, ConstantMem(index));
+                    switch (packed & 0xFu)
+                    {
+                    case 0: assembler.JumpIf(X64Condition::Below, trueLabel); break;
+                    case 1: assembler.JumpIf(X64Condition::BelowOrEqual, trueLabel); break;
+                    case 2: assembler.JumpIf(X64Condition::Above, trueLabel); break;
+                    default: assembler.JumpIf(X64Condition::AboveOrEqual, trueLabel); break;
+                    }
+                    assembler.Jump(doneLabel);
+                    (void)assembler.BindLabel(trueLabel);
+                    assembler.Movsd(xmmOther, ConstantMem(1));
+                    (void)assembler.BindLabel(doneLabel);
+                    assembler.Movsd(StackMem(depth), xmmOther);
+                    ++depth;
+                    break;
+                }
+                case OpCode::GetGlobal:
+                    // 自函数引用只占栈位（Call 时按编译期身份直接原生调用），
+                    // 不落任何数值，因此这里只推进虚拟栈深度。
+                    ++depth;
+                    break;
+                case OpCode::Dup:
+                    assembler.Movsd(xmmValue, StackMem(depth - 1));
+                    assembler.Movsd(StackMem(depth), xmmValue);
+                    ++depth;
+                    break;
+                case OpCode::Pop:
+                    --depth;
+                    break;
+                case OpCode::Jump:
+                    assembler.Jump(ipLabels[static_cast<SizeType>(in.A)]);
+                    break;
+                case OpCode::JumpIfFalse:
+                {
+                    assembler.Movsd(xmmValue, StackMem(depth - 1));
+                    assembler.Ucomisd(xmmValue, ConstantMem(0));
+                    assembler.JumpIf(X64Condition::Parity, ipLabels[static_cast<SizeType>(in.A)]);
+                    assembler.JumpIf(X64Condition::Equal, ipLabels[static_cast<SizeType>(in.A)]);
+                    --depth;
+                    break;
+                }
+                case OpCode::JumpIfLocalCompareFalse:
+                {
+                    const UInt32 packed = static_cast<UInt32>(in.C);
+                    const Int32 index = mapConstant(static_cast<Int32>(packed >> 4));
+                    if (index < 0) { return nullptr; }
+                    const SizeType target = ipLabels[static_cast<SizeType>(in.A)];
+                    assembler.Movsd(xmmValue, LocalMem(in.B));
+                    assembler.Ucomisd(xmmValue, ConstantMem(index));
+                    switch (packed & 0xFu)
+                    {
+                    case 0:
+                        assembler.JumpIf(X64Condition::Parity, target);
+                        assembler.JumpIf(X64Condition::AboveOrEqual, target);
+                        break;
+                    case 1:
+                        assembler.JumpIf(X64Condition::Parity, target);
+                        assembler.JumpIf(X64Condition::Above, target);
+                        break;
+                    case 2:
+                        assembler.JumpIf(X64Condition::BelowOrEqual, target);
+                        break;
+                    default:
+                        assembler.JumpIf(X64Condition::Below, target);
+                        break;
+                    }
+                    break;
+                }
+                case OpCode::Call:
+                {
+                    const Int32 count = in.A;
+                    const Int32 argumentBase = depth - count;
+                    const Int32 resultBase = argumentBase - 1;
+                    assembler.Lea(X64Register::Rcx, ChildMem(0));
+                    assembler.Lea(X64Register::Rdx, StackMem(argumentBase));
+                    assembler.Mov(ChildMem(0), X64Register::Rdx);
+                    assembler.MovImm(X64Register::Rax, count);
+                    assembler.Mov(ChildMem(1), X64Register::Rax);
+                    assembler.Mov(X64Register::Rax, ChildMem(7));
+                    assembler.Call(X64Register::Rax);
+                    assembler.Test(X64Register::Rax, X64Register::Rax);
+                    assembler.JumpIf(X64Condition::NotEqual, propagateLabel);
+                    assembler.Movsd(xmmValue, ChildMem(2));
+                    assembler.Movsd(StackMem(resultBase), xmmValue);
+                    depth = resultBase + 1;
+                    break;
+                }
+                case OpCode::Return:
+                    assembler.Movsd(xmmValue, StackMem(depth - 1));
+                    assembler.Jump(returnLabel);
+                    break;
+                default:
+                    return nullptr;
+                }
+                if (assembler.Failed()) { return nullptr; }
+            }
+
+            (void)assembler.BindLabel(returnLabel);
+            assembler.Movsd(X64Memory::At(X64Register::Rbx, 16), xmmValue);
+            // 步数结算 + 预算检查 + 递归深度回退
+            assembler.Mov(X64Register::Rax, X64Memory::At(X64Register::Rbx, 24));
+            assembler.Mov(X64Register::Rcx, X64Memory::At(X64Register::Rax, 0));
+            assembler.Add(X64Register::Rcx, X64Register::R15);
+            assembler.Mov(X64Memory::At(X64Register::Rax, 0), X64Register::Rcx);
+            assembler.Mov(X64Register::R8, X64Memory::At(X64Register::Rbx, 32));
+            assembler.Cmp(X64Register::Rcx, X64Register::R8);
+            assembler.JumpIf(X64Condition::Above, budgetLabel);
+            assembler.Mov(X64Register::Rax, X64Memory::At(X64Register::Rbx, 40));
+            assembler.Mov(X64Register::Rcx, X64Memory::At(X64Register::Rax, 0));
+            assembler.Dec(X64Register::Rcx);
+            assembler.Mov(X64Memory::At(X64Register::Rax, 0), X64Register::Rcx);
+            assembler.Xor(X64Register::Rax, X64Register::Rax);
+            assembler.Jump(epilogueLabel);
+            (void)assembler.BindLabel(budgetLabel);
+            assembler.MovImm(X64Register::Rax, 1);
+            assembler.Jump(epilogueLabel);
+            (void)assembler.BindLabel(depthFailLabel);
+            assembler.MovImm(X64Register::Rax, 2);
+            assembler.Jump(epilogueLabel);
+            (void)assembler.BindLabel(propagateLabel);
+            assembler.Jump(epilogueLabel);
+            (void)assembler.BindLabel(epilogueLabel);
+            assembler.Pop(X64Register::R15);
+            assembler.Pop(X64Register::R13);
+            assembler.Pop(X64Register::R12);
+            assembler.Pop(X64Register::Rbx);
+            assembler.Mov(X64Register::Rsp, X64Register::Rbp);
+            assembler.Pop(X64Register::Rbp);
+            assembler.Ret();
+            if (assembler.Failed() || assembler.HasUnboundLabels())
+            {
+                return nullptr;
+            }
+            JitCode code = JitCode::FromAssembler(assembler);
+            if (!code.IsValid()) { return nullptr; }
+            ScriptJitFunctionPointer function = code.Entry<ScriptJitFunctionPointer>();
+            if (function == nullptr) { return nullptr; }
+
+            auto block = std::make_unique<ScriptJitFunctionBlock>();
+            block->Function = function;
+            block->UsesAvx2 = false;
+            block->Constants = std::move(constantPool);
+            block->ParameterCount = static_cast<UInt32>(argumentCount);
+            block->LocalCount = static_cast<UInt32>(localCount);
+            block->Source = &chunk;
+            block->Code = std::move(code);
+            block->SelfGlobals = std::move(selfGlobals);
+            block->Body.reserve(bodyLength);
+            for (SizeType ip = 0; ip < bodyLength; ++ip)
+            {
+                block->Body.push_back(chunk.Code[ip]);
+            }
+            for (SizeType index = 0; index < chunkConstantMap.size(); ++index)
+            {
+                if (chunkConstantMap[index] < 0) { continue; }
+                const Float64 number = chunk.Constants[index].AsNumber();
                 UInt64 bits = 0;
                 std::memcpy(&bits, &number, sizeof(bits));
                 block->ConstantLiterals.emplace_back(static_cast<Int32>(index), bits);
@@ -2269,7 +3520,62 @@ namespace ASL::Scripting
         void Clear() noexcept
         {
             blocks_.clear();
+            functionBlocks_.clear();
+            rejectedFunctions_.clear();
             statistics_ = ScriptJitStatistics{};
+        }
+
+        /// <summary>
+        /// 按字节码结构查找或编译一个数值函数（编译结果与失败结果都会记住）。
+        /// </summary>
+        /// <param name="chunk">函数体字节码块。</param>
+        /// <returns>可用的函数块；该函数不是纯数值函数时返回 nullptr。</returns>
+        [[nodiscard]] const ScriptJitFunctionBlock* FindOrCompileFunction(
+            const ScriptChunk& chunk)
+        {
+            for (const std::unique_ptr<ScriptJitFunctionBlock>& block : functionBlocks_)
+            {
+                if (block->Body.size() != chunk.Code.size() ||
+                    block->ParameterCount != chunk.ParameterCount)
+                {
+                    continue;
+                }
+                if (block->Source == &chunk)
+                {
+                    return block.get();
+                }
+                bool same = true;
+                for (SizeType ip = 0; ip < block->Body.size(); ++ip)
+                {
+                    const Instruction& left = block->Body[ip];
+                    const Instruction& right = chunk.Code[ip];
+                    if (left.Op != right.Op || left.A != right.A || left.B != right.B ||
+                        left.C != right.C)
+                    {
+                        same = false;
+                        break;
+                    }
+                }
+                if (same) { return block.get(); }
+            }
+            for (const ScriptChunk* rejected : rejectedFunctions_)
+            {
+                if (rejected == &chunk) { return nullptr; }
+            }
+            std::unique_ptr<ScriptJitFunctionBlock> compiled =
+                ScriptJitFunctionCompiler::Compile(chunk);
+            if (!compiled)
+            {
+                if (rejectedFunctions_.size() < 256)
+                {
+                    rejectedFunctions_.push_back(&chunk);
+                }
+                return nullptr;
+            }
+            statistics_.CompiledFunctions++;
+            statistics_.CompiledBytes += compiled->Code.Size();
+            functionBlocks_.push_back(std::move(compiled));
+            return functionBlocks_.back().get();
         }
 
         /// <summary>只清零统计，保留已缓存代码。</summary>
@@ -2384,6 +3690,10 @@ namespace ASL::Scripting
 
         /// <summary>已编译循环代码块（持有可执行内存）。</summary>
         std::vector<std::unique_ptr<ScriptJitBlock>> blocks_;
+        /// <summary>已编译的数值函数。</summary>
+        std::vector<std::unique_ptr<ScriptJitFunctionBlock>> functionBlocks_;
+        /// <summary>已判定为非纯数值函数的字节码块（仅做指针比较）。</summary>
+        std::vector<const ScriptChunk*> rejectedFunctions_;
         /// <summary>运行统计。</summary>
         ScriptJitStatistics statistics_;
         /// <summary>热点编译阈值。</summary>
