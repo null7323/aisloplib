@@ -431,6 +431,11 @@ namespace ASL::Runtime
             Overflow   ///< 超出 UInt64 范围
         };
 
+        /// <summary>十进制累积的溢出边界：UInt64 最大值除以 10（每位只需比较，不做除法）。</summary>
+        static constexpr UInt64 DecimalLimit = NumericLimits::MaxValue<UInt64>() / 10;
+        /// <summary>到达边界商之后仍允许的最后一位数字。</summary>
+        static constexpr UInt64 DecimalLastDigit = NumericLimits::MaxValue<UInt64>() % 10;
+
         /// <summary>零分配的整数解析核心（不抛异常，失败原因写进返回值）。</summary>
         /// <param name="data">字符起始位置。</param>
         /// <param name="length">字符数。</param>
@@ -467,7 +472,10 @@ namespace ASL::Runtime
                     return NumberStatus::Format;
                 }
                 const UInt64 digit = static_cast<UInt64>(character - '0');
-                if (magnitude > (NumericLimits::MaxValue<UInt64>() - digit) / 10)
+                // 溢出判定改成「与预先算好的商/余数比较」：先除后比会在每位数字上
+                // 引入一次 64 位除法（20+ 周期），而 19 位以内的十进制数其实永远不溢出。
+                if (magnitude > DecimalLimit ||
+                    (magnitude == DecimalLimit && digit > DecimalLastDigit))
                 {
                     return NumberStatus::Overflow;
                 }
@@ -526,15 +534,17 @@ namespace ASL::Runtime
             {
                 throw FormatException(String("Empty string is not a valid number"));
             }
-            RejectNonDotNetForms(view);
 
-            // 快速路径：绝大多数输入是"纯十进制、整串可解析"，直接对视图零拷贝解析；
-            // 失败（溢出 / Infinity / NaN / 残缺指数）才落到下面的 strtod 慢路径。
+            // 快速路径：绝大多数输入是"纯十进制、整串可解析"，直接对视图零拷贝解析。
+            // 它只接受数字或 '.' 开头的写法，因此不可能误收 "0x10" / "inf" 这两类
+            // .NET 不认的形式——那两类会落到下面的慢路径，由 RejectNonDotNetForms 拦下。
+            // 由此把「形式检查」从每次解析都做挪到只走慢路径时做（实测省掉一次全串扫描）。
             double fastValue = 0.0;
             if (TryParseDoubleFast(view, fastValue))
             {
                 return fastValue;
             }
+            RejectNonDotNetForms(view);
 
             char stackBuffer[64];
             String heapBuffer;
@@ -704,16 +714,20 @@ namespace ASL::Runtime
         [[nodiscard]] static bool TryToDoubleCore(const char* data, SizeType length, double& result)
         {
             const TextView view = TrimView(data, length);
-            if (view.IsEmpty() || !IsDotNetNumberForm(view))
+            if (view.IsEmpty())
             {
                 return false;
             }
-
+            // 与 ToDoubleCore 同一顺序：快路径只认数字/'.' 开头，形式检查放到慢路径。
             double fastValue = 0.0;
             if (TryParseDoubleFast(view, fastValue))
             {
                 result = fastValue;
                 return true;
+            }
+            if (!IsDotNetNumberForm(view))
+            {
+                return false;
             }
 
             char stackBuffer[64];

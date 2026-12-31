@@ -96,6 +96,17 @@
   <main id="content">
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
+<h2 id="2027-01-01基础库批次-1数字文本解析-格式化的除法与全串扫描">2027-01-01（基础库批次 1：数字↔文本解析/格式化的除法与全串扫描）</h2>
+<ul><li><strong>整数解析去掉逐位除法</strong>（<code>Convert::ParseIntegerCore</code>）：原来的溢出判定是</li></ul>
+<p><code>magnitude &gt; (MAX - digit) / 10</code>，每位数字一次 64 位除法（20+ 周期）；改成与预先算好的 <code>DecimalLimit = MAX / 10</code>、<code>DecimalLastDigit = MAX % 10</code> 比较（两位比较、无除法）。 19 位以内的十进制数在 64 位累积里本来就不可能溢出，这条判定只在边界上才真正起作用。</p>
+<ul><li><strong>double 解析省掉一次全串扫描</strong>（<code>ToDoubleCore</code> / <code>TryToDoubleCore</code>）：形式检查</li></ul>
+<p>（拒绝 <code>0x10</code>、<code>inf</code> 这类 strtod 接受但 .NET 不接受的写法）原来在<strong>每次</strong>解析前都跑一遍； 现在快路径（<code>std::from_chars</code>，只接受数字或 <code>.</code> 开头的写法）先走，形式检查只在慢路径 （<code>strtod</code> 兜底）里跑。快路径不可能误收这类写法，语义不变。</p>
+<ul><li><strong>实测</strong>（<code>build.sh hotbench</code>，同机多轮取范围）：<code>Convert::ToDouble</code> 1.16x → <strong>0.94~1.02x</strong>，</li></ul>
+<p><code>Convert::ToString(double)</code> 1.10x → <strong>1.02~1.06x</strong>，<code>Convert::ToInt64</code> 1.08~1.16x（噪声区间内， 指令数已减少一次除法）。</p>
+<ul><li><strong>说明</strong>：本机同时在跑其它 Agent（Extension / Bridge）的任务，hotbench 单项的批间抖动可达</li></ul>
+<p>±15%，因此上述数字按多轮范围记录，判断以「指令数 / 除法 / 分配次数」的结构性变化为准。</p>
+<ul><li><strong>验证</strong>：全量 <code>build.sh test</code> <strong>114,976 checks</strong>，8 项既有环境差异（注册表 1、临时目录 IO 6、</li></ul>
+<p>.NET 日期格式差分 1），与上一轮完全相同。</p>
 <h2 id="2027-01-01jit-第六批字符串追加循环惯用法--switch-整数比较链">2027-01-01（JIT 第六批：字符串追加循环惯用法 + switch 整数比较链）</h2>
 <ul><li><strong>循环惯用法识别（字符串追加）</strong>：<code>let s = ''; for (...) { s = s + '字面量'; }</code> 这种三格区域</li></ul>
 <p>（<code>JumpIfLocalCompareFalse</code> / <code>AddGlobalConst</code> / <code>IncLocalJump</code>）以前完全无法 JIT（字面量不是 数值常量，<code>mapChunkConstant</code> 直接拒绝），只能逐轮解释执行。现在把它当成<strong>循环惯用法</strong>编译： 原生代码把「剩余轮数」换算成整数（<code>CVTTSD2SI</code>），按 <code>StepLimit/4</code> 保守截断后调用一次 <code>AslScriptJitAppendRepeat</code>，由 <code>ScriptStringBuffer::AppendRepeated</code> 用 <code>Reserve</code> + 256 字节中继块 <strong>一次铺满</strong>，再把计数器推进到上限、落到循环出口。语义与逐轮拼接完全一致（含浮点比较的 NaN/非整数回退、步数预算、<code>break</code> 不存在的前提由三格形态保证）。</p>
