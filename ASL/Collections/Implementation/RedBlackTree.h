@@ -31,6 +31,7 @@
 #include "../../Memory/Memory.h"
 #include "KeyExtractor.h"
 
+#include <compare>
 #include <iterator>
 #include <utility>
 
@@ -913,13 +914,39 @@ namespace ASL::Collections::Implementation
         [[nodiscard]] Iterator Find(const Key& key)
         {
             TreeNodeBase* node = GetRoot();
+            // 每个节点只取一次键引用（原来两次比较各取一次），并且在比较器是
+            // std::less<Key> 且 Key 支持三路比较时用 `<=>` 一次定序：
+            // 从「每层两次 operator<」降到「每层一次比较」，红黑树查找的层数成本直接减半。
+            if constexpr (std::is_same_v<Compare, std::less<Key>> &&
+                          std::three_way_comparable<Key>)
+            {
+                while (node != nullptr)
+                {
+                    const Key& nodeKey = KeyOfNode(node);
+                    const auto order = (key <=> nodeKey);
+                    if (order < 0)
+                    {
+                        node = node->left;
+                    }
+                    else if (order > 0)
+                    {
+                        node = node->right;
+                    }
+                    else
+                    {
+                        return Iterator(node);
+                    }
+                }
+                return End();
+            }
             while (node != nullptr)
             {
-                if (comparator(key, KeyOfNode(node)))
+                const Key& nodeKey = KeyOfNode(node);
+                if (comparator(key, nodeKey))
                 {
                     node = node->left;
                 }
-                else if (comparator(KeyOfNode(node), key))
+                else if (comparator(nodeKey, key))
                 {
                     node = node->right;
                 }
