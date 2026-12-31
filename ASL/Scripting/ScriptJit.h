@@ -55,11 +55,11 @@ namespace ASL::Scripting
     /// <param name="length">单轮追加长度。</param>
     /// <param name="repeat">重复轮数。</param>
     /// <remarks>
-    /// 用 C 链接导出，原生代码通过绝对地址直接调用；不触碰任何脚本堆结构，
+    /// 由原生代码按绝对地址直接调用（与 C 调用约定一致）；函数不触碰任何脚本堆结构，
     /// 因此不需要 GC 安全点。
     /// </remarks>
-    extern "C" inline void AslScriptJitAppendRepeat(void* buffer, const char* data,
-                                                    UInt64 length, UInt64 repeat)
+    inline void AslScriptJitAppendRepeat(void* buffer, const char* data,
+                                         UInt64 length, UInt64 repeat)
     {
         if (buffer == nullptr || data == nullptr || length == 0 || repeat == 0)
         {
