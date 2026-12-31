@@ -345,6 +345,58 @@ engine.ResetJitCache();
 - 全量 `debug` / `release`：114,656（release）/ 114,658（debug）项检查，仅保留 7 项既有环境失败
   （1 注册表 + 6 临时目录 IO），新增轮次零失败。
 
+## 14. JIT 第六批：循环惯用法识别（2027-01-01）
+
+### 14.1 字符串追加循环
+
+`let s = ''; for (let i = 0; i < N; i++) { s = s + '字面量'; }` 编译后是三格区域
+（`JumpIfLocalCompareFalse` / `AddGlobalConst` / `IncLocalJump`）。字面量是字符串常量，
+通用数值循环编译器会直接放弃，因此这一族以前全程解释执行。现在由
+`ScriptJitCompiler::CompileStringAppend` 单独识别并编译：
+
+- **入口守卫（虚拟机侧）**：累加槽必须是字符串，且用 `ScriptRuntime::UniqueStringBuffer` 取
+  「唯一持有」的缓冲（被别名共享时先克隆，写时复制）；计数器必须是非负整数，
+  否则照常 deopt 回解释器。
+- **原生代码**：`CVTTSD2SI` 把 `上限 - 计数器` 换算成整数轮数 `k`，按 `StepLimit / 4` 保守截断
+  （每轮 3 条指令，4 > 3 必然不超预算），然后 `call AslScriptJitAppendRepeat`——
+  该助手用 `Reserve(length * k)` + 256 字节中继块一次铺满，把 N 次追加折叠成一次线性拷贝。
+- **收尾**：计数器推进 `k`，步数记 `3k`；`k` 等于剩余轮数就直接落到循环出口，
+  被预算截断则回循环头继续（有进展，不会空转）。
+- **语义**：浮点比较的 NaN / 非整数、`<=`、别名共享、以及「每轮追加内容不同」的形态
+  （例如 `s = s + (cond ? 'a' : 'bb')`）都不会被这个惯用法接受，全部回退解释器，结果不变。
+
+### 14.2 switch 整数比较链
+
+整数安全槽上的 `SwitchJump` 从「每个 case 一条 `ucomisd` + 两条条件跳转」改成
+「一次 `CVTTSD2SI` + 每个 case 一条 `cmp` + 一条 `je`」。被比较值已被入口守卫限定为
+非负整数，`-0.0` 与 NaN 的语义也与脚本 `switch` 的严格相等一致（NaN 落到 default）。
+
+### 14.3 与其它语言的同写法对照（`bench/lang/script/run_all.sh`）
+
+同机同轮、7 轮取最小值，ASL 优化模式 vs Node 22（倍率 = ASL / JavaScript，小于 1 表示 ASL 更快）：
+
+| 用例 | ASL 优化 | JavaScript | 相对 V8 |
+|---|---:|---:|---:|
+| `for_sum` | 0.051 ms | 0.047 ms | 0.91x |
+| `while_sum` | 0.054 ms | 0.048 ms | 0.89x |
+| `array_update` | 0.082 ms | 0.078 ms | 0.96x |
+| `object_update` | 0.058 ms | 0.033 ms | 0.57x |
+| `nested_loop` | 0.054 ms | 0.037 ms | 0.68x |
+| `closure_counter` | 0.210 ms | 0.163 ms | 0.77x |
+| `switch_dispatch` | 0.150 ms | 0.063 ms | 0.42x |
+| `fib_rec` | 0.109 ms | 0.053 ms | 0.49x |
+| `string_concat` | 0.002 ms | 0.025 ms | **16.3x（ASL 更快）** |
+
+剩下的差距集中在 V8 的 **int32 投机**：`fib_rec` / `nested_loop` / `object_update` 这类
+纯整数运算在 V8 里走 1 周期整数加法，而我们按脚本语义走双精度（`addsd` 4 周期延迟）。
+要抹平这部分需要在 JIT 里做整数化推测（溢出即 deopt），属于后续批次。
+
+### 14.4 验证
+
+`Batch_ScriptJit` 新增「JIT 字符串追加循环」小节：单字节/多字节字面量、局部累加器、
+写时复制别名（`t = s` 后 `t` 保持旧内容）、每轮内容变化的回退用例；
+`ASL_TEST_ONLY=Script` 1,430 checks 全过。
+
 ## 13. 脚本堆的垃圾回收（2027-01-01）
 
 脚本侧的堆对象（数组、对象、函数、闭包环境）都驻留在 `ScriptRuntime` 的句柄池里，

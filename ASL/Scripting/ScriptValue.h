@@ -123,6 +123,52 @@ namespace ASL::Scripting
         /// <param name="text">追加内容。</param>
         void AppendInPlace(const String& text) { value.Append(text); }
 
+        /// <summary>
+        /// 原地重复追加一段字节（JIT 的「追加循环」把 N 轮逐字节追加折叠成一次批量填充）。
+        /// </summary>
+        /// <param name="data">被重复的字节串。</param>
+        /// <param name="length">单轮追加长度（字节）。</param>
+        /// <param name="repeat">重复轮数。</param>
+        /// <remarks>
+        /// 先按 <c>length * repeat</c> 预留容量，再把字节串铺进 256 字节的中继块重复追加，
+        /// 因此总工作量是一次扩容加一次线性拷贝，而不是 N 次独立追加。
+        /// </remarks>
+        void AppendRepeated(const char* data, SizeType length, SizeType repeat)
+        {
+            if (data == nullptr || length == 0 || repeat == 0)
+            {
+                return;
+            }
+            constexpr SizeType RelaySize = 256;
+            value.Reserve(value.Length() + length * repeat);
+            if (length >= RelaySize)
+            {
+                for (SizeType round = 0; round < repeat; ++round)
+                {
+                    value.Append(data, length);
+                }
+                return;
+            }
+            // 中继块：把字面量铺满一次，之后的重复直接整块 memcpy。
+            char relay[RelaySize];
+            const SizeType perRelay = RelaySize / length;
+            for (SizeType index = 0; index < perRelay; ++index)
+            {
+                std::memcpy(relay + index * length, data, length);
+            }
+            const SizeType relayBytes = perRelay * length;
+            SizeType remaining = repeat;
+            while (remaining >= perRelay)
+            {
+                value.Append(relay, relayBytes);
+                remaining -= perRelay;
+            }
+            for (SizeType index = 0; index < remaining; ++index)
+            {
+                value.Append(data, length);
+            }
+        }
+
         /// <summary>增加引用。</summary>
         void AddRef() const noexcept { ++references; }
 
@@ -206,6 +252,13 @@ namespace ASL::Scripting
             }
             payload.text->AppendInPlace(other.payload.text->Value());
             return true;
+        }
+
+        /// <summary>字符串共享缓冲指针（非字符串返回 nullptr；用于写时复制判定）。</summary>
+        /// <returns>缓冲指针。</returns>
+        [[nodiscard]] ScriptStringBuffer* StringBuffer() const noexcept
+        {
+            return type == ScriptType::String ? payload.text : nullptr;
         }
 
         /// <summary>构造 undefined。</summary>
@@ -1371,6 +1424,31 @@ namespace ASL::Scripting
                 storage.Fields.Add(std::move(field));
             }
             return object;
+        }
+
+        /// <summary>
+        /// 取「唯一持有」的字符串缓冲（写时复制）：共享时先克隆一份独立文本再返回。
+        /// </summary>
+        /// <param name="value">字符串槽值；函数返回后它指向可安全原地追加的缓冲。</param>
+        /// <returns>可原地追加的缓冲；值不是字符串时返回 nullptr。</returns>
+        /// <remarks>
+        /// JIT 的「追加循环」（<c>s = s + '字面量'</c>）需要把 N 轮追加折叠成一次批量填充，
+        /// 前提是槽里的缓冲只被这一处引用；共享时克隆一次（O(当前长度)）即可，
+        /// 之后所有轮次都是原地追加，语义与逐轮拼接完全一致。
+        /// </remarks>
+        [[nodiscard]] ScriptStringBuffer* UniqueStringBuffer(ScriptValue& value)
+        {
+            ScriptStringBuffer* buffer = value.StringBuffer();
+            if (buffer == nullptr)
+            {
+                return nullptr;
+            }
+            if (buffer->ReferenceCount() == 1)
+            {
+                return buffer;
+            }
+            value = ScriptValue::Text(buffer->Value());
+            return value.StringBuffer();
         }
 
         /// <summary>创建闭包环境（单元槽）。</summary>

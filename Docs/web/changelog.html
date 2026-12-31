@@ -96,6 +96,17 @@
   <main id="content">
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
+<h2 id="2027-01-01jit-第六批字符串追加循环惯用法--switch-整数比较链">2027-01-01（JIT 第六批：字符串追加循环惯用法 + switch 整数比较链）</h2>
+<ul><li><strong>循环惯用法识别（字符串追加）</strong>：<code>let s = ''; for (...) { s = s + '字面量'; }</code> 这种三格区域</li></ul>
+<p>（<code>JumpIfLocalCompareFalse</code> / <code>AddGlobalConst</code> / <code>IncLocalJump</code>）以前完全无法 JIT（字面量不是 数值常量，<code>mapChunkConstant</code> 直接拒绝），只能逐轮解释执行。现在把它当成<strong>循环惯用法</strong>编译： 原生代码把「剩余轮数」换算成整数（<code>CVTTSD2SI</code>），按 <code>StepLimit/4</code> 保守截断后调用一次 <code>AslScriptJitAppendRepeat</code>，由 <code>ScriptStringBuffer::AppendRepeated</code> 用 <code>Reserve</code> + 256 字节中继块 <strong>一次铺满</strong>，再把计数器推进到上限、落到循环出口。语义与逐轮拼接完全一致（含浮点比较的 NaN/非整数回退、步数预算、<code>break</code> 不存在的前提由三格形态保证）。</p>
+<ul><li><strong>写时复制</strong>：入口守卫用 <code>ScriptRuntime::UniqueStringBuffer</code> 取「唯一持有」的缓冲——被别名共享</li></ul>
+<p>时先克隆一份（<code>s = s + 'x'</code> 之外还有 <code>t = s</code> 的场景），克隆后原地追加不影响其它持有者。</p>
+<ul><li><strong>switch 整数比较链</strong>：整数安全槽上的 <code>SwitchJump</code> 由「每个 case 一条 <code>ucomisd</code> + 两条条件跳转」</li></ul>
+<p>改为「一次 <code>CVTTSD2SI</code> + 每个 case 一条 <code>cmp</code> + 一条 <code>je</code>」，分支数与比较开销各减半。</p>
+<ul><li><strong>实测</strong>（同机同轮 <code>run_all.sh</code>，ASL 优化 vs Node 22）：<code>string_concat</code> <strong>0.141 → 0.002 ms</strong></li></ul>
+<p>（相对 V8 由 5.7x 慢变成 <strong>16.3x 快</strong>，原生循环进入次数 1 次完成全部 1 万轮）；<code>switch_dispatch</code> 0.160 → 0.150 ms（对 V8 2.4x）；其余用例不变：<code>for_sum</code> 0.91x、<code>while_sum</code> 0.89x、 <code>array_update</code> 0.96x（已与 V8 持平或更快），<code>fib_rec</code> 0.49x / <code>nested_loop</code> 0.68x / <code>object_update</code> 0.57x（V8 用 int32 投机，差距 1.5~2x）。</p>
+<ul><li><strong>验证</strong>：<code>Batch_ScriptJit</code> 新增「JIT 字符串追加循环」小节（单字节/多字节字面量、局部累加器、</li></ul>
+<p>写时复制别名、每轮内容变化的回退用例），<code>ASL_TEST_ONLY=Script</code> <strong>1,430 checks 全过</strong>； 原「字符串拼接不支持 JIT」用例改为断言已编译。</p>
 <h2 id="2027-01-01脚本堆可开关的标记-清除--空闲槽复用--压缩">2027-01-01（脚本堆：可开关的标记-清除 + 空闲槽复用 + 压缩）</h2>
 <ul><li><strong>从「只追加」到可回收</strong>：<code>ScriptRuntime</code> 的数组 / 对象 / 函数 / 闭包环境四个句柄池原本只</li></ul>
 <p><code>push_back</code>、永不回收，长时间跑脚本时内存随分配次数单调增长。现在支持<strong>按需开启</strong>的 标记-清除：<code>ScriptEngine::SetGarbageCollectorEnabled(true, threshold)</code>（默认关闭， 关闭时行为与旧版逐字节一致，VM 主循环只多一次布尔判断）。</p>

@@ -173,6 +173,10 @@ namespace ASL::Scripting
         std::vector<const ScriptValue*> jitArrayItems;
         /// <summary>原生循环调用复用的捕获单元地址缓冲。</summary>
         std::vector<const ScriptValue*> jitCaptureCells;
+        /// <summary>原生循环调用复用的字符串缓冲地址表（追加循环用）。</summary>
+        std::vector<void*> jitStringBuffers;
+        /// <summary>原生循环调用复用的字符串字面量地址表（追加循环用）。</summary>
+        std::vector<const char*> jitStringData;
         /// <summary>上一个回收根访问器（嵌套执行时沿链标记，外层栈保持为根）。</summary>
         void (*previousGcVisitor)(void*, ScriptRuntime&) = nullptr;
         /// <summary>上一个回收根访问器的上下文。</summary>
@@ -1037,6 +1041,49 @@ namespace ASL::Scripting
                     }
                 }
             }
+            // 字符串追加循环：累加槽必须是字符串，且入口把它变成「唯一持有」（写时复制），
+            // 原生代码随后直接对这块缓冲做批量追加；计数器必须是整数（轮数才能精确换算）。
+            if (numeric && block.StringAppendIdiom)
+            {
+                const ScriptJitBlock::StringAppendBinding& binding = block.StringAppend;
+                const Float64 counter =
+                    jitNumbers[static_cast<SizeType>(binding.CounterSlot)];
+                if (!(counter == std::floor(counter)) ||
+                    std::fabs(counter) > 9007199254740992.0)
+                {
+                    numeric = false;
+                }
+                ScriptStringBuffer* buffer = nullptr;
+                if (numeric)
+                {
+                    if (binding.Slot < block.LocalSlotBase)
+                    {
+                        const SizeType index =
+                            frame.LocalBase + static_cast<SizeType>(binding.Slot);
+                        if (index < stack.size())
+                        {
+                            buffer = runtime.UniqueStringBuffer(stack[index]);
+                        }
+                    }
+                    else
+                    {
+                        ScriptValue& slotRef = runtime.WriteGlobalRef(static_cast<UInt32>(
+                            binding.Slot - block.LocalSlotBase));
+                        buffer = runtime.UniqueStringBuffer(slotRef);
+                    }
+                    if (buffer == nullptr)
+                    {
+                        numeric = false;
+                    }
+                }
+                if (numeric)
+                {
+                    if (jitStringBuffers.empty()) { jitStringBuffers.resize(1); }
+                    if (jitStringData.empty()) { jitStringData.resize(1); }
+                    jitStringBuffers[0] = buffer;
+                    jitStringData[0] = block.StringAppend.Literal.data();
+                }
+            }
             if (!numeric)
             {
                 ++loop.Deopts;
@@ -1052,7 +1099,10 @@ namespace ASL::Scripting
             callFrame.Constants = block.Constants.data();
             callFrame.FieldValues = jitFieldValues.data();
             callFrame.ArrayItems = jitArrayItems.data();
-            callFrame.CaptureCells = jitCaptureCells.data();            callFrame.ExitIp = static_cast<Int64>(block.HeaderIp);
+            callFrame.CaptureCells = jitCaptureCells.data();
+            callFrame.StringBuffers = jitStringBuffers.data();
+            callFrame.StringData = jitStringData.data();
+            callFrame.ExitIp = static_cast<Int64>(block.HeaderIp);
             callFrame.StepsConsumed = 0;
             callFrame.StepLimit = available - block.RegionLength;
             (void)block.Function(&callFrame);

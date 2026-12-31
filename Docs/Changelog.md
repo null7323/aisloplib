@@ -2,6 +2,28 @@
 
 本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。
 
+## 2027-01-01（JIT 第六批：字符串追加循环惯用法 + switch 整数比较链）
+
+- **循环惯用法识别（字符串追加）**：`let s = ''; for (...) { s = s + '字面量'; }` 这种三格区域
+  （`JumpIfLocalCompareFalse` / `AddGlobalConst` / `IncLocalJump`）以前完全无法 JIT（字面量不是
+  数值常量，`mapChunkConstant` 直接拒绝），只能逐轮解释执行。现在把它当成**循环惯用法**编译：
+  原生代码把「剩余轮数」换算成整数（`CVTTSD2SI`），按 `StepLimit/4` 保守截断后调用一次
+  `AslScriptJitAppendRepeat`，由 `ScriptStringBuffer::AppendRepeated` 用 `Reserve` + 256 字节中继块
+  **一次铺满**，再把计数器推进到上限、落到循环出口。语义与逐轮拼接完全一致（含浮点比较的
+  NaN/非整数回退、步数预算、`break` 不存在的前提由三格形态保证）。
+- **写时复制**：入口守卫用 `ScriptRuntime::UniqueStringBuffer` 取「唯一持有」的缓冲——被别名共享
+  时先克隆一份（`s = s + 'x'` 之外还有 `t = s` 的场景），克隆后原地追加不影响其它持有者。
+- **switch 整数比较链**：整数安全槽上的 `SwitchJump` 由「每个 case 一条 `ucomisd` + 两条条件跳转」
+  改为「一次 `CVTTSD2SI` + 每个 case 一条 `cmp` + 一条 `je`」，分支数与比较开销各减半。
+- **实测**（同机同轮 `run_all.sh`，ASL 优化 vs Node 22）：`string_concat` **0.141 → 0.002 ms**
+  （相对 V8 由 5.7x 慢变成 **16.3x 快**，原生循环进入次数 1 次完成全部 1 万轮）；`switch_dispatch`
+  0.160 → 0.150 ms（对 V8 2.4x）；其余用例不变：`for_sum` 0.91x、`while_sum` 0.89x、
+  `array_update` 0.96x（已与 V8 持平或更快），`fib_rec` 0.49x / `nested_loop` 0.68x /
+  `object_update` 0.57x（V8 用 int32 投机，差距 1.5~2x）。
+- **验证**：`Batch_ScriptJit` 新增「JIT 字符串追加循环」小节（单字节/多字节字面量、局部累加器、
+  写时复制别名、每轮内容变化的回退用例），`ASL_TEST_ONLY=Script` **1,430 checks 全过**；
+  原「字符串拼接不支持 JIT」用例改为断言已编译。
+
 ## 2027-01-01（脚本堆：可开关的标记-清除 + 空闲槽复用 + 压缩）
 
 - **从「只追加」到可回收**：`ScriptRuntime` 的数组 / 对象 / 函数 / 闭包环境四个句柄池原本只

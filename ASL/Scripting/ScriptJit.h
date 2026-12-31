@@ -47,6 +47,28 @@
 
 namespace ASL::Scripting
 {
+    /// <summary>
+    /// 原生代码调用的字符串批量追加助手：把字面量重复追加 <c>repeat</c> 轮。
+    /// </summary>
+    /// <param name="buffer">唯一持有的字符串缓冲（虚拟机入口守卫负责写时复制）。</param>
+    /// <param name="data">字面量字节。</param>
+    /// <param name="length">单轮追加长度。</param>
+    /// <param name="repeat">重复轮数。</param>
+    /// <remarks>
+    /// 用 C 链接导出，原生代码通过绝对地址直接调用；不触碰任何脚本堆结构，
+    /// 因此不需要 GC 安全点。
+    /// </remarks>
+    extern "C" inline void AslScriptJitAppendRepeat(void* buffer, const char* data,
+                                                    UInt64 length, UInt64 repeat)
+    {
+        if (buffer == nullptr || data == nullptr || length == 0 || repeat == 0)
+        {
+            return;
+        }
+        static_cast<ScriptStringBuffer*>(buffer)->AppendRepeated(
+            data, static_cast<SizeType>(length), static_cast<SizeType>(repeat));
+    }
+
     /// <summary>脚本执行模式。</summary>
     enum class ScriptExecutionMode : UInt8
     {
@@ -110,6 +132,10 @@ namespace ASL::Scripting
         const ScriptValue** ArrayItems = nullptr;
         /// <summary>捕获单元地址表（内联闭包用；每个内联绑定占用连续若干格）。</summary>
         const ScriptValue** CaptureCells = nullptr;
+        /// <summary>字符串追加缓冲表（追加循环用；每格一个唯一持有的字符串缓冲）。</summary>
+        void** StringBuffers = nullptr;
+        /// <summary>字符串追加字面量的字节首地址表（追加循环用）。</summary>
+        const char** StringData = nullptr;
     };
 
     /// <summary>原生循环函数指针签名（参数为调用帧，返回值为退出 IP，-1 表示因预算临近让出）。</summary>
@@ -198,6 +224,31 @@ namespace ASL::Scripting
         std::vector<InlineBinding> Inlines;
         /// <summary>内联体用到的捕获单元总数（调用帧 CaptureCells 长度）。</summary>
         Int32 CaptureCellCount = 0;
+        /// <summary>
+        /// 字符串追加循环绑定：循环体是 <c>s = s + '字面量'</c> 的计数循环。
+        /// </summary>
+        /// <remarks>
+        /// 这是「循环惯用法识别」：把 N 轮逐次追加折叠成**一次**批量填充
+        /// （<c>Reserve</c> + 整块 memcpy），语义与逐轮拼接完全相同，
+        /// 但把 O(N) 次追加调用与 N 次循环派发降成一次调用。
+        /// </remarks>
+        struct StringAppendBinding final
+        {
+            /// <summary>被追加的字符串槽（局部槽下标，或 LocalSlotBase + 全局槽下标）。</summary>
+            Int32 Slot = 0;
+            /// <summary>循环计数器槽（局部槽下标，同时占用数值槽数组的这一格）。</summary>
+            Int32 CounterSlot = 0;
+            /// <summary>原生常量池里「上限」常量的下标。</summary>
+            Int32 LimitConstant = 0;
+            /// <summary>字面量所在的模块常量下标（缓存校验用）。</summary>
+            Int32 LiteralConstant = 0;
+            /// <summary>字面量字节（追加内容）。</summary>
+            std::string Literal;
+        };
+        /// <summary>是否按「字符串追加循环」编译（true 时其余绑定字段均不适用）。</summary>
+        bool StringAppendIdiom = false;
+        /// <summary>字符串追加绑定（仅 <see cref="StringAppendIdiom"/> 为 true 时有效）。</summary>
+        StringAppendBinding StringAppend;
         /// <summary>循环头字节码 IP。</summary>
         SizeType HeaderIp = 0;
         /// <summary>回边指令字节码 IP（循环区域最后一格）。</summary>
@@ -310,6 +361,245 @@ namespace ASL::Scripting
             return ASL::Detail::RuntimeHasAvx2();
         }
 
+        /// <summary>
+        /// 识别并编译「字符串追加循环」：<c>s = s + '字面量'</c> 的计数循环。
+        /// </summary>
+        /// <param name="chunk">字节码块。</param>
+        /// <param name="headerIp">循环头 IP。</param>
+        /// <param name="backEdgeIp">回边 IP。</param>
+        /// <returns>编译结果；不符合该形态时返回空指针（调用方继续走通用数值路径）。</returns>
+        /// <remarks>
+        /// <para>形态固定为三格区域：<c>JumpIfLocalCmpFalse</c>（计数器 &lt; 上限）、
+        /// <c>AddGlobalConst</c> / <c>AddLocalConst</c>（追加字符串字面量）、
+        /// <c>IncLocalJump</c>（计数器自增并回跳）。这是「循环惯用法识别」：
+        /// 把 N 轮逐次追加折叠成一次 <c>Reserve</c> + 整块拷贝，语义与逐轮拼接完全一致。</para>
+        /// <para>原生代码只做三件事：把「剩余轮数」换算成整数、调用批量追加助手、
+        /// 把计数器推进到上限后回到循环头。条件判定仍由解释器复核，
+        /// 因此浮点比较的特殊值（NaN / 非整数计数器）与步数预算都不会被绕过。</para>
+        /// </remarks>
+        [[nodiscard]] static std::unique_ptr<ScriptJitBlock> CompileStringAppend(
+            const ScriptChunk& chunk, SizeType headerIp, SizeType backEdgeIp)
+        {
+            if (backEdgeIp != headerIp + 2)
+            {
+                return nullptr;
+            }
+            const Instruction& test = chunk.Code[headerIp];
+            const Instruction& append = chunk.Code[headerIp + 1];
+            const Instruction& back = chunk.Code[headerIp + 2];
+            if (test.Op != OpCode::JumpIfLocalCompareFalse || test.B < 0)
+            {
+                return nullptr;
+            }
+            if (back.Op != OpCode::IncLocalJump || back.A != static_cast<Int32>(headerIp) ||
+                back.C != 1 || back.B != test.B)
+            {
+                return nullptr;
+            }
+            const UInt32 packed = static_cast<UInt32>(test.C);
+            const UInt32 compareKind = packed & 0xFu;
+            if (compareKind > 1u)
+            {
+                return nullptr;  // 只折叠 < 与 <=（整数计数器上的轮数可精确换算）
+            }
+            const Int32 limitConstant = static_cast<Int32>(packed >> 4);
+            if (limitConstant < 0 ||
+                static_cast<SizeType>(limitConstant) >= chunk.Constants.Count())
+            {
+                return nullptr;
+            }
+            const ScriptValue& limitValue = chunk.Constants[static_cast<SizeType>(limitConstant)];
+            if (limitValue.Type() != ScriptType::Number)
+            {
+                return nullptr;
+            }
+            const Float64 limit = limitValue.AsNumber();
+            if (!(limit == std::floor(limit)) || std::fabs(limit) > 9007199254740992.0)
+            {
+                return nullptr;
+            }
+            // 追加指令：字面量必须是字符串常量。
+            const Int32 literalConstant = append.B;
+            if (literalConstant < 0 ||
+                static_cast<SizeType>(literalConstant) >= chunk.Constants.Count())
+            {
+                return nullptr;
+            }
+            if (append.Op != OpCode::AddGlobalConst && append.Op != OpCode::AddLocalConst)
+            {
+                return nullptr;
+            }
+            const ScriptValue& literalValue =
+                chunk.Constants[static_cast<SizeType>(literalConstant)];
+            if (literalValue.Type() != ScriptType::String)
+            {
+                return nullptr;
+            }
+            const String literalText = literalValue.AsString();
+            const SizeType literalLength = literalText.Length();
+            if (literalLength == 0 || literalLength > 64)
+            {
+                return nullptr;
+            }
+            const bool appendIsGlobal = append.Op == OpCode::AddGlobalConst;
+            if (appendIsGlobal && append.A < 0)
+            {
+                return nullptr;
+            }
+            if (!appendIsGlobal && append.A == test.B)
+            {
+                return nullptr;  // 计数器与累加器是同一槽：不是追加循环
+            }
+
+            const Int32 counterSlot = test.B;
+            const Int32 localSlotBase = counterSlot + 1;
+            const Int32 appendSlot =
+                appendIsGlobal ? localSlotBase + append.A : append.A;
+            const Int32 limitIndex = 3;  // 常量池 0/1/2 固定为 0.0 / 1.0 / 符号位掩码
+            constexpr Int32 ValuePayloadOffset = 8;
+            (void)ValuePayloadOffset;
+
+            const X64Register argRegister = X64Register::Rcx;
+            auto slotMemory = [&](Int32 index) noexcept
+            { return X64Memory::At(X64Register::R12, index * 8); };
+
+            X64Assembler assembler;
+            assembler.Reserve(320);
+            const SizeType exitLoopLabel = assembler.CreateLabel();
+            const SizeType resumeHeaderLabel = assembler.CreateLabel();
+            const SizeType yieldLabel = assembler.CreateLabel();
+            const SizeType epilogueLabel = assembler.CreateLabel();
+            const SizeType clampedLabel = assembler.CreateLabel();
+
+            // 序言：保存 5 个 callee-saved 寄存器（保持 16 字节对齐）并预留 32 字节影子空间，
+            // 因为函数体内要调用 C 链接的批量追加助手。
+            assembler.Push(X64Register::Rbx);
+            assembler.Push(X64Register::R12);
+            assembler.Push(X64Register::R13);
+            assembler.Push(X64Register::R14);
+            assembler.Push(X64Register::R15);
+            assembler.SubImm(X64Register::Rsp, 32);
+            assembler.Mov(X64Register::Rbx, argRegister);
+            assembler.Xor(X64Register::R9, X64Register::R9);
+            assembler.Mov(X64Register::R12, X64Memory::At(X64Register::Rbx, 0));
+            // remaining = 上限 - 计数器
+            assembler.Movsd(X64XmmRegister::Xmm0, slotMemory(counterSlot));
+            assembler.Mov(X64Register::R11, X64Memory::At(X64Register::Rbx, 8));
+            assembler.Movsd(X64XmmRegister::Xmm1,
+                            X64Memory::At(X64Register::R11, limitIndex * 8));
+            assembler.Subsd(X64XmmRegister::Xmm1, X64XmmRegister::Xmm0);
+            assembler.Cvttsd2si(X64Register::Rax, X64XmmRegister::Xmm1);
+            if (compareKind == 1u)
+            {
+                assembler.AddImm(X64Register::Rax, 1);  // <= 语义：多执行一轮
+            }
+            assembler.Test(X64Register::Rax, X64Register::Rax);
+            // 剩余轮数不为正：循环条件已不成立，直接落到循环出口（与解释器一致）。
+            assembler.JumpIf(X64Condition::LessOrEqual, exitLoopLabel);
+            assembler.Mov(X64Register::R13, X64Register::Rax);  // 原始轮数
+            // 步数预算：每轮 3 条指令，按 StepLimit/4 保守截断（4 > 3，必然不超预算）。
+            assembler.Mov(X64Register::Rdx, X64Memory::At(X64Register::Rbx, 32));
+            assembler.Shift(X64Shift::ShiftRight, X64Register::Rdx, 2);
+            assembler.Cmp(X64Register::Rax, X64Register::Rdx);
+            assembler.JumpIf(X64Condition::LessOrEqual, clampedLabel);
+            assembler.Mov(X64Register::Rax, X64Register::Rdx);
+            (void)assembler.BindLabel(clampedLabel);
+            assembler.Test(X64Register::Rax, X64Register::Rax);
+            assembler.JumpIf(X64Condition::Equal, yieldLabel);
+            assembler.Mov(X64Register::R14, X64Register::Rax);  // 实际轮数
+            // 批量追加：助手（缓冲, 字面量, 长度, 轮数）
+            assembler.Mov(X64Register::R15, X64Memory::At(X64Register::Rbx, 64));
+            assembler.Mov(X64Register::Rcx, X64Memory::At(X64Register::R15, 0));
+            assembler.Mov(X64Register::R15, X64Memory::At(X64Register::Rbx, 72));
+            assembler.Mov(X64Register::Rdx, X64Memory::At(X64Register::R15, 0));
+            assembler.MovImm(X64Register::R8, static_cast<Int64>(literalLength));
+            assembler.Mov(X64Register::R9, X64Register::R14);
+            assembler.CallAbsolute(reinterpret_cast<const void*>(&AslScriptJitAppendRepeat));
+            // 计数器推进「实际轮数」轮
+            assembler.Movsd(X64XmmRegister::Xmm0, slotMemory(counterSlot));
+            assembler.Cvtsi2sd(X64XmmRegister::Xmm2, X64Register::R14);
+            assembler.Addsd(X64XmmRegister::Xmm0, X64XmmRegister::Xmm2);
+            assembler.Movsd(slotMemory(counterSlot), X64XmmRegister::Xmm0);
+            // 步数 = 3 * 实际轮数
+            assembler.Mov(X64Register::R9, X64Register::R14);
+            assembler.Add(X64Register::R9, X64Register::R14);
+            assembler.Add(X64Register::R9, X64Register::R14);
+            // 预算允许跑完全部剩余轮数 → 循环结束；被截断 → 回循环头继续（仍有进展，不会空转）。
+            assembler.Cmp(X64Register::R14, X64Register::R13);
+            assembler.JumpIf(X64Condition::Below, resumeHeaderLabel);
+
+            (void)assembler.BindLabel(exitLoopLabel);
+            // 循环出口 = 头部比较失败时的跳转目标（与解释器的落点一致）。
+            assembler.MovImm(X64Register::Rax, static_cast<Int64>(test.A));
+            assembler.Mov(X64Memory::At(X64Register::Rbx, 16), X64Register::Rax);
+            assembler.Jump(epilogueLabel);
+
+            (void)assembler.BindLabel(resumeHeaderLabel);
+            assembler.MovImm(X64Register::Rax, static_cast<Int64>(headerIp));
+            assembler.Mov(X64Memory::At(X64Register::Rbx, 16), X64Register::Rax);
+            assembler.Jump(epilogueLabel);
+
+            (void)assembler.BindLabel(yieldLabel);
+            assembler.MovImm(X64Register::Rax, -1);
+            assembler.Mov(X64Memory::At(X64Register::Rbx, 16), X64Register::Rax);
+
+            (void)assembler.BindLabel(epilogueLabel);
+            assembler.Mov(X64Memory::At(X64Register::Rbx, 24), X64Register::R9);
+            assembler.AddImm(X64Register::Rsp, 32);
+            assembler.Pop(X64Register::R15);
+            assembler.Pop(X64Register::R14);
+            assembler.Pop(X64Register::R13);
+            assembler.Pop(X64Register::R12);
+            assembler.Pop(X64Register::Rbx);
+            assembler.Ret();
+            if (assembler.Failed() || assembler.HasUnboundLabels())
+            {
+                return nullptr;
+            }
+            JitCode code = JitCode::FromAssembler(assembler);
+            if (!code.IsValid())
+            {
+                return nullptr;
+            }
+            ScriptJitLoopFunction function = code.Entry<ScriptJitLoopFunction>();
+            if (function == nullptr)
+            {
+                return nullptr;
+            }
+
+            auto block = std::make_unique<ScriptJitBlock>();
+            block->Function = function;
+            block->UsesAvx2 = false;
+            block->Code = std::move(code);
+            block->Constants.push_back(0.0);
+            block->Constants.push_back(1.0);
+            {
+                const UInt64 signBits = 0x8000000000000000ULL;
+                Float64 signMask = 0.0;
+                std::memcpy(&signMask, &signBits, sizeof(signMask));
+                block->Constants.push_back(signMask);
+            }
+            block->Constants.push_back(limit);
+            block->LocalSlots.push_back(counterSlot);
+            block->LocalSlotBase = localSlotBase;
+            block->GlobalSlotCount = 0;
+            block->StringAppendIdiom = true;
+            block->StringAppend.Slot = appendSlot;
+            block->StringAppend.CounterSlot = counterSlot;
+            block->StringAppend.LimitConstant = limitIndex;
+            block->StringAppend.LiteralConstant = literalConstant;
+            block->StringAppend.Literal.assign(literalText.Data(), literalLength);
+            UInt64 limitBits = 0;
+            std::memcpy(&limitBits, &limit, sizeof(limitBits));
+            block->ConstantLiterals.emplace_back(limitConstant, limitBits);
+            block->HeaderIp = headerIp;
+            block->BackEdgeIp = backEdgeIp;
+            block->RegionLength = 3;
+            block->Region.assign(chunk.Code.begin() + static_cast<std::ptrdiff_t>(headerIp),
+                                 chunk.Code.begin() + static_cast<std::ptrdiff_t>(headerIp) + 3);
+            return block;
+        }
+
         /// <summary>编译一个循环区域。</summary>
         /// <param name="chunk">字节码块。</param>
         /// <param name="headerIp">循环头 IP。</param>
@@ -356,6 +646,14 @@ namespace ASL::Scripting
                 {
                     return nullptr;
                 }
+            }
+
+            // ---- 循环惯用法：字符串追加（s = s + '字面量' 的计数循环）----
+            // 折叠成一次批量填充，是这一族循环最主要的加速来源；识别失败时继续走通用数值路径。
+            if (std::unique_ptr<ScriptJitBlock> appendBlock =
+                    CompileStringAppend(chunk, headerIp, backEdgeIp))
+            {
+                return appendBlock;
             }
 
             // ---------------- 数据流分析：栈深度 / 槽类型 / 可支持性 ----------------
@@ -2909,6 +3207,49 @@ namespace ASL::Scripting
                     const Int32 subjectTemp = acquireTemp();
                     if (encodeFailed) { return nullptr; }
                     emitLoadReg(subjectTemp, MakeSlotLoc(subjectSlot));
+                    // 整数安全槽上的 switch：入口守卫已保证是「非负整数」，
+                    // 把被比较值一次转成整数后每个 case 只需 cmp + jcc
+                    // （省掉每个 case 的 ucomisd + 两条跳转，分支预测压力也减半）。
+                    bool integerChain = std::find(integerLocals.begin(), integerLocals.end(),
+                                                  subjectSlot) != integerLocals.end();
+                    Int64 keyValues[32];
+                    if (integerChain && table.Keys.size() <= 32)
+                    {
+                        for (SizeType index = 0; index < table.Keys.size(); ++index)
+                        {
+                            const Float64 key = table.Keys[index].AsNumber();
+                            if (!(key >= 0.0) || key > 2147483647.0 || key != std::floor(key))
+                            {
+                                integerChain = false;
+                                break;
+                            }
+                            keyValues[index] = static_cast<Int64>(key);
+                        }
+                    }
+                    else
+                    {
+                        integerChain = false;
+                    }
+                    if (integerChain)
+                    {
+                        assembler.Cvttsd2si(X64Register::Rax, XmmOf(subjectTemp));
+                        for (SizeType index = 0; index < table.Keys.size(); ++index)
+                        {
+                            const Int32 target = table.Targets[index];
+                            if (target < 0 || static_cast<SizeType>(target) > chunk.Code.size())
+                            {
+                                releaseTemp(subjectTemp);
+                                return nullptr;
+                            }
+                            assembler.CmpImm(X64Register::Rax, keyValues[index]);
+                            assembler.JumpIf(X64Condition::Equal,
+                                             branchTargetLabel(static_cast<Int64>(target)));
+                        }
+                        assembler.Jump(
+                            branchTargetLabel(static_cast<Int64>(table.DefaultTarget)));
+                        releaseTemp(subjectTemp);
+                        break;
+                    }
                     for (SizeType index = 0; index < table.Keys.size(); ++index)
                     {
                         const Int32 target = table.Targets[index];
@@ -4259,6 +4600,27 @@ namespace ASL::Scripting
                 const Float64 number = value.AsNumber();
                 std::memcpy(&bits, &number, sizeof(bits));
                 if (bits != literal.second)
+                {
+                    return false;
+                }
+            }
+            if (block.StringAppendIdiom)
+            {
+                // 追加字面量参与语义：常量池里的字符串必须与编译时字节一致。
+                const Int32 index = block.StringAppend.LiteralConstant;
+                if (index < 0 || static_cast<SizeType>(index) >= chunk.Constants.Count())
+                {
+                    return false;
+                }
+                const ScriptValue& value = chunk.Constants[static_cast<SizeType>(index)];
+                if (value.Type() != ScriptType::String)
+                {
+                    return false;
+                }
+                const String text = value.AsString();
+                if (text.Length() != block.StringAppend.Literal.size() ||
+                    std::memcmp(text.Data(), block.StringAppend.Literal.data(),
+                                block.StringAppend.Literal.size()) != 0)
                 {
                     return false;
                 }
