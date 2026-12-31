@@ -96,6 +96,17 @@
   <main id="content">
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
+<h2 id="2027-01-01jit-第五批对象字段值常驻寄存器--写回屏障">2027-01-01（JIT 第五批：对象字段值常驻寄存器 + 写回屏障）</h2>
+<ul><li><strong>字段值常驻 XMM</strong>（<code>ScriptJitBlock::ResidentFields</code> + <code>AddFieldGlobalConst</code>）：循环内</li></ul>
+<p><code>o.x = o.x + 1</code> 由「读载荷 → 加 → 写载荷」三条访存压成<strong>一条寄存器加法</strong>——原生入口 把 <code>FieldValues[i]</code> 指向的载荷装进 XMM0/XMM1（槽寄存器占用 XMM3..5，互不冲突）， 循环体内只做 <code>addsd</code>，出口由<strong>写回屏障</strong>统一刷回对象内存。</p>
+<ul><li><strong>写回屏障覆盖全部退出路径</strong>：正常退出、预算让出（<code>ExitIp=-1</code>）、deopt 都经过 <code>epilogue</code>，</li></ul>
+<p>在回写槽快照之前先把常驻字段写回，因此解释器接手时看到的一定是最新值。</p>
+<ul><li><strong>别名安全</strong>：编译期拒绝「同一 (全局槽, 键) 出现两次」的循环；运行期入口守卫再校验各绑定</li></ul>
+<p>解析出的字段地址<strong>两两不同</strong>（<code>o.x</code> 与 <code>p.x</code> 指向同一对象、同一对象同一字段）， 不满足即 deopt 回解释器，避免两次累加各自写回同一格而丢掉一次。</p>
+<ul><li><strong>性能</strong>：<code>object_update</code> 优化模式 <strong>0.301 → 0.090 ms（3.3x）</strong>，相对 V8 由 6.8x 收窄到</li></ul>
+<p><strong>2.0x</strong>（0.090 vs 0.044 ms），比一般解释模式快 28.4x、比 CPython 快 109x。</p>
+<ul><li><strong>验证</strong>：新增 4 组回归（双字段累加、同字段重复、<code>o</code>/<code>p</code> 别名、字段被改成字符串后降级），</li></ul>
+<p><code>ASL_TEST_ONLY=Script</code> <strong>1,379 checks 全过</strong>；全量 114,925 checks（8 项为既有环境/基线差异： 注册表、临时目录、.NET 日期格式差分）。</p>
 <h2 id="2026-12-31jit-第四批osr-语义澄清--直线体循环步数合并">2026-12-31（JIT 第四批：OSR 语义澄清 + 直线体循环步数合并）</h2>
 <ul><li><strong>OSR（on-stack replacement）语义</strong>：本 JIT 的热点循环切换本身就是 OSR——回边计数达到</li></ul>
 <p><code>SetJitHotThreshold</code> 后在<strong>当前执行点</strong>编译，把局部/全局槽快照进 <code>ScriptJitCallFrame::Slots</code>、 原生循环从循环头继续执行，<code>ExitIp</code> 回写后解释器从退出点接着跑；不丢失当前迭代的副作用， 也不需要重建解释器栈。退出路径分三类：正常退出（条件不成立/<code>break</code>）、预算让出 （<code>ExitIp = -1</code>，回循环头继续）、入口守卫失败（回退解释器并累计 deopt）。</p>

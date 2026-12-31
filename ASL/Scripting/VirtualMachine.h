@@ -823,6 +823,22 @@ namespace ASL::Scripting
                     }
                     jitFieldValues[index] = field;
                 }
+                // 字段值常驻寄存器时要求各绑定解析出的地址两两不同，
+                // 否则两次累加会各自写回同一格、丢掉其中一次。
+                if (numeric && block.ResidentFields)
+                {
+                    for (SizeType left = 0; left < fieldCount && numeric; ++left)
+                    {
+                        for (SizeType right = left + 1; right < fieldCount; ++right)
+                        {
+                            if (jitFieldValues[left] == jitFieldValues[right])
+                            {
+                                numeric = false;
+                                break;
+                            }
+                        }
+                    }
+                }
             }
             // 数组绑定：必须是 Array、长度不小于下标上界、前 CheckCount 个元素都是 Number。
             // 满足后原生代码里 idx ∈ [0, CheckCount) 必然合法，可省掉边界与类型检查。

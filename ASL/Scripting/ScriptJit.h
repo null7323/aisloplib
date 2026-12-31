@@ -155,6 +155,15 @@ namespace ASL::Scripting
         };
         /// <summary>对象字段绑定表；下标与生成代码里的字段槽号一致。</summary>
         std::vector<FieldBinding> Fields;
+        /// <summary>
+        /// 字段值是否常驻 XMM 寄存器（循环内不读写内存，出口统一写回）。
+        /// </summary>
+        /// <remarks>
+        /// 常驻的前提是同一循环内各绑定解析出的字段地址两两不同（运行期在入口守卫里校验），
+        /// 且区域内没有调用或其它可能观察该字段的访存，因此可以把「读-加-写」压成一条加法，
+        /// 只在原生入口装填、在出口（含让出与 deopt 路径）统一写回。
+        /// </remarks>
+        bool ResidentFields = false;
         /// <summary>原生代码直接读写的数组绑定（入口守卫解析元素首地址）。</summary>
         struct ArrayBinding final
         {
@@ -526,6 +535,35 @@ namespace ASL::Scripting
                 if (found == arraySlotKeys.end()) { return -1; }
                 return static_cast<Int32>(found - arraySlotKeys.begin());
             };
+
+            // ---- 字段绑定预扫描 ----
+            // 提前确定循环内 AddFieldGlobalConst 的顺序与常量，便于在原生入口一次性把字段值
+            // 装进 XMM 寄存器（循环体内只剩一条加法），出口统一写回形成写回屏障。
+            std::vector<ScriptJitBlock::FieldBinding> fieldPlan;
+            for (SizeType index = 0; index < regionLength; ++index)
+            {
+                const Instruction& probe = chunk.Code[headerIp + index];
+                if (probe.Op != OpCode::AddFieldGlobalConst) { continue; }
+                ScriptJitBlock::FieldBinding plan;
+                plan.GlobalSlot = probe.A;
+                plan.KeyId = static_cast<UInt32>(probe.B);
+                plan.Constant = probe.C;
+                fieldPlan.push_back(plan);
+            }
+            // 同 (全局槽, 键) 出现多次时无法区分写入顺序，退化为逐次访存。
+            bool residentFields = !fieldPlan.empty() && fieldPlan.size() <= 2;
+            for (SizeType left = 0; left < fieldPlan.size() && residentFields; ++left)
+            {
+                for (SizeType right = left + 1; right < fieldPlan.size(); ++right)
+                {
+                    if (fieldPlan[left].GlobalSlot == fieldPlan[right].GlobalSlot &&
+                        fieldPlan[left].KeyId == fieldPlan[right].KeyId)
+                    {
+                        residentFields = false;
+                        break;
+                    }
+                }
+            }
 
             std::vector<std::vector<UInt8>> states(regionLength);
             std::vector<bool> reached(regionLength, false);
@@ -1410,6 +1448,35 @@ namespace ASL::Scripting
                 registerSlots.push_back(slot);
             }
             bool tempUsed[6] = {false, false, false, false, false, false};
+            // 字段值常驻寄存器：从 XMM0 起分配（槽寄存器占用 XMM3..5），
+            // 常驻期间不会被临时寄存器复用。
+            std::vector<Int32> fieldXmm(fieldPlan.size(), -1);
+            if (residentFields)
+            {
+                for (SizeType index = 0; index < fieldPlan.size(); ++index)
+                {
+                    Int32 candidate = -1;
+                    for (Int32 reg = 0; reg < 6; ++reg)
+                    {
+                        if (!reservedRegister[reg] && !tempUsed[reg])
+                        {
+                            candidate = reg;
+                            break;
+                        }
+                    }
+                    if (candidate < 0)
+                    {
+                        residentFields = false;
+                        break;
+                    }
+                    reservedRegister[candidate] = true;
+                    fieldXmm[index] = candidate;
+                }
+                if (residentFields && fieldPlan.size() != fieldXmm.size())
+                {
+                    residentFields = false;
+                }
+            }
             bool encodeFailed = false;
             auto XmmOf = [](Int32 index) noexcept
             { return static_cast<X64XmmRegister>(index); };
@@ -2094,6 +2161,20 @@ namespace ASL::Scripting
                 }
             }
 
+            // 字段值装填：只在原生入口执行一次（回边目标是 headerLander，不经过这里），
+            // 循环体内因此只剩寄存器加法，出口由写回屏障统一刷回对象内存。
+            if (residentFields)
+            {
+                for (SizeType index = 0; index < fieldXmm.size(); ++index)
+                {
+                    if (fieldXmm[index] < 0) { continue; }
+                    assembler.Mov(X64Register::Rax, X64Memory::At(argRegister, 40));
+                    assembler.Mov(X64Register::Rax,
+                                  X64Memory::At(X64Register::Rax, index * 8));
+                    assembler.Movsd(XmmOf(fieldXmm[index]),
+                                    X64Memory::At(X64Register::Rax, ValuePayloadOffset));
+                }
+            }
             SizeType i = 0;
             while (i < regionLength)
             {
@@ -2858,6 +2939,15 @@ namespace ASL::Scripting
                     binding.KeyId = static_cast<UInt32>(in.B);
                     binding.Constant = constantIndex;
                     fieldBindings.push_back(binding);
+                    if (residentFields && bindingIndex >= 0 &&
+                        bindingIndex < static_cast<Int32>(fieldXmm.size()) &&
+                        fieldXmm[static_cast<SizeType>(bindingIndex)] >= 0)
+                    {
+                        // 字段值常驻 XMM：循环内只剩一条加法，出口统一写回。
+                        assembler.Addsd(XmmOf(fieldXmm[static_cast<SizeType>(bindingIndex)]),
+                                        ConstantMemory(constantIndex));
+                        break;
+                    }
                     const Int32 temp = acquireTemp();
                     if (encodeFailed) { return nullptr; }
                     // RAX = FieldValues[绑定下标]；字段载荷在 ScriptValue 偏移 8，
@@ -3123,6 +3213,20 @@ namespace ASL::Scripting
             assembler.Mov(X64Memory::At(argRegister, 16), X64Register::Rax);
 
             (void)assembler.BindLabel(epilogueLabel);
+            // 写回屏障：所有退出路径（正常退出、预算让出、deopt）都经过这里，
+            // 先把常驻寄存器的字段值写回对象内存，再回写槽快照。
+            if (residentFields)
+            {
+                for (SizeType index = 0; index < fieldXmm.size(); ++index)
+                {
+                    if (fieldXmm[index] < 0) { continue; }
+                    assembler.Mov(X64Register::Rax, X64Memory::At(argRegister, 40));
+                    assembler.Mov(X64Register::Rax,
+                                  X64Memory::At(X64Register::Rax, index * 8));
+                    assembler.Movsd(X64Memory::At(X64Register::Rax, ValuePayloadOffset),
+                                    XmmOf(fieldXmm[index]));
+                }
+            }
             for (Int32 slot : registerSlots)
             {
                 const Int32 xmmIndex = slotXmm[static_cast<SizeType>(slot)];
@@ -3163,6 +3267,7 @@ namespace ASL::Scripting
             block->LocalSlotBase = localSlotBase;
             block->GlobalSlotCount = globalSlotCount;
             block->Fields = std::move(fieldBindings);
+            block->ResidentFields = residentFields;
             block->Inlines = std::move(inlines);
             block->CaptureCellCount = captureCellCount;
             std::vector<ScriptJitBlock::ArrayBinding> arrayBindings;
