@@ -290,7 +290,44 @@ engine.ResetJitCache();</code></pre>
 <ul><li>新增 <code>TestScriptFusionOptimizations</code>：双模式结果对照（<code>for</code>/<code>while</code>/嵌套/switch/步进 2 循环/</li></ul>
 <p>Lua/Python/后缀自增/数组/对象/字符串别名/字段字符串/零参脚本与宿主调用/预算边界 1..60）， 覆盖所有融合指令与回退路径；扩展差分与预算探针在 AVX2 与 SSE2 路径 0 差异。</p>
 <ul><li>全量 <code>debug</code> / <code>release</code>：114,656（release）/ 114,658（debug）项检查，仅保留 7 项既有环境失败</li></ul>
-<p>（1 注册表 + 6 临时目录 IO），新增轮次零失败。</p></article>
+<p>（1 注册表 + 6 临时目录 IO），新增轮次零失败。</p>
+<h2 id="13-脚本堆的垃圾回收2027-01-01">13. 脚本堆的垃圾回收（2027-01-01）</h2>
+<p>脚本侧的堆对象（数组、对象、函数、闭包环境）都驻留在 <code>ScriptRuntime</code> 的句柄池里， 此前只追加不回收；长时间运行的脚本内存随分配次数单调增长。本节说明现在提供的 <strong>可开关标记-清除 + 压缩</strong>，以及它为什么是非移动的。</p>
+<h3 id="131-开关与用法">13.1 开关与用法</h3>
+<pre><code class="language-cpp">ASL::Scripting::ScriptEngine engine;
+engine.SetGarbageCollectorEnabled(true, 65536);   // 默认关闭；第二个参数是分配阈值
+// ... 执行脚本 ...
+engine.CollectGarbage();                          // 也可以显式触发一轮
+const auto&amp; stats = engine.GcStatistics();        // Collections / LiveArrays / Reclaimed* / PoolCapacity</code></pre>
+<ul><li><strong>默认关闭</strong>：关闭时四个池只追加，行为与旧版完全一致（VM 主循环只多一次布尔判断）。</li><li><strong>阈值自适应</strong>：一轮回收后阈值取 <code>live * 2 + 1024</code>（下限 4096），避免在存活量边界上抖动；</li></ul>
+<p><code>threshold = 0</code> 表示只允许显式回收。</p>
+<ul><li><strong>宿主持有句柄时必须固定</strong>：<code>engine.PinValue(value)</code> / <code>UnpinValue(value)</code>。固定根放在</li></ul>
+<p><code>pinnedRoots</code> 里，回收时与全局表一起被标记。</p>
+<h3 id="132-安全点与根集合">13.2 安全点与根集合</h3>
+<ul><li><strong>安全点</strong>：<code>VirtualMachine::DispatchLoop</code> 每条指令边界检查 <code>runtime.GcPending()</code>。此处操作数</li></ul>
+<p>栈就是全部活跃根，不会在 <code>DUP2</code> 与写回之间回收半成品；JIT 原生循环内部没有安全点， 因此原生代码执行期间不会触发回收，寄存器里的对象地址始终有效。</p>
+<ul><li><strong>根</strong>：固定根、全局槽（<code>ScriptGlobals::Slots</code>）与名字键控全局值（<code>DynamicValues</code>）、额外根</li></ul>
+<p>（<code>AddGcRoot</code>），以及虚拟机注册的根访问器——操作数栈、栈顶缓存 <code>lastPopped</code>、 <strong>各调用帧的 <code>Environment</code> 与 <code>LocalEnvironment</code></strong>。最后一项不能省：闭包把局部变量提升到 环境后，帧里的 <code>LocalEnvironment</code> 句柄往往是该环境唯一的直接引用，漏标就会被回收复用。</p>
+<ul><li><strong>嵌套执行的根链</strong>：脚本 → 宿主回调 → 脚本（<code>ScriptEngine::Invoke</code>）时会新建一个虚拟机实例，</li></ul>
+<p>新实例的根访问器把上一个实例的访问器串成链（<code>BeginGcRoots</code>/<code>EndGcRoots</code>），因此内层回收 仍然会标记外层暂停中的操作数栈与帧环境。</p>
+<ul><li>标记阶段用显式工作栈（对象栈 + 环境栈）而不是递归，深链与自引用环都不会爆栈。</li></ul>
+<h3 id="133-压缩为什么是非移动的">13.3 压缩为什么是非移动的</h3>
+<p>JIT 编译产物缓存了 <code>ScriptJitCallFrame::ArrayItems</code> / <code>FieldValues</code> / <code>CaptureCells</code> 这类<strong>宿主容器内部指针</strong>，宿主持有的 <code>ScriptValue</code> 也依赖句柄稳定（重新编号会让两者全部失效）， 所以回收器<strong>不搬动对象、不重编号句柄</strong>。压缩体现在四处：</p>
+<ol><li>空闲槽进入空闲链复用（分配优先取链头），回收后的一轮里池不再增长；</li><li><strong>尾部空槽裁剪</strong>（<code>TrimPoolTail</code>）：只裁池尾连续的空闲槽，四个池共享一轮的裁剪预算；</li><li>池缓冲与存活数组元素缓冲的 <code>shrink_to_fit</code>，且只在「容量 &gt; 2 × 长度 + 8」时才收缩，</li></ol>
+<p>避免每轮对全部存活对象做一次重分配；</p>
+<ol><li>每个池配一张与池平行的<strong>空闲位图</strong>：清扫只回收「未标记且未释放」的槽（否则同一空槽会被</li></ol>
+<p>反复入链，形成重复下标），分配时校验空闲链下标（越界 / 已复用即跳过），裁剪因此不必线性 搜索空闲链。</p>
+<h3 id="134-实测">13.4 实测</h3>
+<p>同机同轮、中位数、阈值 4096，脚本里每轮迭代都丢弃一个堆对象：</p>
+<div class="table-wrap"><table><thead><tr><th>用例（20 万次分配）</th><th>GC 关闭</th><th>GC 开启</th><th>比值</th></tr></thead><tbody>
+<tr><td>数组 churn</td><td>52.8 ms / 池 200,005 槽</td><td>49.1 ms / 池 4,103 槽</td><td>0.93x</td></tr>
+<tr><td>对象 churn</td><td>84.1 ms / 池 200,005 槽</td><td>62.3 ms / 池 4,103 槽</td><td>0.74x</td></tr>
+<tr><td>闭包 churn</td><td>38.2 ms</td><td>28.2 ms</td><td>0.74x</td></tr>
+</tbody></table></div>
+<p>即「回收开销」被「工作集不膨胀」的缓存收益抵掉，对象与闭包的 churn 反而更快； 数组 churn 在批间有 ±10% 抖动，稳定在 0.93~1.0x。</p>
+<p><strong>关闭时的开销</strong>：GC 关闭时分配路径只多一次 <code>gcEnabled</code> 判断（空闲链、空闲位图都不维护）， <code>scriptbench</code> 的解释器基准与上一版逐项交替对照在 ±5% 内（<code>object field</code> 5.8~6.1 vs 5.4~6.0 ms、 <code>array index</code> 12.2~12.5 vs 12.3~12.6 ms、<code>closure counter</code> 12.6~13.5 vs 14.7~15.1 ms、 <code>for-of</code> 7.6~7.8 vs 7.4~7.9 ms）。</p>
+<h3 id="135-验证">13.5 验证</h3>
+<p>新增 7 组回归（<code>Batch_ScriptJit</code> 的「垃圾回收」小节）：开关与显式回收、churn 存活量有界、 自引用环回收、闭包捕获的数组存活、帧提升环境的闭包存活、固定根存活、嵌套执行（脚本 → 宿主 回调 → 脚本）时外层帧局部数组存活、以及 GC 开启后循环 JIT 结果不变。 <code>ASL_TEST_ONLY=Script</code> 1,409 checks 全过；全量 114,955 checks，仅 8 项既有环境差异。</p></article>
     <nav class="pager"><a class="prev" href="gui.html"><small>上一页</small>‹ GUI</a><a class="next" href="extensions.html"><small>下一页</small>扩展 ›</a></nav>
     <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
   </main>

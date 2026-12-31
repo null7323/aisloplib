@@ -203,6 +203,48 @@ namespace ASL::Scripting
             jitCache.Clear();
         }
 
+        /// <summary>
+        /// 启用或关闭脚本堆垃圾回收（标记-清除 + 空闲槽复用 + 压缩）。
+        /// </summary>
+        /// <param name="enabled">启用为 true；默认关闭（池只追加，行为与旧版一致）。</param>
+        /// <param name="threshold">自动回收阈值（累计分配次数，0 表示只允许显式回收）。</param>
+        /// <remarks>
+        /// 启用后，数组 / 对象 / 函数 / 闭包环境里不可达的槽会被回收复用，池容量随之压缩。
+        /// 宿主持有的句柄（回调、绑定对象等）必须先 <see cref="PinValue"/>，否则槽位被复用后
+        /// 宿主会读到不相干的对象。
+        /// </remarks>
+        void SetGarbageCollectorEnabled(bool enabled, UInt64 threshold = 65536) noexcept
+        {
+            runtime.SetGarbageCollectorEnabled(enabled);
+            runtime.SetGcThreshold(enabled ? threshold : 0);
+        }
+
+        /// <summary>垃圾回收是否启用。</summary>
+        /// <returns>启用时返回 true。</returns>
+        [[nodiscard]] bool GarbageCollectorEnabled() const noexcept
+        {
+            return runtime.GarbageCollectorEnabled();
+        }
+
+        /// <summary>立即执行一轮标记-清除（未启用 GC 时返回 false）。</summary>
+        /// <returns>执行了回收返回 true。</returns>
+        bool CollectGarbage() { return runtime.CollectGarbage(); }
+
+        /// <summary>把值固定为 GC 根（宿主持有句柄时必须调用）。</summary>
+        /// <param name="value">要固定的值。</param>
+        void PinValue(const ScriptValue& value) { runtime.PinValue(value); }
+
+        /// <summary>取消固定。</summary>
+        /// <param name="value">要取消固定的值。</param>
+        void UnpinValue(const ScriptValue& value) { runtime.UnpinValue(value); }
+
+        /// <summary>垃圾回收统计。</summary>
+        /// <returns>统计引用。</returns>
+        [[nodiscard]] const ScriptRuntime::ScriptGcStatistics& GcStatistics() const noexcept
+        {
+            return runtime.GcStatistics();
+        }
+
         /// <summary>设置单次执行的最大指令数。</summary>
         /// <param name="limit">步数上限。</param>
         void SetMaxSteps(SizeType limit) noexcept { runtime.SetMaxSteps(limit); }

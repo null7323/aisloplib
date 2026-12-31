@@ -528,6 +528,17 @@ namespace ASL::Scripting
             }
         }
 
+        /// <summary>全部槽值（垃圾回收的根遍历用）。</summary>
+        /// <returns>槽值数组引用。</returns>
+        [[nodiscard]] const std::vector<ScriptValue>& Slots() const noexcept { return slots; }
+
+        /// <summary>按名字键控的全局值（垃圾回收的根遍历用）。</summary>
+        /// <returns>名字键控值数组引用。</returns>
+        [[nodiscard]] const std::vector<ScriptValue>& DynamicValues() const noexcept
+        {
+            return dynamicValues;
+        }
+
         /// <summary>读槽（按当前绑定名字表把槽 id 解析成名字，再到名字键控的
         /// 全局存储取值 —— 跨模块 / 跨执行的全局以名字为持久键）。</summary>
         /// <param name="slot">槽下标（模块本地名字 id）。</param>
@@ -996,7 +1007,8 @@ namespace ASL::Scripting
         /// <returns>数组值。</returns>
         [[nodiscard]] ScriptValue CreateArray(const ScriptValue* items, SizeType count)
         {
-            ScriptArray array;
+            const UInt32 handle = AllocateArraySlot();
+            ScriptArray& array = arrays[handle];
             if (items != nullptr && count != 0)
             {
                 array.Items.reserve(count);
@@ -1005,8 +1017,6 @@ namespace ASL::Scripting
                     array.Items.push_back(items[i]);
                 }
             }
-            const UInt32 handle = static_cast<UInt32>(arrays.size());
-            arrays.push_back(std::move(array));
             ScriptValue value;
             value.HandleAssign(ScriptType::Array, handle);
             return value;
@@ -1052,12 +1062,276 @@ namespace ASL::Scripting
         /// <returns>对象值。</returns>
         [[nodiscard]] ScriptValue CreateObject()
         {
-            const UInt32 handle = static_cast<UInt32>(objects.size());
-            objects.emplace_back();
+            const UInt32 handle = AllocateObjectSlot();
             ScriptValue value;
             value.HandleAssign(ScriptType::Object, handle);
             return value;
         }
+
+        // ====================================================================
+        //  垃圾回收（可开关的标记-清除 + 空闲槽复用 + 压缩）
+        // ====================================================================
+
+        /// <summary>垃圾回收统计。</summary>
+        struct ScriptGcStatistics final
+        {
+            /// <summary>已完成的回收轮数。</summary>
+            UInt64 Collections = 0;
+            /// <summary>累计回收的数组槽数量。</summary>
+            UInt64 ReclaimedArrays = 0;
+            /// <summary>累计回收的对象槽数量。</summary>
+            UInt64 ReclaimedObjects = 0;
+            /// <summary>累计回收的函数槽数量。</summary>
+            UInt64 ReclaimedFunctions = 0;
+            /// <summary>累计回收的闭包环境槽数量。</summary>
+            UInt64 ReclaimedEnvironments = 0;
+            /// <summary>压缩时释放的尾部槽数量。</summary>
+            UInt64 TrimmedSlots = 0;
+            /// <summary>当前存活的数组数量。</summary>
+            SizeType LiveArrays = 0;
+            /// <summary>当前存活的对象数量。</summary>
+            SizeType LiveObjects = 0;
+            /// <summary>当前存活的函数数量。</summary>
+            SizeType LiveFunctions = 0;
+            /// <summary>当前存活的闭包环境数量。</summary>
+            SizeType LiveEnvironments = 0;
+            /// <summary>四个池的当前容量合计（压缩后应显著下降）。</summary>
+            SizeType PoolCapacity = 0;
+        };
+
+        /// <summary>是否启用垃圾回收（默认关闭；关闭时池只追加、行为与旧版一致）。</summary>
+        /// <param name="enabled">启用为 true。</param>
+        void SetGarbageCollectorEnabled(bool enabled) noexcept { gcEnabled = enabled; }
+
+        /// <summary>垃圾回收是否启用。</summary>
+        /// <returns>启用时返回 true。</returns>
+        [[nodiscard]] bool GarbageCollectorEnabled() const noexcept { return gcEnabled; }
+
+        /// <summary>设置自动回收阈值（累计分配次数）。</summary>
+        /// <param name="allocations">阈值；0 表示不自动回收，只能显式调用。</param>
+        void SetGcThreshold(UInt64 allocations) noexcept { gcThreshold = allocations; }
+
+        /// <summary>
+        /// 把一个值固定为 GC 根：宿主持有的句柄（回调、绑定对象等）必须固定，
+        /// 否则一旦回收，句柄槽会被后续分配复用，宿主侧就会读到不相干的对象。
+        /// </summary>
+        /// <param name="value">要固定的值（按句柄与类型匹配）。</param>
+        void PinValue(const ScriptValue& value) { pinnedRoots.push_back(value); }
+
+        /// <summary>取消固定（按句柄与类型移除一条记录）。</summary>
+        /// <param name="value">要取消固定的值。</param>
+        void UnpinValue(const ScriptValue& value)
+        {
+            for (SizeType index = 0; index < pinnedRoots.size(); ++index)
+            {
+                if (pinnedRoots[index].Type() == value.Type() &&
+                    pinnedRoots[index].HandleValue() == value.HandleValue())
+                {
+                    pinnedRoots.erase(pinnedRoots.begin() + static_cast<std::ptrdiff_t>(index));
+                    return;
+                }
+            }
+        }
+
+        /// <summary>已固定的根数量。</summary>
+        /// <returns>根数量。</returns>
+        [[nodiscard]] SizeType PinnedRootCount() const noexcept { return pinnedRoots.size(); }
+
+        /// <summary>
+        /// 注册额外的根访问器：虚拟机用它把操作数栈、帧局部窗口、栈顶缓存等内部根
+        /// 交给回收器；访问器内部调用 <see cref="MarkValue"/> 逐个标记。
+        /// </summary>
+        /// <param name="visitor">访问器函数指针（可为 nullptr 取消注册）。</param>
+        /// <param name="context">传给访问器的上下文（通常是虚拟机实例）。</param>
+        void SetGcRootVisitor(void (*visitor)(void* context, ScriptRuntime& runtime),
+                              void* context) noexcept
+        {
+            gcRootVisitor = visitor;
+            gcRootVisitorContext = context;
+        }
+
+        /// <summary>是否已请求回收（分配超过阈值时置位，由虚拟机在安全点触发）。</summary>
+        /// <returns>需要回收时返回 true。</returns>
+        [[nodiscard]] bool GcPending() const noexcept { return gcEnabled && gcPending; }
+
+        /// <summary>当前根访问器（嵌套执行时由内层保存、退出时恢复，形成根链）。</summary>
+        /// <returns>访问器函数指针；未注册时为 nullptr。</returns>
+        [[nodiscard]] void (*GcRootVisitorFn() const noexcept)(void*, ScriptRuntime&)
+        {
+            return gcRootVisitor;
+        }
+
+        /// <summary>当前根访问器的上下文。</summary>
+        /// <returns>上下文指针。</returns>
+        [[nodiscard]] void* GcRootVisitorContext() const noexcept { return gcRootVisitorContext; }
+
+        /// <summary>标记一个值可达的全部堆对象（回收器内部与根访问器使用）。</summary>
+        /// <param name="value">根值。</param>
+        void MarkValue(const ScriptValue& value)
+        {
+            markStack.push_back(value);
+            DrainMarks();
+        }
+
+        /// <summary>
+        /// 标记一个闭包环境为根（虚拟机用它保护调用帧正在使用的环境，
+        /// 环境句柄并不是 <c>ScriptValue</c>，所以不能走 <see cref="MarkValue"/>）。
+        /// </summary>
+        /// <param name="environment">环境句柄；无效句柄直接忽略。</param>
+        void MarkEnvironment(UInt32 environment)
+        {
+            if (environment == InvalidEnvironment || environment >= environments.size() ||
+                environment >= environmentMarks.size() || environmentMarks[environment] != 0)
+            {
+                return;
+            }
+            environmentWork.push_back(environment);
+            DrainMarks();
+        }
+
+        /// <summary>当前统计快照。</summary>
+        /// <returns>统计引用。</returns>
+        [[nodiscard]] const ScriptGcStatistics& GcStatistics() const noexcept
+        {
+            return gcStatistics;
+        }
+
+        /// <summary>
+        /// 执行一轮标记-清除 + 压缩：标记从根可达的数组 / 对象 / 函数 / 闭包环境，
+        /// 未标记的槽被清空并进入空闲链复用，尾部空槽被裁掉，存活数组元素缓冲收缩。
+        /// </summary>
+        /// <returns>真正执行了回收返回 true（未启用 GC 时返回 false）。</returns>
+        bool CollectGarbage()
+        {
+            if (!gcEnabled)
+            {
+                return false;
+            }
+            gcPending = false;
+            gcAllocations = 0;
+            gcStatistics.LiveArrays = 0;
+            gcStatistics.LiveObjects = 0;
+            gcStatistics.LiveFunctions = 0;
+            gcStatistics.LiveEnvironments = 0;
+            arrayMarks.assign(arrays.size(), 0);
+            objectMarks.assign(objects.size(), 0);
+            functionMarks.assign(functions.size(), 0);
+            environmentMarks.assign(environments.size(), 0);
+            // 空闲位图与池同步（分配 / 压缩都会维护它，这里只做防御性补齐）
+            arrayFree.resize(arrays.size(), 0);
+            objectFree.resize(objects.size(), 0);
+            functionFree.resize(functions.size(), 0);
+            environmentFree.resize(environments.size(), 0);
+            markStack.clear();
+            environmentWork.clear();
+            for (const ScriptValue& root : pinnedRoots) { MarkValue(root); }
+            for (const ScriptValue& value : globals.Slots()) { MarkValue(value); }
+            for (const ScriptValue& value : globals.DynamicValues()) { MarkValue(value); }
+            for (const ScriptValue& value : gcExtraRoots) { MarkValue(value); }
+            if (gcRootVisitor != nullptr) { gcRootVisitor(gcRootVisitorContext, *this); }
+            DrainMarks();
+            // ---- 清扫：未标记的槽清空并进入空闲链 ----
+            for (SizeType handle = 0; handle < arrays.size(); ++handle)
+            {
+                if (arrayMarks[handle] != 0)
+                {
+                    ++gcStatistics.LiveArrays;
+                    // 压缩：存活数组的元素缓冲余量过大时收缩，避免每轮全量重分配。
+                    if (arrays[handle].Items.capacity() > arrays[handle].Items.size() * 2 + 8)
+                    {
+                        arrays[handle].Items.shrink_to_fit();
+                    }
+                    continue;
+                }
+                if (arrayFree[handle] != 0)
+                {
+                    continue;
+                }
+                arrays[handle] = ScriptArray{};
+                arrayFree[handle] = 1;
+                freeArrays.push_back(static_cast<UInt32>(handle));
+                ++gcStatistics.ReclaimedArrays;
+            }
+            for (SizeType handle = 0; handle < objects.size(); ++handle)
+            {
+                if (objectMarks[handle] != 0)
+                {
+                    ++gcStatistics.LiveObjects;
+                    continue;
+                }
+                if (objectFree[handle] != 0)
+                {
+                    continue;
+                }
+                objects[handle] = ScriptObject{};
+                objectFree[handle] = 1;
+                freeObjects.push_back(static_cast<UInt32>(handle));
+                ++gcStatistics.ReclaimedObjects;
+            }
+            for (SizeType handle = 0; handle < functions.size(); ++handle)
+            {
+                if (functionMarks[handle] != 0)
+                {
+                    ++gcStatistics.LiveFunctions;
+                    continue;
+                }
+                if (functionFree[handle] != 0)
+                {
+                    continue;
+                }
+                functions[handle] = FunctionInfo{};
+                functionFree[handle] = 1;
+                freeFunctions.push_back(static_cast<UInt32>(handle));
+                ++gcStatistics.ReclaimedFunctions;
+            }
+            for (SizeType handle = 0; handle < environments.size(); ++handle)
+            {
+                if (environmentMarks[handle] != 0)
+                {
+                    ++gcStatistics.LiveEnvironments;
+                    if (environments[handle].capacity() > environments[handle].size() * 2 + 8)
+                    {
+                        environments[handle].shrink_to_fit();
+                    }
+                    continue;
+                }
+                if (environmentFree[handle] != 0)
+                {
+                    continue;
+                }
+                environments[handle].clear();
+                environments[handle].shrink_to_fit();
+                environmentFree[handle] = 1;
+                freeEnvironments.push_back(static_cast<UInt32>(handle));
+                ++gcStatistics.ReclaimedEnvironments;
+            }
+            // ---- 压缩：裁掉尾部空槽（空闲链里对应下标在分配时校验后跳过） ----
+            gcStatistics.TrimmedSlots += TrimPoolTail(arrays, arrayFree, gcTrimBudget);
+            gcStatistics.TrimmedSlots += TrimPoolTail(objects, objectFree, gcTrimBudget);
+            gcStatistics.TrimmedSlots += TrimPoolTail(functions, functionFree, gcTrimBudget);
+            gcStatistics.TrimmedSlots += TrimPoolTail(environments, environmentFree, gcTrimBudget);
+            gcStatistics.PoolCapacity = arrays.capacity() + objects.capacity() +
+                                        functions.capacity() + environments.capacity();
+            ++gcStatistics.Collections;
+            // 阈值自适应：下一轮在存活量的 2 倍附近触发，避免抖动。
+            if (gcThreshold != 0)
+            {
+                const UInt64 live = static_cast<UInt64>(gcStatistics.LiveArrays +
+                                                       gcStatistics.LiveObjects +
+                                                       gcStatistics.LiveFunctions +
+                                                       gcStatistics.LiveEnvironments);
+                const UInt64 next = live * 2 + 1024;
+                gcThreshold = next < gcMinimumThreshold ? gcMinimumThreshold : next;
+            }
+            return true;
+        }
+
+        /// <summary>追加一个额外的临时根（宿主在一次调用期间临时持有的值）。</summary>
+        /// <param name="value">值。</param>
+        void AddGcRoot(const ScriptValue& value) { gcExtraRoots.push_back(value); }
+
+        /// <summary>清空额外根（通常在返回宿主前清除）。</summary>
+        void ClearGcRoots() { gcExtraRoots.clear(); }
 
         /// <summary>创建带初始字段的对象（对象字面量快路径；键为名字表 id）。</summary>
         /// <param name="keyIds">键的名字表 id 数组。</param>
@@ -1104,8 +1378,8 @@ namespace ASL::Scripting
         /// <returns>环境句柄。</returns>
         [[nodiscard]] UInt32 CreateEnvironment(const std::vector<ScriptValue>& cells)
         {
-            const UInt32 handle = static_cast<UInt32>(environments.size());
-            environments.push_back(cells);
+            const UInt32 handle = AllocateEnvironmentSlot();
+            environments[handle] = cells;
             return handle;
         }
 
@@ -1171,8 +1445,8 @@ namespace ASL::Scripting
         /// <returns>函数值。</returns>
         [[nodiscard]] ScriptValue CreateFunction(const FunctionInfo& info)
         {
-            const UInt32 handle = static_cast<UInt32>(functions.size());
-            functions.push_back(info);
+            const UInt32 handle = AllocateFunctionSlot();
+            functions[handle] = info;
             ScriptValue value;
             value.HandleAssign(ScriptType::Function, handle);
             return value;
@@ -2259,6 +2533,277 @@ namespace ASL::Scripting
         std::vector<HostFunction> hostFunctions;
         /// <summary>字段 <c>globals</c>（全局表）。</summary>
         ScriptGlobals globals;
+
+        // ------------------------------------------------------------------
+        //  垃圾回收内部状态
+        // ------------------------------------------------------------------
+    public:
+        /// <summary>分配一个数组槽（优先复用空闲槽，并按阈值请求回收）。</summary>
+        /// <returns>槽下标。</returns>
+        [[nodiscard]] UInt32 AllocateArraySlot()
+        {
+            if (gcEnabled)
+            {
+                ++gcAllocations;
+                RequestCollectionIfNeeded();
+            }
+            while (!freeArrays.empty())
+            {
+                const UInt32 handle = freeArrays.back();
+                freeArrays.pop_back();
+                // 压缩裁掉的尾部槽 / 已被复用的槽会在空闲链里留下失效下标
+                if (handle >= arrays.size() || arrayFree[handle] == 0)
+                {
+                    continue;
+                }
+                arrayFree[handle] = 0;
+                arrays[handle] = ScriptArray{};
+                return handle;
+            }
+            arrays.emplace_back();
+            // 位图只在启用回收时维护；中途开启时由 CollectGarbage 补齐。
+            if (gcEnabled) { arrayFree.push_back(0); }
+            return static_cast<UInt32>(arrays.size() - 1);
+        }
+
+        /// <summary>分配一个对象槽（优先复用空闲槽）。</summary>
+        /// <returns>槽下标。</returns>
+        [[nodiscard]] UInt32 AllocateObjectSlot()
+        {
+            if (gcEnabled)
+            {
+                ++gcAllocations;
+                RequestCollectionIfNeeded();
+            }
+            while (!freeObjects.empty())
+            {
+                const UInt32 handle = freeObjects.back();
+                freeObjects.pop_back();
+                if (handle >= objects.size() || objectFree[handle] == 0)
+                {
+                    continue;
+                }
+                objectFree[handle] = 0;
+                objects[handle] = ScriptObject{};
+                return handle;
+            }
+            objects.emplace_back();
+            if (gcEnabled) { objectFree.push_back(0); }
+            return static_cast<UInt32>(objects.size() - 1);
+        }
+
+        /// <summary>分配一个函数槽（优先复用空闲槽）。</summary>
+        /// <returns>槽下标。</returns>
+        [[nodiscard]] UInt32 AllocateFunctionSlot()
+        {
+            if (gcEnabled)
+            {
+                ++gcAllocations;
+                RequestCollectionIfNeeded();
+            }
+            while (!freeFunctions.empty())
+            {
+                const UInt32 handle = freeFunctions.back();
+                freeFunctions.pop_back();
+                if (handle >= functions.size() || functionFree[handle] == 0)
+                {
+                    continue;
+                }
+                functionFree[handle] = 0;
+                functions[handle] = FunctionInfo{};
+                return handle;
+            }
+            functions.emplace_back();
+            if (gcEnabled) { functionFree.push_back(0); }
+            return static_cast<UInt32>(functions.size() - 1);
+        }
+
+        /// <summary>分配一个闭包环境槽（优先复用空闲槽）。</summary>
+        /// <returns>槽下标。</returns>
+        [[nodiscard]] UInt32 AllocateEnvironmentSlot()
+        {
+            if (gcEnabled)
+            {
+                ++gcAllocations;
+                RequestCollectionIfNeeded();
+            }
+            while (!freeEnvironments.empty())
+            {
+                const UInt32 handle = freeEnvironments.back();
+                freeEnvironments.pop_back();
+                if (handle >= environments.size() || environmentFree[handle] == 0)
+                {
+                    continue;
+                }
+                environmentFree[handle] = 0;
+                environments[handle].clear();
+                return handle;
+            }
+            environments.emplace_back();
+            if (gcEnabled) { environmentFree.push_back(0); }
+            return static_cast<UInt32>(environments.size() - 1);
+        }
+
+    private:
+        /// <summary>分配计数达阈值时置「待回收」标志（由虚拟机在安全点触发）。</summary>
+        void RequestCollectionIfNeeded() noexcept
+        {
+            if (gcEnabled && gcThreshold != 0 && gcAllocations >= gcThreshold)
+            {
+                gcPending = true;
+            }
+        }
+
+        /// <summary>处理标记栈与环境工作栈，直到全部可达对象都被标记。</summary>
+        void DrainMarks()
+        {
+            while (!markStack.empty() || !environmentWork.empty())
+            {
+                if (!markStack.empty())
+                {
+                    const ScriptValue current = markStack.back();
+                    markStack.pop_back();
+                    const UInt32 handle = current.HandleValue();
+                    switch (current.Type())
+                    {
+                    case ScriptType::Array:
+                        if (handle >= arrays.size() || arrayMarks[handle] != 0) { break; }
+                        arrayMarks[handle] = 1;
+                        for (const ScriptValue& item : arrays[handle].Items)
+                        {
+                            if (item.Type() == ScriptType::Array ||
+                                item.Type() == ScriptType::Object ||
+                                item.Type() == ScriptType::Function)
+                            {
+                                markStack.push_back(item);
+                            }
+                        }
+                        break;
+                    case ScriptType::Object:
+                        if (handle >= objects.size() || objectMarks[handle] != 0) { break; }
+                        objectMarks[handle] = 1;
+                        for (SizeType index = 0; index < objects[handle].Fields.Count(); ++index)
+                        {
+                            const ScriptValue& field = objects[handle].Fields[index].Value;
+                            if (field.Type() == ScriptType::Array ||
+                                field.Type() == ScriptType::Object ||
+                                field.Type() == ScriptType::Function)
+                            {
+                                markStack.push_back(field);
+                            }
+                        }
+                        break;
+                    case ScriptType::Function:
+                        if (handle >= functions.size() || functionMarks[handle] != 0) { break; }
+                        functionMarks[handle] = 1;
+                        if (functions[handle].Environment != InvalidEnvironment)
+                        {
+                            environmentWork.push_back(functions[handle].Environment);
+                        }
+                        break;
+                    default:
+                        break;
+                    }
+                    continue;
+                }
+                const UInt32 environment = environmentWork.back();
+                environmentWork.pop_back();
+                if (environment >= environments.size() || environmentMarks[environment] != 0)
+                {
+                    continue;
+                }
+                environmentMarks[environment] = 1;
+                for (const ScriptValue& cell : environments[environment])
+                {
+                    if (cell.Type() == ScriptType::Array || cell.Type() == ScriptType::Object ||
+                        cell.Type() == ScriptType::Function)
+                    {
+                        markStack.push_back(cell);
+                    }
+                }
+            }
+        }
+
+        /// <summary>裁掉池尾部的空闲槽（压缩），返回裁掉的槽数。</summary>
+        /// <typeparam name="Pool">池元素类型。</typeparam>
+        /// <param name="pool">池。</param>
+        /// <param name="free">与池平行的空闲位图（1 表示槽已释放）。</param>
+        /// <param name="trimBudget">本轮最多裁掉的槽数（跨池共享预算）。</param>
+        /// <returns>裁掉的槽数。</returns>
+        /// <remarks>
+        /// 只裁尾部：句柄不重编号，JIT 的原生指针与宿主持有的 <c>ScriptValue</c> 才继续有效。
+        /// 被裁掉的槽在空闲链里留下的失效下标由分配路径校验后跳过。
+        /// </remarks>
+        template <typename Pool>
+        static UInt64 TrimPoolTail(Pool& pool, std::vector<UInt8>& free, UInt64& trimBudget)
+        {
+            UInt64 trimmed = 0;
+            while (!pool.empty() && trimBudget > 0 && free.back() != 0)
+            {
+                pool.pop_back();
+                free.pop_back();
+                --trimBudget;
+                ++trimmed;
+            }
+            // 元素缓冲一并收缩：压缩的意义在于把峰值容量还给分配器。
+            if (pool.capacity() > pool.size() * 2 + 64)
+            {
+                pool.shrink_to_fit();
+            }
+            return trimmed;
+        }
+
+        /// <summary>字段 <c>gcEnabled</c>（是否启用垃圾回收）。</summary>
+        bool gcEnabled = false;
+        /// <summary>字段 <c>gcPending</c>（分配超阈值，等待安全点回收）。</summary>
+        bool gcPending = false;
+        /// <summary>字段 <c>gcAllocations</c>（自上次回收以来的分配次数）。</summary>
+        UInt64 gcAllocations = 0;
+        /// <summary>字段 <c>gcThreshold</c>（自动回收阈值，0 表示只允许显式回收）。</summary>
+        UInt64 gcThreshold = 0;
+        /// <summary>字段 <c>gcMinimumThreshold</c>（自适应阈值的下限）。</summary>
+        UInt64 gcMinimumThreshold = 4096;
+        /// <summary>字段 <c>gcTrimBudget</c>（每轮压缩最多裁掉的尾部槽数）。</summary>
+        UInt64 gcTrimBudget = 65536;
+        /// <summary>字段 <c>gcStatistics</c>（回收统计）。</summary>
+        ScriptGcStatistics gcStatistics;
+        /// <summary>字段 <c>freeArrays</c>（数组空闲槽链）。</summary>
+        std::vector<UInt32> freeArrays;
+        /// <summary>字段 <c>arrayFree</c>（数组空闲位图，与池平行，1 表示已释放）。</summary>
+        std::vector<UInt8> arrayFree;
+        /// <summary>字段 <c>objectFree</c>（对象空闲位图）。</summary>
+        std::vector<UInt8> objectFree;
+        /// <summary>字段 <c>functionFree</c>（函数空闲位图）。</summary>
+        std::vector<UInt8> functionFree;
+        /// <summary>字段 <c>environmentFree</c>（闭包环境空闲位图）。</summary>
+        std::vector<UInt8> environmentFree;
+        /// <summary>字段 <c>freeObjects</c>（对象空闲槽链）。</summary>
+        std::vector<UInt32> freeObjects;
+        /// <summary>字段 <c>freeFunctions</c>（函数空闲槽链）。</summary>
+        std::vector<UInt32> freeFunctions;
+        /// <summary>字段 <c>freeEnvironments</c>（闭包环境空闲槽链）。</summary>
+        std::vector<UInt32> freeEnvironments;
+        /// <summary>字段 <c>arrayMarks</c>（数组标记位）。</summary>
+        std::vector<UInt8> arrayMarks;
+        /// <summary>字段 <c>objectMarks</c>（对象标记位）。</summary>
+        std::vector<UInt8> objectMarks;
+        /// <summary>字段 <c>functionMarks</c>（函数标记位）。</summary>
+        std::vector<UInt8> functionMarks;
+        /// <summary>字段 <c>environmentMarks</c>（闭包环境标记位）。</summary>
+        std::vector<UInt8> environmentMarks;
+        /// <summary>字段 <c>markStack</c>（标记工作栈）。</summary>
+        std::vector<ScriptValue> markStack;
+        /// <summary>字段 <c>environmentWork</c>（环境标记工作栈）。</summary>
+        std::vector<UInt32> environmentWork;
+        /// <summary>字段 <c>pinnedRoots</c>（宿主固定根）。</summary>
+        std::vector<ScriptValue> pinnedRoots;
+        /// <summary>字段 <c>gcExtraRoots</c>（临时根）。</summary>
+        std::vector<ScriptValue> gcExtraRoots;
+        /// <summary>字段 <c>gcRootVisitor</c>（虚拟机内部根访问器）。</summary>
+        void (*gcRootVisitor)(void* context, ScriptRuntime& runtime) = nullptr;
+        /// <summary>字段 <c>gcRootVisitorContext</c>（根访问器上下文）。</summary>
+        void* gcRootVisitorContext = nullptr;
+
         /// <summary>字段 <c>output</c>（输出缓冲）。</summary>
         String output;
         /// <summary>字段 <c>hostError</c>（宿主错误）。</summary>

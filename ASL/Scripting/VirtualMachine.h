@@ -173,6 +173,10 @@ namespace ASL::Scripting
         std::vector<const ScriptValue*> jitArrayItems;
         /// <summary>原生循环调用复用的捕获单元地址缓冲。</summary>
         std::vector<const ScriptValue*> jitCaptureCells;
+        /// <summary>上一个回收根访问器（嵌套执行时沿链标记，外层栈保持为根）。</summary>
+        void (*previousGcVisitor)(void*, ScriptRuntime&) = nullptr;
+        /// <summary>上一个回收根访问器的上下文。</summary>
+        void* previousGcVisitorContext = nullptr;
         /// <summary>操作数栈（局部槽窗口也在这里）。</summary>
         std::vector<ScriptValue> stack;
         /// <summary>调用帧栈。</summary>
@@ -323,6 +327,7 @@ namespace ASL::Scripting
             }
             // 记录句柄池基线：退出时回收本次执行新增的数组/对象
             runtime.BeginExecution();
+            BeginGcRoots();
             jitChunks.clear();
             jitChunkLookup.clear();
             lastJitChunk = nullptr;
@@ -341,7 +346,52 @@ namespace ASL::Scripting
             PushFrame(module.Chunks[0], 0, 0, ScriptValue::InvalidHandle,
                       ScriptValue::InvalidHandle, 0);
 
-            return DispatchLoop(result, error);
+            const bool ok = DispatchLoop(result, error);
+            EndGcRoots();
+            return ok;
+        }
+
+        /// <summary>注册本机的根访问器，并记住上一个（嵌套执行形成根链）。</summary>
+        void BeginGcRoots()
+        {
+            previousGcVisitor = runtime.GcRootVisitorFn();
+            previousGcVisitorContext = runtime.GcRootVisitorContext();
+            runtime.SetGcRootVisitor(&VisitGcRoots, this);
+        }
+
+        /// <summary>恢复上一个根访问器（嵌套执行退出）。</summary>
+        void EndGcRoots()
+        {
+            runtime.SetGcRootVisitor(previousGcVisitor, previousGcVisitorContext);
+            previousGcVisitor = nullptr;
+            previousGcVisitorContext = nullptr;
+        }
+
+        /// <summary>回收器根访问器：把操作数栈、栈顶缓存与各帧的闭包环境交给标记阶段。</summary>
+        /// <param name="context">虚拟机实例。</param>
+        /// <param name="runtimeState">运行时状态。</param>
+        static void VisitGcRoots(void* context, ScriptRuntime& runtimeState)
+        {
+            VirtualMachine* machine = static_cast<VirtualMachine*>(context);
+            if (machine == nullptr) { return; }
+            for (const ScriptValue& value : machine->stack)
+            {
+                runtimeState.MarkValue(value);
+            }
+            runtimeState.MarkValue(machine->lastPopped);
+            // 帧持有的环境句柄是活跃根：闭包提升出去的局部环境只被帧直接引用，
+            // 不标记就会被回收并复用，闭包随后读到不相干的单元。
+            for (const Frame& frame : machine->frames)
+            {
+                runtimeState.MarkEnvironment(frame.Environment);
+                runtimeState.MarkEnvironment(frame.LocalEnvironment);
+            }
+            // 嵌套执行（宿主 → 脚本 → 宿主 → 脚本）时，外层虚拟机只是暂停，
+            // 它的栈与环境仍然是活跃根，必须沿链继续标记。
+            if (machine->previousGcVisitor != nullptr)
+            {
+                machine->previousGcVisitor(machine->previousGcVisitorContext, runtimeState);
+            }
         }
 
     public:
@@ -534,6 +584,7 @@ namespace ASL::Scripting
 
             runtime.ResetSteps();
             runtime.BeginExecution();
+            BeginGcRoots();
             jitChunks.clear();
             jitChunkLookup.clear();
             lastJitChunk = nullptr;
@@ -561,6 +612,7 @@ namespace ASL::Scripting
             {
                 ok = DispatchLoop(result, error);
             }
+            EndGcRoots();
 
             stack = std::move(savedStack);
             frames = std::move(savedFrames);
@@ -1068,6 +1120,12 @@ namespace ASL::Scripting
                     runtime.EndExecution();
                     error = "execution budget exceeded (possible infinite loop)";
                     return false;
+                }
+                // GC 安全点：每条指令边界都是安全点（此刻操作数栈即全部活跃根），
+                // 分配超过阈值时在这里回收，避免在构造中途回收半成品。
+                if (runtime.GcPending())
+                {
+                    runtime.CollectGarbage();
                 }
 
                 Frame& frame = frames.back();

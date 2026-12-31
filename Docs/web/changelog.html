@@ -96,6 +96,21 @@
   <main id="content">
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
+<h2 id="2027-01-01脚本堆可开关的标记-清除--空闲槽复用--压缩">2027-01-01（脚本堆：可开关的标记-清除 + 空闲槽复用 + 压缩）</h2>
+<ul><li><strong>从「只追加」到可回收</strong>：<code>ScriptRuntime</code> 的数组 / 对象 / 函数 / 闭包环境四个句柄池原本只</li></ul>
+<p><code>push_back</code>、永不回收，长时间跑脚本时内存随分配次数单调增长。现在支持<strong>按需开启</strong>的 标记-清除：<code>ScriptEngine::SetGarbageCollectorEnabled(true, threshold)</code>（默认关闭， 关闭时行为与旧版逐字节一致，VM 主循环只多一次布尔判断）。</p>
+<ul><li><strong>安全点选在指令边界</strong>：<code>DispatchLoop</code> 每条指令前检查 <code>GcPending()</code>，此处操作数栈就是</li></ul>
+<p>全部活跃根，不会在构造中途（<code>DUP2</code> 与写回之间）回收半成品；JIT 原生代码内部没有安全点， 因此原生循环期间不会触发回收。</p>
+<ul><li><strong>根集合</strong>：固定根（<code>PinValue</code>，宿主持有句柄时使用）、全局槽与名字键控全局值、额外根</li></ul>
+<p>（<code>AddGcRoot</code>）、以及虚拟机注册的根访问器——操作数栈、栈顶缓存、<strong>各调用帧的闭包环境</strong> （提升出去的局部环境只被帧直接引用，不标记就会被复用，闭包随后读到不相干的单元）。 嵌套执行（脚本 → 宿主回调 → 脚本）时，内层虚拟机的访问器把外层访问器<strong>串成根链</strong>， 外层暂停中的操作数栈与帧环境同样被标记。</p>
+<ul><li><strong>压缩（非移动）</strong>：句柄不重编号，JIT 缓存的 <code>ArrayItems</code>/<code>FieldValues</code>/<code>CaptureCells</code></li></ul>
+<p>原生指针与宿主持有的 <code>ScriptValue</code> 才继续有效；压缩体现在三处——空闲槽进链复用、 <strong>尾部空槽裁剪</strong>（<code>TrimPoolTail</code>，跨四池共享预算）、池缓冲与存活数组元素缓冲的 <code>shrink_to_fit</code> （只在余量超过 2 倍 + 8 时收缩，避免每轮全量重分配）。</p>
+<ul><li><strong>回归修复</strong>（本轮自查发现）：清扫把「上一轮已释放、尚未复用」的空槽再次当成垃圾推入空闲链，</li></ul>
+<p>空闲链因此出现重复下标；尾部裁剪后这些下标变成越界，下一次分配即 <code>arrays[handle]</code> 越界写 （ASAN 定位到 <code>AllocateArraySlot</code>）。修法是给四个池各配一张与池平行的<strong>空闲位图</strong>：清扫只 回收「未标记且未释放」的槽，分配时校验空闲链下标（越界或已复用即跳过），裁剪不必再线性 搜索空闲链。</p>
+<ul><li><strong>收益</strong>（同机同轮、中位数、阈值 4096）：数组 / 对象 churn 20 万次分配，关闭 GC 时池涨到</li></ul>
+<p><strong>200,005 槽</strong>，开启后稳定在 <strong>4,103 槽</strong>（四池总容量 4.2k~5.4k）；耗时 <strong>0.93~1.0x（数组） / 0.74~0.88x（对象、闭包）</strong>——回收开销被「工作集不膨胀」的缓存收益抵消，闭包 churn 反而更快。 关闭 GC 时分配路径只多一次 <code>gcEnabled</code> 判断，<code>scriptbench</code> 解释器基准与上一版逐项对照在 ±5% 内。</p>
+<ul><li><strong>验证</strong>：新增 7 组 GC 回归（开关与显式回收、churn 有界、自引用环、闭包捕获存活、</li></ul>
+<p>帧提升环境存活、固定根、嵌套执行下的外层栈存活、GC 下循环 JIT 正确）， <code>ASL_TEST_ONLY=Script</code> <strong>1,409 checks 全过</strong>；全量 114,955 checks（8 项为既有环境/基线差异： 注册表、临时目录、.NET 日期格式差分）。</p>
 <h2 id="2027-01-01jit-第五批对象字段值常驻寄存器--写回屏障">2027-01-01（JIT 第五批：对象字段值常驻寄存器 + 写回屏障）</h2>
 <ul><li><strong>字段值常驻 XMM</strong>（<code>ScriptJitBlock::ResidentFields</code> + <code>AddFieldGlobalConst</code>）：循环内</li></ul>
 <p><code>o.x = o.x + 1</code> 由「读载荷 → 加 → 写载荷」三条访存压成<strong>一条寄存器加法</strong>——原生入口 把 <code>FieldValues[i]</code> 指向的载荷装进 XMM0/XMM1（槽寄存器占用 XMM3..5，互不冲突）， 循环体内只做 <code>addsd</code>，出口由<strong>写回屏障</strong>统一刷回对象内存。</p>
