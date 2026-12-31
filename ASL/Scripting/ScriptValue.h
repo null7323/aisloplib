@@ -821,6 +821,51 @@ namespace ASL::Scripting
         {
             /// <summary>字段序列（插入序）。</summary>
             Collections::List<ScriptField> Fields;
+            /// <summary>
+            /// 最近一次按驻留 id 命中的字段下标与 id（形状缓存，-1 表示无效）。
+            /// </summary>
+            /// <remarks>
+            /// 字段只追加、按 id 查表是脚本对象访问的最热路径；缓存「上一次命中的
+            /// (id, 下标)」后，同一形状上的重复访问（`o.x += 1` 之类）由 O(字段数)
+            /// 降为 O(1)。删除字段会让后续下标位移，因此在删除时置为失效。
+            /// </remarks>
+            mutable Int32 CachedFieldId = -1;
+            /// <summary>与 CachedFieldId 对应的字段下标。</summary>
+            mutable UInt32 CachedFieldIndex = 0;
+
+            /// <summary>按驻留 id 取字段值指针（带最近命中缓存）。</summary>
+            /// <param name="id">驻留键 id。</param>
+            /// <returns>字段值指针；不存在时返回 nullptr。</returns>
+            [[nodiscard]] const ScriptValue* FindById(Int32 id) const noexcept
+            {
+                if (CachedFieldId == id && CachedFieldIndex < Fields.Count() &&
+                    Fields[CachedFieldIndex].Id == id)
+                {
+                    return &Fields[CachedFieldIndex].Value;
+                }
+                for (SizeType index = 0; index < Fields.Count(); ++index)
+                {
+                    if (Fields[index].Id == id)
+                    {
+                        CachedFieldId = id;
+                        CachedFieldIndex = static_cast<UInt32>(index);
+                        return &Fields[index].Value;
+                    }
+                }
+                return nullptr;
+            }
+
+            /// <summary>按驻留 id 取可写字段指针（热路径原地更新用）。</summary>
+            /// <param name="id">驻留键 id。</param>
+            /// <returns>字段值指针；不存在时返回 nullptr。</returns>
+            [[nodiscard]] ScriptValue* FindById(Int32 id) noexcept
+            {
+                return const_cast<ScriptValue*>(
+                    static_cast<const ScriptObject*>(this)->FindById(id));
+            }
+
+            /// <summary>让形状缓存失效（字段删除 / 下标位移后调用）。</summary>
+            void InvalidateFieldCache() const noexcept { CachedFieldId = -1; }
         };
 
         /// <summary>脚本函数池元素。</summary>
@@ -1401,15 +1446,15 @@ namespace ASL::Scripting
         /// <returns>属性值。</returns>
         [[nodiscard]] ScriptValue GetFieldById(const ScriptValue& target, UInt32 id) const
         {
-            const std::string_view name = globals.NameOf(id);
             if (target.Type() == ScriptType::Object && target.HandleValue() < objects.size())
             {
                 const ScriptObject& object = objects[target.HandleValue()];
-                const Int32 key = static_cast<Int32>(id);
-                for (SizeType i = 0; i < object.Fields.Count(); ++i)
+                // 形状缓存命中时（同一字段被反复读）直接返回，跳过线性扫描与名字回退。
+                if (const ScriptValue* cached = object.FindById(static_cast<Int32>(id)))
                 {
-                    if (object.Fields[i].Id == key) { return object.Fields[i].Value; }
+                    return *cached;
                 }
+                const std::string_view name = globals.NameOf(id);
                 for (SizeType i = 0; i < object.Fields.Count(); ++i)
                 {
                     if (std::string_view(object.Fields[i].Key) == name)
@@ -1419,7 +1464,7 @@ namespace ASL::Scripting
                 }
                 return ScriptValue::Undefined();
             }
-            return GetField(target, name);
+            return GetField(target, globals.NameOf(id));
         }
 
         /// <summary>写属性。</summary>
@@ -1455,7 +1500,6 @@ namespace ASL::Scripting
         /// <param name="value">值。</param>
         void SetFieldById(const ScriptValue& target, UInt32 id, const ScriptValue& value)
         {
-            const std::string_view name = globals.NameOf(id);
             if (target.Type() != ScriptType::Object ||
                 target.HandleValue() >= objects.size())
             {
@@ -1463,14 +1507,12 @@ namespace ASL::Scripting
             }
             ScriptObject& object = objects[target.HandleValue()];
             const Int32 key = static_cast<Int32>(id);
-            for (SizeType i = 0; i < object.Fields.Count(); ++i)
+            if (ScriptValue* cached = object.FindById(key))
             {
-                if (object.Fields[i].Id == key)
-                {
-                    object.Fields[i].Value = value;
-                    return;
-                }
+                *cached = value;
+                return;
             }
+            const std::string_view name = globals.NameOf(id);
             for (SizeType i = 0; i < object.Fields.Count(); ++i)
             {
                 if (std::string_view(object.Fields[i].Key) == name)
@@ -1498,9 +1540,9 @@ namespace ASL::Scripting
             }
             ScriptObject& object = objects[target.HandleValue()];
             const Int32 key = static_cast<Int32>(id);
-            for (SizeType i = 0; i < object.Fields.Count(); ++i)
+            if (ScriptValue* cached = object.FindById(key))
             {
-                if (object.Fields[i].Id == key) { return &object.Fields[i].Value; }
+                return cached;
             }
             const std::string_view name = globals.NameOf(id);
             for (SizeType i = 0; i < object.Fields.Count(); ++i)
@@ -1530,6 +1572,7 @@ namespace ASL::Scripting
                 if (std::string_view(object.Fields[i].Key) == name)
                 {
                     object.Fields.RemoveAt(static_cast<Int32>(i));
+                    object.InvalidateFieldCache();
                     return true;
                 }
             }
@@ -1554,6 +1597,7 @@ namespace ASL::Scripting
                 if (object.Fields[i].Id == key)
                 {
                     object.Fields.RemoveAt(static_cast<Int32>(i));
+                    object.InvalidateFieldCache();
                     return true;
                 }
             }
@@ -1563,6 +1607,7 @@ namespace ASL::Scripting
                 if (std::string_view(object.Fields[i].Key) == name)
                 {
                     object.Fields.RemoveAt(static_cast<Int32>(i));
+                    object.InvalidateFieldCache();
                     return true;
                 }
             }

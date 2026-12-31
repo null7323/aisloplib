@@ -533,6 +533,46 @@ namespace ASL::Scripting
             work.reserve(16);
             work.push_back(headerIp);
             reached[0] = true;
+            // 区域内被跳转指令指向的 IP：融合发射会改变控制流入口，必须避开这些位置。
+            std::vector<bool> jumpTargets(regionLength, false);
+            auto markTarget = [&](Int64 target)
+            {
+                if (target >= static_cast<Int64>(headerIp) &&
+                    target <= static_cast<Int64>(backEdgeIp))
+                {
+                    jumpTargets[static_cast<SizeType>(target) - headerIp] = true;
+                }
+            };
+            for (SizeType index = 0; index < regionLength; ++index)
+            {
+                const Instruction& probe = chunk.Code[headerIp + index];
+                switch (probe.Op)
+                {
+                case OpCode::Jump:
+                case OpCode::JumpIfFalse:
+                case OpCode::JumpIfFalseKeep:
+                case OpCode::JumpIfTrueKeep:
+                case OpCode::JumpIfLocalCompareFalse:
+                case OpCode::JumpIfGlobalCompareFalse:
+                case OpCode::IncLocalJump:
+                case OpCode::AddLocalConstJump:
+                case OpCode::AddGlobalConstJump:
+                    markTarget(probe.A);
+                    break;
+                case OpCode::SwitchJump:
+                    if (probe.A >= 0 &&
+                        static_cast<SizeType>(probe.A) < chunk.SwitchTables.size())
+                    {
+                        const ScriptSwitchTable& table =
+                            chunk.SwitchTables[static_cast<SizeType>(probe.A)];
+                        for (Int32 target : table.Targets) { markTarget(target); }
+                        markTarget(table.DefaultTarget);
+                    }
+                    break;
+                default:
+                    break;
+                }
+            }
             std::vector<Int32> usedLocals;
             std::vector<Int32> usedGlobals;
             usedLocals.reserve(8);
@@ -2678,6 +2718,59 @@ namespace ASL::Scripting
                     if (in.A < 0 || in.A >= localSlotBase) { return nullptr; }
                     const Int32 divisor = integralDivisor(in.B);
                     if (divisor <= 0) { return nullptr; }
+                    // 融合：ModLocalConst + Dup2 + IndexUpdateAdd（a[i % c] += k）。
+                    // 下标在寄存器里以整数形式直接传给元素写回，省掉一次
+                    // CVTTSD2SI + CVTSI2SD 往返（数组下标模式的主导延迟）。
+                    if (i + 2 < regionLength && vstack.size() == 1 &&
+                        vstack[0].Kind == LocKind::ArrayRef &&
+                        chunk.Code[headerIp + i + 1].Op == OpCode::Dup2 &&
+                        chunk.Code[headerIp + i + 2].Op == OpCode::IndexUpdateAdd &&
+                        !jumpTargets[i + 1] && !jumpTargets[i + 2])
+                    {
+                        const Instruction& update = chunk.Code[headerIp + i + 2];
+                        const Int32 constantIndex = mapChunkConstant(update.A);
+                        if (constantIndex < 0) { return nullptr; }
+                        const Int32 binding = vstack[0].Slot;
+                        vstack.clear();
+                        (void)assembler.BindLabel(ipLabels[i + 1]);
+                        (void)assembler.BindLabel(ipLabels[i + 2]);
+                        assembler.AddImm(X64Register::R9, 2);
+                        const Int32 indexTemp = acquireTemp();
+                        const Int32 valueTemp = acquireTemp();
+                        if (encodeFailed) { return nullptr; }
+                        emitLoadReg(indexTemp, MakeSlotLoc(in.A));
+                        assembler.Cvttsd2si(X64Register::Rdx, XmmOf(indexTemp));
+                        if ((divisor & (divisor - 1)) == 0)
+                        {
+                            assembler.AndImm(X64Register::Rdx,
+                                             static_cast<Int64>(divisor - 1));
+                        }
+                        else
+                        {
+                            assembler.MovImm(X64Register::Rbx,
+                                             static_cast<Int64>(divisor));
+                            assembler.Mov(X64Register::Rax, X64Register::Rdx);
+                            assembler.Xor(X64Register::Rdx, X64Register::Rdx);
+                            assembler.Div(X64Register::Rbx);
+                        }
+                        assembler.Shift(X64Shift::ShiftLeft, X64Register::Rdx, 4);
+                        assembler.Mov(X64Register::Rax, X64Memory::At(argRegister, 48));
+                        assembler.Mov(X64Register::Rax,
+                                      X64Memory::At(X64Register::Rax, binding * 8));
+                        assembler.Movsd(
+                            XmmOf(valueTemp),
+                            X64Memory::Indexed(X64Register::Rax, X64Register::Rdx, 1,
+                                               ValuePayloadOffset));
+                        assembler.Addsd(XmmOf(valueTemp), ConstantMemory(constantIndex));
+                        assembler.Movsd(
+                            X64Memory::Indexed(X64Register::Rax, X64Register::Rdx, 1,
+                                               ValuePayloadOffset),
+                            XmmOf(valueTemp));
+                        releaseTemp(indexTemp);
+                        releaseTemp(valueTemp);
+                        i += 3;
+                        continue;
+                    }
                     const ValueLoc result = emitIntegerModulo(MakeSlotLoc(in.A), divisor);
                     if (encodeFailed) { return nullptr; }
                     vstack.push_back(result);

@@ -2,6 +2,28 @@
 
 本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。
 
+## 2026-12-31（基础库优化第二批：平凡性区分的拷贝审计、哈希表预取、对象形状缓存、数组下标融合）
+
+- **逐元素拷贝的平凡性区分**：`tools/AuditHotPaths.py` 现在按形参类型把 `copy-loop` 分成
+  两类——`copy-loop-pod`（459 处，形参是指向算术标量的指针，可安全改 `Memory::Copy`）与
+  `copy-loop-review`（903 处，形参含 `String`/`ScriptValue`/`StringView`/智能指针等非平凡
+  类型，`memcpy` 会漏析构或重复释放引用计数，必须保留逐元素构造/析构语义）。审计结论：
+  **1,362 处逐元素拷贝里有 66% 属于非平凡类型，不能机械化替换**。
+- **`Dictionary` 查找预取**（`OpenAddressTable::FindByKey` + `Detail::PrefetchRead`）：
+  命中理想槽的概率最高，因此在读元数据（指纹）之前就把「元素槽 + 元数据」两个缓存行
+  的访存请求都发出去，把原本串行的两次随机访问并行化。`hotbench` 的
+  `Dictionary<String,int> lookup 200k` 由 **vs std 1.30x 降到 0.80~0.93x（三轮）**，
+  即由慢于 `std::unordered_map` 转为快于它。
+- **对象字段形状缓存**（`ScriptObject::FindById`）：每个对象缓存「最近一次命中的
+  (字段 id, 下标)」，`GetFieldById` / `SetFieldById` / `FindFieldById`（含 JIT 入口守卫）
+  在同一形状上的重复访问由 O(字段数) 降为 O(1)；删除字段时置失效。同一改动顺带把
+  `globals.NameOf(id)` 从「每次访问都算」挪到「仅在名字回退分支才算」。
+- **JIT：数组下标融合**（`ScriptJit` 的 `ModLocalConst + Dup2 + IndexUpdateAdd`）：
+  下标在寄存器里以整数形式直接交给元素写回，省掉一次 `CVTTSD2SI + CVTSI2SD` 往返
+  （4+4 周期）；新增「区域跳转目标表」，只在被融合的中间指令不是跳转目标时融合。
+  `array_update` 优化模式 **0.477 → 0.184 ms（2.6x）**，比 V8 由 3.5x 收窄到 1.4x。
+- **验证**：`ASL_TEST_ONLY=Script` 1,367 checks 全过；全量 **114,944 checks / 7 项既有环境失败**。
+
 ## 2026-12-31（基础库大规模优化：热点审计工具 + 三角窗递推）
 
 - **热点审计工具**：新增 `tools/AuditHotPaths.py`，按**函数粒度**扫描 `ASL/` 全部 2,420 个头，统计 8 类可优化模式（`size-loop` 循环条件重算长度、`copy-loop` 逐元素拷贝、`fill-loop` 逐元素填充、`scalar-math` 循环内 `sqrt/pow/exp/log/sin/cos`、`mod-const` 非常量幂取模、`push-noloop` 循环内追加且无 `reserve`、`temp-string` 循环内字符串临时量、`at-loop` 循环内 `.at()`），输出 `tools/_hotpath_audit.tsv`（13,872 条、含模块/文件/函数/行号/片段）作为后续优化批次队列。当前分布：`push-noloop` 5,454、`size-loop` 4,026、`temp-string` 2,499、`copy-loop` 1,361、`scalar-math` 285、`mod-const` 123、`fill-loop` 122、`at-loop` 2。

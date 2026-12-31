@@ -189,6 +189,25 @@ namespace ASL
     namespace Detail
     {
         /// <summary>
+        /// 把地址所在缓存行预取到一级缓存（哈希表等含串行随机访问的结构用）。
+        /// </summary>
+        /// <param name="address">要预取的地址；允许是尚未验证的推测地址。</param>
+        /// <remarks>
+        /// 预取不改变程序语义，越界或未映射的近邻地址也只会被硬件忽略；
+        /// 目标是在探测元数据的同时把元素所在缓存行的访存请求提前发出。
+        /// </remarks>
+        inline void PrefetchRead(const void* address) noexcept
+        {
+#if ASL_HAS_SSE2 || ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+            _mm_prefetch(reinterpret_cast<const char*>(address), _MM_HINT_T0);
+#elif defined(__GNUC__) || defined(__clang__)
+            __builtin_prefetch(address);
+#else
+            (void)address;
+#endif
+        }
+
+        /// <summary>
         /// 运行期探测当前 CPU 与操作系统是否允许执行 AVX2 指令（结果只计算一次）。
         /// </summary>
         /// <remarks>
