@@ -535,12 +535,25 @@ namespace ASL::Scripting
             reached[0] = true;
             // 区域内被跳转指令指向的 IP：融合发射会改变控制流入口，必须避开这些位置。
             std::vector<bool> jumpTargets(regionLength, false);
+            // 区域是否是「直线体」：所有分支要么跳出循环、要么是唯一的回边。
+            // 这种循环每轮必然执行完整区域，可以把逐指令步数记账合并成回边处一次加法。
+            bool uniformSteps = true;
             auto markTarget = [&](Int64 target)
             {
                 if (target >= static_cast<Int64>(headerIp) &&
                     target <= static_cast<Int64>(backEdgeIp))
                 {
                     jumpTargets[static_cast<SizeType>(target) - headerIp] = true;
+                }
+            };
+            auto markBranchTarget = [&](Int64 target)
+            {
+                markTarget(target);
+                if (target != static_cast<Int64>(headerIp) &&
+                    target >= static_cast<Int64>(headerIp) &&
+                    target <= static_cast<Int64>(backEdgeIp))
+                {
+                    uniformSteps = false;
                 }
             };
             for (SizeType index = 0; index < regionLength; ++index)
@@ -557,7 +570,7 @@ namespace ASL::Scripting
                 case OpCode::IncLocalJump:
                 case OpCode::AddLocalConstJump:
                 case OpCode::AddGlobalConstJump:
-                    markTarget(probe.A);
+                    markBranchTarget(probe.A);
                     break;
                 case OpCode::SwitchJump:
                     if (probe.A >= 0 &&
@@ -565,8 +578,8 @@ namespace ASL::Scripting
                     {
                         const ScriptSwitchTable& table =
                             chunk.SwitchTables[static_cast<SizeType>(probe.A)];
-                        for (Int32 target : table.Targets) { markTarget(target); }
-                        markTarget(table.DefaultTarget);
+                        for (Int32 target : table.Targets) { markBranchTarget(target); }
+                        markBranchTarget(table.DefaultTarget);
                     }
                     break;
                 default:
@@ -2098,7 +2111,10 @@ namespace ASL::Scripting
                     (in.Op == OpCode::CompareLocalConst || isCompareOp(in.Op)))
                 {
                     (void)assembler.BindLabel(ipLabels[i + 1]);
-                    assembler.AddImm(X64Register::R9, 2);
+                    if (!uniformSteps)
+                    {
+                        assembler.AddImm(X64Register::R9, 2);
+                    }
                     const Instruction& branch = chunk.Code[headerIp + i + 1];
                     if (branch.A < 0 ||
                         static_cast<SizeType>(branch.A) > chunk.Code.size())
@@ -2146,7 +2162,11 @@ namespace ASL::Scripting
                     continue;
                 }
 
-                assembler.AddImm(X64Register::R9, 1);
+                // 直线体循环把步数记账合并到回边（每轮一次加法），否则逐指令记账。
+                if (!uniformSteps)
+                {
+                    assembler.AddImm(X64Register::R9, 1);
+                }
                 switch (in.Op)
                 {
                 case OpCode::Constant:
@@ -2417,6 +2437,11 @@ namespace ASL::Scripting
                     {
                         return nullptr;
                     }
+                    if (uniformSteps && in.A == static_cast<Int32>(headerIp))
+                    {
+                        assembler.AddImm(X64Register::R9,
+                                         static_cast<Int64>(regionLength));
+                    }
                     assembler.Jump(branchTargetLabel(static_cast<Int64>(in.A)));
                     break;
                 }
@@ -2565,6 +2590,11 @@ namespace ASL::Scripting
                         }
                         releaseTemp(temp);
                     }
+                    if (uniformSteps && in.A == static_cast<Int32>(headerIp))
+                    {
+                        assembler.AddImm(X64Register::R9,
+                                         static_cast<Int64>(regionLength));
+                    }
                     assembler.Jump(branchTargetLabel(static_cast<Int64>(in.A)));
                     break;
                 }
@@ -2693,6 +2723,11 @@ namespace ASL::Scripting
                                        MakeConstLoc(constantIndex));
                     emitStoreSlotValue(targetSlot, result);
                     releaseLoc(result);
+                    if (uniformSteps && in.A == static_cast<Int32>(headerIp))
+                    {
+                        assembler.AddImm(X64Register::R9,
+                                         static_cast<Int64>(regionLength));
+                    }
                     assembler.Jump(branchTargetLabel(static_cast<Int64>(in.A)));
                     break;
                 }
@@ -2734,7 +2769,10 @@ namespace ASL::Scripting
                         vstack.clear();
                         (void)assembler.BindLabel(ipLabels[i + 1]);
                         (void)assembler.BindLabel(ipLabels[i + 2]);
-                        assembler.AddImm(X64Register::R9, 2);
+                        if (!uniformSteps)
+                        {
+                            assembler.AddImm(X64Register::R9, 2);
+                        }
                         const Int32 indexTemp = acquireTemp();
                         const Int32 valueTemp = acquireTemp();
                         if (encodeFailed) { return nullptr; }

@@ -96,6 +96,12 @@
   <main id="content">
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
+<h2 id="2026-12-31jit-第四批osr-语义澄清--直线体循环步数合并">2026-12-31（JIT 第四批：OSR 语义澄清 + 直线体循环步数合并）</h2>
+<ul><li><strong>OSR（on-stack replacement）语义</strong>：本 JIT 的热点循环切换本身就是 OSR——回边计数达到</li></ul>
+<p><code>SetJitHotThreshold</code> 后在<strong>当前执行点</strong>编译，把局部/全局槽快照进 <code>ScriptJitCallFrame::Slots</code>、 原生循环从循环头继续执行，<code>ExitIp</code> 回写后解释器从退出点接着跑；不丢失当前迭代的副作用， 也不需要重建解释器栈。退出路径分三类：正常退出（条件不成立/<code>break</code>）、预算让出 （<code>ExitIp = -1</code>，回循环头继续）、入口守卫失败（回退解释器并累计 deopt）。</p>
+<ul><li><strong>直线体循环的步数合并</strong>（激进记账）：新增「区域是否直线体」判定——所有分支要么跳出循环、</li></ul>
+<p>要么是唯一的回边时，每轮必然执行完整区域；此时取消「每条指令一次 <code>add r9,1</code>」， 改为<strong>回边处一次 <code>add r9, regionLength</code></strong>。<code>for/while/嵌套</code> 这类 3~5 条指令的循环因此 每轮少 2~4 条加法；含内部跳转的区域（<code>switch</code> 派发）与内联闭包体仍按实际指令数记账， 步数预算语义不变（<code>ASL_TEST_ONLY=Script</code> 预算边界用例仍通过）。</p>
+<ul><li><strong>验证</strong>：<code>ASL_TEST_ONLY=Script</code> <strong>1,367 checks 全过</strong>；跨语言对照基准见下节。</li></ul>
 <h2 id="2026-12-31基础库优化第二批平凡性区分的拷贝审计哈希表预取对象形状缓存数组下标融合">2026-12-31（基础库优化第二批：平凡性区分的拷贝审计、哈希表预取、对象形状缓存、数组下标融合）</h2>
 <ul><li><strong>逐元素拷贝的平凡性区分</strong>：<code>tools/AuditHotPaths.py</code> 现在按形参类型把 <code>copy-loop</code> 分成</li></ul>
 <p>两类——<code>copy-loop-pod</code>（459 处，形参是指向算术标量的指针，可安全改 <code>Memory::Copy</code>）与 <code>copy-loop-review</code>（903 处，形参含 <code>String</code>/<code>ScriptValue</code>/<code>StringView</code>/智能指针等非平凡 类型，<code>memcpy</code> 会漏析构或重复释放引用计数，必须保留逐元素构造/析构语义）。审计结论： <strong>1,362 处逐元素拷贝里有 66% 属于非平凡类型，不能机械化替换</strong>。</p>
