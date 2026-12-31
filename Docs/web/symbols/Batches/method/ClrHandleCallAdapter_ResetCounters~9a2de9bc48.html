@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClrHandleCallAdapter::ResetCounters（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ClrHandleCallAdapter::ResetCounters</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0161_B0170.h</code> · 第 6336 行 · 命名空间 <code>ASL::Bridge::B0161</code></p>
+<h2>签名</h2>
+<pre><code>void ResetCounters() noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>重置成功与失败计数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ClrHandleCallAdapter</code> 实例。 返回类型：<code>void</code>。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0161_B0170.h&quot;
+
+using ExampleType = ASL::Bridge::B0161::ClrHandleCallAdapter;
+ExampleType instance{};
+instance.ResetCounters();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/ClrHandleCallAdapter_ClrHandleCallAdapter~b9dce69409.html">ClrHandleCallAdapter::ClrHandleCallAdapter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleCallAdapter_FunctionName~aa38c4d48e.html">ClrHandleCallAdapter::FunctionName</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleCallAdapter_SuccessCount~cb65927dbf.html">ClrHandleCallAdapter::SuccessCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleCallAdapter_FailureCount~5dfd94b5d6.html">ClrHandleCallAdapter::FailureCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleCallAdapter_Invoke~4d7bfe2e5f.html">ClrHandleCallAdapter::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleCallAdapter_InvokeObject~e789a36414.html">ClrHandleCallAdapter::InvokeObject</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleCallAdapter_ResetCounters~1f4fc6fe77.html">ClrHandleCallAdapter::ResetCounters</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleCallAdapter_ClrHandleCallAdapter~a52f22c081.html">ClrHandleCallAdapter::ClrHandleCallAdapter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleCallAdapter_FunctionName~fe0f40d0c6.html">ClrHandleCallAdapter::FunctionName</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleCallAdapter_SuccessCount~448c47c9a3.html">ClrHandleCallAdapter::SuccessCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleCallAdapter_FailureCount~9595a4aa16.html">ClrHandleCallAdapter::FailureCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleCallAdapter_Invoke~c987eab4ea.html">ClrHandleCallAdapter::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleCallAdapter_InvokeObject~222586790b.html">ClrHandleCallAdapter::InvokeObject</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleCallAdapter_ResetCounters~6e0dc453f1.html">ClrHandleCallAdapter::ResetCounters</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleCallAdapter_ClrHandleCallAdapter~21d0ebc585.html">ClrHandleCallAdapter::ClrHandleCallAdapter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleCallAdapter_FunctionName~4fe1c23ebd.html">ClrHandleCallAdapter::FunctionName</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleCallAdapter_SuccessCount~fae1081015.html">ClrHandleCallAdapter::SuccessCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleCallAdapter_FailureCount~c5fac742aa.html">ClrHandleCallAdapter::FailureCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleCallAdapter_Invoke~3e0ad5296f.html">ClrHandleCallAdapter::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleCallAdapter_InvokeObject~b6259c1327.html">ClrHandleCallAdapter::InvokeObject</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleCallAdapter_ResetCounters~8f3bfc8e2c.html">ClrHandleCallAdapter::ResetCounters</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleCallAdapter_ClrHandleCallAdapter~3f94b34f3b.html">ClrHandleCallAdapter::ClrHandleCallAdapter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleCallAdapter_FunctionName~82ebd51e99.html">ClrHandleCallAdapter::FunctionName</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleCallAdapter_SuccessCount~4826c1be4f.html">ClrHandleCallAdapter::SuccessCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleCallAdapter_FailureCount~c0c74701d8.html">ClrHandleCallAdapter::FailureCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleCallAdapter_Invoke~618f283dd7.html">ClrHandleCallAdapter::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleCallAdapter_InvokeObject~4ad1bbdf42.html">ClrHandleCallAdapter::InvokeObject</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleCallAdapter_ResetCounters~9a2de9bc48.html">ClrHandleCallAdapter::ResetCounters</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

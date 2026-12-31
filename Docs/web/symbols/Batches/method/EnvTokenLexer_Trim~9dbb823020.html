@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnvTokenLexer::Trim（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>EnvTokenLexer::Trim</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0171_B0180.h</code> · 第 1737 行 · 命名空间 <code>ASL::Extension::B0171</code></p>
+<h2>签名</h2>
+<pre><code>static String Trim(const String&amp; text)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>去除首尾空白字符。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Trim(...)</code> 直接调用，无需实例。 返回类型：<code>String</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>text</code></td><td><code>const String&amp;</code></td><td>输入文本。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：去空白后的文本。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0171_B0180.h&quot;
+
+ASL::Extension::B0171::EnvTokenLexer::Trim(ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>去空白后的文本。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/EnvTokenLexer_EnvTokenLexer~d16b799dd0.html">EnvTokenLexer::EnvTokenLexer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvTokenLexer_Separator~4af35f16d4.html">EnvTokenLexer::Separator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvTokenLexer_Tokenize~5bfc56b140.html">EnvTokenLexer::Tokenize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvTokenLexer_ParsePair~5fc459d039.html">EnvTokenLexer::ParsePair</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvTokenLexer_Trim~f815237e65.html">EnvTokenLexer::Trim</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvTokenLexer_Domain~ee637c8c63.html">EnvTokenLexer::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvTokenLexer_EnvTokenLexer~16296e1878.html">EnvTokenLexer::EnvTokenLexer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvTokenLexer_Separator~75fab66560.html">EnvTokenLexer::Separator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvTokenLexer_Tokenize~c4df2df0d9.html">EnvTokenLexer::Tokenize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvTokenLexer_ParsePair~5995a2426d.html">EnvTokenLexer::ParsePair</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvTokenLexer_Trim~bdb13e2b0c.html">EnvTokenLexer::Trim</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvTokenLexer_Domain~b176defe9a.html">EnvTokenLexer::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvTokenLexer_EnvTokenLexer~ce7e95a168.html">EnvTokenLexer::EnvTokenLexer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvTokenLexer_Separator~46c111ee89.html">EnvTokenLexer::Separator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvTokenLexer_Tokenize~96ffc8f20e.html">EnvTokenLexer::Tokenize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvTokenLexer_ParsePair~90ccc933ec.html">EnvTokenLexer::ParsePair</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvTokenLexer_Trim~3ca0252a0f.html">EnvTokenLexer::Trim</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvTokenLexer_Domain~95b107dd11.html">EnvTokenLexer::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvTokenLexer_EnvTokenLexer~fa37b114c9.html">EnvTokenLexer::EnvTokenLexer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvTokenLexer_Separator~da23d892b4.html">EnvTokenLexer::Separator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvTokenLexer_Tokenize~eeb6d0c371.html">EnvTokenLexer::Tokenize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvTokenLexer_ParsePair~a743288e15.html">EnvTokenLexer::ParsePair</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvTokenLexer_Trim~9dbb823020.html">EnvTokenLexer::Trim</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvTokenLexer_Domain~e3d4c63b85.html">EnvTokenLexer::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DartFrameChannel::MaxFrameBytes（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>DartFrameChannel::MaxFrameBytes</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0141_B0150.h</code> · 第 7355 行 · 命名空间 <code>ASL::Bridge::B0141</code></p>
+<h2>签名</h2>
+<pre><code>SizeType MaxFrameBytes() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得最大帧长。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>DartFrameChannel</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：字节上限。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0141_B0150.h&quot;
+
+using ExampleType = ASL::Bridge::B0141::DartFrameChannel;
+ExampleType instance{};
+instance.MaxFrameBytes();</code></pre>
+<h2>预期结果</h2>
+<p>字节上限。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/DartFrameChannel_DartFrameChannel~cf945413f2.html">DartFrameChannel::DartFrameChannel</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartFrameChannel_MaxFrameBytes~c129e71f82.html">DartFrameChannel::MaxFrameBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartFrameChannel_Pack~1f05a99262.html">DartFrameChannel::Pack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartFrameChannel_Unpack~7c0da8c5f5.html">DartFrameChannel::Unpack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartFrameChannel_Checksum~a5451778e5.html">DartFrameChannel::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartFrameChannel_DartFrameChannel~14fb4e9f1e.html">DartFrameChannel::DartFrameChannel</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartFrameChannel_MaxFrameBytes~5d596d82a7.html">DartFrameChannel::MaxFrameBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartFrameChannel_Pack~03f53ff6a9.html">DartFrameChannel::Pack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartFrameChannel_Unpack~d00d91bb0e.html">DartFrameChannel::Unpack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartFrameChannel_Checksum~b8f866f6d0.html">DartFrameChannel::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartFrameChannel_DartFrameChannel~0b454b9667.html">DartFrameChannel::DartFrameChannel</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartFrameChannel_MaxFrameBytes~0c94eeb82b.html">DartFrameChannel::MaxFrameBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartFrameChannel_Pack~2a46745fb0.html">DartFrameChannel::Pack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartFrameChannel_Unpack~dff1e6e240.html">DartFrameChannel::Unpack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartFrameChannel_Checksum~fa997032dc.html">DartFrameChannel::Checksum</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

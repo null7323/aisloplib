@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompressWindowMetric::CompressWindowMetric（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CompressWindowMetric::CompressWindowMetric</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0041_B0050.h</code> · 第 2692 行 · 命名空间 <code>ASL::Extension::B0041</code></p>
+<h2>签名</h2>
+<pre><code>explicit CompressWindowMetric(SizeType capacity = 405u) noexcept : capacity_(capacity &lt; 405u ? capacity : 405u)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造统计器并指定窗口容量。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CompressWindowMetric</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>capacity</code></td><td><code>SizeType</code></td><td>窗口容量（不超过类型上限）。（默认 <code>405u</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0041_B0050.h&quot;
+
+ASL::Extension::B0041::CompressWindowMetric instance();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/CompressWindowMetric_CompressWindowMetric~a157231461.html">CompressWindowMetric::CompressWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Capacity~8b6714fc9f.html">CompressWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Count~a78ba26829.html">CompressWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Push~c6d218935d.html">CompressWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Sum~eb4f5db63c.html">CompressWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Average~be592726c5.html">CompressWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Min~da0a221ba4.html">CompressWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Max~4424ced4a4.html">CompressWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_TotalPushed~975677effb.html">CompressWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Reset~52166589a0.html">CompressWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Domain~cfdd8bc3f7.html">CompressWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_CompressWindowMetric~7078f34878.html">CompressWindowMetric::CompressWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Capacity~44d8e7c6fd.html">CompressWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Count~b235620145.html">CompressWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Push~dd1182b401.html">CompressWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Sum~5ad51a9a90.html">CompressWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Average~71abdfe21d.html">CompressWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Min~9f72ea6f24.html">CompressWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Max~aaabf52f60.html">CompressWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_TotalPushed~f982908eff.html">CompressWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Reset~7567f4539f.html">CompressWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Domain~b6ab3478ee.html">CompressWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_CompressWindowMetric~a6cff74330.html">CompressWindowMetric::CompressWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Capacity~7f4519fe31.html">CompressWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Count~f4364f3714.html">CompressWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Push~1222d34bed.html">CompressWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Sum~9d25deadea.html">CompressWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Average~0537cfde30.html">CompressWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Min~f8f0fa66ea.html">CompressWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Max~dd4b39a16f.html">CompressWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_TotalPushed~91348a03b7.html">CompressWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Reset~df4cabaf7d.html">CompressWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Domain~d789ec2172.html">CompressWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_CompressWindowMetric~17d83d3397.html">CompressWindowMetric::CompressWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Capacity~499c11b09f.html">CompressWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Count~7ff1dcf5a1.html">CompressWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Push~864f17fde8.html">CompressWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Sum~c95d89e09d.html">CompressWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Average~55195c9456.html">CompressWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressWindowMetric_Min~92f18ef9be.html">CompressWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

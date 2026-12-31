@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BindingAbiSignature::Fingerprint（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>BindingAbiSignature::Fingerprint</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0031_B0040.h</code> · 第 1194 行 · 命名空间 <code>ASL::Bridge::B0031</code></p>
+<h2>签名</h2>
+<pre><code>UInt32 Fingerprint() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>计算签名的 FNV-1a 指纹，供跨语言版本校验。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>BindingAbiSignature</code> 实例。 返回类型：<code>UInt32</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UInt32</code></li>
+<li><strong>返回说明</strong>：32 位指纹。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0031_B0040.h&quot;
+
+using ExampleType = ASL::Bridge::B0031::BindingAbiSignature;
+ExampleType instance{};
+instance.Fingerprint();</code></pre>
+<h2>预期结果</h2>
+<p>32 位指纹。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/BindingAbiSignature_BindingAbiSignature~02cb5ba2ac.html">BindingAbiSignature::BindingAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_BindingAbiSignature~0fe63eb4b7.html">BindingAbiSignature::BindingAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_AddParameter~77074af71f.html">BindingAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_Name~66cd8a44b4.html">BindingAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_Arity~bc001fecb5.html">BindingAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_ReturnType~3a7cc63b3b.html">BindingAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_Fingerprint~cd60d45faa.html">BindingAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_Matches~5a9da1479a.html">BindingAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_ToText~ceea90e056.html">BindingAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_BindingAbiSignature~ee88d05799.html">BindingAbiSignature::BindingAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_BindingAbiSignature~0ac6de8c2c.html">BindingAbiSignature::BindingAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_AddParameter~2e0df7dd37.html">BindingAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_Name~f132da807c.html">BindingAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_Arity~bfde2b240e.html">BindingAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_ReturnType~e339c9e4a1.html">BindingAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_Fingerprint~fde10631f1.html">BindingAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_Matches~fe69b8d7a2.html">BindingAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_ToText~6f234a8d0a.html">BindingAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_BindingAbiSignature~6b35e61057.html">BindingAbiSignature::BindingAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_BindingAbiSignature~8b9a5bf6a0.html">BindingAbiSignature::BindingAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_AddParameter~200a193e19.html">BindingAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_Name~f989342de8.html">BindingAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_Arity~1965d52662.html">BindingAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_ReturnType~612f0dd9f3.html">BindingAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_Fingerprint~7799b3a17c.html">BindingAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_Matches~1044906925.html">BindingAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_ToText~665732bd9b.html">BindingAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_BindingAbiSignature~6155339e27.html">BindingAbiSignature::BindingAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_BindingAbiSignature~70eb9bc4f4.html">BindingAbiSignature::BindingAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_AddParameter~e41ef760f3.html">BindingAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_Name~9b2c3fad12.html">BindingAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_Arity~bdb24d276a.html">BindingAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_ReturnType~94897b0936.html">BindingAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_Fingerprint~d43eda2890.html">BindingAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_Matches~6022141a40.html">BindingAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingAbiSignature_ToText~4ce7d0e696.html">BindingAbiSignature::ToText</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

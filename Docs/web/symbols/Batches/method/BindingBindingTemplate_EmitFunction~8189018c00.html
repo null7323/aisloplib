@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BindingBindingTemplate::EmitFunction（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>BindingBindingTemplate::EmitFunction</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0081_B0090.h</code> · 第 3722 行 · 命名空间 <code>ASL::Bridge::B0081</code></p>
+<h2>签名</h2>
+<pre><code>String EmitFunction(const BridgeFunctionDescriptor&amp; descriptor) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>为单个函数描述符生成绑定片段。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>BindingBindingTemplate</code> 实例。 返回类型：<code>String</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>descriptor</code></td><td><code>const BridgeFunctionDescriptor&amp;</code></td><td>函数描述符。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：目标语言源码片段。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0081_B0090.h&quot;
+
+using ExampleType = ASL::Bridge::B0081::BindingBindingTemplate;
+ExampleType instance{};
+instance.EmitFunction([](const auto&amp; a, const auto&amp; b) { return a &lt; b; });</code></pre>
+<h2>预期结果</h2>
+<p>目标语言源码片段。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/BindingBindingTemplate_BindingBindingTemplate~5ba19381bd.html">BindingBindingTemplate::BindingBindingTemplate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingBindingTemplate_Language~332e2db98b.html">BindingBindingTemplate::Language</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingBindingTemplate_EmitFunction~14c52c7c7d.html">BindingBindingTemplate::EmitFunction</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingBindingTemplate_EmitModule~8843ea201c.html">BindingBindingTemplate::EmitModule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingBindingTemplate_EstimateBytes~f001e8684f.html">BindingBindingTemplate::EstimateBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingBindingTemplate_BindingBindingTemplate~44666d13b5.html">BindingBindingTemplate::BindingBindingTemplate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingBindingTemplate_Language~ca4bb138c7.html">BindingBindingTemplate::Language</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingBindingTemplate_EmitFunction~8189018c00.html">BindingBindingTemplate::EmitFunction</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingBindingTemplate_EmitModule~f7cb6624a7.html">BindingBindingTemplate::EmitModule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingBindingTemplate_EstimateBytes~17813e7998.html">BindingBindingTemplate::EstimateBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingBindingTemplate_BindingBindingTemplate~7a0acc095e.html">BindingBindingTemplate::BindingBindingTemplate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingBindingTemplate_Language~72c9171a54.html">BindingBindingTemplate::Language</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingBindingTemplate_EmitFunction~519cfb375f.html">BindingBindingTemplate::EmitFunction</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingBindingTemplate_EmitModule~1e1843a2f0.html">BindingBindingTemplate::EmitModule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingBindingTemplate_EstimateBytes~4a12c20da1.html">BindingBindingTemplate::EstimateBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingBindingTemplate_BindingBindingTemplate~d7d3caf795.html">BindingBindingTemplate::BindingBindingTemplate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingBindingTemplate_Language~c532ae1c37.html">BindingBindingTemplate::Language</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingBindingTemplate_EmitFunction~8e8501cc67.html">BindingBindingTemplate::EmitFunction</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingBindingTemplate_EmitModule~1baf3e16ea.html">BindingBindingTemplate::EmitModule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingBindingTemplate_EstimateBytes~0c4be05651.html">BindingBindingTemplate::EstimateBytes</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

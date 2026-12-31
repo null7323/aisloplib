@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HandleFrameChannel::Unpack（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>HandleFrameChannel::Unpack</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0081_B0090.h</code> · 第 1374 行 · 命名空间 <code>ASL::Bridge::B0081</code></p>
+<h2>签名</h2>
+<pre><code>bool Unpack(const BridgeValue::ByteStorage&amp; frame, BridgeValue&amp; output, BridgeError&amp; error) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>解析完整帧并校验长度与校验和。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>HandleFrameChannel</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>frame</code></td><td><code>const BridgeValue::ByteStorage&amp;</code></td><td>字节帧。</td></tr><tr><td><code>output</code></td><td><code>BridgeValue&amp;</code></td><td>输出中立值。</td></tr><tr><td><code>error</code></td><td><code>BridgeError&amp;</code></td><td>错误输出。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：解析成功返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0081_B0090.h&quot;
+
+ASL::BridgeValue output{};
+ASL::BridgeError error{};
+using ExampleType = ASL::Bridge::B0081::HandleFrameChannel;
+ExampleType instance{};
+instance.Unpack(1, output, error);</code></pre>
+<h2>预期结果</h2>
+<p>解析成功返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/HandleFrameChannel_HandleFrameChannel~3bec718919.html">HandleFrameChannel::HandleFrameChannel</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HandleFrameChannel_MaxFrameBytes~3e0aee7666.html">HandleFrameChannel::MaxFrameBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HandleFrameChannel_Pack~4b0df5de41.html">HandleFrameChannel::Pack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HandleFrameChannel_Unpack~15f532f63c.html">HandleFrameChannel::Unpack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HandleFrameChannel_Checksum~31eba6ece9.html">HandleFrameChannel::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HandleFrameChannel_HandleFrameChannel~e517e54e85.html">HandleFrameChannel::HandleFrameChannel</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HandleFrameChannel_MaxFrameBytes~a5446dba79.html">HandleFrameChannel::MaxFrameBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HandleFrameChannel_Pack~5968867968.html">HandleFrameChannel::Pack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HandleFrameChannel_Unpack~8e0b50d2e4.html">HandleFrameChannel::Unpack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HandleFrameChannel_Checksum~b83c9fc3b2.html">HandleFrameChannel::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HandleFrameChannel_HandleFrameChannel~13fd60572a.html">HandleFrameChannel::HandleFrameChannel</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HandleFrameChannel_MaxFrameBytes~5a5a5ff0e7.html">HandleFrameChannel::MaxFrameBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HandleFrameChannel_Pack~cd2cde07ae.html">HandleFrameChannel::Pack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HandleFrameChannel_Unpack~43a0dd53f0.html">HandleFrameChannel::Unpack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HandleFrameChannel_Checksum~21871f4d9d.html">HandleFrameChannel::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HandleFrameChannel_HandleFrameChannel~e17b15d768.html">HandleFrameChannel::HandleFrameChannel</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HandleFrameChannel_MaxFrameBytes~2f567eee40.html">HandleFrameChannel::MaxFrameBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HandleFrameChannel_Pack~6a178b7df8.html">HandleFrameChannel::Pack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HandleFrameChannel_Unpack~84faa50bbc.html">HandleFrameChannel::Unpack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HandleFrameChannel_Checksum~6da5a19ca7.html">HandleFrameChannel::Checksum</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

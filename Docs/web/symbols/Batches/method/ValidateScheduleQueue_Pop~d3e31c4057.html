@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ValidateScheduleQueue::Pop（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ValidateScheduleQueue::Pop</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0151_B0160.h</code> · 第 1135 行 · 命名空间 <code>ASL::Extension::B0151</code></p>
+<h2>签名</h2>
+<pre><code>bool Pop(Task&amp; output)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按截止时间弹出最早任务。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ValidateScheduleQueue</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>output</code></td><td><code>Task&amp;</code></td><td>输出任务。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：队列非空返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0151_B0160.h&quot;
+
+ASL::Task output{};
+using ExampleType = ASL::Extension::B0151::ValidateScheduleQueue;
+ExampleType instance{};
+instance.Pop(output);</code></pre>
+<h2>预期结果</h2>
+<p>队列非空返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/type/ValidateScheduleQueue_Task~c16adad44c.html">ValidateScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/ValidateScheduleQueue_ValidateScheduleQueue~4030089ef2.html">ValidateScheduleQueue::ValidateScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateScheduleQueue_Count~d5c3705363.html">ValidateScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateScheduleQueue_Capacity~09e5f19b43.html">ValidateScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateScheduleQueue_Push~bf8ead1519.html">ValidateScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateScheduleQueue_Pop~b697a86163.html">ValidateScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateScheduleQueue_Due~5ae605716d.html">ValidateScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateScheduleQueue_Clear~5119b0bebf.html">ValidateScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/ValidateScheduleQueue_Task~9f1595c196.html">ValidateScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/ValidateScheduleQueue_ValidateScheduleQueue~21e88eaf5b.html">ValidateScheduleQueue::ValidateScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateScheduleQueue_Count~690a850e30.html">ValidateScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateScheduleQueue_Capacity~24cad7a195.html">ValidateScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateScheduleQueue_Push~db4d181494.html">ValidateScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateScheduleQueue_Pop~983c29200b.html">ValidateScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateScheduleQueue_Due~8aaff4622d.html">ValidateScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateScheduleQueue_Clear~741e2353f8.html">ValidateScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/ValidateScheduleQueue_Task~e350fc14db.html">ValidateScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/ValidateScheduleQueue_ValidateScheduleQueue~67b80574e4.html">ValidateScheduleQueue::ValidateScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateScheduleQueue_Count~cbd73ce895.html">ValidateScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateScheduleQueue_Capacity~2122910e5b.html">ValidateScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateScheduleQueue_Push~1c235f4b63.html">ValidateScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateScheduleQueue_Pop~d3e31c4057.html">ValidateScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateScheduleQueue_Due~9807221b54.html">ValidateScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateScheduleQueue_Clear~f53b63907a.html">ValidateScheduleQueue::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

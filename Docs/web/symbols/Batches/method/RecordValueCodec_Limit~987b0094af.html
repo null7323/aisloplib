@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RecordValueCodec::Limit（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RecordValueCodec::Limit</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0021_B0030.h</code> · 第 4543 行 · 命名空间 <code>ASL::Bridge::B0021</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Limit() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得允许的最大载荷字节数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>RecordValueCodec</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：字节上限。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0021_B0030.h&quot;
+
+using ExampleType = ASL::Bridge::B0021::RecordValueCodec;
+ExampleType instance{};
+instance.Limit();</code></pre>
+<h2>预期结果</h2>
+<p>字节上限。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/RecordValueCodec_RecordValueCodec~9f24c05c8f.html">RecordValueCodec::RecordValueCodec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RecordValueCodec_Domain~0c311661fa.html">RecordValueCodec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RecordValueCodec_Limit~987b0094af.html">RecordValueCodec::Limit</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RecordValueCodec_Encode~3daca77c06.html">RecordValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RecordValueCodec_Decode~6f97def006.html">RecordValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RecordValueCodec_Checksum~87d1641cd3.html">RecordValueCodec::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RecordValueCodec_RecordValueCodec~01e8deddb2.html">RecordValueCodec::RecordValueCodec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RecordValueCodec_Domain~cb406e37ba.html">RecordValueCodec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RecordValueCodec_Limit~309eeae99f.html">RecordValueCodec::Limit</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RecordValueCodec_Encode~5a01dff90b.html">RecordValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RecordValueCodec_Decode~f7f7f4e543.html">RecordValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RecordValueCodec_Checksum~58eeb5f13b.html">RecordValueCodec::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RecordValueCodec_RecordValueCodec~ff4f57ceaa.html">RecordValueCodec::RecordValueCodec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RecordValueCodec_Domain~0485349de0.html">RecordValueCodec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RecordValueCodec_Limit~29dbb3b441.html">RecordValueCodec::Limit</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RecordValueCodec_Encode~6ce418df3e.html">RecordValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RecordValueCodec_Decode~ab12230de4.html">RecordValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RecordValueCodec_Checksum~e87940e5cb.html">RecordValueCodec::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RecordValueCodec_RecordValueCodec~9189e60d8e.html">RecordValueCodec::RecordValueCodec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RecordValueCodec_Domain~9f50c6c32a.html">RecordValueCodec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RecordValueCodec_Limit~b4cc835be8.html">RecordValueCodec::Limit</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RecordValueCodec_Encode~0a40614876.html">RecordValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RecordValueCodec_Decode~b198f65bf1.html">RecordValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RecordValueCodec_Checksum~07c756748f.html">RecordValueCodec::Checksum</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

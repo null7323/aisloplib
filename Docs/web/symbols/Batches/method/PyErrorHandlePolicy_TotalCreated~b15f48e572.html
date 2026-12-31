@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PyErrorHandlePolicy::TotalCreated（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>PyErrorHandlePolicy::TotalCreated</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0051_B0060.h</code> · 第 4901 行 · 命名空间 <code>ASL::Bridge::B0051</code></p>
+<h2>签名</h2>
+<pre><code>SizeType TotalCreated() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得累计分配次数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>PyErrorHandlePolicy</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：分配总数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0051_B0060.h&quot;
+
+using ExampleType = ASL::Bridge::B0051::PyErrorHandlePolicy;
+ExampleType instance{};
+instance.TotalCreated();</code></pre>
+<h2>预期结果</h2>
+<p>分配总数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/PyErrorHandlePolicy_PyErrorHandlePolicy~860d97893b.html">PyErrorHandlePolicy::PyErrorHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_MaxLive~831604bad7.html">PyErrorHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_Live~c6713beb6e.html">PyErrorHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_AllowCreate~a429954912.html">PyErrorHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_TrackCreate~a713317800.html">PyErrorHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_TrackRelease~481133237d.html">PyErrorHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_TotalCreated~0f63cebf1d.html">PyErrorHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_LastHandle~6bf066f5b3.html">PyErrorHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_PyErrorHandlePolicy~a44a18a53b.html">PyErrorHandlePolicy::PyErrorHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_MaxLive~2b652ba8f5.html">PyErrorHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_Live~e266167c27.html">PyErrorHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_AllowCreate~2a059d5961.html">PyErrorHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_TrackCreate~2e6b309bf3.html">PyErrorHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_TrackRelease~689a71a6a9.html">PyErrorHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_TotalCreated~b15f48e572.html">PyErrorHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_LastHandle~fbb1b43c22.html">PyErrorHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_PyErrorHandlePolicy~b62fe227ac.html">PyErrorHandlePolicy::PyErrorHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_MaxLive~27d84604a7.html">PyErrorHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_Live~f977382099.html">PyErrorHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_AllowCreate~8c6f000b20.html">PyErrorHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_TrackCreate~782a022cb5.html">PyErrorHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_TrackRelease~a312799890.html">PyErrorHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_TotalCreated~aed869828f.html">PyErrorHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_LastHandle~f518b47bab.html">PyErrorHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_PyErrorHandlePolicy~4b606595b1.html">PyErrorHandlePolicy::PyErrorHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_MaxLive~e968198d1e.html">PyErrorHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_Live~6bf9eb62ed.html">PyErrorHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_AllowCreate~a3b4ab54c8.html">PyErrorHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_TrackCreate~059d15263f.html">PyErrorHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_TrackRelease~fcbca2498e.html">PyErrorHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_TotalCreated~1e5e2aaa5e.html">PyErrorHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorHandlePolicy_LastHandle~0dd637254b.html">PyErrorHandlePolicy::LastHandle</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

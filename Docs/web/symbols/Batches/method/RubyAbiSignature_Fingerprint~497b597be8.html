@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RubyAbiSignature::Fingerprint（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RubyAbiSignature::Fingerprint</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0151_B0160.h</code> · 第 442 行 · 命名空间 <code>ASL::Bridge::B0151</code></p>
+<h2>签名</h2>
+<pre><code>UInt32 Fingerprint() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>计算签名的 FNV-1a 指纹，供跨语言版本校验。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>RubyAbiSignature</code> 实例。 返回类型：<code>UInt32</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UInt32</code></li>
+<li><strong>返回说明</strong>：32 位指纹。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0151_B0160.h&quot;
+
+using ExampleType = ASL::Bridge::B0151::RubyAbiSignature;
+ExampleType instance{};
+instance.Fingerprint();</code></pre>
+<h2>预期结果</h2>
+<p>32 位指纹。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/RubyAbiSignature_RubyAbiSignature~552c896bac.html">RubyAbiSignature::RubyAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyAbiSignature_RubyAbiSignature~c38b3929a4.html">RubyAbiSignature::RubyAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyAbiSignature_AddParameter~f3d6024834.html">RubyAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyAbiSignature_Name~77b90ce8d8.html">RubyAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyAbiSignature_Arity~8eeaa153b0.html">RubyAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyAbiSignature_ReturnType~2f605f52d8.html">RubyAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyAbiSignature_Fingerprint~8a31fa202c.html">RubyAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyAbiSignature_Matches~acbf40983e.html">RubyAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyAbiSignature_ToText~f79c7f9d13.html">RubyAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyAbiSignature_RubyAbiSignature~2ee2c72964.html">RubyAbiSignature::RubyAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyAbiSignature_RubyAbiSignature~2e34c1573b.html">RubyAbiSignature::RubyAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyAbiSignature_AddParameter~ff3ee2dba7.html">RubyAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyAbiSignature_Name~f1ca0ac73c.html">RubyAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyAbiSignature_Arity~22a2bee114.html">RubyAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyAbiSignature_ReturnType~aa5c5ccb3f.html">RubyAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyAbiSignature_Fingerprint~176ada818a.html">RubyAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyAbiSignature_Matches~7348ff6272.html">RubyAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyAbiSignature_ToText~feb67a5e71.html">RubyAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyAbiSignature_RubyAbiSignature~ea3b7e145c.html">RubyAbiSignature::RubyAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyAbiSignature_RubyAbiSignature~ecf2707309.html">RubyAbiSignature::RubyAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyAbiSignature_AddParameter~baab326411.html">RubyAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyAbiSignature_Name~865cf5294e.html">RubyAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyAbiSignature_Arity~d5038b2a98.html">RubyAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyAbiSignature_ReturnType~c86afe55bd.html">RubyAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyAbiSignature_Fingerprint~497b597be8.html">RubyAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyAbiSignature_Matches~57a56e37c8.html">RubyAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyAbiSignature_ToText~55e20a7071.html">RubyAbiSignature::ToText</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

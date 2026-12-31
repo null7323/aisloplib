@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CliAbiSignature::ReturnType（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CliAbiSignature::ReturnType</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0041_B0050.h</code> · 第 7206 行 · 命名空间 <code>ASL::Bridge::B0041</code></p>
+<h2>签名</h2>
+<pre><code>BridgeValueKind ReturnType() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得返回类型。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CliAbiSignature</code> 实例。 返回类型：<code>BridgeValueKind</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>BridgeValueKind</code></li>
+<li><strong>返回说明</strong>：返回类型标签。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0041_B0050.h&quot;
+
+using ExampleType = ASL::Bridge::B0041::CliAbiSignature;
+ExampleType instance{};
+instance.ReturnType();</code></pre>
+<h2>预期结果</h2>
+<p>返回类型标签。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/CliAbiSignature_CliAbiSignature~e95b8ab6bc.html">CliAbiSignature::CliAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliAbiSignature_CliAbiSignature~29c78fb1b8.html">CliAbiSignature::CliAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliAbiSignature_AddParameter~3bd86cdd0d.html">CliAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliAbiSignature_Name~b4fcdf836f.html">CliAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliAbiSignature_Arity~ac4c425310.html">CliAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliAbiSignature_ReturnType~e02fa58098.html">CliAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliAbiSignature_Fingerprint~da20a3979c.html">CliAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliAbiSignature_Matches~ac47b06678.html">CliAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliAbiSignature_ToText~05cf259c33.html">CliAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliAbiSignature_CliAbiSignature~353a75476e.html">CliAbiSignature::CliAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliAbiSignature_CliAbiSignature~bdbe5be6a4.html">CliAbiSignature::CliAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliAbiSignature_AddParameter~c9c112180d.html">CliAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliAbiSignature_Name~4df9b39c2c.html">CliAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliAbiSignature_Arity~8932f30cbe.html">CliAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliAbiSignature_ReturnType~1fd5d19399.html">CliAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliAbiSignature_Fingerprint~3d04e8cfea.html">CliAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliAbiSignature_Matches~acf2dc86fe.html">CliAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliAbiSignature_ToText~716be5386d.html">CliAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliAbiSignature_CliAbiSignature~fcf01a42d6.html">CliAbiSignature::CliAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliAbiSignature_CliAbiSignature~b36aabc060.html">CliAbiSignature::CliAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliAbiSignature_AddParameter~bd4ebcbe42.html">CliAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliAbiSignature_Name~75005ff2a2.html">CliAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliAbiSignature_Arity~92bc6e84ab.html">CliAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliAbiSignature_ReturnType~3fcd8d38ab.html">CliAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliAbiSignature_Fingerprint~a4f9017a73.html">CliAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliAbiSignature_Matches~0a92ca6535.html">CliAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliAbiSignature_ToText~a0b153fbe2.html">CliAbiSignature::ToText</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

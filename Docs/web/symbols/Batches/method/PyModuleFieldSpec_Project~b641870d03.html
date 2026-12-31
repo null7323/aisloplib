@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PyModuleFieldSpec::Project（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>PyModuleFieldSpec::Project</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0051_B0060.h</code> · 第 4000 行 · 命名空间 <code>ASL::Bridge::B0051</code></p>
+<h2>签名</h2>
+<pre><code>BridgeValue Project(const BridgeValue&amp; source) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按规则把对象投影为新对象（去掉未声明字段）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>PyModuleFieldSpec</code> 实例。 返回类型：<code>BridgeValue</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>source</code></td><td><code>const BridgeValue&amp;</code></td><td>源对象。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>BridgeValue</code></li>
+<li><strong>返回说明</strong>：仅保留已声明字段的新对象。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0051_B0060.h&quot;
+
+using ExampleType = ASL::Bridge::B0051::PyModuleFieldSpec;
+ExampleType instance{};
+instance.Project({});</code></pre>
+<h2>预期结果</h2>
+<p>仅保留已声明字段的新对象。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/type/PyModuleFieldSpec_Rule~e832a6a5dd.html">PyModuleFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/PyModuleFieldSpec_PyModuleFieldSpec~a41e9798b4.html">PyModuleFieldSpec::PyModuleFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleFieldSpec_Domain~fb2f3a412c.html">PyModuleFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleFieldSpec_AddRule~1aeb0b82a5.html">PyModuleFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleFieldSpec_Count~f08a5f255a.html">PyModuleFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleFieldSpec_Validate~84a20121ee.html">PyModuleFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleFieldSpec_Project~870103948d.html">PyModuleFieldSpec::Project</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/PyModuleFieldSpec_Rule~d4a6dc6045.html">PyModuleFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/PyModuleFieldSpec_PyModuleFieldSpec~f377fc04c8.html">PyModuleFieldSpec::PyModuleFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleFieldSpec_Domain~f76efd5eb3.html">PyModuleFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleFieldSpec_AddRule~8747e984f3.html">PyModuleFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleFieldSpec_Count~a70960364e.html">PyModuleFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleFieldSpec_Validate~3b266370b1.html">PyModuleFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleFieldSpec_Project~b641870d03.html">PyModuleFieldSpec::Project</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/PyModuleFieldSpec_Rule~0de7db09e6.html">PyModuleFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/PyModuleFieldSpec_PyModuleFieldSpec~8b445d3714.html">PyModuleFieldSpec::PyModuleFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleFieldSpec_Domain~e31dcc7735.html">PyModuleFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleFieldSpec_AddRule~ee3c27b8de.html">PyModuleFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleFieldSpec_Count~cbc5436584.html">PyModuleFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleFieldSpec_Validate~1ba3ef0cdc.html">PyModuleFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleFieldSpec_Project~7d5579b563.html">PyModuleFieldSpec::Project</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/PyModuleFieldSpec_Rule~291d22c5f6.html">PyModuleFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/PyModuleFieldSpec_PyModuleFieldSpec~78a9c3ccb2.html">PyModuleFieldSpec::PyModuleFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleFieldSpec_Domain~172a679275.html">PyModuleFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleFieldSpec_AddRule~4bb3902b63.html">PyModuleFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleFieldSpec_Count~9e9b1fc215.html">PyModuleFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleFieldSpec_Validate~19d8decb4a.html">PyModuleFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleFieldSpec_Project~4ca32e0e48.html">PyModuleFieldSpec::Project</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

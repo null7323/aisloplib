@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FileRuleValidator::RangeText（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>FileRuleValidator::RangeText</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0081_B0090.h</code> · 第 325 行 · 命名空间 <code>ASL::Extension::B0081</code></p>
+<h2>签名</h2>
+<pre><code>String RangeText() const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得长度区间文本。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>FileRuleValidator</code> 实例。 返回类型：<code>String</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：形如 &quot;[min,max]&quot; 的描述。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0081_B0090.h&quot;
+
+using ExampleType = ASL::Extension::B0081::FileRuleValidator;
+ExampleType instance{};
+instance.RangeText();</code></pre>
+<h2>预期结果</h2>
+<p>形如 &quot;[min,max]&quot; 的描述。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/FileRuleValidator_FileRuleValidator~937fe9767a.html">FileRuleValidator::FileRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileRuleValidator_Validate~11f5b9b3ec.html">FileRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileRuleValidator_Normalize~12f2523980.html">FileRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileRuleValidator_Checksum~2a51d80b15.html">FileRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileRuleValidator_RangeText~60e2c07f27.html">FileRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileRuleValidator_Domain~3978ee3d0d.html">FileRuleValidator::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileRuleValidator_FileRuleValidator~4515e69351.html">FileRuleValidator::FileRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileRuleValidator_Validate~55aeffea21.html">FileRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileRuleValidator_Normalize~3db350e1d5.html">FileRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileRuleValidator_Checksum~a785a6a544.html">FileRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileRuleValidator_RangeText~16135a6e3c.html">FileRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileRuleValidator_Domain~2c71a5b381.html">FileRuleValidator::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileRuleValidator_FileRuleValidator~babca5c48e.html">FileRuleValidator::FileRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileRuleValidator_Validate~8416614c50.html">FileRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileRuleValidator_Normalize~b87178a5ac.html">FileRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileRuleValidator_Checksum~33e8c837d3.html">FileRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileRuleValidator_RangeText~b6be35113f.html">FileRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileRuleValidator_Domain~cdd3d73b64.html">FileRuleValidator::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileRuleValidator_FileRuleValidator~1585b33d30.html">FileRuleValidator::FileRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileRuleValidator_Validate~506d86b994.html">FileRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileRuleValidator_Normalize~439e6789f9.html">FileRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileRuleValidator_Checksum~ef925bd1a9.html">FileRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileRuleValidator_RangeText~ad252d01d3.html">FileRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileRuleValidator_Domain~8e5c4348a3.html">FileRuleValidator::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RustCStringFieldSpec::Validate（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RustCStringFieldSpec::Validate</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0071_B0080.h</code> · 第 955 行 · 命名空间 <code>ASL::Bridge::B0071</code></p>
+<h2>签名</h2>
+<pre><code>bool Validate(const BridgeValue&amp; value, BridgeError&amp; error) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按对象校验全部字段规则。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>RustCStringFieldSpec</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>const BridgeValue&amp;</code></td><td>待校验的中立值。</td></tr><tr><td><code>error</code></td><td><code>BridgeError&amp;</code></td><td>错误输出。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：符合契约返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0071_B0080.h&quot;
+
+ASL::BridgeError error{};
+using ExampleType = ASL::Bridge::B0071::RustCStringFieldSpec;
+ExampleType instance{};
+instance.Validate({}, error);</code></pre>
+<h2>预期结果</h2>
+<p>符合契约返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/type/RustCStringFieldSpec_Rule~338ee206eb.html">RustCStringFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/RustCStringFieldSpec_RustCStringFieldSpec~8095068711.html">RustCStringFieldSpec::RustCStringFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringFieldSpec_Domain~7a43b36ba1.html">RustCStringFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringFieldSpec_AddRule~df7fa54101.html">RustCStringFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringFieldSpec_Count~5809ede911.html">RustCStringFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringFieldSpec_Validate~2ed58a2f6f.html">RustCStringFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringFieldSpec_Project~f27e4a5b8a.html">RustCStringFieldSpec::Project</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/RustCStringFieldSpec_Rule~f9bcda73d4.html">RustCStringFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/RustCStringFieldSpec_RustCStringFieldSpec~7b5c579f70.html">RustCStringFieldSpec::RustCStringFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringFieldSpec_Domain~56b7068066.html">RustCStringFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringFieldSpec_AddRule~7ea4f61dfb.html">RustCStringFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringFieldSpec_Count~69a01c9de2.html">RustCStringFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringFieldSpec_Validate~374bb0cd1c.html">RustCStringFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringFieldSpec_Project~223d492b54.html">RustCStringFieldSpec::Project</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/RustCStringFieldSpec_Rule~534006f064.html">RustCStringFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/RustCStringFieldSpec_RustCStringFieldSpec~7bb5ab96aa.html">RustCStringFieldSpec::RustCStringFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringFieldSpec_Domain~fa0b54fbdc.html">RustCStringFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringFieldSpec_AddRule~bf2b0dab0b.html">RustCStringFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringFieldSpec_Count~96d0e28b58.html">RustCStringFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringFieldSpec_Validate~3d4dd741ee.html">RustCStringFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringFieldSpec_Project~f432bc2a80.html">RustCStringFieldSpec::Project</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/RustCStringFieldSpec_Rule~369e96b700.html">RustCStringFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/RustCStringFieldSpec_RustCStringFieldSpec~fa995a931f.html">RustCStringFieldSpec::RustCStringFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringFieldSpec_Domain~d79b0c6d1a.html">RustCStringFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringFieldSpec_AddRule~9d051972a2.html">RustCStringFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringFieldSpec_Count~a30e8feea1.html">RustCStringFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringFieldSpec_Validate~cb00310460.html">RustCStringFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringFieldSpec_Project~f7d1164969.html">RustCStringFieldSpec::Project</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

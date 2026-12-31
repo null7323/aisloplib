@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RateGridScan::Domain（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RateGridScan::Domain</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0011_B0020.h</code> · 第 3920 行 · 命名空间 <code>ASL::Extension::B0011</code></p>
+<h2>签名</h2>
+<pre><code>const char* Domain() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得域标识。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>RateGridScan</code> 实例。 返回类型：<code>const char*</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>const char*</code></li>
+<li><strong>返回说明</strong>：域名文本。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0011_B0020.h&quot;
+
+using ExampleType = ASL::Extension::B0011::RateGridScan;
+ExampleType instance{};
+instance.Domain();</code></pre>
+<h2>预期结果</h2>
+<p>域名文本。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/RateGridScan_RateGridScan~d29805726a.html">RateGridScan::RateGridScan</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_PrefixSum~a4b9a2eb2e.html">RateGridScan::PrefixSum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_SlidingMax~07407ed91c.html">RateGridScan::SlidingMax</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_PositiveRuns~ecc6d72698.html">RateGridScan::PositiveRuns</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_Domain~1d01e86a30.html">RateGridScan::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_RateGridScan~3af2e825e9.html">RateGridScan::RateGridScan</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_PrefixSum~c773a9f1a7.html">RateGridScan::PrefixSum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_SlidingMax~9386ef4097.html">RateGridScan::SlidingMax</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_PositiveRuns~f855c12366.html">RateGridScan::PositiveRuns</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_Domain~d8f35170b4.html">RateGridScan::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_RateGridScan~6a2a01b6ce.html">RateGridScan::RateGridScan</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_PrefixSum~69b2de2249.html">RateGridScan::PrefixSum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_SlidingMax~40a2a67225.html">RateGridScan::SlidingMax</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_PositiveRuns~610deaf364.html">RateGridScan::PositiveRuns</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_Domain~d9ff1ec423.html">RateGridScan::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_RateGridScan~1f72b5d171.html">RateGridScan::RateGridScan</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_PrefixSum~25c51b0ca3.html">RateGridScan::PrefixSum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_SlidingMax~e1a684033a.html">RateGridScan::SlidingMax</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_PositiveRuns~beda48c5c1.html">RateGridScan::PositiveRuns</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_Domain~0f34a9bd84.html">RateGridScan::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

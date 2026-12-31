@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JavaErrorTranslator::Reverse（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>JavaErrorTranslator::Reverse</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0021_B0030.h</code> · 第 542 行 · 命名空间 <code>ASL::Bridge::B0021</code></p>
+<h2>签名</h2>
+<pre><code>Int32 Reverse(BridgeStatus status) const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把桥接状态码反向翻译为外部错误码。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>JavaErrorTranslator</code> 实例。 返回类型：<code>Int32</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>status</code></td><td><code>BridgeStatus</code></td><td>桥接状态码。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Int32</code></li>
+<li><strong>返回说明</strong>：未登记时返回 -1。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0021_B0030.h&quot;
+
+using ExampleType = ASL::Bridge::B0021::JavaErrorTranslator;
+ExampleType instance{};
+instance.Reverse(BridgeStatus{});</code></pre>
+<h2>预期结果</h2>
+<p>未登记时返回 -1。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/JavaErrorTranslator_AddMapping~011e7826e5.html">JavaErrorTranslator::AddMapping</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JavaErrorTranslator_Translate~1e655fe2a8.html">JavaErrorTranslator::Translate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JavaErrorTranslator_Reverse~94dee07d0f.html">JavaErrorTranslator::Reverse</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JavaErrorTranslator_Decorate~9faec6bc48.html">JavaErrorTranslator::Decorate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JavaErrorTranslator_Count~1d4ee097de.html">JavaErrorTranslator::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JavaErrorTranslator_AddMapping~a3c104ca31.html">JavaErrorTranslator::AddMapping</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JavaErrorTranslator_Translate~ff894ebd6c.html">JavaErrorTranslator::Translate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JavaErrorTranslator_Reverse~48798d5078.html">JavaErrorTranslator::Reverse</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JavaErrorTranslator_Decorate~41b25ec5a2.html">JavaErrorTranslator::Decorate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JavaErrorTranslator_Count~184210c063.html">JavaErrorTranslator::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JavaErrorTranslator_AddMapping~71a9e46a68.html">JavaErrorTranslator::AddMapping</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JavaErrorTranslator_Translate~c693e26039.html">JavaErrorTranslator::Translate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JavaErrorTranslator_Reverse~2fbf44bc48.html">JavaErrorTranslator::Reverse</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JavaErrorTranslator_Decorate~4039824fae.html">JavaErrorTranslator::Decorate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JavaErrorTranslator_Count~c1e6831c10.html">JavaErrorTranslator::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JavaErrorTranslator_AddMapping~42c089c6d0.html">JavaErrorTranslator::AddMapping</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JavaErrorTranslator_Translate~2a8f580aea.html">JavaErrorTranslator::Translate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JavaErrorTranslator_Reverse~29944be90c.html">JavaErrorTranslator::Reverse</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JavaErrorTranslator_Decorate~6748191965.html">JavaErrorTranslator::Decorate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JavaErrorTranslator_Count~ccc7091338.html">JavaErrorTranslator::Count</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

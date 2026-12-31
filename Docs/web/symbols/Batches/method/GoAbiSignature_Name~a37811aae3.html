@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoAbiSignature::Name（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>GoAbiSignature::Name</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0171_B0180.h</code> · 第 6446 行 · 命名空间 <code>ASL::Bridge::B0171</code></p>
+<h2>签名</h2>
+<pre><code>const String&amp; Name() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得函数名。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>GoAbiSignature</code> 实例。 返回类型：<code>const String&amp;</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>const String&amp;</code></li>
+<li><strong>返回说明</strong>：函数名。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0171_B0180.h&quot;
+
+using ExampleType = ASL::Bridge::B0171::GoAbiSignature;
+ExampleType instance{};
+instance.Name();</code></pre>
+<h2>预期结果</h2>
+<p>函数名。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/GoAbiSignature_GoAbiSignature~e98b8ffdba.html">GoAbiSignature::GoAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_GoAbiSignature~e5e0aad792.html">GoAbiSignature::GoAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_AddParameter~9209338fde.html">GoAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_Name~594a4730f3.html">GoAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_Arity~fd5b7eae11.html">GoAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_ReturnType~b89b4bf8cc.html">GoAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_Fingerprint~604ac4d728.html">GoAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_Matches~b9f2109aa9.html">GoAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_ToText~aa44802914.html">GoAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_GoAbiSignature~2332a72bce.html">GoAbiSignature::GoAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_GoAbiSignature~53918750b6.html">GoAbiSignature::GoAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_AddParameter~43f426f808.html">GoAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_Name~d4e52114ac.html">GoAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_Arity~95ea40f18b.html">GoAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_ReturnType~c3b382c422.html">GoAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_Fingerprint~1b014f6d80.html">GoAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_Matches~f28cae4f55.html">GoAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_ToText~c0d0c5b166.html">GoAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_GoAbiSignature~627f3a5c90.html">GoAbiSignature::GoAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_GoAbiSignature~63e2c4e167.html">GoAbiSignature::GoAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_AddParameter~e51505c813.html">GoAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_Name~3a104e6208.html">GoAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_Arity~1931a86bdb.html">GoAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_ReturnType~2fe3946ff8.html">GoAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_Fingerprint~ecab26baa7.html">GoAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_Matches~cbc8e53eb1.html">GoAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_ToText~7931b3eb22.html">GoAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_GoAbiSignature~b38487f686.html">GoAbiSignature::GoAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_GoAbiSignature~35560922bf.html">GoAbiSignature::GoAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_AddParameter~14bfab045e.html">GoAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_Name~a37811aae3.html">GoAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_Arity~2cd3fbc695.html">GoAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_ReturnType~053484f306.html">GoAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_Fingerprint~8fd070bf67.html">GoAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_Matches~badd1a2808.html">GoAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoAbiSignature_ToText~51df9391c1.html">GoAbiSignature::ToText</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

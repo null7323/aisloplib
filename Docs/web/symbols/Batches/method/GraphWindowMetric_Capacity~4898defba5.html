@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GraphWindowMetric::Capacity（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>GraphWindowMetric::Capacity</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0141_B0150.h</code> · 第 696 行 · 命名空间 <code>ASL::Extension::B0141</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Capacity() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得窗口容量。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>GraphWindowMetric</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：容量值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0141_B0150.h&quot;
+
+using ExampleType = ASL::Extension::B0141::GraphWindowMetric;
+ExampleType instance{};
+instance.Capacity();</code></pre>
+<h2>预期结果</h2>
+<p>容量值。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/GraphWindowMetric_GraphWindowMetric~21d336abfb.html">GraphWindowMetric::GraphWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Capacity~72776099a6.html">GraphWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Count~8ee866a167.html">GraphWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Push~fba77e75e4.html">GraphWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Sum~885425a103.html">GraphWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Average~5e4ef9a7df.html">GraphWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Min~1888c75448.html">GraphWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Max~6141571379.html">GraphWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_TotalPushed~d07f2c88b9.html">GraphWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Reset~05e0012096.html">GraphWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Domain~4b85093f3a.html">GraphWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_GraphWindowMetric~6d4ec3c07d.html">GraphWindowMetric::GraphWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Capacity~28ae6a0c2f.html">GraphWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Count~9a69e30b07.html">GraphWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Push~adb4ea11da.html">GraphWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Sum~00cae2e73f.html">GraphWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Average~c2da351d22.html">GraphWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Min~48261237c2.html">GraphWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Max~df0948bcb4.html">GraphWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_TotalPushed~3cc0fab054.html">GraphWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Reset~017d7ec6af.html">GraphWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Domain~dfe5aa51e6.html">GraphWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_GraphWindowMetric~cefa02fb69.html">GraphWindowMetric::GraphWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Capacity~4898defba5.html">GraphWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Count~0822a32578.html">GraphWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Push~504251f3a0.html">GraphWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Sum~1535f7d007.html">GraphWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Average~6bdc416432.html">GraphWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Min~de684a6804.html">GraphWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Max~fa5fccd17c.html">GraphWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_TotalPushed~668c1ff40f.html">GraphWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Reset~3bbfa3e2ef.html">GraphWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Domain~5964eeae33.html">GraphWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_GraphWindowMetric~50ac9deaa9.html">GraphWindowMetric::GraphWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Capacity~0397ded9c6.html">GraphWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Count~22f59816ab.html">GraphWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Push~0464735b24.html">GraphWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Sum~2a3f96aed4.html">GraphWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Average~cdbde39d76.html">GraphWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphWindowMetric_Min~59736b7e89.html">GraphWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

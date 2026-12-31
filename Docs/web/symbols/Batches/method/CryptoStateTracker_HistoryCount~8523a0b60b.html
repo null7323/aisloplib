@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CryptoStateTracker::HistoryCount（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CryptoStateTracker::HistoryCount</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0191_B0200.h</code> · 第 3299 行 · 命名空间 <code>ASL::Extension::B0191</code></p>
+<h2>签名</h2>
+<pre><code>SizeType HistoryCount() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得历史长度。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CryptoStateTracker</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：历史记录条数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0191_B0200.h&quot;
+
+using ExampleType = ASL::Extension::B0191::CryptoStateTracker;
+ExampleType instance{};
+instance.HistoryCount();</code></pre>
+<h2>预期结果</h2>
+<p>历史记录条数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/CryptoStateTracker_CryptoStateTracker~2a3585c415.html">CryptoStateTracker::CryptoStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_AddTransition~9bea2a108a.html">CryptoStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_Trigger~33d256a849.html">CryptoStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_State~a75aa417ae.html">CryptoStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_HistoryCount~a8ecef3170.html">CryptoStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_Applied~b19bb762d5.html">CryptoStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_HistoryAt~0577062f4f.html">CryptoStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_Reset~7c4797f9fb.html">CryptoStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_Domain~4d99c828b3.html">CryptoStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_CryptoStateTracker~afcbaebe63.html">CryptoStateTracker::CryptoStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_AddTransition~41a6ed137c.html">CryptoStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_Trigger~1fe33da626.html">CryptoStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_State~8405540364.html">CryptoStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_HistoryCount~bca927cf14.html">CryptoStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_Applied~79c5fd07a3.html">CryptoStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_HistoryAt~a3efc77682.html">CryptoStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_Reset~9d5475d4c5.html">CryptoStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_Domain~f8d83b3820.html">CryptoStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_CryptoStateTracker~eae835a712.html">CryptoStateTracker::CryptoStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_AddTransition~f2b1462b4c.html">CryptoStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_Trigger~716a44ea87.html">CryptoStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_State~eddf1de2e7.html">CryptoStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_HistoryCount~917b5bbc9d.html">CryptoStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_Applied~8bc94f7fd8.html">CryptoStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_HistoryAt~386ee2cf38.html">CryptoStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_Reset~66a5aa5a72.html">CryptoStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_Domain~82644ea09d.html">CryptoStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_CryptoStateTracker~12c5497f7c.html">CryptoStateTracker::CryptoStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_AddTransition~8e84d550fc.html">CryptoStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_Trigger~88f94d8ff7.html">CryptoStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_State~cd1265d473.html">CryptoStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_HistoryCount~8523a0b60b.html">CryptoStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_Applied~3386d24e87.html">CryptoStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_HistoryAt~d3c960aba2.html">CryptoStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_Reset~2fcd8ba05c.html">CryptoStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoStateTracker_Domain~441cea667b.html">CryptoStateTracker::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

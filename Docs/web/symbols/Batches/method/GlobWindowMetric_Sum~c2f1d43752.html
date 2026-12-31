@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GlobWindowMetric::Sum（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>GlobWindowMetric::Sum</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0071_B0080.h</code> · 第 6058 行 · 命名空间 <code>ASL::Extension::B0071</code></p>
+<h2>签名</h2>
+<pre><code>Float64 Sum() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得窗口内样本和。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>GlobWindowMetric</code> 实例。 返回类型：<code>Float64</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Float64</code></li>
+<li><strong>返回说明</strong>：和；空窗口为 0。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0071_B0080.h&quot;
+
+using ExampleType = ASL::Extension::B0071::GlobWindowMetric;
+ExampleType instance{};
+instance.Sum();</code></pre>
+<h2>预期结果</h2>
+<p>和；空窗口为 0。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/GlobWindowMetric_GlobWindowMetric~b22e065040.html">GlobWindowMetric::GlobWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Capacity~b1575f3722.html">GlobWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Count~9b69d3799d.html">GlobWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Push~efa6e4fce9.html">GlobWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Sum~769962f8eb.html">GlobWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Average~03e3b53ce8.html">GlobWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Min~bbe8c96778.html">GlobWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Max~db832c77cd.html">GlobWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_TotalPushed~f3d987ef53.html">GlobWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Reset~f4a5cd1804.html">GlobWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Domain~1269355788.html">GlobWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_GlobWindowMetric~e0eba9862c.html">GlobWindowMetric::GlobWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Capacity~c54f57647a.html">GlobWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Count~8f57a20251.html">GlobWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Push~35990ae32d.html">GlobWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Sum~c2f1d43752.html">GlobWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Average~03ba1026a2.html">GlobWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Min~92c873cbe9.html">GlobWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Max~95d9535af8.html">GlobWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_TotalPushed~e8b5924a93.html">GlobWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Reset~0c94d8d7fa.html">GlobWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Domain~d5ba4fe431.html">GlobWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_GlobWindowMetric~6335ceeb19.html">GlobWindowMetric::GlobWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Capacity~d32e7122b8.html">GlobWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Count~07b176c4eb.html">GlobWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Push~d04df1eceb.html">GlobWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Sum~3151498480.html">GlobWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Average~98dd9ee2ad.html">GlobWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Min~f136723056.html">GlobWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Max~18a6b2a21c.html">GlobWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_TotalPushed~322875839b.html">GlobWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Reset~608cccf195.html">GlobWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Domain~3c90023b4f.html">GlobWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_GlobWindowMetric~d19e0b95e1.html">GlobWindowMetric::GlobWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Capacity~c1e16586e5.html">GlobWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Count~a05cbdf624.html">GlobWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Push~43c64924ce.html">GlobWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Sum~65e261658b.html">GlobWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Average~4145c79dc8.html">GlobWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobWindowMetric_Min~bf22e4ff77.html">GlobWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

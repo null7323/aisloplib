@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RpcValueCodec::Domain（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RpcValueCodec::Domain</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0051_B0060.h</code> · 第 779 行 · 命名空间 <code>ASL::Bridge::B0051</code></p>
+<h2>签名</h2>
+<pre><code>const char* Domain() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得域标识。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>RpcValueCodec</code> 实例。 返回类型：<code>const char*</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>const char*</code></li>
+<li><strong>返回说明</strong>：域名称文本。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0051_B0060.h&quot;
+
+using ExampleType = ASL::Bridge::B0051::RpcValueCodec;
+ExampleType instance{};
+instance.Domain();</code></pre>
+<h2>预期结果</h2>
+<p>域名称文本。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/RpcValueCodec_RpcValueCodec~37f25a56bf.html">RpcValueCodec::RpcValueCodec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcValueCodec_Domain~7af46c4ff5.html">RpcValueCodec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcValueCodec_Limit~ff5d65eb24.html">RpcValueCodec::Limit</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcValueCodec_Encode~44308a4e7a.html">RpcValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcValueCodec_Decode~7f98628ce8.html">RpcValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcValueCodec_Checksum~33f33aa458.html">RpcValueCodec::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcValueCodec_RpcValueCodec~f1ceba3ada.html">RpcValueCodec::RpcValueCodec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcValueCodec_Domain~0842cd967f.html">RpcValueCodec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcValueCodec_Limit~3187e4b936.html">RpcValueCodec::Limit</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcValueCodec_Encode~1d80a4bcf8.html">RpcValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcValueCodec_Decode~a216d1195b.html">RpcValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcValueCodec_Checksum~2866919ec4.html">RpcValueCodec::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcValueCodec_RpcValueCodec~1756427dff.html">RpcValueCodec::RpcValueCodec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcValueCodec_Domain~8666d68883.html">RpcValueCodec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcValueCodec_Limit~cacc661c6f.html">RpcValueCodec::Limit</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcValueCodec_Encode~46d6749012.html">RpcValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcValueCodec_Decode~23dd0d479e.html">RpcValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcValueCodec_Checksum~b362121379.html">RpcValueCodec::Checksum</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

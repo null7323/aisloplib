@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarshalErrorTranslator::Reverse（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>MarshalErrorTranslator::Reverse</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0021_B0030.h</code> · 第 4302 行 · 命名空间 <code>ASL::Bridge::B0021</code></p>
+<h2>签名</h2>
+<pre><code>Int32 Reverse(BridgeStatus status) const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把桥接状态码反向翻译为外部错误码。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>MarshalErrorTranslator</code> 实例。 返回类型：<code>Int32</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>status</code></td><td><code>BridgeStatus</code></td><td>桥接状态码。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Int32</code></li>
+<li><strong>返回说明</strong>：未登记时返回 -1。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0021_B0030.h&quot;
+
+using ExampleType = ASL::Bridge::B0021::MarshalErrorTranslator;
+ExampleType instance{};
+instance.Reverse(BridgeStatus{});</code></pre>
+<h2>预期结果</h2>
+<p>未登记时返回 -1。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/MarshalErrorTranslator_AddMapping~1c11dfb33a.html">MarshalErrorTranslator::AddMapping</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalErrorTranslator_Translate~798dec261f.html">MarshalErrorTranslator::Translate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalErrorTranslator_Reverse~0c40c79924.html">MarshalErrorTranslator::Reverse</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalErrorTranslator_Decorate~6632e08803.html">MarshalErrorTranslator::Decorate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalErrorTranslator_Count~83740848bb.html">MarshalErrorTranslator::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalErrorTranslator_AddMapping~959a40a36d.html">MarshalErrorTranslator::AddMapping</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalErrorTranslator_Translate~df2769467d.html">MarshalErrorTranslator::Translate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalErrorTranslator_Reverse~2ebb40934b.html">MarshalErrorTranslator::Reverse</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalErrorTranslator_Decorate~e8dcb144f0.html">MarshalErrorTranslator::Decorate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalErrorTranslator_Count~68dd7afd45.html">MarshalErrorTranslator::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalErrorTranslator_AddMapping~58553885c7.html">MarshalErrorTranslator::AddMapping</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalErrorTranslator_Translate~17aa8c23d9.html">MarshalErrorTranslator::Translate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalErrorTranslator_Reverse~f38d573cac.html">MarshalErrorTranslator::Reverse</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalErrorTranslator_Decorate~b70f98bdae.html">MarshalErrorTranslator::Decorate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalErrorTranslator_Count~c60f7b3c6a.html">MarshalErrorTranslator::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalErrorTranslator_AddMapping~e6d5bc8c13.html">MarshalErrorTranslator::AddMapping</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalErrorTranslator_Translate~2cf8b536e6.html">MarshalErrorTranslator::Translate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalErrorTranslator_Reverse~57d9e48461.html">MarshalErrorTranslator::Reverse</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalErrorTranslator_Decorate~b7c9ed2611.html">MarshalErrorTranslator::Decorate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalErrorTranslator_Count~39c57b4bc0.html">MarshalErrorTranslator::Count</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

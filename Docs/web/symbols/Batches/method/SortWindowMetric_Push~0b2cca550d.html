@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SortWindowMetric::Push（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SortWindowMetric::Push</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0031_B0040.h</code> · 第 4706 行 · 命名空间 <code>ASL::Extension::B0031</code></p>
+<h2>签名</h2>
+<pre><code>void Push(Float64 value)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>压入一个样本，超出容量时淘汰最旧样本。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>SortWindowMetric</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>Float64</code></td><td>样本值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0031_B0040.h&quot;
+
+using ExampleType = ASL::Extension::B0031::SortWindowMetric;
+ExampleType instance{};
+instance.Push(1.0);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/SortWindowMetric_SortWindowMetric~439c21f404.html">SortWindowMetric::SortWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Capacity~7347caaed7.html">SortWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Count~3e96f196d9.html">SortWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Push~0b2cca550d.html">SortWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Sum~ba94569dec.html">SortWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Average~ed9e5890ee.html">SortWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Min~8f75c95303.html">SortWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Max~dcc91f9236.html">SortWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_TotalPushed~d8d46b26d0.html">SortWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Reset~3424b27131.html">SortWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Domain~583cc43e3d.html">SortWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_SortWindowMetric~99c22f1dbc.html">SortWindowMetric::SortWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Capacity~af4472ac69.html">SortWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Count~4d986175b6.html">SortWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Push~4d2bc95453.html">SortWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Sum~10d4256022.html">SortWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Average~c0d3a0a89c.html">SortWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Min~d12da07598.html">SortWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Max~85730dddb1.html">SortWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_TotalPushed~ddc189bb01.html">SortWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Reset~1c62796ca8.html">SortWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Domain~9a5d49b36e.html">SortWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_SortWindowMetric~d7ac9b4903.html">SortWindowMetric::SortWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Capacity~fdf6074084.html">SortWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Count~dc11b5d4b6.html">SortWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Push~5304c6c5e8.html">SortWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Sum~15e71d5d80.html">SortWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Average~3f9b97bf49.html">SortWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Min~e2305b80b1.html">SortWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Max~c91bba3740.html">SortWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_TotalPushed~7748bfa858.html">SortWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Reset~95036c7d7f.html">SortWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Domain~5e49957d47.html">SortWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_SortWindowMetric~2893f17bf8.html">SortWindowMetric::SortWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Capacity~9aa23f7ef4.html">SortWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Count~fea2373a83.html">SortWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Push~c8c5c5949c.html">SortWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Sum~363b409fe5.html">SortWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Average~0cf3414178.html">SortWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortWindowMetric_Min~8e0e404191.html">SortWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

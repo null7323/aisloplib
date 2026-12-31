@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAbiBindingTemplate::EmitFunction（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CAbiBindingTemplate::EmitFunction</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0071_B0080.h</code> · 第 5226 行 · 命名空间 <code>ASL::Bridge::B0071</code></p>
+<h2>签名</h2>
+<pre><code>String EmitFunction(const BridgeFunctionDescriptor&amp; descriptor) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>为单个函数描述符生成绑定片段。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CAbiBindingTemplate</code> 实例。 返回类型：<code>String</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>descriptor</code></td><td><code>const BridgeFunctionDescriptor&amp;</code></td><td>函数描述符。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：目标语言源码片段。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0071_B0080.h&quot;
+
+using ExampleType = ASL::Bridge::B0071::CAbiBindingTemplate;
+ExampleType instance{};
+instance.EmitFunction([](const auto&amp; a, const auto&amp; b) { return a &lt; b; });</code></pre>
+<h2>预期结果</h2>
+<p>目标语言源码片段。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/CAbiBindingTemplate_CAbiBindingTemplate~032b112bf2.html">CAbiBindingTemplate::CAbiBindingTemplate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiBindingTemplate_Language~deac86f6f5.html">CAbiBindingTemplate::Language</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiBindingTemplate_EmitFunction~f4740816a3.html">CAbiBindingTemplate::EmitFunction</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiBindingTemplate_EmitModule~d2ad91b6e2.html">CAbiBindingTemplate::EmitModule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiBindingTemplate_EstimateBytes~dc370c7958.html">CAbiBindingTemplate::EstimateBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiBindingTemplate_CAbiBindingTemplate~b7e01a2c29.html">CAbiBindingTemplate::CAbiBindingTemplate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiBindingTemplate_Language~64e5480878.html">CAbiBindingTemplate::Language</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiBindingTemplate_EmitFunction~a51d487c14.html">CAbiBindingTemplate::EmitFunction</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiBindingTemplate_EmitModule~945f013193.html">CAbiBindingTemplate::EmitModule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiBindingTemplate_EstimateBytes~32322b1762.html">CAbiBindingTemplate::EstimateBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiBindingTemplate_CAbiBindingTemplate~08a5855139.html">CAbiBindingTemplate::CAbiBindingTemplate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiBindingTemplate_Language~9be586bd0f.html">CAbiBindingTemplate::Language</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiBindingTemplate_EmitFunction~deab674c5c.html">CAbiBindingTemplate::EmitFunction</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiBindingTemplate_EmitModule~323f377362.html">CAbiBindingTemplate::EmitModule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiBindingTemplate_EstimateBytes~3ae87b40bf.html">CAbiBindingTemplate::EstimateBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiBindingTemplate_CAbiBindingTemplate~ad692b3cfd.html">CAbiBindingTemplate::CAbiBindingTemplate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiBindingTemplate_Language~8164d81816.html">CAbiBindingTemplate::Language</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiBindingTemplate_EmitFunction~9804eff7b1.html">CAbiBindingTemplate::EmitFunction</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiBindingTemplate_EmitModule~2dc7fa52bf.html">CAbiBindingTemplate::EmitModule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiBindingTemplate_EstimateBytes~9ea08ed0cf.html">CAbiBindingTemplate::EstimateBytes</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

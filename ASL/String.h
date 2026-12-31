@@ -4182,12 +4182,22 @@ namespace ASL
 
             // 两遍扫描：第一遍只数出现次数（决定结果长度），第二遍直接写目标缓冲。
             // 旧实现用 List<CharT> 边扫边 PushBack（反复扩容）+ CreateFrom 再拷一次。
+            // 关键加速：先用「首字符相等」筛掉绝大多数位置，命中首字符才做剩下的整段比较，
+            // 逐位置的 Traits::Compare 调用因此从 O(n) 次降到 O(命中数) 次。
+            const CharT lead = oldData[0];
+            auto matchesAt = [&](const CharT* source, SizeType index) noexcept
+            {
+                return source[index] == lead &&
+                    (oldLength == 1
+                         ? true
+                         : Traits::Compare(source + index + 1, oldData + 1, oldLength - 1) == 0);
+            };
             SizeType matches = 0;
             {
                 SizeType index = 0;
                 while (index + oldLength <= textLength)
                 {
-                    if (Traits::Compare(characters + index, oldData, oldLength) == 0)
+                    if (matchesAt(characters, index))
                     {
                         ++matches;
                         index += oldLength;
@@ -4207,32 +4217,44 @@ namespace ASL
                 ? textLength + matches * (newLength - oldLength)
                 : textLength - matches * (oldLength - newLength);
 
-            return Build(targetLength, [this, oldData, oldLength, newData, newLength](CharT* destination)
+            return Build(targetLength, [this, oldData, oldLength, newData, newLength, &matchesAt](CharT* destination)
             {
                 const CharT* source = characters;      // 先取到局部，避免每轮重读成员
                 const SizeType count = textLength;
                 SizeType index = 0;
                 SizeType written = 0;
-                while (index < count)
+                SizeType copied = 0;                   // 已搬进目标缓冲的原文右端
+                while (index + oldLength <= count)
                 {
-                    if (index + oldLength <= count
-                        && Traits::Compare(source + index, oldData, oldLength) == 0)
+                    if (!matchesAt(source, index))
                     {
-                        if (newLength != 0)
-                        {
-                            std::memcpy(static_cast<void*>(destination + written),
-                                        static_cast<const void*>(newData),
-                                        newLength * sizeof(CharT));
-                            written += newLength;
-                        }
-                        index += oldLength;
-                    }
-                    else
-                    {
-                        destination[written] = source[index];
-                        ++written;
                         ++index;
+                        continue;
                     }
+                    // 两处匹配之间的原文整段搬过去（一次 memcpy 取代逐字符拷贝）
+                    if (index > copied)
+                    {
+                        const SizeType run = index - copied;
+                        std::memcpy(static_cast<void*>(destination + written),
+                                    static_cast<const void*>(source + copied),
+                                    run * sizeof(CharT));
+                        written += run;
+                    }
+                    if (newLength != 0)
+                    {
+                        std::memcpy(static_cast<void*>(destination + written),
+                                    static_cast<const void*>(newData),
+                                    newLength * sizeof(CharT));
+                        written += newLength;
+                    }
+                    index += oldLength;
+                    copied = index;
+                }
+                if (count > copied)
+                {
+                    std::memcpy(static_cast<void*>(destination + written),
+                                static_cast<const void*>(source + copied),
+                                (count - copied) * sizeof(CharT));
                 }
             });
         }

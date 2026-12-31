@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RpcHandlePolicy::TrackRelease（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RpcHandlePolicy::TrackRelease</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0151_B0160.h</code> · 第 5643 行 · 命名空间 <code>ASL::Bridge::B0151</code></p>
+<h2>签名</h2>
+<pre><code>bool TrackRelease(BridgeHandle handle) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>记录一次句柄释放。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>RpcHandlePolicy</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>handle</code></td><td><code>BridgeHandle</code></td><td>被释放句柄。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：确实减少活跃计数返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0151_B0160.h&quot;
+
+using ExampleType = ASL::Bridge::B0151::RpcHandlePolicy;
+ExampleType instance{};
+instance.TrackRelease(BridgeHandle{});</code></pre>
+<h2>预期结果</h2>
+<p>确实减少活跃计数返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/RpcHandlePolicy_RpcHandlePolicy~f42445a163.html">RpcHandlePolicy::RpcHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcHandlePolicy_MaxLive~b675558a42.html">RpcHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcHandlePolicy_Live~ac0125b6a3.html">RpcHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcHandlePolicy_AllowCreate~a257b8697c.html">RpcHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcHandlePolicy_TrackCreate~c136f5c0e5.html">RpcHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcHandlePolicy_TrackRelease~7d092c2efd.html">RpcHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcHandlePolicy_TotalCreated~413b8087e5.html">RpcHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcHandlePolicy_LastHandle~35078620cb.html">RpcHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcHandlePolicy_RpcHandlePolicy~167cdc361f.html">RpcHandlePolicy::RpcHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcHandlePolicy_MaxLive~2b706fda4b.html">RpcHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcHandlePolicy_Live~ab109873ee.html">RpcHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcHandlePolicy_AllowCreate~2bda1eb8cb.html">RpcHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcHandlePolicy_TrackCreate~563d3aae2b.html">RpcHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcHandlePolicy_TrackRelease~5d2dbb7713.html">RpcHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcHandlePolicy_TotalCreated~569e507650.html">RpcHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcHandlePolicy_LastHandle~16e90e4640.html">RpcHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcHandlePolicy_RpcHandlePolicy~136eef04f1.html">RpcHandlePolicy::RpcHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcHandlePolicy_MaxLive~239406ab72.html">RpcHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcHandlePolicy_Live~9a45f222d5.html">RpcHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcHandlePolicy_AllowCreate~636b34fb76.html">RpcHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcHandlePolicy_TrackCreate~5b3ec8830c.html">RpcHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcHandlePolicy_TrackRelease~494dd6931e.html">RpcHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcHandlePolicy_TotalCreated~97d89c7176.html">RpcHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcHandlePolicy_LastHandle~c951890dbb.html">RpcHandlePolicy::LastHandle</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

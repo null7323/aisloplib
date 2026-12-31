@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StringRuleValidator::Checksum（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>StringRuleValidator::Checksum</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0151_B0160.h</code> · 第 2980 行 · 命名空间 <code>ASL::Extension::B0151</code></p>
+<h2>签名</h2>
+<pre><code>static UInt32 Checksum(const String&amp; text) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>计算文本的简单 32 位校验值（供去重分桶）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Checksum(...)</code> 直接调用，无需实例。 返回类型：<code>UInt32</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>text</code></td><td><code>const String&amp;</code></td><td>文本。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UInt32</code></li>
+<li><strong>返回说明</strong>：32 位无符号校验值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0151_B0160.h&quot;
+
+ASL::Extension::B0151::StringRuleValidator::Checksum(ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>32 位无符号校验值。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/StringRuleValidator_StringRuleValidator~d4017f8477.html">StringRuleValidator::StringRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringRuleValidator_Validate~d15f35013b.html">StringRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringRuleValidator_Normalize~b478a6d170.html">StringRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringRuleValidator_Checksum~5c25216f89.html">StringRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringRuleValidator_RangeText~aae928951a.html">StringRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringRuleValidator_Domain~8575f72c2e.html">StringRuleValidator::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringRuleValidator_StringRuleValidator~0aa746cb4f.html">StringRuleValidator::StringRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringRuleValidator_Validate~6b079ac59a.html">StringRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringRuleValidator_Normalize~0dc9cae735.html">StringRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringRuleValidator_Checksum~76854e743d.html">StringRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringRuleValidator_RangeText~ba55252b39.html">StringRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringRuleValidator_Domain~643b1d81cb.html">StringRuleValidator::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringRuleValidator_StringRuleValidator~25fcac786c.html">StringRuleValidator::StringRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringRuleValidator_Validate~bd9ad7fe24.html">StringRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringRuleValidator_Normalize~7f9d1ac998.html">StringRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringRuleValidator_Checksum~56daabe975.html">StringRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringRuleValidator_RangeText~a21ede2133.html">StringRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringRuleValidator_Domain~60ced9abcd.html">StringRuleValidator::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringRuleValidator_StringRuleValidator~22fadd80c1.html">StringRuleValidator::StringRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringRuleValidator_Validate~6d3c6e4a02.html">StringRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringRuleValidator_Normalize~ae91f4dcf1.html">StringRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringRuleValidator_Checksum~4661d5dbcc.html">StringRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringRuleValidator_RangeText~2c697b4a22.html">StringRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringRuleValidator_Domain~ddd11a6c15.html">StringRuleValidator::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

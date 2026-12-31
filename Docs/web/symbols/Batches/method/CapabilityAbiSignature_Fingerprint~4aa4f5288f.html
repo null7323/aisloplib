@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CapabilityAbiSignature::Fingerprint（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CapabilityAbiSignature::Fingerprint</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0031_B0040.h</code> · 第 5706 行 · 命名空间 <code>ASL::Bridge::B0031</code></p>
+<h2>签名</h2>
+<pre><code>UInt32 Fingerprint() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>计算签名的 FNV-1a 指纹，供跨语言版本校验。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CapabilityAbiSignature</code> 实例。 返回类型：<code>UInt32</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UInt32</code></li>
+<li><strong>返回说明</strong>：32 位指纹。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0031_B0040.h&quot;
+
+using ExampleType = ASL::Bridge::B0031::CapabilityAbiSignature;
+ExampleType instance{};
+instance.Fingerprint();</code></pre>
+<h2>预期结果</h2>
+<p>32 位指纹。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/CapabilityAbiSignature_CapabilityAbiSignature~d60c830c99.html">CapabilityAbiSignature::CapabilityAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_CapabilityAbiSignature~f29d1f91a5.html">CapabilityAbiSignature::CapabilityAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_AddParameter~bf1f4659d0.html">CapabilityAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_Name~311ce1232a.html">CapabilityAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_Arity~bd7f73f8ba.html">CapabilityAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_ReturnType~ef89aadbee.html">CapabilityAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_Fingerprint~4aa4f5288f.html">CapabilityAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_Matches~c73a95d6b2.html">CapabilityAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_ToText~3bcb01589f.html">CapabilityAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_CapabilityAbiSignature~271206fa47.html">CapabilityAbiSignature::CapabilityAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_CapabilityAbiSignature~9e6ed81045.html">CapabilityAbiSignature::CapabilityAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_AddParameter~55a9ffdaf6.html">CapabilityAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_Name~9934b52fd9.html">CapabilityAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_Arity~be913aa749.html">CapabilityAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_ReturnType~e25e5d7fd5.html">CapabilityAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_Fingerprint~6722fb4e9a.html">CapabilityAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_Matches~7b80038b04.html">CapabilityAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_ToText~2827a8d1b2.html">CapabilityAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_CapabilityAbiSignature~ed8d2ae39a.html">CapabilityAbiSignature::CapabilityAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_CapabilityAbiSignature~f057a6fc3f.html">CapabilityAbiSignature::CapabilityAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_AddParameter~229e2afa2f.html">CapabilityAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_Name~e5a069ce29.html">CapabilityAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_Arity~1b2f5d0dce.html">CapabilityAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_ReturnType~31290acea9.html">CapabilityAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_Fingerprint~277ac79027.html">CapabilityAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_Matches~ed3c20ecec.html">CapabilityAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_ToText~f0e5e9942e.html">CapabilityAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_CapabilityAbiSignature~625249d52d.html">CapabilityAbiSignature::CapabilityAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_CapabilityAbiSignature~8f29447bf7.html">CapabilityAbiSignature::CapabilityAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_AddParameter~8d11b40608.html">CapabilityAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_Name~113e66ea26.html">CapabilityAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_Arity~9fa2906b88.html">CapabilityAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_ReturnType~4f1619dfa3.html">CapabilityAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_Fingerprint~d4cbcdb698.html">CapabilityAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_Matches~7f694ccfd3.html">CapabilityAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapabilityAbiSignature_ToText~273b9447ff.html">CapabilityAbiSignature::ToText</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

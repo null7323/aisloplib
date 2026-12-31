@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TimeWindowMetric::Reset（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TimeWindowMetric::Reset</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0141_B0150.h</code> · 第 4766 行 · 命名空间 <code>ASL::Extension::B0141</code></p>
+<h2>签名</h2>
+<pre><code>void Reset() noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>清空窗口与累计计数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TimeWindowMetric</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0141_B0150.h&quot;
+
+using ExampleType = ASL::Extension::B0141::TimeWindowMetric;
+ExampleType instance{};
+instance.Reset();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/TimeWindowMetric_TimeWindowMetric~676dff904f.html">TimeWindowMetric::TimeWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Capacity~f158e8b654.html">TimeWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Count~a20b8d1c10.html">TimeWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Push~b51bd762ee.html">TimeWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Sum~323158998f.html">TimeWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Average~4b77eb18b1.html">TimeWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Min~6ee27b3b37.html">TimeWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Max~ce30236f29.html">TimeWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_TotalPushed~4dd40d6c4a.html">TimeWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Reset~495c88d8b2.html">TimeWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Domain~a1db7ebf11.html">TimeWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_TimeWindowMetric~e1a8de9988.html">TimeWindowMetric::TimeWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Capacity~9c6ad37d18.html">TimeWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Count~3472591e02.html">TimeWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Push~dc2787c17f.html">TimeWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Sum~fd0ce462f0.html">TimeWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Average~b211e21179.html">TimeWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Min~61fd5d809e.html">TimeWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Max~475d77f76e.html">TimeWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_TotalPushed~f11a0b4fc5.html">TimeWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Reset~6a9245ace9.html">TimeWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Domain~50c99a5693.html">TimeWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_TimeWindowMetric~981f510d6c.html">TimeWindowMetric::TimeWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Capacity~90e3be8e8b.html">TimeWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Count~a4b3bee2b6.html">TimeWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Push~e449bbaa3b.html">TimeWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Sum~616c9f73a4.html">TimeWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Average~40841523af.html">TimeWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Min~7388b91048.html">TimeWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Max~85dc2995c6.html">TimeWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_TotalPushed~6dd3d69e9d.html">TimeWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Reset~d147b8adfa.html">TimeWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Domain~2d5c075b24.html">TimeWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_TimeWindowMetric~c7b75e49e3.html">TimeWindowMetric::TimeWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Capacity~75c1e60128.html">TimeWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Count~1cae4eda36.html">TimeWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Push~3094d50509.html">TimeWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Sum~55595e7c07.html">TimeWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Average~60af25a35c.html">TimeWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeWindowMetric_Min~8709233359.html">TimeWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

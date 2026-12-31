@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarshalAbiSignature::Matches（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>MarshalAbiSignature::Matches</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0131_B0140.h</code> · 第 1217 行 · 命名空间 <code>ASL::Bridge::B0131</code></p>
+<h2>签名</h2>
+<pre><code>bool Matches(const BridgeFunctionDescriptor&amp; descriptor) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>判断是否与描述符合规（函数名、参数与返回类型一致）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>MarshalAbiSignature</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>descriptor</code></td><td><code>const BridgeFunctionDescriptor&amp;</code></td><td>注册表描述符。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：兼容返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0131_B0140.h&quot;
+
+using ExampleType = ASL::Bridge::B0131::MarshalAbiSignature;
+ExampleType instance{};
+instance.Matches([](const auto&amp; a, const auto&amp; b) { return a &lt; b; });</code></pre>
+<h2>预期结果</h2>
+<p>兼容返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/MarshalAbiSignature_MarshalAbiSignature~d94d96a97f.html">MarshalAbiSignature::MarshalAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_MarshalAbiSignature~0e4d678e8b.html">MarshalAbiSignature::MarshalAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_AddParameter~430d08234d.html">MarshalAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_Name~827929eee6.html">MarshalAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_Arity~031266932d.html">MarshalAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_ReturnType~caba2fcd1b.html">MarshalAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_Fingerprint~4b9e84dcc6.html">MarshalAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_Matches~8881da2ff7.html">MarshalAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_ToText~ee8defe441.html">MarshalAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_MarshalAbiSignature~948631834e.html">MarshalAbiSignature::MarshalAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_MarshalAbiSignature~a47298d972.html">MarshalAbiSignature::MarshalAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_AddParameter~bec0af54d3.html">MarshalAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_Name~adac5a212b.html">MarshalAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_Arity~64e4e864b7.html">MarshalAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_ReturnType~eb41708a29.html">MarshalAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_Fingerprint~91c158df79.html">MarshalAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_Matches~7ab3d5c268.html">MarshalAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_ToText~b965cb0405.html">MarshalAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_MarshalAbiSignature~21efd70224.html">MarshalAbiSignature::MarshalAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_MarshalAbiSignature~7fb90c707e.html">MarshalAbiSignature::MarshalAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_AddParameter~35b1e6b305.html">MarshalAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_Name~18a069a251.html">MarshalAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_Arity~4822822ba0.html">MarshalAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_ReturnType~b9239b0232.html">MarshalAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_Fingerprint~31702d9d54.html">MarshalAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_Matches~d9bf4a6def.html">MarshalAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_ToText~0c2fd55d62.html">MarshalAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_MarshalAbiSignature~e4d85f1094.html">MarshalAbiSignature::MarshalAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_MarshalAbiSignature~cf82e52534.html">MarshalAbiSignature::MarshalAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_AddParameter~4c3f03522b.html">MarshalAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_Name~e025845a5e.html">MarshalAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_Arity~5f625fd01b.html">MarshalAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_ReturnType~3da24cda2d.html">MarshalAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_Fingerprint~3940bc5598.html">MarshalAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_Matches~1788d0a775.html">MarshalAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalAbiSignature_ToText~0a670ebfa1.html">MarshalAbiSignature::ToText</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

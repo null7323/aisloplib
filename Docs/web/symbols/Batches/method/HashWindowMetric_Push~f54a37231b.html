@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HashWindowMetric::Push（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>HashWindowMetric::Push</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0141_B0150.h</code> · 第 2705 行 · 命名空间 <code>ASL::Extension::B0141</code></p>
+<h2>签名</h2>
+<pre><code>void Push(Float64 value)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>压入一个样本，超出容量时淘汰最旧样本。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>HashWindowMetric</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>Float64</code></td><td>样本值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0141_B0150.h&quot;
+
+using ExampleType = ASL::Extension::B0141::HashWindowMetric;
+ExampleType instance{};
+instance.Push(1.0);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/HashWindowMetric_HashWindowMetric~305c9e6023.html">HashWindowMetric::HashWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Capacity~2caf24b57e.html">HashWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Count~1096825372.html">HashWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Push~5ef7254e42.html">HashWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Sum~4a2be0320c.html">HashWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Average~25866c3269.html">HashWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Min~03b32be306.html">HashWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Max~1fcbc660b5.html">HashWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_TotalPushed~05e69ad767.html">HashWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Reset~3e8f41c68d.html">HashWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Domain~dc65524b64.html">HashWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_HashWindowMetric~d06e20b505.html">HashWindowMetric::HashWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Capacity~f6ce000b3e.html">HashWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Count~6ad8be1079.html">HashWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Push~2dff7f31ed.html">HashWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Sum~63c389d95e.html">HashWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Average~d71b15d222.html">HashWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Min~c26733488d.html">HashWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Max~5e4e14825e.html">HashWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_TotalPushed~82e89eccb7.html">HashWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Reset~3cbf627aac.html">HashWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Domain~3eafa0cdf1.html">HashWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_HashWindowMetric~618031fb59.html">HashWindowMetric::HashWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Capacity~7e22f21a6c.html">HashWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Count~3a99f58bca.html">HashWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Push~f54a37231b.html">HashWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Sum~59e92c2ecb.html">HashWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Average~c4e7ad7355.html">HashWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Min~7b2bf03dcd.html">HashWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Max~137ff730db.html">HashWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_TotalPushed~1704dc8a98.html">HashWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Reset~77c6b645ea.html">HashWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Domain~d82509b134.html">HashWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_HashWindowMetric~2b4014727e.html">HashWindowMetric::HashWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Capacity~966f97e288.html">HashWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Count~7cea7d6569.html">HashWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Push~674e7abb35.html">HashWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Sum~776b238349.html">HashWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Average~56551aac39.html">HashWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HashWindowMetric_Min~bd41f2522e.html">HashWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

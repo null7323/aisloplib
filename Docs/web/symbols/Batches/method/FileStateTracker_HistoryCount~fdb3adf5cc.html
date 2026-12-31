@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FileStateTracker::HistoryCount（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>FileStateTracker::HistoryCount</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0081_B0090.h</code> · 第 631 行 · 命名空间 <code>ASL::Extension::B0081</code></p>
+<h2>签名</h2>
+<pre><code>SizeType HistoryCount() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得历史长度。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>FileStateTracker</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：历史记录条数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0081_B0090.h&quot;
+
+using ExampleType = ASL::Extension::B0081::FileStateTracker;
+ExampleType instance{};
+instance.HistoryCount();</code></pre>
+<h2>预期结果</h2>
+<p>历史记录条数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/FileStateTracker_FileStateTracker~c9865522d1.html">FileStateTracker::FileStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_AddTransition~0ad19c5cdd.html">FileStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_Trigger~3fe8305d24.html">FileStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_State~aba3605a79.html">FileStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_HistoryCount~f8753c58e4.html">FileStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_Applied~aa826915e0.html">FileStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_HistoryAt~8e629db3cb.html">FileStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_Reset~121ed49cf9.html">FileStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_Domain~e15dd42136.html">FileStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_FileStateTracker~eaf9a2bfa4.html">FileStateTracker::FileStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_AddTransition~ff97bf166d.html">FileStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_Trigger~98c579a71f.html">FileStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_State~aa8eeb1569.html">FileStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_HistoryCount~fdb3adf5cc.html">FileStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_Applied~4f83ebe195.html">FileStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_HistoryAt~278c1786fd.html">FileStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_Reset~0cb60b980b.html">FileStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_Domain~a1580c93c9.html">FileStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_FileStateTracker~404957f32d.html">FileStateTracker::FileStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_AddTransition~8af03b3d68.html">FileStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_Trigger~c89256e1c8.html">FileStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_State~8273a5f73a.html">FileStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_HistoryCount~30f41102f0.html">FileStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_Applied~5fef70edd6.html">FileStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_HistoryAt~f74ec93197.html">FileStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_Reset~9039c11c4c.html">FileStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_Domain~bd1cd43a19.html">FileStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_FileStateTracker~11c8de9527.html">FileStateTracker::FileStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_AddTransition~6cc8ae7027.html">FileStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_Trigger~f55e12e195.html">FileStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_State~c1d8c22e1b.html">FileStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_HistoryCount~65a029f01b.html">FileStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_Applied~e59e507a63.html">FileStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_HistoryAt~9409a3f3f4.html">FileStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_Reset~d690830e7e.html">FileStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileStateTracker_Domain~a9c0e9dd31.html">FileStateTracker::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

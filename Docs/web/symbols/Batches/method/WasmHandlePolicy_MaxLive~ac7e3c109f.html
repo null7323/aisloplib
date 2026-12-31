@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WasmHandlePolicy::MaxLive（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>WasmHandlePolicy::MaxLive</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0041_B0050.h</code> · 第 343 行 · 命名空间 <code>ASL::Bridge::B0041</code></p>
+<h2>签名</h2>
+<pre><code>SizeType MaxLive() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得最大存活数量。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>WasmHandlePolicy</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：上限值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0041_B0050.h&quot;
+
+using ExampleType = ASL::Bridge::B0041::WasmHandlePolicy;
+ExampleType instance{};
+instance.MaxLive();</code></pre>
+<h2>预期结果</h2>
+<p>上限值。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/WasmHandlePolicy_WasmHandlePolicy~9194618480.html">WasmHandlePolicy::WasmHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_MaxLive~ac7e3c109f.html">WasmHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_Live~97bc1808ad.html">WasmHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_AllowCreate~43c9f27578.html">WasmHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_TrackCreate~d8b3a8f941.html">WasmHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_TrackRelease~4e5f4cb6c7.html">WasmHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_TotalCreated~dbd1d90954.html">WasmHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_LastHandle~86803bdec6.html">WasmHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_WasmHandlePolicy~9673cd9bf6.html">WasmHandlePolicy::WasmHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_MaxLive~54759f9ba5.html">WasmHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_Live~c969a52a70.html">WasmHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_AllowCreate~c7a99b50d7.html">WasmHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_TrackCreate~bd50246fed.html">WasmHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_TrackRelease~b89127468f.html">WasmHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_TotalCreated~f985c4e9b6.html">WasmHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_LastHandle~b6f0b55512.html">WasmHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_WasmHandlePolicy~79bb042d8e.html">WasmHandlePolicy::WasmHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_MaxLive~ee0ba1774f.html">WasmHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_Live~c4ed3af053.html">WasmHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_AllowCreate~ccf12c4db2.html">WasmHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_TrackCreate~3a164376d4.html">WasmHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_TrackRelease~477444414c.html">WasmHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_TotalCreated~a643065b7e.html">WasmHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_LastHandle~6a90f7d466.html">WasmHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_WasmHandlePolicy~e854d266db.html">WasmHandlePolicy::WasmHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_MaxLive~7c3359f4b8.html">WasmHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_Live~da47441f8a.html">WasmHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_AllowCreate~66035adbe8.html">WasmHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_TrackCreate~cfbfe1f050.html">WasmHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_TrackRelease~cdad65611b.html">WasmHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_TotalCreated~565bf796ba.html">WasmHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WasmHandlePolicy_LastHandle~f9fa65a899.html">WasmHandlePolicy::LastHandle</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

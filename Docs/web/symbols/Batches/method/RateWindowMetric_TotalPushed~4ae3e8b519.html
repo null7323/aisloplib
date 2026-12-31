@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RateWindowMetric::TotalPushed（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RateWindowMetric::TotalPushed</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0161_B0170.h</code> · 第 5430 行 · 命名空间 <code>ASL::Extension::B0161</code></p>
+<h2>签名</h2>
+<pre><code>SizeType TotalPushed() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得累计压入样本总数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>RateWindowMetric</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：总数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0161_B0170.h&quot;
+
+using ExampleType = ASL::Extension::B0161::RateWindowMetric;
+ExampleType instance{};
+instance.TotalPushed();</code></pre>
+<h2>预期结果</h2>
+<p>总数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/RateWindowMetric_RateWindowMetric~09f1284def.html">RateWindowMetric::RateWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Capacity~256618eaa7.html">RateWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Count~e7cc6b1302.html">RateWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Push~9b4d22a05b.html">RateWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Sum~d4c92a0528.html">RateWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Average~6732ec3004.html">RateWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Min~680318cb99.html">RateWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Max~873173cfe1.html">RateWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_TotalPushed~a3e424dc69.html">RateWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Reset~feaad1dbc6.html">RateWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Domain~0250dedef3.html">RateWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_RateWindowMetric~a91e941d21.html">RateWindowMetric::RateWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Capacity~854aa9c96d.html">RateWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Count~096e71beac.html">RateWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Push~126cf89eea.html">RateWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Sum~f9b01f7b25.html">RateWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Average~5011df1c1d.html">RateWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Min~226b5d62fd.html">RateWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Max~6b30007864.html">RateWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_TotalPushed~902b7b7e11.html">RateWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Reset~1de9fa9ef1.html">RateWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Domain~cacd0af736.html">RateWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_RateWindowMetric~90eb58c3e8.html">RateWindowMetric::RateWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Capacity~7eeb851083.html">RateWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Count~9e9e15bd0e.html">RateWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Push~f95edd74bd.html">RateWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Sum~d547b7e973.html">RateWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Average~4516a4f14d.html">RateWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Min~53838101db.html">RateWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Max~4bdff05f10.html">RateWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_TotalPushed~9dc0d5254b.html">RateWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Reset~f23fad5a03.html">RateWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Domain~f9f3e9e221.html">RateWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_RateWindowMetric~d71701b49b.html">RateWindowMetric::RateWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Capacity~19e6f799b5.html">RateWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Count~e6b752bf85.html">RateWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Push~9c9b96ff88.html">RateWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Sum~c1595d3f7b.html">RateWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Average~9562658672.html">RateWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateWindowMetric_Min~e5129e3c57.html">RateWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

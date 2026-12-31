@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CliTokenLexer::Trim（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CliTokenLexer::Trim</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0021_B0030.h</code> · 第 1070 行 · 命名空间 <code>ASL::Extension::B0021</code></p>
+<h2>签名</h2>
+<pre><code>static String Trim(const String&amp; text)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>去除首尾空白字符。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Trim(...)</code> 直接调用，无需实例。 返回类型：<code>String</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>text</code></td><td><code>const String&amp;</code></td><td>输入文本。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：去空白后的文本。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0021_B0030.h&quot;
+
+ASL::Extension::B0021::CliTokenLexer::Trim(ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>去空白后的文本。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/CliTokenLexer_CliTokenLexer~522f0fa5df.html">CliTokenLexer::CliTokenLexer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliTokenLexer_Separator~d014ceb571.html">CliTokenLexer::Separator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliTokenLexer_Tokenize~d90ff83f28.html">CliTokenLexer::Tokenize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliTokenLexer_ParsePair~5635ef7f74.html">CliTokenLexer::ParsePair</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliTokenLexer_Trim~736bb3df8e.html">CliTokenLexer::Trim</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliTokenLexer_Domain~b30445bfcb.html">CliTokenLexer::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliTokenLexer_CliTokenLexer~56baac2390.html">CliTokenLexer::CliTokenLexer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliTokenLexer_Separator~8e0503fa41.html">CliTokenLexer::Separator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliTokenLexer_Tokenize~0ea45c8329.html">CliTokenLexer::Tokenize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliTokenLexer_ParsePair~8b749e187c.html">CliTokenLexer::ParsePair</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliTokenLexer_Trim~aa42f46e89.html">CliTokenLexer::Trim</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliTokenLexer_Domain~f14d357681.html">CliTokenLexer::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliTokenLexer_CliTokenLexer~8b01ccfa1a.html">CliTokenLexer::CliTokenLexer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliTokenLexer_Separator~d52a95ea17.html">CliTokenLexer::Separator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliTokenLexer_Tokenize~fc906bc53e.html">CliTokenLexer::Tokenize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliTokenLexer_ParsePair~e9f008a4fe.html">CliTokenLexer::ParsePair</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliTokenLexer_Trim~46583bb886.html">CliTokenLexer::Trim</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliTokenLexer_Domain~fe27d3b0fe.html">CliTokenLexer::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliTokenLexer_CliTokenLexer~ba364686b6.html">CliTokenLexer::CliTokenLexer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliTokenLexer_Separator~f3f47b49f5.html">CliTokenLexer::Separator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliTokenLexer_Tokenize~91cbe0e718.html">CliTokenLexer::Tokenize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliTokenLexer_ParsePair~3914f2d82d.html">CliTokenLexer::ParsePair</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliTokenLexer_Trim~712289961e.html">CliTokenLexer::Trim</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliTokenLexer_Domain~305278e641.html">CliTokenLexer::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CookieStateTracker::Domain（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CookieStateTracker::Domain</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0021_B0030.h</code> · 第 3991 行 · 命名空间 <code>ASL::Extension::B0021</code></p>
+<h2>签名</h2>
+<pre><code>const char* Domain() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得域标识。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CookieStateTracker</code> 实例。 返回类型：<code>const char*</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>const char*</code></li>
+<li><strong>返回说明</strong>：域名文本。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0021_B0030.h&quot;
+
+using ExampleType = ASL::Extension::B0021::CookieStateTracker;
+ExampleType instance{};
+instance.Domain();</code></pre>
+<h2>预期结果</h2>
+<p>域名文本。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/CookieStateTracker_CookieStateTracker~aeed560c1c.html">CookieStateTracker::CookieStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_AddTransition~50cf3baec1.html">CookieStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_Trigger~9e89113ed4.html">CookieStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_State~cea378792b.html">CookieStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_HistoryCount~df0f43a1b2.html">CookieStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_Applied~ba80ef3fbd.html">CookieStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_HistoryAt~248d7ee34d.html">CookieStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_Reset~29f920ba41.html">CookieStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_Domain~0934de7245.html">CookieStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_CookieStateTracker~43c11dfb03.html">CookieStateTracker::CookieStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_AddTransition~05a2dcbb71.html">CookieStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_Trigger~f7b9dbc975.html">CookieStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_State~85952fc037.html">CookieStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_HistoryCount~7982280f62.html">CookieStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_Applied~059bc0acb4.html">CookieStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_HistoryAt~72f81659db.html">CookieStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_Reset~7ae06e3c93.html">CookieStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_Domain~9ea8e6351a.html">CookieStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_CookieStateTracker~d657b4d1f4.html">CookieStateTracker::CookieStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_AddTransition~f6ac547a82.html">CookieStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_Trigger~9a537c9a61.html">CookieStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_State~6a2a5bdc7f.html">CookieStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_HistoryCount~04c42b820d.html">CookieStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_Applied~2d0bf8cfa2.html">CookieStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_HistoryAt~2ba74b9161.html">CookieStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_Reset~2baba74937.html">CookieStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_Domain~50a68e9e5d.html">CookieStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_CookieStateTracker~794bb8694e.html">CookieStateTracker::CookieStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_AddTransition~4dce8bff3b.html">CookieStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_Trigger~74a35fd8d0.html">CookieStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_State~e05fa1265c.html">CookieStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_HistoryCount~44149c5ea3.html">CookieStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_Applied~21fd908cbb.html">CookieStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_HistoryAt~ba85310975.html">CookieStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_Reset~f7a6db14b7.html">CookieStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieStateTracker_Domain~fd253c0ba7.html">CookieStateTracker::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

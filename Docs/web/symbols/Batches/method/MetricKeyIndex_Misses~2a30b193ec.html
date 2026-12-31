@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetricKeyIndex::Misses（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>MetricKeyIndex::Misses</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0001_B0010.h</code> · 第 4821 行 · 命名空间 <code>ASL::Extension::B0001</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Misses() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得未命中次数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>MetricKeyIndex</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：未命中计数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0001_B0010.h&quot;
+
+using ExampleType = ASL::Extension::B0001::MetricKeyIndex;
+ExampleType instance{};
+instance.Misses();</code></pre>
+<h2>预期结果</h2>
+<p>未命中计数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/MetricKeyIndex_MetricKeyIndex~dfc47bdf84.html">MetricKeyIndex::MetricKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Capacity~aa48f5646e.html">MetricKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Count~f39faec07f.html">MetricKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Hits~589cef6201.html">MetricKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Misses~2a30b193ec.html">MetricKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Put~e91546c82e.html">MetricKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Get~dcee7f7842.html">MetricKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Remove~9c26f50ef2.html">MetricKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Clear~23cb24dbcb.html">MetricKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Domain~000fd4e12f.html">MetricKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_MetricKeyIndex~446e5f84a2.html">MetricKeyIndex::MetricKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Capacity~223cb6247a.html">MetricKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Count~cfea76507d.html">MetricKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Hits~e2530e5bfe.html">MetricKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Misses~ebba08bfc6.html">MetricKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Put~8c7950846a.html">MetricKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Get~a83b28d109.html">MetricKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Remove~47a91e0b95.html">MetricKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Clear~3c65bb29b4.html">MetricKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Domain~b2fd5011da.html">MetricKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_MetricKeyIndex~ce340fc5cd.html">MetricKeyIndex::MetricKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Capacity~07d68fb36f.html">MetricKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Count~3f0040eeb8.html">MetricKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Hits~96a06b8b8a.html">MetricKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Misses~69366c7702.html">MetricKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Put~d4c8240952.html">MetricKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Get~f70a5e9b63.html">MetricKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Remove~43e813bfd4.html">MetricKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Clear~27bc893991.html">MetricKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Domain~90ea0d107d.html">MetricKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_MetricKeyIndex~31f20ffabe.html">MetricKeyIndex::MetricKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Capacity~d29a4947fe.html">MetricKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Count~99f925c36e.html">MetricKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Hits~4a2d2b0be2.html">MetricKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Misses~ed985ad957.html">MetricKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Put~2eaf890c40.html">MetricKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Get~c8982cafd7.html">MetricKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Remove~e344142f34.html">MetricKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Clear~61e2f603e4.html">MetricKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricKeyIndex_Domain~6c83e00a04.html">MetricKeyIndex::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

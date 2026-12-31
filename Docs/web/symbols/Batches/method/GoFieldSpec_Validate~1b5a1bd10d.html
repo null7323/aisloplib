@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoFieldSpec::Validate（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>GoFieldSpec::Validate</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0071_B0080.h</code> · 第 1707 行 · 命名空间 <code>ASL::Bridge::B0071</code></p>
+<h2>签名</h2>
+<pre><code>bool Validate(const BridgeValue&amp; value, BridgeError&amp; error) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按对象校验全部字段规则。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>GoFieldSpec</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>const BridgeValue&amp;</code></td><td>待校验的中立值。</td></tr><tr><td><code>error</code></td><td><code>BridgeError&amp;</code></td><td>错误输出。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：符合契约返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0071_B0080.h&quot;
+
+ASL::BridgeError error{};
+using ExampleType = ASL::Bridge::B0071::GoFieldSpec;
+ExampleType instance{};
+instance.Validate({}, error);</code></pre>
+<h2>预期结果</h2>
+<p>符合契约返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/type/GoFieldSpec_Rule~3b27464779.html">GoFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/GoFieldSpec_GoFieldSpec~4fb0cf756f.html">GoFieldSpec::GoFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoFieldSpec_Domain~6d2fab077a.html">GoFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoFieldSpec_AddRule~e4870c78bc.html">GoFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoFieldSpec_Count~4d641b3881.html">GoFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoFieldSpec_Validate~11145db62b.html">GoFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoFieldSpec_Project~e3f2d5ae7a.html">GoFieldSpec::Project</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/GoFieldSpec_Rule~e182fd662f.html">GoFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/GoFieldSpec_GoFieldSpec~54d8db386b.html">GoFieldSpec::GoFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoFieldSpec_Domain~3b4961c9ac.html">GoFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoFieldSpec_AddRule~725f9759a0.html">GoFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoFieldSpec_Count~2523fdb21d.html">GoFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoFieldSpec_Validate~1b5a1bd10d.html">GoFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoFieldSpec_Project~c57e25a45f.html">GoFieldSpec::Project</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/GoFieldSpec_Rule~c3cbce4e16.html">GoFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/GoFieldSpec_GoFieldSpec~84c72423ba.html">GoFieldSpec::GoFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoFieldSpec_Domain~bddfdb354d.html">GoFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoFieldSpec_AddRule~047cbb8e7c.html">GoFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoFieldSpec_Count~8243acfe79.html">GoFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoFieldSpec_Validate~275179ab91.html">GoFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoFieldSpec_Project~82277d9c1c.html">GoFieldSpec::Project</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/GoFieldSpec_Rule~227f1556d3.html">GoFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/GoFieldSpec_GoFieldSpec~dedbeb6db5.html">GoFieldSpec::GoFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoFieldSpec_Domain~d95795fa9c.html">GoFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoFieldSpec_AddRule~aa2f993f67.html">GoFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoFieldSpec_Count~2b1148c9bf.html">GoFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoFieldSpec_Validate~f01ba6ded2.html">GoFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GoFieldSpec_Project~6ad5f470ef.html">GoFieldSpec::Project</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

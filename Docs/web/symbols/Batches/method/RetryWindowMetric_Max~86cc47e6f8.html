@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RetryWindowMetric::Max（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RetryWindowMetric::Max</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0061_B0070.h</code> · 第 4749 行 · 命名空间 <code>ASL::Extension::B0061</code></p>
+<h2>签名</h2>
+<pre><code>Float64 Max() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得窗口内最大值。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>RetryWindowMetric</code> 实例。 返回类型：<code>Float64</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Float64</code></li>
+<li><strong>返回说明</strong>：最大值；空窗口为 0。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0061_B0070.h&quot;
+
+using ExampleType = ASL::Extension::B0061::RetryWindowMetric;
+ExampleType instance{};
+instance.Max();</code></pre>
+<h2>预期结果</h2>
+<p>最大值；空窗口为 0。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/RetryWindowMetric_RetryWindowMetric~b1d028eff0.html">RetryWindowMetric::RetryWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Capacity~ff7a199c0a.html">RetryWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Count~3b624ff76e.html">RetryWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Push~2262cc9d9b.html">RetryWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Sum~43f63ae667.html">RetryWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Average~abe72acd3a.html">RetryWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Min~1c4b00f65e.html">RetryWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Max~2eb9be938a.html">RetryWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_TotalPushed~863009043e.html">RetryWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Reset~27632b8d3d.html">RetryWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Domain~ee012d96e6.html">RetryWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_RetryWindowMetric~4bf026ba64.html">RetryWindowMetric::RetryWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Capacity~d7ba37cdff.html">RetryWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Count~8506c5d77a.html">RetryWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Push~b7d755efa8.html">RetryWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Sum~6d91885bd0.html">RetryWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Average~da5cbc739f.html">RetryWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Min~0822155ca9.html">RetryWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Max~86cc47e6f8.html">RetryWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_TotalPushed~860872d08e.html">RetryWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Reset~11a6d0c7be.html">RetryWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Domain~ed83464c31.html">RetryWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_RetryWindowMetric~4a016ea4e1.html">RetryWindowMetric::RetryWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Capacity~a91c3d0dbd.html">RetryWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Count~02ff66e891.html">RetryWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Push~bf5c2bb70b.html">RetryWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Sum~b9e474c313.html">RetryWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Average~e44f343a87.html">RetryWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Min~e897fb2564.html">RetryWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Max~5fa58f4777.html">RetryWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_TotalPushed~91fc002332.html">RetryWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Reset~6e0f840b1f.html">RetryWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Domain~8dfbacc138.html">RetryWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_RetryWindowMetric~f7e276dedb.html">RetryWindowMetric::RetryWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Capacity~99cf7fafc1.html">RetryWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Count~b37b7f5bb1.html">RetryWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Push~e76f1ef938.html">RetryWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Sum~0c636ab2e8.html">RetryWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Average~c7085649ce.html">RetryWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryWindowMetric_Min~1ddceefe31.html">RetryWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

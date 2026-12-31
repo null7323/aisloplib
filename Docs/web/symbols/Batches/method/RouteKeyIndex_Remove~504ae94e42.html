@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouteKeyIndex::Remove（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RouteKeyIndex::Remove</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0171_B0180.h</code> · 第 3541 行 · 命名空间 <code>ASL::Extension::B0171</code></p>
+<h2>签名</h2>
+<pre><code>bool Remove(const String&amp; key)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>删除指定键。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>RouteKeyIndex</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>key</code></td><td><code>const String&amp;</code></td><td>键名。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：删除成功返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0171_B0180.h&quot;
+
+using ExampleType = ASL::Extension::B0171::RouteKeyIndex;
+ExampleType instance{};
+instance.Remove(ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>删除成功返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/RouteKeyIndex_RouteKeyIndex~fbbc4e9c6d.html">RouteKeyIndex::RouteKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Capacity~18a36316bd.html">RouteKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Count~4a9d5e90a5.html">RouteKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Hits~68879f4136.html">RouteKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Misses~389bb4b499.html">RouteKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Put~ec728d8553.html">RouteKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Get~ecdb029a62.html">RouteKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Remove~03fe2db645.html">RouteKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Clear~75eea14eaf.html">RouteKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Domain~a71e5dca3b.html">RouteKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_RouteKeyIndex~7d4d1704a2.html">RouteKeyIndex::RouteKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Capacity~f8cd3485a5.html">RouteKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Count~1bd20e71e2.html">RouteKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Hits~39c693ed26.html">RouteKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Misses~9678c014f1.html">RouteKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Put~fc008a4831.html">RouteKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Get~4691cfa155.html">RouteKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Remove~4011105dd8.html">RouteKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Clear~d838550021.html">RouteKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Domain~1273589e51.html">RouteKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_RouteKeyIndex~0c08536705.html">RouteKeyIndex::RouteKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Capacity~4de6a21c86.html">RouteKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Count~22ec380c25.html">RouteKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Hits~033bc1be84.html">RouteKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Misses~ad31300fdb.html">RouteKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Put~1f4a7d5502.html">RouteKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Get~8d7cfda8ee.html">RouteKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Remove~1e1b7df3ea.html">RouteKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Clear~2f5bab8117.html">RouteKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Domain~071e753351.html">RouteKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_RouteKeyIndex~9680c48a9f.html">RouteKeyIndex::RouteKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Capacity~3559053669.html">RouteKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Count~c950d5b9a3.html">RouteKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Hits~f6228f5871.html">RouteKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Misses~4f9fa54410.html">RouteKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Put~20d6d44139.html">RouteKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Get~e9081ab8d0.html">RouteKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Remove~504ae94e42.html">RouteKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Clear~aefd6d57a0.html">RouteKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteKeyIndex_Domain~8070386ea5.html">RouteKeyIndex::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

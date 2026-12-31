@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NodeAddonCallAdapter::ResetCounters（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>NodeAddonCallAdapter::ResetCounters</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0171_B0180.h</code> · 第 320 行 · 命名空间 <code>ASL::Bridge::B0171</code></p>
+<h2>签名</h2>
+<pre><code>void ResetCounters() noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>重置成功与失败计数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>NodeAddonCallAdapter</code> 实例。 返回类型：<code>void</code>。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0171_B0180.h&quot;
+
+using ExampleType = ASL::Bridge::B0171::NodeAddonCallAdapter;
+ExampleType instance{};
+instance.ResetCounters();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/NodeAddonCallAdapter_NodeAddonCallAdapter~694e9a865d.html">NodeAddonCallAdapter::NodeAddonCallAdapter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonCallAdapter_FunctionName~1d06e1d6d9.html">NodeAddonCallAdapter::FunctionName</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonCallAdapter_SuccessCount~9b7aa3c51c.html">NodeAddonCallAdapter::SuccessCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonCallAdapter_FailureCount~336d7bac6a.html">NodeAddonCallAdapter::FailureCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonCallAdapter_Invoke~4f85dc926e.html">NodeAddonCallAdapter::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonCallAdapter_InvokeObject~6fb1102645.html">NodeAddonCallAdapter::InvokeObject</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonCallAdapter_ResetCounters~f6c398daa2.html">NodeAddonCallAdapter::ResetCounters</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonCallAdapter_NodeAddonCallAdapter~c9feaa2743.html">NodeAddonCallAdapter::NodeAddonCallAdapter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonCallAdapter_FunctionName~27ae85bf93.html">NodeAddonCallAdapter::FunctionName</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonCallAdapter_SuccessCount~1a792dcda6.html">NodeAddonCallAdapter::SuccessCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonCallAdapter_FailureCount~27ea429898.html">NodeAddonCallAdapter::FailureCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonCallAdapter_Invoke~459015a683.html">NodeAddonCallAdapter::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonCallAdapter_InvokeObject~4e91fe729b.html">NodeAddonCallAdapter::InvokeObject</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonCallAdapter_ResetCounters~9bbfc6b40e.html">NodeAddonCallAdapter::ResetCounters</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonCallAdapter_NodeAddonCallAdapter~35b6c8bfeb.html">NodeAddonCallAdapter::NodeAddonCallAdapter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonCallAdapter_FunctionName~952e6a279b.html">NodeAddonCallAdapter::FunctionName</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonCallAdapter_SuccessCount~720d078770.html">NodeAddonCallAdapter::SuccessCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonCallAdapter_FailureCount~7de3c42f7f.html">NodeAddonCallAdapter::FailureCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonCallAdapter_Invoke~8e6ce390be.html">NodeAddonCallAdapter::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonCallAdapter_InvokeObject~92afcfc002.html">NodeAddonCallAdapter::InvokeObject</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonCallAdapter_ResetCounters~d8cf96f0a4.html">NodeAddonCallAdapter::ResetCounters</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonCallAdapter_NodeAddonCallAdapter~cf5cde389f.html">NodeAddonCallAdapter::NodeAddonCallAdapter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonCallAdapter_FunctionName~8b4a584d99.html">NodeAddonCallAdapter::FunctionName</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonCallAdapter_SuccessCount~2d2e0df36d.html">NodeAddonCallAdapter::SuccessCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonCallAdapter_FailureCount~af4e7ffd5b.html">NodeAddonCallAdapter::FailureCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonCallAdapter_Invoke~9fac14464e.html">NodeAddonCallAdapter::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonCallAdapter_InvokeObject~d98e0d0632.html">NodeAddonCallAdapter::InvokeObject</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonCallAdapter_ResetCounters~f3d97fb3b7.html">NodeAddonCallAdapter::ResetCounters</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

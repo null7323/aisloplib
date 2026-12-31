@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAbiErrorTranslator::AddMapping（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CAbiErrorTranslator::AddMapping</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0121_B0130.h</code> · 第 7280 行 · 命名空间 <code>ASL::Bridge::B0121</code></p>
+<h2>签名</h2>
+<pre><code>bool AddMapping(Int32 foreignCode, BridgeStatus status)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>注册一条错误码映射；超过上限返回 false。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CAbiErrorTranslator</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>foreignCode</code></td><td><code>Int32</code></td><td>外部语言错误码。</td></tr><tr><td><code>status</code></td><td><code>BridgeStatus</code></td><td>对应的桥接状态码。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：注册成功返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0121_B0130.h&quot;
+
+using ExampleType = ASL::Bridge::B0121::CAbiErrorTranslator;
+ExampleType instance{};
+instance.AddMapping(1, BridgeStatus{});</code></pre>
+<h2>预期结果</h2>
+<p>注册成功返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/CAbiErrorTranslator_AddMapping~7723b5ea80.html">CAbiErrorTranslator::AddMapping</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiErrorTranslator_Translate~22cb5509f6.html">CAbiErrorTranslator::Translate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiErrorTranslator_Reverse~e14fdc402c.html">CAbiErrorTranslator::Reverse</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiErrorTranslator_Decorate~8a7b3c11b1.html">CAbiErrorTranslator::Decorate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiErrorTranslator_Count~a48e6c675a.html">CAbiErrorTranslator::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiErrorTranslator_AddMapping~35a6c1a724.html">CAbiErrorTranslator::AddMapping</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiErrorTranslator_Translate~6b68ff076a.html">CAbiErrorTranslator::Translate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiErrorTranslator_Reverse~b5babdf59a.html">CAbiErrorTranslator::Reverse</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiErrorTranslator_Decorate~2b1cc13a87.html">CAbiErrorTranslator::Decorate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiErrorTranslator_Count~f3814230bd.html">CAbiErrorTranslator::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiErrorTranslator_AddMapping~b8122d644a.html">CAbiErrorTranslator::AddMapping</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiErrorTranslator_Translate~ea6d8de65a.html">CAbiErrorTranslator::Translate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiErrorTranslator_Reverse~a60a59bcfa.html">CAbiErrorTranslator::Reverse</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiErrorTranslator_Decorate~bf906a404b.html">CAbiErrorTranslator::Decorate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiErrorTranslator_Count~1d3253923c.html">CAbiErrorTranslator::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiErrorTranslator_AddMapping~79244dfaba.html">CAbiErrorTranslator::AddMapping</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiErrorTranslator_Translate~98793ee4c4.html">CAbiErrorTranslator::Translate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiErrorTranslator_Reverse~186ec912aa.html">CAbiErrorTranslator::Reverse</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiErrorTranslator_Decorate~b50096201b.html">CAbiErrorTranslator::Decorate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiErrorTranslator_Count~3296eff3dc.html">CAbiErrorTranslator::Count</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

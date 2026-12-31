@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NodeAddonHandlePolicy::TrackRelease（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>NodeAddonHandlePolicy::TrackRelease</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0111_B0120.h</code> · 第 5643 行 · 命名空间 <code>ASL::Bridge::B0111</code></p>
+<h2>签名</h2>
+<pre><code>bool TrackRelease(BridgeHandle handle) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>记录一次句柄释放。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>NodeAddonHandlePolicy</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>handle</code></td><td><code>BridgeHandle</code></td><td>被释放句柄。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：确实减少活跃计数返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0111_B0120.h&quot;
+
+using ExampleType = ASL::Bridge::B0111::NodeAddonHandlePolicy;
+ExampleType instance{};
+instance.TrackRelease(BridgeHandle{});</code></pre>
+<h2>预期结果</h2>
+<p>确实减少活跃计数返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/NodeAddonHandlePolicy_NodeAddonHandlePolicy~e996dc2716.html">NodeAddonHandlePolicy::NodeAddonHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_MaxLive~2c6a2a76ae.html">NodeAddonHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_Live~98c7cf23ed.html">NodeAddonHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_AllowCreate~9364fdd546.html">NodeAddonHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_TrackCreate~6a86904655.html">NodeAddonHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_TrackRelease~9ccd412339.html">NodeAddonHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_TotalCreated~b14704fddf.html">NodeAddonHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_LastHandle~86fc189bc5.html">NodeAddonHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_NodeAddonHandlePolicy~ebbab28575.html">NodeAddonHandlePolicy::NodeAddonHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_MaxLive~568d807553.html">NodeAddonHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_Live~6f6470db7a.html">NodeAddonHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_AllowCreate~4b730a5d99.html">NodeAddonHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_TrackCreate~a57e8a8a25.html">NodeAddonHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_TrackRelease~1edb656aad.html">NodeAddonHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_TotalCreated~e86f218d8d.html">NodeAddonHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_LastHandle~27410b46ef.html">NodeAddonHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_NodeAddonHandlePolicy~67cd76e340.html">NodeAddonHandlePolicy::NodeAddonHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_MaxLive~1a9a9ca980.html">NodeAddonHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_Live~c7d7f6a406.html">NodeAddonHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_AllowCreate~1c0392586e.html">NodeAddonHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_TrackCreate~7a546dbe7c.html">NodeAddonHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_TrackRelease~f931fef36e.html">NodeAddonHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_TotalCreated~606f07d6ff.html">NodeAddonHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_LastHandle~e22a7fab30.html">NodeAddonHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_NodeAddonHandlePolicy~cc53938fae.html">NodeAddonHandlePolicy::NodeAddonHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_MaxLive~a85aaa4a95.html">NodeAddonHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_Live~0da99105f4.html">NodeAddonHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_AllowCreate~dfd25c890a.html">NodeAddonHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_TrackCreate~efff7a7513.html">NodeAddonHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_TrackRelease~3b7191b133.html">NodeAddonHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_TotalCreated~df78baf64b.html">NodeAddonHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonHandlePolicy_LastHandle~23c22d870a.html">NodeAddonHandlePolicy::LastHandle</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

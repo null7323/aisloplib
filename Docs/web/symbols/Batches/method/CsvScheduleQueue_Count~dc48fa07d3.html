@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CsvScheduleQueue::Count（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CsvScheduleQueue::Count</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0101_B0110.h</code> · 第 3116 行 · 命名空间 <code>ASL::Extension::B0101</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Count() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得队列长度。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CsvScheduleQueue</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：待处理任务数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0101_B0110.h&quot;
+
+using ExampleType = ASL::Extension::B0101::CsvScheduleQueue;
+ExampleType instance{};
+instance.Count();</code></pre>
+<h2>预期结果</h2>
+<p>待处理任务数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/type/CsvScheduleQueue_Task~c22e950e72.html">CsvScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/CsvScheduleQueue_CsvScheduleQueue~8807b43ac5.html">CsvScheduleQueue::CsvScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvScheduleQueue_Count~c31678c333.html">CsvScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvScheduleQueue_Capacity~9ac1c37917.html">CsvScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvScheduleQueue_Push~cc6d692493.html">CsvScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvScheduleQueue_Pop~a817250cee.html">CsvScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvScheduleQueue_Due~547cb3a4fe.html">CsvScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvScheduleQueue_Clear~e63adcad35.html">CsvScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/CsvScheduleQueue_Task~3f6b8a23de.html">CsvScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/CsvScheduleQueue_CsvScheduleQueue~4cbc72134b.html">CsvScheduleQueue::CsvScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvScheduleQueue_Count~1608118a3a.html">CsvScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvScheduleQueue_Capacity~e2692a34df.html">CsvScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvScheduleQueue_Push~7e5d2cd2c3.html">CsvScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvScheduleQueue_Pop~6657874133.html">CsvScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvScheduleQueue_Due~b2141786d1.html">CsvScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvScheduleQueue_Clear~4112d38ee7.html">CsvScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/CsvScheduleQueue_Task~8bca6597c7.html">CsvScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/CsvScheduleQueue_CsvScheduleQueue~6217306df9.html">CsvScheduleQueue::CsvScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvScheduleQueue_Count~dc48fa07d3.html">CsvScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvScheduleQueue_Capacity~a88518eff7.html">CsvScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvScheduleQueue_Push~eb4b6a6d1f.html">CsvScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvScheduleQueue_Pop~c729a1e2c9.html">CsvScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvScheduleQueue_Due~64bb45044f.html">CsvScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvScheduleQueue_Clear~c9aea6903b.html">CsvScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/CsvScheduleQueue_Task~00661e8445.html">CsvScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/CsvScheduleQueue_CsvScheduleQueue~90e5a24e2a.html">CsvScheduleQueue::CsvScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvScheduleQueue_Count~b7785e6532.html">CsvScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvScheduleQueue_Capacity~3c76b39bca.html">CsvScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvScheduleQueue_Push~58732a0e6b.html">CsvScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvScheduleQueue_Pop~fb3e31dc94.html">CsvScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvScheduleQueue_Due~432ab7ade6.html">CsvScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvScheduleQueue_Clear~dfe178df6a.html">CsvScheduleQueue::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

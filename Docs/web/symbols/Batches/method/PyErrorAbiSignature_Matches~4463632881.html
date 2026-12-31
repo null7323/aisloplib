@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PyErrorAbiSignature::Matches（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>PyErrorAbiSignature::Matches</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0161_B0170.h</code> · 第 1969 行 · 命名空间 <code>ASL::Bridge::B0161</code></p>
+<h2>签名</h2>
+<pre><code>bool Matches(const BridgeFunctionDescriptor&amp; descriptor) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>判断是否与描述符合规（函数名、参数与返回类型一致）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>PyErrorAbiSignature</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>descriptor</code></td><td><code>const BridgeFunctionDescriptor&amp;</code></td><td>注册表描述符。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：兼容返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0161_B0170.h&quot;
+
+using ExampleType = ASL::Bridge::B0161::PyErrorAbiSignature;
+ExampleType instance{};
+instance.Matches([](const auto&amp; a, const auto&amp; b) { return a &lt; b; });</code></pre>
+<h2>预期结果</h2>
+<p>兼容返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/PyErrorAbiSignature_PyErrorAbiSignature~2f2c053d30.html">PyErrorAbiSignature::PyErrorAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_PyErrorAbiSignature~9051799a6d.html">PyErrorAbiSignature::PyErrorAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_AddParameter~126160ead8.html">PyErrorAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_Name~ec110c5c8b.html">PyErrorAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_Arity~6a9e2118b0.html">PyErrorAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_ReturnType~c443c40acc.html">PyErrorAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_Fingerprint~7ba51d94ff.html">PyErrorAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_Matches~f5168cbf72.html">PyErrorAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_ToText~49049ab9a1.html">PyErrorAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_PyErrorAbiSignature~ab80d94eb5.html">PyErrorAbiSignature::PyErrorAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_PyErrorAbiSignature~9fbb197e1f.html">PyErrorAbiSignature::PyErrorAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_AddParameter~8878e85c46.html">PyErrorAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_Name~cf335ce0bc.html">PyErrorAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_Arity~131417f13b.html">PyErrorAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_ReturnType~3d6c5576c1.html">PyErrorAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_Fingerprint~82b4692c7c.html">PyErrorAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_Matches~ada3020220.html">PyErrorAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_ToText~4d913fca2b.html">PyErrorAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_PyErrorAbiSignature~1f7dbd5fdc.html">PyErrorAbiSignature::PyErrorAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_PyErrorAbiSignature~7567260d5a.html">PyErrorAbiSignature::PyErrorAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_AddParameter~5e8bbda44c.html">PyErrorAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_Name~d7bb181a2d.html">PyErrorAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_Arity~40f85b7f52.html">PyErrorAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_ReturnType~01fc15e2de.html">PyErrorAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_Fingerprint~1fb58fac35.html">PyErrorAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_Matches~63aa30c897.html">PyErrorAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_ToText~9b0c496431.html">PyErrorAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_PyErrorAbiSignature~dc5d6ba96f.html">PyErrorAbiSignature::PyErrorAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_PyErrorAbiSignature~fb39127b93.html">PyErrorAbiSignature::PyErrorAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_AddParameter~23a873f286.html">PyErrorAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_Name~05e09135e0.html">PyErrorAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_Arity~120bbe2618.html">PyErrorAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_ReturnType~f63edd4d57.html">PyErrorAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_Fingerprint~e3a50d150b.html">PyErrorAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_Matches~4463632881.html">PyErrorAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyErrorAbiSignature_ToText~8f15332cf6.html">PyErrorAbiSignature::ToText</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LuaTableAbiSignature::LuaTableAbiSignature（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>LuaTableAbiSignature::LuaTableAbiSignature</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0121_B0130.h</code> · 第 1919 行 · 命名空间 <code>ASL::Bridge::B0121</code></p>
+<h2>签名</h2>
+<pre><code>explicit LuaTableAbiSignature(String name, BridgeValueKind returnKind) : name_(std::move(name)), return_(returnKind)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造带函数名与返回类型的签名。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>LuaTableAbiSignature</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>name</code></td><td><code>String</code></td><td>函数名。</td></tr><tr><td><code>returnKind</code></td><td><code>BridgeValueKind</code></td><td>返回类型。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0121_B0130.h&quot;
+
+ASL::Bridge::B0121::LuaTableAbiSignature instance(ASL::String(&quot;value&quot;), BridgeValueKind{});</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/LuaTableAbiSignature_LuaTableAbiSignature~4393afed14.html">LuaTableAbiSignature::LuaTableAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_LuaTableAbiSignature~88bdbb907b.html">LuaTableAbiSignature::LuaTableAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_AddParameter~b4e1f05f28.html">LuaTableAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_Name~b68e7273c9.html">LuaTableAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_Arity~e417293bba.html">LuaTableAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_ReturnType~c2f25d279e.html">LuaTableAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_Fingerprint~35ff0a5d9b.html">LuaTableAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_Matches~e46c38f763.html">LuaTableAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_ToText~ce3d23d452.html">LuaTableAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_LuaTableAbiSignature~f5fdaa7d06.html">LuaTableAbiSignature::LuaTableAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_LuaTableAbiSignature~e7cca97511.html">LuaTableAbiSignature::LuaTableAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_AddParameter~febc683142.html">LuaTableAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_Name~492a8f1e66.html">LuaTableAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_Arity~62badcc12d.html">LuaTableAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_ReturnType~27ef44a002.html">LuaTableAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_Fingerprint~222b4097a3.html">LuaTableAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_Matches~fe95a10cdf.html">LuaTableAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_ToText~2ba3cbac76.html">LuaTableAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_LuaTableAbiSignature~dcfe24f5ed.html">LuaTableAbiSignature::LuaTableAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_LuaTableAbiSignature~4eab199990.html">LuaTableAbiSignature::LuaTableAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_AddParameter~0e42a12f22.html">LuaTableAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_Name~a6fc534759.html">LuaTableAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_Arity~258c7ea25d.html">LuaTableAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_ReturnType~356acfe23f.html">LuaTableAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_Fingerprint~85f9c216d4.html">LuaTableAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_Matches~438908cd3d.html">LuaTableAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_ToText~83a9c18cfa.html">LuaTableAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_LuaTableAbiSignature~18074878d6.html">LuaTableAbiSignature::LuaTableAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_LuaTableAbiSignature~130629aa69.html">LuaTableAbiSignature::LuaTableAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_AddParameter~3ab2f77aa9.html">LuaTableAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_Name~92c30037be.html">LuaTableAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_Arity~18820a5cb7.html">LuaTableAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_ReturnType~fe8422bd81.html">LuaTableAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_Fingerprint~b4f9d6031f.html">LuaTableAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_Matches~eb0f24dd0b.html">LuaTableAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaTableAbiSignature_ToText~94e5dd088d.html">LuaTableAbiSignature::ToText</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

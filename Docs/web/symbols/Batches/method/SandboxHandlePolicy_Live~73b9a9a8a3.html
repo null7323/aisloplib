@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SandboxHandlePolicy::Live（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SandboxHandlePolicy::Live</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0191_B0200.h</code> · 第 5611 行 · 命名空间 <code>ASL::Bridge::B0191</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Live() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得当前活跃句柄数量。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>SandboxHandlePolicy</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：活跃数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0191_B0200.h&quot;
+
+using ExampleType = ASL::Bridge::B0191::SandboxHandlePolicy;
+ExampleType instance{};
+instance.Live();</code></pre>
+<h2>预期结果</h2>
+<p>活跃数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/SandboxHandlePolicy_SandboxHandlePolicy~f64f7b13b4.html">SandboxHandlePolicy::SandboxHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_MaxLive~03a544aa5e.html">SandboxHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_Live~8936cdf51b.html">SandboxHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_AllowCreate~709bcc4c65.html">SandboxHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_TrackCreate~4ddb3c274a.html">SandboxHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_TrackRelease~1ed215d2ac.html">SandboxHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_TotalCreated~8f2e79a428.html">SandboxHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_LastHandle~98ee362fe9.html">SandboxHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_SandboxHandlePolicy~f2297deb0b.html">SandboxHandlePolicy::SandboxHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_MaxLive~06b91cd26d.html">SandboxHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_Live~eea03e0639.html">SandboxHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_AllowCreate~62a7652cc9.html">SandboxHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_TrackCreate~caf91e87b3.html">SandboxHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_TrackRelease~a169a1f396.html">SandboxHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_TotalCreated~267abec657.html">SandboxHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_LastHandle~52f8e05476.html">SandboxHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_SandboxHandlePolicy~ada67f016f.html">SandboxHandlePolicy::SandboxHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_MaxLive~32955ab9cb.html">SandboxHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_Live~e2e5f3296b.html">SandboxHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_AllowCreate~86bf7bd3ec.html">SandboxHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_TrackCreate~54caeec9eb.html">SandboxHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_TrackRelease~2c1b397e24.html">SandboxHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_TotalCreated~bc515e6b35.html">SandboxHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_LastHandle~7381d24e7a.html">SandboxHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_SandboxHandlePolicy~6631039e34.html">SandboxHandlePolicy::SandboxHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_MaxLive~56570155aa.html">SandboxHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_Live~73b9a9a8a3.html">SandboxHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_AllowCreate~c8388e7823.html">SandboxHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_TrackCreate~5a0d0a0f93.html">SandboxHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_TrackRelease~7ddd2f0e2d.html">SandboxHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_TotalCreated~416b447cf9.html">SandboxHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxHandlePolicy_LastHandle~9958e9cfd1.html">SandboxHandlePolicy::LastHandle</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CronScheduleQueue::Capacity（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CronScheduleQueue::Capacity</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0091_B0100.h</code> · 第 5121 行 · 命名空间 <code>ASL::Extension::B0091</code></p>
+<h2>签名</h2>
+<pre><code>static constexpr SizeType Capacity() noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得容量上限。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Capacity(...)</code> 直接调用，无需实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：最大任务数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0091_B0100.h&quot;
+
+ASL::Extension::B0091::CronScheduleQueue::Capacity();</code></pre>
+<h2>预期结果</h2>
+<p>最大任务数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/type/CronScheduleQueue_Task~d4267fa65d.html">CronScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/CronScheduleQueue_CronScheduleQueue~c77286af10.html">CronScheduleQueue::CronScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronScheduleQueue_Count~bd371523cd.html">CronScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronScheduleQueue_Capacity~7d8df221f7.html">CronScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronScheduleQueue_Push~35fdca7980.html">CronScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronScheduleQueue_Pop~bcd5bcb4ce.html">CronScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronScheduleQueue_Due~cee2763302.html">CronScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronScheduleQueue_Clear~932be86f15.html">CronScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/CronScheduleQueue_Task~ac7524d306.html">CronScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/CronScheduleQueue_CronScheduleQueue~a24f144b15.html">CronScheduleQueue::CronScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronScheduleQueue_Count~f6d1efae79.html">CronScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronScheduleQueue_Capacity~c7a2fbb28f.html">CronScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronScheduleQueue_Push~709f37dc93.html">CronScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronScheduleQueue_Pop~7361dea440.html">CronScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronScheduleQueue_Due~45cd0bdf76.html">CronScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronScheduleQueue_Clear~a4833d26be.html">CronScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/CronScheduleQueue_Task~b83a163f0a.html">CronScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/CronScheduleQueue_CronScheduleQueue~344ee998e8.html">CronScheduleQueue::CronScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronScheduleQueue_Count~650a019ad7.html">CronScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronScheduleQueue_Capacity~7d4c610d0c.html">CronScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronScheduleQueue_Push~116a65d89d.html">CronScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronScheduleQueue_Pop~000e1b24c8.html">CronScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronScheduleQueue_Due~cd28a156b4.html">CronScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronScheduleQueue_Clear~0f0a1419bc.html">CronScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/CronScheduleQueue_Task~c0161c6e7f.html">CronScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/CronScheduleQueue_CronScheduleQueue~e9e5d9acc7.html">CronScheduleQueue::CronScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronScheduleQueue_Count~c654584e2f.html">CronScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronScheduleQueue_Capacity~d07d39c080.html">CronScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronScheduleQueue_Push~4aa2f54b89.html">CronScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronScheduleQueue_Pop~f78932c5c4.html">CronScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronScheduleQueue_Due~1cf4c15fce.html">CronScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronScheduleQueue_Clear~f1b3fc22c0.html">CronScheduleQueue::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

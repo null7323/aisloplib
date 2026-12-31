@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NodeErrorTranslator::Decorate（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>NodeErrorTranslator::Decorate</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0061_B0070.h</code> · 第 2811 行 · 命名空间 <code>ASL::Bridge::B0061</code></p>
+<h2>签名</h2>
+<pre><code>BridgeError Decorate(BridgeStatus status, const String&amp; message) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>用域前缀装饰错误文本，便于跨语言日志定位。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>NodeErrorTranslator</code> 实例。 返回类型：<code>BridgeError</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>status</code></td><td><code>BridgeStatus</code></td><td>状态码。</td></tr><tr><td><code>message</code></td><td><code>const String&amp;</code></td><td>原始消息。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>BridgeError</code></li>
+<li><strong>返回说明</strong>：带域名的 BridgeError。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0061_B0070.h&quot;
+
+using ExampleType = ASL::Bridge::B0061::NodeErrorTranslator;
+ExampleType instance{};
+instance.Decorate(BridgeStatus{}, ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>带域名的 BridgeError。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/NodeErrorTranslator_AddMapping~f96ff2f358.html">NodeErrorTranslator::AddMapping</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeErrorTranslator_Translate~cf18c1380a.html">NodeErrorTranslator::Translate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeErrorTranslator_Reverse~dc5c0b9b7a.html">NodeErrorTranslator::Reverse</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeErrorTranslator_Decorate~03158e8e76.html">NodeErrorTranslator::Decorate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeErrorTranslator_Count~b0be2c21ca.html">NodeErrorTranslator::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeErrorTranslator_AddMapping~fe3e070b40.html">NodeErrorTranslator::AddMapping</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeErrorTranslator_Translate~f5f9f65023.html">NodeErrorTranslator::Translate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeErrorTranslator_Reverse~cbfa5ff87a.html">NodeErrorTranslator::Reverse</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeErrorTranslator_Decorate~5e88ebe475.html">NodeErrorTranslator::Decorate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeErrorTranslator_Count~f10409bd5f.html">NodeErrorTranslator::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeErrorTranslator_AddMapping~b99b9c7f4a.html">NodeErrorTranslator::AddMapping</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeErrorTranslator_Translate~9cbd47039c.html">NodeErrorTranslator::Translate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeErrorTranslator_Reverse~169369b5ff.html">NodeErrorTranslator::Reverse</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeErrorTranslator_Decorate~fe78b3fcaf.html">NodeErrorTranslator::Decorate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeErrorTranslator_Count~0a85413f17.html">NodeErrorTranslator::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeErrorTranslator_AddMapping~9b46eb1286.html">NodeErrorTranslator::AddMapping</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeErrorTranslator_Translate~2a22285cdd.html">NodeErrorTranslator::Translate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeErrorTranslator_Reverse~0532fb0a05.html">NodeErrorTranslator::Reverse</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeErrorTranslator_Decorate~05cffc20ef.html">NodeErrorTranslator::Decorate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeErrorTranslator_Count~a8eef4cffd.html">NodeErrorTranslator::Count</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

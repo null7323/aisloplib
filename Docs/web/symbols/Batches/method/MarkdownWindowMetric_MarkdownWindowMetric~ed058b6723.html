@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarkdownWindowMetric::MarkdownWindowMetric（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>MarkdownWindowMetric::MarkdownWindowMetric</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0181_B0190.h</code> · 第 4693 行 · 命名空间 <code>ASL::Extension::B0181</code></p>
+<h2>签名</h2>
+<pre><code>explicit MarkdownWindowMetric(SizeType capacity = 148u) noexcept : capacity_(capacity &lt; 148u ? capacity : 148u)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造统计器并指定窗口容量。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>MarkdownWindowMetric</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>capacity</code></td><td><code>SizeType</code></td><td>窗口容量（不超过类型上限）。（默认 <code>148u</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0181_B0190.h&quot;
+
+ASL::Extension::B0181::MarkdownWindowMetric instance();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/MarkdownWindowMetric_MarkdownWindowMetric~e81c76db87.html">MarkdownWindowMetric::MarkdownWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Capacity~685cc91365.html">MarkdownWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Count~f11564ad10.html">MarkdownWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Push~d23d615701.html">MarkdownWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Sum~4d04aa98e2.html">MarkdownWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Average~451c7a32fc.html">MarkdownWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Min~230951f96a.html">MarkdownWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Max~79b8b87914.html">MarkdownWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_TotalPushed~fe4c18ed69.html">MarkdownWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Reset~e423f0e33b.html">MarkdownWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Domain~6b74967f40.html">MarkdownWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_MarkdownWindowMetric~769eb43791.html">MarkdownWindowMetric::MarkdownWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Capacity~41577b9771.html">MarkdownWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Count~07a7bf0636.html">MarkdownWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Push~0ef8752344.html">MarkdownWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Sum~2a0be3d1e8.html">MarkdownWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Average~81ae96a62e.html">MarkdownWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Min~2b827e3b6a.html">MarkdownWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Max~3048ba9b12.html">MarkdownWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_TotalPushed~5a384bf037.html">MarkdownWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Reset~7ee2079d0b.html">MarkdownWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Domain~81411ff3e5.html">MarkdownWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_MarkdownWindowMetric~5cd7d7d288.html">MarkdownWindowMetric::MarkdownWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Capacity~6449fba540.html">MarkdownWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Count~27400455e5.html">MarkdownWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Push~082bae276f.html">MarkdownWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Sum~941cb8aebd.html">MarkdownWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Average~e092e055c5.html">MarkdownWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Min~dbc673d725.html">MarkdownWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Max~b2fc8b001a.html">MarkdownWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_TotalPushed~18f193c1c8.html">MarkdownWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Reset~4cb40f4d72.html">MarkdownWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Domain~f612fea591.html">MarkdownWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_MarkdownWindowMetric~ed058b6723.html">MarkdownWindowMetric::MarkdownWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Capacity~31d3e4d1df.html">MarkdownWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Count~2147d3b0eb.html">MarkdownWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Push~fa44291e5f.html">MarkdownWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Sum~71823debe9.html">MarkdownWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Average~2545bbf559.html">MarkdownWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Min~aa64d22335.html">MarkdownWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

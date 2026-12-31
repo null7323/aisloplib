@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhpHandlePolicy::TotalCreated（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>PhpHandlePolicy::TotalCreated</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0091_B0100.h</code> · 第 7157 行 · 命名空间 <code>ASL::Bridge::B0091</code></p>
+<h2>签名</h2>
+<pre><code>SizeType TotalCreated() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得累计分配次数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>PhpHandlePolicy</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：分配总数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0091_B0100.h&quot;
+
+using ExampleType = ASL::Bridge::B0091::PhpHandlePolicy;
+ExampleType instance{};
+instance.TotalCreated();</code></pre>
+<h2>预期结果</h2>
+<p>分配总数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/PhpHandlePolicy_PhpHandlePolicy~c894d2f803.html">PhpHandlePolicy::PhpHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PhpHandlePolicy_MaxLive~1da7026df0.html">PhpHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PhpHandlePolicy_Live~9cb0048cef.html">PhpHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PhpHandlePolicy_AllowCreate~e58ec4009e.html">PhpHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PhpHandlePolicy_TrackCreate~18d3bebacd.html">PhpHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PhpHandlePolicy_TrackRelease~bd5ab17407.html">PhpHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PhpHandlePolicy_TotalCreated~36459b8175.html">PhpHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PhpHandlePolicy_LastHandle~d0e579f5c2.html">PhpHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PhpHandlePolicy_PhpHandlePolicy~2213ea3fae.html">PhpHandlePolicy::PhpHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PhpHandlePolicy_MaxLive~a2bab277b3.html">PhpHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PhpHandlePolicy_Live~9d6f8f2fe5.html">PhpHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PhpHandlePolicy_AllowCreate~376483817a.html">PhpHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PhpHandlePolicy_TrackCreate~ab6294792e.html">PhpHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PhpHandlePolicy_TrackRelease~50a31228f9.html">PhpHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PhpHandlePolicy_TotalCreated~de017dcd9f.html">PhpHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PhpHandlePolicy_LastHandle~4c46c766bf.html">PhpHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PhpHandlePolicy_PhpHandlePolicy~0e3ee5d868.html">PhpHandlePolicy::PhpHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PhpHandlePolicy_MaxLive~1f6cab03f9.html">PhpHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PhpHandlePolicy_Live~11a4dd8eda.html">PhpHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PhpHandlePolicy_AllowCreate~d9b92d5f77.html">PhpHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PhpHandlePolicy_TrackCreate~428ca957cc.html">PhpHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PhpHandlePolicy_TrackRelease~be313d6c20.html">PhpHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PhpHandlePolicy_TotalCreated~bfd04c6c25.html">PhpHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PhpHandlePolicy_LastHandle~c8d10f0104.html">PhpHandlePolicy::LastHandle</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

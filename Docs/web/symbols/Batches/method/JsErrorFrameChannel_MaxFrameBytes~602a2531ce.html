@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JsErrorFrameChannel::MaxFrameBytes（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>JsErrorFrameChannel::MaxFrameBytes</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0061_B0070.h</code> · 第 5099 行 · 命名空间 <code>ASL::Bridge::B0061</code></p>
+<h2>签名</h2>
+<pre><code>SizeType MaxFrameBytes() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得最大帧长。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>JsErrorFrameChannel</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：字节上限。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0061_B0070.h&quot;
+
+using ExampleType = ASL::Bridge::B0061::JsErrorFrameChannel;
+ExampleType instance{};
+instance.MaxFrameBytes();</code></pre>
+<h2>预期结果</h2>
+<p>字节上限。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/JsErrorFrameChannel_JsErrorFrameChannel~e47efef115.html">JsErrorFrameChannel::JsErrorFrameChannel</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorFrameChannel_MaxFrameBytes~0ed500d290.html">JsErrorFrameChannel::MaxFrameBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorFrameChannel_Pack~d88ab0f583.html">JsErrorFrameChannel::Pack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorFrameChannel_Unpack~eaed515329.html">JsErrorFrameChannel::Unpack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorFrameChannel_Checksum~432f9edad9.html">JsErrorFrameChannel::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorFrameChannel_JsErrorFrameChannel~ca41171b2f.html">JsErrorFrameChannel::JsErrorFrameChannel</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorFrameChannel_MaxFrameBytes~602a2531ce.html">JsErrorFrameChannel::MaxFrameBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorFrameChannel_Pack~8db7e38241.html">JsErrorFrameChannel::Pack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorFrameChannel_Unpack~31a536178b.html">JsErrorFrameChannel::Unpack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorFrameChannel_Checksum~146aa2e432.html">JsErrorFrameChannel::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorFrameChannel_JsErrorFrameChannel~a9c34662b1.html">JsErrorFrameChannel::JsErrorFrameChannel</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorFrameChannel_MaxFrameBytes~20eaa5ce15.html">JsErrorFrameChannel::MaxFrameBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorFrameChannel_Pack~3a2002fe4d.html">JsErrorFrameChannel::Pack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorFrameChannel_Unpack~86e5641512.html">JsErrorFrameChannel::Unpack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorFrameChannel_Checksum~1c0f8c6dd6.html">JsErrorFrameChannel::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorFrameChannel_JsErrorFrameChannel~aeebb65d7b.html">JsErrorFrameChannel::JsErrorFrameChannel</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorFrameChannel_MaxFrameBytes~0f7af112c1.html">JsErrorFrameChannel::MaxFrameBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorFrameChannel_Pack~fbf9f14df5.html">JsErrorFrameChannel::Pack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorFrameChannel_Unpack~4ea207d337.html">JsErrorFrameChannel::Unpack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorFrameChannel_Checksum~b5f0d33181.html">JsErrorFrameChannel::Checksum</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

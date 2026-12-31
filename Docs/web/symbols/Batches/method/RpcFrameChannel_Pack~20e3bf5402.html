@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RpcFrameChannel::Pack（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RpcFrameChannel::Pack</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0051_B0060.h</code> · 第 1345 行 · 命名空间 <code>ASL::Bridge::B0051</code></p>
+<h2>签名</h2>
+<pre><code>BridgeValue::ByteStorage Pack(const BridgeValue&amp; value, BridgeError&amp; error) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把中立值封装成帧（4 字节长度 + JSON + 4 字节 FNV 校验）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>RpcFrameChannel</code> 实例。 返回类型：<code>BridgeValue::ByteStorage</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>const BridgeValue&amp;</code></td><td>要发送的值。</td></tr><tr><td><code>error</code></td><td><code>BridgeError&amp;</code></td><td>错误输出。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>BridgeValue::ByteStorage</code></li>
+<li><strong>返回说明</strong>：字节帧；失败返回空向量。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0051_B0060.h&quot;
+
+ASL::BridgeError error{};
+using ExampleType = ASL::Bridge::B0051::RpcFrameChannel;
+ExampleType instance{};
+instance.Pack({}, error);</code></pre>
+<h2>预期结果</h2>
+<p>字节帧；失败返回空向量。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/RpcFrameChannel_RpcFrameChannel~d887bfa521.html">RpcFrameChannel::RpcFrameChannel</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcFrameChannel_MaxFrameBytes~3b3ce6b2c6.html">RpcFrameChannel::MaxFrameBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcFrameChannel_Pack~20e3bf5402.html">RpcFrameChannel::Pack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcFrameChannel_Unpack~4f2a5f79a8.html">RpcFrameChannel::Unpack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcFrameChannel_Checksum~938f5e8689.html">RpcFrameChannel::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcFrameChannel_RpcFrameChannel~6fa97e9055.html">RpcFrameChannel::RpcFrameChannel</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcFrameChannel_MaxFrameBytes~fe79f268cf.html">RpcFrameChannel::MaxFrameBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcFrameChannel_Pack~22156ce69a.html">RpcFrameChannel::Pack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcFrameChannel_Unpack~f010232252.html">RpcFrameChannel::Unpack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcFrameChannel_Checksum~8983a437dd.html">RpcFrameChannel::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcFrameChannel_RpcFrameChannel~9e44641698.html">RpcFrameChannel::RpcFrameChannel</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcFrameChannel_MaxFrameBytes~b850ca9c61.html">RpcFrameChannel::MaxFrameBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcFrameChannel_Pack~7fcb16eaff.html">RpcFrameChannel::Pack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcFrameChannel_Unpack~4c4d0b8777.html">RpcFrameChannel::Unpack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcFrameChannel_Checksum~8f188b1885.html">RpcFrameChannel::Checksum</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

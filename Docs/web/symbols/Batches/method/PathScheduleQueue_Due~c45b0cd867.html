@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PathScheduleQueue::Due（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>PathScheduleQueue::Due</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0121_B0130.h</code> · 第 6494 行 · 命名空间 <code>ASL::Extension::B0121</code></p>
+<h2>签名</h2>
+<pre><code>std::vector&lt;Task&gt; Due(Int64 now)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>弹出所有截止时间不晚于 now 的任务。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>PathScheduleQueue</code> 实例。 返回类型：<code>std::vector&lt;Task&gt;</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>now</code></td><td><code>Int64</code></td><td>当前时间。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>std::vector&lt;Task&gt;</code></li>
+<li><strong>返回说明</strong>：弹出的任务列表。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0121_B0130.h&quot;
+
+using ExampleType = ASL::Extension::B0121::PathScheduleQueue;
+ExampleType instance{};
+instance.Due(1);</code></pre>
+<h2>预期结果</h2>
+<p>弹出的任务列表。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/type/PathScheduleQueue_Task~3b71d178f6.html">PathScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/PathScheduleQueue_PathScheduleQueue~d44cbf16ed.html">PathScheduleQueue::PathScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PathScheduleQueue_Count~f3bb1287c5.html">PathScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PathScheduleQueue_Capacity~4198fd3edc.html">PathScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PathScheduleQueue_Push~3280488466.html">PathScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PathScheduleQueue_Pop~2e1ddaa7b0.html">PathScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PathScheduleQueue_Due~1aa82955b0.html">PathScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PathScheduleQueue_Clear~1e9cb9030e.html">PathScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/PathScheduleQueue_Task~3d4e606bdf.html">PathScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/PathScheduleQueue_PathScheduleQueue~d2e5e71180.html">PathScheduleQueue::PathScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PathScheduleQueue_Count~9b4aa20fc5.html">PathScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PathScheduleQueue_Capacity~52112664dd.html">PathScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PathScheduleQueue_Push~d0bd55328a.html">PathScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PathScheduleQueue_Pop~056df43b04.html">PathScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PathScheduleQueue_Due~bed65d00c1.html">PathScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PathScheduleQueue_Clear~21530add0c.html">PathScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/PathScheduleQueue_Task~33d408efc9.html">PathScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/PathScheduleQueue_PathScheduleQueue~2cabe6ca4c.html">PathScheduleQueue::PathScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PathScheduleQueue_Count~9fa3a539d3.html">PathScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PathScheduleQueue_Capacity~d70b341920.html">PathScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PathScheduleQueue_Push~3265c2b344.html">PathScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PathScheduleQueue_Pop~f54d5f1592.html">PathScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PathScheduleQueue_Due~c45b0cd867.html">PathScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PathScheduleQueue_Clear~8a6797b265.html">PathScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/PathScheduleQueue_Task~4be4b80a98.html">PathScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/PathScheduleQueue_PathScheduleQueue~f26ff4676c.html">PathScheduleQueue::PathScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PathScheduleQueue_Count~1215b8fc1e.html">PathScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PathScheduleQueue_Capacity~f3c3b6ec62.html">PathScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PathScheduleQueue_Push~eced2a8a8b.html">PathScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PathScheduleQueue_Pop~e82b070876.html">PathScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PathScheduleQueue_Due~8e9b44f608.html">PathScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PathScheduleQueue_Clear~d1bbe51767.html">PathScheduleQueue::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

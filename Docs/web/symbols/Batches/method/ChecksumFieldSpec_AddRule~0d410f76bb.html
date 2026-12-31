@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ChecksumFieldSpec::AddRule（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ChecksumFieldSpec::AddRule</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0141_B0150.h</code> · 第 188 行 · 命名空间 <code>ASL::Bridge::B0141</code></p>
+<h2>签名</h2>
+<pre><code>bool AddRule(String name, BridgeValueKind kind, bool required = true)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>增加字段规则；超过限额返回 false。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ChecksumFieldSpec</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>name</code></td><td><code>String</code></td><td>字段名。</td></tr><tr><td><code>kind</code></td><td><code>BridgeValueKind</code></td><td>期望类型。</td></tr><tr><td><code>required</code></td><td><code>bool</code></td><td>是否必填。（默认 <code>true</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：添加成功返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0141_B0150.h&quot;
+
+using ExampleType = ASL::Bridge::B0141::ChecksumFieldSpec;
+ExampleType instance{};
+instance.AddRule(ASL::String(&quot;value&quot;), BridgeValueKind{});</code></pre>
+<h2>预期结果</h2>
+<p>添加成功返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/type/ChecksumFieldSpec_Rule~9ea3513c3c.html">ChecksumFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/ChecksumFieldSpec_ChecksumFieldSpec~e8edfdb159.html">ChecksumFieldSpec::ChecksumFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ChecksumFieldSpec_Domain~2581f8c066.html">ChecksumFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ChecksumFieldSpec_AddRule~15fd386f9e.html">ChecksumFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ChecksumFieldSpec_Count~3024b9ee10.html">ChecksumFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ChecksumFieldSpec_Validate~3cc1a978ef.html">ChecksumFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ChecksumFieldSpec_Project~0a19996481.html">ChecksumFieldSpec::Project</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/ChecksumFieldSpec_Rule~f482157505.html">ChecksumFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/ChecksumFieldSpec_ChecksumFieldSpec~7fa6fd30c0.html">ChecksumFieldSpec::ChecksumFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ChecksumFieldSpec_Domain~6f1596daaa.html">ChecksumFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ChecksumFieldSpec_AddRule~6bb9d5a9fe.html">ChecksumFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ChecksumFieldSpec_Count~ca3e9daab2.html">ChecksumFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ChecksumFieldSpec_Validate~6683fbe22a.html">ChecksumFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ChecksumFieldSpec_Project~ee985408a2.html">ChecksumFieldSpec::Project</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/ChecksumFieldSpec_Rule~a8adb45fff.html">ChecksumFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/ChecksumFieldSpec_ChecksumFieldSpec~33d3f928c2.html">ChecksumFieldSpec::ChecksumFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ChecksumFieldSpec_Domain~398409accb.html">ChecksumFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ChecksumFieldSpec_AddRule~0d410f76bb.html">ChecksumFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ChecksumFieldSpec_Count~0c0a6820d0.html">ChecksumFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ChecksumFieldSpec_Validate~d724fdfcba.html">ChecksumFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ChecksumFieldSpec_Project~2c3a3af7c2.html">ChecksumFieldSpec::Project</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/ChecksumFieldSpec_Rule~1d7cc461ab.html">ChecksumFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/ChecksumFieldSpec_ChecksumFieldSpec~e623edb49b.html">ChecksumFieldSpec::ChecksumFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ChecksumFieldSpec_Domain~15914de8a3.html">ChecksumFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ChecksumFieldSpec_AddRule~613ffa29c3.html">ChecksumFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ChecksumFieldSpec_Count~f0cf865fb3.html">ChecksumFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ChecksumFieldSpec_Validate~a35902774e.html">ChecksumFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ChecksumFieldSpec_Project~973154e308.html">ChecksumFieldSpec::Project</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

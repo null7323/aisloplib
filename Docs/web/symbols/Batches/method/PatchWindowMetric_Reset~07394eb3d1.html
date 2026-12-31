@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PatchWindowMetric::Reset（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>PatchWindowMetric::Reset</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0081_B0090.h</code> · 第 2098 行 · 命名空间 <code>ASL::Extension::B0081</code></p>
+<h2>签名</h2>
+<pre><code>void Reset() noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>清空窗口与累计计数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>PatchWindowMetric</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0081_B0090.h&quot;
+
+using ExampleType = ASL::Extension::B0081::PatchWindowMetric;
+ExampleType instance{};
+instance.Reset();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/PatchWindowMetric_PatchWindowMetric~a8fb4198d3.html">PatchWindowMetric::PatchWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Capacity~e8db9aa0df.html">PatchWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Count~e158154254.html">PatchWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Push~132a15b315.html">PatchWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Sum~5eeca87755.html">PatchWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Average~3607a9b481.html">PatchWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Min~64430e1005.html">PatchWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Max~3eea9e6143.html">PatchWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_TotalPushed~1edd2e5013.html">PatchWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Reset~7b3ded59d6.html">PatchWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Domain~18e01a93bf.html">PatchWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_PatchWindowMetric~5976965d83.html">PatchWindowMetric::PatchWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Capacity~ed10bb018d.html">PatchWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Count~6a65f3b9e1.html">PatchWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Push~9d32353888.html">PatchWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Sum~c50d0c6f5b.html">PatchWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Average~a2904a0d2d.html">PatchWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Min~71cd390c66.html">PatchWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Max~77566f1489.html">PatchWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_TotalPushed~4334ebb6f8.html">PatchWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Reset~07394eb3d1.html">PatchWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Domain~9c72c5e691.html">PatchWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_PatchWindowMetric~025cf39948.html">PatchWindowMetric::PatchWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Capacity~1e3ebe86ae.html">PatchWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Count~cfadf02ef4.html">PatchWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Push~d318a3d2a0.html">PatchWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Sum~cb6745a11e.html">PatchWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Average~919da0328e.html">PatchWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Min~fc9b838b20.html">PatchWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Max~b07a7bfd9c.html">PatchWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_TotalPushed~779dc0cf33.html">PatchWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Reset~f4cae712b3.html">PatchWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Domain~acda9ab895.html">PatchWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_PatchWindowMetric~0d3f5f7ffd.html">PatchWindowMetric::PatchWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Capacity~a1a5b3b4fb.html">PatchWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Count~f0a807f497.html">PatchWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Push~e2decd1852.html">PatchWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Sum~dcac285799.html">PatchWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Average~53cf62c0fe.html">PatchWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchWindowMetric_Min~ae26220d63.html">PatchWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

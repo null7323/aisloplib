@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SandboxFrameChannel::Unpack（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SandboxFrameChannel::Unpack</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0091_B0100.h</code> · 第 1374 行 · 命名空间 <code>ASL::Bridge::B0091</code></p>
+<h2>签名</h2>
+<pre><code>bool Unpack(const BridgeValue::ByteStorage&amp; frame, BridgeValue&amp; output, BridgeError&amp; error) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>解析完整帧并校验长度与校验和。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>SandboxFrameChannel</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>frame</code></td><td><code>const BridgeValue::ByteStorage&amp;</code></td><td>字节帧。</td></tr><tr><td><code>output</code></td><td><code>BridgeValue&amp;</code></td><td>输出中立值。</td></tr><tr><td><code>error</code></td><td><code>BridgeError&amp;</code></td><td>错误输出。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：解析成功返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0091_B0100.h&quot;
+
+ASL::BridgeValue output{};
+ASL::BridgeError error{};
+using ExampleType = ASL::Bridge::B0091::SandboxFrameChannel;
+ExampleType instance{};
+instance.Unpack(1, output, error);</code></pre>
+<h2>预期结果</h2>
+<p>解析成功返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/SandboxFrameChannel_SandboxFrameChannel~492749ed33.html">SandboxFrameChannel::SandboxFrameChannel</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxFrameChannel_MaxFrameBytes~1da5318aba.html">SandboxFrameChannel::MaxFrameBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxFrameChannel_Pack~90116cf6ed.html">SandboxFrameChannel::Pack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxFrameChannel_Unpack~bf03565eaa.html">SandboxFrameChannel::Unpack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxFrameChannel_Checksum~91b625def5.html">SandboxFrameChannel::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxFrameChannel_SandboxFrameChannel~13af262200.html">SandboxFrameChannel::SandboxFrameChannel</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxFrameChannel_MaxFrameBytes~c505c777a9.html">SandboxFrameChannel::MaxFrameBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxFrameChannel_Pack~796ccba6fc.html">SandboxFrameChannel::Pack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxFrameChannel_Unpack~f7d91cd494.html">SandboxFrameChannel::Unpack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxFrameChannel_Checksum~29b665ff1b.html">SandboxFrameChannel::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxFrameChannel_SandboxFrameChannel~1c78df7e52.html">SandboxFrameChannel::SandboxFrameChannel</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxFrameChannel_MaxFrameBytes~3cfacc05ea.html">SandboxFrameChannel::MaxFrameBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxFrameChannel_Pack~ac87bb91b5.html">SandboxFrameChannel::Pack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxFrameChannel_Unpack~c176e90efe.html">SandboxFrameChannel::Unpack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxFrameChannel_Checksum~bb38efd0e6.html">SandboxFrameChannel::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxFrameChannel_SandboxFrameChannel~07bb57dc43.html">SandboxFrameChannel::SandboxFrameChannel</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxFrameChannel_MaxFrameBytes~811078bbc0.html">SandboxFrameChannel::MaxFrameBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxFrameChannel_Pack~f9a4b06a66.html">SandboxFrameChannel::Pack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxFrameChannel_Unpack~2d01340b7f.html">SandboxFrameChannel::Unpack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SandboxFrameChannel_Checksum~95b7d4a946.html">SandboxFrameChannel::Checksum</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

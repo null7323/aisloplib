@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LuaClosureAbiSignature::Arity（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>LuaClosureAbiSignature::Arity</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0121_B0130.h</code> · 第 1186 行 · 命名空间 <code>ASL::Bridge::B0121</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Arity() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得参数个数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>LuaClosureAbiSignature</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：参数数量。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0121_B0130.h&quot;
+
+using ExampleType = ASL::Bridge::B0121::LuaClosureAbiSignature;
+ExampleType instance{};
+instance.Arity();</code></pre>
+<h2>预期结果</h2>
+<p>参数数量。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/LuaClosureAbiSignature_LuaClosureAbiSignature~86fa3658eb.html">LuaClosureAbiSignature::LuaClosureAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_LuaClosureAbiSignature~76ecb00078.html">LuaClosureAbiSignature::LuaClosureAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_AddParameter~19bca75e23.html">LuaClosureAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_Name~d4c0bf137f.html">LuaClosureAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_Arity~a72423db30.html">LuaClosureAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_ReturnType~14157713e4.html">LuaClosureAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_Fingerprint~55bb23614e.html">LuaClosureAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_Matches~9f83cfc479.html">LuaClosureAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_ToText~239c078dc6.html">LuaClosureAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_LuaClosureAbiSignature~90f1e5cf9f.html">LuaClosureAbiSignature::LuaClosureAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_LuaClosureAbiSignature~c2b241dafe.html">LuaClosureAbiSignature::LuaClosureAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_AddParameter~2b7d8cdaee.html">LuaClosureAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_Name~a396b8b45c.html">LuaClosureAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_Arity~1068c875dc.html">LuaClosureAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_ReturnType~067252dfa2.html">LuaClosureAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_Fingerprint~5b0b62ae7e.html">LuaClosureAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_Matches~67b93311a8.html">LuaClosureAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_ToText~0f1f51c01f.html">LuaClosureAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_LuaClosureAbiSignature~453bc2127f.html">LuaClosureAbiSignature::LuaClosureAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_LuaClosureAbiSignature~5d50110e7c.html">LuaClosureAbiSignature::LuaClosureAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_AddParameter~9f5c291e54.html">LuaClosureAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_Name~0c9664cf19.html">LuaClosureAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_Arity~9272821ee5.html">LuaClosureAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_ReturnType~1ce81cae9a.html">LuaClosureAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_Fingerprint~c40ada81ce.html">LuaClosureAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_Matches~224e602720.html">LuaClosureAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_ToText~6db0f27dfd.html">LuaClosureAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_LuaClosureAbiSignature~0ea549ba0e.html">LuaClosureAbiSignature::LuaClosureAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_LuaClosureAbiSignature~5d773e83b2.html">LuaClosureAbiSignature::LuaClosureAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_AddParameter~d7200c434e.html">LuaClosureAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_Name~aee116aba0.html">LuaClosureAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_Arity~0d8bd81328.html">LuaClosureAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_ReturnType~c966f7fba2.html">LuaClosureAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_Fingerprint~9d6f30526b.html">LuaClosureAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_Matches~e185c18421.html">LuaClosureAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureAbiSignature_ToText~5c744df0ab.html">LuaClosureAbiSignature::ToText</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

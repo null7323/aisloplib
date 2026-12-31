@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ValidateWindowMetric::Min（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ValidateWindowMetric::Min</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0041_B0050.h</code> · 第 6069 行 · 命名空间 <code>ASL::Extension::B0041</code></p>
+<h2>签名</h2>
+<pre><code>Float64 Min() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得窗口内最小值。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ValidateWindowMetric</code> 实例。 返回类型：<code>Float64</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Float64</code></li>
+<li><strong>返回说明</strong>：最小值；空窗口为 0。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0041_B0050.h&quot;
+
+using ExampleType = ASL::Extension::B0041::ValidateWindowMetric;
+ExampleType instance{};
+instance.Min();</code></pre>
+<h2>预期结果</h2>
+<p>最小值；空窗口为 0。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/ValidateWindowMetric_ValidateWindowMetric~ba8de4e0f8.html">ValidateWindowMetric::ValidateWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_Capacity~605227e036.html">ValidateWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_Count~dc3af182a9.html">ValidateWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_Push~e09dd0228c.html">ValidateWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_Sum~d73714a9a7.html">ValidateWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_Average~97a5791eb6.html">ValidateWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_Min~bb3748e6af.html">ValidateWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_Max~eca2cab1f8.html">ValidateWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_TotalPushed~e5b0d0e2e3.html">ValidateWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_Reset~3570e0dddb.html">ValidateWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_Domain~3ca4fd619f.html">ValidateWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_ValidateWindowMetric~c17b376518.html">ValidateWindowMetric::ValidateWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_Capacity~d9019784f1.html">ValidateWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_Count~5e19985d9c.html">ValidateWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_Push~e5db7304f6.html">ValidateWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_Sum~f8b88ff20d.html">ValidateWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_Average~1412886740.html">ValidateWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_Min~f38d964943.html">ValidateWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_Max~e3813bfa77.html">ValidateWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_TotalPushed~88b48cfd95.html">ValidateWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_Reset~1ff1c9aaca.html">ValidateWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_Domain~c0d38b5268.html">ValidateWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_ValidateWindowMetric~f9bbcb0647.html">ValidateWindowMetric::ValidateWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_Capacity~1e3b9144c4.html">ValidateWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_Count~b6787c7aca.html">ValidateWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_Push~9c5064dc2f.html">ValidateWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_Sum~ce90017a80.html">ValidateWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_Average~9d31549e45.html">ValidateWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_Min~e405c00467.html">ValidateWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_Max~62be6beb73.html">ValidateWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_TotalPushed~c5766d6437.html">ValidateWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_Reset~588315a332.html">ValidateWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateWindowMetric_Domain~842ad1e861.html">ValidateWindowMetric::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

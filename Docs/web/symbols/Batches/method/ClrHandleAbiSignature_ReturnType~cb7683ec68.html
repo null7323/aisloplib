@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClrHandleAbiSignature::ReturnType（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ClrHandleAbiSignature::ReturnType</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0001_B0010.h</code> · 第 7206 行 · 命名空间 <code>ASL::Bridge::B0001</code></p>
+<h2>签名</h2>
+<pre><code>BridgeValueKind ReturnType() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得返回类型。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ClrHandleAbiSignature</code> 实例。 返回类型：<code>BridgeValueKind</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>BridgeValueKind</code></li>
+<li><strong>返回说明</strong>：返回类型标签。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0001_B0010.h&quot;
+
+using ExampleType = ASL::Bridge::B0001::ClrHandleAbiSignature;
+ExampleType instance{};
+instance.ReturnType();</code></pre>
+<h2>预期结果</h2>
+<p>返回类型标签。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/ClrHandleAbiSignature_ClrHandleAbiSignature~f1f3b90258.html">ClrHandleAbiSignature::ClrHandleAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_ClrHandleAbiSignature~30fc500b3c.html">ClrHandleAbiSignature::ClrHandleAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_AddParameter~5436e0fbce.html">ClrHandleAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_Name~69ec98598f.html">ClrHandleAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_Arity~deb6bf5c21.html">ClrHandleAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_ReturnType~cb7683ec68.html">ClrHandleAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_Fingerprint~9a11606d33.html">ClrHandleAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_Matches~52fc2546fd.html">ClrHandleAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_ToText~886047dfa7.html">ClrHandleAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_ClrHandleAbiSignature~d10ba28baf.html">ClrHandleAbiSignature::ClrHandleAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_ClrHandleAbiSignature~1d04bf5a87.html">ClrHandleAbiSignature::ClrHandleAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_AddParameter~6da3d1c9fa.html">ClrHandleAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_Name~bf805f31d0.html">ClrHandleAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_Arity~9a32e9ea36.html">ClrHandleAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_ReturnType~5d210126de.html">ClrHandleAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_Fingerprint~ea72c448dd.html">ClrHandleAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_Matches~5c6d7e3595.html">ClrHandleAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_ToText~729fdc598a.html">ClrHandleAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_ClrHandleAbiSignature~66d6768762.html">ClrHandleAbiSignature::ClrHandleAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_ClrHandleAbiSignature~cf7c411f4b.html">ClrHandleAbiSignature::ClrHandleAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_AddParameter~97e9b07fad.html">ClrHandleAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_Name~9c19b70e8d.html">ClrHandleAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_Arity~fe9f1876f6.html">ClrHandleAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_ReturnType~0d685b4778.html">ClrHandleAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_Fingerprint~d5e34ba6d3.html">ClrHandleAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_Matches~427da20a63.html">ClrHandleAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_ToText~9a97e3d755.html">ClrHandleAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_ClrHandleAbiSignature~06223a5f7c.html">ClrHandleAbiSignature::ClrHandleAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_ClrHandleAbiSignature~7d3824ada4.html">ClrHandleAbiSignature::ClrHandleAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_AddParameter~01371d6307.html">ClrHandleAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_Name~f0664221ee.html">ClrHandleAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_Arity~73c806a0fd.html">ClrHandleAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_ReturnType~db968c7b96.html">ClrHandleAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_Fingerprint~7ba68297f2.html">ClrHandleAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_Matches~7eb9aa5a86.html">ClrHandleAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ClrHandleAbiSignature_ToText~fca65daf92.html">ClrHandleAbiSignature::ToText</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

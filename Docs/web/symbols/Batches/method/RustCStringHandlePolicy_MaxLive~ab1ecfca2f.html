@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RustCStringHandlePolicy::MaxLive（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RustCStringHandlePolicy::MaxLive</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0171_B0180.h</code> · 第 5607 行 · 命名空间 <code>ASL::Bridge::B0171</code></p>
+<h2>签名</h2>
+<pre><code>SizeType MaxLive() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得最大存活数量。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>RustCStringHandlePolicy</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：上限值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0171_B0180.h&quot;
+
+using ExampleType = ASL::Bridge::B0171::RustCStringHandlePolicy;
+ExampleType instance{};
+instance.MaxLive();</code></pre>
+<h2>预期结果</h2>
+<p>上限值。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/RustCStringHandlePolicy_RustCStringHandlePolicy~939bc8faa6.html">RustCStringHandlePolicy::RustCStringHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_MaxLive~926c588893.html">RustCStringHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_Live~fece9bd950.html">RustCStringHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_AllowCreate~a9df7f7248.html">RustCStringHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_TrackCreate~c13aae219c.html">RustCStringHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_TrackRelease~5fe9272443.html">RustCStringHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_TotalCreated~f4d1685b72.html">RustCStringHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_LastHandle~c3f2008353.html">RustCStringHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_RustCStringHandlePolicy~cd022cc9fd.html">RustCStringHandlePolicy::RustCStringHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_MaxLive~3fefea6c89.html">RustCStringHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_Live~39c75a4091.html">RustCStringHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_AllowCreate~81eeac9ff1.html">RustCStringHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_TrackCreate~6b64aee5d0.html">RustCStringHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_TrackRelease~5740dde669.html">RustCStringHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_TotalCreated~4ec66a6574.html">RustCStringHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_LastHandle~e21c5b8126.html">RustCStringHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_RustCStringHandlePolicy~9e4e573374.html">RustCStringHandlePolicy::RustCStringHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_MaxLive~2f269c7846.html">RustCStringHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_Live~841c42add4.html">RustCStringHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_AllowCreate~2d2244d98c.html">RustCStringHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_TrackCreate~d91f749207.html">RustCStringHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_TrackRelease~9d0e488f5d.html">RustCStringHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_TotalCreated~2f10cd887f.html">RustCStringHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_LastHandle~cb7425268a.html">RustCStringHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_RustCStringHandlePolicy~20623e13e0.html">RustCStringHandlePolicy::RustCStringHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_MaxLive~ab1ecfca2f.html">RustCStringHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_Live~5dcafd5b5c.html">RustCStringHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_AllowCreate~d0b35920a9.html">RustCStringHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_TrackCreate~873d0434c1.html">RustCStringHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_TrackRelease~c859e41d77.html">RustCStringHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_TotalCreated~423ac068a2.html">RustCStringHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustCStringHandlePolicy_LastHandle~46238b33dd.html">RustCStringHandlePolicy::LastHandle</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

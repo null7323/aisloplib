@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TraceScheduleQueue::Count（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TraceScheduleQueue::Count</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0001_B0010.h</code> · 第 5784 行 · 命名空间 <code>ASL::Extension::B0001</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Count() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得队列长度。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TraceScheduleQueue</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：待处理任务数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0001_B0010.h&quot;
+
+using ExampleType = ASL::Extension::B0001::TraceScheduleQueue;
+ExampleType instance{};
+instance.Count();</code></pre>
+<h2>预期结果</h2>
+<p>待处理任务数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/type/TraceScheduleQueue_Task~7f4777d3a2.html">TraceScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/TraceScheduleQueue_TraceScheduleQueue~84dd8bf166.html">TraceScheduleQueue::TraceScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TraceScheduleQueue_Count~143e10c067.html">TraceScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TraceScheduleQueue_Capacity~a58ff09934.html">TraceScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TraceScheduleQueue_Push~824da3ae1a.html">TraceScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TraceScheduleQueue_Pop~f2dfca84cc.html">TraceScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TraceScheduleQueue_Due~3e38a80a72.html">TraceScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TraceScheduleQueue_Clear~4dc7683790.html">TraceScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/TraceScheduleQueue_Task~734633b790.html">TraceScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/TraceScheduleQueue_TraceScheduleQueue~4902607f66.html">TraceScheduleQueue::TraceScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TraceScheduleQueue_Count~987931d60e.html">TraceScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TraceScheduleQueue_Capacity~70b1f50ef3.html">TraceScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TraceScheduleQueue_Push~b62df4d7ea.html">TraceScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TraceScheduleQueue_Pop~082cc07e28.html">TraceScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TraceScheduleQueue_Due~7cabb303d2.html">TraceScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TraceScheduleQueue_Clear~af6033b9de.html">TraceScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/TraceScheduleQueue_Task~899dd3c8cc.html">TraceScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/TraceScheduleQueue_TraceScheduleQueue~b303045ceb.html">TraceScheduleQueue::TraceScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TraceScheduleQueue_Count~6e4d2960a7.html">TraceScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TraceScheduleQueue_Capacity~9296aad43d.html">TraceScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TraceScheduleQueue_Push~27f3911507.html">TraceScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TraceScheduleQueue_Pop~0dcc1bc529.html">TraceScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TraceScheduleQueue_Due~a8ff0b5ef4.html">TraceScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TraceScheduleQueue_Clear~59e45f0ad5.html">TraceScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/TraceScheduleQueue_Task~da7a66da14.html">TraceScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/TraceScheduleQueue_TraceScheduleQueue~c5b94f0671.html">TraceScheduleQueue::TraceScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TraceScheduleQueue_Count~e894b47f1f.html">TraceScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TraceScheduleQueue_Capacity~239e3249bb.html">TraceScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TraceScheduleQueue_Push~5a0bea50a9.html">TraceScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TraceScheduleQueue_Pop~f959104cea.html">TraceScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TraceScheduleQueue_Due~f03d77e6c3.html">TraceScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TraceScheduleQueue_Clear~857188b280.html">TraceScheduleQueue::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

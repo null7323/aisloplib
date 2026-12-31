@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FileKeyIndex::Capacity（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>FileKeyIndex::Capacity</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0131_B0140.h</code> · 第 807 行 · 命名空间 <code>ASL::Extension::B0131</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Capacity() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得容量。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>FileKeyIndex</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：最大条目数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0131_B0140.h&quot;
+
+using ExampleType = ASL::Extension::B0131::FileKeyIndex;
+ExampleType instance{};
+instance.Capacity();</code></pre>
+<h2>预期结果</h2>
+<p>最大条目数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/FileKeyIndex_FileKeyIndex~ab554ad54b.html">FileKeyIndex::FileKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Capacity~99f4aaf4c1.html">FileKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Count~bbb196a323.html">FileKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Hits~316d23b4ef.html">FileKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Misses~8ccec102eb.html">FileKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Put~cf54f986d3.html">FileKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Get~4d1e62cba2.html">FileKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Remove~82d3941c82.html">FileKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Clear~3904f67224.html">FileKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Domain~b0b7271141.html">FileKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_FileKeyIndex~bd674895d8.html">FileKeyIndex::FileKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Capacity~4df66fd03f.html">FileKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Count~df9cc110ac.html">FileKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Hits~ad50a88ee8.html">FileKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Misses~c8a851cb48.html">FileKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Put~74cee66cbb.html">FileKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Get~318e665e4b.html">FileKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Remove~a2f06e70dd.html">FileKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Clear~6744f5a08f.html">FileKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Domain~947ccb2084.html">FileKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_FileKeyIndex~d1a1ccb1a2.html">FileKeyIndex::FileKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Capacity~d8432795e3.html">FileKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Count~aad5e8d64d.html">FileKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Hits~e2fd18326b.html">FileKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Misses~2a6a751636.html">FileKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Put~4e264fda87.html">FileKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Get~eb2081dc28.html">FileKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Remove~ac11d9f81a.html">FileKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Clear~9ee192ab46.html">FileKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Domain~bce41e906d.html">FileKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_FileKeyIndex~1a4ac96772.html">FileKeyIndex::FileKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Capacity~9bcfb05a17.html">FileKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Count~b61323608c.html">FileKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Hits~090e827532.html">FileKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Misses~7832b48661.html">FileKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Put~d9b2f76101.html">FileKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Get~84c573ce5c.html">FileKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Remove~bad25d9c80.html">FileKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Clear~8e92d0a6c4.html">FileKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileKeyIndex_Domain~192b4bbca7.html">FileKeyIndex::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

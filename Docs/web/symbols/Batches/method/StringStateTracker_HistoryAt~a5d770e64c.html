@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StringStateTracker::HistoryAt（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>StringStateTracker::HistoryAt</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0101_B0110.h</code> · 第 2641 行 · 命名空间 <code>ASL::Extension::B0101</code></p>
+<h2>签名</h2>
+<pre><code>Int32 HistoryAt(SizeType index) const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>读取指定步之前的状态。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>StringStateTracker</code> 实例。 返回类型：<code>Int32</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>index</code></td><td><code>SizeType</code></td><td>历史下标。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Int32</code></li>
+<li><strong>返回说明</strong>：状态编号；越界返回 -1。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0101_B0110.h&quot;
+
+using ExampleType = ASL::Extension::B0101::StringStateTracker;
+ExampleType instance{};
+instance.HistoryAt(1);</code></pre>
+<h2>预期结果</h2>
+<p>状态编号；越界返回 -1。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/StringStateTracker_StringStateTracker~d3da449cba.html">StringStateTracker::StringStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_AddTransition~2f22af0857.html">StringStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_Trigger~78b5a7589c.html">StringStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_State~b26146fac2.html">StringStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_HistoryCount~7c2c5faba7.html">StringStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_Applied~7421b06ba6.html">StringStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_HistoryAt~5361e79b0c.html">StringStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_Reset~4398de87d3.html">StringStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_Domain~a5d284395c.html">StringStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_StringStateTracker~f0f6a80656.html">StringStateTracker::StringStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_AddTransition~5dda028bde.html">StringStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_Trigger~35bf30a03d.html">StringStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_State~5f3897d178.html">StringStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_HistoryCount~d067ffbcab.html">StringStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_Applied~d045add965.html">StringStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_HistoryAt~bb115895ed.html">StringStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_Reset~5ae4fac9d2.html">StringStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_Domain~9b6b03734f.html">StringStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_StringStateTracker~4e4e15f6a1.html">StringStateTracker::StringStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_AddTransition~9225d5d6c9.html">StringStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_Trigger~35661349d5.html">StringStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_State~ad176a3df1.html">StringStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_HistoryCount~06b122a7b0.html">StringStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_Applied~c023f3e03b.html">StringStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_HistoryAt~a5d770e64c.html">StringStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_Reset~848f22d99a.html">StringStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_Domain~57a5771282.html">StringStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_StringStateTracker~8f5e469b78.html">StringStateTracker::StringStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_AddTransition~0e2ff3bd8f.html">StringStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_Trigger~bd8ad91171.html">StringStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_State~0c30bf201e.html">StringStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_HistoryCount~dee511f9b0.html">StringStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_Applied~8f1a58f23e.html">StringStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_HistoryAt~4d6445fe5c.html">StringStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_Reset~8c5ef8fb87.html">StringStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringStateTracker_Domain~7786f338a9.html">StringStateTracker::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

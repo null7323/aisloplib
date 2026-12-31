@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CppFrameChannel::Checksum（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CppFrameChannel::Checksum</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0101_B0110.h</code> · 第 1410 行 · 命名空间 <code>ASL::Bridge::B0101</code></p>
+<h2>签名</h2>
+<pre><code>static UInt32 Checksum(const String&amp; text) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>计算 FNV-1a 32 位校验和。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Checksum(...)</code> 直接调用，无需实例。 返回类型：<code>UInt32</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>text</code></td><td><code>const String&amp;</code></td><td>文本载荷。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UInt32</code></li>
+<li><strong>返回说明</strong>：校验和。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0101_B0110.h&quot;
+
+ASL::Bridge::B0101::CppFrameChannel::Checksum(ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>校验和。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/CppFrameChannel_CppFrameChannel~fa0a382236.html">CppFrameChannel::CppFrameChannel</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CppFrameChannel_MaxFrameBytes~5d68f9289e.html">CppFrameChannel::MaxFrameBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CppFrameChannel_Pack~fdf735a2a2.html">CppFrameChannel::Pack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CppFrameChannel_Unpack~6e0492e7ea.html">CppFrameChannel::Unpack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CppFrameChannel_Checksum~d2236d69a7.html">CppFrameChannel::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CppFrameChannel_CppFrameChannel~4d46888e28.html">CppFrameChannel::CppFrameChannel</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CppFrameChannel_MaxFrameBytes~54302b8ccd.html">CppFrameChannel::MaxFrameBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CppFrameChannel_Pack~75bfe68a25.html">CppFrameChannel::Pack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CppFrameChannel_Unpack~8ce0aa99ed.html">CppFrameChannel::Unpack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CppFrameChannel_Checksum~9e0c2f0667.html">CppFrameChannel::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CppFrameChannel_CppFrameChannel~da638281d1.html">CppFrameChannel::CppFrameChannel</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CppFrameChannel_MaxFrameBytes~4416b0edd3.html">CppFrameChannel::MaxFrameBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CppFrameChannel_Pack~9f5d7e4e8b.html">CppFrameChannel::Pack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CppFrameChannel_Unpack~153e105746.html">CppFrameChannel::Unpack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CppFrameChannel_Checksum~658c5a9370.html">CppFrameChannel::Checksum</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HostFxrAbiSignature::ToText（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>HostFxrAbiSignature::ToText</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0061_B0070.h</code> · 第 481 行 · 命名空间 <code>ASL::Bridge::B0061</code></p>
+<h2>签名</h2>
+<pre><code>String ToText() const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>生成可读的签名文本。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>HostFxrAbiSignature</code> 实例。 返回类型：<code>String</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：如 &quot;add(integer,integer)-&gt;integer&quot;。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0061_B0070.h&quot;
+
+using ExampleType = ASL::Bridge::B0061::HostFxrAbiSignature;
+ExampleType instance{};
+instance.ToText();</code></pre>
+<h2>预期结果</h2>
+<p>如 &quot;add(integer,integer)-&gt;integer&quot;。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/HostFxrAbiSignature_HostFxrAbiSignature~657df0e3c8.html">HostFxrAbiSignature::HostFxrAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_HostFxrAbiSignature~40b11eeded.html">HostFxrAbiSignature::HostFxrAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_AddParameter~6fcee72687.html">HostFxrAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_Name~10757344ef.html">HostFxrAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_Arity~c25aa43af5.html">HostFxrAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_ReturnType~7450f5cef5.html">HostFxrAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_Fingerprint~66c2ce4849.html">HostFxrAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_Matches~f8fc298892.html">HostFxrAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_ToText~08262c7d37.html">HostFxrAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_HostFxrAbiSignature~f7a81cc1c2.html">HostFxrAbiSignature::HostFxrAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_HostFxrAbiSignature~95553deda2.html">HostFxrAbiSignature::HostFxrAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_AddParameter~1f4a4b8c9f.html">HostFxrAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_Name~5686047942.html">HostFxrAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_Arity~cc7b6104da.html">HostFxrAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_ReturnType~ed5c338a47.html">HostFxrAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_Fingerprint~bfd6afac94.html">HostFxrAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_Matches~d7ed6221c9.html">HostFxrAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_ToText~29f9ec49e7.html">HostFxrAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_HostFxrAbiSignature~3b0e79976d.html">HostFxrAbiSignature::HostFxrAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_HostFxrAbiSignature~0a23549b1b.html">HostFxrAbiSignature::HostFxrAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_AddParameter~9aee04599e.html">HostFxrAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_Name~56fec9ad95.html">HostFxrAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_Arity~ef1819cf4f.html">HostFxrAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_ReturnType~0b6f2db273.html">HostFxrAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_Fingerprint~2d70d86439.html">HostFxrAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_Matches~9c1dcaeb68.html">HostFxrAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_ToText~e176451485.html">HostFxrAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_HostFxrAbiSignature~fb00ea161a.html">HostFxrAbiSignature::HostFxrAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_HostFxrAbiSignature~8ddccb0762.html">HostFxrAbiSignature::HostFxrAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_AddParameter~2b5477489c.html">HostFxrAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_Name~d7ef565156.html">HostFxrAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_Arity~4ff3132251.html">HostFxrAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_ReturnType~219d73d838.html">HostFxrAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_Fingerprint~7d6eb949e4.html">HostFxrAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_Matches~62d622d18e.html">HostFxrAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrAbiSignature_ToText~044b9783f6.html">HostFxrAbiSignature::ToText</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

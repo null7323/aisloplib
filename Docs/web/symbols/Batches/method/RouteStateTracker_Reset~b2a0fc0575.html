@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouteStateTracker::Reset（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RouteStateTracker::Reset</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0021_B0030.h</code> · 第 1981 行 · 命名空间 <code>ASL::Extension::B0021</code></p>
+<h2>签名</h2>
+<pre><code>void Reset(Int32 state = 0) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>重置状态并清空历史。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>RouteStateTracker</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>state</code></td><td><code>Int32</code></td><td>新初始状态。（默认 <code>0</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0021_B0030.h&quot;
+
+using ExampleType = ASL::Extension::B0021::RouteStateTracker;
+ExampleType instance{};
+instance.Reset();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/RouteStateTracker_RouteStateTracker~4ee591a4d6.html">RouteStateTracker::RouteStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_AddTransition~4b305307a0.html">RouteStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_Trigger~fb5828d17a.html">RouteStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_State~83181238da.html">RouteStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_HistoryCount~1377ef6c59.html">RouteStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_Applied~83c898d767.html">RouteStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_HistoryAt~3f30474807.html">RouteStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_Reset~b2a0fc0575.html">RouteStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_Domain~6e5e6f3ea2.html">RouteStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_RouteStateTracker~7196527e7c.html">RouteStateTracker::RouteStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_AddTransition~259b93302d.html">RouteStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_Trigger~23123654d0.html">RouteStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_State~e6626cfc74.html">RouteStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_HistoryCount~81d8197bf6.html">RouteStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_Applied~9ef1eb8141.html">RouteStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_HistoryAt~a5396a261a.html">RouteStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_Reset~3e6e860d5c.html">RouteStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_Domain~96bd82d9e7.html">RouteStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_RouteStateTracker~d85fca1f6d.html">RouteStateTracker::RouteStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_AddTransition~bbad67cd70.html">RouteStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_Trigger~996338cb85.html">RouteStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_State~3f39c4661b.html">RouteStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_HistoryCount~5791cb0654.html">RouteStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_Applied~8cc811a60e.html">RouteStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_HistoryAt~ca88d162e0.html">RouteStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_Reset~f6734dedd6.html">RouteStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_Domain~3c085889f4.html">RouteStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_RouteStateTracker~22f1ed027e.html">RouteStateTracker::RouteStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_AddTransition~b43ae9d0f2.html">RouteStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_Trigger~c8f509fd98.html">RouteStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_State~7378eeaef6.html">RouteStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_HistoryCount~3e8622d901.html">RouteStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_Applied~7c418c612c.html">RouteStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_HistoryAt~86ffbbe11b.html">RouteStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_Reset~ede9453ea4.html">RouteStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteStateTracker_Domain~4ce77147dc.html">RouteStateTracker::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CronRuleValidator::Checksum（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CronRuleValidator::Checksum</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0191_B0200.h</code> · 第 6315 行 · 命名空间 <code>ASL::Extension::B0191</code></p>
+<h2>签名</h2>
+<pre><code>static UInt32 Checksum(const String&amp; text) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>计算文本的简单 32 位校验值（供去重分桶）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Checksum(...)</code> 直接调用，无需实例。 返回类型：<code>UInt32</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>text</code></td><td><code>const String&amp;</code></td><td>文本。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UInt32</code></li>
+<li><strong>返回说明</strong>：32 位无符号校验值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0191_B0200.h&quot;
+
+ASL::Extension::B0191::CronRuleValidator::Checksum(ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>32 位无符号校验值。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/CronRuleValidator_CronRuleValidator~5565553f35.html">CronRuleValidator::CronRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronRuleValidator_Validate~900ddeb4a7.html">CronRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronRuleValidator_Normalize~00f4e97686.html">CronRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronRuleValidator_Checksum~7eb5a2efc9.html">CronRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronRuleValidator_RangeText~fd824b73f4.html">CronRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronRuleValidator_Domain~787b345a65.html">CronRuleValidator::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronRuleValidator_CronRuleValidator~1f610403c6.html">CronRuleValidator::CronRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronRuleValidator_Validate~b281f21128.html">CronRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronRuleValidator_Normalize~52559ce054.html">CronRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronRuleValidator_Checksum~493012b345.html">CronRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronRuleValidator_RangeText~8de0b395d7.html">CronRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronRuleValidator_Domain~f93b7c47d9.html">CronRuleValidator::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronRuleValidator_CronRuleValidator~6ae2bad94a.html">CronRuleValidator::CronRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronRuleValidator_Validate~30a3505bbd.html">CronRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronRuleValidator_Normalize~a6a1b6d9a5.html">CronRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronRuleValidator_Checksum~fbc9ba9b9b.html">CronRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronRuleValidator_RangeText~571c341d0a.html">CronRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronRuleValidator_Domain~ef7be9a562.html">CronRuleValidator::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronRuleValidator_CronRuleValidator~f30605bf39.html">CronRuleValidator::CronRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronRuleValidator_Validate~d8f9873d5c.html">CronRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronRuleValidator_Normalize~8ef4ba4d1a.html">CronRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronRuleValidator_Checksum~cf2a273e64.html">CronRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronRuleValidator_RangeText~ea9c805624.html">CronRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronRuleValidator_Domain~d6966b3abd.html">CronRuleValidator::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

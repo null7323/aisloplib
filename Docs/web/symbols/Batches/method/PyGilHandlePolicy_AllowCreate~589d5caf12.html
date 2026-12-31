@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PyGilHandlePolicy::AllowCreate（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>PyGilHandlePolicy::AllowCreate</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0051_B0060.h</code> · 第 5616 行 · 命名空间 <code>ASL::Bridge::B0051</code></p>
+<h2>签名</h2>
+<pre><code>bool AllowCreate(BridgeError&amp; error) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>检查是否允许再分配一个句柄。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>PyGilHandlePolicy</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>error</code></td><td><code>BridgeError&amp;</code></td><td>错误输出。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：未超过上限返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0051_B0060.h&quot;
+
+ASL::BridgeError error{};
+using ExampleType = ASL::Bridge::B0051::PyGilHandlePolicy;
+ExampleType instance{};
+instance.AllowCreate(error);</code></pre>
+<h2>预期结果</h2>
+<p>未超过上限返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/PyGilHandlePolicy_PyGilHandlePolicy~6fc8d37399.html">PyGilHandlePolicy::PyGilHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_MaxLive~4add2b8c05.html">PyGilHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_Live~c5f9a32c3c.html">PyGilHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_AllowCreate~46632db75a.html">PyGilHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_TrackCreate~a25acd1837.html">PyGilHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_TrackRelease~22a648e4e6.html">PyGilHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_TotalCreated~2ff173f435.html">PyGilHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_LastHandle~fd179a3daa.html">PyGilHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_PyGilHandlePolicy~5662606dda.html">PyGilHandlePolicy::PyGilHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_MaxLive~9ff4663d3e.html">PyGilHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_Live~331a98fe56.html">PyGilHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_AllowCreate~589d5caf12.html">PyGilHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_TrackCreate~9653d8fa40.html">PyGilHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_TrackRelease~d9cb13af7b.html">PyGilHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_TotalCreated~d0125d34d5.html">PyGilHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_LastHandle~5011d38e7e.html">PyGilHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_PyGilHandlePolicy~938b06aaa4.html">PyGilHandlePolicy::PyGilHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_MaxLive~be9433676f.html">PyGilHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_Live~f40ac8f60f.html">PyGilHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_AllowCreate~99f2eeabd3.html">PyGilHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_TrackCreate~9e36719d6a.html">PyGilHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_TrackRelease~53b7b8f376.html">PyGilHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_TotalCreated~6d6d4f0226.html">PyGilHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_LastHandle~d06bed6dc8.html">PyGilHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_PyGilHandlePolicy~a83625087d.html">PyGilHandlePolicy::PyGilHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_MaxLive~dada771a04.html">PyGilHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_Live~4bfb1cd068.html">PyGilHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_AllowCreate~7531b633d5.html">PyGilHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_TrackCreate~bc00f4fdae.html">PyGilHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_TrackRelease~f15702725e.html">PyGilHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_TotalCreated~6393fbe224.html">PyGilHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilHandlePolicy_LastHandle~50822547a4.html">PyGilHandlePolicy::LastHandle</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

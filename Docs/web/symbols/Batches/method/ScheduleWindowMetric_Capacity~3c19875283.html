@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScheduleWindowMetric::Capacity（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ScheduleWindowMetric::Capacity</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0161_B0170.h</code> · 第 2030 行 · 命名空间 <code>ASL::Extension::B0161</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Capacity() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得窗口容量。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ScheduleWindowMetric</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：容量值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0161_B0170.h&quot;
+
+using ExampleType = ASL::Extension::B0161::ScheduleWindowMetric;
+ExampleType instance{};
+instance.Capacity();</code></pre>
+<h2>预期结果</h2>
+<p>容量值。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/ScheduleWindowMetric_ScheduleWindowMetric~4e8df5f6a1.html">ScheduleWindowMetric::ScheduleWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Capacity~dff2184e52.html">ScheduleWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Count~50e725348a.html">ScheduleWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Push~61f98be38d.html">ScheduleWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Sum~15dbfd15a0.html">ScheduleWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Average~8d3bc0727e.html">ScheduleWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Min~6772bd6d3a.html">ScheduleWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Max~31c31c5a14.html">ScheduleWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_TotalPushed~83d81a1913.html">ScheduleWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Reset~070ce1c919.html">ScheduleWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Domain~d21bcef0cd.html">ScheduleWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_ScheduleWindowMetric~eaea73cedb.html">ScheduleWindowMetric::ScheduleWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Capacity~488120d915.html">ScheduleWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Count~e63e01e42b.html">ScheduleWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Push~7cd513e9e7.html">ScheduleWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Sum~57c46de162.html">ScheduleWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Average~ea1e80c49a.html">ScheduleWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Min~69b0aa92a5.html">ScheduleWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Max~9c220c5f75.html">ScheduleWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_TotalPushed~14f0f085c8.html">ScheduleWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Reset~b3fa400dd1.html">ScheduleWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Domain~ad59de583c.html">ScheduleWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_ScheduleWindowMetric~0818b00229.html">ScheduleWindowMetric::ScheduleWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Capacity~f5019f910f.html">ScheduleWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Count~4d2608aeb5.html">ScheduleWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Push~6cb20e39f9.html">ScheduleWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Sum~46b9a5400a.html">ScheduleWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Average~e280220ce3.html">ScheduleWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Min~93811b2929.html">ScheduleWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Max~996a4e80c1.html">ScheduleWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_TotalPushed~3ff7e415e8.html">ScheduleWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Reset~efdd5a7e9d.html">ScheduleWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Domain~d9269c0a19.html">ScheduleWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_ScheduleWindowMetric~8d0cdbbf88.html">ScheduleWindowMetric::ScheduleWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Capacity~3c19875283.html">ScheduleWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Count~96c395ec94.html">ScheduleWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Push~7705bae44b.html">ScheduleWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Sum~bf8230abc2.html">ScheduleWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Average~adf4e23a46.html">ScheduleWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScheduleWindowMetric_Min~6fe0b1e081.html">ScheduleWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

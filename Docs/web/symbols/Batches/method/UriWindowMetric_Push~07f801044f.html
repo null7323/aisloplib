@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UriWindowMetric::Push（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>UriWindowMetric::Push</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0021_B0030.h</code> · 第 4039 行 · 命名空间 <code>ASL::Extension::B0021</code></p>
+<h2>签名</h2>
+<pre><code>void Push(Float64 value)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>压入一个样本，超出容量时淘汰最旧样本。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>UriWindowMetric</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>Float64</code></td><td>样本值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0021_B0030.h&quot;
+
+using ExampleType = ASL::Extension::B0021::UriWindowMetric;
+ExampleType instance{};
+instance.Push(1.0);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/UriWindowMetric_UriWindowMetric~725fb5d29c.html">UriWindowMetric::UriWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Capacity~a7bc1ce956.html">UriWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Count~eccd0cc53c.html">UriWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Push~07f801044f.html">UriWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Sum~d285671136.html">UriWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Average~00228e6381.html">UriWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Min~b42456faf2.html">UriWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Max~9db2f70a0f.html">UriWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_TotalPushed~e0daf6cb3f.html">UriWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Reset~6f16c9d4a5.html">UriWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Domain~6c6b4d12df.html">UriWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_UriWindowMetric~85c81817e3.html">UriWindowMetric::UriWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Capacity~399aeb8fd7.html">UriWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Count~96d8add7eb.html">UriWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Push~c0df2eb5ba.html">UriWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Sum~60fe24c71e.html">UriWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Average~1bc2736ce0.html">UriWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Min~2cdeef5413.html">UriWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Max~d2ed821659.html">UriWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_TotalPushed~b9c7abeebc.html">UriWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Reset~8f180f632c.html">UriWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Domain~f96ee4d1bd.html">UriWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_UriWindowMetric~9773fcbf2d.html">UriWindowMetric::UriWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Capacity~1946bfdcc9.html">UriWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Count~69333c335b.html">UriWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Push~7ba54c33fa.html">UriWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Sum~07a48e43f4.html">UriWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Average~0171873c1b.html">UriWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Min~6c0247b3f8.html">UriWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Max~894aaa9325.html">UriWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_TotalPushed~14feccda34.html">UriWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Reset~029e821c95.html">UriWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Domain~a3ac3d54e5.html">UriWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_UriWindowMetric~06980c9aa6.html">UriWindowMetric::UriWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Capacity~0862b168f9.html">UriWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Count~82c39e8d0e.html">UriWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Push~8883bb2303.html">UriWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Sum~cc7ec9f39c.html">UriWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Average~b1dee99d7b.html">UriWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UriWindowMetric_Min~bacb5ccb7c.html">UriWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

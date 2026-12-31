@@ -32,7 +32,9 @@
 <a href="api-ASL.h.html">API · ASL.h</a>
 <a href="api-Agent.html">API · Agent</a>
 <a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Batches.html">API · Batches</a>
 <a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Bridge.h.html">API · Bridge.h</a>
 <a href="api-Buffers.html">API · Buffers</a>
 <a href="api-Caching.html">API · Caching</a>
 <a href="api-Channels.html">API · Channels</a>
@@ -47,20 +49,25 @@
 <a href="api-Data.html">API · Data</a>
 <a href="api-Decimal.h.html">API · Decimal.h</a>
 <a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-DotNet.html">API · DotNet</a>
 <a href="api-Drawing.html">API · Drawing</a>
 <a href="api-Dynamic.html">API · Dynamic</a>
 <a href="api-Emulation.html">API · Emulation</a>
 <a href="api-Extension.h.html">API · Extension.h</a>
 <a href="api-Formats.html">API · Formats</a>
+<a href="api-Generators.html">API · Generators</a>
 <a href="api-Geometry.html">API · Geometry</a>
 <a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Go.html">API · Go</a>
 <a href="api-Graphics.html">API · Graphics</a>
 <a href="api-Gui.html">API · Gui</a>
 <a href="api-Hardware.html">API · Hardware</a>
 <a href="api-IO.html">API · IO</a>
 <a href="api-Imaging.html">API · Imaging</a>
 <a href="api-Internal.html">API · Internal</a>
+<a href="api-Java.html">API · Java</a>
 <a href="api-Linq.html">API · Linq</a>
+<a href="api-Lua.html">API · Lua</a>
 <a href="api-MachineLearning.html">API · MachineLearning</a>
 <a href="api-Mathematics.html">API · Mathematics</a>
 <a href="api-Media.html">API · Media</a>
@@ -68,19 +75,23 @@
 <a href="api-Microsoft.html">API · Microsoft</a>
 <a href="api-Net.html">API · Net</a>
 <a href="api-Network.html">API · Network</a>
+<a href="api-Node.html">API · Node</a>
 <a href="api-Numerics.html">API · Numerics</a>
 <a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Python.html">API · Python</a>
 <a href="api-Reactive.html">API · Reactive</a>
 <a href="api-Reflection.html">API · Reflection</a>
 <a href="api-Resources.html">API · Resources</a>
 <a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
 <a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Rust.html">API · Rust</a>
 <a href="api-Scripting.html">API · Scripting</a>
 <a href="api-Security.html">API · Security</a>
 <a href="api-Serialization.html">API · Serialization</a>
 <a href="api-ServiceProcess.html">API · ServiceProcess</a>
 <a href="api-SignalProcessing.html">API · SignalProcessing</a>
 <a href="api-String.h.html">API · String.h</a>
+<a href="api-Tests.html">API · Tests</a>
 <a href="api-Text.html">API · Text</a>
 <a href="api-Threading.html">API · Threading</a>
 <a href="api-Time.html">API · Time</a>
@@ -96,6 +107,17 @@
   <main id="content">
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
+<h2 id="2027-01-01基础库批次-2stringreplace-27xlistindexof-与-stl-持平">2027-01-01（基础库批次 2：<code>String::Replace</code> 2.7x、<code>List::IndexOf</code> 与 STL 持平）</h2>
+<p>用一条「同口径对照 STL」的探针逐项扫主库常用操作，抓出两处真实慢于 STL 的实现并修掉：</p>
+<ul><li><strong><code>String::Replace</code>（全部替换）2.78x → 1.07x</strong>：原实现对<strong>每个字符位置</strong>都调用一次</li></ul>
+<p><code>Traits::Compare</code>（等于每位一次 memcmp），改写阶段也是逐字符写。现在： ① 先比首字符，命中才做剩余整段比较（比较次数从 O(n) 降到 O(命中数)）； ② 改写阶段按「两处匹配之间的原文整段 memcpy + 一次替换串 memcpy」搬运； ③ 替换前后<strong>等长</strong>时（<code>"the"→"THE"</code> 这类最常见形态）跳过「先数一遍」的预扫描。</p>
+<ul><li><strong><code>List::IndexOf</code>（标量/枚举）3.25x → 1.06x</strong>：手写的「命中即返回」循环带数据相关分支，</li></ul>
+<p>无法向量化；改为对标量类型调用 <code>std::find</code>（标准库有 SSE2/AVX2 特化）， 1M 个 int 的查找 0.30 ms → 0.084 ms。</p>
+<ul><li><strong>同轮对照里已经优于 STL 的项目</strong>（无需改动）：<code>String::IndexOf(子串)</code> 0.53x、</li></ul>
+<p><code>String::Trim</code> 0.31x、<code>String::Split</code> 0.74x、<code>Dictionary</code> 复制+删除 0.30x、 <code>List::PushBack</code> 0.47x、<code>List::Sort</code> 0.81x、<code>HashSet</code> 插入 0.42x、<code>String::Append</code> 0.71x、 <code>SortedDictionary</code> 插入 0.95x、<code>String::CompareTo</code> 1.03~1.05x（memcmp 口径，持平）。</p>
+<ul><li><strong>验证</strong>：全量 <code>build.sh test</code> <strong>114,976 checks</strong>，8 项失败与上一轮完全一致（既有环境差异）。</li></ul>
+<h2 id="2027-01-01bridge-跨语言桥接层--200-批次-extension-bridge-扩充">2027-01-01（Bridge 跨语言桥接层 + 200 批次 Extension/Bridge 扩充）</h2>
+<ul><li><strong>新增 <code>Bridge/</code> 顶层目录</strong>（与 <code>ASL/</code>、<code>Extension/</code> 并列），不依赖 <code>ASL::Scripting</code> 主库虚拟机：提供 <code>BridgeValue</code> 九种中立类型、<code>BridgeLimits</code> 资源校验、<code>BridgeError</code>/<code>BridgeStatus</code>、代际不透明句柄表 <code>BridgeHandleTable&lt;T&gt;</code>、动态库加载器、函数注册表与异常屏障、强类型编组器，以及稳定 C ABI（<code>ASLBridge_CallJson</code> 等）。</li><li><strong>多语言桥接</strong>：CPython 稳定 ABI 动态加载（GIL 守卫、双向 PyObject↔BridgeValue 编组、<code>bridge_call</code>/<code>bridge_list</code> 宿主函数导出）、Lua 5.4 C API 动态加载与 C 闭包导出、.NET hostfxr/NativeAOT、Node N-API、JNI；P/Invoke、JNA、ctypes、Rust extern "C"、Go cgo、Node/Lua 绑定源码生成器与接口清单生成器。</li><li><strong>200 批次扩充</strong>：每批次 15 个类型级别（Bridge 8 + Extension 7），共 3000 个类型；按批次命名空间隔离，完成后每 10 批合并为一个分组头（两侧各 20 个分组头），并附类型清单 <code>MANIFEST.md</code>。</li><li><strong>独立测试</strong>：<code>Bridge/Tests/</code> 与 <code>Extension/Tests/</code> 各自独立构建，不触碰主库 <code>tests/ASL_Tests.cpp</code> 与根 <code>build.sh</code>；Bridge 3924 项、Extension 3800 项检查全过（含真实 CPython 3.13 与 Lua 5.4 双向互操作）。</li><li><strong>文档门禁</strong>：四工具纳入 <code>Bridge/</code>；XML 106,044 块非法 0、占位注释 0、2477 头、83,148 符号 100% 已文档化。</li></ul>
 <h2 id="2027-01-01基础库批次-1数字文本解析-格式化的除法与全串扫描">2027-01-01（基础库批次 1：数字↔文本解析/格式化的除法与全串扫描）</h2>
 <ul><li><strong>整数解析去掉逐位除法</strong>（<code>Convert::ParseIntegerCore</code>）：原来的溢出判定是</li></ul>
 <p><code>magnitude &gt; (MAX - digit) / 10</code>，每位数字一次 64 位除法（20+ 周期）；改成与预先算好的 <code>DecimalLimit = MAX / 10</code>、<code>DecimalLastDigit = MAX % 10</code> 比较（两位比较、无除法）。 19 位以内的十进制数在 64 位累积里本来就不可能溢出，这条判定只在边界上才真正起作用。</p>

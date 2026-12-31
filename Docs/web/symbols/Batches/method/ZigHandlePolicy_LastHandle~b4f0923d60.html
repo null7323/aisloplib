@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZigHandlePolicy::LastHandle（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ZigHandlePolicy::LastHandle</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0101_B0110.h</code> · 第 393 行 · 命名空间 <code>ASL::Bridge::B0101</code></p>
+<h2>签名</h2>
+<pre><code>UInt64 LastHandle() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得最近一次分配的句柄位模式。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ZigHandlePolicy</code> 实例。 返回类型：<code>UInt64</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UInt64</code></li>
+<li><strong>返回说明</strong>：句柄原始值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0101_B0110.h&quot;
+
+using ExampleType = ASL::Bridge::B0101::ZigHandlePolicy;
+ExampleType instance{};
+instance.LastHandle();</code></pre>
+<h2>预期结果</h2>
+<p>句柄原始值。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/ZigHandlePolicy_ZigHandlePolicy~d6fb46730e.html">ZigHandlePolicy::ZigHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ZigHandlePolicy_MaxLive~41a46b1aa4.html">ZigHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ZigHandlePolicy_Live~def764ef50.html">ZigHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ZigHandlePolicy_AllowCreate~e79b9a4b0c.html">ZigHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ZigHandlePolicy_TrackCreate~cb5c4e0776.html">ZigHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ZigHandlePolicy_TrackRelease~4d8cb34f38.html">ZigHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ZigHandlePolicy_TotalCreated~78ecf7629b.html">ZigHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ZigHandlePolicy_LastHandle~e1755784c6.html">ZigHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ZigHandlePolicy_ZigHandlePolicy~2ce4708b88.html">ZigHandlePolicy::ZigHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ZigHandlePolicy_MaxLive~bba23c092c.html">ZigHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ZigHandlePolicy_Live~87777c5413.html">ZigHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ZigHandlePolicy_AllowCreate~b53046c53b.html">ZigHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ZigHandlePolicy_TrackCreate~6ce6b1e15f.html">ZigHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ZigHandlePolicy_TrackRelease~f404715494.html">ZigHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ZigHandlePolicy_TotalCreated~9c8814aacc.html">ZigHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ZigHandlePolicy_LastHandle~b4f0923d60.html">ZigHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ZigHandlePolicy_ZigHandlePolicy~cc19e3f278.html">ZigHandlePolicy::ZigHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ZigHandlePolicy_MaxLive~a8ab0f2f9b.html">ZigHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ZigHandlePolicy_Live~88cc900f47.html">ZigHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ZigHandlePolicy_AllowCreate~a6fc3f0d6e.html">ZigHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ZigHandlePolicy_TrackCreate~f9f6c6e5ad.html">ZigHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ZigHandlePolicy_TrackRelease~fe5cf08766.html">ZigHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ZigHandlePolicy_TotalCreated~9ac2d6022d.html">ZigHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ZigHandlePolicy_LastHandle~4c1d570b89.html">ZigHandlePolicy::LastHandle</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

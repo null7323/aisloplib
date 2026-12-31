@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RpcCallAdapter::ResetCounters（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RpcCallAdapter::ResetCounters</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0101_B0110.h</code> · 第 3328 行 · 命名空间 <code>ASL::Bridge::B0101</code></p>
+<h2>签名</h2>
+<pre><code>void ResetCounters() noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>重置成功与失败计数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>RpcCallAdapter</code> 实例。 返回类型：<code>void</code>。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0101_B0110.h&quot;
+
+using ExampleType = ASL::Bridge::B0101::RpcCallAdapter;
+ExampleType instance{};
+instance.ResetCounters();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/RpcCallAdapter_RpcCallAdapter~62f6b55ed9.html">RpcCallAdapter::RpcCallAdapter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcCallAdapter_FunctionName~58844cc35f.html">RpcCallAdapter::FunctionName</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcCallAdapter_SuccessCount~7c99b6f275.html">RpcCallAdapter::SuccessCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcCallAdapter_FailureCount~469f3e6917.html">RpcCallAdapter::FailureCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcCallAdapter_Invoke~807b6ff7c9.html">RpcCallAdapter::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcCallAdapter_InvokeObject~54fb47e2f1.html">RpcCallAdapter::InvokeObject</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcCallAdapter_ResetCounters~fd07f4adb8.html">RpcCallAdapter::ResetCounters</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcCallAdapter_RpcCallAdapter~1b2389cce3.html">RpcCallAdapter::RpcCallAdapter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcCallAdapter_FunctionName~3756970a1f.html">RpcCallAdapter::FunctionName</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcCallAdapter_SuccessCount~120b484d7a.html">RpcCallAdapter::SuccessCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcCallAdapter_FailureCount~24ea166ecc.html">RpcCallAdapter::FailureCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcCallAdapter_Invoke~e2e785ee9c.html">RpcCallAdapter::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcCallAdapter_InvokeObject~be7cc30d13.html">RpcCallAdapter::InvokeObject</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcCallAdapter_ResetCounters~ad3bca8e56.html">RpcCallAdapter::ResetCounters</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcCallAdapter_RpcCallAdapter~0479e1ee1e.html">RpcCallAdapter::RpcCallAdapter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcCallAdapter_FunctionName~37fcafce82.html">RpcCallAdapter::FunctionName</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcCallAdapter_SuccessCount~55577e6860.html">RpcCallAdapter::SuccessCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcCallAdapter_FailureCount~b0b6d98a0b.html">RpcCallAdapter::FailureCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcCallAdapter_Invoke~e1b889eb9b.html">RpcCallAdapter::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcCallAdapter_InvokeObject~b1b28670ab.html">RpcCallAdapter::InvokeObject</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RpcCallAdapter_ResetCounters~d43ed87322.html">RpcCallAdapter::ResetCounters</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

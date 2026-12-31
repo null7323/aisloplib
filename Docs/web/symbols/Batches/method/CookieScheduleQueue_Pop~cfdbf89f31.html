@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CookieScheduleQueue::Pop（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CookieScheduleQueue::Pop</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0121_B0130.h</code> · 第 5137 行 · 命名空间 <code>ASL::Extension::B0121</code></p>
+<h2>签名</h2>
+<pre><code>bool Pop(Task&amp; output)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按截止时间弹出最早任务。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CookieScheduleQueue</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>output</code></td><td><code>Task&amp;</code></td><td>输出任务。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：队列非空返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0121_B0130.h&quot;
+
+ASL::Task output{};
+using ExampleType = ASL::Extension::B0121::CookieScheduleQueue;
+ExampleType instance{};
+instance.Pop(output);</code></pre>
+<h2>预期结果</h2>
+<p>队列非空返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/type/CookieScheduleQueue_Task~75ab12fd16.html">CookieScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/CookieScheduleQueue_CookieScheduleQueue~4055a99029.html">CookieScheduleQueue::CookieScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieScheduleQueue_Count~104ec0aac5.html">CookieScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieScheduleQueue_Capacity~6228bca72d.html">CookieScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieScheduleQueue_Push~8d7296c77c.html">CookieScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieScheduleQueue_Pop~48c292e5bc.html">CookieScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieScheduleQueue_Due~68d2a8ac3e.html">CookieScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieScheduleQueue_Clear~0687fb9796.html">CookieScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/CookieScheduleQueue_Task~ac7b28efc3.html">CookieScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/CookieScheduleQueue_CookieScheduleQueue~d0c86ce18b.html">CookieScheduleQueue::CookieScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieScheduleQueue_Count~abac06fd66.html">CookieScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieScheduleQueue_Capacity~a85297ed84.html">CookieScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieScheduleQueue_Push~c995dd9c26.html">CookieScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieScheduleQueue_Pop~7af057aff6.html">CookieScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieScheduleQueue_Due~931aa0b83d.html">CookieScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieScheduleQueue_Clear~dc5850c771.html">CookieScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/CookieScheduleQueue_Task~e4456d1cc0.html">CookieScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/CookieScheduleQueue_CookieScheduleQueue~7fdd2459ff.html">CookieScheduleQueue::CookieScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieScheduleQueue_Count~964ced4f05.html">CookieScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieScheduleQueue_Capacity~a54b6a265d.html">CookieScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieScheduleQueue_Push~7dec0ab78a.html">CookieScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieScheduleQueue_Pop~cfdbf89f31.html">CookieScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieScheduleQueue_Due~942a66b8c3.html">CookieScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieScheduleQueue_Clear~b6728c1bef.html">CookieScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/CookieScheduleQueue_Task~395451ed95.html">CookieScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/CookieScheduleQueue_CookieScheduleQueue~632d05375f.html">CookieScheduleQueue::CookieScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieScheduleQueue_Count~6cca2d30e9.html">CookieScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieScheduleQueue_Capacity~93d857295e.html">CookieScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieScheduleQueue_Push~c478581c82.html">CookieScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieScheduleQueue_Pop~c1f7aae89a.html">CookieScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieScheduleQueue_Due~b569654dc2.html">CookieScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieScheduleQueue_Clear~86b43cf685.html">CookieScheduleQueue::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

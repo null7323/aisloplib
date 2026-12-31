@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JniStringHandlePolicy::Live（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>JniStringHandlePolicy::Live</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0181_B0190.h</code> · 第 347 行 · 命名空间 <code>ASL::Bridge::B0181</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Live() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得当前活跃句柄数量。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>JniStringHandlePolicy</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：活跃数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0181_B0190.h&quot;
+
+using ExampleType = ASL::Bridge::B0181::JniStringHandlePolicy;
+ExampleType instance{};
+instance.Live();</code></pre>
+<h2>预期结果</h2>
+<p>活跃数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/JniStringHandlePolicy_JniStringHandlePolicy~6f1ee38b21.html">JniStringHandlePolicy::JniStringHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_MaxLive~e260591e99.html">JniStringHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_Live~3c28047d4b.html">JniStringHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_AllowCreate~98872ab325.html">JniStringHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_TrackCreate~c0844587e5.html">JniStringHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_TrackRelease~12e02e25f3.html">JniStringHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_TotalCreated~72c8c294ae.html">JniStringHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_LastHandle~be5ff1a42e.html">JniStringHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_JniStringHandlePolicy~858487ab7a.html">JniStringHandlePolicy::JniStringHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_MaxLive~d6f49d6cec.html">JniStringHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_Live~49ff35dc08.html">JniStringHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_AllowCreate~64c00590b7.html">JniStringHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_TrackCreate~ca00a2ba57.html">JniStringHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_TrackRelease~d4f1163788.html">JniStringHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_TotalCreated~12b62a4901.html">JniStringHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_LastHandle~1c99a5b450.html">JniStringHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_JniStringHandlePolicy~abce4bb5d3.html">JniStringHandlePolicy::JniStringHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_MaxLive~dd65836c90.html">JniStringHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_Live~e9d564e6c3.html">JniStringHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_AllowCreate~7a70b6575c.html">JniStringHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_TrackCreate~33c99824e8.html">JniStringHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_TrackRelease~0cf8d84314.html">JniStringHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_TotalCreated~1412898a73.html">JniStringHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_LastHandle~526149cbf0.html">JniStringHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_JniStringHandlePolicy~d9545b0595.html">JniStringHandlePolicy::JniStringHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_MaxLive~009026cb4f.html">JniStringHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_Live~ed1353ad02.html">JniStringHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_AllowCreate~4a3bab9159.html">JniStringHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_TrackCreate~3cb9264f67.html">JniStringHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_TrackRelease~0af92957a6.html">JniStringHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_TotalCreated~42a1bcf9a7.html">JniStringHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringHandlePolicy_LastHandle~f23bf28de9.html">JniStringHandlePolicy::LastHandle</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PythonApi::PyObjectRef（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Python.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Python.html">Python</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>PythonApi::PyObjectRef</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Python/PythonBridge.h</code> · 第 218 行 · 命名空间 <code>ASL::Bridge::Python</code></p>
+<h2>签名</h2>
+<pre><code>PyObjectRef (*errOccurred)() = nullptr</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>查询当前异常。</p><h3>要点</h3><p>调用约定：实例成员，需通过 <code>PythonApi</code> 对象调用。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>errOccurred</code></td><td><code>*</code></td><td>参数 errOccurred 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Python/PythonBridge.h&quot;
+
+using ExampleType = ASL::Bridge::Python::PythonApi;
+ExampleType instance{};
+instance.PyObjectRef(nullptr);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Python/method/PythonApi_Clear~4eb2751c9c.html">PythonApi::Clear</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_Resolve~faacb49b65.html">PythonApi::Resolve</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_Ready~900497e981.html">PythonApi::Ready</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_int~0acc4d56d6.html">PythonApi::int</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_int~0bb2159c74.html">PythonApi::int</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_int~7b1c4389b3.html">PythonApi::int</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_PyThreadStateRef~4a7db5597c.html">PythonApi::PyThreadStateRef</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_void~052c73c635.html">PythonApi::void</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_PyGILState~bd4cae81a2.html">PythonApi::PyGILState</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_void~55e54310ad.html">PythonApi::void</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_int~44a8086df3.html">PythonApi::int</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_PyObjectRef~2451f803e9.html">PythonApi::PyObjectRef</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_PyObjectRef~0c3b30ccd4.html">PythonApi::PyObjectRef</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_PyObjectRef~0a3ddf0163.html">PythonApi::PyObjectRef</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_PyObjectRef~4b7082036d.html">PythonApi::PyObjectRef</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_int~f17cdf0048.html">PythonApi::int</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_PyObjectRef~5dc38092dc.html">PythonApi::PyObjectRef</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_PyObjectRef~bf798bb097.html">PythonApi::PyObjectRef</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_int~45e5c9a5c4.html">PythonApi::int</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_PyObjectRef~58ff19fc30.html">PythonApi::PyObjectRef</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_int~8aa85681f3.html">PythonApi::int</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_PyObjectRef~3c4ef46508.html">PythonApi::PyObjectRef</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_int~f50e2dc860.html">PythonApi::int</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_ptrdiff_t~0a023d83df.html">PythonApi::ptrdiff_t</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_PyObjectRef~5d0a8d342d.html">PythonApi::PyObjectRef</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_PyObjectRef~891e643c0a.html">PythonApi::PyObjectRef</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_int~a9dc5fe5b6.html">PythonApi::int</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_ptrdiff_t~04db9a41de.html">PythonApi::ptrdiff_t</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_PyObjectRef~5d5c698996.html">PythonApi::PyObjectRef</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_PyObjectRef~39905acfc9.html">PythonApi::PyObjectRef</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_long~0dc4b8f0f7.html">PythonApi::long</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_PyObjectRef~2f43679695.html">PythonApi::PyObjectRef</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_double~dfba2a738a.html">PythonApi::double</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_PyObjectRef~8a8ba687c9.html">PythonApi::PyObjectRef</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_PyObjectRef~5cc06874dc.html">PythonApi::PyObjectRef</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_PyObjectRef~094b48ca26.html">PythonApi::PyObjectRef</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_int~05e2927788.html">PythonApi::int</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_PyObjectRef~c7f6849ec2.html">PythonApi::PyObjectRef</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_PyObjectRef~2616469cd2.html">PythonApi::PyObjectRef</a> <span class="badge">方法</span></li><li><a href="../../Python/method/PythonApi_PyObjectRef~4eefeaa1fd.html">PythonApi::PyObjectRef</a> <span class="badge">方法</span></li><li class="muted">… 另有 10 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

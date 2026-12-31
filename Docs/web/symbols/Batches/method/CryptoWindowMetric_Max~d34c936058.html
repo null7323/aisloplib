@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CryptoWindowMetric::Max（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CryptoWindowMetric::Max</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0191_B0200.h</code> · 第 2748 行 · 命名空间 <code>ASL::Extension::B0191</code></p>
+<h2>签名</h2>
+<pre><code>Float64 Max() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得窗口内最大值。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CryptoWindowMetric</code> 实例。 返回类型：<code>Float64</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Float64</code></li>
+<li><strong>返回说明</strong>：最大值；空窗口为 0。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0191_B0200.h&quot;
+
+using ExampleType = ASL::Extension::B0191::CryptoWindowMetric;
+ExampleType instance{};
+instance.Max();</code></pre>
+<h2>预期结果</h2>
+<p>最大值；空窗口为 0。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/CryptoWindowMetric_CryptoWindowMetric~f414f2dd13.html">CryptoWindowMetric::CryptoWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Capacity~622ac42c0c.html">CryptoWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Count~b038817c2d.html">CryptoWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Push~5b498bcee6.html">CryptoWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Sum~7f3289b4c5.html">CryptoWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Average~c700d63808.html">CryptoWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Min~39c412cb65.html">CryptoWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Max~0628f75dc7.html">CryptoWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_TotalPushed~67826e737e.html">CryptoWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Reset~38dd697cf2.html">CryptoWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Domain~c6e5df9ef2.html">CryptoWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_CryptoWindowMetric~ecb14e375f.html">CryptoWindowMetric::CryptoWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Capacity~8027b72356.html">CryptoWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Count~0d37193c39.html">CryptoWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Push~b17a11f6c3.html">CryptoWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Sum~8c0a1a28e4.html">CryptoWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Average~47996fa7ce.html">CryptoWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Min~da52d09166.html">CryptoWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Max~32ab286349.html">CryptoWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_TotalPushed~5e94ad1b7f.html">CryptoWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Reset~4a726d875d.html">CryptoWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Domain~32aaf03305.html">CryptoWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_CryptoWindowMetric~aa9f5e5103.html">CryptoWindowMetric::CryptoWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Capacity~6d97e8cf6f.html">CryptoWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Count~1d1ad101b3.html">CryptoWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Push~d34c0b6fd5.html">CryptoWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Sum~7cee866e08.html">CryptoWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Average~f96f84a91c.html">CryptoWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Min~2fb0fbeab7.html">CryptoWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Max~e1d334b86f.html">CryptoWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_TotalPushed~4b4f7c355f.html">CryptoWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Reset~2095c63c79.html">CryptoWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Domain~d9ad99032e.html">CryptoWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_CryptoWindowMetric~455a639432.html">CryptoWindowMetric::CryptoWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Capacity~9b1dfa0c77.html">CryptoWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Count~a47a78cf6e.html">CryptoWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Push~e405f60eb8.html">CryptoWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Sum~8a768dfc35.html">CryptoWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Average~937efaed3c.html">CryptoWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CryptoWindowMetric_Min~57348de68e.html">CryptoWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

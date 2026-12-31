@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAbiAbiSignature::Arity（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CAbiAbiSignature::Arity</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0121_B0130.h</code> · 第 7202 行 · 命名空间 <code>ASL::Bridge::B0121</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Arity() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得参数个数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CAbiAbiSignature</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：参数数量。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0121_B0130.h&quot;
+
+using ExampleType = ASL::Bridge::B0121::CAbiAbiSignature;
+ExampleType instance{};
+instance.Arity();</code></pre>
+<h2>预期结果</h2>
+<p>参数数量。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/CAbiAbiSignature_CAbiAbiSignature~3612c2ec66.html">CAbiAbiSignature::CAbiAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_CAbiAbiSignature~e9ea10a0e5.html">CAbiAbiSignature::CAbiAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_AddParameter~6a88cb3816.html">CAbiAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_Name~c0a8696823.html">CAbiAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_Arity~145f18a4a4.html">CAbiAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_ReturnType~eda94927f7.html">CAbiAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_Fingerprint~522c682acb.html">CAbiAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_Matches~4b854a1868.html">CAbiAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_ToText~852a01d914.html">CAbiAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_CAbiAbiSignature~1088299ecb.html">CAbiAbiSignature::CAbiAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_CAbiAbiSignature~78544e6e73.html">CAbiAbiSignature::CAbiAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_AddParameter~49befb4ca7.html">CAbiAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_Name~539ba32f50.html">CAbiAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_Arity~7ebde88332.html">CAbiAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_ReturnType~0ec4e86e1d.html">CAbiAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_Fingerprint~ba69e01c23.html">CAbiAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_Matches~12d1204772.html">CAbiAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_ToText~c771f62a3f.html">CAbiAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_CAbiAbiSignature~141505d38f.html">CAbiAbiSignature::CAbiAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_CAbiAbiSignature~fc07ea8cd1.html">CAbiAbiSignature::CAbiAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_AddParameter~9155f59a2f.html">CAbiAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_Name~baaf8d8690.html">CAbiAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_Arity~663177a539.html">CAbiAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_ReturnType~2f7bb0cb06.html">CAbiAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_Fingerprint~5fd3d91d21.html">CAbiAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_Matches~07871f5f5c.html">CAbiAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_ToText~4c9493b103.html">CAbiAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_CAbiAbiSignature~c8f2246f01.html">CAbiAbiSignature::CAbiAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_CAbiAbiSignature~47c7abab67.html">CAbiAbiSignature::CAbiAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_AddParameter~8654a28c33.html">CAbiAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_Name~0bee0414cb.html">CAbiAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_Arity~63b1ebdb8e.html">CAbiAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_ReturnType~a348e49e41.html">CAbiAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_Fingerprint~402ae96e05.html">CAbiAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_Matches~540ee25123.html">CAbiAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiAbiSignature_ToText~7a11fbd5fe.html">CAbiAbiSignature::ToText</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NodeAddonFieldSpec::Validate（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>NodeAddonFieldSpec::Validate</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0171_B0180.h</code> · 第 203 行 · 命名空间 <code>ASL::Bridge::B0171</code></p>
+<h2>签名</h2>
+<pre><code>bool Validate(const BridgeValue&amp; value, BridgeError&amp; error) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按对象校验全部字段规则。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>NodeAddonFieldSpec</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>const BridgeValue&amp;</code></td><td>待校验的中立值。</td></tr><tr><td><code>error</code></td><td><code>BridgeError&amp;</code></td><td>错误输出。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：符合契约返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0171_B0180.h&quot;
+
+ASL::BridgeError error{};
+using ExampleType = ASL::Bridge::B0171::NodeAddonFieldSpec;
+ExampleType instance{};
+instance.Validate({}, error);</code></pre>
+<h2>预期结果</h2>
+<p>符合契约返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/type/NodeAddonFieldSpec_Rule~42143c9e4c.html">NodeAddonFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/NodeAddonFieldSpec_NodeAddonFieldSpec~17246dfbaa.html">NodeAddonFieldSpec::NodeAddonFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonFieldSpec_Domain~46d917a07c.html">NodeAddonFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonFieldSpec_AddRule~9f6a1c9d46.html">NodeAddonFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonFieldSpec_Count~66e9316df2.html">NodeAddonFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonFieldSpec_Validate~a56c36cbce.html">NodeAddonFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonFieldSpec_Project~650e6eb563.html">NodeAddonFieldSpec::Project</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/NodeAddonFieldSpec_Rule~33d7ff08cb.html">NodeAddonFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/NodeAddonFieldSpec_NodeAddonFieldSpec~df9edf85fb.html">NodeAddonFieldSpec::NodeAddonFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonFieldSpec_Domain~57ae9da8b8.html">NodeAddonFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonFieldSpec_AddRule~0e1bd9a6ed.html">NodeAddonFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonFieldSpec_Count~c0e88be36a.html">NodeAddonFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonFieldSpec_Validate~b79cfaacee.html">NodeAddonFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonFieldSpec_Project~10574c047d.html">NodeAddonFieldSpec::Project</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/NodeAddonFieldSpec_Rule~2c63e91dbf.html">NodeAddonFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/NodeAddonFieldSpec_NodeAddonFieldSpec~777206d2bf.html">NodeAddonFieldSpec::NodeAddonFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonFieldSpec_Domain~0b7b84fd7c.html">NodeAddonFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonFieldSpec_AddRule~e38be47155.html">NodeAddonFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonFieldSpec_Count~e76b5a0080.html">NodeAddonFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonFieldSpec_Validate~ae700304ec.html">NodeAddonFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonFieldSpec_Project~e82e0008ef.html">NodeAddonFieldSpec::Project</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/NodeAddonFieldSpec_Rule~2ef54ac4f1.html">NodeAddonFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/NodeAddonFieldSpec_NodeAddonFieldSpec~8b7651ded8.html">NodeAddonFieldSpec::NodeAddonFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonFieldSpec_Domain~7c71495719.html">NodeAddonFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonFieldSpec_AddRule~2d35425212.html">NodeAddonFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonFieldSpec_Count~ec55c78f38.html">NodeAddonFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonFieldSpec_Validate~f91930d8d4.html">NodeAddonFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonFieldSpec_Project~da0a142de7.html">NodeAddonFieldSpec::Project</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

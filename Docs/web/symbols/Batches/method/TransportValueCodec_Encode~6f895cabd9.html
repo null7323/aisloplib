@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TransportValueCodec::Encode（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TransportValueCodec::Encode</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0081_B0090.h</code> · 第 6805 行 · 命名空间 <code>ASL::Bridge::B0081</code></p>
+<h2>签名</h2>
+<pre><code>String Encode(const BridgeValue&amp; value, BridgeError&amp; error) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把中立值编码为带域前缀与 FNV-1a 校验和 的帧文本。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TransportValueCodec</code> 实例。 返回类型：<code>String</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>const BridgeValue&amp;</code></td><td>源值。</td></tr><tr><td><code>error</code></td><td><code>BridgeError&amp;</code></td><td>错误输出。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：形如 &quot;transport::len::crc::json&quot; 的文本；失败返回空串。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0081_B0090.h&quot;
+
+ASL::BridgeError error{};
+using ExampleType = ASL::Bridge::B0081::TransportValueCodec;
+ExampleType instance{};
+instance.Encode({}, error);</code></pre>
+<h2>预期结果</h2>
+<p>形如 &quot;transport::len::crc::json&quot; 的文本；失败返回空串。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/TransportValueCodec_TransportValueCodec~6f2806a51f.html">TransportValueCodec::TransportValueCodec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportValueCodec_Domain~a18c149046.html">TransportValueCodec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportValueCodec_Limit~63a91b8c7e.html">TransportValueCodec::Limit</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportValueCodec_Encode~8defdbb4b1.html">TransportValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportValueCodec_Decode~cbfe13ef53.html">TransportValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportValueCodec_Checksum~4d9249d57c.html">TransportValueCodec::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportValueCodec_TransportValueCodec~cf766918fd.html">TransportValueCodec::TransportValueCodec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportValueCodec_Domain~365392c3a2.html">TransportValueCodec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportValueCodec_Limit~294087b618.html">TransportValueCodec::Limit</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportValueCodec_Encode~6f895cabd9.html">TransportValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportValueCodec_Decode~bf5f25720a.html">TransportValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportValueCodec_Checksum~3f93437694.html">TransportValueCodec::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportValueCodec_TransportValueCodec~5cad2fa9c5.html">TransportValueCodec::TransportValueCodec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportValueCodec_Domain~ef75fc75e0.html">TransportValueCodec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportValueCodec_Limit~e1a21fe2dc.html">TransportValueCodec::Limit</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportValueCodec_Encode~5b80f9e44f.html">TransportValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportValueCodec_Decode~5fc9bac902.html">TransportValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportValueCodec_Checksum~0511a0522d.html">TransportValueCodec::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportValueCodec_TransportValueCodec~2ffbc62c14.html">TransportValueCodec::TransportValueCodec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportValueCodec_Domain~7414afed2a.html">TransportValueCodec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportValueCodec_Limit~119a92f778.html">TransportValueCodec::Limit</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportValueCodec_Encode~139cc27f66.html">TransportValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportValueCodec_Decode~59f95df73c.html">TransportValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportValueCodec_Checksum~5bd0f85492.html">TransportValueCodec::Checksum</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

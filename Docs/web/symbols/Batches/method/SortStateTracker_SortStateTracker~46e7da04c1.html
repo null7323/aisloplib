@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SortStateTracker::SortStateTracker（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SortStateTracker::SortStateTracker</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0031_B0040.h</code> · 第 5262 行 · 命名空间 <code>ASL::Extension::B0031</code></p>
+<h2>签名</h2>
+<pre><code>explicit SortStateTracker(Int32 initial = 0) noexcept : current_(initial)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造状态跟踪器。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>SortStateTracker</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>initial</code></td><td><code>Int32</code></td><td>初始状态编号。（默认 <code>0</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0031_B0040.h&quot;
+
+ASL::Extension::B0031::SortStateTracker instance();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/SortStateTracker_SortStateTracker~46e7da04c1.html">SortStateTracker::SortStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_AddTransition~c6d96278c4.html">SortStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_Trigger~6d931732f1.html">SortStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_State~a54a4b74b1.html">SortStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_HistoryCount~4d20a334c8.html">SortStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_Applied~c84d6394ca.html">SortStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_HistoryAt~229f20715e.html">SortStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_Reset~18ea37086f.html">SortStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_Domain~22957c52aa.html">SortStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_SortStateTracker~ba602208ea.html">SortStateTracker::SortStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_AddTransition~fccbdf3324.html">SortStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_Trigger~d7df5474d1.html">SortStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_State~089496c749.html">SortStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_HistoryCount~e22f1dd310.html">SortStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_Applied~c1b4abd86c.html">SortStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_HistoryAt~6b11a7c98e.html">SortStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_Reset~ba96f50552.html">SortStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_Domain~ffbca2ada7.html">SortStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_SortStateTracker~c76c8fdc9e.html">SortStateTracker::SortStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_AddTransition~62b551bee6.html">SortStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_Trigger~febbb4efa3.html">SortStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_State~f2a67bacd8.html">SortStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_HistoryCount~148a4c2240.html">SortStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_Applied~cdbe6a3cc1.html">SortStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_HistoryAt~f0bcc1973d.html">SortStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_Reset~d5143c541f.html">SortStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_Domain~f99d7d15af.html">SortStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_SortStateTracker~8b5298722c.html">SortStateTracker::SortStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_AddTransition~f8bb750ba4.html">SortStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_Trigger~9ada2bfdef.html">SortStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_State~74c53ed638.html">SortStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_HistoryCount~c6b281234f.html">SortStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_Applied~b9a5c01de3.html">SortStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_HistoryAt~71ee3064ef.html">SortStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_Reset~79c4243a4a.html">SortStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SortStateTracker_Domain~9332d79dd9.html">SortStateTracker::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

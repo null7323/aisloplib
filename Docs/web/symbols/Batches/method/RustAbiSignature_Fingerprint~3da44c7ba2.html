@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RustAbiSignature::Fingerprint（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RustAbiSignature::Fingerprint</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0011_B0020.h</code> · 第 5706 行 · 命名空间 <code>ASL::Bridge::B0011</code></p>
+<h2>签名</h2>
+<pre><code>UInt32 Fingerprint() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>计算签名的 FNV-1a 指纹，供跨语言版本校验。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>RustAbiSignature</code> 实例。 返回类型：<code>UInt32</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UInt32</code></li>
+<li><strong>返回说明</strong>：32 位指纹。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0011_B0020.h&quot;
+
+using ExampleType = ASL::Bridge::B0011::RustAbiSignature;
+ExampleType instance{};
+instance.Fingerprint();</code></pre>
+<h2>预期结果</h2>
+<p>32 位指纹。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/RustAbiSignature_RustAbiSignature~19800de355.html">RustAbiSignature::RustAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_RustAbiSignature~59a5312004.html">RustAbiSignature::RustAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_AddParameter~61b34738f3.html">RustAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_Name~e3d55e837d.html">RustAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_Arity~08336c9751.html">RustAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_ReturnType~c441c86668.html">RustAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_Fingerprint~3da44c7ba2.html">RustAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_Matches~13a4b00c76.html">RustAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_ToText~e6c35f5b30.html">RustAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_RustAbiSignature~4deaad76bf.html">RustAbiSignature::RustAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_RustAbiSignature~d6e4912345.html">RustAbiSignature::RustAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_AddParameter~0ff0248e59.html">RustAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_Name~c97ad534dd.html">RustAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_Arity~1ea80d80e3.html">RustAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_ReturnType~3f609e3a61.html">RustAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_Fingerprint~ed6a9bd1a4.html">RustAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_Matches~a3fea76bec.html">RustAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_ToText~9c281ebcd7.html">RustAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_RustAbiSignature~552ae86271.html">RustAbiSignature::RustAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_RustAbiSignature~d5bb7851a1.html">RustAbiSignature::RustAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_AddParameter~d9bf443568.html">RustAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_Name~00a2e264e3.html">RustAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_Arity~102fbc962e.html">RustAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_ReturnType~5a0ebc2508.html">RustAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_Fingerprint~38d848ce9a.html">RustAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_Matches~d00420e276.html">RustAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_ToText~e526d3d343.html">RustAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_RustAbiSignature~80c2fa9f4a.html">RustAbiSignature::RustAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_RustAbiSignature~7d46660379.html">RustAbiSignature::RustAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_AddParameter~21ebda933c.html">RustAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_Name~f2af424fc4.html">RustAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_Arity~9adee18a53.html">RustAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_ReturnType~b3b69c42a9.html">RustAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_Fingerprint~3011c39c8a.html">RustAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_Matches~9ade6a40ff.html">RustAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustAbiSignature_ToText~ef37463e36.html">RustAbiSignature::ToText</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SchemaFieldSpec::Project（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SchemaFieldSpec::Project</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0181_B0190.h</code> · 第 7008 行 · 命名空间 <code>ASL::Bridge::B0181</code></p>
+<h2>签名</h2>
+<pre><code>BridgeValue Project(const BridgeValue&amp; source) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按规则把对象投影为新对象（去掉未声明字段）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>SchemaFieldSpec</code> 实例。 返回类型：<code>BridgeValue</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>source</code></td><td><code>const BridgeValue&amp;</code></td><td>源对象。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>BridgeValue</code></li>
+<li><strong>返回说明</strong>：仅保留已声明字段的新对象。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0181_B0190.h&quot;
+
+using ExampleType = ASL::Bridge::B0181::SchemaFieldSpec;
+ExampleType instance{};
+instance.Project({});</code></pre>
+<h2>预期结果</h2>
+<p>仅保留已声明字段的新对象。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/type/SchemaFieldSpec_Rule~e83f7c6f32.html">SchemaFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/SchemaFieldSpec_SchemaFieldSpec~66adab5b2e.html">SchemaFieldSpec::SchemaFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaFieldSpec_Domain~30dec22d7a.html">SchemaFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaFieldSpec_AddRule~76b81f665f.html">SchemaFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaFieldSpec_Count~4f017f2c6d.html">SchemaFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaFieldSpec_Validate~11ae389c1b.html">SchemaFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaFieldSpec_Project~4e520b3365.html">SchemaFieldSpec::Project</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/SchemaFieldSpec_Rule~068af74221.html">SchemaFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/SchemaFieldSpec_SchemaFieldSpec~53ed7a7875.html">SchemaFieldSpec::SchemaFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaFieldSpec_Domain~6611c575fb.html">SchemaFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaFieldSpec_AddRule~3abe8a5daf.html">SchemaFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaFieldSpec_Count~956989f741.html">SchemaFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaFieldSpec_Validate~97bb1dc946.html">SchemaFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaFieldSpec_Project~4fc03c9820.html">SchemaFieldSpec::Project</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/SchemaFieldSpec_Rule~3d87fe9525.html">SchemaFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/SchemaFieldSpec_SchemaFieldSpec~9a7f6e620a.html">SchemaFieldSpec::SchemaFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaFieldSpec_Domain~7a262da0a1.html">SchemaFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaFieldSpec_AddRule~12d5b1d9cb.html">SchemaFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaFieldSpec_Count~a30ab693b7.html">SchemaFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaFieldSpec_Validate~b2678169d0.html">SchemaFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaFieldSpec_Project~19ec3a74ed.html">SchemaFieldSpec::Project</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/SchemaFieldSpec_Rule~cc3230d1ec.html">SchemaFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/SchemaFieldSpec_SchemaFieldSpec~ff80e59999.html">SchemaFieldSpec::SchemaFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaFieldSpec_Domain~25cc493448.html">SchemaFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaFieldSpec_AddRule~525fe2eda3.html">SchemaFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaFieldSpec_Count~a4c39cd474.html">SchemaFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaFieldSpec_Validate~d14504a17d.html">SchemaFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaFieldSpec_Project~96ef33b3f3.html">SchemaFieldSpec::Project</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

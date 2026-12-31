@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CacheWindowMetric::Reset（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CacheWindowMetric::Reset</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0161_B0170.h</code> · 第 3432 行 · 命名空间 <code>ASL::Extension::B0161</code></p>
+<h2>签名</h2>
+<pre><code>void Reset() noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>清空窗口与累计计数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CacheWindowMetric</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0161_B0170.h&quot;
+
+using ExampleType = ASL::Extension::B0161::CacheWindowMetric;
+ExampleType instance{};
+instance.Reset();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/CacheWindowMetric_CacheWindowMetric~2a9fb9ed03.html">CacheWindowMetric::CacheWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Capacity~d89289646e.html">CacheWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Count~0086fe5082.html">CacheWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Push~7c4cc8c926.html">CacheWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Sum~57f178648e.html">CacheWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Average~9cdaae5805.html">CacheWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Min~2d8edbc613.html">CacheWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Max~a42516c4b8.html">CacheWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_TotalPushed~d6d3baf136.html">CacheWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Reset~fc82123cf9.html">CacheWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Domain~f198086da2.html">CacheWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_CacheWindowMetric~edb46bee8c.html">CacheWindowMetric::CacheWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Capacity~5326225832.html">CacheWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Count~5cadd286ee.html">CacheWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Push~19789681da.html">CacheWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Sum~6137cbc95f.html">CacheWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Average~1bf4dd6c2f.html">CacheWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Min~e1046ba3b1.html">CacheWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Max~6ff5fbb790.html">CacheWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_TotalPushed~ed1a7a498b.html">CacheWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Reset~b8b043433c.html">CacheWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Domain~11d206d9ae.html">CacheWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_CacheWindowMetric~59a254135e.html">CacheWindowMetric::CacheWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Capacity~f6754fbb20.html">CacheWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Count~255cc4485d.html">CacheWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Push~c5d3737858.html">CacheWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Sum~7661ed5106.html">CacheWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Average~df1aa88314.html">CacheWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Min~79ff170dec.html">CacheWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Max~92c537f89c.html">CacheWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_TotalPushed~45ba8e5254.html">CacheWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Reset~ac79598059.html">CacheWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Domain~e4272e3bb3.html">CacheWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_CacheWindowMetric~06227c7113.html">CacheWindowMetric::CacheWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Capacity~9216533d75.html">CacheWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Count~646a265be6.html">CacheWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Push~c417b8d201.html">CacheWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Sum~52342f5c08.html">CacheWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Average~9d81544065.html">CacheWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheWindowMetric_Min~7d55751165.html">CacheWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

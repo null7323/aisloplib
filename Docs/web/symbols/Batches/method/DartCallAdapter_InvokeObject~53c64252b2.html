@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DartCallAdapter::InvokeObject（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>DartCallAdapter::InvokeObject</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0141_B0150.h</code> · 第 7071 行 · 命名空间 <code>ASL::Bridge::B0141</code></p>
+<h2>签名</h2>
+<pre><code>bool InvokeObject(const BridgeValue&amp; payload, BridgeValue&amp; output, BridgeError&amp; error)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>用单个对象参数调用目标函数，并限制输入字节数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>DartCallAdapter</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>payload</code></td><td><code>const BridgeValue&amp;</code></td><td>对象参数。</td></tr><tr><td><code>output</code></td><td><code>BridgeValue&amp;</code></td><td>输出返回值。</td></tr><tr><td><code>error</code></td><td><code>BridgeError&amp;</code></td><td>错误输出。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：调用成功返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0141_B0150.h&quot;
+
+ASL::BridgeValue output{};
+ASL::BridgeError error{};
+using ExampleType = ASL::Bridge::B0141::DartCallAdapter;
+ExampleType instance{};
+instance.InvokeObject({}, output, error);</code></pre>
+<h2>预期结果</h2>
+<p>调用成功返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/DartCallAdapter_DartCallAdapter~93294c7973.html">DartCallAdapter::DartCallAdapter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartCallAdapter_FunctionName~602df2615d.html">DartCallAdapter::FunctionName</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartCallAdapter_SuccessCount~70fe330440.html">DartCallAdapter::SuccessCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartCallAdapter_FailureCount~3723775112.html">DartCallAdapter::FailureCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartCallAdapter_Invoke~24d2391f7a.html">DartCallAdapter::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartCallAdapter_InvokeObject~6f2f44fe96.html">DartCallAdapter::InvokeObject</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartCallAdapter_ResetCounters~26c582b3a3.html">DartCallAdapter::ResetCounters</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartCallAdapter_DartCallAdapter~264361550c.html">DartCallAdapter::DartCallAdapter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartCallAdapter_FunctionName~167b40b96c.html">DartCallAdapter::FunctionName</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartCallAdapter_SuccessCount~6f470e4367.html">DartCallAdapter::SuccessCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartCallAdapter_FailureCount~853c7bcadb.html">DartCallAdapter::FailureCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartCallAdapter_Invoke~1b81c51a42.html">DartCallAdapter::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartCallAdapter_InvokeObject~7254dc397e.html">DartCallAdapter::InvokeObject</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartCallAdapter_ResetCounters~51b5d86d76.html">DartCallAdapter::ResetCounters</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartCallAdapter_DartCallAdapter~77f8093640.html">DartCallAdapter::DartCallAdapter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartCallAdapter_FunctionName~4e50118305.html">DartCallAdapter::FunctionName</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartCallAdapter_SuccessCount~86aab24de4.html">DartCallAdapter::SuccessCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartCallAdapter_FailureCount~3a9ef4542e.html">DartCallAdapter::FailureCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartCallAdapter_Invoke~cf0839807a.html">DartCallAdapter::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartCallAdapter_InvokeObject~53c64252b2.html">DartCallAdapter::InvokeObject</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartCallAdapter_ResetCounters~b773ea6478.html">DartCallAdapter::ResetCounters</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

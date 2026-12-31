@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NodeAddonErrorTranslator::Count（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>NodeAddonErrorTranslator::Count</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0011_B0020.h</code> · 第 1314 行 · 命名空间 <code>ASL::Bridge::B0011</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Count() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得已登记映射条数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>NodeAddonErrorTranslator</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：映射数量。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0011_B0020.h&quot;
+
+using ExampleType = ASL::Bridge::B0011::NodeAddonErrorTranslator;
+ExampleType instance{};
+instance.Count();</code></pre>
+<h2>预期结果</h2>
+<p>映射数量。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/NodeAddonErrorTranslator_AddMapping~2958609897.html">NodeAddonErrorTranslator::AddMapping</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonErrorTranslator_Translate~0cfe9412b3.html">NodeAddonErrorTranslator::Translate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonErrorTranslator_Reverse~da6bdd2626.html">NodeAddonErrorTranslator::Reverse</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonErrorTranslator_Decorate~2043c1507e.html">NodeAddonErrorTranslator::Decorate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonErrorTranslator_Count~219ffe4f76.html">NodeAddonErrorTranslator::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonErrorTranslator_AddMapping~aa06ede6c8.html">NodeAddonErrorTranslator::AddMapping</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonErrorTranslator_Translate~f58f8443c9.html">NodeAddonErrorTranslator::Translate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonErrorTranslator_Reverse~7a83eed60f.html">NodeAddonErrorTranslator::Reverse</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonErrorTranslator_Decorate~f0aaecdfbf.html">NodeAddonErrorTranslator::Decorate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonErrorTranslator_Count~b3aa366e76.html">NodeAddonErrorTranslator::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonErrorTranslator_AddMapping~95cb793829.html">NodeAddonErrorTranslator::AddMapping</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonErrorTranslator_Translate~f0543668ff.html">NodeAddonErrorTranslator::Translate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonErrorTranslator_Reverse~a0b03e82fd.html">NodeAddonErrorTranslator::Reverse</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonErrorTranslator_Decorate~98257af34e.html">NodeAddonErrorTranslator::Decorate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonErrorTranslator_Count~821a845e14.html">NodeAddonErrorTranslator::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonErrorTranslator_AddMapping~34064b7e57.html">NodeAddonErrorTranslator::AddMapping</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonErrorTranslator_Translate~866360c80b.html">NodeAddonErrorTranslator::Translate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonErrorTranslator_Reverse~7474e949ab.html">NodeAddonErrorTranslator::Reverse</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonErrorTranslator_Decorate~84ee614b58.html">NodeAddonErrorTranslator::Decorate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeAddonErrorTranslator_Count~75cadd1341.html">NodeAddonErrorTranslator::Count</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

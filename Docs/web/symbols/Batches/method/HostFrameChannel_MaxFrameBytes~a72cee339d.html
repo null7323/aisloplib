@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HostFrameChannel::MaxFrameBytes（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>HostFrameChannel::MaxFrameBytes</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0191_B0200.h</code> · 第 6603 行 · 命名空间 <code>ASL::Bridge::B0191</code></p>
+<h2>签名</h2>
+<pre><code>SizeType MaxFrameBytes() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得最大帧长。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>HostFrameChannel</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：字节上限。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0191_B0200.h&quot;
+
+using ExampleType = ASL::Bridge::B0191::HostFrameChannel;
+ExampleType instance{};
+instance.MaxFrameBytes();</code></pre>
+<h2>预期结果</h2>
+<p>字节上限。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/HostFrameChannel_HostFrameChannel~e4cf8b9182.html">HostFrameChannel::HostFrameChannel</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFrameChannel_MaxFrameBytes~0d0af7f302.html">HostFrameChannel::MaxFrameBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFrameChannel_Pack~eb8e1507e7.html">HostFrameChannel::Pack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFrameChannel_Unpack~d4245e948c.html">HostFrameChannel::Unpack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFrameChannel_Checksum~a3eacc521d.html">HostFrameChannel::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFrameChannel_HostFrameChannel~a12673dc2a.html">HostFrameChannel::HostFrameChannel</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFrameChannel_MaxFrameBytes~22fc403fe8.html">HostFrameChannel::MaxFrameBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFrameChannel_Pack~5c3beb983f.html">HostFrameChannel::Pack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFrameChannel_Unpack~57b4240cd2.html">HostFrameChannel::Unpack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFrameChannel_Checksum~59627f4eda.html">HostFrameChannel::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFrameChannel_HostFrameChannel~7432f49efa.html">HostFrameChannel::HostFrameChannel</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFrameChannel_MaxFrameBytes~2e740dcc03.html">HostFrameChannel::MaxFrameBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFrameChannel_Pack~7e5aa25d42.html">HostFrameChannel::Pack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFrameChannel_Unpack~8ccf43901b.html">HostFrameChannel::Unpack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFrameChannel_Checksum~74bccfad13.html">HostFrameChannel::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFrameChannel_HostFrameChannel~90dcf8dfe6.html">HostFrameChannel::HostFrameChannel</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFrameChannel_MaxFrameBytes~a72cee339d.html">HostFrameChannel::MaxFrameBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFrameChannel_Pack~a6464be88b.html">HostFrameChannel::Pack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFrameChannel_Unpack~96c5c1d6a1.html">HostFrameChannel::Unpack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFrameChannel_Checksum~07575e7b85.html">HostFrameChannel::Checksum</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

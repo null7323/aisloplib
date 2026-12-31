@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HealthWindowMetric::Count（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>HealthWindowMetric::Count</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0011_B0020.h</code> · 第 4702 行 · 命名空间 <code>ASL::Extension::B0011</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Count() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得当前窗口内样本数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>HealthWindowMetric</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：样本数量。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0011_B0020.h&quot;
+
+using ExampleType = ASL::Extension::B0011::HealthWindowMetric;
+ExampleType instance{};
+instance.Count();</code></pre>
+<h2>预期结果</h2>
+<p>样本数量。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/HealthWindowMetric_HealthWindowMetric~0bb6e30fde.html">HealthWindowMetric::HealthWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Capacity~304e685b8d.html">HealthWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Count~6d9c44ae5d.html">HealthWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Push~1259f659d1.html">HealthWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Sum~ed6c90cd94.html">HealthWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Average~6adb700b5a.html">HealthWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Min~b5dbac4a47.html">HealthWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Max~122d2c47ae.html">HealthWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_TotalPushed~5952533bff.html">HealthWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Reset~0640baf4be.html">HealthWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Domain~09b9f4ae7c.html">HealthWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_HealthWindowMetric~71eeaebab6.html">HealthWindowMetric::HealthWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Capacity~cbdf57a7a2.html">HealthWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Count~f009da6031.html">HealthWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Push~161e5f2e64.html">HealthWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Sum~1675a93a24.html">HealthWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Average~21ad18e464.html">HealthWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Min~b2c2ea1611.html">HealthWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Max~af2074be5b.html">HealthWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_TotalPushed~41f8aec195.html">HealthWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Reset~b8beb6c361.html">HealthWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Domain~8c280c9101.html">HealthWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_HealthWindowMetric~e79a1d6dbe.html">HealthWindowMetric::HealthWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Capacity~ebae88c984.html">HealthWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Count~299854fc22.html">HealthWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Push~641a296f70.html">HealthWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Sum~a15ccc3a3c.html">HealthWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Average~b6c8c0dd8c.html">HealthWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Min~4575ae2dd9.html">HealthWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Max~9858a51b46.html">HealthWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_TotalPushed~5db08939e9.html">HealthWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Reset~c823a1ce90.html">HealthWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Domain~485f1c9e61.html">HealthWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_HealthWindowMetric~02adbf2261.html">HealthWindowMetric::HealthWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Capacity~513b046dd5.html">HealthWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Count~8a9ea88bf0.html">HealthWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Push~0d150eba17.html">HealthWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Sum~44369c39e6.html">HealthWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Average~3a31b15046.html">HealthWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthWindowMetric_Min~964f7f55f1.html">HealthWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -2,6 +2,32 @@
 
 本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。
 
+## 2027-01-01（基础库批次 2：`String::Replace` 2.7x、`List::IndexOf` 与 STL 持平）
+
+用一条「同口径对照 STL」的探针逐项扫主库常用操作，抓出两处真实慢于 STL 的实现并修掉：
+
+- **`String::Replace`（全部替换）2.78x → 1.07x**：原实现对**每个字符位置**都调用一次
+  `Traits::Compare`（等于每位一次 memcmp），改写阶段也是逐字符写。现在：
+  ① 先比首字符，命中才做剩余整段比较（比较次数从 O(n) 降到 O(命中数)）；
+  ② 改写阶段按「两处匹配之间的原文整段 memcpy + 一次替换串 memcpy」搬运；
+  ③ 替换前后**等长**时（`"the"→"THE"` 这类最常见形态）跳过「先数一遍」的预扫描。
+- **`List::IndexOf`（标量/枚举）3.25x → 1.06x**：手写的「命中即返回」循环带数据相关分支，
+  无法向量化；改为对标量类型调用 `std::find`（标准库有 SSE2/AVX2 特化），
+  1M 个 int 的查找 0.30 ms → 0.084 ms。
+- **同轮对照里已经优于 STL 的项目**（无需改动）：`String::IndexOf(子串)` 0.53x、
+  `String::Trim` 0.31x、`String::Split` 0.74x、`Dictionary` 复制+删除 0.30x、
+  `List::PushBack` 0.47x、`List::Sort` 0.81x、`HashSet` 插入 0.42x、`String::Append` 0.71x、
+  `SortedDictionary` 插入 0.95x、`String::CompareTo` 1.03~1.05x（memcmp 口径，持平）。
+- **验证**：全量 `build.sh test` **114,976 checks**，8 项失败与上一轮完全一致（既有环境差异）。
+
+## 2027-01-01（Bridge 跨语言桥接层 + 200 批次 Extension/Bridge 扩充）
+
+- **新增 `Bridge/` 顶层目录**（与 `ASL/`、`Extension/` 并列），不依赖 `ASL::Scripting` 主库虚拟机：提供 `BridgeValue` 九种中立类型、`BridgeLimits` 资源校验、`BridgeError`/`BridgeStatus`、代际不透明句柄表 `BridgeHandleTable<T>`、动态库加载器、函数注册表与异常屏障、强类型编组器，以及稳定 C ABI（`ASLBridge_CallJson` 等）。
+- **多语言桥接**：CPython 稳定 ABI 动态加载（GIL 守卫、双向 PyObject↔BridgeValue 编组、`bridge_call`/`bridge_list` 宿主函数导出）、Lua 5.4 C API 动态加载与 C 闭包导出、.NET hostfxr/NativeAOT、Node N-API、JNI；P/Invoke、JNA、ctypes、Rust extern "C"、Go cgo、Node/Lua 绑定源码生成器与接口清单生成器。
+- **200 批次扩充**：每批次 15 个类型级别（Bridge 8 + Extension 7），共 3000 个类型；按批次命名空间隔离，完成后每 10 批合并为一个分组头（两侧各 20 个分组头），并附类型清单 `MANIFEST.md`。
+- **独立测试**：`Bridge/Tests/` 与 `Extension/Tests/` 各自独立构建，不触碰主库 `tests/ASL_Tests.cpp` 与根 `build.sh`；Bridge 3924 项、Extension 3800 项检查全过（含真实 CPython 3.13 与 Lua 5.4 双向互操作）。
+- **文档门禁**：四工具纳入 `Bridge/`；XML 106,044 块非法 0、占位注释 0、2477 头、83,148 符号 100% 已文档化。
+
 ## 2027-01-01（基础库批次 1：数字↔文本解析/格式化的除法与全串扫描）
 
 - **整数解析去掉逐位除法**（`Convert::ParseIntegerCore`）：原来的溢出判定是

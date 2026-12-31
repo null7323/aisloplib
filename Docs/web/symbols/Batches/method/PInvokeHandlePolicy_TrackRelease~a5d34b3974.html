@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PInvokeHandlePolicy::TrackRelease（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>PInvokeHandlePolicy::TrackRelease</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0061_B0070.h</code> · 第 1131 行 · 命名空间 <code>ASL::Bridge::B0061</code></p>
+<h2>签名</h2>
+<pre><code>bool TrackRelease(BridgeHandle handle) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>记录一次句柄释放。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>PInvokeHandlePolicy</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>handle</code></td><td><code>BridgeHandle</code></td><td>被释放句柄。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：确实减少活跃计数返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0061_B0070.h&quot;
+
+using ExampleType = ASL::Bridge::B0061::PInvokeHandlePolicy;
+ExampleType instance{};
+instance.TrackRelease(BridgeHandle{});</code></pre>
+<h2>预期结果</h2>
+<p>确实减少活跃计数返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/PInvokeHandlePolicy_PInvokeHandlePolicy~52764198b0.html">PInvokeHandlePolicy::PInvokeHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_MaxLive~556fe5a60e.html">PInvokeHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_Live~8f143ea1ff.html">PInvokeHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_AllowCreate~59778142a7.html">PInvokeHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_TrackCreate~91354eaa02.html">PInvokeHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_TrackRelease~0b0a69bb23.html">PInvokeHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_TotalCreated~054a5d1748.html">PInvokeHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_LastHandle~a30a54956c.html">PInvokeHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_PInvokeHandlePolicy~a618baa9e1.html">PInvokeHandlePolicy::PInvokeHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_MaxLive~6445de2c17.html">PInvokeHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_Live~0bee849a21.html">PInvokeHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_AllowCreate~282f17b844.html">PInvokeHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_TrackCreate~a1ec945026.html">PInvokeHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_TrackRelease~a5d34b3974.html">PInvokeHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_TotalCreated~c6b942a2e7.html">PInvokeHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_LastHandle~ab07b76acc.html">PInvokeHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_PInvokeHandlePolicy~b17d003302.html">PInvokeHandlePolicy::PInvokeHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_MaxLive~f3b7a65635.html">PInvokeHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_Live~fd00bc05e2.html">PInvokeHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_AllowCreate~72a6637325.html">PInvokeHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_TrackCreate~47fac743d2.html">PInvokeHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_TrackRelease~006bc108bf.html">PInvokeHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_TotalCreated~8af39e3cf0.html">PInvokeHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_LastHandle~f3e34bd790.html">PInvokeHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_PInvokeHandlePolicy~a798b1ea38.html">PInvokeHandlePolicy::PInvokeHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_MaxLive~6df9a8eb52.html">PInvokeHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_Live~6e88efcac1.html">PInvokeHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_AllowCreate~d42d3a9e88.html">PInvokeHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_TrackCreate~66d99a9a43.html">PInvokeHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_TrackRelease~419f115c64.html">PInvokeHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_TotalCreated~a68bf7f3f5.html">PInvokeHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeHandlePolicy_LastHandle~e92ba19c65.html">PInvokeHandlePolicy::LastHandle</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

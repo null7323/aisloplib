@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RegistryCallAdapter::RegistryCallAdapter（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RegistryCallAdapter::RegistryCallAdapter</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0181_B0190.h</code> · 第 6281 行 · 命名空间 <code>ASL::Bridge::B0181</code></p>
+<h2>签名</h2>
+<pre><code>explicit RegistryCallAdapter(const BridgeRegistry&amp; registry, String functionName) : registry_(&amp;registry), function_(std::move(functionName))</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造适配器并绑定注册表（须比适配器活得久）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>RegistryCallAdapter</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>registry</code></td><td><code>const BridgeRegistry&amp;</code></td><td>桥接函数注册表。</td></tr><tr><td><code>functionName</code></td><td><code>String</code></td><td>目标函数名。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0181_B0190.h&quot;
+
+ASL::Bridge::B0181::RegistryCallAdapter instance({}, ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/RegistryCallAdapter_RegistryCallAdapter~0c754daeba.html">RegistryCallAdapter::RegistryCallAdapter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryCallAdapter_FunctionName~2048caf929.html">RegistryCallAdapter::FunctionName</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryCallAdapter_SuccessCount~f25229d809.html">RegistryCallAdapter::SuccessCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryCallAdapter_FailureCount~20016376b3.html">RegistryCallAdapter::FailureCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryCallAdapter_Invoke~16b21b2caa.html">RegistryCallAdapter::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryCallAdapter_InvokeObject~082df9f6d2.html">RegistryCallAdapter::InvokeObject</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryCallAdapter_ResetCounters~0555243421.html">RegistryCallAdapter::ResetCounters</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryCallAdapter_RegistryCallAdapter~e0e23a871a.html">RegistryCallAdapter::RegistryCallAdapter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryCallAdapter_FunctionName~d2ff0534cc.html">RegistryCallAdapter::FunctionName</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryCallAdapter_SuccessCount~a0ace3a783.html">RegistryCallAdapter::SuccessCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryCallAdapter_FailureCount~a106a81a7e.html">RegistryCallAdapter::FailureCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryCallAdapter_Invoke~b924f70807.html">RegistryCallAdapter::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryCallAdapter_InvokeObject~0593cd4e82.html">RegistryCallAdapter::InvokeObject</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryCallAdapter_ResetCounters~5c543bbac3.html">RegistryCallAdapter::ResetCounters</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryCallAdapter_RegistryCallAdapter~a071006d8d.html">RegistryCallAdapter::RegistryCallAdapter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryCallAdapter_FunctionName~2901758a29.html">RegistryCallAdapter::FunctionName</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryCallAdapter_SuccessCount~2d5c503b1e.html">RegistryCallAdapter::SuccessCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryCallAdapter_FailureCount~b76c02c9c8.html">RegistryCallAdapter::FailureCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryCallAdapter_Invoke~ae08fc8d6e.html">RegistryCallAdapter::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryCallAdapter_InvokeObject~e999ee71b3.html">RegistryCallAdapter::InvokeObject</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryCallAdapter_ResetCounters~10bbb6fbf7.html">RegistryCallAdapter::ResetCounters</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryCallAdapter_RegistryCallAdapter~6ce3d1ed35.html">RegistryCallAdapter::RegistryCallAdapter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryCallAdapter_FunctionName~94a28b7b55.html">RegistryCallAdapter::FunctionName</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryCallAdapter_SuccessCount~dea8071558.html">RegistryCallAdapter::SuccessCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryCallAdapter_FailureCount~bdd9faedc4.html">RegistryCallAdapter::FailureCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryCallAdapter_Invoke~9c7b201840.html">RegistryCallAdapter::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryCallAdapter_InvokeObject~319c625fc1.html">RegistryCallAdapter::InvokeObject</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryCallAdapter_ResetCounters~80c9c0a754.html">RegistryCallAdapter::ResetCounters</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

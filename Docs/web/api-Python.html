@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL API 参考 · Python · ASL 文档</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <button class="menu-btn" onclick="toggleNav()" aria-label="目录">☰</button>
+  <a class="brand" href="index.html">ASL<span>docs</span></a>
+  <input id="search" type="search" placeholder="搜索文档…（Ctrl+K）" autocomplete="off">
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<div class="layout">
+  <nav id="nav"><div class="group">文档</div>
+<a href="overview.html">总览</a>
+<a href="architecture.html">架构</a>
+<a href="modules.html">模块</a>
+<a href="gui.html">GUI</a>
+<a href="scripting.html">脚本</a>
+<a href="extensions.html">扩展</a>
+<a href="webui-lib.html">WebUI 库</a>
+<div class="group">参考</div>
+<a href="build.html">构建与测试</a>
+<a href="conventions.html">设计约定</a>
+<a href="cheatsheet.html">API 速查</a>
+<a href="changelog.html">变更摘要</a>
+<div class="group">API 参考</div>
+<a href="api.html">API 参考</a>
+<a href="api-ASL.h.html">API · ASL.h</a>
+<a href="api-Agent.html">API · Agent</a>
+<a href="api-Algorithms.html">API · Algorithms</a>
+<a href="api-Batches.html">API · Batches</a>
+<a href="api-Bioinformatics.html">API · Bioinformatics</a>
+<a href="api-Bridge.h.html">API · Bridge.h</a>
+<a href="api-Buffers.html">API · Buffers</a>
+<a href="api-Caching.html">API · Caching</a>
+<a href="api-Channels.html">API · Channels</a>
+<a href="api-Cli.html">API · Cli</a>
+<a href="api-CodeDom.html">API · CodeDom</a>
+<a href="api-Collections.html">API · Collections</a>
+<a href="api-ComponentModel.html">API · ComponentModel</a>
+<a href="api-Compression.html">API · Compression</a>
+<a href="api-Configuration.html">API · Configuration</a>
+<a href="api-Core.html">API · Core</a>
+<a href="api-Cryptography.html">API · Cryptography</a>
+<a href="api-Data.html">API · Data</a>
+<a href="api-Decimal.h.html">API · Decimal.h</a>
+<a href="api-Diagnostics.html">API · Diagnostics</a>
+<a href="api-DotNet.html">API · DotNet</a>
+<a href="api-Drawing.html">API · Drawing</a>
+<a href="api-Dynamic.html">API · Dynamic</a>
+<a href="api-Emulation.html">API · Emulation</a>
+<a href="api-Extension.h.html">API · Extension.h</a>
+<a href="api-Formats.html">API · Formats</a>
+<a href="api-Generators.html">API · Generators</a>
+<a href="api-Geometry.html">API · Geometry</a>
+<a href="api-Globalization.html">API · Globalization</a>
+<a href="api-Go.html">API · Go</a>
+<a href="api-Graphics.html">API · Graphics</a>
+<a href="api-Gui.html">API · Gui</a>
+<a href="api-Hardware.html">API · Hardware</a>
+<a href="api-IO.html">API · IO</a>
+<a href="api-Imaging.html">API · Imaging</a>
+<a href="api-Internal.html">API · Internal</a>
+<a href="api-Java.html">API · Java</a>
+<a href="api-Linq.html">API · Linq</a>
+<a href="api-Lua.html">API · Lua</a>
+<a href="api-MachineLearning.html">API · MachineLearning</a>
+<a href="api-Mathematics.html">API · Mathematics</a>
+<a href="api-Media.html">API · Media</a>
+<a href="api-Memory.html">API · Memory</a>
+<a href="api-Microsoft.html">API · Microsoft</a>
+<a href="api-Net.html">API · Net</a>
+<a href="api-Network.html">API · Network</a>
+<a href="api-Node.html">API · Node</a>
+<a href="api-Numerics.html">API · Numerics</a>
+<a href="api-OSLibrary.html">API · OSLibrary</a>
+<a href="api-Python.html" class="active">API · Python</a>
+<a href="api-Reactive.html">API · Reactive</a>
+<a href="api-Reflection.html">API · Reflection</a>
+<a href="api-Resources.html">API · Resources</a>
+<a href="api-ReverseEngineering.html">API · ReverseEngineering</a>
+<a href="api-Runtime.html">API · Runtime</a>
+<a href="api-Rust.html">API · Rust</a>
+<a href="api-Scripting.html">API · Scripting</a>
+<a href="api-Security.html">API · Security</a>
+<a href="api-Serialization.html">API · Serialization</a>
+<a href="api-ServiceProcess.html">API · ServiceProcess</a>
+<a href="api-SignalProcessing.html">API · SignalProcessing</a>
+<a href="api-String.h.html">API · String.h</a>
+<a href="api-Tests.html">API · Tests</a>
+<a href="api-Text.html">API · Text</a>
+<a href="api-Threading.html">API · Threading</a>
+<a href="api-Time.html">API · Time</a>
+<a href="api-Timers.html">API · Timers</a>
+<a href="api-Transactions.html">API · Transactions</a>
+<a href="api-Utility.html">API · Utility</a>
+<a href="api-WebUi.html">API · WebUi</a>
+<a href="api-Xml.html">API · Xml</a>
+<div class="group">逐符号文档</div>
+<a href="symbols/index.html">逐符号目录</a>
+<div class="group">交互演示</div>
+<a href="../webui/index.html">WebUI 演示</a></nav>
+  <main id="content">
+    <article><h1 id="asl-api-参考--python">ASL API 参考 · Python</h1>
+<blockquote>本页由本地文档工具从源码 XML 注释自动生成，请勿手工编辑。</blockquote>
+<div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
+<tr><td>头文件</td><td>1</td></tr>
+<tr><td>类型 / 别名</td><td>8</td></tr>
+<tr><td>方法 / 函数</td><td>79</td></tr>
+<tr><td>字段</td><td>7</td></tr>
+<tr><td>枚举值</td><td>0</td></tr>
+<tr><td>符号总数</td><td>94</td></tr>
+<tr><td>已文档化</td><td>94</td></tr>
+</tbody></table></div>
+<h2 id="头文件">头文件</h2>
+<ul><li><code>Bridge/Python/PythonBridge.h</code></li></ul>
+<h2 id="bridge-python-pythonbridgeh">Bridge/Python/PythonBridge.h</h2>
+<h4 id="pythreadstateref别名"><code>PyThreadStateRef</code>（别名）</h4>
+<pre><code class="language-cpp">using PyThreadStateRef = void*</code></pre>
+<p>CPython 线程状态指针类型。</p>
+<h4 id="pygilstate别名"><code>PyGILState</code>（别名）</h4>
+<pre><code class="language-cpp">using PyGILState = int</code></pre>
+<p>CPython GIL 状态类型。</p>
+<h4 id="pymethoddef类型"><code>PyMethodDef</code>（类型）</h4>
+<pre><code class="language-cpp">struct PyMethodDef {</code></pre>
+<p>CPython PyMethodDef 结构（布局与 CPython 一致）。</p>
+<h4 id="pymethoddefname字段"><code>PyMethodDef::name</code>（字段）</h4>
+<pre><code class="language-cpp">const char* name</code></pre>
+<p>方法名。</p>
+<h4 id="pymethoddefpyobjectref方法"><code>PyMethodDef::PyObjectRef</code>（方法）</h4>
+<pre><code class="language-cpp">PyObjectRef (*method)(PyObjectRef self, PyObjectRef args)</code></pre>
+<p>方法实现函数指针。</p>
+<h4 id="pymethoddefflags字段"><code>PyMethodDef::flags</code>（字段）</h4>
+<pre><code class="language-cpp">int flags</code></pre>
+<p>标志位（METH_VARARGS = 1）。</p>
+<h4 id="pymethoddefdoc字段"><code>PyMethodDef::doc</code>（字段）</h4>
+<pre><code class="language-cpp">const char* doc</code></pre>
+<p>文档字符串。</p>
+<h4 id="pythonapi类型"><code>PythonApi</code>（类型）</h4>
+<pre><code class="language-cpp">struct PythonApi final {</code></pre>
+<p>按名称动态解析的 CPython C API 函数表。</p>
+<h4 id="pythonapiclear方法"><code>PythonApi::Clear</code>（方法）</h4>
+<pre><code class="language-cpp">void Clear() noexcept</code></pre>
+<p>清空全部函数指针。</p>
+<h4 id="pythonapiresolve方法"><code>PythonApi::Resolve</code>（方法）</h4>
+<pre><code class="language-cpp">bool Resolve(const BridgeDynamicLibrary&amp; library, BridgeError&amp; error)</code></pre>
+<p>从已加载动态库解析所需符号；缺失任一必要符号返回 false。</p>
+<ul><li>参数 <code>library</code>：已加载的 CPython 动态库。</li><li>参数 <code>error</code>：输出错误信息。</li><li>返回：解析成功返回 true。</li></ul>
+<h4 id="pythonapiready方法"><code>PythonApi::Ready</code>（方法）</h4>
+<pre><code class="language-cpp">bool Ready() const noexcept</code></pre>
+<p>解释器是否可用。</p>
+<ul><li>返回：必要符号全部解析返回 true。</li></ul>
+<h4 id="pythonapiint方法"><code>PythonApi::int</code>（方法）</h4>
+<pre><code class="language-cpp">int (*initializeEx)(int) = nullptr</code></pre>
+<p>初始化解释器。</p>
+<ul><li>参数 <code>initsigs</code>：是否安装信号处理器。</li></ul>
+<h4 id="pythonapiint方法"><code>PythonApi::int</code>（方法）</h4>
+<pre><code class="language-cpp">int (*finalizeEx)() = nullptr</code></pre>
+<p>终止解释器。</p>
+<h4 id="pythonapiint方法"><code>PythonApi::int</code>（方法）</h4>
+<pre><code class="language-cpp">int (*isInitialized)() = nullptr</code></pre>
+<p>查询解释器是否已初始化。</p>
+<h4 id="pythonapipythreadstateref方法"><code>PythonApi::PyThreadStateRef</code>（方法）</h4>
+<pre><code class="language-cpp">PyThreadStateRef (*saveThread)() = nullptr</code></pre>
+<p>保存当前线程状态并释放 GIL。</p>
+<h4 id="pythonapivoid方法"><code>PythonApi::void</code>（方法）</h4>
+<pre><code class="language-cpp">void (*restoreThread)(PyThreadStateRef) = nullptr</code></pre>
+<p>恢复线程状态并持有 GIL。</p>
+<h4 id="pythonapipygilstate方法"><code>PythonApi::PyGILState</code>（方法）</h4>
+<pre><code class="language-cpp">PyGILState (*gilEnsure)() = nullptr</code></pre>
+<p>获取 GIL。</p>
+<h4 id="pythonapivoid方法"><code>PythonApi::void</code>（方法）</h4>
+<pre><code class="language-cpp">void (*gilRelease)(PyGILState) = nullptr</code></pre>
+<p>释放 GIL。</p>
+<h4 id="pythonapiint方法"><code>PythonApi::int</code>（方法）</h4>
+<pre><code class="language-cpp">int (*runSimpleString)(const char*) = nullptr</code></pre>
+<p>执行 Python 源码文本。</p>
+<h4 id="pythonapipyobjectref方法"><code>PythonApi::PyObjectRef</code>（方法）</h4>
+<pre><code class="language-cpp">PyObjectRef (*runString)(const char*, int, PyObjectRef, PyObjectRef) = nullptr</code></pre>
+<p>以 eval/file 模式运行源码并返回对象。</p>
+<h4 id="pythonapipyobjectref方法"><code>PythonApi::PyObjectRef</code>（方法）</h4>
+<pre><code class="language-cpp">PyObjectRef (*importAddModule)(const char*) = nullptr</code></pre>
+<p>获取内建模块（返回借用引用）。</p>
+<h4 id="pythonapipyobjectref方法"><code>PythonApi::PyObjectRef</code>（方法）</h4>
+<pre><code class="language-cpp">PyObjectRef (*moduleGetDict)(PyObjectRef) = nullptr</code></pre>
+<p>获取模块字典（返回借用引用）。</p>
+<h4 id="pythonapipyobjectref方法"><code>PythonApi::PyObjectRef</code>（方法）</h4>
+<pre><code class="language-cpp">PyObjectRef (*moduleNew)(const char*) = nullptr</code></pre>
+<p>创建模块对象。</p>
+<h4 id="pythonapiint方法"><code>PythonApi::int</code>（方法）</h4>
+<pre><code class="language-cpp">int (*moduleAddObject)(PyObjectRef, const char*, PyObjectRef) = nullptr</code></pre>
+<p>向模块添加对象（转移引用）。</p>
+<h4 id="pythonapipyobjectref方法"><code>PythonApi::PyObjectRef</code>（方法）</h4>
+<pre><code class="language-cpp">PyObjectRef (*cFunctionNewEx)(PyMethodDef*, PyObjectRef, PyObjectRef) = nullptr</code></pre>
+<p>创建 C 函数对象。</p>
+<h4 id="pythonapipyobjectref方法"><code>PythonApi::PyObjectRef</code>（方法）</h4>
+<pre><code class="language-cpp">PyObjectRef (*dictNew)() = nullptr</code></pre>
+<p>创建字典。</p>
+<h4 id="pythonapiint方法"><code>PythonApi::int</code>（方法）</h4>
+<pre><code class="language-cpp">int (*dictSetItemString)(PyObjectRef, const char*, PyObjectRef) = nullptr</code></pre>
+<p>设置字典字符串键。</p>
+<h4 id="pythonapipyobjectref方法"><code>PythonApi::PyObjectRef</code>（方法）</h4>
+<pre><code class="language-cpp">PyObjectRef (*dictGetItemString)(PyObjectRef, const char*) = nullptr</code></pre>
+<p>读取字典字符串键（借用引用）。</p>
+<h4 id="pythonapiint方法"><code>PythonApi::int</code>（方法）</h4>
+<pre><code class="language-cpp">int (*dictNext)(PyObjectRef, std::ptrdiff_t*, PyObjectRef*, PyObjectRef*) = nullptr</code></pre>
+<p>遍历字典。</p>
+<h4 id="pythonapipyobjectref方法"><code>PythonApi::PyObjectRef</code>（方法）</h4>
+<pre><code class="language-cpp">PyObjectRef (*listNew)(std::ptrdiff_t) = nullptr</code></pre>
+<p>创建列表。</p>
+<h4 id="pythonapiint方法"><code>PythonApi::int</code>（方法）</h4>
+<pre><code class="language-cpp">int (*listSetItem)(PyObjectRef, std::ptrdiff_t, PyObjectRef) = nullptr</code></pre>
+<p>设置列表元素（转移引用）。</p>
+<h4 id="pythonapiptrdiff_t方法"><code>PythonApi::ptrdiff_t</code>（方法）</h4>
+<pre><code class="language-cpp">std::ptrdiff_t (*listGetSize)(PyObjectRef) = nullptr</code></pre>
+<p>列表长度函数。</p>
+<h4 id="pythonapipyobjectref方法"><code>PythonApi::PyObjectRef</code>（方法）</h4>
+<pre><code class="language-cpp">PyObjectRef (*listGetItem)(PyObjectRef, std::ptrdiff_t) = nullptr</code></pre>
+<p>列表元素函数（借用引用）。</p>
+<h4 id="pythonapipyobjectref方法"><code>PythonApi::PyObjectRef</code>（方法）</h4>
+<pre><code class="language-cpp">PyObjectRef (*tupleNew)(std::ptrdiff_t) = nullptr</code></pre>
+<p>创建元组。</p>
+<h4 id="pythonapiint方法"><code>PythonApi::int</code>（方法）</h4>
+<pre><code class="language-cpp">int (*tupleSetItem)(PyObjectRef, std::ptrdiff_t, PyObjectRef) = nullptr</code></pre>
+<p>设置元组元素（转移引用）。</p>
+<h4 id="pythonapiptrdiff_t方法"><code>PythonApi::ptrdiff_t</code>（方法）</h4>
+<pre><code class="language-cpp">std::ptrdiff_t (*tupleGetSize)(PyObjectRef) = nullptr</code></pre>
+<p>元组长度函数。</p>
+<h4 id="pythonapipyobjectref方法"><code>PythonApi::PyObjectRef</code>（方法）</h4>
+<pre><code class="language-cpp">PyObjectRef (*tupleGetItem)(PyObjectRef, std::ptrdiff_t) = nullptr</code></pre>
+<p>元组元素函数（借用引用）。</p>
+<h4 id="pythonapipyobjectref方法"><code>PythonApi::PyObjectRef</code>（方法）</h4>
+<pre><code class="language-cpp">PyObjectRef (*longFromLongLong)(long long) = nullptr</code></pre>
+<p>从 Int64 创建整数对象。</p>
+<h4 id="pythonapilong方法"><code>PythonApi::long</code>（方法）</h4>
+<pre><code class="language-cpp">long long (*longAsLongLong)(PyObjectRef) = nullptr</code></pre>
+<p>把整数对象转为 Int64。</p>
+<h4 id="pythonapipyobjectref方法"><code>PythonApi::PyObjectRef</code>（方法）</h4>
+<pre><code class="language-cpp">PyObjectRef (*floatFromDouble)(double) = nullptr</code></pre>
+<p>从浮点创建 Float 对象。</p>
+<h4 id="pythonapidouble方法"><code>PythonApi::double</code>（方法）</h4>
+<pre><code class="language-cpp">double (*floatAsDouble)(PyObjectRef) = nullptr</code></pre>
+<p>把数值对象转为 double。</p>
+<h4 id="pythonapipyobjectref方法"><code>PythonApi::PyObjectRef</code>（方法）</h4>
+<pre><code class="language-cpp">PyObjectRef (*boolFromLong)(long) = nullptr</code></pre>
+<p>从 long 创建布尔对象。</p>
+<h4 id="pythonapipyobjectref方法"><code>PythonApi::PyObjectRef</code>（方法）</h4>
+<pre><code class="language-cpp">PyObjectRef (*unicodeFromStringAndSize)(const char*, std::ptrdiff_t) = nullptr</code></pre>
+<p>从 UTF-8 字节创建字符串对象。</p>
+<h4 id="pythonapipyobjectref方法"><code>PythonApi::PyObjectRef</code>（方法）</h4>
+<pre><code class="language-cpp">PyObjectRef (*bytesFromStringAndSize)(const char*, std::ptrdiff_t) = nullptr</code></pre>
+<p>从字节序列创建 bytes 对象。</p>
+<h4 id="pythonapiint方法"><code>PythonApi::int</code>（方法）</h4>
+<pre><code class="language-cpp">int (*bytesAsStringAndSize)(PyObjectRef, char**, std::ptrdiff_t*) = nullptr</code></pre>
+<p>取 bytes 数据指针与长度。</p>
+<h4 id="pythonapipyobjectref方法"><code>PythonApi::PyObjectRef</code>（方法）</h4>
+<pre><code class="language-cpp">PyObjectRef (*objectGetAttrString)(PyObjectRef, const char*) = nullptr</code></pre>
+<p>读取属性。</p>
+<h4 id="pythonapipyobjectref方法"><code>PythonApi::PyObjectRef</code>（方法）</h4>
+<pre><code class="language-cpp">PyObjectRef (*objectCallObject)(PyObjectRef, PyObjectRef) = nullptr</code></pre>
+<p>调用可调用对象。</p>
+<h4 id="pythonapipyobjectref方法"><code>PythonApi::PyObjectRef</code>（方法）</h4>
+<pre><code class="language-cpp">PyObjectRef (*objectStr)(PyObjectRef) = nullptr</code></pre>
+<p>取对象的 str 表示。</p>
+<h4 id="pythonapipyobjectref方法"><code>PythonApi::PyObjectRef</code>（方法）</h4>
+<pre><code class="language-cpp">PyObjectRef (*errOccurred)() = nullptr</code></pre>
+<p>查询当前异常。</p>
+<h4 id="pythonapivoid方法"><code>PythonApi::void</code>（方法）</h4>
+<pre><code class="language-cpp">void (*errFetch)(PyObjectRef*, PyObjectRef*, PyObjectRef*) = nullptr</code></pre>
+<p>取出并清空当前异常。</p>
+<h4 id="pythonapivoid方法"><code>PythonApi::void</code>（方法）</h4>
+<pre><code class="language-cpp">void (*errClear)() = nullptr</code></pre>
+<p>清空当前异常。</p>
+<h4 id="pythonapivoid方法"><code>PythonApi::void</code>（方法）</h4>
+<pre><code class="language-cpp">void (*errSetString)(PyObjectRef, const char*) = nullptr</code></pre>
+<p>设置 Python 异常。</p>
+<h4 id="pythonapiexcruntimeerror字段"><code>PythonApi::excRuntimeError</code>（字段）</h4>
+<pre><code class="language-cpp">PyObjectRef excRuntimeError = nullptr</code></pre>
+<p>PyExc_RuntimeError 对象地址。</p>
+<h4 id="pythonapivoid方法"><code>PythonApi::void</code>（方法）</h4>
+<pre><code class="language-cpp">void (*incRef)(PyObjectRef) = nullptr</code></pre>
+<p>增加引用计数。</p>
+<h4 id="pythonapivoid方法"><code>PythonApi::void</code>（方法）</h4>
+<pre><code class="language-cpp">void (*decRef)(PyObjectRef) = nullptr</code></pre>
+<p>减少引用计数。</p>
+<h4 id="pythonapinonestruct字段"><code>PythonApi::noneStruct</code>（字段）</h4>
+<pre><code class="language-cpp">PyObjectRef noneStruct = nullptr</code></pre>
+<p>Py_None 全局对象地址。</p>
+<h4 id="pythonapitruestruct字段"><code>PythonApi::trueStruct</code>（字段）</h4>
+<pre><code class="language-cpp">PyObjectRef trueStruct = nullptr</code></pre>
+<p>Py_True 全局对象地址。</p>
+<h4 id="pythonapifalsestruct字段"><code>PythonApi::falseStruct</code>（字段）</h4>
+<pre><code class="language-cpp">PyObjectRef falseStruct = nullptr</code></pre>
+<p>Py_False 全局对象地址。</p>
+<h4 id="pythonerrormapper类型"><code>PythonErrorMapper</code>（类型）</h4>
+<pre><code class="language-cpp">class PythonErrorMapper final {</code></pre>
+<p>把 Python 异常转换为 BridgeError（调用时须持有 GIL）。</p>
+<h4 id="pythonerrormapperpythonerrormapper方法"><code>PythonErrorMapper::PythonErrorMapper</code>（方法）</h4>
+<pre><code class="language-cpp">explicit PythonErrorMapper(const PythonApi&amp; api) noexcept : api_(&amp;api)</code></pre>
+<p>构造错误映射器。</p>
+<ul><li>参数 <code>api</code>：CPython API 表。</li></ul>
+<h4 id="pythonerrormapperconsume方法"><code>PythonErrorMapper::Consume</code>（方法）</h4>
+<pre><code class="language-cpp">bool Consume(BridgeError&amp; error, const char* context) const</code></pre>
+<p>读取并清空 Python 异常，写入 BridgeError。</p>
+<ul><li>参数 <code>error</code>：输出错误。</li><li>参数 <code>context</code>：发生错误的操作名。</li><li>返回：存在异常返回 true。</li></ul>
+<h4 id="pythonref类型"><code>PythonRef</code>（类型）</h4>
+<pre><code class="language-cpp">class PythonRef final {</code></pre>
+<p>PyObject* 引用计数守卫（须在 GIL 保护下使用）。</p>
+<h4 id="pythonrefpythonref方法"><code>PythonRef::PythonRef</code>（方法）</h4>
+<pre><code class="language-cpp">PythonRef() noexcept</code></pre>
+<p>构造空引用。</p>
+<h4 id="pythonrefpythonref方法"><code>PythonRef::PythonRef</code>（方法）</h4>
+<pre><code class="language-cpp">PythonRef(const PythonApi&amp; api, PyObjectRef object) noexcept : api_(&amp;api), object_(object)</code></pre>
+<p>构造持有引用的守卫（取得一个新引用所有权）。</p>
+<ul><li>参数 <code>api</code>：API 表。</li><li>参数 <code>object</code>：新引用对象，可为 nullptr。</li></ul>
+<h4 id="pythonrefpythonref方法"><code>PythonRef::~PythonRef</code>（方法）</h4>
+<pre><code class="language-cpp">~PythonRef()</code></pre>
+<p>析构时释放引用。</p>
+<h4 id="pythonrefpythonref方法"><code>PythonRef::PythonRef</code>（方法）</h4>
+<pre><code class="language-cpp">PythonRef(const PythonRef&amp;)</code></pre>
+<p>禁止拷贝。</p>
+<h4 id="pythonrefoperator方法"><code>PythonRef::operator</code>（方法）</h4>
+<pre><code class="language-cpp">PythonRef&amp; operator=(const PythonRef&amp;)</code></pre>
+<p>禁止拷贝赋值。</p>
+<h4 id="pythonrefpythonref方法"><code>PythonRef::PythonRef</code>（方法）</h4>
+<pre><code class="language-cpp">PythonRef(PythonRef&amp;&amp; other) noexcept : api_(other.api_), object_(other.object_)</code></pre>
+<p>移动构造并转移所有权。</p>
+<ul><li>参数 <code>other</code>：被移动的守卫。</li></ul>
+<h4 id="pythonrefoperator方法"><code>PythonRef::operator</code>（方法）</h4>
+<pre><code class="language-cpp">PythonRef&amp; operator=(PythonRef&amp;&amp; other) noexcept</code></pre>
+<p>移动赋值。</p>
+<ul><li>参数 <code>other</code>：被移动的守卫。</li><li>返回：当前守卫引用。</li></ul>
+<h4 id="pythonrefget方法"><code>PythonRef::Get</code>（方法）</h4>
+<pre><code class="language-cpp">PyObjectRef Get() const noexcept</code></pre>
+<p>取得原始对象指针。</p>
+<ul><li>返回：PyObject* 指针。</li></ul>
+<h4 id="pythonrefisvalid方法"><code>PythonRef::IsValid</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsValid() const noexcept</code></pre>
+<p>判断是否非空。</p>
+<ul><li>返回：对象指针非 nullptr 返回 true。</li></ul>
+<h4 id="pythonrefreset方法"><code>PythonRef::Reset</code>（方法）</h4>
+<pre><code class="language-cpp">void Reset() noexcept</code></pre>
+<p>释放当前持有引用。</p>
+<h4 id="pythongilguard类型"><code>PythonGilGuard</code>（类型）</h4>
+<pre><code class="language-cpp">class PythonGilGuard final {</code></pre>
+<p>CPython GIL 作用域守卫。</p>
+<h4 id="pythongilguardpythongilguard方法"><code>PythonGilGuard::PythonGilGuard</code>（方法）</h4>
+<pre><code class="language-cpp">explicit PythonGilGuard(const PythonApi&amp; api) noexcept : api_(&amp;api), state_(api.gilEnsure != nullptr ? api.gilEnsure() : 0)</code></pre>
+<p>构造并获取 GIL。</p>
+<ul><li>参数 <code>api</code>：已解析的 API 表。</li></ul>
+<h4 id="pythongilguardpythongilguard方法"><code>PythonGilGuard::~PythonGilGuard</code>（方法）</h4>
+<pre><code class="language-cpp">~PythonGilGuard()</code></pre>
+<p>析构时释放 GIL。</p>
+<h4 id="pythongilguardpythongilguard方法"><code>PythonGilGuard::PythonGilGuard</code>（方法）</h4>
+<pre><code class="language-cpp">PythonGilGuard(const PythonGilGuard&amp;)</code></pre>
+<p>禁止拷贝。</p>
+<h4 id="pythongilguardoperator方法"><code>PythonGilGuard::operator</code>（方法）</h4>
+<pre><code class="language-cpp">PythonGilGuard&amp; operator=(const PythonGilGuard&amp;)</code></pre>
+<p>禁止拷贝赋值。</p>
+<h4 id="pythonruntime类型"><code>PythonRuntime</code>（类型）</h4>
+<pre><code class="language-cpp">class PythonRuntime final {</code></pre>
+<p>CPython 运行时：动态加载、双向编组与注册表导出。</p>
+<h4 id="pythonruntimepythonruntime方法"><code>PythonRuntime::PythonRuntime</code>（方法）</h4>
+<pre><code class="language-cpp">PythonRuntime()</code></pre>
+<p>构造未初始化的运行时。</p>
+<h4 id="pythonruntimepythonruntime方法"><code>PythonRuntime::~PythonRuntime</code>（方法）</h4>
+<pre><code class="language-cpp">~PythonRuntime()</code></pre>
+<p>析构时终止解释器并卸载动态库。</p>
+<h4 id="pythonruntimepythonruntime方法"><code>PythonRuntime::PythonRuntime</code>（方法）</h4>
+<pre><code class="language-cpp">PythonRuntime(const PythonRuntime&amp;)</code></pre>
+<p>禁止拷贝。</p>
+<h4 id="pythonruntimeoperator方法"><code>PythonRuntime::operator</code>（方法）</h4>
+<pre><code class="language-cpp">PythonRuntime&amp; operator=(const PythonRuntime&amp;)</code></pre>
+<p>禁止拷贝赋值。</p>
+<h4 id="pythonruntimeinitialize方法"><code>PythonRuntime::Initialize</code>（方法）</h4>
+<pre><code class="language-cpp">bool Initialize(BridgeError&amp; error)</code></pre>
+<p>加载 CPython 动态库并初始化解释器（释放主线程 GIL）。</p>
+<ul><li>参数 <code>error</code>：输出错误信息。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="pythonruntimeshutdown方法"><code>PythonRuntime::Shutdown</code>（方法）</h4>
+<pre><code class="language-cpp">void Shutdown()</code></pre>
+<p>终止解释器并卸载库。</p>
+<h4 id="pythonruntimeisinitialized方法"><code>PythonRuntime::IsInitialized</code>（方法）</h4>
+<pre><code class="language-cpp">bool IsInitialized() const noexcept</code></pre>
+<p>判断是否已初始化。</p>
+<ul><li>返回：已就绪返回 true。</li></ul>
+<h4 id="pythonruntimeapi方法"><code>PythonRuntime::Api</code>（方法）</h4>
+<pre><code class="language-cpp">const PythonApi&amp; Api() const noexcept</code></pre>
+<p>取得动态解析的 API 表。</p>
+<ul><li>返回：API 表常量引用。</li></ul>
+<h4 id="pythonruntimelimits方法"><code>PythonRuntime::Limits</code>（方法）</h4>
+<pre><code class="language-cpp">const BridgeLimits&amp; Limits() const noexcept</code></pre>
+<p>取得资源上限配置。</p>
+<ul><li>返回：当前上限。</li></ul>
+<h4 id="pythonruntimesetlimits方法"><code>PythonRuntime::SetLimits</code>（方法）</h4>
+<pre><code class="language-cpp">void SetLimits(const BridgeLimits&amp; limits) noexcept</code></pre>
+<p>设置资源上限。</p>
+<ul><li>参数 <code>limits</code>：新上限。</li></ul>
+<h4 id="pythonruntimeexec方法"><code>PythonRuntime::Exec</code>（方法）</h4>
+<pre><code class="language-cpp">bool Exec(const String&amp; source, BridgeError&amp; error)</code></pre>
+<p>执行 Python 源码语句。</p>
+<ul><li>参数 <code>source</code>：UTF-8 Python 源码。</li><li>参数 <code>error</code>：输出错误。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="pythonruntimeeval方法"><code>PythonRuntime::Eval</code>（方法）</h4>
+<pre><code class="language-cpp">bool Eval(const String&amp; expression, BridgeValue&amp; output, BridgeError&amp; error)</code></pre>
+<p>求值 Python 表达式并转换为 BridgeValue。</p>
+<ul><li>参数 <code>expression</code>：UTF-8 表达式。</li><li>参数 <code>output</code>：输出值。</li><li>参数 <code>error</code>：输出错误。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="pythonruntimecall方法"><code>PythonRuntime::Call</code>（方法）</h4>
+<pre><code class="language-cpp">bool Call(const String&amp; moduleName, const String&amp; functionName, const BridgeValue* args, SizeType count, BridgeValue&amp; output, BridgeError&amp; error)</code></pre>
+<p>调用 Python 可调用对象（按模块与属性名解析）。</p>
+<ul><li>参数 <code>moduleName</code>：模块名；"__main__" 表示当前主模块。</li><li>参数 <code>functionName</code>：函数名。</li><li>参数 <code>args</code>：BridgeValue 参数数组。</li><li>参数 <code>count</code>：参数个数。</li><li>参数 <code>output</code>：输出返回值。</li><li>参数 <code>error</code>：输出错误。</li><li>返回：成功返回 true。</li></ul>
+<h4 id="pythonruntimefrompyobject方法"><code>PythonRuntime::FromPyObject</code>（方法）</h4>
+<pre><code class="language-cpp">bool FromPyObject(PyObjectRef object, BridgeValue&amp; output, BridgeError&amp; error) const</code></pre>
+<p>把 PyObject 编组为 BridgeValue（须持有 GIL）。</p>
+<ul><li>参数 <code>object</code>：源 PyObject。</li><li>参数 <code>output</code>：输出中立值。</li><li>参数 <code>error</code>：输出错误。</li><li>返回：转换成功返回 true。</li></ul>
+<h4 id="pythonruntimetopyobject方法"><code>PythonRuntime::ToPyObject</code>（方法）</h4>
+<pre><code class="language-cpp">PythonRef ToPyObject(const BridgeValue&amp; value, BridgeError&amp; error) const</code></pre>
+<p>把 BridgeValue 编组为新建引用的 PyObject（须持有 GIL）。</p>
+<ul><li>参数 <code>value</code>：源中立值。</li><li>参数 <code>error</code>：输出错误。</li><li>返回：新引用 PyObject；失败时返回空 PythonRef。</li></ul>
+<h4 id="pythonruntimeinstallhostmodule方法"><code>PythonRuntime::InstallHostModule</code>（方法）</h4>
+<pre><code class="language-cpp">bool InstallHostModule(const BridgeRegistry&amp; registry, BridgeError&amp; error)</code></pre>
+<p>在 __main__ 中安装桥接模块，使 Python 可调用 BridgeRegistry 函数。</p>
+<ul><li>参数 <code>registry</code>：要导出的 C++ 函数注册表（须比解释器活得久）。</li><li>参数 <code>error</code>：输出错误。</li><li>返回：安装成功返回 true。</li></ul></article>
+    
+    <footer>ASL · C++20 header-only · 文档由 Docs/*.md 生成</footer>
+  </main>
+</div>
+<div id="search-results" class="search-results" hidden></div>
+<script src="search-index.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

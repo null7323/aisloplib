@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlagStateTracker::AddTransition（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>FlagStateTracker::AddTransition</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0121_B0130.h</code> · 第 1934 行 · 命名空间 <code>ASL::Extension::B0121</code></p>
+<h2>签名</h2>
+<pre><code>bool AddTransition(Int32 from, Int32 event, Int32 to)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>登记一条状态转移；超过上限返回 false。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>FlagStateTracker</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>from</code></td><td><code>Int32</code></td><td>起始状态。</td></tr><tr><td><code>event</code></td><td><code>Int32</code></td><td>事件编号。</td></tr><tr><td><code>to</code></td><td><code>Int32</code></td><td>目标状态。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：登记成功返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0121_B0130.h&quot;
+
+using ExampleType = ASL::Extension::B0121::FlagStateTracker;
+ExampleType instance{};
+instance.AddTransition(1, 1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>登记成功返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/FlagStateTracker_FlagStateTracker~a78d59f300.html">FlagStateTracker::FlagStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_AddTransition~4d22e32c55.html">FlagStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_Trigger~f4679444ba.html">FlagStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_State~c5e32ae84b.html">FlagStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_HistoryCount~be88b18bbd.html">FlagStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_Applied~26619c2699.html">FlagStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_HistoryAt~7bf619b6e6.html">FlagStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_Reset~a27f2c2d45.html">FlagStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_Domain~581117c132.html">FlagStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_FlagStateTracker~e7dd7a5bec.html">FlagStateTracker::FlagStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_AddTransition~9bb94fd03e.html">FlagStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_Trigger~6e662522ce.html">FlagStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_State~046370f666.html">FlagStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_HistoryCount~ce8391ddb6.html">FlagStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_Applied~9746dc0234.html">FlagStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_HistoryAt~2b108cb548.html">FlagStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_Reset~e56d97d4a6.html">FlagStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_Domain~89b12823c7.html">FlagStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_FlagStateTracker~9c9791eb40.html">FlagStateTracker::FlagStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_AddTransition~8f3f43c964.html">FlagStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_Trigger~97e73b6471.html">FlagStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_State~2c85446c5f.html">FlagStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_HistoryCount~1785f30e6b.html">FlagStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_Applied~fb496140e4.html">FlagStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_HistoryAt~9ebc99ad10.html">FlagStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_Reset~ec426354ad.html">FlagStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_Domain~dafe3d5bbd.html">FlagStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_FlagStateTracker~db2c0d116e.html">FlagStateTracker::FlagStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_AddTransition~852c1d8ac7.html">FlagStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_Trigger~575e4c270c.html">FlagStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_State~8c71bf2467.html">FlagStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_HistoryCount~31b8cd1e98.html">FlagStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_Applied~83af16a76e.html">FlagStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_HistoryAt~ce12cc87f5.html">FlagStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_Reset~c7bba9ff75.html">FlagStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagStateTracker_Domain~11859d2fdd.html">FlagStateTracker::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

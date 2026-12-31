@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UnitStateTracker::AddTransition（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>UnitStateTracker::AddTransition</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0041_B0050.h</code> · 第 5269 行 · 命名空间 <code>ASL::Extension::B0041</code></p>
+<h2>签名</h2>
+<pre><code>bool AddTransition(Int32 from, Int32 event, Int32 to)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>登记一条状态转移；超过上限返回 false。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>UnitStateTracker</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>from</code></td><td><code>Int32</code></td><td>起始状态。</td></tr><tr><td><code>event</code></td><td><code>Int32</code></td><td>事件编号。</td></tr><tr><td><code>to</code></td><td><code>Int32</code></td><td>目标状态。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：登记成功返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0041_B0050.h&quot;
+
+using ExampleType = ASL::Extension::B0041::UnitStateTracker;
+ExampleType instance{};
+instance.AddTransition(1, 1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>登记成功返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/UnitStateTracker_UnitStateTracker~7c066810e0.html">UnitStateTracker::UnitStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UnitStateTracker_AddTransition~a3bee8e2a5.html">UnitStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UnitStateTracker_Trigger~6640d0e831.html">UnitStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UnitStateTracker_State~5146e46770.html">UnitStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UnitStateTracker_HistoryCount~a0e6b97bd8.html">UnitStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UnitStateTracker_Applied~3cc4149955.html">UnitStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UnitStateTracker_HistoryAt~1a65bf844c.html">UnitStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UnitStateTracker_Reset~944cd63cc3.html">UnitStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UnitStateTracker_Domain~af2f442b32.html">UnitStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UnitStateTracker_UnitStateTracker~cc3c92de4d.html">UnitStateTracker::UnitStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UnitStateTracker_AddTransition~6ee2424e86.html">UnitStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UnitStateTracker_Trigger~413529dc27.html">UnitStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UnitStateTracker_State~19f33fe706.html">UnitStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UnitStateTracker_HistoryCount~510e207a86.html">UnitStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UnitStateTracker_Applied~9f129c833e.html">UnitStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UnitStateTracker_HistoryAt~e50d33bbb9.html">UnitStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UnitStateTracker_Reset~a869a326ca.html">UnitStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UnitStateTracker_Domain~9d523338b4.html">UnitStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UnitStateTracker_UnitStateTracker~5f87d4d4a4.html">UnitStateTracker::UnitStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UnitStateTracker_AddTransition~3c75861181.html">UnitStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UnitStateTracker_Trigger~fecc7758ad.html">UnitStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UnitStateTracker_State~effc6c3d38.html">UnitStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UnitStateTracker_HistoryCount~37344f0438.html">UnitStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UnitStateTracker_Applied~72b7b8ffef.html">UnitStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UnitStateTracker_HistoryAt~bea80019f7.html">UnitStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UnitStateTracker_Reset~48267ff032.html">UnitStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/UnitStateTracker_Domain~7ad0af60dc.html">UnitStateTracker::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

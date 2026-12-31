@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScriptJitBlock::UsesAvx2（字段）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Scripting.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Scripting.html">Scripting</a> ›
+<span class="badge">字段</span></nav>
+<h1><code>ScriptJitBlock::UsesAvx2</code> <span class="badge">字段</span></h1>
+<p class="muted">头文件 <code>ASL/Scripting/ScriptJit.h</code> · 第 152 行 · 命名空间 <code>ASL::Scripting</code></p>
+<h2>签名</h2>
+<pre><code>bool UsesAvx2 = false</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>该循环是否使用 AVX2/VEX 指令路径生成（否则为 SSE2 路径）。</p><h3>要点</h3><p>字段类型：<code>bool UsesAvx2 = false</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Scripting/ScriptJit.h&quot;
+
+using ExampleType = ASL::Scripting::ScriptJitBlock;
+ExampleType value{};
+auto field = value.UsesAvx2;  // 字段类型：bool UsesAvx2 = false</code></pre>
+<h2>预期结果</h2>
+<p>读取到该字段当前存储的值（类型见签名），不触发额外计算或分配。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Scripting/field/ScriptJitBlock_Code~24bfa33856.html">ScriptJitBlock::Code</a> <span class="badge">字段</span></li><li><a href="../../Scripting/field/ScriptJitBlock_Function~ce49cbf67f.html">ScriptJitBlock::Function</a> <span class="badge">字段</span></li><li><a href="../../Scripting/field/ScriptJitBlock_UsesAvx2~244b7a9957.html">ScriptJitBlock::UsesAvx2</a> <span class="badge">字段</span></li><li><a href="../../Scripting/field/ScriptJitBlock_Constants~13ed44092b.html">ScriptJitBlock::Constants</a> <span class="badge">字段</span></li><li><a href="../../Scripting/field/ScriptJitBlock_LocalSlots~3586e9dd64.html">ScriptJitBlock::LocalSlots</a> <span class="badge">字段</span></li><li><a href="../../Scripting/field/ScriptJitBlock_GlobalSlots~7e03066446.html">ScriptJitBlock::GlobalSlots</a> <span class="badge">字段</span></li><li><a href="../../Scripting/field/ScriptJitBlock_LocalSlotBase~9b7c30ae3b.html">ScriptJitBlock::LocalSlotBase</a> <span class="badge">字段</span></li><li><a href="../../Scripting/field/ScriptJitBlock_GlobalSlotCount~536fe73cd9.html">ScriptJitBlock::GlobalSlotCount</a> <span class="badge">字段</span></li><li><a href="../../Scripting/field/ScriptJitBlock_IntegerSlots~cbf80a2dea.html">ScriptJitBlock::IntegerSlots</a> <span class="badge">字段</span></li><li><a href="../../Scripting/type/ScriptJitBlock_FieldBinding~1ffa1830ac.html">ScriptJitBlock::FieldBinding</a> <span class="badge">类型</span></li><li><a href="../../Scripting/field/ScriptJitBlock_Fields~788ee64339.html">ScriptJitBlock::Fields</a> <span class="badge">字段</span></li><li><a href="../../Scripting/field/ScriptJitBlock_ResidentFields~8e69a0f1cb.html">ScriptJitBlock::ResidentFields</a> <span class="badge">字段</span></li><li><a href="../../Scripting/type/ScriptJitBlock_ArrayBinding~8b45e43209.html">ScriptJitBlock::ArrayBinding</a> <span class="badge">类型</span></li><li><a href="../../Scripting/field/ScriptJitBlock_Arrays~8de55abd3e.html">ScriptJitBlock::Arrays</a> <span class="badge">字段</span></li><li><a href="../../Scripting/type/ScriptJitBlock_InlineBinding~182da50444.html">ScriptJitBlock::InlineBinding</a> <span class="badge">类型</span></li><li><a href="../../Scripting/field/ScriptJitBlock_Inlines~7fb26c569a.html">ScriptJitBlock::Inlines</a> <span class="badge">字段</span></li><li><a href="../../Scripting/field/ScriptJitBlock_CaptureCellCount~55f3f27bdb.html">ScriptJitBlock::CaptureCellCount</a> <span class="badge">字段</span></li><li><a href="../../Scripting/type/ScriptJitBlock_StringAppendBinding~937c33b8d0.html">ScriptJitBlock::StringAppendBinding</a> <span class="badge">类型</span></li><li><a href="../../Scripting/field/ScriptJitBlock_StringAppendIdiom~e077c0a0cc.html">ScriptJitBlock::StringAppendIdiom</a> <span class="badge">字段</span></li><li><a href="../../Scripting/field/ScriptJitBlock_StringAppend~96646a1e19.html">ScriptJitBlock::StringAppend</a> <span class="badge">字段</span></li><li><a href="../../Scripting/field/ScriptJitBlock_HeaderIp~4f2d73ed9c.html">ScriptJitBlock::HeaderIp</a> <span class="badge">字段</span></li><li><a href="../../Scripting/field/ScriptJitBlock_BackEdgeIp~1de818d7ea.html">ScriptJitBlock::BackEdgeIp</a> <span class="badge">字段</span></li><li><a href="../../Scripting/field/ScriptJitBlock_RegionLength~e3de05abe9.html">ScriptJitBlock::RegionLength</a> <span class="badge">字段</span></li><li><a href="../../Scripting/field/ScriptJitBlock_Region~5dc481a601.html">ScriptJitBlock::Region</a> <span class="badge">字段</span></li><li><a href="../../Scripting/field/ScriptJitBlock_ConstantLiterals~2444783bcc.html">ScriptJitBlock::ConstantLiterals</a> <span class="badge">字段</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

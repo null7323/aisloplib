@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IndexScheduleQueue::Clear（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>IndexScheduleQueue::Clear</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0161_B0170.h</code> · 第 4510 行 · 命名空间 <code>ASL::Extension::B0161</code></p>
+<h2>签名</h2>
+<pre><code>void Clear() noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>清空队列但保留序号计数器。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>IndexScheduleQueue</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0161_B0170.h&quot;
+
+using ExampleType = ASL::Extension::B0161::IndexScheduleQueue;
+ExampleType instance{};
+instance.Clear();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/type/IndexScheduleQueue_Task~2039f49b57.html">IndexScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/IndexScheduleQueue_IndexScheduleQueue~890588a403.html">IndexScheduleQueue::IndexScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IndexScheduleQueue_Count~1bd9dd60e4.html">IndexScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IndexScheduleQueue_Capacity~50afbd791c.html">IndexScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IndexScheduleQueue_Push~84d007cd50.html">IndexScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IndexScheduleQueue_Pop~2e29512135.html">IndexScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IndexScheduleQueue_Due~412f4f6feb.html">IndexScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IndexScheduleQueue_Clear~4a11a7e2f5.html">IndexScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/IndexScheduleQueue_Task~91fb17f091.html">IndexScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/IndexScheduleQueue_IndexScheduleQueue~9ab1126da2.html">IndexScheduleQueue::IndexScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IndexScheduleQueue_Count~60f5b407df.html">IndexScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IndexScheduleQueue_Capacity~04770ecd49.html">IndexScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IndexScheduleQueue_Push~1b832c264d.html">IndexScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IndexScheduleQueue_Pop~65c06df232.html">IndexScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IndexScheduleQueue_Due~0f0171fb9c.html">IndexScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IndexScheduleQueue_Clear~4d7edda4e8.html">IndexScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/IndexScheduleQueue_Task~076e004f55.html">IndexScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/IndexScheduleQueue_IndexScheduleQueue~e48a33a75d.html">IndexScheduleQueue::IndexScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IndexScheduleQueue_Count~bca362b78d.html">IndexScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IndexScheduleQueue_Capacity~96c304af4d.html">IndexScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IndexScheduleQueue_Push~f7af2db508.html">IndexScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IndexScheduleQueue_Pop~714b401e7e.html">IndexScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IndexScheduleQueue_Due~00fe6ef99e.html">IndexScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IndexScheduleQueue_Clear~3bf880e626.html">IndexScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/IndexScheduleQueue_Task~4ca716ad2a.html">IndexScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/IndexScheduleQueue_IndexScheduleQueue~4acdddffa5.html">IndexScheduleQueue::IndexScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IndexScheduleQueue_Count~622e7815be.html">IndexScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IndexScheduleQueue_Capacity~2815ea9b2c.html">IndexScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IndexScheduleQueue_Push~aa4411a089.html">IndexScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IndexScheduleQueue_Pop~15101fe074.html">IndexScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IndexScheduleQueue_Due~495bda4b5f.html">IndexScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IndexScheduleQueue_Clear~1a030e1d72.html">IndexScheduleQueue::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

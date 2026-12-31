@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlagGridScan::SlidingMax（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>FlagGridScan::SlidingMax</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0071_B0080.h</code> · 第 1212 行 · 命名空间 <code>ASL::Extension::B0071</code></p>
+<h2>签名</h2>
+<pre><code>static std::vector&lt;Int64&gt; SlidingMax( const std::vector&lt;Int64&gt;&amp; values, SizeType window)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>滑动窗口最大值（单调队列 O(n)）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::SlidingMax(...)</code> 直接调用，无需实例。 返回类型：<code>std::vector&lt;Int64&gt;</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>values</code></td><td><code>const std::vector&lt;Int64&gt;&amp;</code></td><td>输入序列。</td></tr><tr><td><code>window</code></td><td><code>SizeType</code></td><td>窗口大小。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>std::vector&lt;Int64&gt;</code></li>
+<li><strong>返回说明</strong>：长度为 max(0, n-window+1) 的窗口最大值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0071_B0080.h&quot;
+
+ASL::Extension::B0071::FlagGridScan::SlidingMax(1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>长度为 max(0, n-window+1) 的窗口最大值。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/FlagGridScan_FlagGridScan~d248365aef.html">FlagGridScan::FlagGridScan</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagGridScan_PrefixSum~1bfeb10728.html">FlagGridScan::PrefixSum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagGridScan_SlidingMax~b45d8cfba3.html">FlagGridScan::SlidingMax</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagGridScan_PositiveRuns~56f7eb907d.html">FlagGridScan::PositiveRuns</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagGridScan_Domain~90e4c06159.html">FlagGridScan::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagGridScan_FlagGridScan~d55c90627a.html">FlagGridScan::FlagGridScan</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagGridScan_PrefixSum~369504f5cb.html">FlagGridScan::PrefixSum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagGridScan_SlidingMax~be1194749f.html">FlagGridScan::SlidingMax</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagGridScan_PositiveRuns~d2e78016fa.html">FlagGridScan::PositiveRuns</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagGridScan_Domain~35024d14f7.html">FlagGridScan::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagGridScan_FlagGridScan~1c13c8fa52.html">FlagGridScan::FlagGridScan</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagGridScan_PrefixSum~4ed01d047d.html">FlagGridScan::PrefixSum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagGridScan_SlidingMax~ffc1fe0b5d.html">FlagGridScan::SlidingMax</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagGridScan_PositiveRuns~11bf97ea82.html">FlagGridScan::PositiveRuns</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagGridScan_Domain~1ad2f2226d.html">FlagGridScan::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagGridScan_FlagGridScan~9c28002da8.html">FlagGridScan::FlagGridScan</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagGridScan_PrefixSum~897aae5e5a.html">FlagGridScan::PrefixSum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagGridScan_SlidingMax~331a51cad0.html">FlagGridScan::SlidingMax</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagGridScan_PositiveRuns~24654da314.html">FlagGridScan::PositiveRuns</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagGridScan_Domain~0766f62baf.html">FlagGridScan::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

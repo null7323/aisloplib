@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GraphStateTracker::GraphStateTracker（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>GraphStateTracker::GraphStateTracker</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0141_B0150.h</code> · 第 1260 行 · 命名空间 <code>ASL::Extension::B0141</code></p>
+<h2>签名</h2>
+<pre><code>explicit GraphStateTracker(Int32 initial = 0) noexcept : current_(initial)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造状态跟踪器。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>GraphStateTracker</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>initial</code></td><td><code>Int32</code></td><td>初始状态编号。（默认 <code>0</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0141_B0150.h&quot;
+
+ASL::Extension::B0141::GraphStateTracker instance();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/GraphStateTracker_GraphStateTracker~3719fabc11.html">GraphStateTracker::GraphStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_AddTransition~1be9627ad8.html">GraphStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_Trigger~e7c3b078df.html">GraphStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_State~d8b162d3ac.html">GraphStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_HistoryCount~8dc1aa4879.html">GraphStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_Applied~5226b55608.html">GraphStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_HistoryAt~8678f5ea52.html">GraphStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_Reset~74bc41e99f.html">GraphStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_Domain~1d41976729.html">GraphStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_GraphStateTracker~167059c7a7.html">GraphStateTracker::GraphStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_AddTransition~8b7b168fae.html">GraphStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_Trigger~adbec84bb6.html">GraphStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_State~8d7e5d7bda.html">GraphStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_HistoryCount~fd5980d346.html">GraphStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_Applied~8ecd22b100.html">GraphStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_HistoryAt~8ea53c3a6b.html">GraphStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_Reset~c0ab4c2067.html">GraphStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_Domain~edbe305185.html">GraphStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_GraphStateTracker~2e941c8048.html">GraphStateTracker::GraphStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_AddTransition~6af33f5b47.html">GraphStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_Trigger~ea55de8e77.html">GraphStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_State~337763ae3f.html">GraphStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_HistoryCount~67e7d66a0c.html">GraphStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_Applied~9c51c3a6af.html">GraphStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_HistoryAt~393f9c1269.html">GraphStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_Reset~507caea701.html">GraphStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_Domain~ecc8934ea2.html">GraphStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_GraphStateTracker~3f414fd7da.html">GraphStateTracker::GraphStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_AddTransition~1661f8d903.html">GraphStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_Trigger~8149c1845f.html">GraphStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_State~4fd12ca136.html">GraphStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_HistoryCount~8081d83fd5.html">GraphStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_Applied~6e0f329519.html">GraphStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_HistoryAt~0617c5f3ed.html">GraphStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_Reset~68d3a2f469.html">GraphStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GraphStateTracker_Domain~0ead301b82.html">GraphStateTracker::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

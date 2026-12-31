@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DartAbiSignature::Matches（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>DartAbiSignature::Matches</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0041_B0050.h</code> · 第 2721 行 · 命名空间 <code>ASL::Bridge::B0041</code></p>
+<h2>签名</h2>
+<pre><code>bool Matches(const BridgeFunctionDescriptor&amp; descriptor) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>判断是否与描述符合规（函数名、参数与返回类型一致）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>DartAbiSignature</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>descriptor</code></td><td><code>const BridgeFunctionDescriptor&amp;</code></td><td>注册表描述符。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：兼容返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0041_B0050.h&quot;
+
+using ExampleType = ASL::Bridge::B0041::DartAbiSignature;
+ExampleType instance{};
+instance.Matches([](const auto&amp; a, const auto&amp; b) { return a &lt; b; });</code></pre>
+<h2>预期结果</h2>
+<p>兼容返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/DartAbiSignature_DartAbiSignature~9959c3345e.html">DartAbiSignature::DartAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartAbiSignature_DartAbiSignature~5788579615.html">DartAbiSignature::DartAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartAbiSignature_AddParameter~0f8b67183b.html">DartAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartAbiSignature_Name~e65164ab5a.html">DartAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartAbiSignature_Arity~98dfb38af3.html">DartAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartAbiSignature_ReturnType~48f0ad6728.html">DartAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartAbiSignature_Fingerprint~2a068288f3.html">DartAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartAbiSignature_Matches~c5f14c2661.html">DartAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartAbiSignature_ToText~57ede151b0.html">DartAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartAbiSignature_DartAbiSignature~bed343f826.html">DartAbiSignature::DartAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartAbiSignature_DartAbiSignature~b85717362c.html">DartAbiSignature::DartAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartAbiSignature_AddParameter~0be0979acb.html">DartAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartAbiSignature_Name~fcbab9c8b2.html">DartAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartAbiSignature_Arity~7546640ba4.html">DartAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartAbiSignature_ReturnType~b2c21fd70a.html">DartAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartAbiSignature_Fingerprint~23ff436427.html">DartAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartAbiSignature_Matches~05726c6ff7.html">DartAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartAbiSignature_ToText~51120f9a64.html">DartAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartAbiSignature_DartAbiSignature~e0734c91a2.html">DartAbiSignature::DartAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartAbiSignature_DartAbiSignature~af2e70586c.html">DartAbiSignature::DartAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartAbiSignature_AddParameter~10d16c0b1b.html">DartAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartAbiSignature_Name~0c096f4041.html">DartAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartAbiSignature_Arity~63eb559198.html">DartAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartAbiSignature_ReturnType~419b96c36d.html">DartAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartAbiSignature_Fingerprint~c443b68deb.html">DartAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartAbiSignature_Matches~15f0528f25.html">DartAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DartAbiSignature_ToText~1cf3ee4882.html">DartAbiSignature::ToText</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

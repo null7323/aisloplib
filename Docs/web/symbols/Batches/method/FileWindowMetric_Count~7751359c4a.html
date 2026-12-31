@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FileWindowMetric::Count（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>FileWindowMetric::Count</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0081_B0090.h</code> · 第 33 行 · 命名空间 <code>ASL::Extension::B0081</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Count() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得当前窗口内样本数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>FileWindowMetric</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：样本数量。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0081_B0090.h&quot;
+
+using ExampleType = ASL::Extension::B0081::FileWindowMetric;
+ExampleType instance{};
+instance.Count();</code></pre>
+<h2>预期结果</h2>
+<p>样本数量。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/FileWindowMetric_FileWindowMetric~06177cb364.html">FileWindowMetric::FileWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Capacity~9fe7916fa9.html">FileWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Count~bdc12d9d5c.html">FileWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Push~9edb892fc3.html">FileWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Sum~ace5664931.html">FileWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Average~869aa0a1d6.html">FileWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Min~772edb982b.html">FileWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Max~5a9284e6a9.html">FileWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_TotalPushed~e96a10a715.html">FileWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Reset~89f38fbea6.html">FileWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Domain~53ca4ff168.html">FileWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_FileWindowMetric~59b2d04efd.html">FileWindowMetric::FileWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Capacity~e129520d98.html">FileWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Count~7751359c4a.html">FileWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Push~d9f404e1cb.html">FileWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Sum~5e0858f89c.html">FileWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Average~d3acad8295.html">FileWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Min~e2cc9e0fe5.html">FileWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Max~970a5a2154.html">FileWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_TotalPushed~4c6d085e70.html">FileWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Reset~c192a5ca68.html">FileWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Domain~b3a0091d2c.html">FileWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_FileWindowMetric~4195a809a0.html">FileWindowMetric::FileWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Capacity~3982199ad7.html">FileWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Count~321b332f13.html">FileWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Push~3c8441366f.html">FileWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Sum~dc48986556.html">FileWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Average~df080c9e87.html">FileWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Min~c7385f2d01.html">FileWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Max~11dbd282fa.html">FileWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_TotalPushed~a15927a46a.html">FileWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Reset~903f65d657.html">FileWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Domain~9bad211dfe.html">FileWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_FileWindowMetric~a108dfaca2.html">FileWindowMetric::FileWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Capacity~585489210d.html">FileWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Count~9bff5cd3b0.html">FileWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Push~7d57021405.html">FileWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Sum~8deddc9ee0.html">FileWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Average~bc0207b6d3.html">FileWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FileWindowMetric_Min~69de91e437.html">FileWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

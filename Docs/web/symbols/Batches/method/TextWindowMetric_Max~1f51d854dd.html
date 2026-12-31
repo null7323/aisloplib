@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TextWindowMetric::Max（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TextWindowMetric::Max</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0151_B0160.h</code> · 第 2081 行 · 命名空间 <code>ASL::Extension::B0151</code></p>
+<h2>签名</h2>
+<pre><code>Float64 Max() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得窗口内最大值。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TextWindowMetric</code> 实例。 返回类型：<code>Float64</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Float64</code></li>
+<li><strong>返回说明</strong>：最大值；空窗口为 0。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0151_B0160.h&quot;
+
+using ExampleType = ASL::Extension::B0151::TextWindowMetric;
+ExampleType instance{};
+instance.Max();</code></pre>
+<h2>预期结果</h2>
+<p>最大值；空窗口为 0。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/TextWindowMetric_TextWindowMetric~5c868e5d6e.html">TextWindowMetric::TextWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Capacity~b5de243558.html">TextWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Count~da1f5b56fe.html">TextWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Push~dd7ef5f5f7.html">TextWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Sum~6ec4bbb252.html">TextWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Average~8de1eb9bcc.html">TextWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Min~e2765dd76c.html">TextWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Max~4e865b60e7.html">TextWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_TotalPushed~2ea4e99b90.html">TextWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Reset~2f48eb128e.html">TextWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Domain~211683ab56.html">TextWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_TextWindowMetric~2004b6f15b.html">TextWindowMetric::TextWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Capacity~a4102724d4.html">TextWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Count~190af34f9d.html">TextWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Push~ea7826bda2.html">TextWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Sum~2894c2a4db.html">TextWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Average~658521c9f0.html">TextWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Min~a3643b26a3.html">TextWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Max~69122f6c15.html">TextWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_TotalPushed~0c210f4c99.html">TextWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Reset~f32c0bc6cb.html">TextWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Domain~61dc7b1ff7.html">TextWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_TextWindowMetric~8875f5da79.html">TextWindowMetric::TextWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Capacity~d4a17eefd3.html">TextWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Count~7c38553857.html">TextWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Push~76c5b19927.html">TextWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Sum~82e5dca0a2.html">TextWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Average~2132856a58.html">TextWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Min~a8cfa04706.html">TextWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Max~35eab2d4db.html">TextWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_TotalPushed~dc0dc9aa62.html">TextWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Reset~e70ae65320.html">TextWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Domain~897e2a5415.html">TextWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_TextWindowMetric~1493fa6ace.html">TextWindowMetric::TextWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Capacity~799bc500d7.html">TextWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Count~6429fece92.html">TextWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Push~973b414e32.html">TextWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Sum~8d2625dbb2.html">TextWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Average~9fff9d81db.html">TextWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextWindowMetric_Min~f0ef35ddd1.html">TextWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

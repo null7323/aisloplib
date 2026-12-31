@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LuaClosureBindingTemplate::EstimateBytes（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>LuaClosureBindingTemplate::EstimateBytes</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0061_B0070.h</code> · 第 6767 行 · 命名空间 <code>ASL::Bridge::B0061</code></p>
+<h2>签名</h2>
+<pre><code>SizeType EstimateBytes(const BridgeRegistry&amp; registry) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>估算为注册表生成的源码字节数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>LuaClosureBindingTemplate</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>registry</code></td><td><code>const BridgeRegistry&amp;</code></td><td>函数注册表。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：估算字节数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0061_B0070.h&quot;
+
+using ExampleType = ASL::Bridge::B0061::LuaClosureBindingTemplate;
+ExampleType instance{};
+instance.EstimateBytes({});</code></pre>
+<h2>预期结果</h2>
+<p>估算字节数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/LuaClosureBindingTemplate_LuaClosureBindingTemplate~6137347c92.html">LuaClosureBindingTemplate::LuaClosureBindingTemplate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureBindingTemplate_Language~785f372596.html">LuaClosureBindingTemplate::Language</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureBindingTemplate_EmitFunction~b167529f13.html">LuaClosureBindingTemplate::EmitFunction</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureBindingTemplate_EmitModule~b8397e38cf.html">LuaClosureBindingTemplate::EmitModule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureBindingTemplate_EstimateBytes~ae46683d93.html">LuaClosureBindingTemplate::EstimateBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureBindingTemplate_LuaClosureBindingTemplate~ab112de7e1.html">LuaClosureBindingTemplate::LuaClosureBindingTemplate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureBindingTemplate_Language~cccb042cb6.html">LuaClosureBindingTemplate::Language</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureBindingTemplate_EmitFunction~a432916a2e.html">LuaClosureBindingTemplate::EmitFunction</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureBindingTemplate_EmitModule~458d74b1bf.html">LuaClosureBindingTemplate::EmitModule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureBindingTemplate_EstimateBytes~af05f27de3.html">LuaClosureBindingTemplate::EstimateBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureBindingTemplate_LuaClosureBindingTemplate~9a9c1fa9ec.html">LuaClosureBindingTemplate::LuaClosureBindingTemplate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureBindingTemplate_Language~e851a73aef.html">LuaClosureBindingTemplate::Language</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureBindingTemplate_EmitFunction~60ae112f54.html">LuaClosureBindingTemplate::EmitFunction</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureBindingTemplate_EmitModule~b14efb3573.html">LuaClosureBindingTemplate::EmitModule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureBindingTemplate_EstimateBytes~36779bd0f3.html">LuaClosureBindingTemplate::EstimateBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureBindingTemplate_LuaClosureBindingTemplate~625716c3b3.html">LuaClosureBindingTemplate::LuaClosureBindingTemplate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureBindingTemplate_Language~82c5a4efb9.html">LuaClosureBindingTemplate::Language</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureBindingTemplate_EmitFunction~e175bafa2c.html">LuaClosureBindingTemplate::EmitFunction</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureBindingTemplate_EmitModule~2c9e6cecb1.html">LuaClosureBindingTemplate::EmitModule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaClosureBindingTemplate_EstimateBytes~7ebfd7a14e.html">LuaClosureBindingTemplate::EstimateBytes</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

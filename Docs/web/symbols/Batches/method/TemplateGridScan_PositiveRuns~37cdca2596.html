@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TemplateGridScan::PositiveRuns（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TemplateGridScan::PositiveRuns</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0031_B0040.h</code> · 第 2572 行 · 命名空间 <code>ASL::Extension::B0031</code></p>
+<h2>签名</h2>
+<pre><code>static SizeType PositiveRuns(const std::vector&lt;Int64&gt;&amp; values)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>统计区间内非负连续段数量。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::PositiveRuns(...)</code> 直接调用，无需实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>values</code></td><td><code>const std::vector&lt;Int64&gt;&amp;</code></td><td>输入序列。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：连续非负段个数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0031_B0040.h&quot;
+
+ASL::Extension::B0031::TemplateGridScan::PositiveRuns(1);</code></pre>
+<h2>预期结果</h2>
+<p>连续非负段个数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/TemplateGridScan_TemplateGridScan~ae290d75dd.html">TemplateGridScan::TemplateGridScan</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateGridScan_PrefixSum~d9d4596236.html">TemplateGridScan::PrefixSum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateGridScan_SlidingMax~7feedfa870.html">TemplateGridScan::SlidingMax</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateGridScan_PositiveRuns~37cdca2596.html">TemplateGridScan::PositiveRuns</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateGridScan_Domain~acda33d134.html">TemplateGridScan::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateGridScan_TemplateGridScan~c8c14521b6.html">TemplateGridScan::TemplateGridScan</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateGridScan_PrefixSum~ef3c3eebba.html">TemplateGridScan::PrefixSum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateGridScan_SlidingMax~c4c3b76dc7.html">TemplateGridScan::SlidingMax</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateGridScan_PositiveRuns~28a3116968.html">TemplateGridScan::PositiveRuns</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateGridScan_Domain~8b9a84eb88.html">TemplateGridScan::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateGridScan_TemplateGridScan~9171609713.html">TemplateGridScan::TemplateGridScan</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateGridScan_PrefixSum~a74e74cacf.html">TemplateGridScan::PrefixSum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateGridScan_SlidingMax~7e8be2b09c.html">TemplateGridScan::SlidingMax</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateGridScan_PositiveRuns~44f67e98ec.html">TemplateGridScan::PositiveRuns</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateGridScan_Domain~b78d28ca4e.html">TemplateGridScan::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateGridScan_TemplateGridScan~50788191db.html">TemplateGridScan::TemplateGridScan</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateGridScan_PrefixSum~650d8b0b82.html">TemplateGridScan::PrefixSum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateGridScan_SlidingMax~54f77bddc6.html">TemplateGridScan::SlidingMax</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateGridScan_PositiveRuns~ce56d9a044.html">TemplateGridScan::PositiveRuns</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateGridScan_Domain~6961cca004.html">TemplateGridScan::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

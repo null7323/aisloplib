@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LuaFrameChannel::LuaFrameChannel（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>LuaFrameChannel::LuaFrameChannel</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0171_B0180.h</code> · 第 2838 行 · 命名空间 <code>ASL::Bridge::B0171</code></p>
+<h2>签名</h2>
+<pre><code>explicit LuaFrameChannel(SizeType maxFrameBytes = 351u) noexcept : maxFrame_(maxFrameBytes &lt; 351u ? maxFrameBytes : 351u)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造帧通道并指定最大帧长。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>LuaFrameChannel</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>maxFrameBytes</code></td><td><code>SizeType</code></td><td>最大帧字节数。（默认 <code>351u</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0171_B0180.h&quot;
+
+ASL::Bridge::B0171::LuaFrameChannel instance();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/LuaFrameChannel_LuaFrameChannel~7f5c7ca040.html">LuaFrameChannel::LuaFrameChannel</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaFrameChannel_MaxFrameBytes~d7c5fa8bab.html">LuaFrameChannel::MaxFrameBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaFrameChannel_Pack~5c89009eaa.html">LuaFrameChannel::Pack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaFrameChannel_Unpack~62a5d2072b.html">LuaFrameChannel::Unpack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaFrameChannel_Checksum~0863e67dde.html">LuaFrameChannel::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaFrameChannel_LuaFrameChannel~9996eb4275.html">LuaFrameChannel::LuaFrameChannel</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaFrameChannel_MaxFrameBytes~65c0ad8a55.html">LuaFrameChannel::MaxFrameBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaFrameChannel_Pack~6e48da0af6.html">LuaFrameChannel::Pack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaFrameChannel_Unpack~597e3f7ff9.html">LuaFrameChannel::Unpack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaFrameChannel_Checksum~92c55cc99e.html">LuaFrameChannel::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaFrameChannel_LuaFrameChannel~fa057703f2.html">LuaFrameChannel::LuaFrameChannel</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaFrameChannel_MaxFrameBytes~0ce0dc04ca.html">LuaFrameChannel::MaxFrameBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaFrameChannel_Pack~7c37831316.html">LuaFrameChannel::Pack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaFrameChannel_Unpack~d216cc35ac.html">LuaFrameChannel::Unpack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaFrameChannel_Checksum~b965149960.html">LuaFrameChannel::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaFrameChannel_LuaFrameChannel~de626d7d5f.html">LuaFrameChannel::LuaFrameChannel</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaFrameChannel_MaxFrameBytes~88834d8789.html">LuaFrameChannel::MaxFrameBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaFrameChannel_Pack~3e4d88408b.html">LuaFrameChannel::Pack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaFrameChannel_Unpack~7b0c95b6ba.html">LuaFrameChannel::Unpack</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LuaFrameChannel_Checksum~60b55efa2c.html">LuaFrameChannel::Checksum</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

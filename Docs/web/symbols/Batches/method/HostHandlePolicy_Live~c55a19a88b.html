@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HostHandlePolicy::Live（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>HostHandlePolicy::Live</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0091_B0100.h</code> · 第 1851 行 · 命名空间 <code>ASL::Bridge::B0091</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Live() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得当前活跃句柄数量。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>HostHandlePolicy</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：活跃数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0091_B0100.h&quot;
+
+using ExampleType = ASL::Bridge::B0091::HostHandlePolicy;
+ExampleType instance{};
+instance.Live();</code></pre>
+<h2>预期结果</h2>
+<p>活跃数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/HostHandlePolicy_HostHandlePolicy~609b9f8de4.html">HostHandlePolicy::HostHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_MaxLive~f43be29d38.html">HostHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_Live~6ff407a6ff.html">HostHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_AllowCreate~840a7c7f76.html">HostHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_TrackCreate~3a7cd906cc.html">HostHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_TrackRelease~48277a0861.html">HostHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_TotalCreated~5c481f4150.html">HostHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_LastHandle~d2c42618bd.html">HostHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_HostHandlePolicy~2049361a06.html">HostHandlePolicy::HostHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_MaxLive~f06d392a9d.html">HostHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_Live~c55a19a88b.html">HostHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_AllowCreate~cf9ffeddb3.html">HostHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_TrackCreate~902631a445.html">HostHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_TrackRelease~b0a2658416.html">HostHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_TotalCreated~35ec9c847c.html">HostHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_LastHandle~e05e0d16e2.html">HostHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_HostHandlePolicy~d2395b20cc.html">HostHandlePolicy::HostHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_MaxLive~9df0aa57f8.html">HostHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_Live~399ad93df5.html">HostHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_AllowCreate~bc6ff341d8.html">HostHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_TrackCreate~5bd422a9f6.html">HostHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_TrackRelease~08ce8a1266.html">HostHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_TotalCreated~f1498e4e71.html">HostHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_LastHandle~402366105f.html">HostHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_HostHandlePolicy~10a75c830f.html">HostHandlePolicy::HostHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_MaxLive~0aeadd409b.html">HostHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_Live~22ae6bdb6e.html">HostHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_AllowCreate~9c85a5a1b3.html">HostHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_TrackCreate~12cd60248a.html">HostHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_TrackRelease~4f1300ccef.html">HostHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_TotalCreated~6c69ae609d.html">HostHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostHandlePolicy_LastHandle~15b097f3b0.html">HostHandlePolicy::LastHandle</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

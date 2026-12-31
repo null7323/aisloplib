@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RateRuleValidator::RateRuleValidator（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RateRuleValidator::RateRuleValidator</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0161_B0170.h</code> · 第 5597 行 · 命名空间 <code>ASL::Extension::B0161</code></p>
+<h2>签名</h2>
+<pre><code>explicit RateRuleValidator(SizeType minLength = 1, SizeType maxLength = 245u) noexcept : min_(minLength), max_(maxLength &lt; 245u ? maxLength : 245u)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造校验器。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>RateRuleValidator</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>minLength</code></td><td><code>SizeType</code></td><td>最小长度。（默认 <code>1</code>）</td></tr><tr><td><code>maxLength</code></td><td><code>SizeType</code></td><td>最大长度。（默认 <code>245u</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0161_B0170.h&quot;
+
+ASL::Extension::B0161::RateRuleValidator instance(1);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/RateRuleValidator_RateRuleValidator~c557b75b53.html">RateRuleValidator::RateRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateRuleValidator_Validate~a1498a28a1.html">RateRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateRuleValidator_Normalize~619bed1bef.html">RateRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateRuleValidator_Checksum~ffdfe0c2f3.html">RateRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateRuleValidator_RangeText~ad2729a6ee.html">RateRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateRuleValidator_Domain~53c3db3813.html">RateRuleValidator::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateRuleValidator_RateRuleValidator~a636e2d539.html">RateRuleValidator::RateRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateRuleValidator_Validate~f76c4351f0.html">RateRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateRuleValidator_Normalize~ac5f59e880.html">RateRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateRuleValidator_Checksum~992b71b185.html">RateRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateRuleValidator_RangeText~869f71b8ad.html">RateRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateRuleValidator_Domain~0fadff4ccf.html">RateRuleValidator::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateRuleValidator_RateRuleValidator~e4b5c72b92.html">RateRuleValidator::RateRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateRuleValidator_Validate~3481625d05.html">RateRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateRuleValidator_Normalize~766aee624a.html">RateRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateRuleValidator_Checksum~75947dd967.html">RateRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateRuleValidator_RangeText~86d1943e78.html">RateRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateRuleValidator_Domain~bb5f7661ad.html">RateRuleValidator::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateRuleValidator_RateRuleValidator~43a7ef569d.html">RateRuleValidator::RateRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateRuleValidator_Validate~0e58bd17a2.html">RateRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateRuleValidator_Normalize~548ed47b69.html">RateRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateRuleValidator_Checksum~b2cfa45b29.html">RateRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateRuleValidator_RangeText~d031183d9e.html">RateRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateRuleValidator_Domain~6f7c4b3c88.html">RateRuleValidator::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

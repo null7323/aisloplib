@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScalarCallAdapter::ScalarCallAdapter（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ScalarCallAdapter::ScalarCallAdapter</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0021_B0030.h</code> · 第 5529 行 · 命名空间 <code>ASL::Bridge::B0021</code></p>
+<h2>签名</h2>
+<pre><code>explicit ScalarCallAdapter(const BridgeRegistry&amp; registry, String functionName) : registry_(&amp;registry), function_(std::move(functionName))</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造适配器并绑定注册表（须比适配器活得久）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ScalarCallAdapter</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>registry</code></td><td><code>const BridgeRegistry&amp;</code></td><td>桥接函数注册表。</td></tr><tr><td><code>functionName</code></td><td><code>String</code></td><td>目标函数名。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0021_B0030.h&quot;
+
+ASL::Bridge::B0021::ScalarCallAdapter instance({}, ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/ScalarCallAdapter_ScalarCallAdapter~e432dd2085.html">ScalarCallAdapter::ScalarCallAdapter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarCallAdapter_FunctionName~b804a1c3ab.html">ScalarCallAdapter::FunctionName</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarCallAdapter_SuccessCount~ac2b30eb7d.html">ScalarCallAdapter::SuccessCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarCallAdapter_FailureCount~6921f0c069.html">ScalarCallAdapter::FailureCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarCallAdapter_Invoke~31d1c2e094.html">ScalarCallAdapter::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarCallAdapter_InvokeObject~d6aec291f4.html">ScalarCallAdapter::InvokeObject</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarCallAdapter_ResetCounters~019b043e1a.html">ScalarCallAdapter::ResetCounters</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarCallAdapter_ScalarCallAdapter~79ce63cb93.html">ScalarCallAdapter::ScalarCallAdapter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarCallAdapter_FunctionName~e596d138a4.html">ScalarCallAdapter::FunctionName</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarCallAdapter_SuccessCount~c2fa31090c.html">ScalarCallAdapter::SuccessCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarCallAdapter_FailureCount~ee4be59556.html">ScalarCallAdapter::FailureCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarCallAdapter_Invoke~29b217ce70.html">ScalarCallAdapter::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarCallAdapter_InvokeObject~303f662f80.html">ScalarCallAdapter::InvokeObject</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarCallAdapter_ResetCounters~7a8d3a638b.html">ScalarCallAdapter::ResetCounters</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarCallAdapter_ScalarCallAdapter~740c7590ab.html">ScalarCallAdapter::ScalarCallAdapter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarCallAdapter_FunctionName~98024280aa.html">ScalarCallAdapter::FunctionName</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarCallAdapter_SuccessCount~58ef091be3.html">ScalarCallAdapter::SuccessCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarCallAdapter_FailureCount~2199ebad5d.html">ScalarCallAdapter::FailureCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarCallAdapter_Invoke~02af8ac58c.html">ScalarCallAdapter::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarCallAdapter_InvokeObject~50ac44639b.html">ScalarCallAdapter::InvokeObject</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarCallAdapter_ResetCounters~89fe28b91e.html">ScalarCallAdapter::ResetCounters</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarCallAdapter_ScalarCallAdapter~163f992e24.html">ScalarCallAdapter::ScalarCallAdapter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarCallAdapter_FunctionName~d869ddbba3.html">ScalarCallAdapter::FunctionName</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarCallAdapter_SuccessCount~bc32757aa8.html">ScalarCallAdapter::SuccessCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarCallAdapter_FailureCount~0c074b6ab8.html">ScalarCallAdapter::FailureCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarCallAdapter_Invoke~80e4c63c87.html">ScalarCallAdapter::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarCallAdapter_InvokeObject~b3ff3f1aa5.html">ScalarCallAdapter::InvokeObject</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarCallAdapter_ResetCounters~b06da1a2f1.html">ScalarCallAdapter::ResetCounters</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

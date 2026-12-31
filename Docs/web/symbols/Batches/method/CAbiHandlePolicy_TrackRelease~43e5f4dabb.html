@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CAbiHandlePolicy::TrackRelease（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CAbiHandlePolicy::TrackRelease</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0021_B0030.h</code> · 第 2635 行 · 命名空间 <code>ASL::Bridge::B0021</code></p>
+<h2>签名</h2>
+<pre><code>bool TrackRelease(BridgeHandle handle) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>记录一次句柄释放。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CAbiHandlePolicy</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>handle</code></td><td><code>BridgeHandle</code></td><td>被释放句柄。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：确实减少活跃计数返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0021_B0030.h&quot;
+
+using ExampleType = ASL::Bridge::B0021::CAbiHandlePolicy;
+ExampleType instance{};
+instance.TrackRelease(BridgeHandle{});</code></pre>
+<h2>预期结果</h2>
+<p>确实减少活跃计数返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/CAbiHandlePolicy_CAbiHandlePolicy~911797c5e9.html">CAbiHandlePolicy::CAbiHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_MaxLive~52f134fb93.html">CAbiHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_Live~399f503e09.html">CAbiHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_AllowCreate~6864683b48.html">CAbiHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_TrackCreate~0c70ea5165.html">CAbiHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_TrackRelease~43e5f4dabb.html">CAbiHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_TotalCreated~a7fe4aab67.html">CAbiHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_LastHandle~5567eb1ba7.html">CAbiHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_CAbiHandlePolicy~13b7c77634.html">CAbiHandlePolicy::CAbiHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_MaxLive~8a22d96638.html">CAbiHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_Live~eabb704edd.html">CAbiHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_AllowCreate~851be1873b.html">CAbiHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_TrackCreate~c7fc5977c6.html">CAbiHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_TrackRelease~0d8262ebbe.html">CAbiHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_TotalCreated~3b8ac13899.html">CAbiHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_LastHandle~71ced84a11.html">CAbiHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_CAbiHandlePolicy~e128f3fe13.html">CAbiHandlePolicy::CAbiHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_MaxLive~41ee6c636d.html">CAbiHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_Live~6cb76031bc.html">CAbiHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_AllowCreate~9b1176f2f4.html">CAbiHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_TrackCreate~19be18a59b.html">CAbiHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_TrackRelease~7d8131ab78.html">CAbiHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_TotalCreated~ca9162c186.html">CAbiHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_LastHandle~e62f0f1ab0.html">CAbiHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_CAbiHandlePolicy~82d42a93da.html">CAbiHandlePolicy::CAbiHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_MaxLive~f04c2cac9d.html">CAbiHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_Live~0bb5b7686d.html">CAbiHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_AllowCreate~f3997c630b.html">CAbiHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_TrackCreate~871ad38f01.html">CAbiHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_TrackRelease~e46c31cbaf.html">CAbiHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_TotalCreated~d421af7d19.html">CAbiHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CAbiHandlePolicy_LastHandle~0cad7a033f.html">CAbiHandlePolicy::LastHandle</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RustValueCodec::Limit（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RustValueCodec::Limit</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0121_B0130.h</code> · 第 2287 行 · 命名空间 <code>ASL::Bridge::B0121</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Limit() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得允许的最大载荷字节数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>RustValueCodec</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：字节上限。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0121_B0130.h&quot;
+
+using ExampleType = ASL::Bridge::B0121::RustValueCodec;
+ExampleType instance{};
+instance.Limit();</code></pre>
+<h2>预期结果</h2>
+<p>字节上限。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/RustValueCodec_RustValueCodec~e1d3f1f49b.html">RustValueCodec::RustValueCodec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustValueCodec_Domain~0533097447.html">RustValueCodec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustValueCodec_Limit~d1917e4b39.html">RustValueCodec::Limit</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustValueCodec_Encode~44a0864060.html">RustValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustValueCodec_Decode~5a905f0c29.html">RustValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustValueCodec_Checksum~cbbc0e8e32.html">RustValueCodec::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustValueCodec_RustValueCodec~bd5ea74d03.html">RustValueCodec::RustValueCodec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustValueCodec_Domain~a103ea01d6.html">RustValueCodec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustValueCodec_Limit~356e02c730.html">RustValueCodec::Limit</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustValueCodec_Encode~0ad19382a2.html">RustValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustValueCodec_Decode~ee453011cd.html">RustValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustValueCodec_Checksum~dc209838e1.html">RustValueCodec::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustValueCodec_RustValueCodec~062b83a0e3.html">RustValueCodec::RustValueCodec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustValueCodec_Domain~31ff3df6cd.html">RustValueCodec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustValueCodec_Limit~0fad9a4593.html">RustValueCodec::Limit</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustValueCodec_Encode~8a3ef283c3.html">RustValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustValueCodec_Decode~4d558eb3a7.html">RustValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustValueCodec_Checksum~68a3dc858c.html">RustValueCodec::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustValueCodec_RustValueCodec~61dabc3e1d.html">RustValueCodec::RustValueCodec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustValueCodec_Domain~59fb830759.html">RustValueCodec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustValueCodec_Limit~8df250aee2.html">RustValueCodec::Limit</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustValueCodec_Encode~7d5379320c.html">RustValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustValueCodec_Decode~ae01507dc6.html">RustValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RustValueCodec_Checksum~cdc6b6291b.html">RustValueCodec::Checksum</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PatchStateTracker::Reset（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>PatchStateTracker::Reset</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0181_B0190.h</code> · 第 3982 行 · 命名空间 <code>ASL::Extension::B0181</code></p>
+<h2>签名</h2>
+<pre><code>void Reset(Int32 state = 0) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>重置状态并清空历史。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>PatchStateTracker</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>state</code></td><td><code>Int32</code></td><td>新初始状态。（默认 <code>0</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0181_B0190.h&quot;
+
+using ExampleType = ASL::Extension::B0181::PatchStateTracker;
+ExampleType instance{};
+instance.Reset();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/PatchStateTracker_PatchStateTracker~e390bb830d.html">PatchStateTracker::PatchStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_AddTransition~f5275e1cf2.html">PatchStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_Trigger~a1e83316a4.html">PatchStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_State~3eb62f5fc0.html">PatchStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_HistoryCount~17d448bb2b.html">PatchStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_Applied~6dcbb0db21.html">PatchStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_HistoryAt~ea289c4cb4.html">PatchStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_Reset~4546e3d602.html">PatchStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_Domain~4673088f60.html">PatchStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_PatchStateTracker~0626bb4e6b.html">PatchStateTracker::PatchStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_AddTransition~3ff964cf7f.html">PatchStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_Trigger~0d9095fcee.html">PatchStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_State~b4e70ac7b9.html">PatchStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_HistoryCount~2902215eac.html">PatchStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_Applied~afc92ce18b.html">PatchStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_HistoryAt~1d40e77222.html">PatchStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_Reset~9465ade29e.html">PatchStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_Domain~cfe403f2e3.html">PatchStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_PatchStateTracker~7e1ab8c2e9.html">PatchStateTracker::PatchStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_AddTransition~bba3d1abc1.html">PatchStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_Trigger~2e4b7476c9.html">PatchStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_State~c8bd62c51b.html">PatchStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_HistoryCount~674772ae77.html">PatchStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_Applied~8f3767422a.html">PatchStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_HistoryAt~4a4c4335d7.html">PatchStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_Reset~cd40c974fe.html">PatchStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_Domain~d78691fce6.html">PatchStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_PatchStateTracker~492ca61cd7.html">PatchStateTracker::PatchStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_AddTransition~194f8ed77c.html">PatchStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_Trigger~35aa38becd.html">PatchStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_State~04ecb96da3.html">PatchStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_HistoryCount~1def43f1c7.html">PatchStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_Applied~2e97175e8e.html">PatchStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_HistoryAt~2d9e8e3c12.html">PatchStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_Reset~d55d284778.html">PatchStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchStateTracker_Domain~aae8e7817a.html">PatchStateTracker::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

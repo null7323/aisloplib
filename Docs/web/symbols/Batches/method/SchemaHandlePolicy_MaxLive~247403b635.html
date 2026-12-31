@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SchemaHandlePolicy::MaxLive（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SchemaHandlePolicy::MaxLive</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0131_B0140.h</code> · 第 4855 行 · 命名空间 <code>ASL::Bridge::B0131</code></p>
+<h2>签名</h2>
+<pre><code>SizeType MaxLive() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得最大存活数量。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>SchemaHandlePolicy</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：上限值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0131_B0140.h&quot;
+
+using ExampleType = ASL::Bridge::B0131::SchemaHandlePolicy;
+ExampleType instance{};
+instance.MaxLive();</code></pre>
+<h2>预期结果</h2>
+<p>上限值。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/SchemaHandlePolicy_SchemaHandlePolicy~82cc19e48e.html">SchemaHandlePolicy::SchemaHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_MaxLive~5a779a94c8.html">SchemaHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_Live~6ccbac942a.html">SchemaHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_AllowCreate~3ada50fe1c.html">SchemaHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_TrackCreate~92cc8aabbc.html">SchemaHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_TrackRelease~4ccee26f7b.html">SchemaHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_TotalCreated~959e2a01ec.html">SchemaHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_LastHandle~58ec086825.html">SchemaHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_SchemaHandlePolicy~8f31825785.html">SchemaHandlePolicy::SchemaHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_MaxLive~4ed1ec264a.html">SchemaHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_Live~480441a3a5.html">SchemaHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_AllowCreate~81d0ad4d5f.html">SchemaHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_TrackCreate~10b794d2f0.html">SchemaHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_TrackRelease~2612127681.html">SchemaHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_TotalCreated~f0647f63b6.html">SchemaHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_LastHandle~09ecfe6094.html">SchemaHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_SchemaHandlePolicy~7b2c494dc8.html">SchemaHandlePolicy::SchemaHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_MaxLive~247403b635.html">SchemaHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_Live~b5690ce7a5.html">SchemaHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_AllowCreate~ceda65b11d.html">SchemaHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_TrackCreate~dc825679b4.html">SchemaHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_TrackRelease~851d96e950.html">SchemaHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_TotalCreated~89079a2d82.html">SchemaHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_LastHandle~5ee415ed9d.html">SchemaHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_SchemaHandlePolicy~d5c1e5859d.html">SchemaHandlePolicy::SchemaHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_MaxLive~9c58fbe986.html">SchemaHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_Live~51abf0263c.html">SchemaHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_AllowCreate~f898e6469f.html">SchemaHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_TrackCreate~702e53ca24.html">SchemaHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_TrackRelease~8884fdb49c.html">SchemaHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_TotalCreated~efd7f2b7eb.html">SchemaHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/SchemaHandlePolicy_LastHandle~8081eccb84.html">SchemaHandlePolicy::LastHandle</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

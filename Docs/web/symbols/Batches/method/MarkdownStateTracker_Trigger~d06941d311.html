@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarkdownStateTracker::Trigger（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>MarkdownStateTracker::Trigger</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0081_B0090.h</code> · 第 3945 行 · 命名空间 <code>ASL::Extension::B0081</code></p>
+<h2>签名</h2>
+<pre><code>bool Trigger(Int32 event)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按事件触发状态转移并记录历史。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>MarkdownStateTracker</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>event</code></td><td><code>Int32</code></td><td>事件编号。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：存在合法转移返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0081_B0090.h&quot;
+
+using ExampleType = ASL::Extension::B0081::MarkdownStateTracker;
+ExampleType instance{};
+instance.Trigger(1);</code></pre>
+<h2>预期结果</h2>
+<p>存在合法转移返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/MarkdownStateTracker_MarkdownStateTracker~73fe0de039.html">MarkdownStateTracker::MarkdownStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_AddTransition~0854f43821.html">MarkdownStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_Trigger~62e46d5cc5.html">MarkdownStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_State~6a29a6f4f3.html">MarkdownStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_HistoryCount~6345efda28.html">MarkdownStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_Applied~87f3a87111.html">MarkdownStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_HistoryAt~0b27df5f73.html">MarkdownStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_Reset~13ed2277ca.html">MarkdownStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_Domain~075102c478.html">MarkdownStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_MarkdownStateTracker~d52b1431b4.html">MarkdownStateTracker::MarkdownStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_AddTransition~434ee9f46a.html">MarkdownStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_Trigger~d06941d311.html">MarkdownStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_State~dedc623f85.html">MarkdownStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_HistoryCount~a5d8118787.html">MarkdownStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_Applied~cfca9f0a7f.html">MarkdownStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_HistoryAt~ecfcba7ce1.html">MarkdownStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_Reset~a0e5b44951.html">MarkdownStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_Domain~2fd58ccfdf.html">MarkdownStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_MarkdownStateTracker~0b7c9c430f.html">MarkdownStateTracker::MarkdownStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_AddTransition~bcf1102d78.html">MarkdownStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_Trigger~dd09abe742.html">MarkdownStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_State~d105216f84.html">MarkdownStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_HistoryCount~2f777b8db4.html">MarkdownStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_Applied~c63e40aeb0.html">MarkdownStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_HistoryAt~bb44f322c5.html">MarkdownStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_Reset~7b2793200a.html">MarkdownStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_Domain~5f47c25f8f.html">MarkdownStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_MarkdownStateTracker~728692ceb8.html">MarkdownStateTracker::MarkdownStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_AddTransition~07d1eab987.html">MarkdownStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_Trigger~042ee248d7.html">MarkdownStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_State~e0254ebbfc.html">MarkdownStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_HistoryCount~7eb7ba4778.html">MarkdownStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_Applied~17d324bf80.html">MarkdownStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_HistoryAt~b8742f02dc.html">MarkdownStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_Reset~3a663152a0.html">MarkdownStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownStateTracker_Domain~9ac49890a5.html">MarkdownStateTracker::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

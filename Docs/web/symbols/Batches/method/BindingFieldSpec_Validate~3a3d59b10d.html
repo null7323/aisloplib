@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BindingFieldSpec::Validate（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>BindingFieldSpec::Validate</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0081_B0090.h</code> · 第 3211 行 · 命名空间 <code>ASL::Bridge::B0081</code></p>
+<h2>签名</h2>
+<pre><code>bool Validate(const BridgeValue&amp; value, BridgeError&amp; error) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按对象校验全部字段规则。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>BindingFieldSpec</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>const BridgeValue&amp;</code></td><td>待校验的中立值。</td></tr><tr><td><code>error</code></td><td><code>BridgeError&amp;</code></td><td>错误输出。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：符合契约返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0081_B0090.h&quot;
+
+ASL::BridgeError error{};
+using ExampleType = ASL::Bridge::B0081::BindingFieldSpec;
+ExampleType instance{};
+instance.Validate({}, error);</code></pre>
+<h2>预期结果</h2>
+<p>符合契约返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/type/BindingFieldSpec_Rule~da24623832.html">BindingFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/BindingFieldSpec_BindingFieldSpec~594ed1a1c8.html">BindingFieldSpec::BindingFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingFieldSpec_Domain~57630ac43c.html">BindingFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingFieldSpec_AddRule~9de72b9035.html">BindingFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingFieldSpec_Count~f7cf6c028c.html">BindingFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingFieldSpec_Validate~4aedf4824f.html">BindingFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingFieldSpec_Project~4970e5380a.html">BindingFieldSpec::Project</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/BindingFieldSpec_Rule~b3f1a9d100.html">BindingFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/BindingFieldSpec_BindingFieldSpec~eb95de1553.html">BindingFieldSpec::BindingFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingFieldSpec_Domain~05e8879118.html">BindingFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingFieldSpec_AddRule~65f535ffbb.html">BindingFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingFieldSpec_Count~92c6a87aca.html">BindingFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingFieldSpec_Validate~3a3d59b10d.html">BindingFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingFieldSpec_Project~111925f9f9.html">BindingFieldSpec::Project</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/BindingFieldSpec_Rule~e53488cf9e.html">BindingFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/BindingFieldSpec_BindingFieldSpec~6b8e6d00de.html">BindingFieldSpec::BindingFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingFieldSpec_Domain~435fe20cde.html">BindingFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingFieldSpec_AddRule~55060838a1.html">BindingFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingFieldSpec_Count~89730cd5f9.html">BindingFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingFieldSpec_Validate~e5c0b1a64f.html">BindingFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingFieldSpec_Project~fcec2168ff.html">BindingFieldSpec::Project</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/BindingFieldSpec_Rule~db71e34f55.html">BindingFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/BindingFieldSpec_BindingFieldSpec~94b00b1a2f.html">BindingFieldSpec::BindingFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingFieldSpec_Domain~ced7cedcb3.html">BindingFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingFieldSpec_AddRule~bd8e603766.html">BindingFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingFieldSpec_Count~94d85c335f.html">BindingFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingFieldSpec_Validate~c27be3b3da.html">BindingFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BindingFieldSpec_Project~34ac8a436b.html">BindingFieldSpec::Project</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

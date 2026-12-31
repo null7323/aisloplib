@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FilterRuleValidator::Normalize（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>FilterRuleValidator::Normalize</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0061_B0070.h</code> · 第 3621 行 · 命名空间 <code>ASL::Extension::B0061</code></p>
+<h2>签名</h2>
+<pre><code>String Normalize(const String&amp; text) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把文本归一化为小写并折叠连续分隔符。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>FilterRuleValidator</code> 实例。 返回类型：<code>String</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>text</code></td><td><code>const String&amp;</code></td><td>源文本。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：归一化文本。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0061_B0070.h&quot;
+
+using ExampleType = ASL::Extension::B0061::FilterRuleValidator;
+ExampleType instance{};
+instance.Normalize(ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>归一化文本。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/FilterRuleValidator_FilterRuleValidator~d0fab3d2ed.html">FilterRuleValidator::FilterRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterRuleValidator_Validate~ca5d723549.html">FilterRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterRuleValidator_Normalize~237b8602cd.html">FilterRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterRuleValidator_Checksum~94d66a9dad.html">FilterRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterRuleValidator_RangeText~c097df6b16.html">FilterRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterRuleValidator_Domain~c1c38897d4.html">FilterRuleValidator::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterRuleValidator_FilterRuleValidator~b2facaf865.html">FilterRuleValidator::FilterRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterRuleValidator_Validate~a009fb0900.html">FilterRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterRuleValidator_Normalize~8a896cfeb4.html">FilterRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterRuleValidator_Checksum~6b1e0e2ce0.html">FilterRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterRuleValidator_RangeText~4c2da1713d.html">FilterRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterRuleValidator_Domain~1b0302c605.html">FilterRuleValidator::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterRuleValidator_FilterRuleValidator~8b853fd2ae.html">FilterRuleValidator::FilterRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterRuleValidator_Validate~b3f16d9235.html">FilterRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterRuleValidator_Normalize~db25b17219.html">FilterRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterRuleValidator_Checksum~0ac604c7a1.html">FilterRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterRuleValidator_RangeText~1d4f1dafa4.html">FilterRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterRuleValidator_Domain~c05955429e.html">FilterRuleValidator::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterRuleValidator_FilterRuleValidator~d28be150a4.html">FilterRuleValidator::FilterRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterRuleValidator_Validate~359a4054ab.html">FilterRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterRuleValidator_Normalize~774a3de422.html">FilterRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterRuleValidator_Checksum~6184ef44d1.html">FilterRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterRuleValidator_RangeText~e2cf0136d4.html">FilterRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterRuleValidator_Domain~954a4d57fb.html">FilterRuleValidator::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

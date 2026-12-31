@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlagWindowMetric::Max（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>FlagWindowMetric::Max</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0121_B0130.h</code> · 第 1414 行 · 命名空间 <code>ASL::Extension::B0121</code></p>
+<h2>签名</h2>
+<pre><code>Float64 Max() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得窗口内最大值。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>FlagWindowMetric</code> 实例。 返回类型：<code>Float64</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Float64</code></li>
+<li><strong>返回说明</strong>：最大值；空窗口为 0。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0121_B0130.h&quot;
+
+using ExampleType = ASL::Extension::B0121::FlagWindowMetric;
+ExampleType instance{};
+instance.Max();</code></pre>
+<h2>预期结果</h2>
+<p>最大值；空窗口为 0。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/FlagWindowMetric_FlagWindowMetric~b6e6ec677f.html">FlagWindowMetric::FlagWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Capacity~ff9b78598d.html">FlagWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Count~cf97fa7943.html">FlagWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Push~dcf77910fd.html">FlagWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Sum~72cbc35dd2.html">FlagWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Average~eac9fc90ea.html">FlagWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Min~be1bb644d1.html">FlagWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Max~07fa399f15.html">FlagWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_TotalPushed~f3c2da240c.html">FlagWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Reset~7d888be881.html">FlagWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Domain~8113892b95.html">FlagWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_FlagWindowMetric~5e74f52982.html">FlagWindowMetric::FlagWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Capacity~4474c2ce41.html">FlagWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Count~687910d8b5.html">FlagWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Push~ab32bb4a4f.html">FlagWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Sum~db76eafb62.html">FlagWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Average~5fe5c038a5.html">FlagWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Min~30ba1dc350.html">FlagWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Max~012f49d897.html">FlagWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_TotalPushed~4c1dded750.html">FlagWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Reset~0c2549bd08.html">FlagWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Domain~804c9da98b.html">FlagWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_FlagWindowMetric~5b12c92c1d.html">FlagWindowMetric::FlagWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Capacity~f08d38791a.html">FlagWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Count~d3ed27cdc1.html">FlagWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Push~05652f05a4.html">FlagWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Sum~e0225ae33a.html">FlagWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Average~420cc3f3d8.html">FlagWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Min~ec3d0902b2.html">FlagWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Max~9b5032f44e.html">FlagWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_TotalPushed~dc7909616e.html">FlagWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Reset~3db9ca5b7c.html">FlagWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Domain~f54f995943.html">FlagWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_FlagWindowMetric~5920bfb6a9.html">FlagWindowMetric::FlagWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Capacity~d07bbb5d66.html">FlagWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Count~3a53011c0d.html">FlagWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Push~3bdccc9a34.html">FlagWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Sum~33dfb90686.html">FlagWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Average~dc13a01f69.html">FlagWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagWindowMetric_Min~ae2cce1069.html">FlagWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JniStringCallAdapter::FailureCount（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>JniStringCallAdapter::FailureCount</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0021_B0030.h</code> · 第 1030 行 · 命名空间 <code>ASL::Bridge::B0021</code></p>
+<h2>签名</h2>
+<pre><code>SizeType FailureCount() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得失败调用次数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>JniStringCallAdapter</code> 实例。 返回类型：<code>SizeType</code>。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：累计失败次数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0021_B0030.h&quot;
+
+using ExampleType = ASL::Bridge::B0021::JniStringCallAdapter;
+ExampleType instance{};
+instance.FailureCount();</code></pre>
+<h2>预期结果</h2>
+<p>累计失败次数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/JniStringCallAdapter_JniStringCallAdapter~62b164e7da.html">JniStringCallAdapter::JniStringCallAdapter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringCallAdapter_FunctionName~20c5484d56.html">JniStringCallAdapter::FunctionName</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringCallAdapter_SuccessCount~9662d27c52.html">JniStringCallAdapter::SuccessCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringCallAdapter_FailureCount~5e1971a2ca.html">JniStringCallAdapter::FailureCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringCallAdapter_Invoke~9ee6e6a024.html">JniStringCallAdapter::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringCallAdapter_InvokeObject~d6635f2abf.html">JniStringCallAdapter::InvokeObject</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringCallAdapter_ResetCounters~87bcaaae21.html">JniStringCallAdapter::ResetCounters</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringCallAdapter_JniStringCallAdapter~167643ac67.html">JniStringCallAdapter::JniStringCallAdapter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringCallAdapter_FunctionName~510f70dc70.html">JniStringCallAdapter::FunctionName</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringCallAdapter_SuccessCount~43fe6af4ff.html">JniStringCallAdapter::SuccessCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringCallAdapter_FailureCount~e37cca219f.html">JniStringCallAdapter::FailureCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringCallAdapter_Invoke~0fa8b4b66b.html">JniStringCallAdapter::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringCallAdapter_InvokeObject~b46468c9ba.html">JniStringCallAdapter::InvokeObject</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringCallAdapter_ResetCounters~80288fee68.html">JniStringCallAdapter::ResetCounters</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringCallAdapter_JniStringCallAdapter~69ed056198.html">JniStringCallAdapter::JniStringCallAdapter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringCallAdapter_FunctionName~c674c3f5ad.html">JniStringCallAdapter::FunctionName</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringCallAdapter_SuccessCount~9eb8aeaca5.html">JniStringCallAdapter::SuccessCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringCallAdapter_FailureCount~5df6fee8dd.html">JniStringCallAdapter::FailureCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringCallAdapter_Invoke~5db80f1a09.html">JniStringCallAdapter::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringCallAdapter_InvokeObject~16caa27c6e.html">JniStringCallAdapter::InvokeObject</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringCallAdapter_ResetCounters~acdc299048.html">JniStringCallAdapter::ResetCounters</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringCallAdapter_JniStringCallAdapter~4d10c5b4e9.html">JniStringCallAdapter::JniStringCallAdapter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringCallAdapter_FunctionName~eb5e0136e5.html">JniStringCallAdapter::FunctionName</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringCallAdapter_SuccessCount~976977730e.html">JniStringCallAdapter::SuccessCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringCallAdapter_FailureCount~1ce61bb78e.html">JniStringCallAdapter::FailureCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringCallAdapter_Invoke~8ebc6d9e72.html">JniStringCallAdapter::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringCallAdapter_InvokeObject~e0e6ee4009.html">JniStringCallAdapter::InvokeObject</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringCallAdapter_ResetCounters~a9ecdac6f1.html">JniStringCallAdapter::ResetCounters</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

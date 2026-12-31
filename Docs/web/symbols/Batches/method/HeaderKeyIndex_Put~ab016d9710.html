@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeaderKeyIndex::Put（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>HeaderKeyIndex::Put</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0171_B0180.h</code> · 第 4826 行 · 命名空间 <code>ASL::Extension::B0171</code></p>
+<h2>签名</h2>
+<pre><code>void Put(const String&amp; key, Int64 value)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>插入或覆盖键值；满容量时淘汰最久未触碰条目。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>HeaderKeyIndex</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>key</code></td><td><code>const String&amp;</code></td><td>键名。</td></tr><tr><td><code>value</code></td><td><code>Int64</code></td><td>整数值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0171_B0180.h&quot;
+
+using ExampleType = ASL::Extension::B0171::HeaderKeyIndex;
+ExampleType instance{};
+instance.Put(ASL::String(&quot;value&quot;), 1);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/HeaderKeyIndex_HeaderKeyIndex~fefba69369.html">HeaderKeyIndex::HeaderKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Capacity~bee93c3896.html">HeaderKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Count~6b433c4438.html">HeaderKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Hits~73c416aab7.html">HeaderKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Misses~357e1e49e5.html">HeaderKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Put~e0821167dc.html">HeaderKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Get~16fbb1001b.html">HeaderKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Remove~72b8f50329.html">HeaderKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Clear~1cd73ebbb6.html">HeaderKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Domain~8f84a07ea8.html">HeaderKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_HeaderKeyIndex~729c98f29b.html">HeaderKeyIndex::HeaderKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Capacity~fc46fe9435.html">HeaderKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Count~50469df318.html">HeaderKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Hits~1baa5a68e9.html">HeaderKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Misses~40fe76a480.html">HeaderKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Put~7d6f5d617a.html">HeaderKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Get~7c124994be.html">HeaderKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Remove~67b0203716.html">HeaderKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Clear~998469b527.html">HeaderKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Domain~6a58d59417.html">HeaderKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_HeaderKeyIndex~545f334461.html">HeaderKeyIndex::HeaderKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Capacity~7721888ada.html">HeaderKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Count~3a77626a31.html">HeaderKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Hits~9820861dbc.html">HeaderKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Misses~599fe46ab8.html">HeaderKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Put~85d0943554.html">HeaderKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Get~edd8dac0f8.html">HeaderKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Remove~b53bbd5835.html">HeaderKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Clear~87184453f5.html">HeaderKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Domain~b4ba3e3301.html">HeaderKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_HeaderKeyIndex~0e9f0a3da5.html">HeaderKeyIndex::HeaderKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Capacity~07287b4d38.html">HeaderKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Count~a3e0630220.html">HeaderKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Hits~bb3b146682.html">HeaderKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Misses~32e8f8671e.html">HeaderKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Put~ab016d9710.html">HeaderKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Get~7f1aea2c76.html">HeaderKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Remove~a04ad73d76.html">HeaderKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Clear~b2071e0494.html">HeaderKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderKeyIndex_Domain~c96b6f6817.html">HeaderKeyIndex::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

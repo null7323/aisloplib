@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LogWindowMetric::LogWindowMetric（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>LogWindowMetric::LogWindowMetric</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0101_B0110.h</code> · 第 5360 行 · 命名空间 <code>ASL::Extension::B0101</code></p>
+<h2>签名</h2>
+<pre><code>explicit LogWindowMetric(SizeType capacity = 114u) noexcept : capacity_(capacity &lt; 114u ? capacity : 114u)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造统计器并指定窗口容量。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>LogWindowMetric</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>capacity</code></td><td><code>SizeType</code></td><td>窗口容量（不超过类型上限）。（默认 <code>114u</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0101_B0110.h&quot;
+
+ASL::Extension::B0101::LogWindowMetric instance();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/LogWindowMetric_LogWindowMetric~4e2e23bf09.html">LogWindowMetric::LogWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Capacity~1245e6861e.html">LogWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Count~9825276d64.html">LogWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Push~db4ebc98ad.html">LogWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Sum~2d57fd6faf.html">LogWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Average~20144db9e3.html">LogWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Min~e21d65820e.html">LogWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Max~be6f85e053.html">LogWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_TotalPushed~36fb7675c7.html">LogWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Reset~87d9109ef2.html">LogWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Domain~820454c504.html">LogWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_LogWindowMetric~f706797225.html">LogWindowMetric::LogWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Capacity~6c84876ae5.html">LogWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Count~b15c0c1ac7.html">LogWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Push~633564468d.html">LogWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Sum~7ba46eb766.html">LogWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Average~1535e6ec99.html">LogWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Min~64fe07df99.html">LogWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Max~90e0393d9e.html">LogWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_TotalPushed~1cf95f0440.html">LogWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Reset~db07f7a167.html">LogWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Domain~3342fd4f22.html">LogWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_LogWindowMetric~91ffe1178d.html">LogWindowMetric::LogWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Capacity~8045ea59dd.html">LogWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Count~bf11fb2881.html">LogWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Push~39b18f30dc.html">LogWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Sum~036a88a920.html">LogWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Average~6cf0ca2439.html">LogWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Min~b6adf940e3.html">LogWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Max~2193aa0a5a.html">LogWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_TotalPushed~a79ec1734c.html">LogWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Reset~eea32b1903.html">LogWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Domain~c5a96d4c85.html">LogWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_LogWindowMetric~3d9924d2eb.html">LogWindowMetric::LogWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Capacity~fe8ca02bb6.html">LogWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Count~8fd74cad74.html">LogWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Push~a8aa36e059.html">LogWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Sum~a7fadb22e7.html">LogWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Average~8c2445d155.html">LogWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogWindowMetric_Min~4288e63be5.html">LogWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

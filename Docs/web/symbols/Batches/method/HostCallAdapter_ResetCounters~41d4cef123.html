@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HostCallAdapter::ResetCounters（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>HostCallAdapter::ResetCounters</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0191_B0200.h</code> · 第 6336 行 · 命名空间 <code>ASL::Bridge::B0191</code></p>
+<h2>签名</h2>
+<pre><code>void ResetCounters() noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>重置成功与失败计数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>HostCallAdapter</code> 实例。 返回类型：<code>void</code>。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0191_B0200.h&quot;
+
+using ExampleType = ASL::Bridge::B0191::HostCallAdapter;
+ExampleType instance{};
+instance.ResetCounters();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/HostCallAdapter_HostCallAdapter~43e5939821.html">HostCallAdapter::HostCallAdapter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostCallAdapter_FunctionName~8d44eaf889.html">HostCallAdapter::FunctionName</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostCallAdapter_SuccessCount~5071447609.html">HostCallAdapter::SuccessCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostCallAdapter_FailureCount~b7717b1db8.html">HostCallAdapter::FailureCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostCallAdapter_Invoke~e9b5f555d9.html">HostCallAdapter::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostCallAdapter_InvokeObject~92d6ec2e31.html">HostCallAdapter::InvokeObject</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostCallAdapter_ResetCounters~9c4746723f.html">HostCallAdapter::ResetCounters</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostCallAdapter_HostCallAdapter~8b3f9d0664.html">HostCallAdapter::HostCallAdapter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostCallAdapter_FunctionName~e390dcfc95.html">HostCallAdapter::FunctionName</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostCallAdapter_SuccessCount~d1eb18935d.html">HostCallAdapter::SuccessCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostCallAdapter_FailureCount~90c56b32c6.html">HostCallAdapter::FailureCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostCallAdapter_Invoke~181657f7cf.html">HostCallAdapter::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostCallAdapter_InvokeObject~924b4060cc.html">HostCallAdapter::InvokeObject</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostCallAdapter_ResetCounters~836c5cb9c7.html">HostCallAdapter::ResetCounters</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostCallAdapter_HostCallAdapter~ba08db6378.html">HostCallAdapter::HostCallAdapter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostCallAdapter_FunctionName~a1290b1ec0.html">HostCallAdapter::FunctionName</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostCallAdapter_SuccessCount~2910b863a1.html">HostCallAdapter::SuccessCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostCallAdapter_FailureCount~06c5f40332.html">HostCallAdapter::FailureCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostCallAdapter_Invoke~d89ca6f757.html">HostCallAdapter::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostCallAdapter_InvokeObject~1a0778b157.html">HostCallAdapter::InvokeObject</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostCallAdapter_ResetCounters~7b73efe6c1.html">HostCallAdapter::ResetCounters</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostCallAdapter_HostCallAdapter~dd86d9c3ff.html">HostCallAdapter::HostCallAdapter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostCallAdapter_FunctionName~348f93dc15.html">HostCallAdapter::FunctionName</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostCallAdapter_SuccessCount~e56fddd169.html">HostCallAdapter::SuccessCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostCallAdapter_FailureCount~73e7c63d8e.html">HostCallAdapter::FailureCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostCallAdapter_Invoke~7f6e0b3614.html">HostCallAdapter::Invoke</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostCallAdapter_InvokeObject~cfecadd364.html">HostCallAdapter::InvokeObject</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostCallAdapter_ResetCounters~41d4cef123.html">HostCallAdapter::ResetCounters</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

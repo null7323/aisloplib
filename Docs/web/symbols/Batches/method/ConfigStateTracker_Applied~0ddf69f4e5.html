@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConfigStateTracker::Applied（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ConfigStateTracker::Applied</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0171_B0180.h</code> · 第 1302 行 · 命名空间 <code>ASL::Extension::B0171</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Applied() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得累计成功转移次数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ConfigStateTracker</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：转移次数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0171_B0180.h&quot;
+
+using ExampleType = ASL::Extension::B0171::ConfigStateTracker;
+ExampleType instance{};
+instance.Applied();</code></pre>
+<h2>预期结果</h2>
+<p>转移次数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/ConfigStateTracker_ConfigStateTracker~4a96161351.html">ConfigStateTracker::ConfigStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_AddTransition~08160056ba.html">ConfigStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_Trigger~83625a5e05.html">ConfigStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_State~32a55d3dd1.html">ConfigStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_HistoryCount~29718a1e12.html">ConfigStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_Applied~e7f1c1db1a.html">ConfigStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_HistoryAt~23132bf499.html">ConfigStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_Reset~5be01222e8.html">ConfigStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_Domain~114289a842.html">ConfigStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_ConfigStateTracker~3529c0b608.html">ConfigStateTracker::ConfigStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_AddTransition~33a15e27b6.html">ConfigStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_Trigger~63dcab98d3.html">ConfigStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_State~a9a8628a5d.html">ConfigStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_HistoryCount~16423a4d47.html">ConfigStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_Applied~2b1c0ed9a0.html">ConfigStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_HistoryAt~f7c4304c00.html">ConfigStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_Reset~4964b22444.html">ConfigStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_Domain~030c91fc3e.html">ConfigStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_ConfigStateTracker~22b9440c31.html">ConfigStateTracker::ConfigStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_AddTransition~40de991d12.html">ConfigStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_Trigger~1ff49df2cd.html">ConfigStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_State~234f2b20a0.html">ConfigStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_HistoryCount~f15e842edf.html">ConfigStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_Applied~fd7a139321.html">ConfigStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_HistoryAt~2a558f6f05.html">ConfigStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_Reset~0a74d468a4.html">ConfigStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_Domain~a65036654b.html">ConfigStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_ConfigStateTracker~c26a04454b.html">ConfigStateTracker::ConfigStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_AddTransition~66e3788a30.html">ConfigStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_Trigger~8a0c6570c8.html">ConfigStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_State~e8e3723bd3.html">ConfigStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_HistoryCount~9406527dc1.html">ConfigStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_Applied~0ddf69f4e5.html">ConfigStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_HistoryAt~51c2b0a8c1.html">ConfigStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_Reset~144197b476.html">ConfigStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigStateTracker_Domain~4d4a449f30.html">ConfigStateTracker::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

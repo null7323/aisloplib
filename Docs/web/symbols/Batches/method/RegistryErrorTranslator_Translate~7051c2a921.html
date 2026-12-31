@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RegistryErrorTranslator::Translate（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RegistryErrorTranslator::Translate</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0131_B0140.h</code> · 第 4290 行 · 命名空间 <code>ASL::Bridge::B0131</code></p>
+<h2>签名</h2>
+<pre><code>BridgeStatus Translate(Int32 foreignCode) const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把外部错误码翻译为桥接状态码。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>RegistryErrorTranslator</code> 实例。 返回类型：<code>BridgeStatus</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>foreignCode</code></td><td><code>Int32</code></td><td>外部错误码。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>BridgeStatus</code></li>
+<li><strong>返回说明</strong>：未登记时返回 RuntimeError。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0131_B0140.h&quot;
+
+using ExampleType = ASL::Bridge::B0131::RegistryErrorTranslator;
+ExampleType instance{};
+instance.Translate(1);</code></pre>
+<h2>预期结果</h2>
+<p>未登记时返回 RuntimeError。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/RegistryErrorTranslator_AddMapping~9dd7b50096.html">RegistryErrorTranslator::AddMapping</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryErrorTranslator_Translate~4364c043dc.html">RegistryErrorTranslator::Translate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryErrorTranslator_Reverse~170bb0e9a6.html">RegistryErrorTranslator::Reverse</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryErrorTranslator_Decorate~45521ea178.html">RegistryErrorTranslator::Decorate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryErrorTranslator_Count~04518e9039.html">RegistryErrorTranslator::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryErrorTranslator_AddMapping~a9f70e354a.html">RegistryErrorTranslator::AddMapping</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryErrorTranslator_Translate~f01e6c3c8e.html">RegistryErrorTranslator::Translate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryErrorTranslator_Reverse~b1b4c78b52.html">RegistryErrorTranslator::Reverse</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryErrorTranslator_Decorate~56adab5e4d.html">RegistryErrorTranslator::Decorate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryErrorTranslator_Count~39d63a7392.html">RegistryErrorTranslator::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryErrorTranslator_AddMapping~f93cca338d.html">RegistryErrorTranslator::AddMapping</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryErrorTranslator_Translate~7051c2a921.html">RegistryErrorTranslator::Translate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryErrorTranslator_Reverse~6b69aae3f7.html">RegistryErrorTranslator::Reverse</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryErrorTranslator_Decorate~886ffabd2e.html">RegistryErrorTranslator::Decorate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryErrorTranslator_Count~644c057caa.html">RegistryErrorTranslator::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryErrorTranslator_AddMapping~755c70236a.html">RegistryErrorTranslator::AddMapping</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryErrorTranslator_Translate~1c0cb9b69e.html">RegistryErrorTranslator::Translate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryErrorTranslator_Reverse~1ba2ca3b92.html">RegistryErrorTranslator::Reverse</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryErrorTranslator_Decorate~3e398c90c5.html">RegistryErrorTranslator::Decorate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RegistryErrorTranslator_Count~7d7e80cb4f.html">RegistryErrorTranslator::Count</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

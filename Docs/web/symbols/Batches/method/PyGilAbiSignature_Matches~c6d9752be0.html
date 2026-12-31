@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PyGilAbiSignature::Matches（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>PyGilAbiSignature::Matches</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0111_B0120.h</code> · 第 465 行 · 命名空间 <code>ASL::Bridge::B0111</code></p>
+<h2>签名</h2>
+<pre><code>bool Matches(const BridgeFunctionDescriptor&amp; descriptor) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>判断是否与描述符合规（函数名、参数与返回类型一致）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>PyGilAbiSignature</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>descriptor</code></td><td><code>const BridgeFunctionDescriptor&amp;</code></td><td>注册表描述符。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：兼容返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0111_B0120.h&quot;
+
+using ExampleType = ASL::Bridge::B0111::PyGilAbiSignature;
+ExampleType instance{};
+instance.Matches([](const auto&amp; a, const auto&amp; b) { return a &lt; b; });</code></pre>
+<h2>预期结果</h2>
+<p>兼容返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/PyGilAbiSignature_PyGilAbiSignature~3a5d7739cb.html">PyGilAbiSignature::PyGilAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_PyGilAbiSignature~a079c296f5.html">PyGilAbiSignature::PyGilAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_AddParameter~44c60400a1.html">PyGilAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_Name~ec7fbd524a.html">PyGilAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_Arity~97c6a2047e.html">PyGilAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_ReturnType~afc03b15c3.html">PyGilAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_Fingerprint~a01a052fe5.html">PyGilAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_Matches~62a17a3f42.html">PyGilAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_ToText~dd2c84f66d.html">PyGilAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_PyGilAbiSignature~849c5a91c1.html">PyGilAbiSignature::PyGilAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_PyGilAbiSignature~a40dc9ecd1.html">PyGilAbiSignature::PyGilAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_AddParameter~b3e95331fa.html">PyGilAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_Name~f7500afd91.html">PyGilAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_Arity~fe7fe591a6.html">PyGilAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_ReturnType~50e429a2ef.html">PyGilAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_Fingerprint~c412d83222.html">PyGilAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_Matches~1028d77472.html">PyGilAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_ToText~06cbe968af.html">PyGilAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_PyGilAbiSignature~6da8b8c124.html">PyGilAbiSignature::PyGilAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_PyGilAbiSignature~79cb287896.html">PyGilAbiSignature::PyGilAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_AddParameter~f3cc281155.html">PyGilAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_Name~e71b60df79.html">PyGilAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_Arity~34eaf88cb7.html">PyGilAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_ReturnType~b5929306f5.html">PyGilAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_Fingerprint~21bfc6e79a.html">PyGilAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_Matches~c6d9752be0.html">PyGilAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_ToText~87394f4840.html">PyGilAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_PyGilAbiSignature~f47e927b85.html">PyGilAbiSignature::PyGilAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_PyGilAbiSignature~cb811593b2.html">PyGilAbiSignature::PyGilAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_AddParameter~1b9f0a5c70.html">PyGilAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_Name~bb36ed7d62.html">PyGilAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_Arity~d20511bc4a.html">PyGilAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_ReturnType~12347d64f5.html">PyGilAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_Fingerprint~728237b46a.html">PyGilAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_Matches~83cf7a15fb.html">PyGilAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyGilAbiSignature_ToText~e9b12ae237.html">PyGilAbiSignature::ToText</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

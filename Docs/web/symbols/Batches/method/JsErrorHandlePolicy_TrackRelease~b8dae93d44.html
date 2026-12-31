@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JsErrorHandlePolicy::TrackRelease（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>JsErrorHandlePolicy::TrackRelease</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0011_B0020.h</code> · 第 2635 行 · 命名空间 <code>ASL::Bridge::B0011</code></p>
+<h2>签名</h2>
+<pre><code>bool TrackRelease(BridgeHandle handle) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>记录一次句柄释放。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>JsErrorHandlePolicy</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>handle</code></td><td><code>BridgeHandle</code></td><td>被释放句柄。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：确实减少活跃计数返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0011_B0020.h&quot;
+
+using ExampleType = ASL::Bridge::B0011::JsErrorHandlePolicy;
+ExampleType instance{};
+instance.TrackRelease(BridgeHandle{});</code></pre>
+<h2>预期结果</h2>
+<p>确实减少活跃计数返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/JsErrorHandlePolicy_JsErrorHandlePolicy~038ae57069.html">JsErrorHandlePolicy::JsErrorHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_MaxLive~784e4d28db.html">JsErrorHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_Live~8b4da83231.html">JsErrorHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_AllowCreate~3bb9606e4a.html">JsErrorHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_TrackCreate~01c0592470.html">JsErrorHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_TrackRelease~b8dae93d44.html">JsErrorHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_TotalCreated~1c6f5d0b7f.html">JsErrorHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_LastHandle~a1c05be0c9.html">JsErrorHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_JsErrorHandlePolicy~12341bccef.html">JsErrorHandlePolicy::JsErrorHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_MaxLive~2343a9e33e.html">JsErrorHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_Live~8282ec7bda.html">JsErrorHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_AllowCreate~64dfdebbfc.html">JsErrorHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_TrackCreate~6483d0067a.html">JsErrorHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_TrackRelease~a692707144.html">JsErrorHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_TotalCreated~e01c5b04ed.html">JsErrorHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_LastHandle~286cfc8c1f.html">JsErrorHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_JsErrorHandlePolicy~8f97f09599.html">JsErrorHandlePolicy::JsErrorHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_MaxLive~a8e69ff135.html">JsErrorHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_Live~3369f0825a.html">JsErrorHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_AllowCreate~5bbd3d6413.html">JsErrorHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_TrackCreate~48a753777e.html">JsErrorHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_TrackRelease~7200e36b73.html">JsErrorHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_TotalCreated~47a49ae3a0.html">JsErrorHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_LastHandle~2a738ed98e.html">JsErrorHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_JsErrorHandlePolicy~c2caf2582e.html">JsErrorHandlePolicy::JsErrorHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_MaxLive~92bd96f296.html">JsErrorHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_Live~59017ceac4.html">JsErrorHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_AllowCreate~6814a49f86.html">JsErrorHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_TrackCreate~c73304bf42.html">JsErrorHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_TrackRelease~ad4814c60b.html">JsErrorHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_TotalCreated~9be232e214.html">JsErrorHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsErrorHandlePolicy_LastHandle~778b6940ac.html">JsErrorHandlePolicy::LastHandle</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

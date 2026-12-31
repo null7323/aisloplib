@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HeaderWindowMetric::HeaderWindowMetric（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>HeaderWindowMetric::HeaderWindowMetric</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0171_B0180.h</code> · 第 4693 行 · 命名空间 <code>ASL::Extension::B0171</code></p>
+<h2>签名</h2>
+<pre><code>explicit HeaderWindowMetric(SizeType capacity = 412u) noexcept : capacity_(capacity &lt; 412u ? capacity : 412u)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造统计器并指定窗口容量。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>HeaderWindowMetric</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>capacity</code></td><td><code>SizeType</code></td><td>窗口容量（不超过类型上限）。（默认 <code>412u</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0171_B0180.h&quot;
+
+ASL::Extension::B0171::HeaderWindowMetric instance();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/HeaderWindowMetric_HeaderWindowMetric~4e0b5b6a06.html">HeaderWindowMetric::HeaderWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Capacity~477c9fbddd.html">HeaderWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Count~b53ea0c8df.html">HeaderWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Push~9af0354f96.html">HeaderWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Sum~98623a3e05.html">HeaderWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Average~544a256c61.html">HeaderWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Min~596d137946.html">HeaderWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Max~6009641cde.html">HeaderWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_TotalPushed~9d1b9ee44b.html">HeaderWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Reset~6151527444.html">HeaderWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Domain~3cf632c534.html">HeaderWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_HeaderWindowMetric~09c2b4a831.html">HeaderWindowMetric::HeaderWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Capacity~b56d88d822.html">HeaderWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Count~96d303c748.html">HeaderWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Push~3fe82da154.html">HeaderWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Sum~443a1a01c2.html">HeaderWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Average~26774a42b9.html">HeaderWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Min~4309ce663a.html">HeaderWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Max~48872f51d3.html">HeaderWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_TotalPushed~02a1a71870.html">HeaderWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Reset~bbf2efeb6c.html">HeaderWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Domain~a7c43a2e78.html">HeaderWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_HeaderWindowMetric~65041a2370.html">HeaderWindowMetric::HeaderWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Capacity~665f34cbfb.html">HeaderWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Count~6b79fd7eaa.html">HeaderWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Push~9f89bc1771.html">HeaderWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Sum~53dd6c4550.html">HeaderWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Average~216a6c3552.html">HeaderWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Min~7d947e24a1.html">HeaderWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Max~11ce02e102.html">HeaderWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_TotalPushed~4ba7963804.html">HeaderWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Reset~3aa796e6c0.html">HeaderWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Domain~107719e6d9.html">HeaderWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_HeaderWindowMetric~38936e274e.html">HeaderWindowMetric::HeaderWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Capacity~34b491e228.html">HeaderWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Count~62a32fe204.html">HeaderWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Push~9ec6a5dd48.html">HeaderWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Sum~c05e108e62.html">HeaderWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Average~54d73676a9.html">HeaderWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HeaderWindowMetric_Min~2ad0c5d8bd.html">HeaderWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

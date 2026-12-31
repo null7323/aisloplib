@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HostValueCodec::Encode（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>HostValueCodec::Encode</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0141_B0150.h</code> · 第 3797 行 · 命名空间 <code>ASL::Bridge::B0141</code></p>
+<h2>签名</h2>
+<pre><code>String Encode(const BridgeValue&amp; value, BridgeError&amp; error) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把中立值编码为带域前缀与 FNV-1a 校验和 的帧文本。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>HostValueCodec</code> 实例。 返回类型：<code>String</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>const BridgeValue&amp;</code></td><td>源值。</td></tr><tr><td><code>error</code></td><td><code>BridgeError&amp;</code></td><td>错误输出。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：形如 &quot;host::len::crc::json&quot; 的文本；失败返回空串。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0141_B0150.h&quot;
+
+ASL::BridgeError error{};
+using ExampleType = ASL::Bridge::B0141::HostValueCodec;
+ExampleType instance{};
+instance.Encode({}, error);</code></pre>
+<h2>预期结果</h2>
+<p>形如 &quot;host::len::crc::json&quot; 的文本；失败返回空串。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/HostValueCodec_HostValueCodec~370350c8d8.html">HostValueCodec::HostValueCodec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostValueCodec_Domain~da2023dc8f.html">HostValueCodec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostValueCodec_Limit~6d58c60917.html">HostValueCodec::Limit</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostValueCodec_Encode~a6763d2337.html">HostValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostValueCodec_Decode~c8cca20be9.html">HostValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostValueCodec_Checksum~c7a42b5895.html">HostValueCodec::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostValueCodec_HostValueCodec~f38c4210ad.html">HostValueCodec::HostValueCodec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostValueCodec_Domain~2094762541.html">HostValueCodec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostValueCodec_Limit~77931057c5.html">HostValueCodec::Limit</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostValueCodec_Encode~5388808b1d.html">HostValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostValueCodec_Decode~a7a69e2035.html">HostValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostValueCodec_Checksum~e5e1e9f331.html">HostValueCodec::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostValueCodec_HostValueCodec~518fca95cc.html">HostValueCodec::HostValueCodec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostValueCodec_Domain~4fda88e0ba.html">HostValueCodec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostValueCodec_Limit~cd40cac713.html">HostValueCodec::Limit</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostValueCodec_Encode~e272606265.html">HostValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostValueCodec_Decode~8d1a654247.html">HostValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostValueCodec_Checksum~7d59667398.html">HostValueCodec::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostValueCodec_HostValueCodec~a46979f311.html">HostValueCodec::HostValueCodec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostValueCodec_Domain~a3f044c975.html">HostValueCodec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostValueCodec_Limit~d5c1b887dc.html">HostValueCodec::Limit</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostValueCodec_Encode~3d14440e5a.html">HostValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostValueCodec_Decode~60a1b9113c.html">HostValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostValueCodec_Checksum~6e632f8689.html">HostValueCodec::Checksum</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

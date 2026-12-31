@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JniStringAbiSignature::ReturnType（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>JniStringAbiSignature::ReturnType</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0181_B0190.h</code> · 第 438 行 · 命名空间 <code>ASL::Bridge::B0181</code></p>
+<h2>签名</h2>
+<pre><code>BridgeValueKind ReturnType() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得返回类型。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>JniStringAbiSignature</code> 实例。 返回类型：<code>BridgeValueKind</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>BridgeValueKind</code></li>
+<li><strong>返回说明</strong>：返回类型标签。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0181_B0190.h&quot;
+
+using ExampleType = ASL::Bridge::B0181::JniStringAbiSignature;
+ExampleType instance{};
+instance.ReturnType();</code></pre>
+<h2>预期结果</h2>
+<p>返回类型标签。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/JniStringAbiSignature_JniStringAbiSignature~a3f2b6b358.html">JniStringAbiSignature::JniStringAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_JniStringAbiSignature~3e984430ce.html">JniStringAbiSignature::JniStringAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_AddParameter~d4f58a6be8.html">JniStringAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_Name~7e46e35021.html">JniStringAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_Arity~dea4e1f761.html">JniStringAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_ReturnType~ff6350d0f8.html">JniStringAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_Fingerprint~7b14429094.html">JniStringAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_Matches~c32b38fa8e.html">JniStringAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_ToText~078b5752d3.html">JniStringAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_JniStringAbiSignature~7f1d43001e.html">JniStringAbiSignature::JniStringAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_JniStringAbiSignature~4636deabe2.html">JniStringAbiSignature::JniStringAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_AddParameter~d8df116449.html">JniStringAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_Name~27a0fc6dd3.html">JniStringAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_Arity~a424eef6b9.html">JniStringAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_ReturnType~af2ddf5ca1.html">JniStringAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_Fingerprint~14bbaa9543.html">JniStringAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_Matches~906ac3e717.html">JniStringAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_ToText~b51b2f72ba.html">JniStringAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_JniStringAbiSignature~1310898108.html">JniStringAbiSignature::JniStringAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_JniStringAbiSignature~fd3e276ea4.html">JniStringAbiSignature::JniStringAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_AddParameter~9d365b6079.html">JniStringAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_Name~7b47aac375.html">JniStringAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_Arity~5fcd842277.html">JniStringAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_ReturnType~fe007bc77f.html">JniStringAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_Fingerprint~805884ebbc.html">JniStringAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_Matches~f836c2aaa3.html">JniStringAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_ToText~9facd1e1a1.html">JniStringAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_JniStringAbiSignature~d4f3c7c32f.html">JniStringAbiSignature::JniStringAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_JniStringAbiSignature~2de3641a38.html">JniStringAbiSignature::JniStringAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_AddParameter~ded4d7f024.html">JniStringAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_Name~91125dffcf.html">JniStringAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_Arity~e7aca61e14.html">JniStringAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_ReturnType~8b73fb9b3c.html">JniStringAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_Fingerprint~10d1c6a605.html">JniStringAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_Matches~80864fed64.html">JniStringAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JniStringAbiSignature_ToText~9f101c31e0.html">JniStringAbiSignature::ToText</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

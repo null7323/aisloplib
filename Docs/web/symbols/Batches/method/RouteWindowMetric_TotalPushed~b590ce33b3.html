@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RouteWindowMetric::TotalPushed（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RouteWindowMetric::TotalPushed</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0071_B0080.h</code> · 第 2095 行 · 命名空间 <code>ASL::Extension::B0071</code></p>
+<h2>签名</h2>
+<pre><code>SizeType TotalPushed() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得累计压入样本总数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>RouteWindowMetric</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：总数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0071_B0080.h&quot;
+
+using ExampleType = ASL::Extension::B0071::RouteWindowMetric;
+ExampleType instance{};
+instance.TotalPushed();</code></pre>
+<h2>预期结果</h2>
+<p>总数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/RouteWindowMetric_RouteWindowMetric~f4505b8f5f.html">RouteWindowMetric::RouteWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Capacity~d57904ee4f.html">RouteWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Count~d251e6f226.html">RouteWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Push~f8ef06be61.html">RouteWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Sum~e9cf095cc5.html">RouteWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Average~1557f0dfcc.html">RouteWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Min~df2b5323f1.html">RouteWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Max~2988399925.html">RouteWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_TotalPushed~d3d539605c.html">RouteWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Reset~9f15da8b0d.html">RouteWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Domain~adb1b97424.html">RouteWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_RouteWindowMetric~c9758d2809.html">RouteWindowMetric::RouteWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Capacity~2ef2914b85.html">RouteWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Count~94e30ce938.html">RouteWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Push~ca272f419f.html">RouteWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Sum~1632533c0f.html">RouteWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Average~21a72b38b9.html">RouteWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Min~e70f08ac87.html">RouteWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Max~d94af9295e.html">RouteWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_TotalPushed~b590ce33b3.html">RouteWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Reset~9ff71d7f9b.html">RouteWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Domain~531073f35c.html">RouteWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_RouteWindowMetric~b267baca92.html">RouteWindowMetric::RouteWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Capacity~12e47db3e9.html">RouteWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Count~9114afdd00.html">RouteWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Push~54d8c86728.html">RouteWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Sum~19d5c0e371.html">RouteWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Average~ef1fe8dbe1.html">RouteWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Min~0f18650c3c.html">RouteWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Max~32d177625f.html">RouteWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_TotalPushed~f867a4d4f5.html">RouteWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Reset~731da6e409.html">RouteWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Domain~1328b07079.html">RouteWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_RouteWindowMetric~81a3752efc.html">RouteWindowMetric::RouteWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Capacity~fb6c95bb86.html">RouteWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Count~658627c9de.html">RouteWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Push~a45d9e7b78.html">RouteWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Sum~10fab800b2.html">RouteWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Average~35f37f3f41.html">RouteWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RouteWindowMetric_Min~371db1be25.html">RouteWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

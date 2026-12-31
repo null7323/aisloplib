@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PyModuleHandlePolicy::TotalCreated（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>PyModuleHandlePolicy::TotalCreated</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0161_B0170.h</code> · 第 1141 行 · 命名空间 <code>ASL::Bridge::B0161</code></p>
+<h2>签名</h2>
+<pre><code>SizeType TotalCreated() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得累计分配次数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>PyModuleHandlePolicy</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：分配总数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0161_B0170.h&quot;
+
+using ExampleType = ASL::Bridge::B0161::PyModuleHandlePolicy;
+ExampleType instance{};
+instance.TotalCreated();</code></pre>
+<h2>预期结果</h2>
+<p>分配总数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/PyModuleHandlePolicy_PyModuleHandlePolicy~0a92ae12e1.html">PyModuleHandlePolicy::PyModuleHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_MaxLive~8c4abf555e.html">PyModuleHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_Live~b26ca4764c.html">PyModuleHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_AllowCreate~6e8e81fdc5.html">PyModuleHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_TrackCreate~9139aab3c1.html">PyModuleHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_TrackRelease~2b43ddc3f7.html">PyModuleHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_TotalCreated~c8c2f6ccbd.html">PyModuleHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_LastHandle~ee19f71f32.html">PyModuleHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_PyModuleHandlePolicy~5ed9499daa.html">PyModuleHandlePolicy::PyModuleHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_MaxLive~0e8ebc7978.html">PyModuleHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_Live~c9c7f7d723.html">PyModuleHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_AllowCreate~4d980b53be.html">PyModuleHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_TrackCreate~302c4bcca5.html">PyModuleHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_TrackRelease~ce169bfc7f.html">PyModuleHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_TotalCreated~ecd9180314.html">PyModuleHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_LastHandle~a5f772c156.html">PyModuleHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_PyModuleHandlePolicy~eb16e6735a.html">PyModuleHandlePolicy::PyModuleHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_MaxLive~df5d4d9202.html">PyModuleHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_Live~b9a873d7da.html">PyModuleHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_AllowCreate~dd48373114.html">PyModuleHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_TrackCreate~b650f36df8.html">PyModuleHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_TrackRelease~8af6d95851.html">PyModuleHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_TotalCreated~24ed879ae0.html">PyModuleHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_LastHandle~117bd7be11.html">PyModuleHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_PyModuleHandlePolicy~6ddb647015.html">PyModuleHandlePolicy::PyModuleHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_MaxLive~e96cc64bb5.html">PyModuleHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_Live~1cadd9714c.html">PyModuleHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_AllowCreate~1bff21e97b.html">PyModuleHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_TrackCreate~ee52e091b5.html">PyModuleHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_TrackRelease~d23a13746c.html">PyModuleHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_TotalCreated~e0ed868abb.html">PyModuleHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyModuleHandlePolicy_LastHandle~4060d47515.html">PyModuleHandlePolicy::LastHandle</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

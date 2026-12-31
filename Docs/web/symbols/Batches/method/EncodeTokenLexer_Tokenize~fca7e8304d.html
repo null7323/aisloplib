@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EncodeTokenLexer::Tokenize（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>EncodeTokenLexer::Tokenize</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0041_B0050.h</code> · 第 2362 行 · 命名空间 <code>ASL::Extension::B0041</code></p>
+<h2>签名</h2>
+<pre><code>std::vector&lt;String&gt; Tokenize(const String&amp; line) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把单行文本切分为最多 limit 个空白分隔的词元。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>EncodeTokenLexer</code> 实例。 返回类型：<code>std::vector&lt;String&gt;</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>line</code></td><td><code>const String&amp;</code></td><td>输入行。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>std::vector&lt;String&gt;</code></li>
+<li><strong>返回说明</strong>：词元列表。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0041_B0050.h&quot;
+
+using ExampleType = ASL::Extension::B0041::EncodeTokenLexer;
+ExampleType instance{};
+instance.Tokenize(ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>词元列表。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/EncodeTokenLexer_EncodeTokenLexer~478263c8ad.html">EncodeTokenLexer::EncodeTokenLexer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeTokenLexer_Separator~91ae311a38.html">EncodeTokenLexer::Separator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeTokenLexer_Tokenize~fca7e8304d.html">EncodeTokenLexer::Tokenize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeTokenLexer_ParsePair~cbbfb15a2a.html">EncodeTokenLexer::ParsePair</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeTokenLexer_Trim~ef21edc8ce.html">EncodeTokenLexer::Trim</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeTokenLexer_Domain~b3580ec0f9.html">EncodeTokenLexer::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeTokenLexer_EncodeTokenLexer~6fdeb326e1.html">EncodeTokenLexer::EncodeTokenLexer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeTokenLexer_Separator~a953c20438.html">EncodeTokenLexer::Separator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeTokenLexer_Tokenize~aaea5e4242.html">EncodeTokenLexer::Tokenize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeTokenLexer_ParsePair~9b2047d048.html">EncodeTokenLexer::ParsePair</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeTokenLexer_Trim~200493c2d3.html">EncodeTokenLexer::Trim</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeTokenLexer_Domain~476953d652.html">EncodeTokenLexer::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeTokenLexer_EncodeTokenLexer~a786e7be19.html">EncodeTokenLexer::EncodeTokenLexer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeTokenLexer_Separator~3c89b894b1.html">EncodeTokenLexer::Separator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeTokenLexer_Tokenize~3307675efd.html">EncodeTokenLexer::Tokenize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeTokenLexer_ParsePair~07c44d7e4c.html">EncodeTokenLexer::ParsePair</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeTokenLexer_Trim~e2a2673c3e.html">EncodeTokenLexer::Trim</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeTokenLexer_Domain~5f18ab1278.html">EncodeTokenLexer::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeTokenLexer_EncodeTokenLexer~2e8a6a7cfd.html">EncodeTokenLexer::EncodeTokenLexer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeTokenLexer_Separator~04d3dfb32d.html">EncodeTokenLexer::Separator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeTokenLexer_Tokenize~6c6c088f0a.html">EncodeTokenLexer::Tokenize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeTokenLexer_ParsePair~5d8d4e0c12.html">EncodeTokenLexer::ParsePair</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeTokenLexer_Trim~9470f21ebc.html">EncodeTokenLexer::Trim</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeTokenLexer_Domain~d9ea702f6a.html">EncodeTokenLexer::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

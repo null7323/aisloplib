@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LogScheduleQueue::Pop（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>LogScheduleQueue::Pop</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0001_B0010.h</code> · 第 4470 行 · 命名空间 <code>ASL::Extension::B0001</code></p>
+<h2>签名</h2>
+<pre><code>bool Pop(Task&amp; output)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按截止时间弹出最早任务。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>LogScheduleQueue</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>output</code></td><td><code>Task&amp;</code></td><td>输出任务。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：队列非空返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0001_B0010.h&quot;
+
+ASL::Task output{};
+using ExampleType = ASL::Extension::B0001::LogScheduleQueue;
+ExampleType instance{};
+instance.Pop(output);</code></pre>
+<h2>预期结果</h2>
+<p>队列非空返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/type/LogScheduleQueue_Task~7530627187.html">LogScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/LogScheduleQueue_LogScheduleQueue~abc62e315e.html">LogScheduleQueue::LogScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogScheduleQueue_Count~26e8910554.html">LogScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogScheduleQueue_Capacity~4367e14c6c.html">LogScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogScheduleQueue_Push~e2709044dc.html">LogScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogScheduleQueue_Pop~49e1ac63a4.html">LogScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogScheduleQueue_Due~f86dcbb88a.html">LogScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogScheduleQueue_Clear~a562914c06.html">LogScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/LogScheduleQueue_Task~d1043aa798.html">LogScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/LogScheduleQueue_LogScheduleQueue~7989a1a6c6.html">LogScheduleQueue::LogScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogScheduleQueue_Count~9cb692580e.html">LogScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogScheduleQueue_Capacity~2c84485e96.html">LogScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogScheduleQueue_Push~15b2d8fad9.html">LogScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogScheduleQueue_Pop~94e0fc87b0.html">LogScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogScheduleQueue_Due~11af516ee8.html">LogScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogScheduleQueue_Clear~c2d26b670d.html">LogScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/LogScheduleQueue_Task~f0736238e7.html">LogScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/LogScheduleQueue_LogScheduleQueue~4ec7037ffc.html">LogScheduleQueue::LogScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogScheduleQueue_Count~2ce616845f.html">LogScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogScheduleQueue_Capacity~6fa93f5d52.html">LogScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogScheduleQueue_Push~97d4f32771.html">LogScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogScheduleQueue_Pop~46969a2133.html">LogScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogScheduleQueue_Due~ac300baf09.html">LogScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogScheduleQueue_Clear~8bc1016f69.html">LogScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/LogScheduleQueue_Task~48c94c18f9.html">LogScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/LogScheduleQueue_LogScheduleQueue~da03a55573.html">LogScheduleQueue::LogScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogScheduleQueue_Count~0796cf8ba1.html">LogScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogScheduleQueue_Capacity~4331a0d1c4.html">LogScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogScheduleQueue_Push~88ef49bf10.html">LogScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogScheduleQueue_Pop~b659dc378c.html">LogScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogScheduleQueue_Due~7914fe4ba8.html">LogScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogScheduleQueue_Clear~3152743460.html">LogScheduleQueue::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

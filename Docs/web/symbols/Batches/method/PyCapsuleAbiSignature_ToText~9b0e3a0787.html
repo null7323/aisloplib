@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PyCapsuleAbiSignature::ToText（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>PyCapsuleAbiSignature::ToText</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0161_B0170.h</code> · 第 3489 行 · 命名空间 <code>ASL::Bridge::B0161</code></p>
+<h2>签名</h2>
+<pre><code>String ToText() const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>生成可读的签名文本。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>PyCapsuleAbiSignature</code> 实例。 返回类型：<code>String</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：如 &quot;add(integer,integer)-&gt;integer&quot;。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0161_B0170.h&quot;
+
+using ExampleType = ASL::Bridge::B0161::PyCapsuleAbiSignature;
+ExampleType instance{};
+instance.ToText();</code></pre>
+<h2>预期结果</h2>
+<p>如 &quot;add(integer,integer)-&gt;integer&quot;。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/PyCapsuleAbiSignature_PyCapsuleAbiSignature~bb2e353c1f.html">PyCapsuleAbiSignature::PyCapsuleAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_PyCapsuleAbiSignature~1cd85baaab.html">PyCapsuleAbiSignature::PyCapsuleAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_AddParameter~c18e22fbf2.html">PyCapsuleAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_Name~68e921ab7a.html">PyCapsuleAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_Arity~4ab7694479.html">PyCapsuleAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_ReturnType~b9f797f487.html">PyCapsuleAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_Fingerprint~fdcbcd9f47.html">PyCapsuleAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_Matches~51ebd7b79c.html">PyCapsuleAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_ToText~b19f4ff6f4.html">PyCapsuleAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_PyCapsuleAbiSignature~5d6ada7e22.html">PyCapsuleAbiSignature::PyCapsuleAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_PyCapsuleAbiSignature~9294d0bcf5.html">PyCapsuleAbiSignature::PyCapsuleAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_AddParameter~4c3c4f111a.html">PyCapsuleAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_Name~bb8a0b3d04.html">PyCapsuleAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_Arity~785c9edfcd.html">PyCapsuleAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_ReturnType~65b39b7226.html">PyCapsuleAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_Fingerprint~12ad270bfe.html">PyCapsuleAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_Matches~7241533fd9.html">PyCapsuleAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_ToText~ae6a279840.html">PyCapsuleAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_PyCapsuleAbiSignature~eb38c4cb67.html">PyCapsuleAbiSignature::PyCapsuleAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_PyCapsuleAbiSignature~cf95fc2886.html">PyCapsuleAbiSignature::PyCapsuleAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_AddParameter~0a66052bb7.html">PyCapsuleAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_Name~bd72f052c4.html">PyCapsuleAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_Arity~5cbf1b810b.html">PyCapsuleAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_ReturnType~ec6ef61610.html">PyCapsuleAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_Fingerprint~d632af8326.html">PyCapsuleAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_Matches~ef293d5149.html">PyCapsuleAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_ToText~15505cc41f.html">PyCapsuleAbiSignature::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_PyCapsuleAbiSignature~2fe1f8bd14.html">PyCapsuleAbiSignature::PyCapsuleAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_PyCapsuleAbiSignature~df97678ce1.html">PyCapsuleAbiSignature::PyCapsuleAbiSignature</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_AddParameter~d78478bc07.html">PyCapsuleAbiSignature::AddParameter</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_Name~8ba67c0855.html">PyCapsuleAbiSignature::Name</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_Arity~d64810faee.html">PyCapsuleAbiSignature::Arity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_ReturnType~05f7bc95b6.html">PyCapsuleAbiSignature::ReturnType</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_Fingerprint~9de3a77fb0.html">PyCapsuleAbiSignature::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_Matches~dc728b9b39.html">PyCapsuleAbiSignature::Matches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PyCapsuleAbiSignature_ToText~9b0e3a0787.html">PyCapsuleAbiSignature::ToText</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

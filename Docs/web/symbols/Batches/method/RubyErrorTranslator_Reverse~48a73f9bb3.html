@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RubyErrorTranslator::Reverse（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RubyErrorTranslator::Reverse</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0041_B0050.h</code> · 第 3550 行 · 命名空间 <code>ASL::Bridge::B0041</code></p>
+<h2>签名</h2>
+<pre><code>Int32 Reverse(BridgeStatus status) const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把桥接状态码反向翻译为外部错误码。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>RubyErrorTranslator</code> 实例。 返回类型：<code>Int32</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>status</code></td><td><code>BridgeStatus</code></td><td>桥接状态码。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Int32</code></li>
+<li><strong>返回说明</strong>：未登记时返回 -1。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0041_B0050.h&quot;
+
+using ExampleType = ASL::Bridge::B0041::RubyErrorTranslator;
+ExampleType instance{};
+instance.Reverse(BridgeStatus{});</code></pre>
+<h2>预期结果</h2>
+<p>未登记时返回 -1。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/RubyErrorTranslator_AddMapping~838f6f4b61.html">RubyErrorTranslator::AddMapping</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyErrorTranslator_Translate~117c9d7edc.html">RubyErrorTranslator::Translate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyErrorTranslator_Reverse~48a73f9bb3.html">RubyErrorTranslator::Reverse</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyErrorTranslator_Decorate~f38c732269.html">RubyErrorTranslator::Decorate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyErrorTranslator_Count~d90fa06cdf.html">RubyErrorTranslator::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyErrorTranslator_AddMapping~3ba7565f15.html">RubyErrorTranslator::AddMapping</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyErrorTranslator_Translate~ff14f453cb.html">RubyErrorTranslator::Translate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyErrorTranslator_Reverse~7838fd582a.html">RubyErrorTranslator::Reverse</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyErrorTranslator_Decorate~15c76cf86b.html">RubyErrorTranslator::Decorate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyErrorTranslator_Count~3a6028c6ec.html">RubyErrorTranslator::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyErrorTranslator_AddMapping~4bf0e8ec94.html">RubyErrorTranslator::AddMapping</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyErrorTranslator_Translate~9f833b2ce7.html">RubyErrorTranslator::Translate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyErrorTranslator_Reverse~cc2b28d773.html">RubyErrorTranslator::Reverse</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyErrorTranslator_Decorate~ff3ea9fac8.html">RubyErrorTranslator::Decorate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RubyErrorTranslator_Count~2960bc5a76.html">RubyErrorTranslator::Count</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

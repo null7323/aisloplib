@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CsvWindowMetric::TotalPushed（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CsvWindowMetric::TotalPushed</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0001_B0010.h</code> · 第 1428 行 · 命名空间 <code>ASL::Extension::B0001</code></p>
+<h2>签名</h2>
+<pre><code>SizeType TotalPushed() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得累计压入样本总数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CsvWindowMetric</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：总数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0001_B0010.h&quot;
+
+using ExampleType = ASL::Extension::B0001::CsvWindowMetric;
+ExampleType instance{};
+instance.TotalPushed();</code></pre>
+<h2>预期结果</h2>
+<p>总数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/CsvWindowMetric_CsvWindowMetric~c21fb41ae5.html">CsvWindowMetric::CsvWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Capacity~8825517da1.html">CsvWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Count~24ce1806fa.html">CsvWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Push~3f3a634ef1.html">CsvWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Sum~eb50d643e8.html">CsvWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Average~fdfe25adac.html">CsvWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Min~e32406eb59.html">CsvWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Max~554fe96b57.html">CsvWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_TotalPushed~60f3c9cff7.html">CsvWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Reset~cffec059ab.html">CsvWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Domain~aac5ffeb3d.html">CsvWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_CsvWindowMetric~db9bf6e909.html">CsvWindowMetric::CsvWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Capacity~9f633fb0dc.html">CsvWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Count~e137d1a3d6.html">CsvWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Push~173115b36d.html">CsvWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Sum~1f55ba3906.html">CsvWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Average~ccbb3df1d3.html">CsvWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Min~bdfb2d1902.html">CsvWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Max~6cf77b81cd.html">CsvWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_TotalPushed~cdcef417f8.html">CsvWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Reset~af0db3e10c.html">CsvWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Domain~98bd6e84ee.html">CsvWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_CsvWindowMetric~7edac502ae.html">CsvWindowMetric::CsvWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Capacity~593e7dd0f7.html">CsvWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Count~716630ad12.html">CsvWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Push~ab3e19ea90.html">CsvWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Sum~d0cb679133.html">CsvWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Average~819987b7fd.html">CsvWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Min~a9d4a920d2.html">CsvWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Max~a1657d60d0.html">CsvWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_TotalPushed~5a208a19f7.html">CsvWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Reset~8c7afeee0e.html">CsvWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Domain~572a60008a.html">CsvWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_CsvWindowMetric~b56f2352af.html">CsvWindowMetric::CsvWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Capacity~610f48164f.html">CsvWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Count~1a200ec460.html">CsvWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Push~b3b45fdebf.html">CsvWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Sum~5d3c52e89f.html">CsvWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Average~572cf2f413.html">CsvWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvWindowMetric_Min~67e91d2c03.html">CsvWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CronKeyIndex::Put（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CronKeyIndex::Put</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0091_B0100.h</code> · 第 4826 行 · 命名空间 <code>ASL::Extension::B0091</code></p>
+<h2>签名</h2>
+<pre><code>void Put(const String&amp; key, Int64 value)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>插入或覆盖键值；满容量时淘汰最久未触碰条目。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CronKeyIndex</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>key</code></td><td><code>const String&amp;</code></td><td>键名。</td></tr><tr><td><code>value</code></td><td><code>Int64</code></td><td>整数值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0091_B0100.h&quot;
+
+using ExampleType = ASL::Extension::B0091::CronKeyIndex;
+ExampleType instance{};
+instance.Put(ASL::String(&quot;value&quot;), 1);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/CronKeyIndex_CronKeyIndex~8e0577ed52.html">CronKeyIndex::CronKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Capacity~3f2b16ceb6.html">CronKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Count~0ade0264c2.html">CronKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Hits~2a36e41fae.html">CronKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Misses~7af1123304.html">CronKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Put~8e6d0ab9fe.html">CronKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Get~51943d0af9.html">CronKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Remove~313aaa6694.html">CronKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Clear~4acf5dab4c.html">CronKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Domain~e125aa1e2c.html">CronKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_CronKeyIndex~f9c7032bc4.html">CronKeyIndex::CronKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Capacity~7e43b1c3b1.html">CronKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Count~50d7d3f6ff.html">CronKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Hits~311664f100.html">CronKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Misses~37c35160b6.html">CronKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Put~0dfb51a521.html">CronKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Get~7cfb1846ad.html">CronKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Remove~cc000ddfb0.html">CronKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Clear~aebe5cfd59.html">CronKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Domain~22f285a94c.html">CronKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_CronKeyIndex~013ac97699.html">CronKeyIndex::CronKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Capacity~e447c883ae.html">CronKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Count~d38523c52c.html">CronKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Hits~248f1b2a49.html">CronKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Misses~b945fc45fd.html">CronKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Put~828a32d4cd.html">CronKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Get~83f44c663a.html">CronKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Remove~c1b17d6969.html">CronKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Clear~36ddcfc9d5.html">CronKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Domain~569fba6fbb.html">CronKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_CronKeyIndex~3ad6343a3d.html">CronKeyIndex::CronKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Capacity~530db51a82.html">CronKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Count~5fb4271ffb.html">CronKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Hits~4c7440067b.html">CronKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Misses~a6fdd5f883.html">CronKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Put~be964bbc57.html">CronKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Get~f31ef5a159.html">CronKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Remove~8f99cf830e.html">CronKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Clear~130fecd1c2.html">CronKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronKeyIndex_Domain~f4c192bb77.html">CronKeyIndex::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

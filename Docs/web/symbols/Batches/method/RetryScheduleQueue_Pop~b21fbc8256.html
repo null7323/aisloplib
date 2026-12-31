@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RetryScheduleQueue::Pop（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RetryScheduleQueue::Pop</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0161_B0170.h</code> · 第 6471 行 · 命名空间 <code>ASL::Extension::B0161</code></p>
+<h2>签名</h2>
+<pre><code>bool Pop(Task&amp; output)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按截止时间弹出最早任务。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>RetryScheduleQueue</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>output</code></td><td><code>Task&amp;</code></td><td>输出任务。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：队列非空返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0161_B0170.h&quot;
+
+ASL::Task output{};
+using ExampleType = ASL::Extension::B0161::RetryScheduleQueue;
+ExampleType instance{};
+instance.Pop(output);</code></pre>
+<h2>预期结果</h2>
+<p>队列非空返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/type/RetryScheduleQueue_Task~4cbd4426b3.html">RetryScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/RetryScheduleQueue_RetryScheduleQueue~5edb322a72.html">RetryScheduleQueue::RetryScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryScheduleQueue_Count~3e69fdcffa.html">RetryScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryScheduleQueue_Capacity~1a95ef5112.html">RetryScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryScheduleQueue_Push~89e3b02b01.html">RetryScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryScheduleQueue_Pop~0790f3702e.html">RetryScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryScheduleQueue_Due~afc242493d.html">RetryScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryScheduleQueue_Clear~410af23a5b.html">RetryScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/RetryScheduleQueue_Task~960fec728a.html">RetryScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/RetryScheduleQueue_RetryScheduleQueue~82786a32bc.html">RetryScheduleQueue::RetryScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryScheduleQueue_Count~885fe36ad3.html">RetryScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryScheduleQueue_Capacity~3741b37c7e.html">RetryScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryScheduleQueue_Push~007cbe6a30.html">RetryScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryScheduleQueue_Pop~4b64d65406.html">RetryScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryScheduleQueue_Due~0670d96dd8.html">RetryScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryScheduleQueue_Clear~5d64d42a3c.html">RetryScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/RetryScheduleQueue_Task~ce9f996c5f.html">RetryScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/RetryScheduleQueue_RetryScheduleQueue~2495a99918.html">RetryScheduleQueue::RetryScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryScheduleQueue_Count~6089903ed0.html">RetryScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryScheduleQueue_Capacity~6c387a17d1.html">RetryScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryScheduleQueue_Push~8a2c31b747.html">RetryScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryScheduleQueue_Pop~2a60612525.html">RetryScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryScheduleQueue_Due~3e7bafb73e.html">RetryScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryScheduleQueue_Clear~493c4b9fe3.html">RetryScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/RetryScheduleQueue_Task~ddbbe0c9af.html">RetryScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/RetryScheduleQueue_RetryScheduleQueue~1e4f9f64af.html">RetryScheduleQueue::RetryScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryScheduleQueue_Count~d517f950bc.html">RetryScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryScheduleQueue_Capacity~938316da7b.html">RetryScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryScheduleQueue_Push~d239681980.html">RetryScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryScheduleQueue_Pop~b21fbc8256.html">RetryScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryScheduleQueue_Due~43f3f5edbd.html">RetryScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryScheduleQueue_Clear~74f0c70617.html">RetryScheduleQueue::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

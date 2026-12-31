@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FilterKeyIndex::Get（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>FilterKeyIndex::Get</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0161_B0170.h</code> · 第 4856 行 · 命名空间 <code>ASL::Extension::B0161</code></p>
+<h2>签名</h2>
+<pre><code>bool Get(const String&amp; key, Int64&amp; output)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按键读取值并更新最近使用时间戳。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>FilterKeyIndex</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>key</code></td><td><code>const String&amp;</code></td><td>键名。</td></tr><tr><td><code>output</code></td><td><code>Int64&amp;</code></td><td>输出值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：命中返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0161_B0170.h&quot;
+
+ASL::Int64 output{};
+using ExampleType = ASL::Extension::B0161::FilterKeyIndex;
+ExampleType instance{};
+instance.Get(ASL::String(&quot;value&quot;), output);</code></pre>
+<h2>预期结果</h2>
+<p>命中返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/FilterKeyIndex_FilterKeyIndex~dd833f6c1c.html">FilterKeyIndex::FilterKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Capacity~82d1c304ce.html">FilterKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Count~2f94117210.html">FilterKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Hits~4dc40d9483.html">FilterKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Misses~d5b4106ffe.html">FilterKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Put~fc1c5581ab.html">FilterKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Get~9a43f3bb9a.html">FilterKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Remove~f92072a4b3.html">FilterKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Clear~ce38057ca0.html">FilterKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Domain~10cf3d6f44.html">FilterKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_FilterKeyIndex~611855bf6a.html">FilterKeyIndex::FilterKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Capacity~64ff444682.html">FilterKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Count~3ab60d59ac.html">FilterKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Hits~b2cef67cb4.html">FilterKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Misses~31e60d5ffb.html">FilterKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Put~4132185b6d.html">FilterKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Get~d635347007.html">FilterKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Remove~e9b15eab4e.html">FilterKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Clear~32090dc554.html">FilterKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Domain~e7e1a5f1e9.html">FilterKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_FilterKeyIndex~2a27c3a8da.html">FilterKeyIndex::FilterKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Capacity~cd5865fc8c.html">FilterKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Count~aaa934d74e.html">FilterKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Hits~54ca95043c.html">FilterKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Misses~2873615e78.html">FilterKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Put~9a0234af92.html">FilterKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Get~6161c9a313.html">FilterKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Remove~ceabd2515a.html">FilterKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Clear~7474d47a76.html">FilterKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Domain~7766da73f9.html">FilterKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_FilterKeyIndex~4e19b2ac87.html">FilterKeyIndex::FilterKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Capacity~5f365f0c4b.html">FilterKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Count~5869323253.html">FilterKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Hits~b2b2210e23.html">FilterKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Misses~5b6510b91f.html">FilterKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Put~0b22a7a1ac.html">FilterKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Get~e56411c416.html">FilterKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Remove~40c9bc0093.html">FilterKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Clear~95b08738e9.html">FilterKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterKeyIndex_Domain~2e596293f4.html">FilterKeyIndex::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

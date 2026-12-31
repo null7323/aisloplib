@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QueryWindowMetric::Average（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>QueryWindowMetric::Average</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0071_B0080.h</code> · 第 2727 行 · 命名空间 <code>ASL::Extension::B0071</code></p>
+<h2>签名</h2>
+<pre><code>Float64 Average() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得窗口内平均值。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>QueryWindowMetric</code> 实例。 返回类型：<code>Float64</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Float64</code></li>
+<li><strong>返回说明</strong>：平均值；空窗口为 0。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0071_B0080.h&quot;
+
+using ExampleType = ASL::Extension::B0071::QueryWindowMetric;
+ExampleType instance{};
+instance.Average();</code></pre>
+<h2>预期结果</h2>
+<p>平均值；空窗口为 0。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/QueryWindowMetric_QueryWindowMetric~4b71cf112f.html">QueryWindowMetric::QueryWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Capacity~cea92e9e77.html">QueryWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Count~44588333bc.html">QueryWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Push~64a041e3e8.html">QueryWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Sum~d91692e91b.html">QueryWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Average~e68edbec20.html">QueryWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Min~5cd7ec88e7.html">QueryWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Max~4adcd66bad.html">QueryWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_TotalPushed~38f571a58c.html">QueryWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Reset~a68dc6f077.html">QueryWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Domain~0c316ed1e8.html">QueryWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_QueryWindowMetric~16070cb941.html">QueryWindowMetric::QueryWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Capacity~2339f6868a.html">QueryWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Count~e46b93d95e.html">QueryWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Push~c89fc2be7e.html">QueryWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Sum~30b4118eda.html">QueryWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Average~d003940367.html">QueryWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Min~1a25abc1b9.html">QueryWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Max~ce5015918e.html">QueryWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_TotalPushed~702056c909.html">QueryWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Reset~1753d35034.html">QueryWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Domain~35e76193d2.html">QueryWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_QueryWindowMetric~6d91feb89f.html">QueryWindowMetric::QueryWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Capacity~f283919415.html">QueryWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Count~c505a08618.html">QueryWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Push~c437c243d9.html">QueryWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Sum~9931169376.html">QueryWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Average~65df723b0e.html">QueryWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Min~a473010ef8.html">QueryWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Max~b4e5d5155f.html">QueryWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_TotalPushed~62f5787852.html">QueryWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Reset~47115e60c8.html">QueryWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Domain~85da33a1d2.html">QueryWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_QueryWindowMetric~f6e7395c6b.html">QueryWindowMetric::QueryWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Capacity~cb5e5e5383.html">QueryWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Count~4a4a59e020.html">QueryWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Push~ce885b9faa.html">QueryWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Sum~d41659cf51.html">QueryWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Average~d682b78d92.html">QueryWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryWindowMetric_Min~cebde5e2a2.html">QueryWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

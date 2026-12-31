@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlagTokenLexer::Tokenize（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>FlagTokenLexer::Tokenize</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0121_B0130.h</code> · 第 1695 行 · 命名空间 <code>ASL::Extension::B0121</code></p>
+<h2>签名</h2>
+<pre><code>std::vector&lt;String&gt; Tokenize(const String&amp; line) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把单行文本切分为最多 limit 个空白分隔的词元。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>FlagTokenLexer</code> 实例。 返回类型：<code>std::vector&lt;String&gt;</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>line</code></td><td><code>const String&amp;</code></td><td>输入行。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>std::vector&lt;String&gt;</code></li>
+<li><strong>返回说明</strong>：词元列表。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0121_B0130.h&quot;
+
+using ExampleType = ASL::Extension::B0121::FlagTokenLexer;
+ExampleType instance{};
+instance.Tokenize(ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>词元列表。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/FlagTokenLexer_FlagTokenLexer~d92a8afb13.html">FlagTokenLexer::FlagTokenLexer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagTokenLexer_Separator~41df95d741.html">FlagTokenLexer::Separator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagTokenLexer_Tokenize~c372f0fe07.html">FlagTokenLexer::Tokenize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagTokenLexer_ParsePair~733f7988c2.html">FlagTokenLexer::ParsePair</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagTokenLexer_Trim~f4602c859e.html">FlagTokenLexer::Trim</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagTokenLexer_Domain~0acbb264b8.html">FlagTokenLexer::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagTokenLexer_FlagTokenLexer~e576181f21.html">FlagTokenLexer::FlagTokenLexer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagTokenLexer_Separator~0a03a97eaf.html">FlagTokenLexer::Separator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagTokenLexer_Tokenize~05fc5dd704.html">FlagTokenLexer::Tokenize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagTokenLexer_ParsePair~3db5b0b90f.html">FlagTokenLexer::ParsePair</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagTokenLexer_Trim~da132d16d0.html">FlagTokenLexer::Trim</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagTokenLexer_Domain~51d404b9fc.html">FlagTokenLexer::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagTokenLexer_FlagTokenLexer~9fc605c945.html">FlagTokenLexer::FlagTokenLexer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagTokenLexer_Separator~833d6c1e8e.html">FlagTokenLexer::Separator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagTokenLexer_Tokenize~f86658a0a6.html">FlagTokenLexer::Tokenize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagTokenLexer_ParsePair~b86e77c3b8.html">FlagTokenLexer::ParsePair</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagTokenLexer_Trim~91281efc6f.html">FlagTokenLexer::Trim</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagTokenLexer_Domain~db3c1cc52a.html">FlagTokenLexer::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagTokenLexer_FlagTokenLexer~6c71fb9a7d.html">FlagTokenLexer::FlagTokenLexer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagTokenLexer_Separator~926e1cc7b9.html">FlagTokenLexer::Separator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagTokenLexer_Tokenize~d770bb9ef9.html">FlagTokenLexer::Tokenize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagTokenLexer_ParsePair~a1185a221c.html">FlagTokenLexer::ParsePair</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagTokenLexer_Trim~3efc0be1f3.html">FlagTokenLexer::Trim</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagTokenLexer_Domain~9adb33e621.html">FlagTokenLexer::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

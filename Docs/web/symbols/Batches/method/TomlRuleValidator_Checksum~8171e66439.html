@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TomlRuleValidator::Checksum（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TomlRuleValidator::Checksum</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0051_B0060.h</code> · 第 4314 行 · 命名空间 <code>ASL::Extension::B0051</code></p>
+<h2>签名</h2>
+<pre><code>static UInt32 Checksum(const String&amp; text) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>计算文本的简单 32 位校验值（供去重分桶）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Checksum(...)</code> 直接调用，无需实例。 返回类型：<code>UInt32</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>text</code></td><td><code>const String&amp;</code></td><td>文本。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UInt32</code></li>
+<li><strong>返回说明</strong>：32 位无符号校验值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0051_B0060.h&quot;
+
+ASL::Extension::B0051::TomlRuleValidator::Checksum(ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>32 位无符号校验值。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/TomlRuleValidator_TomlRuleValidator~6672777b65.html">TomlRuleValidator::TomlRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlRuleValidator_Validate~5555cc9d88.html">TomlRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlRuleValidator_Normalize~ee598ba1b4.html">TomlRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlRuleValidator_Checksum~d444787005.html">TomlRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlRuleValidator_RangeText~f54bf9458b.html">TomlRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlRuleValidator_Domain~ee3fda909f.html">TomlRuleValidator::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlRuleValidator_TomlRuleValidator~edcae2d069.html">TomlRuleValidator::TomlRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlRuleValidator_Validate~327496d55c.html">TomlRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlRuleValidator_Normalize~c3f36647e5.html">TomlRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlRuleValidator_Checksum~8171e66439.html">TomlRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlRuleValidator_RangeText~98a7f7c7bc.html">TomlRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlRuleValidator_Domain~f67ac98bad.html">TomlRuleValidator::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlRuleValidator_TomlRuleValidator~922fbd9aae.html">TomlRuleValidator::TomlRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlRuleValidator_Validate~60c454f8ea.html">TomlRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlRuleValidator_Normalize~0685c1a5ec.html">TomlRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlRuleValidator_Checksum~2eeb0b75f8.html">TomlRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlRuleValidator_RangeText~6fc2a85af9.html">TomlRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlRuleValidator_Domain~4386c7104a.html">TomlRuleValidator::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlRuleValidator_TomlRuleValidator~4c896632de.html">TomlRuleValidator::TomlRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlRuleValidator_Validate~aa886346bb.html">TomlRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlRuleValidator_Normalize~91bc76d9dd.html">TomlRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlRuleValidator_Checksum~7a324be08a.html">TomlRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlRuleValidator_RangeText~27411a5b57.html">TomlRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlRuleValidator_Domain~0861461891.html">TomlRuleValidator::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

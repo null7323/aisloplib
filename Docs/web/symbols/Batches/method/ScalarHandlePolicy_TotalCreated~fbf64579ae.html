@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScalarHandlePolicy::TotalCreated（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ScalarHandlePolicy::TotalCreated</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0081_B0090.h</code> · 第 389 行 · 命名空间 <code>ASL::Bridge::B0081</code></p>
+<h2>签名</h2>
+<pre><code>SizeType TotalCreated() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得累计分配次数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ScalarHandlePolicy</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：分配总数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0081_B0090.h&quot;
+
+using ExampleType = ASL::Bridge::B0081::ScalarHandlePolicy;
+ExampleType instance{};
+instance.TotalCreated();</code></pre>
+<h2>预期结果</h2>
+<p>分配总数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/ScalarHandlePolicy_ScalarHandlePolicy~934944aad7.html">ScalarHandlePolicy::ScalarHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_MaxLive~a3c9e88828.html">ScalarHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_Live~405ed99fa8.html">ScalarHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_AllowCreate~d86d56ba9f.html">ScalarHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_TrackCreate~b9cfd4cfa7.html">ScalarHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_TrackRelease~8cf48361bb.html">ScalarHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_TotalCreated~9a89e4a5c7.html">ScalarHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_LastHandle~ac424a0703.html">ScalarHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_ScalarHandlePolicy~14e2f59e46.html">ScalarHandlePolicy::ScalarHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_MaxLive~860bf3ca32.html">ScalarHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_Live~a9b7a25691.html">ScalarHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_AllowCreate~3c07f561fe.html">ScalarHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_TrackCreate~effea73e28.html">ScalarHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_TrackRelease~189011ef0f.html">ScalarHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_TotalCreated~fbf64579ae.html">ScalarHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_LastHandle~5e42388013.html">ScalarHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_ScalarHandlePolicy~423e4a6c1b.html">ScalarHandlePolicy::ScalarHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_MaxLive~c2e771f878.html">ScalarHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_Live~a053d7ff66.html">ScalarHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_AllowCreate~6ff4b03c1b.html">ScalarHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_TrackCreate~159529b9a0.html">ScalarHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_TrackRelease~b2f4ca3bea.html">ScalarHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_TotalCreated~5cfd68841c.html">ScalarHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_LastHandle~31a8346605.html">ScalarHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_ScalarHandlePolicy~c69020d66e.html">ScalarHandlePolicy::ScalarHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_MaxLive~bb9c81f9d1.html">ScalarHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_Live~e301bfdad8.html">ScalarHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_AllowCreate~17479e868d.html">ScalarHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_TrackCreate~343eda3921.html">ScalarHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_TrackRelease~0ad63addb5.html">ScalarHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_TotalCreated~99d3be2361.html">ScalarHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScalarHandlePolicy_LastHandle~71089af25c.html">ScalarHandlePolicy::LastHandle</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

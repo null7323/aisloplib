@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NodeValueCodec::Decode（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>NodeValueCodec::Decode</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0061_B0070.h</code> · 第 2320 行 · 命名空间 <code>ASL::Bridge::B0061</code></p>
+<h2>签名</h2>
+<pre><code>bool Decode(const String&amp; text, BridgeValue&amp; output, BridgeError&amp; error) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>解码帧文本并校验域前缀、长度与 FNV-1a 校验和。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>NodeValueCodec</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>text</code></td><td><code>const String&amp;</code></td><td>帧文本。</td></tr><tr><td><code>output</code></td><td><code>BridgeValue&amp;</code></td><td>输出中立值。</td></tr><tr><td><code>error</code></td><td><code>BridgeError&amp;</code></td><td>错误输出。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：校验通过返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0061_B0070.h&quot;
+
+ASL::BridgeValue output{};
+ASL::BridgeError error{};
+using ExampleType = ASL::Bridge::B0061::NodeValueCodec;
+ExampleType instance{};
+instance.Decode(ASL::String(&quot;value&quot;), output, error);</code></pre>
+<h2>预期结果</h2>
+<p>校验通过返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/NodeValueCodec_NodeValueCodec~b778713c08.html">NodeValueCodec::NodeValueCodec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeValueCodec_Domain~702d6dff51.html">NodeValueCodec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeValueCodec_Limit~5078735eb2.html">NodeValueCodec::Limit</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeValueCodec_Encode~b13f1353db.html">NodeValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeValueCodec_Decode~e4baf9995c.html">NodeValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeValueCodec_Checksum~72bc5e7d3c.html">NodeValueCodec::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeValueCodec_NodeValueCodec~21aafbbadc.html">NodeValueCodec::NodeValueCodec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeValueCodec_Domain~5b407fdca9.html">NodeValueCodec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeValueCodec_Limit~e4fb183467.html">NodeValueCodec::Limit</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeValueCodec_Encode~9838def16e.html">NodeValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeValueCodec_Decode~82f2251040.html">NodeValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeValueCodec_Checksum~b31da146ff.html">NodeValueCodec::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeValueCodec_NodeValueCodec~a463582011.html">NodeValueCodec::NodeValueCodec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeValueCodec_Domain~43350130a1.html">NodeValueCodec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeValueCodec_Limit~04e9c05e4b.html">NodeValueCodec::Limit</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeValueCodec_Encode~c325078e53.html">NodeValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeValueCodec_Decode~cf73fbf232.html">NodeValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeValueCodec_Checksum~f377a03a69.html">NodeValueCodec::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeValueCodec_NodeValueCodec~2fc015ecdf.html">NodeValueCodec::NodeValueCodec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeValueCodec_Domain~15e6d69430.html">NodeValueCodec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeValueCodec_Limit~9b3bc299da.html">NodeValueCodec::Limit</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeValueCodec_Encode~98dda235e5.html">NodeValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeValueCodec_Decode~6147a6b9c2.html">NodeValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeValueCodec_Checksum~c4f5e56170.html">NodeValueCodec::Checksum</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

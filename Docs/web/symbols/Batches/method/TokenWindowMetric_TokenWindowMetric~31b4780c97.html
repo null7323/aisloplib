@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TokenWindowMetric::TokenWindowMetric（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TokenWindowMetric::TokenWindowMetric</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0081_B0090.h</code> · 第 4026 行 · 命名空间 <code>ASL::Extension::B0081</code></p>
+<h2>签名</h2>
+<pre><code>explicit TokenWindowMetric(SizeType capacity = 202u) noexcept : capacity_(capacity &lt; 202u ? capacity : 202u)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造统计器并指定窗口容量。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TokenWindowMetric</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>capacity</code></td><td><code>SizeType</code></td><td>窗口容量（不超过类型上限）。（默认 <code>202u</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0081_B0090.h&quot;
+
+ASL::Extension::B0081::TokenWindowMetric instance();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/TokenWindowMetric_TokenWindowMetric~9a6a0b17e2.html">TokenWindowMetric::TokenWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Capacity~c1d2c62340.html">TokenWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Count~a2c69a88a9.html">TokenWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Push~e52090fcd2.html">TokenWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Sum~310d6d51c7.html">TokenWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Average~8a66aea95c.html">TokenWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Min~b4414f0425.html">TokenWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Max~fca6b1b4d3.html">TokenWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_TotalPushed~8bdef769d3.html">TokenWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Reset~c653f99200.html">TokenWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Domain~10ba98e799.html">TokenWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_TokenWindowMetric~31b4780c97.html">TokenWindowMetric::TokenWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Capacity~88fab79a7c.html">TokenWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Count~1e76fbb998.html">TokenWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Push~f083f330f1.html">TokenWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Sum~acf7957e58.html">TokenWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Average~4bb8b9f85b.html">TokenWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Min~192e3231dc.html">TokenWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Max~5f46fd087b.html">TokenWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_TotalPushed~312c0ad8cb.html">TokenWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Reset~d303dcb6f4.html">TokenWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Domain~3dd1a18ad0.html">TokenWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_TokenWindowMetric~1c42e8bf03.html">TokenWindowMetric::TokenWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Capacity~35f5da8f8d.html">TokenWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Count~340ce0a904.html">TokenWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Push~533492d0fa.html">TokenWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Sum~402adb199b.html">TokenWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Average~4309420e28.html">TokenWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Min~35a7fb9e30.html">TokenWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Max~72be0d181f.html">TokenWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_TotalPushed~0e5494ac6a.html">TokenWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Reset~746533c9a1.html">TokenWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Domain~8b7c50a7a7.html">TokenWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_TokenWindowMetric~79850853bc.html">TokenWindowMetric::TokenWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Capacity~74473b40a4.html">TokenWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Count~9288f551a6.html">TokenWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Push~db8d53bf0b.html">TokenWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Sum~be540d8a6f.html">TokenWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Average~925e711486.html">TokenWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TokenWindowMetric_Min~2ab81b53dd.html">TokenWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

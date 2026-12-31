@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JsonTokenLexer::Tokenize（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>JsonTokenLexer::Tokenize</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0101_B0110.h</code> · 第 4363 行 · 命名空间 <code>ASL::Extension::B0101</code></p>
+<h2>签名</h2>
+<pre><code>std::vector&lt;String&gt; Tokenize(const String&amp; line) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把单行文本切分为最多 limit 个空白分隔的词元。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>JsonTokenLexer</code> 实例。 返回类型：<code>std::vector&lt;String&gt;</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>line</code></td><td><code>const String&amp;</code></td><td>输入行。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>std::vector&lt;String&gt;</code></li>
+<li><strong>返回说明</strong>：词元列表。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0101_B0110.h&quot;
+
+using ExampleType = ASL::Extension::B0101::JsonTokenLexer;
+ExampleType instance{};
+instance.Tokenize(ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>词元列表。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/JsonTokenLexer_JsonTokenLexer~b86ca74d5a.html">JsonTokenLexer::JsonTokenLexer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonTokenLexer_Separator~1242d60547.html">JsonTokenLexer::Separator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonTokenLexer_Tokenize~9663ccff95.html">JsonTokenLexer::Tokenize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonTokenLexer_ParsePair~5629648629.html">JsonTokenLexer::ParsePair</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonTokenLexer_Trim~241683dea7.html">JsonTokenLexer::Trim</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonTokenLexer_Domain~4f5dca7c22.html">JsonTokenLexer::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonTokenLexer_JsonTokenLexer~62a1f0ae6e.html">JsonTokenLexer::JsonTokenLexer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonTokenLexer_Separator~ac9c6e44b0.html">JsonTokenLexer::Separator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonTokenLexer_Tokenize~e9e5f9ec03.html">JsonTokenLexer::Tokenize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonTokenLexer_ParsePair~f83af24abe.html">JsonTokenLexer::ParsePair</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonTokenLexer_Trim~6a45d35cc8.html">JsonTokenLexer::Trim</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonTokenLexer_Domain~fa32c66f4c.html">JsonTokenLexer::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonTokenLexer_JsonTokenLexer~87add5b627.html">JsonTokenLexer::JsonTokenLexer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonTokenLexer_Separator~1b6ab4532c.html">JsonTokenLexer::Separator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonTokenLexer_Tokenize~b8cdcb53ad.html">JsonTokenLexer::Tokenize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonTokenLexer_ParsePair~38c82ae28d.html">JsonTokenLexer::ParsePair</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonTokenLexer_Trim~20364abce8.html">JsonTokenLexer::Trim</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonTokenLexer_Domain~aa9ded78c3.html">JsonTokenLexer::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonTokenLexer_JsonTokenLexer~9ba0c35e83.html">JsonTokenLexer::JsonTokenLexer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonTokenLexer_Separator~0b9f27208e.html">JsonTokenLexer::Separator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonTokenLexer_Tokenize~d93c78bc66.html">JsonTokenLexer::Tokenize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonTokenLexer_ParsePair~9de33faa94.html">JsonTokenLexer::ParsePair</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonTokenLexer_Trim~03fafa7501.html">JsonTokenLexer::Trim</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonTokenLexer_Domain~f6615a15c1.html">JsonTokenLexer::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

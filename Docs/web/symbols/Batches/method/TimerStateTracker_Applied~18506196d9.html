@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TimerStateTracker::Applied（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TimerStateTracker::Applied</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0161_B0170.h</code> · 第 3303 行 · 命名空间 <code>ASL::Extension::B0161</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Applied() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得累计成功转移次数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TimerStateTracker</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：转移次数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0161_B0170.h&quot;
+
+using ExampleType = ASL::Extension::B0161::TimerStateTracker;
+ExampleType instance{};
+instance.Applied();</code></pre>
+<h2>预期结果</h2>
+<p>转移次数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/TimerStateTracker_TimerStateTracker~9fe70eba11.html">TimerStateTracker::TimerStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_AddTransition~5b19869980.html">TimerStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_Trigger~b6c2510b79.html">TimerStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_State~9237198fb1.html">TimerStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_HistoryCount~ddea85a380.html">TimerStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_Applied~b727c17955.html">TimerStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_HistoryAt~7314b305ca.html">TimerStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_Reset~b793811c1a.html">TimerStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_Domain~cbf5d47fc2.html">TimerStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_TimerStateTracker~0083cf2005.html">TimerStateTracker::TimerStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_AddTransition~3d4aaf1020.html">TimerStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_Trigger~a83f594e26.html">TimerStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_State~746aad6a17.html">TimerStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_HistoryCount~0879c2a01b.html">TimerStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_Applied~f604e79f58.html">TimerStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_HistoryAt~0b18801a75.html">TimerStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_Reset~0f81f15dcd.html">TimerStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_Domain~2606c42542.html">TimerStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_TimerStateTracker~e527002a2e.html">TimerStateTracker::TimerStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_AddTransition~b4e68342c5.html">TimerStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_Trigger~b7f7570c92.html">TimerStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_State~63787b21ef.html">TimerStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_HistoryCount~4598669fb8.html">TimerStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_Applied~1911ebe840.html">TimerStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_HistoryAt~153dad40bc.html">TimerStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_Reset~bbeb149847.html">TimerStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_Domain~cb2f9e6203.html">TimerStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_TimerStateTracker~0abb9088e8.html">TimerStateTracker::TimerStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_AddTransition~4ac8b4f71c.html">TimerStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_Trigger~0474980d28.html">TimerStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_State~3792d40ea8.html">TimerStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_HistoryCount~606e8e7a54.html">TimerStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_Applied~18506196d9.html">TimerStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_HistoryAt~1758ba85e9.html">TimerStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_Reset~ad9ff21b66.html">TimerStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerStateTracker_Domain~30d75f8b14.html">TimerStateTracker::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

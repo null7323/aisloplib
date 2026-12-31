@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TransportHandlePolicy::Live（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TransportHandlePolicy::Live</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0081_B0090.h</code> · 第 7115 行 · 命名空间 <code>ASL::Bridge::B0081</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Live() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得当前活跃句柄数量。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TransportHandlePolicy</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：活跃数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0081_B0090.h&quot;
+
+using ExampleType = ASL::Bridge::B0081::TransportHandlePolicy;
+ExampleType instance{};
+instance.Live();</code></pre>
+<h2>预期结果</h2>
+<p>活跃数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/TransportHandlePolicy_TransportHandlePolicy~2065acd547.html">TransportHandlePolicy::TransportHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_MaxLive~444980ac9f.html">TransportHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_Live~65e74f1470.html">TransportHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_AllowCreate~38bad0b723.html">TransportHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_TrackCreate~6254059d65.html">TransportHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_TrackRelease~b8824d735d.html">TransportHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_TotalCreated~0391de3c73.html">TransportHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_LastHandle~8b4e85001c.html">TransportHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_TransportHandlePolicy~9dfe9b99e4.html">TransportHandlePolicy::TransportHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_MaxLive~a0582a615c.html">TransportHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_Live~0552d77405.html">TransportHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_AllowCreate~7dac48ebf1.html">TransportHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_TrackCreate~36adf40583.html">TransportHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_TrackRelease~cced4b95ea.html">TransportHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_TotalCreated~c0cb6583ac.html">TransportHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_LastHandle~aeabe2eb0a.html">TransportHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_TransportHandlePolicy~166a1f7a4b.html">TransportHandlePolicy::TransportHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_MaxLive~5b34cb6be4.html">TransportHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_Live~b02a0eb623.html">TransportHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_AllowCreate~8878ed1776.html">TransportHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_TrackCreate~f1d6d8436d.html">TransportHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_TrackRelease~1326c4989d.html">TransportHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_TotalCreated~3427bf333a.html">TransportHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_LastHandle~6f9ef1682b.html">TransportHandlePolicy::LastHandle</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_TransportHandlePolicy~9cf6e14ec4.html">TransportHandlePolicy::TransportHandlePolicy</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_MaxLive~73e56a5116.html">TransportHandlePolicy::MaxLive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_Live~005676e3c3.html">TransportHandlePolicy::Live</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_AllowCreate~c78ab1e38e.html">TransportHandlePolicy::AllowCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_TrackCreate~59c07fd260.html">TransportHandlePolicy::TrackCreate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_TrackRelease~115926f62f.html">TransportHandlePolicy::TrackRelease</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_TotalCreated~26bf8b2112.html">TransportHandlePolicy::TotalCreated</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TransportHandlePolicy_LastHandle~5b491411ce.html">TransportHandlePolicy::LastHandle</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

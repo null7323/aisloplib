@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PInvokeBindingTemplate::EmitModule（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>PInvokeBindingTemplate::EmitModule</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0161_B0170.h</code> · 第 5999 行 · 命名空间 <code>ASL::Bridge::B0161</code></p>
+<h2>签名</h2>
+<pre><code>String EmitModule(const BridgeRegistry&amp; registry) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>为整个注册表生成绑定源码，超过函数数量上限时截断。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>PInvokeBindingTemplate</code> 实例。 返回类型：<code>String</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>registry</code></td><td><code>const BridgeRegistry&amp;</code></td><td>函数注册表。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：目标语言源码。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0161_B0170.h&quot;
+
+using ExampleType = ASL::Bridge::B0161::PInvokeBindingTemplate;
+ExampleType instance{};
+instance.EmitModule({});</code></pre>
+<h2>预期结果</h2>
+<p>目标语言源码。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/PInvokeBindingTemplate_PInvokeBindingTemplate~0596c1e9df.html">PInvokeBindingTemplate::PInvokeBindingTemplate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeBindingTemplate_Language~8c1c0d8f4a.html">PInvokeBindingTemplate::Language</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeBindingTemplate_EmitFunction~9df77e3306.html">PInvokeBindingTemplate::EmitFunction</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeBindingTemplate_EmitModule~6aefc42115.html">PInvokeBindingTemplate::EmitModule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeBindingTemplate_EstimateBytes~7f4fcf06f1.html">PInvokeBindingTemplate::EstimateBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeBindingTemplate_PInvokeBindingTemplate~ec70baf24b.html">PInvokeBindingTemplate::PInvokeBindingTemplate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeBindingTemplate_Language~6d7401efb6.html">PInvokeBindingTemplate::Language</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeBindingTemplate_EmitFunction~f5957f3f1a.html">PInvokeBindingTemplate::EmitFunction</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeBindingTemplate_EmitModule~87da1dd785.html">PInvokeBindingTemplate::EmitModule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeBindingTemplate_EstimateBytes~e4958b61f7.html">PInvokeBindingTemplate::EstimateBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeBindingTemplate_PInvokeBindingTemplate~d2c811dd1d.html">PInvokeBindingTemplate::PInvokeBindingTemplate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeBindingTemplate_Language~fd0f09234a.html">PInvokeBindingTemplate::Language</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeBindingTemplate_EmitFunction~4f3ddfc9e9.html">PInvokeBindingTemplate::EmitFunction</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeBindingTemplate_EmitModule~29a11a72f3.html">PInvokeBindingTemplate::EmitModule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeBindingTemplate_EstimateBytes~b1c68545c3.html">PInvokeBindingTemplate::EstimateBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeBindingTemplate_PInvokeBindingTemplate~9a6a6e0468.html">PInvokeBindingTemplate::PInvokeBindingTemplate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeBindingTemplate_Language~61a5a4ab19.html">PInvokeBindingTemplate::Language</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeBindingTemplate_EmitFunction~7ed7f803c1.html">PInvokeBindingTemplate::EmitFunction</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeBindingTemplate_EmitModule~d86b2ac478.html">PInvokeBindingTemplate::EmitModule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PInvokeBindingTemplate_EstimateBytes~5153a5e86b.html">PInvokeBindingTemplate::EstimateBytes</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

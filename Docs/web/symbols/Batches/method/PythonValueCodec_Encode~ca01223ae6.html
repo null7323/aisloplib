@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PythonValueCodec::Encode（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>PythonValueCodec::Encode</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0101_B0110.h</code> · 第 4549 行 · 命名空间 <code>ASL::Bridge::B0101</code></p>
+<h2>签名</h2>
+<pre><code>String Encode(const BridgeValue&amp; value, BridgeError&amp; error) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把中立值编码为带域前缀与 FNV-1a 校验和 的帧文本。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>PythonValueCodec</code> 实例。 返回类型：<code>String</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>const BridgeValue&amp;</code></td><td>源值。</td></tr><tr><td><code>error</code></td><td><code>BridgeError&amp;</code></td><td>错误输出。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：形如 &quot;python_abi::len::crc::json&quot; 的文本；失败返回空串。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0101_B0110.h&quot;
+
+ASL::BridgeError error{};
+using ExampleType = ASL::Bridge::B0101::PythonValueCodec;
+ExampleType instance{};
+instance.Encode({}, error);</code></pre>
+<h2>预期结果</h2>
+<p>形如 &quot;python_abi::len::crc::json&quot; 的文本；失败返回空串。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/PythonValueCodec_PythonValueCodec~eba747b1be.html">PythonValueCodec::PythonValueCodec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PythonValueCodec_Domain~5cc0b5d368.html">PythonValueCodec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PythonValueCodec_Limit~edb51be1a8.html">PythonValueCodec::Limit</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PythonValueCodec_Encode~2709926d6a.html">PythonValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PythonValueCodec_Decode~1477dc725a.html">PythonValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PythonValueCodec_Checksum~cb4e5c2d58.html">PythonValueCodec::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PythonValueCodec_PythonValueCodec~d4ae597758.html">PythonValueCodec::PythonValueCodec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PythonValueCodec_Domain~a403e88f4f.html">PythonValueCodec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PythonValueCodec_Limit~fa7986949c.html">PythonValueCodec::Limit</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PythonValueCodec_Encode~7e71dbd5b7.html">PythonValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PythonValueCodec_Decode~0c6af61f5d.html">PythonValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PythonValueCodec_Checksum~d168dbe6a5.html">PythonValueCodec::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PythonValueCodec_PythonValueCodec~baea962bb2.html">PythonValueCodec::PythonValueCodec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PythonValueCodec_Domain~d6c67c29ec.html">PythonValueCodec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PythonValueCodec_Limit~e92044a9c5.html">PythonValueCodec::Limit</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PythonValueCodec_Encode~ca01223ae6.html">PythonValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PythonValueCodec_Decode~60e0cd8830.html">PythonValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PythonValueCodec_Checksum~c09f7aa8a6.html">PythonValueCodec::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PythonValueCodec_PythonValueCodec~235346da78.html">PythonValueCodec::PythonValueCodec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PythonValueCodec_Domain~3f624fe01e.html">PythonValueCodec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PythonValueCodec_Limit~e902252cf9.html">PythonValueCodec::Limit</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PythonValueCodec_Encode~af5e8775e2.html">PythonValueCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PythonValueCodec_Decode~8f8c3dbf18.html">PythonValueCodec::Decode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PythonValueCodec_Checksum~af8227b153.html">PythonValueCodec::Checksum</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

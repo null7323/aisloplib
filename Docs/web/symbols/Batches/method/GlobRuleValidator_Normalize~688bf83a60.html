@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GlobRuleValidator::Normalize（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>GlobRuleValidator::Normalize</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0181_B0190.h</code> · 第 953 行 · 命名空间 <code>ASL::Extension::B0181</code></p>
+<h2>签名</h2>
+<pre><code>String Normalize(const String&amp; text) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把文本归一化为小写并折叠连续分隔符。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>GlobRuleValidator</code> 实例。 返回类型：<code>String</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>text</code></td><td><code>const String&amp;</code></td><td>源文本。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：归一化文本。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0181_B0190.h&quot;
+
+using ExampleType = ASL::Extension::B0181::GlobRuleValidator;
+ExampleType instance{};
+instance.Normalize(ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>归一化文本。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/GlobRuleValidator_GlobRuleValidator~802388bfd7.html">GlobRuleValidator::GlobRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobRuleValidator_Validate~e292df067f.html">GlobRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobRuleValidator_Normalize~4c10b7e93a.html">GlobRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobRuleValidator_Checksum~8af65f58ba.html">GlobRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobRuleValidator_RangeText~5e4b37c307.html">GlobRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobRuleValidator_Domain~9012604705.html">GlobRuleValidator::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobRuleValidator_GlobRuleValidator~bb9cf6249d.html">GlobRuleValidator::GlobRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobRuleValidator_Validate~1a2f603a49.html">GlobRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobRuleValidator_Normalize~b4d6114788.html">GlobRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobRuleValidator_Checksum~3b0a04973a.html">GlobRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobRuleValidator_RangeText~2e4a7a1fb5.html">GlobRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobRuleValidator_Domain~cea2a52bb7.html">GlobRuleValidator::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobRuleValidator_GlobRuleValidator~5481af0bf8.html">GlobRuleValidator::GlobRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobRuleValidator_Validate~a2569d634e.html">GlobRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobRuleValidator_Normalize~e49db5d1be.html">GlobRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobRuleValidator_Checksum~876bc6923b.html">GlobRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobRuleValidator_RangeText~a3c263d272.html">GlobRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobRuleValidator_Domain~fd5cc17962.html">GlobRuleValidator::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobRuleValidator_GlobRuleValidator~0d95052b33.html">GlobRuleValidator::GlobRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobRuleValidator_Validate~e6de8a951d.html">GlobRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobRuleValidator_Normalize~688bf83a60.html">GlobRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobRuleValidator_Checksum~2742e8dce3.html">GlobRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobRuleValidator_RangeText~2f4d11a92b.html">GlobRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobRuleValidator_Domain~85c687b6fa.html">GlobRuleValidator::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

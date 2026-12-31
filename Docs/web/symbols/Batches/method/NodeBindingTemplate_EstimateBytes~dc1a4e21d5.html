@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NodeBindingTemplate::EstimateBytes（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>NodeBindingTemplate::EstimateBytes</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0111_B0120.h</code> · 第 5263 行 · 命名空间 <code>ASL::Bridge::B0111</code></p>
+<h2>签名</h2>
+<pre><code>SizeType EstimateBytes(const BridgeRegistry&amp; registry) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>估算为注册表生成的源码字节数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>NodeBindingTemplate</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>registry</code></td><td><code>const BridgeRegistry&amp;</code></td><td>函数注册表。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：估算字节数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0111_B0120.h&quot;
+
+using ExampleType = ASL::Bridge::B0111::NodeBindingTemplate;
+ExampleType instance{};
+instance.EstimateBytes({});</code></pre>
+<h2>预期结果</h2>
+<p>估算字节数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/NodeBindingTemplate_NodeBindingTemplate~203c5d3761.html">NodeBindingTemplate::NodeBindingTemplate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeBindingTemplate_Language~8520869af6.html">NodeBindingTemplate::Language</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeBindingTemplate_EmitFunction~cea3f44fae.html">NodeBindingTemplate::EmitFunction</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeBindingTemplate_EmitModule~fb6aed0b13.html">NodeBindingTemplate::EmitModule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeBindingTemplate_EstimateBytes~4e282f0e43.html">NodeBindingTemplate::EstimateBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeBindingTemplate_NodeBindingTemplate~1a7c63be86.html">NodeBindingTemplate::NodeBindingTemplate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeBindingTemplate_Language~294925eaaf.html">NodeBindingTemplate::Language</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeBindingTemplate_EmitFunction~9af1e4a829.html">NodeBindingTemplate::EmitFunction</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeBindingTemplate_EmitModule~6c7e9bf222.html">NodeBindingTemplate::EmitModule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeBindingTemplate_EstimateBytes~0eb28c28cf.html">NodeBindingTemplate::EstimateBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeBindingTemplate_NodeBindingTemplate~526bd21db2.html">NodeBindingTemplate::NodeBindingTemplate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeBindingTemplate_Language~ffd97627e5.html">NodeBindingTemplate::Language</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeBindingTemplate_EmitFunction~76a08a8be3.html">NodeBindingTemplate::EmitFunction</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeBindingTemplate_EmitModule~8dbbfb342f.html">NodeBindingTemplate::EmitModule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeBindingTemplate_EstimateBytes~dc1a4e21d5.html">NodeBindingTemplate::EstimateBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeBindingTemplate_NodeBindingTemplate~7b9b850652.html">NodeBindingTemplate::NodeBindingTemplate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeBindingTemplate_Language~e26ba71d57.html">NodeBindingTemplate::Language</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeBindingTemplate_EmitFunction~34ac98a65c.html">NodeBindingTemplate::EmitFunction</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeBindingTemplate_EmitModule~a0d408b4c5.html">NodeBindingTemplate::EmitModule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NodeBindingTemplate_EstimateBytes~475e68e48a.html">NodeBindingTemplate::EstimateBytes</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

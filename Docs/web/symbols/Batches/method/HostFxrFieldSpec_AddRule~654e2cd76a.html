@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HostFxrFieldSpec::AddRule（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>HostFxrFieldSpec::AddRule</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0061_B0070.h</code> · 第 188 行 · 命名空间 <code>ASL::Bridge::B0061</code></p>
+<h2>签名</h2>
+<pre><code>bool AddRule(String name, BridgeValueKind kind, bool required = true)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>增加字段规则；超过限额返回 false。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>HostFxrFieldSpec</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>name</code></td><td><code>String</code></td><td>字段名。</td></tr><tr><td><code>kind</code></td><td><code>BridgeValueKind</code></td><td>期望类型。</td></tr><tr><td><code>required</code></td><td><code>bool</code></td><td>是否必填。（默认 <code>true</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：添加成功返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0061_B0070.h&quot;
+
+using ExampleType = ASL::Bridge::B0061::HostFxrFieldSpec;
+ExampleType instance{};
+instance.AddRule(ASL::String(&quot;value&quot;), BridgeValueKind{});</code></pre>
+<h2>预期结果</h2>
+<p>添加成功返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/type/HostFxrFieldSpec_Rule~679883e0e4.html">HostFxrFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/HostFxrFieldSpec_HostFxrFieldSpec~e4b0af9ad2.html">HostFxrFieldSpec::HostFxrFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrFieldSpec_Domain~4ff4046e12.html">HostFxrFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrFieldSpec_AddRule~24824c2625.html">HostFxrFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrFieldSpec_Count~dde0bd49f7.html">HostFxrFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrFieldSpec_Validate~5db5d45a62.html">HostFxrFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrFieldSpec_Project~f48b6a4d43.html">HostFxrFieldSpec::Project</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/HostFxrFieldSpec_Rule~332523d0d7.html">HostFxrFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/HostFxrFieldSpec_HostFxrFieldSpec~28f6998cd3.html">HostFxrFieldSpec::HostFxrFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrFieldSpec_Domain~d86dc33902.html">HostFxrFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrFieldSpec_AddRule~654e2cd76a.html">HostFxrFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrFieldSpec_Count~73fd947d9d.html">HostFxrFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrFieldSpec_Validate~fefed84705.html">HostFxrFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrFieldSpec_Project~882926b6f9.html">HostFxrFieldSpec::Project</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/HostFxrFieldSpec_Rule~09330e9a5a.html">HostFxrFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/HostFxrFieldSpec_HostFxrFieldSpec~2d3cdfe6e4.html">HostFxrFieldSpec::HostFxrFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrFieldSpec_Domain~5dba6a66dc.html">HostFxrFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrFieldSpec_AddRule~462fcd79f3.html">HostFxrFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrFieldSpec_Count~042658647d.html">HostFxrFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrFieldSpec_Validate~6b8a9c299d.html">HostFxrFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrFieldSpec_Project~2bbeb9e05f.html">HostFxrFieldSpec::Project</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/HostFxrFieldSpec_Rule~7c818053a1.html">HostFxrFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/HostFxrFieldSpec_HostFxrFieldSpec~c65b84d410.html">HostFxrFieldSpec::HostFxrFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrFieldSpec_Domain~a5e7ab60da.html">HostFxrFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrFieldSpec_AddRule~d328b1fb18.html">HostFxrFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrFieldSpec_Count~0f4a16c21c.html">HostFxrFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrFieldSpec_Validate~95f1411cdf.html">HostFxrFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HostFxrFieldSpec_Project~453f976c7c.html">HostFxrFieldSpec::Project</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

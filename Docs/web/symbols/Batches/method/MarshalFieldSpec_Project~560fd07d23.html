@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarshalFieldSpec::Project（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>MarshalFieldSpec::Project</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0181_B0190.h</code> · 第 3248 行 · 命名空间 <code>ASL::Bridge::B0181</code></p>
+<h2>签名</h2>
+<pre><code>BridgeValue Project(const BridgeValue&amp; source) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按规则把对象投影为新对象（去掉未声明字段）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>MarshalFieldSpec</code> 实例。 返回类型：<code>BridgeValue</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>source</code></td><td><code>const BridgeValue&amp;</code></td><td>源对象。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>BridgeValue</code></li>
+<li><strong>返回说明</strong>：仅保留已声明字段的新对象。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0181_B0190.h&quot;
+
+using ExampleType = ASL::Bridge::B0181::MarshalFieldSpec;
+ExampleType instance{};
+instance.Project({});</code></pre>
+<h2>预期结果</h2>
+<p>仅保留已声明字段的新对象。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/type/MarshalFieldSpec_Rule~3303085916.html">MarshalFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/MarshalFieldSpec_MarshalFieldSpec~d932b5130c.html">MarshalFieldSpec::MarshalFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalFieldSpec_Domain~3d55fcdb62.html">MarshalFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalFieldSpec_AddRule~0ee767e253.html">MarshalFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalFieldSpec_Count~fb233a520b.html">MarshalFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalFieldSpec_Validate~914a66e2ec.html">MarshalFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalFieldSpec_Project~6a3a4f0f02.html">MarshalFieldSpec::Project</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/MarshalFieldSpec_Rule~b154ba23ef.html">MarshalFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/MarshalFieldSpec_MarshalFieldSpec~390f311e9c.html">MarshalFieldSpec::MarshalFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalFieldSpec_Domain~478678f59a.html">MarshalFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalFieldSpec_AddRule~ec62536293.html">MarshalFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalFieldSpec_Count~f3ab10463a.html">MarshalFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalFieldSpec_Validate~34a5ceac6c.html">MarshalFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalFieldSpec_Project~e525d3a3db.html">MarshalFieldSpec::Project</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/MarshalFieldSpec_Rule~aa11ef5454.html">MarshalFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/MarshalFieldSpec_MarshalFieldSpec~c35326caa1.html">MarshalFieldSpec::MarshalFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalFieldSpec_Domain~47c205eac6.html">MarshalFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalFieldSpec_AddRule~e6aafe002e.html">MarshalFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalFieldSpec_Count~eae91f1acd.html">MarshalFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalFieldSpec_Validate~c8735b8b6e.html">MarshalFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalFieldSpec_Project~a15c0ec888.html">MarshalFieldSpec::Project</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/MarshalFieldSpec_Rule~081db3e39a.html">MarshalFieldSpec::Rule</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/MarshalFieldSpec_MarshalFieldSpec~2272f2a378.html">MarshalFieldSpec::MarshalFieldSpec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalFieldSpec_Domain~5e2219eb99.html">MarshalFieldSpec::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalFieldSpec_AddRule~83993bfe6c.html">MarshalFieldSpec::AddRule</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalFieldSpec_Count~bee2e36b63.html">MarshalFieldSpec::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalFieldSpec_Validate~39f117f676.html">MarshalFieldSpec::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarshalFieldSpec_Project~560fd07d23.html">MarshalFieldSpec::Project</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

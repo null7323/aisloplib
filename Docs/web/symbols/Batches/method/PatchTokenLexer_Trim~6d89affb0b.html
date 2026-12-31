@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PatchTokenLexer::Trim（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>PatchTokenLexer::Trim</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0131_B0140.h</code> · 第 3071 行 · 命名空间 <code>ASL::Extension::B0131</code></p>
+<h2>签名</h2>
+<pre><code>static String Trim(const String&amp; text)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>去除首尾空白字符。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Trim(...)</code> 直接调用，无需实例。 返回类型：<code>String</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>text</code></td><td><code>const String&amp;</code></td><td>输入文本。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：去空白后的文本。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0131_B0140.h&quot;
+
+ASL::Extension::B0131::PatchTokenLexer::Trim(ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>去空白后的文本。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/PatchTokenLexer_PatchTokenLexer~5118af6000.html">PatchTokenLexer::PatchTokenLexer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchTokenLexer_Separator~106890a50c.html">PatchTokenLexer::Separator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchTokenLexer_Tokenize~aebdd46a20.html">PatchTokenLexer::Tokenize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchTokenLexer_ParsePair~967f29c53a.html">PatchTokenLexer::ParsePair</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchTokenLexer_Trim~8cd9669db2.html">PatchTokenLexer::Trim</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchTokenLexer_Domain~e4189daa7c.html">PatchTokenLexer::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchTokenLexer_PatchTokenLexer~8bb6910158.html">PatchTokenLexer::PatchTokenLexer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchTokenLexer_Separator~941667133f.html">PatchTokenLexer::Separator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchTokenLexer_Tokenize~cdfe7609ef.html">PatchTokenLexer::Tokenize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchTokenLexer_ParsePair~77ad1bc0c0.html">PatchTokenLexer::ParsePair</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchTokenLexer_Trim~8484b1a6a2.html">PatchTokenLexer::Trim</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchTokenLexer_Domain~d3d2e88810.html">PatchTokenLexer::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchTokenLexer_PatchTokenLexer~35e6c1fd70.html">PatchTokenLexer::PatchTokenLexer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchTokenLexer_Separator~bee9caaf99.html">PatchTokenLexer::Separator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchTokenLexer_Tokenize~d361747cc1.html">PatchTokenLexer::Tokenize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchTokenLexer_ParsePair~80e0f18adc.html">PatchTokenLexer::ParsePair</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchTokenLexer_Trim~6d89affb0b.html">PatchTokenLexer::Trim</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchTokenLexer_Domain~216ddd8f58.html">PatchTokenLexer::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchTokenLexer_PatchTokenLexer~4eef8636f5.html">PatchTokenLexer::PatchTokenLexer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchTokenLexer_Separator~02039feed5.html">PatchTokenLexer::Separator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchTokenLexer_Tokenize~35b47a4f50.html">PatchTokenLexer::Tokenize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchTokenLexer_ParsePair~a9966dd10b.html">PatchTokenLexer::ParsePair</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchTokenLexer_Trim~b1413f8f6f.html">PatchTokenLexer::Trim</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PatchTokenLexer_Domain~078b31fa01.html">PatchTokenLexer::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>
