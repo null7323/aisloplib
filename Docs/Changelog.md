@@ -2,6 +2,25 @@
 
 本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。
 
+## 2027-01-01（基础库批次 3：`List::Reverse` 对齐 STL、哈希实验结论、容器对照数据）
+
+- **`List::Reverse`（含区间版）1.21x → 1.00x**：平凡可拷贝类型改走 `std::reverse`
+  （指针交换，每对元素 3 次标量读写），非平凡类型仍保留原来的移动语义交换。
+- **哈希混合器实验（结论：不能降质量）**：为压缩 `Dictionary<int,int>` 查找延迟，试过把
+  `Hash<T>::HashScalar` 从 splitmix64 两轮混合砍成「一次乘法 + 一次异或右移」——小表查找
+  确实快了 26%（6.4 → 4.7 ns），但**概率草图（HyperLogLog）的基数估计立刻失真**
+  （它依赖哈希最高位前导零的均匀性，轻量混合器的长零串分布不合格），测试直接红。
+  已回退，并在 `Hash.h` 留下结论注释，避免后人重复这个坑。
+- **本轮新测的容器/字符串对照（ASL / STL，<1 表示 ASL 更快）**：`Queue` 入队出队 0.22x、
+  `Stack` 入栈出栈 0.57x、`List::AddRange` 0.57x、`List::Reverse` 1.00x、
+  `String::StartsWith` 1.00x、`String::LastIndexOf` 1.00x、`List::Sort` 0.81x、
+  `HashSet` 插入 0.42x、`String::Trim` 0.31x、`String::Split` 0.74x、
+  `String::IndexOf(子串)` 0.53x、`Dictionary` 复制+删除 0.30x。
+- **仍高于 STL、需要专项 profiling 的两项**（已记录，不在本批硬改）：
+  `Dictionary<int,int>` 小表查找 2.35x（受 2 的幂表布局与预取策略影响）、
+  `SortedDictionary<int,int>` 查找 1.52x（红黑树节点布局与比较器间接层）。
+- **验证**：全量 `build.sh test` **114,976 checks**，8 项既有环境差异，无新增失败。
+
 ## 2027-01-01（基础库批次 2：`String::Replace` 2.7x、`List::IndexOf` 与 STL 持平）
 
 用一条「同口径对照 STL」的探针逐项扫主库常用操作，抓出两处真实慢于 STL 的实现并修掉：
