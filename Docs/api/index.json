@@ -1,5 +1,5 @@
 {
-  "headers": 2420,
+  "headers": 2477,
   "modules": [
     {
       "module": "ASL.h",
@@ -32,6 +32,16 @@
       "undocumented": 0
     },
     {
+      "module": "Batches",
+      "headers": 40,
+      "types": 3400,
+      "methods": 21000,
+      "fields": 1200,
+      "symbols": 25600,
+      "documented": 25600,
+      "undocumented": 0
+    },
+    {
       "module": "Bioinformatics",
       "headers": 7,
       "types": 18,
@@ -39,6 +49,16 @@
       "fields": 30,
       "symbols": 131,
       "documented": 131,
+      "undocumented": 0
+    },
+    {
+      "module": "Bridge.h",
+      "headers": 1,
+      "types": 0,
+      "methods": 0,
+      "fields": 0,
+      "symbols": 0,
+      "documented": 0,
       "undocumented": 0
     },
     {
@@ -133,12 +153,12 @@
     },
     {
       "module": "Core",
-      "headers": 25,
-      "types": 167,
-      "methods": 770,
-      "fields": 54,
-      "symbols": 1190,
-      "documented": 1190,
+      "headers": 32,
+      "types": 191,
+      "methods": 909,
+      "fields": 74,
+      "symbols": 1397,
+      "documented": 1397,
       "undocumented": 0
     },
     {
@@ -179,6 +199,16 @@
       "fields": 141,
       "symbols": 1045,
       "documented": 1045,
+      "undocumented": 0
+    },
+    {
+      "module": "DotNet",
+      "headers": 1,
+      "types": 10,
+      "methods": 12,
+      "fields": 3,
+      "symbols": 25,
+      "documented": 25,
       "undocumented": 0
     },
     {
@@ -232,6 +262,16 @@
       "undocumented": 0
     },
     {
+      "module": "Generators",
+      "headers": 1,
+      "types": 4,
+      "methods": 4,
+      "fields": 0,
+      "symbols": 8,
+      "documented": 8,
+      "undocumented": 0
+    },
+    {
       "module": "Geometry",
       "headers": 11,
       "types": 19,
@@ -249,6 +289,16 @@
       "fields": 105,
       "symbols": 380,
       "documented": 380,
+      "undocumented": 0
+    },
+    {
+      "module": "Go",
+      "headers": 1,
+      "types": 2,
+      "methods": 2,
+      "fields": 0,
+      "symbols": 4,
+      "documented": 4,
       "undocumented": 0
     },
     {
@@ -312,6 +362,16 @@
       "undocumented": 0
     },
     {
+      "module": "Java",
+      "headers": 1,
+      "types": 11,
+      "methods": 32,
+      "fields": 2,
+      "symbols": 45,
+      "documented": 45,
+      "undocumented": 0
+    },
+    {
       "module": "Linq",
       "headers": 5,
       "types": 22,
@@ -319,6 +379,16 @@
       "fields": 11,
       "symbols": 244,
       "documented": 244,
+      "undocumented": 0
+    },
+    {
+      "module": "Lua",
+      "headers": 1,
+      "types": 4,
+      "methods": 46,
+      "fields": 0,
+      "symbols": 59,
+      "documented": 59,
       "undocumented": 0
     },
     {
@@ -392,6 +462,16 @@
       "undocumented": 0
     },
     {
+      "module": "Node",
+      "headers": 1,
+      "types": 6,
+      "methods": 35,
+      "fields": 4,
+      "symbols": 49,
+      "documented": 49,
+      "undocumented": 0
+    },
+    {
       "module": "Numerics",
       "headers": 18,
       "types": 70,
@@ -409,6 +489,16 @@
       "fields": 217,
       "symbols": 1051,
       "documented": 1051,
+      "undocumented": 0
+    },
+    {
+      "module": "Python",
+      "headers": 1,
+      "types": 8,
+      "methods": 79,
+      "fields": 7,
+      "symbols": 94,
+      "documented": 94,
       "undocumented": 0
     },
     {
@@ -462,13 +552,23 @@
       "undocumented": 0
     },
     {
+      "module": "Rust",
+      "headers": 1,
+      "types": 5,
+      "methods": 6,
+      "fields": 0,
+      "symbols": 11,
+      "documented": 11,
+      "undocumented": 0
+    },
+    {
       "module": "Scripting",
       "headers": 57,
-      "types": 166,
-      "methods": 875,
-      "fields": 276,
-      "symbols": 1547,
-      "documented": 1547,
+      "types": 176,
+      "methods": 919,
+      "fields": 343,
+      "symbols": 1668,
+      "documented": 1668,
       "undocumented": 0
     },
     {
@@ -505,10 +605,10 @@
       "module": "SignalProcessing",
       "headers": 16,
       "types": 55,
-      "methods": 167,
+      "methods": 169,
       "fields": 192,
-      "symbols": 449,
-      "documented": 449,
+      "symbols": 451,
+      "documented": 451,
       "undocumented": 0
     },
     {
@@ -519,6 +619,16 @@
       "fields": 2,
       "symbols": 392,
       "documented": 392,
+      "undocumented": 0
+    },
+    {
+      "module": "Tests",
+      "headers": 1,
+      "types": 1,
+      "methods": 3,
+      "fields": 2,
+      "symbols": 6,
+      "documented": 6,
       "undocumented": 0
     },
     {

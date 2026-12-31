@@ -8,6 +8,7 @@
 //  ASLBridge_FreeString）调用 ASL 函数，与 ASL::Scripting 虚拟机完全无关。
 // ============================================================================
 
+#include "../Core/BridgeCAbi.h"
 #include "../Core/BridgeRegistry.h"
 #include "../Core/BridgeValue.h"
 

@@ -1,7 +1,7 @@
 # ASL（AISlopLibrary）文档
 
 ASL（AISlopLibrary）是一套 **C++20 header-only** 基础库：54 个分域目录、
-`ASL/` 与 `Extension/` 合计 2420 个头文件（`ASL/` 2290 个，`ASL/Formats` 含 538 个头，覆盖 184 种独立格式与聚合头），
+`ASL/`、`Extension/` 与 `Bridge/` 合计 2477 个头文件（`ASL/` 2290 个，`ASL/Formats` 含 538 个头，覆盖 184 种独立格式与聚合头），
 覆盖容器、文本、并发、IO、网络、图形、GUI、脚本 VM、动态值查询、多语言代码生成、数值与机器学习。
 核心类型与方法（`BasicString`/视图/`StringBuilder` 的 1/2/4 字节字符全宽度、`MemoryExtensions`、`BitsetCount`、`Encoding`、`SimdLite`、矩阵内核及 54 个模块内核）均提供 AVX2 32 字节内核；默认可移植构建在支持 AVX2 的 CPU 上运行期自动分派，不支持时退回 SSE2/标量。
 它不依赖 GC、不引入运行时反射框架，接口风格在 C++ 习惯与 .NET/Boost 命名之间取平衡。
@@ -65,6 +65,7 @@ python Docs/build_site.py        # 生成 Docs/web 静态站点
 | [Net.md](Net.md) | 网络库与第 2288–2347 批 60 个协议/地址/HTTP/安全/传输工具 |
 | [WebUi.md](WebUi.md) | 用 ASL 编写 WebUI 程序：HTML 生成、控件、路由与 HTTP 桥接 |
 | [Extensions.md](Extensions.md) | Extension 扩展层与 Agent↔Scripting/Text/Formats 联动 |
+| [Bridge.md](Bridge.md) | Bridge 跨语言桥接层（Python/.NET/Node/Lua/Rust/Go/Java 与稳定 C ABI） |
 | [BuildAndTest.md](BuildAndTest.md) | 构建模式、测试筛选、验证基线、已知失败 |
 | [Conventions.md](Conventions.md) | 设计约定与代码规范 |
 | [ApiCheatsheet.md](ApiCheatsheet.md) | 常用模块的最小可用示例 |

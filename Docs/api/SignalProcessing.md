@@ -6,11 +6,11 @@
 |---|---:|
 | 头文件 | 16 |
 | 类型 / 别名 | 55 |
-| 方法 / 函数 | 167 |
+| 方法 / 函数 | 169 |
 | 字段 | 192 |
 | 枚举值 | 35 |
-| 符号总数 | 449 |
-| 已文档化 | 449 |
+| 符号总数 | 451 |
+| 已文档化 | 451 |
 
 ## 头文件
 
@@ -4157,6 +4157,29 @@ static Float64 BesselI0(Float64 x) noexcept
 
 - 参数 `x`：自变量（非负亦可，实现按 x 的平方展开）。
 - 返回：I0(x)。
+#### `Windows::FillTrigWindow`（方法）
+
+```cpp
+static void FillTrigWindow(WindowType type, SizeType length, Float64 phaseStep, Collections::List<Float64>& out)
+```
+
+三角窗递推填充：用旋转递推生成 cos(kθ)，再用切比雪夫多项式导出各阶谐波， 把每个样本 1~4 次 `std::cos` 调用降低为常数次乘加。
+
+- 参数 `type`：窗类型（Hann / Hamming / Blackman / BlackmanHarris / FlatTop）。
+- 参数 `length`：窗长度。
+- 参数 `phaseStep`：相邻样本的相位增量（2π/(N-1) 或 2π/N）。
+- 参数 `out`：长度已就绪的输出数组。
+- 说明：旋转矩阵正交，舍入误差随样本数线性增长（N = 10^6 时约 1e-10 相对量级）， 对窗系数的用途远小于双精度有效位；索引 0 的 cos 恒为 1，端点值仍然精确。
+#### `Windows::IsTrigWindow`（方法）
+
+```cpp
+static bool IsTrigWindow(WindowType type) noexcept
+```
+
+该窗类型是否可用三角递推填充（只有纯余弦组合的窗适用）。
+
+- 参数 `type`：窗类型。
+- 返回：适用时返回 true。
 #### `Windows::Create`（方法）
 
 ```cpp

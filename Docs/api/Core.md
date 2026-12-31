@@ -4,13 +4,13 @@
 
 | 指标 | 数量 |
 |---|---:|
-| 头文件 | 25 |
-| 类型 / 别名 | 167 |
-| 方法 / 函数 | 770 |
-| 字段 | 54 |
-| 枚举值 | 199 |
-| 符号总数 | 1190 |
-| 已文档化 | 1190 |
+| 头文件 | 32 |
+| 类型 / 别名 | 191 |
+| 方法 / 函数 | 909 |
+| 字段 | 74 |
+| 枚举值 | 223 |
+| 符号总数 | 1397 |
+| 已文档化 | 1397 |
 
 ## 头文件
 
@@ -39,6 +39,13 @@
 - `ASL/Core/Types.h`
 - `ASL/Core/Utility.h`
 - `ASL/Core/Version.h`
+- `Bridge/Core/BridgeCAbi.h`
+- `Bridge/Core/BridgeDynamicLibrary.h`
+- `Bridge/Core/BridgeError.h`
+- `Bridge/Core/BridgeHandleTable.h`
+- `Bridge/Core/BridgeMarshalling.h`
+- `Bridge/Core/BridgeRegistry.h`
+- `Bridge/Core/BridgeValue.h`
 
 ## ASL/Core/BitCorePerfKernels.h
 
@@ -9716,6 +9723,16 @@ static Tuple Create(T1 item1, T2 item2, T3 item3)
 - 返回：返回操作结果或计算值；失败条件见方法说明。
 ## ASL/Core/Types.h
 
+#### `PrefetchRead`（方法）
+
+```cpp
+inline void PrefetchRead(const void* address) noexcept
+```
+
+把地址所在缓存行预取到一级缓存（哈希表等含串行随机访问的结构用）。
+
+- 参数 `address`：要预取的地址；允许是尚未验证的推测地址。
+- 说明：预取不改变程序语义，越界或未映射的近邻地址也只会被硬件忽略； 目标是在探测元数据的同时把元素所在缓存行的访存请求提前发出。
 #### `RuntimeHasAvx2`（方法）
 
 ```cpp
@@ -11010,3 +11027,1886 @@ static bool TryParse(const char* data, SizeType length, Version& result)
 - 参数 `length`：字符数。
 - 参数 `result`：解析结果。
 - 返回：成功时为 true。
+## Bridge/Core/BridgeCAbi.h
+
+#### `BridgeRuntime`（类型）
+
+```cpp
+struct BridgeRuntime final {
+```
+
+C ABI 运行时上下文：持有注册表与最近一次错误。
+
+#### `BridgeRuntime::registry`（字段）
+
+```cpp
+BridgeRegistry registry
+```
+
+函数注册表。
+
+#### `BridgeRuntime::lastError`（字段）
+
+```cpp
+BridgeError lastError
+```
+
+最近一次调用的错误状态。
+
+#### `BridgeRuntime::limits`（字段）
+
+```cpp
+BridgeLimits limits
+```
+
+资源上限。
+
+#### `BridgeAbiVersion`（方法）
+
+```cpp
+inline Int32 BridgeAbiVersion() noexcept
+```
+
+取得 C ABI 版本号（十进制 100 表示 1.00）。
+
+- 返回：版本号。
+#### `std::int32_t`（别名）
+
+```cpp
+typedef std::int32_t ASLBridgeStatus
+```
+
+ABI 状态码：与 ASL::Bridge::BridgeStatus 数值一致。
+
+#### `struct`（别名）
+
+```cpp
+typedef struct ASLBridgeRuntimeTag ASLBridgeRuntime
+```
+
+不透明桥接运行时指针。
+
+#### `ASLBridge_Version`（方法）
+
+```cpp
+inline ASLBridgeStatus ASLBridge_Version(void)
+```
+
+返回 ABI 版本号。
+
+- 返回：100 表示 1.00。
+#### `ASLBridge_RuntimeCreate`（方法）
+
+```cpp
+inline ASLBridgeRuntime* ASLBridge_RuntimeCreate(void)
+```
+
+创建桥接运行时；失败返回 nullptr。
+
+- 返回：不透明运行时指针。
+#### `ASLBridge_RuntimeDestroy`（方法）
+
+```cpp
+inline void ASLBridge_RuntimeDestroy(ASLBridgeRuntime* runtime)
+```
+
+销毁桥接运行时（nullptr 安全）。
+
+- 参数 `runtime`：运行时指针。
+#### `ASLBridge_Register`（方法）
+
+```cpp
+inline ASLBridgeStatus ASLBridge_Register( ASLBridgeRuntime* runtime, const char* name, std::int32_t minArity, std::int32_t maxArity, ASLBridgeStatus (*handler)(const ASL::Bridge::BridgeValue*, std::size_t, ASL::Bridge::BridgeValue*))
+```
+
+注册一个可由外部语言调用的函数。
+
+- 参数 `runtime`：运行时指针。
+- 参数 `name`：函数名（UTF-8）。
+- 参数 `minArity`：最少参数个数。
+- 参数 `maxArity`：最多参数个数（0 表示不限）。
+- 参数 `handler`：C ABI 回调，签名 int32(const ASL::Bridge::BridgeValue*, size_t, ASL::Bridge::BridgeValue*)。
+- 返回：状态码；成功为 0。
+#### `ASLBridge_CallJson`（方法）
+
+```cpp
+inline ASLBridgeStatus ASLBridge_CallJson(ASLBridgeRuntime* runtime, const char* name, const char* argsJson, char** outJson)
+```
+
+以 JSON 参数数组调用已注册函数，返回 JSON 结果（需 ASLBridge_FreeString 释放）。
+
+- 参数 `runtime`：运行时指针。
+- 参数 `name`：函数名。
+- 参数 `argsJson`：JSON 数组文本。
+- 参数 `outJson`：输出：JSON 结果文本指针；失败时置为 nullptr。
+- 返回：状态码；成功为 0。
+#### `ASLBridge_LastError`（方法）
+
+```cpp
+inline char* ASLBridge_LastError(ASLBridgeRuntime* runtime)
+```
+
+取得最近一次错误的格式化文本（需 ASLBridge_FreeString 释放）。
+
+- 参数 `runtime`：运行时指针。
+- 返回：错误文本或空串。
+#### `ASLBridge_FreeString`（方法）
+
+```cpp
+inline void ASLBridge_FreeString(char* text)
+```
+
+释放由 C ABI 分配的 UTF-8 字符串。
+
+- 参数 `text`：字符串指针（nullptr 安全）。
+#### `ASLBridge_Count`（方法）
+
+```cpp
+inline std::int32_t ASLBridge_Count(ASLBridgeRuntime* runtime)
+```
+
+取得已注册函数数量。
+
+- 参数 `runtime`：运行时指针。
+- 返回：函数个数；runtime 为空返回 0。
+## Bridge/Core/BridgeDynamicLibrary.h
+
+#### `LoadLibraryA`（方法）
+
+```cpp
+void* __stdcall LoadLibraryA(const char* fileName)
+```
+
+Win32 LoadLibraryA 声明（与 SDK 一致）。
+
+#### `FreeLibrary`（方法）
+
+```cpp
+int __stdcall FreeLibrary(void* module)
+```
+
+Win32 FreeLibrary 声明。
+
+#### `GetProcAddress`（方法）
+
+```cpp
+void* __stdcall GetProcAddress(void* module, const char* name)
+```
+
+Win32 GetProcAddress 声明。
+
+#### `BridgeDynamicLibrary`（类型）
+
+```cpp
+class BridgeDynamicLibrary final {
+```
+
+动态库句柄持有者：RAII 加载与符号解析。
+
+#### `BridgeDynamicLibrary::BridgeDynamicLibrary`（方法）
+
+```cpp
+BridgeDynamicLibrary() noexcept
+```
+
+构造空的库持有者。
+
+#### `BridgeDynamicLibrary::~BridgeDynamicLibrary`（方法）
+
+```cpp
+~BridgeDynamicLibrary()
+```
+
+析构时自动卸载动态库。
+
+#### `BridgeDynamicLibrary::BridgeDynamicLibrary`（方法）
+
+```cpp
+BridgeDynamicLibrary(const BridgeDynamicLibrary&)
+```
+
+禁止拷贝（避免重复释放库句柄）。
+
+#### `BridgeDynamicLibrary::operator`（方法）
+
+```cpp
+BridgeDynamicLibrary& operator=(const BridgeDynamicLibrary&)
+```
+
+禁止拷贝赋值。
+
+#### `BridgeDynamicLibrary::BridgeDynamicLibrary`（方法）
+
+```cpp
+BridgeDynamicLibrary(BridgeDynamicLibrary&& other) noexcept : handle(other.handle)
+```
+
+移动构造并转移库句柄所有权。
+
+- 参数 `other`：被移动的库持有者。
+#### `BridgeDynamicLibrary::operator`（方法）
+
+```cpp
+BridgeDynamicLibrary& operator=(BridgeDynamicLibrary&& other) noexcept
+```
+
+移动赋值并释放当前库句柄。
+
+- 参数 `other`：被移动的库持有者。
+- 返回：当前对象引用。
+#### `BridgeDynamicLibrary::Open`（方法）
+
+```cpp
+bool Open(const String& fileName, BridgeError& error)
+```
+
+按平台名称加载动态库。
+
+- 参数 `fileName`：库文件名或绝对路径；Windows 可为 "python313.dll"。
+- 参数 `error`：输出错误信息。
+- 返回：加载成功返回 true。
+#### `BridgeDynamicLibrary::Close`（方法）
+
+```cpp
+void Close() noexcept
+```
+
+卸载当前动态库（可重复调用）。
+
+#### `BridgeDynamicLibrary::IsOpen`（方法）
+
+```cpp
+bool IsOpen() const noexcept
+```
+
+判断是否已成功加载库。
+
+- 返回：句柄非空返回 true。
+#### `BridgeDynamicLibrary::ResolveRaw`（方法）
+
+```cpp
+void* ResolveRaw(const char* symbolName, BridgeError& error) const noexcept
+```
+
+解析符号为无类型函数地址。
+
+- 参数 `symbolName`：导出符号名。
+- 参数 `error`：输出错误信息。
+- 返回：符号地址；缺失时返回 nullptr。
+#### `BridgeDynamicLibrary::Resolve`（方法）
+
+```cpp
+Fn Resolve(const char* symbolName, BridgeError& error) const noexcept
+```
+
+把符号解析为指定函数指针类型（C++ 严格别名安全的 memcpy 转换）。
+
+- 参数 `symbolName`：导出符号名。
+- 参数 `error`：输出错误信息。
+- 类型参数 `Fn`：目标函数指针类型。
+- 返回：函数指针；失败时为 nullptr。
+## Bridge/Core/BridgeError.h
+
+#### `BridgeStatus`（类型）
+
+```cpp
+enum class BridgeStatus : Int32 {
+```
+
+跨语言桥接状态码。
+
+#### `Ok`（枚举值）
+
+```cpp
+Ok = 0
+```
+
+调用成功。
+
+#### `InvalidArgument`（枚举值）
+
+```cpp
+InvalidArgument = 1
+```
+
+参数为空、数量不符或格式错误。
+
+#### `TypeMismatch`（枚举值）
+
+```cpp
+TypeMismatch = 2
+```
+
+值类型与目标语言期望类型不匹配。
+
+#### `OutOfRange`（枚举值）
+
+```cpp
+OutOfRange = 3
+```
+
+数值或长度超出允许范围。
+
+#### `NotFound`（枚举值）
+
+```cpp
+NotFound = 4
+```
+
+名字、句柄或符号不存在。
+
+#### `AlreadyExists`（枚举值）
+
+```cpp
+AlreadyExists = 5
+```
+
+同名函数或句柄已存在。
+
+#### `Timeout`（枚举值）
+
+```cpp
+Timeout = 6
+```
+
+操作超时。
+
+#### `PermissionDenied`（枚举值）
+
+```cpp
+PermissionDenied = 7
+```
+
+权限或沙箱策略不允许本次操作。
+
+#### `Unsupported`（枚举值）
+
+```cpp
+Unsupported = 8
+```
+
+目标语言或运行时不支持该操作。
+
+#### `RuntimeError`（枚举值）
+
+```cpp
+RuntimeError = 9
+```
+
+目标语言抛出的运行时异常。
+
+#### `Aborted`（枚举值）
+
+```cpp
+Aborted = 10
+```
+
+调用被主动取消或中止。
+
+#### `LibraryLoadFailed`（枚举值）
+
+```cpp
+LibraryLoadFailed = 11
+```
+
+动态库加载失败。
+
+#### `SymbolNotFound`（枚举值）
+
+```cpp
+SymbolNotFound = 12
+```
+
+动态库中没有 requested 符号。
+
+#### `LimitExceeded`（枚举值）
+
+```cpp
+LimitExceeded = 13
+```
+
+超过输入字节或递归深度上限。
+
+#### `InvalidHandle`（枚举值）
+
+```cpp
+InvalidHandle = 14
+```
+
+目标对象生命周期已结束或句柄失效。
+
+#### `StatusName`（方法）
+
+```cpp
+inline const char* StatusName(BridgeStatus status) noexcept
+```
+
+把状态码转成稳定的英文标识，便于日志与跨语言错误映射。
+
+- 参数 `status`：状态码。
+- 返回：不含空格的标识文本。
+#### `IsOk`（方法）
+
+```cpp
+inline bool IsOk(BridgeStatus status) noexcept
+```
+
+判断状态码是否表示成功。
+
+- 参数 `status`：状态码。
+- 返回：为 Ok 返回 true。
+#### `BridgeError`（类型）
+
+```cpp
+class BridgeError final {
+```
+
+桥接错误：状态码 + 来源 + 可读描述。
+
+#### `BridgeError::BridgeError`（方法）
+
+```cpp
+BridgeError() noexcept : status(BridgeStatus::Ok)
+```
+
+构造一个成功状态。
+
+#### `BridgeError::BridgeError`（方法）
+
+```cpp
+BridgeError(BridgeStatus code, String message, String origin = String()) : status(code), text(std::move(message)), source(std::move(origin))
+```
+
+构造带描述的错误。
+
+- 参数 `code`：错误状态码。
+- 参数 `message`：UTF-8 错误描述。
+- 参数 `origin`：发生错误的模块名，如 "Python" 或 "CAbi"。
+#### `BridgeError::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+重置为成功状态并清空文本。
+
+#### `BridgeError::Status`（方法）
+
+```cpp
+BridgeStatus Status() const noexcept
+```
+
+取得状态码。
+
+- 返回：当前状态码。
+#### `BridgeError::IsOk`（方法）
+
+```cpp
+bool IsOk() const noexcept
+```
+
+判断是否成功。
+
+- 返回：状态码为 Ok 时返回 true。
+#### `BridgeError::Message`（方法）
+
+```cpp
+const String& Message() const noexcept
+```
+
+取得错误描述文本。
+
+- 返回：UTF-8 描述；成功时为空串。
+#### `BridgeError::Origin`（方法）
+
+```cpp
+const String& Origin() const noexcept
+```
+
+取得错误来源模块名。
+
+- 返回：来源标识；未提供时为空串。
+#### `BridgeError::Format`（方法）
+
+```cpp
+String Format() const
+```
+
+生成 "Source[StatusName]: message" 形式的可读文本。
+
+- 返回：便于日志输出的完整描述。
+#### `BridgeError::status`（字段）
+
+```cpp
+BridgeStatus status
+```
+
+状态码字段。
+
+#### `BridgeError::text`（字段）
+
+```cpp
+String text
+```
+
+错误描述文本。
+
+#### `BridgeError::source`（字段）
+
+```cpp
+String source
+```
+
+错误来源标识。
+
+## Bridge/Core/BridgeHandleTable.h
+
+#### `BridgeHandle`（类型）
+
+```cpp
+class BridgeHandle final {
+```
+
+不透明句柄位模式：低 48 位槽号，高 16 位代际（0 表示空句柄）。
+
+#### `BridgeHandle::BridgeHandle`（方法）
+
+```cpp
+BridgeHandle() noexcept : bits(0)
+```
+
+构造空句柄。
+
+#### `BridgeHandle::BridgeHandle`（方法）
+
+```cpp
+explicit BridgeHandle(UInt64 raw) noexcept : bits(raw)
+```
+
+从原始位模式构造句柄。
+
+- 参数 `raw`：句柄位模式。
+#### `BridgeHandle::Raw`（方法）
+
+```cpp
+UInt64 Raw() const noexcept
+```
+
+取得原始位模式。
+
+- 返回：可跨 ABI 传递的 UInt64。
+#### `BridgeHandle::IsValid`（方法）
+
+```cpp
+bool IsValid() const noexcept
+```
+
+判断是否为空句柄。
+
+- 返回：位模式为 0 返回 true。
+#### `BridgeHandle::Slot`（方法）
+
+```cpp
+UInt32 Slot() const noexcept
+```
+
+提取槽号。
+
+- 返回：低 48 位槽号。
+#### `BridgeHandle::Generation`（方法）
+
+```cpp
+UInt16 Generation() const noexcept
+```
+
+提取代际。
+
+- 返回：高 16 位代际。
+#### `BridgeHandle::ToValue`（方法）
+
+```cpp
+BridgeValue ToValue() const noexcept
+```
+
+包装为 BridgeValue 的 Handle 类型。
+
+- 返回：Handle 值。
+#### `BridgeHandle::FromValue`（方法）
+
+```cpp
+static BridgeHandle FromValue(const BridgeValue& value) noexcept
+```
+
+从 BridgeValue 还原句柄（类型不符时返回空句柄）。
+
+- 参数 `value`：待转换的值。
+- 返回：句柄；类型不为 Handle 时为空。
+#### `BridgeHandle::operator`（方法）
+
+```cpp
+bool operator==(const BridgeHandle& other) const noexcept
+```
+
+比较句柄位模式是否相等。
+
+- 参数 `other`：另一个句柄。
+- 返回：位模式相同返回 true。
+#### `BridgeHandleTable`（类型）
+
+```cpp
+class BridgeHandleTable final {
+```
+
+带代际校验的对象句柄表，跨语言只暴露 BridgeHandle。
+
+- 类型参数 `T`：被托管的对象类型。
+#### `BridgeHandleTable::Slot`（类型）
+
+```cpp
+struct Slot final {
+```
+
+槽位条目：代际、占用标记与对象。
+
+#### `BridgeHandleTable::Slot::Slot`（方法）
+
+```cpp
+Slot() noexcept : generation(1), occupied(false)
+```
+
+构造空槽。
+
+#### `BridgeHandleTable::Slot::generation`（字段）
+
+```cpp
+UInt16 generation
+```
+
+当前代际。
+
+#### `BridgeHandleTable::Slot::occupied`（字段）
+
+```cpp
+bool occupied
+```
+
+槽位是否被占用。
+
+#### `BridgeHandleTable::Slot::object`（字段）
+
+```cpp
+T object
+```
+
+托管对象。
+
+#### `BridgeHandleTable::BridgeHandleTable`（方法）
+
+```cpp
+BridgeHandleTable()
+```
+
+构造空句柄表。
+
+#### `BridgeHandleTable::Create`（方法）
+
+```cpp
+BridgeHandle Create(T value)
+```
+
+把对象托管进表并返回不透明句柄。
+
+- 参数 `value`：要托管的对象。
+- 返回：新的唯一句柄。
+#### `BridgeHandleTable::TryGet`（方法）
+
+```cpp
+T* TryGet(BridgeHandle handle) noexcept
+```
+
+按句柄读取对象指针。
+
+- 参数 `handle`：不透明句柄。
+- 返回：对象指针；句柄失效时返回 nullptr。
+#### `BridgeHandleTable::TryGet`（方法）
+
+```cpp
+const T* TryGet(BridgeHandle handle) const noexcept
+```
+
+按句柄读取只读对象指针。
+
+- 参数 `handle`：不透明句柄。
+- 返回：只读对象指针；句柄失效时返回 nullptr。
+#### `BridgeHandleTable::Release`（方法）
+
+```cpp
+bool Release(BridgeHandle handle) noexcept
+```
+
+按句柄释放对象并使该代际句柄永久失效。
+
+- 参数 `handle`：不透明句柄。
+- 返回：释放成功返回 true；句柄无效或重复释放返回 false。
+#### `BridgeHandleTable::Contains`（方法）
+
+```cpp
+bool Contains(BridgeHandle handle) const noexcept
+```
+
+判断句柄当前是否有效。
+
+- 参数 `handle`：不透明句柄。
+- 返回：有效返回 true。
+#### `BridgeHandleTable::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+取得当前存活对象数量。
+
+- 返回：存活句柄数。
+#### `BridgeHandleTable::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空全部对象并递增所有槽的代际。
+
+#### `BridgeHandleTable::ResolveOrError`（方法）
+
+```cpp
+T* ResolveOrError(const BridgeValue& value, BridgeError& error) noexcept
+```
+
+按桥接错误约定校验句柄，失败时填写错误对象。
+
+- 参数 `value`：待校验的 Handle 值。
+- 参数 `error`：输出错误。
+- 返回：对象指针；无效时返回 nullptr。
+## Bridge/Core/BridgeMarshalling.h
+
+#### `BridgeScalar`（类型）
+
+```cpp
+class BridgeScalar final {
+```
+
+把 BridgeValue 编组为指定 C++ 标量的强类型编组器。
+
+- 类型参数 `T`：目标 C++ 类型（布尔、整数、浮点或 String）。
+#### `BridgeScalar::Read`（方法）
+
+```cpp
+static bool Read(const BridgeValue& source, T& output, BridgeError& error)
+```
+
+从 BridgeValue 解出目标标量。
+
+- 参数 `source`：源值。
+- 参数 `output`：输出值。
+- 参数 `error`：输出错误信息。
+- 返回：转换成功返回 true。
+#### `BridgeScalar::Write`（方法）
+
+```cpp
+static BridgeValue Write(const T& value)
+```
+
+把 C++ 标量包装成 BridgeValue。
+
+- 参数 `value`：源标量。
+- 返回：对应的 BridgeValue。
+#### `BridgeRecord`（类型）
+
+```cpp
+class BridgeRecord final {
+```
+
+对象字段访问器：提供必填字段、选填字段与类型化读取。
+
+#### `BridgeRecord::BridgeRecord`（方法）
+
+```cpp
+explicit BridgeRecord(const BridgeValue& value) noexcept : value_(&value)
+```
+
+包装一个对象值（非对象时按空对象处理）。
+
+- 参数 `value`：对象值。
+#### `BridgeRecord::Value`（方法）
+
+```cpp
+const BridgeValue& Value() const noexcept
+```
+
+取得底层值引用。
+
+- 返回：包装的 BridgeValue。
+#### `BridgeRecord::IsObject`（方法）
+
+```cpp
+bool IsObject() const noexcept
+```
+
+判断是否为对象类型。
+
+- 返回：为 Object 返回 true。
+#### `BridgeRecord::Require`（方法）
+
+```cpp
+const BridgeValue* Require(const String& key, BridgeError& error) const
+```
+
+读取必填字段。
+
+- 参数 `key`：字段名。
+- 参数 `error`：输出错误信息。
+- 返回：字段值指针；缺失时返回 nullptr 并填写错误。
+#### `BridgeRecord::Optional`（方法）
+
+```cpp
+BridgeValue Optional(const String& key, BridgeValue fallback = BridgeValue::Null()) const
+```
+
+读取选填字段。
+
+- 参数 `key`：字段名。
+- 参数 `fallback`：字段缺失时的返回值。
+- 返回：字段值或回退值。
+#### `BridgeRecord::ReadRequired`（方法）
+
+```cpp
+bool ReadRequired(const String& key, T& output, BridgeError& error) const
+```
+
+按强类型读取必填字段。
+
+- 参数 `key`：字段名。
+- 参数 `output`：输出值。
+- 参数 `error`：输出错误信息。
+- 类型参数 `T`：目标标量类型。
+- 返回：读取与转换成功返回 true。
+#### `BridgeRecord::ReadOptional`（方法）
+
+```cpp
+bool ReadOptional(const String& key, T& output, const T& fallback, BridgeError& error) const
+```
+
+按强类型读取选填字段。
+
+- 参数 `key`：字段名。
+- 参数 `output`：输出值；缺失时保持不变。
+- 参数 `fallback`：缺失时的默认值。
+- 参数 `error`：输出错误信息。
+- 类型参数 `T`：目标标量类型。
+- 返回：字段存在且转换成功返回 true；缺失返回 true 且不修改 output。
+#### `BridgeJsonBridge`（类型）
+
+```cpp
+class BridgeJsonBridge final {
+```
+
+BridgeValue 与 ASL JSON 的双向编组门面。
+
+#### `BridgeJsonBridge::Serialize`（方法）
+
+```cpp
+static String Serialize(const BridgeValue& value)
+```
+
+把 BridgeValue 编为 JSON 文本。
+
+- 参数 `value`：源值。
+- 返回：UTF-8 JSON 文本。
+#### `BridgeJsonBridge::Deserialize`（方法）
+
+```cpp
+static bool Deserialize(const String& text, BridgeValue& output, BridgeError& error)
+```
+
+从 JSON 文本解出 BridgeValue。
+
+- 参数 `text`：JSON 文本。
+- 参数 `output`：输出值。
+- 参数 `error`：输出错误信息。
+- 返回：解析成功返回 true。
+#### `BridgeJsonBridge::ConvertKeyStyle`（方法）
+
+```cpp
+static BridgeValue ConvertKeyStyle(const BridgeValue& value, bool toCamel)
+```
+
+为对象键名转换命名风格（snake_case ↔ camelCase）。
+
+- 参数 `value`：源值。
+- 参数 `toCamel`：为 true 转 camelCase，否则转 snake_case。
+- 返回：键名转换后的新值；非对象原样返回。
+## Bridge/Core/BridgeRegistry.h
+
+#### `BridgeFunction`（别名）
+
+```cpp
+using BridgeFunction = std::function<BridgeValue(const BridgeValue*, SizeType)>
+```
+
+函数签名：参数为连续的 BridgeValue 数组，返回 BridgeValue。
+
+#### `BridgeFunctionDescriptor`（类型）
+
+```cpp
+struct BridgeFunctionDescriptor final {
+```
+
+一个已注册函数的元信息，供绑定生成器生成强类型存根。
+
+#### `BridgeFunctionDescriptor::BridgeFunctionDescriptor`（方法）
+
+```cpp
+BridgeFunctionDescriptor()
+```
+
+构造空描述符。
+
+#### `BridgeFunctionDescriptor::BridgeFunctionDescriptor`（方法）
+
+```cpp
+BridgeFunctionDescriptor(String functionName, SizeType minArgs, SizeType maxArgs, BridgeValueKind returnKind, String summary) : name(std::move(functionName)), minArity(minArgs), maxArity(maxArgs), returnType(returnKind), description(std::move(summary))
+```
+
+构造完整描述符。
+
+- 参数 `functionName`：函数名。
+- 参数 `minArgs`：最少参数个数。
+- 参数 `maxArgs`：最多参数个数（0 表示不限制）。
+- 参数 `returnKind`：返回值的中立类型。
+- 参数 `summary`：一句话说明。
+#### `BridgeFunctionDescriptor::name`（字段）
+
+```cpp
+String name
+```
+
+函数名。
+
+#### `BridgeFunctionDescriptor::minArity`（字段）
+
+```cpp
+SizeType minArity
+```
+
+最少参数个数。
+
+#### `BridgeFunctionDescriptor::maxArity`（字段）
+
+```cpp
+SizeType maxArity
+```
+
+最多参数个数（0 表示可变长）。
+
+#### `BridgeFunctionDescriptor::returnType`（字段）
+
+```cpp
+BridgeValueKind returnType = BridgeValueKind::Null
+```
+
+返回类型标签。
+
+#### `BridgeFunctionDescriptor::parameterTypes`（字段）
+
+```cpp
+std::vector<BridgeValueKind> parameterTypes
+```
+
+参数类型标签列表（可用于生成强类型绑定）。
+
+#### `BridgeFunctionDescriptor::description`（字段）
+
+```cpp
+String description
+```
+
+函数用途说明。
+
+#### `BridgeCallContext`（类型）
+
+```cpp
+class BridgeCallContext final {
+```
+
+单次调用的作用域守卫：限制嵌套深度与累计调用次数。
+
+#### `BridgeCallContext::BridgeCallContext`（方法）
+
+```cpp
+explicit BridgeCallContext(BridgeLimits limits) noexcept : limits_(limits)
+```
+
+构造调用上下文。
+
+- 参数 `limits`：资源上限。
+#### `BridgeCallContext::Enter`（方法）
+
+```cpp
+bool Enter(BridgeError& error)
+```
+
+进入一层调用；超过 MaxCallDepth 或总次数上限返回 false。
+
+- 参数 `error`：输出错误信息。
+- 返回：允许进入返回 true。
+#### `BridgeCallContext::Leave`（方法）
+
+```cpp
+void Leave() noexcept
+```
+
+离开一层调用。
+
+#### `BridgeCallContext::Depth`（方法）
+
+```cpp
+SizeType Depth() const noexcept
+```
+
+取得当前嵌套深度。
+
+- 返回：深度值。
+#### `BridgeCallContext::Calls`（方法）
+
+```cpp
+SizeType Calls() const noexcept
+```
+
+取得累计调用次数。
+
+- 返回：调用次数。
+#### `BridgeCallContext::Limits`（方法）
+
+```cpp
+const BridgeLimits& Limits() const noexcept
+```
+
+取得资源上限。
+
+- 返回：上限配置。
+#### `BridgeRegistry`（类型）
+
+```cpp
+class BridgeRegistry final {
+```
+
+跨语言函数注册表：名称 → 函数 + 元信息 + 异常屏障。
+
+#### `BridgeRegistry::EntryView`（别名）
+
+```cpp
+using EntryView = const BridgeFunctionDescriptor*
+```
+
+描述符视图别名。
+
+#### `BridgeRegistry::Register`（方法）
+
+```cpp
+bool Register(const BridgeFunctionDescriptor& descriptor, BridgeFunction function, BridgeError& error)
+```
+
+注册一个函数。
+
+- 参数 `descriptor`：函数元信息（含名称与参数约束）。
+- 参数 `function`：可调用对象。
+- 参数 `error`：输出错误信息（同名冲突时填写）。
+- 返回：注册成功返回 true。
+#### `BridgeRegistry::Unregister`（方法）
+
+```cpp
+bool Unregister(const String& name)
+```
+
+注销函数。
+
+- 参数 `name`：函数名。
+- 返回：注销成功返回 true；不存在返回 false。
+#### `BridgeRegistry::Contains`（方法）
+
+```cpp
+bool Contains(const String& name) const noexcept
+```
+
+判断是否已注册指定函数。
+
+- 参数 `name`：函数名。
+- 返回：存在返回 true。
+#### `BridgeRegistry::Count`（方法）
+
+```cpp
+SizeType Count() const noexcept
+```
+
+取得已注册函数数量。
+
+- 返回：函数个数。
+#### `BridgeRegistry::Describe`（方法）
+
+```cpp
+const BridgeFunctionDescriptor* Describe(const String& name) const noexcept
+```
+
+取得函数描述符。
+
+- 参数 `name`：函数名。
+- 返回：描述符指针；不存在返回 nullptr。
+#### `BridgeRegistry::Descriptors`（方法）
+
+```cpp
+const std::vector<EntryView> Descriptors() const
+```
+
+取得全部函数描述符。
+
+- 返回：描述符列表常量引用。
+#### `BridgeRegistry::Call`（方法）
+
+```cpp
+BridgeValue Call(const String& name, const BridgeValue* args, SizeType count, BridgeError& error, const BridgeLimits& limits = BridgeLimits()) const
+```
+
+通过 BridgeValue 参数调用函数（含异常屏障与限额校验）。
+
+- 参数 `name`：函数名。
+- 参数 `args`：参数数组指针（可为 null，此时 count 必须为 0）。
+- 参数 `count`：参数个数。
+- 参数 `error`：输出错误信息。
+- 参数 `limits`：资源上限（默认构造使用 BridgeLimits）。
+- 返回：函数返回值；失败时返回 Null。
+#### `BridgeRegistry::InvokeJson`（方法）
+
+```cpp
+String InvokeJson(const String& name, const String& argsJson, BridgeError& error) const
+```
+
+以 JSON 数组文本调用指定函数并返回 JSON 文本。
+
+- 参数 `name`：函数名。
+- 参数 `argsJson`：JSON 数组文本，如 "[1,2]"。
+- 参数 `error`：输出错误信息。
+- 返回：函数返回值的 JSON 文本；失败时返回空串。
+#### `BridgeRegistry::Clear`（方法）
+
+```cpp
+void Clear() noexcept
+```
+
+清空注册表。
+
+## Bridge/Core/BridgeValue.h
+
+#### `BridgeValueKind`（类型）
+
+```cpp
+enum class BridgeValueKind : UInt8 {
+```
+
+BridgeValue 的九种中立类型标签。
+
+#### `Null`（枚举值）
+
+```cpp
+Null = 0
+```
+
+空值，对应 Python None / JS null / C# null / Lua nil。
+
+#### `Boolean`（枚举值）
+
+```cpp
+Boolean = 1
+```
+
+布尔值。
+
+#### `Integer`（枚举值）
+
+```cpp
+Integer = 2
+```
+
+64 位有符号整数。
+
+#### `Float`（枚举值）
+
+```cpp
+Float = 3
+```
+
+64 位 IEEE-754 浮点数。
+
+#### `String`（枚举值）
+
+```cpp
+String = 4
+```
+
+UTF-8 字符串。
+
+#### `Bytes`（枚举值）
+
+```cpp
+Bytes = 5
+```
+
+原始字节序列（可含 NUL）。
+
+#### `Array`（枚举值）
+
+```cpp
+Array = 6
+```
+
+有序值数组。
+
+#### `Object`（枚举值）
+
+```cpp
+Object = 7
+```
+
+保持插入顺序的键值对对象。
+
+#### `Handle`（枚举值）
+
+```cpp
+Handle = 8
+```
+
+不透明句柄（高 16 位为代际，低 48 位为槽号）。
+
+#### `KindName`（方法）
+
+```cpp
+inline const char* KindName(BridgeValueKind kind) noexcept
+```
+
+把值类型标签转成稳定英文名称。
+
+- 参数 `kind`：类型标签。
+- 返回：类型名。
+#### `BridgeLimits`（类型）
+
+```cpp
+struct BridgeLimits final {
+```
+
+桥接输入校验的资源上限。
+
+#### `BridgeLimits::MaxDepth`（字段）
+
+```cpp
+SizeType MaxDepth = 32
+```
+
+值最大嵌套深度（默认 32）。
+
+#### `BridgeLimits::MaxEntries`（字段）
+
+```cpp
+SizeType MaxEntries = 65536
+```
+
+单个数组或对象的最大元素数（默认 65536）。
+
+#### `BridgeLimits::MaxBytes`（字段）
+
+```cpp
+SizeType MaxBytes = 16u * 1024u * 1024u
+```
+
+整棵值树允许占用的最大估算字节数（默认 16 MiB）。
+
+#### `BridgeLimits::MaxStringBytes`（字段）
+
+```cpp
+SizeType MaxStringBytes = 4u * 1024u * 1024u
+```
+
+单个字符串或字节串的最大长度（默认 4 MiB）。
+
+#### `BridgeLimits::MaxCallDepth`（字段）
+
+```cpp
+SizeType MaxCallDepth = 16
+```
+
+单次调用允许的最大嵌套调用深度（默认 16）。
+
+#### `BridgeValue`（类型）
+
+```cpp
+class BridgeValue final {
+```
+
+跨语言桥接的中立值：自包含、深拷贝、可校验。
+
+#### `BridgeValue::Member`（别名）
+
+```cpp
+using Member = Pair<String, BridgeValue>
+```
+
+对象成员类型（保留插入顺序）。
+
+#### `BridgeValue::ObjectStorage`（别名）
+
+```cpp
+using ObjectStorage = std::vector<Member>
+```
+
+成员容器类型。
+
+#### `BridgeValue::ArrayStorage`（别名）
+
+```cpp
+using ArrayStorage = std::vector<BridgeValue>
+```
+
+数组容器类型。
+
+#### `BridgeValue::ByteStorage`（别名）
+
+```cpp
+using ByteStorage = std::vector<UInt8>
+```
+
+字节容器类型。
+
+#### `BridgeValue::BridgeValue`（方法）
+
+```cpp
+BridgeValue() noexcept : kind(BridgeValueKind::Null), booleanValue(false), integerValue(0), floatValue(0.0), handleValue(0)
+```
+
+默认构造为 null。
+
+#### `BridgeValue::BridgeValue`（方法）
+
+```cpp
+BridgeValue(bool value) noexcept : kind(BridgeValueKind::Boolean), booleanValue(value), integerValue(0), floatValue(0.0), handleValue(0)
+```
+
+构造布尔值。
+
+- 参数 `value`：布尔值。
+#### `BridgeValue::BridgeValue`（方法）
+
+```cpp
+BridgeValue(Int32 value) noexcept : kind(BridgeValueKind::Integer), booleanValue(false), integerValue(static_cast<Int64>(value)), floatValue(0.0), handleValue(0)
+```
+
+构造 32 位有符号整数值（消除整数字面量的重载歧义）。
+
+- 参数 `value`：32 位整数。
+#### `BridgeValue::BridgeValue`（方法）
+
+```cpp
+BridgeValue(UInt32 value) noexcept : kind(BridgeValueKind::Integer), booleanValue(false), integerValue(static_cast<Int64>(value)), floatValue(0.0), handleValue(0)
+```
+
+构造 32 位无符号整数值。
+
+- 参数 `value`：32 位无符号整数。
+#### `BridgeValue::BridgeValue`（方法）
+
+```cpp
+BridgeValue(Int64 value) noexcept : kind(BridgeValueKind::Integer), booleanValue(false), integerValue(value), floatValue(0.0), handleValue(0)
+```
+
+构造有符号整数值。
+
+- 参数 `value`：64 位整数。
+#### `BridgeValue::BridgeValue`（方法）
+
+```cpp
+BridgeValue(Float64 value) noexcept : kind(BridgeValueKind::Float), booleanValue(false), integerValue(0), floatValue(value), handleValue(0)
+```
+
+构造浮点数值。
+
+- 参数 `value`：双精度浮点。
+#### `BridgeValue::BridgeValue`（方法）
+
+```cpp
+BridgeValue(String value) : kind(BridgeValueKind::String), booleanValue(false), integerValue(0), floatValue(0.0), handleValue(0), stringValue(std::move(value))
+```
+
+构造 UTF-8 字符串值。
+
+- 参数 `value`：字符串内容。
+#### `BridgeValue::BridgeValue`（方法）
+
+```cpp
+BridgeValue(const char* text) : BridgeValue(text != nullptr ? String(text) : String())
+```
+
+构造 UTF-8 字符串值（从 C 字符串）。
+
+- 参数 `text`：NUL 结尾文本。
+#### `BridgeValue::BridgeValue`（方法）
+
+```cpp
+BridgeValue(ByteStorage bytes) : kind(BridgeValueKind::Bytes), booleanValue(false), integerValue(0), floatValue(0.0), handleValue(0), bytesValue(std::move(bytes))
+```
+
+构造字节序列值。
+
+- 参数 `bytes`：原始字节。
+#### `BridgeValue::BridgeValue`（方法）
+
+```cpp
+BridgeValue(ArrayStorage items) : kind(BridgeValueKind::Array), booleanValue(false), integerValue(0), floatValue(0.0), handleValue(0), arrayValue(std::move(items))
+```
+
+构造数组值。
+
+- 参数 `items`：数组元素。
+#### `BridgeValue::BridgeValue`（方法）
+
+```cpp
+explicit BridgeValue(UInt64 handle) noexcept : kind(BridgeValueKind::Handle), booleanValue(false), integerValue(0), floatValue(0.0), handleValue(handle)
+```
+
+构造不透明句柄值。
+
+- 参数 `handle`：句柄位模式。
+#### `BridgeValue::Null`（方法）
+
+```cpp
+static BridgeValue Null() noexcept
+```
+
+创建 null 值。
+
+- 返回：Null 类型的值。
+#### `BridgeValue::Boolean`（方法）
+
+```cpp
+static BridgeValue Boolean(bool value) noexcept
+```
+
+创建布尔值。
+
+- 参数 `value`：布尔值。
+- 返回：Boolean 类型的值。
+#### `BridgeValue::Integer`（方法）
+
+```cpp
+static BridgeValue Integer(Int64 value) noexcept
+```
+
+创建整数值。
+
+- 参数 `value`：64 位整数。
+- 返回：Integer 类型的值。
+#### `BridgeValue::Float`（方法）
+
+```cpp
+static BridgeValue Float(Float64 value) noexcept
+```
+
+创建浮点值。
+
+- 参数 `value`：双精度浮点。
+- 返回：Float 类型的值。
+#### `BridgeValue::Text`（方法）
+
+```cpp
+static BridgeValue Text(String value)
+```
+
+创建字符串值。
+
+- 参数 `value`：UTF-8 文本。
+- 返回：String 类型的值。
+#### `BridgeValue::Binary`（方法）
+
+```cpp
+static BridgeValue Binary(const UInt8* data, SizeType length)
+```
+
+创建二进制字节值。
+
+- 参数 `data`：数据指针，可为 null（此时要求长度为 0）。
+- 参数 `length`：字节数。
+- 返回：Bytes 类型的值；参数非法时返回 Null。
+#### `BridgeValue::Array`（方法）
+
+```cpp
+static BridgeValue Array()
+```
+
+创建数组值。
+
+- 返回：空数组值。
+#### `BridgeValue::Object`（方法）
+
+```cpp
+static BridgeValue Object()
+```
+
+创建对象值。
+
+- 返回：空对象值。
+#### `BridgeValue::Kind`（方法）
+
+```cpp
+BridgeValueKind Kind() const noexcept
+```
+
+取得类型标签。
+
+- 返回：当前值的类型。
+#### `BridgeValue::TypeName`（方法）
+
+```cpp
+const char* TypeName() const noexcept
+```
+
+取得类型名。
+
+- 返回：稳定英文类型名。
+#### `BridgeValue::Is`（方法）
+
+```cpp
+bool Is(BridgeValueKind expected) const noexcept
+```
+
+判断是否为指定类型。
+
+- 参数 `expected`：期望类型。
+- 返回：类型相符返回 true。
+#### `BridgeValue::IsNull`（方法）
+
+```cpp
+bool IsNull() const noexcept
+```
+
+判断是否为 null。
+
+- 返回：为 Null 返回 true。
+#### `BridgeValue::IsBoolean`（方法）
+
+```cpp
+bool IsBoolean() const noexcept
+```
+
+判断是否为布尔。
+
+- 返回：为 Boolean 返回 true。
+#### `BridgeValue::IsInteger`（方法）
+
+```cpp
+bool IsInteger() const noexcept
+```
+
+判断是否为整数。
+
+- 返回：为 Integer 返回 true。
+#### `BridgeValue::IsFloat`（方法）
+
+```cpp
+bool IsFloat() const noexcept
+```
+
+判断是否为浮点数。
+
+- 返回：为 Float 返回 true。
+#### `BridgeValue::IsNumber`（方法）
+
+```cpp
+bool IsNumber() const noexcept
+```
+
+判断是否为数值（整数或浮点）。
+
+- 返回：为 Integer 或 Float 返回 true。
+#### `BridgeValue::IsString`（方法）
+
+```cpp
+bool IsString() const noexcept
+```
+
+判断是否为字符串。
+
+- 返回：为 String 返回 true。
+#### `BridgeValue::IsBytes`（方法）
+
+```cpp
+bool IsBytes() const noexcept
+```
+
+判断是否为字节序列。
+
+- 返回：为 Bytes 返回 true。
+#### `BridgeValue::IsArray`（方法）
+
+```cpp
+bool IsArray() const noexcept
+```
+
+判断是否为数组。
+
+- 返回：为 Array 返回 true。
+#### `BridgeValue::IsObject`（方法）
+
+```cpp
+bool IsObject() const noexcept
+```
+
+判断是否为对象。
+
+- 返回：为 Object 返回 true。
+#### `BridgeValue::IsHandle`（方法）
+
+```cpp
+bool IsHandle() const noexcept
+```
+
+判断是否为不透明句柄。
+
+- 返回：为 Handle 返回 true。
+#### `BridgeValue::AsBoolean`（方法）
+
+```cpp
+bool AsBoolean(bool fallback = false) const noexcept
+```
+
+取布尔值。
+
+- 参数 `fallback`：类型不符时的返回值。
+- 返回：布尔值或回退值。
+#### `BridgeValue::AsInteger`（方法）
+
+```cpp
+Int64 AsInteger(Int64 fallback = 0) const noexcept
+```
+
+取整数值；浮点值向零截断。
+
+- 参数 `fallback`：非数值时的返回值。
+- 返回：64 位整数或回退值。
+#### `BridgeValue::AsFloat`（方法）
+
+```cpp
+Float64 AsFloat(Float64 fallback = 0.0) const noexcept
+```
+
+取双精度浮点值；整数值按 double 转换。
+
+- 参数 `fallback`：非数值时的返回值。
+- 返回：浮点值或回退值。
+#### `BridgeValue::AsString`（方法）
+
+```cpp
+const String& AsString() const noexcept
+```
+
+取字符串引用。
+
+- 返回：String 引用；非 String 时返回静态空串。
+#### `BridgeValue::AsBytes`（方法）
+
+```cpp
+const ByteStorage& AsBytes() const noexcept
+```
+
+取字节容器引用。
+
+- 返回：字节向量引用；非 Bytes 时返回静态空向量。
+#### `BridgeValue::AsArray`（方法）
+
+```cpp
+const ArrayStorage& AsArray() const noexcept
+```
+
+取数组容器引用。
+
+- 返回：数组引用；非 Array 时返回静态空数组。
+#### `BridgeValue::AsObject`（方法）
+
+```cpp
+const ObjectStorage& AsObject() const noexcept
+```
+
+取对象成员容器引用。
+
+- 返回：成员引用；非 Object 时返回静态空容器。
+#### `BridgeValue::AsHandle`（方法）
+
+```cpp
+UInt64 AsHandle() const noexcept
+```
+
+取不透明句柄位模式。
+
+- 返回：句柄值；非 Handle 时返回 0。
+#### `BridgeValue::MutableArray`（方法）
+
+```cpp
+ArrayStorage& MutableArray()
+```
+
+取得可写数组容器（非数组时置为 Array 类型）。
+
+- 返回：可写数组引用。
+#### `BridgeValue::MutableObject`（方法）
+
+```cpp
+ObjectStorage& MutableObject()
+```
+
+取得可写对象容器（非对象时置为 Object 类型）。
+
+- 返回：可写成员引用。
+#### `BridgeValue::Push`（方法）
+
+```cpp
+void Push(BridgeValue value)
+```
+
+向数组追加元素（非数组时自动转为数组）。
+
+- 参数 `value`：待追加元素。
+#### `BridgeValue::Set`（方法）
+
+```cpp
+void Set(String key, BridgeValue value)
+```
+
+按 key 设置对象成员（不存在则追加，存在则覆盖）。
+
+- 参数 `key`：UTF-8 键名。
+- 参数 `value`：成员值。
+#### `BridgeValue::Find`（方法）
+
+```cpp
+const BridgeValue* Find(const String& key) const noexcept
+```
+
+查找对象成员。
+
+- 参数 `key`：键名。
+- 返回：成员值指针；不存在或类型不符时返回 nullptr。
+#### `BridgeValue::FindPath`（方法）
+
+```cpp
+const BridgeValue* FindPath(const String& path) const
+```
+
+按路径查找嵌套成员（点号分隔；数组用十进制下标）。
+
+- 参数 `path`：例如 "user.address.city" 或 "items.0.name"。
+- 返回：命中的值指针；任何一段不存在或类型不符返回 nullptr。
+#### `BridgeValue::EstimateBytes`（方法）
+
+```cpp
+SizeType EstimateBytes() const
+```
+
+估算整棵值树占用的字节数（用于限额检查）。
+
+- 返回：估算字节数，不含 C++ 对象自身固定开销。
+#### `BridgeValue::Validate`（方法）
+
+```cpp
+bool Validate(const BridgeLimits& limits, BridgeError& error) const
+```
+
+按资源上限校验整棵值树。
+
+- 参数 `limits`：资源上限。
+- 参数 `error`：输出：失败时的 BridgeError。
+- 返回：全部在限额内返回 true。
+#### `BridgeValue::Equals`（方法）
+
+```cpp
+bool Equals(const BridgeValue& other) const
+```
+
+按结构相等比较两个值（浮点精确比较）。
+
+- 参数 `other`：另一个值。
+- 返回：类型与内容完全一致返回 true。
+#### `BridgeValue::ToJsonText`（方法）
+
+```cpp
+String ToJsonText() const
+```
+
+把值序列化为 JSON 文本（Handle 写为无符号整数）。
+
+- 返回：JSON 文本；Bytes 写为 base64 字符串。
+#### `BridgeValue::ToJson`（方法）
+
+```cpp
+Serialization::JsonValue ToJson() const
+```
+
+转换为 ASL JSON 值。
+
+- 返回：等价的 JsonValue；Bytes 编为 base64。
+#### `BridgeValue::FromJsonText`（方法）
+
+```cpp
+static bool FromJsonText(const String& text, BridgeValue& output, BridgeError& error)
+```
+
+从 JSON 文本解析 BridgeValue（Bytes 不支持自动还原，保持为 String）。
+
+- 参数 `text`：UTF-8 JSON 文本。
+- 参数 `output`：输出值。
+- 参数 `error`：输出错误信息。
+- 返回：解析成功返回 true。
+#### `BridgeValue::FromJson`（方法）
+
+```cpp
+static BridgeValue FromJson(const Serialization::JsonValue& json)
+```
+
+从 ASL JsonValue 转换为 BridgeValue。
+
+- 参数 `json`：JSON 值。
+- 返回：等价的 BridgeValue。
+#### `BridgeValue::EncodeBase64`（方法）
+
+```cpp
+static String EncodeBase64(const UInt8* data, SizeType length)
+```
+
+把字节序列编码为规范 Base64 文本。
+
+- 参数 `data`：字节指针。
+- 参数 `length`：字节数。
+- 返回：Base64 文本。
+#### `BridgeValue::DecodeBase64`（方法）
+
+```cpp
+static bool DecodeBase64(const String& text, ByteStorage& output)
+```
+
+解码规范 Base64 文本（拒绝非法字符与尾位非零）。
+
+- 参数 `text`：Base64 文本。
+- 参数 `output`：输出字节容器。
+- 返回：解码成功返回 true。
+#### `BridgeValue::Reset`（方法）
+
+```cpp
+void Reset(BridgeValueKind newKind) noexcept
+```
+
+重置为指定类型并清空旧容器。
+
+- 参数 `newKind`：目标类型。

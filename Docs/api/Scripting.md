@@ -5,12 +5,12 @@
 | 指标 | 数量 |
 |---|---:|
 | 头文件 | 57 |
-| 类型 / 别名 | 166 |
-| 方法 / 函数 | 875 |
-| 字段 | 276 |
+| 类型 / 别名 | 176 |
+| 方法 / 函数 | 919 |
+| 字段 | 343 |
 | 枚举值 | 230 |
-| 符号总数 | 1547 |
-| 已文档化 | 1547 |
+| 符号总数 | 1668 |
+| 已文档化 | 1668 |
 
 ## 头文件
 
@@ -7694,6 +7694,62 @@ void ResetJitCache() noexcept
 
 清空 JIT 代码缓存与统计（下次执行重新插装、重新编译）。
 
+#### `ScriptEngine::SetGarbageCollectorEnabled`（方法）
+
+```cpp
+void SetGarbageCollectorEnabled(bool enabled, UInt64 threshold = 65536) noexcept
+```
+
+启用或关闭脚本堆垃圾回收（标记-清除 + 空闲槽复用 + 压缩）。
+
+- 参数 `enabled`：启用为 true；默认关闭（池只追加，行为与旧版一致）。
+- 参数 `threshold`：自动回收阈值（累计分配次数，0 表示只允许显式回收）。
+- 说明：启用后，数组 / 对象 / 函数 / 闭包环境里不可达的槽会被回收复用，池容量随之压缩。 宿主持有的句柄（回调、绑定对象等）必须先 `PinValue`，否则槽位被复用后 宿主会读到不相干的对象。
+#### `ScriptEngine::GarbageCollectorEnabled`（方法）
+
+```cpp
+bool GarbageCollectorEnabled() const noexcept
+```
+
+垃圾回收是否启用。
+
+- 返回：启用时返回 true。
+#### `ScriptEngine::CollectGarbage`（方法）
+
+```cpp
+bool CollectGarbage()
+```
+
+立即执行一轮标记-清除（未启用 GC 时返回 false）。
+
+- 返回：执行了回收返回 true。
+#### `ScriptEngine::PinValue`（方法）
+
+```cpp
+void PinValue(const ScriptValue& value)
+```
+
+把值固定为 GC 根（宿主持有句柄时必须调用）。
+
+- 参数 `value`：要固定的值。
+#### `ScriptEngine::UnpinValue`（方法）
+
+```cpp
+void UnpinValue(const ScriptValue& value)
+```
+
+取消固定。
+
+- 参数 `value`：要取消固定的值。
+#### `ScriptEngine::GcStatistics`（方法）
+
+```cpp
+const ScriptRuntime::ScriptGcStatistics& GcStatistics() const noexcept
+```
+
+垃圾回收统计。
+
+- 返回：统计引用。
 #### `ScriptEngine::SetMaxSteps`（方法）
 
 ```cpp
@@ -7839,6 +7895,19 @@ bool RunBrainfuck(const StringView& program, const StringView& input, ScriptResu
 - 返回：成功返回 true。
 ## ASL/Scripting/ScriptJit.h
 
+#### `AslScriptJitAppendRepeat`（方法）
+
+```cpp
+inline void AslScriptJitAppendRepeat(void* buffer, const char* data, UInt64 length, UInt64 repeat)
+```
+
+原生代码调用的字符串批量追加助手：把字面量重复追加 `repeat` 轮。
+
+- 参数 `buffer`：唯一持有的字符串缓冲（虚拟机入口守卫负责写时复制）。
+- 参数 `data`：字面量字节。
+- 参数 `length`：单轮追加长度。
+- 参数 `repeat`：重复轮数。
+- 说明：由原生代码按绝对地址直接调用（与 C 调用约定一致）；函数不触碰任何脚本堆结构， 因此不需要 GC 安全点。
 #### `ScriptExecutionMode`（类型）
 
 ```cpp
@@ -7943,6 +8012,22 @@ UInt64 CompiledBytes
 
 已缓存的原生代码总字节数。
 
+#### `ScriptJitStatistics::CompiledFunctions`（字段）
+
+```cpp
+UInt64 CompiledFunctions
+```
+
+成功编译为原生代码的数值函数数量。
+
+#### `ScriptJitStatistics::FunctionInvocations`（字段）
+
+```cpp
+UInt64 FunctionInvocations
+```
+
+数值函数被原生执行的次数。
+
 #### `ScriptJitStatistics::Reset`（方法）
 
 ```cpp
@@ -7998,6 +8083,46 @@ UInt64 StepLimit
 ```
 
 输入：本次原生执行允许消耗的步数上限（不超过剩余预算）。
+
+#### `ScriptJitCallFrame::FieldValues`（字段）
+
+```cpp
+const ScriptValue** FieldValues = nullptr
+```
+
+对象字段值地址表（入口守卫解析；每个绑定一格）。
+
+#### `ScriptJitCallFrame::ArrayItems`（字段）
+
+```cpp
+const ScriptValue** ArrayItems = nullptr
+```
+
+数组元素首地址表（入口守卫解析；每个数组槽一格）。
+
+#### `ScriptJitCallFrame::CaptureCells`（字段）
+
+```cpp
+const ScriptValue** CaptureCells = nullptr
+```
+
+捕获单元地址表（内联闭包用；每个内联绑定占用连续若干格）。
+
+#### `ScriptJitCallFrame::StringBuffers`（字段）
+
+```cpp
+void** StringBuffers = nullptr
+```
+
+字符串追加缓冲表（追加循环用；每格一个唯一持有的字符串缓冲）。
+
+#### `ScriptJitCallFrame::StringData`（字段）
+
+```cpp
+const char** StringData = nullptr
+```
+
+字符串追加字面量的字节首地址表（追加循环用）。
 
 #### `ScriptJitLoopFunction`（别名）
 
@@ -8079,6 +8204,249 @@ Int32 GlobalSlotCount
 
 全局槽数量（最大全局槽下标 + 1；未使用全局时为 0）。
 
+#### `ScriptJitBlock::IntegerSlots`（字段）
+
+```cpp
+std::vector<Int32> IntegerSlots
+```
+
+入口必须守卫为「非负整数」的槽（局部槽在前、全局槽用 LocalSlotBase + 下标）。
+
+- 说明：整数取模在原生代码里走 CVTTSD2SI + 无符号 DIV；只有被除数是「非负整数」 时该序列才与脚本的 `%` 语义一致。这些槽在循环内只被保值指令写入 （自增、加整数常量、对整数安全槽取整模），因此入口守卫一次即可。
+#### `ScriptJitBlock::FieldBinding`（类型）
+
+```cpp
+struct FieldBinding final {
+```
+
+原生代码直接读写的对象字段绑定（入口守卫解析出字段值地址）。
+
+#### `ScriptJitBlock::FieldBinding::GlobalSlot`（字段）
+
+```cpp
+Int32 GlobalSlot
+```
+
+对象所在的全局槽下标。
+
+#### `ScriptJitBlock::FieldBinding::KeyId`（字段）
+
+```cpp
+UInt32 KeyId
+```
+
+编译期驻留的字段键 id。
+
+#### `ScriptJitBlock::FieldBinding::Constant`（字段）
+
+```cpp
+Int32 Constant
+```
+
+加数在 JIT 常量池中的下标。
+
+#### `ScriptJitBlock::Fields`（字段）
+
+```cpp
+std::vector<FieldBinding> Fields
+```
+
+对象字段绑定表；下标与生成代码里的字段槽号一致。
+
+#### `ScriptJitBlock::ResidentFields`（字段）
+
+```cpp
+bool ResidentFields = false
+```
+
+字段值是否常驻 XMM 寄存器（循环内不读写内存，出口统一写回）。
+
+- 说明：常驻的前提是同一循环内各绑定解析出的字段地址两两不同（运行期在入口守卫里校验）， 且区域内没有调用或其它可能观察该字段的访存，因此可以把「读-加-写」压成一条加法， 只在原生入口装填、在出口（含让出与 deopt 路径）统一写回。
+#### `ScriptJitBlock::ArrayBinding`（类型）
+
+```cpp
+struct ArrayBinding final {
+```
+
+原生代码直接读写的数组绑定（入口守卫解析元素首地址）。
+
+#### `ScriptJitBlock::ArrayBinding::Slot`（字段）
+
+```cpp
+Int32 Slot
+```
+
+数组所在的槽（局部槽下标，或 LocalSlotBase + 全局槽下标）。
+
+#### `ScriptJitBlock::ArrayBinding::CheckCount`（字段）
+
+```cpp
+Int32 CheckCount
+```
+
+下标上界（= 取模的除数），同时要求前 CheckCount 个元素都是数值。
+
+#### `ScriptJitBlock::Arrays`（字段）
+
+```cpp
+std::vector<ArrayBinding> Arrays
+```
+
+数组绑定表；下标与生成代码里的数组槽号一致。
+
+#### `ScriptJitBlock::InlineBinding`（类型）
+
+```cpp
+struct InlineBinding final {
+```
+
+循环内被内联的零参闭包调用。
+
+#### `ScriptJitBlock::InlineBinding::CalleeGlobal`（字段）
+
+```cpp
+Int32 CalleeGlobal
+```
+
+被调函数所在的全局槽。
+
+#### `ScriptJitBlock::InlineBinding::DestinationGlobal`（字段）
+
+```cpp
+Int32 DestinationGlobal
+```
+
+返回值写入的全局槽。
+
+#### `ScriptJitBlock::InlineBinding::CaptureBase`（字段）
+
+```cpp
+Int32 CaptureBase
+```
+
+捕获单元地址在调用帧里的起始下标。
+
+#### `ScriptJitBlock::InlineBinding::CaptureCount`（字段）
+
+```cpp
+Int32 CaptureCount
+```
+
+内联函数体的捕获单元数量。
+
+#### `ScriptJitBlock::InlineBinding::BodyLength`（字段）
+
+```cpp
+Int32 BodyLength
+```
+
+内联函数体的指令条数（原生路径按此记账步数）。
+
+#### `ScriptJitBlock::InlineBinding::Body`（字段）
+
+```cpp
+std::vector<Instruction> Body
+```
+
+内联函数体的指令副本（缓存命中与入口守卫校验）。
+
+#### `ScriptJitBlock::InlineBinding::ConstantLiterals`（字段）
+
+```cpp
+std::vector<std::pair<Int32, UInt64>> ConstantLiterals
+```
+
+函数体引用的模块常量（下标与位模式）。
+
+#### `ScriptJitBlock::InlineBinding::Source`（字段）
+
+```cpp
+const ScriptChunk* Source = nullptr
+```
+
+被内联的函数体指针（只做指针同一性比较，不解引用）。
+
+#### `ScriptJitBlock::Inlines`（字段）
+
+```cpp
+std::vector<InlineBinding> Inlines
+```
+
+零参闭包内联绑定表。
+
+#### `ScriptJitBlock::CaptureCellCount`（字段）
+
+```cpp
+Int32 CaptureCellCount
+```
+
+内联体用到的捕获单元总数（调用帧 CaptureCells 长度）。
+
+#### `ScriptJitBlock::StringAppendBinding`（类型）
+
+```cpp
+struct StringAppendBinding final {
+```
+
+字符串追加循环绑定：循环体是 `s = s + '字面量'` 的计数循环。
+
+- 说明：这是「循环惯用法识别」：把 N 轮逐次追加折叠成**一次**批量填充 （`Reserve` + 整块 memcpy），语义与逐轮拼接完全相同， 但把 O(N) 次追加调用与 N 次循环派发降成一次调用。
+#### `ScriptJitBlock::StringAppendBinding::Slot`（字段）
+
+```cpp
+Int32 Slot
+```
+
+被追加的字符串槽（局部槽下标，或 LocalSlotBase + 全局槽下标）。
+
+#### `ScriptJitBlock::StringAppendBinding::CounterSlot`（字段）
+
+```cpp
+Int32 CounterSlot
+```
+
+循环计数器槽（局部槽下标，同时占用数值槽数组的这一格）。
+
+#### `ScriptJitBlock::StringAppendBinding::LimitConstant`（字段）
+
+```cpp
+Int32 LimitConstant
+```
+
+原生常量池里「上限」常量的下标。
+
+#### `ScriptJitBlock::StringAppendBinding::LiteralConstant`（字段）
+
+```cpp
+Int32 LiteralConstant
+```
+
+字面量所在的模块常量下标（缓存校验用）。
+
+#### `ScriptJitBlock::StringAppendBinding::Literal`（字段）
+
+```cpp
+std::string Literal
+```
+
+字面量字节（追加内容）。
+
+#### `ScriptJitBlock::StringAppendIdiom`（字段）
+
+```cpp
+bool StringAppendIdiom = false
+```
+
+是否按「字符串追加循环」编译（true 时其余绑定字段均不适用）。
+
+#### `ScriptJitBlock::StringAppend`（字段）
+
+```cpp
+StringAppendBinding StringAppend
+```
+
+字符串追加绑定（仅 `StringAppendIdiom` 为 true 时有效）。
+
 #### `ScriptJitBlock::HeaderIp`（字段）
 
 ```cpp
@@ -8136,6 +8504,40 @@ ScriptJitCompiler()
 
 静态工具类，禁止实例化。
 
+#### `ScriptJitCompiler::InlineTarget`（类型）
+
+```cpp
+struct InlineTarget final {
+```
+
+循环 JIT 可见的内联候选：全局槽 → 函数体。
+
+#### `ScriptJitCompiler::InlineTarget::CalleeGlobal`（字段）
+
+```cpp
+Int32 CalleeGlobal
+```
+
+被调函数所在的全局槽。
+
+#### `ScriptJitCompiler::InlineTarget::Body`（字段）
+
+```cpp
+const ScriptChunk* Body = nullptr
+```
+
+函数体（生命周期由调用方保证）。
+
+#### `ScriptJitCompiler::InlineBodySupported`（方法）
+
+```cpp
+static bool InlineBodySupported(const ScriptChunk& body) noexcept
+```
+
+零参闭包内联体的接受条件：只读写捕获单元的直线数值代码。
+
+- 参数 `body`：被调函数体。
+- 返回：可整段内联到循环原生代码时为 true。
 #### `ScriptJitCompiler::Avx2Available`（方法）
 
 ```cpp
@@ -8145,10 +8547,23 @@ static bool Avx2Available() noexcept
 当前进程是否检测到 AVX2（决定生成 VEX 还是 SSE2 指令路径）。
 
 - 返回：支持 AVX2 时为 true。
+#### `ScriptJitCompiler::CompileStringAppend`（方法）
+
+```cpp
+static std::unique_ptr<ScriptJitBlock> CompileStringAppend( const ScriptChunk& chunk, SizeType headerIp, SizeType backEdgeIp)
+```
+
+识别并编译「字符串追加循环」：`s = s + '字面量'` 的计数循环。
+
+- 参数 `chunk`：字节码块。
+- 参数 `headerIp`：循环头 IP。
+- 参数 `backEdgeIp`：回边 IP。
+- 返回：编译结果；不符合该形态时返回空指针（调用方继续走通用数值路径）。
+- 说明：形态固定为三格区域：`JumpIfLocalCmpFalse`（计数器 < 上限）、 `AddGlobalConst` / `AddLocalConst`（追加字符串字面量）、 `IncLocalJump`（计数器自增并回跳）。这是「循环惯用法识别」： 把 N 轮逐次追加折叠成一次 `Reserve` + 整块拷贝，语义与逐轮拼接完全一致。 原生代码只做三件事：把「剩余轮数」换算成整数、调用批量追加助手、 把计数器推进到上限后回到循环头。条件判定仍由解释器复核， 因此浮点比较的特殊值（NaN / 非整数计数器）与步数预算都不会被绕过。
 #### `ScriptJitCompiler::Compile`（方法）
 
 ```cpp
-static std::unique_ptr<ScriptJitBlock> Compile( const ScriptChunk& chunk, SizeType headerIp, SizeType backEdgeIp)
+static std::unique_ptr<ScriptJitBlock> Compile( const ScriptChunk& chunk, SizeType headerIp, SizeType backEdgeIp, const InlineTarget* inlineTargets = nullptr, SizeType inlineTargetCount = 0)
 ```
 
 编译一个循环区域。
@@ -8156,7 +8571,213 @@ static std::unique_ptr<ScriptJitBlock> Compile( const ScriptChunk& chunk, SizeTy
 - 参数 `chunk`：字节码块。
 - 参数 `headerIp`：循环头 IP。
 - 参数 `backEdgeIp`：回边指令 IP。
+- 参数 `inlineTargets`：零参闭包内联候选表（可为 nullptr）。
+- 参数 `inlineTargetCount`：内联候选个数。
 - 返回：编译成功时返回代码块；不支持或平台不可用时返回空指针。
+#### `ScriptJitFunctionFrame`（类型）
+
+```cpp
+struct ScriptJitFunctionFrame final {
+```
+
+数值函数原生调用帧。
+
+- 说明：字段顺序即机器码里的偏移：Args 0、ArgumentCount 8、Result 16、Steps 24、 StepLimit 32、Depth 40、MaxDepth 48、Self 56、Constants 64。
+#### `ScriptJitFunctionFrame::Args`（字段）
+
+```cpp
+const Float64* Args = nullptr
+```
+
+实参数组（双精度）。
+
+#### `ScriptJitFunctionFrame::ArgumentCount`（字段）
+
+```cpp
+UInt32 ArgumentCount
+```
+
+实参个数。
+
+#### `ScriptJitFunctionFrame::Result`（字段）
+
+```cpp
+Float64 Result = 0.0
+```
+
+输出：返回值。
+
+#### `ScriptJitFunctionFrame::Steps`（字段）
+
+```cpp
+UInt64* Steps = nullptr
+```
+
+共享步数计数器（原生代码按执行的字节码条数累加）。
+
+#### `ScriptJitFunctionFrame::StepLimit`（字段）
+
+```cpp
+UInt64 StepLimit
+```
+
+累计步数上限（剩余预算）。
+
+#### `ScriptJitFunctionFrame::Depth`（字段）
+
+```cpp
+Int64* Depth = nullptr
+```
+
+共享递归深度计数器。
+
+#### `ScriptJitFunctionFrame::MaxDepth`（字段）
+
+```cpp
+Int64 MaxDepth
+```
+
+允许的最大递归深度。
+
+#### `ScriptJitFunctionFrame::Self`（字段）
+
+```cpp
+void* Self = nullptr
+```
+
+本函数的原生入口（自递归调用用）。
+
+#### `ScriptJitFunctionFrame::Constants`（字段）
+
+```cpp
+const Float64* Constants = nullptr
+```
+
+常量池首地址。
+
+#### `ScriptJitFunctionPointer`（别名）
+
+```cpp
+using ScriptJitFunctionPointer = Int64 (*)(ScriptJitFunctionFrame*)
+```
+
+数值函数原生入口签名；返回值 0 = 正常、1 = 步数超限、2 = 递归过深。
+
+#### `ScriptJitFunctionBlock`（类型）
+
+```cpp
+struct ScriptJitFunctionBlock final {
+```
+
+一个已编译的数值函数。
+
+#### `ScriptJitFunctionBlock::Code`（字段）
+
+```cpp
+JitCode Code
+```
+
+W^X 可执行代码对象。
+
+#### `ScriptJitFunctionBlock::Function`（字段）
+
+```cpp
+ScriptJitFunctionPointer Function = nullptr
+```
+
+原生函数入口。
+
+#### `ScriptJitFunctionBlock::UsesAvx2`（字段）
+
+```cpp
+bool UsesAvx2 = false
+```
+
+是否使用 AVX2/VEX 指令路径（函数 JIT 当前只用 SSE2）。
+
+#### `ScriptJitFunctionBlock::Constants`（字段）
+
+```cpp
+std::vector<Float64> Constants
+```
+
+常量池（0 = 0.0、1 = 1.0，其后为函数体引用的数值常量）。
+
+#### `ScriptJitFunctionBlock::ParameterCount`（字段）
+
+```cpp
+UInt32 ParameterCount
+```
+
+形参个数。
+
+#### `ScriptJitFunctionBlock::LocalCount`（字段）
+
+```cpp
+UInt32 LocalCount
+```
+
+局部槽总数。
+
+#### `ScriptJitFunctionBlock::Source`（字段）
+
+```cpp
+const ScriptChunk* Source = nullptr
+```
+
+编译来源字节码块（只做指针同一性比较，不解引用）。
+
+#### `ScriptJitFunctionBlock::Body`（字段）
+
+```cpp
+std::vector<Instruction> Body
+```
+
+编译时的指令副本，用于缓存命中校验。
+
+#### `ScriptJitFunctionBlock::SelfGlobals`（字段）
+
+```cpp
+std::vector<Int32> SelfGlobals
+```
+
+自递归引用的全局槽（入口守卫要求仍指向本函数体）。
+
+#### `ScriptJitFunctionBlock::ConstantLiterals`（字段）
+
+```cpp
+std::vector<std::pair<Int32, UInt64>> ConstantLiterals
+```
+
+引用的模块常量（下标与位模式）。
+
+#### `ScriptJitFunctionCompiler`（类型）
+
+```cpp
+class ScriptJitFunctionCompiler final {
+```
+
+把「纯数值函数」整函数编译为 x86-64 机器码（含自递归原生调用）。
+
+- 说明：支持范围：形参 ≤ 4、无闭包捕获、局部槽都在被读之前写入、指令只涉及数值常量 / 局部槽算术 / 数值比较 / 条件跳转 / `return`，以及 `GetGlobal` + `Call` 形式的本函数自递归。局部槽与操作数栈都落在原生栈帧里，常量池与 步数计数通过调用帧传递；递归深度与步数预算在入口 / 出口检查，超限时按返回码 交回解释器报错，语义与解释执行一致。
+#### `ScriptJitFunctionCompiler::ScriptJitFunctionCompiler`（方法）
+
+```cpp
+ScriptJitFunctionCompiler()
+```
+
+静态工具类，禁止实例化。
+
+#### `ScriptJitFunctionCompiler::Compile`（方法）
+
+```cpp
+static std::unique_ptr<ScriptJitFunctionBlock> Compile( const ScriptChunk& chunk)
+```
+
+编译一个数值函数体。
+
+- 参数 `chunk`：函数体字节码块。
+- 返回：编译成功时返回函数块；不满足纯数值约束时返回空指针。
 #### `ScriptJitCache`（类型）
 
 ```cpp
@@ -8249,6 +8870,16 @@ void Clear() noexcept
 
 清空缓存代码与统计。
 
+#### `ScriptJitCache::FindOrCompileFunction`（方法）
+
+```cpp
+const ScriptJitFunctionBlock* FindOrCompileFunction( const ScriptChunk& chunk)
+```
+
+按字节码结构查找或编译一个数值函数（编译结果与失败结果都会记住）。
+
+- 参数 `chunk`：函数体字节码块。
+- 返回：可用的函数块；该函数不是纯数值函数时返回 nullptr。
 #### `ScriptJitCache::ResetStatistics`（方法）
 
 ```cpp
@@ -8281,7 +8912,7 @@ const ScriptJitBlock* Find(const ScriptChunk& chunk, SizeType headerIp, SizeType
 #### `ScriptJitCache::FindOrCompile`（方法）
 
 ```cpp
-const ScriptJitBlock* FindOrCompile(const ScriptChunk& chunk, SizeType headerIp, SizeType backEdgeIp) noexcept
+const ScriptJitBlock* FindOrCompile( const ScriptChunk& chunk, SizeType headerIp, SizeType backEdgeIp, const ScriptJitCompiler::InlineTarget* inlineTargets = nullptr, SizeType inlineTargetCount = 0) noexcept
 ```
 
 查找或编译一个循环区域（编译成功会写入缓存并更新统计）。
@@ -8289,6 +8920,8 @@ const ScriptJitBlock* FindOrCompile(const ScriptChunk& chunk, SizeType headerIp,
 - 参数 `chunk`：字节码块。
 - 参数 `headerIp`：循环头 IP。
 - 参数 `backEdgeIp`：回边 IP。
+- 参数 `inlineTargets`：零参闭包内联候选表（可为 nullptr）。
+- 参数 `inlineTargetCount`：内联候选个数。
 - 返回：编译结果；不支持时返回 nullptr。
 ## ASL/Scripting/ScriptModuleCache.h
 
@@ -9211,6 +9844,18 @@ void AppendInPlace(const String& text)
 原地追加文本（仅当缓冲唯一持有时由 VM 调用）。
 
 - 参数 `text`：追加内容。
+#### `ScriptStringBuffer::AppendRepeated`（方法）
+
+```cpp
+void AppendRepeated(const char* data, SizeType length, SizeType repeat)
+```
+
+原地重复追加一段字节（JIT 的「追加循环」把 N 轮逐字节追加折叠成一次批量填充）。
+
+- 参数 `data`：被重复的字节串。
+- 参数 `length`：单轮追加长度（字节）。
+- 参数 `repeat`：重复轮数。
+- 说明：先按 `length * repeat` 预留容量，再把字节串铺进 256 字节的中继块重复追加， 因此总工作量是一次扩容加一次线性拷贝，而不是 N 次独立追加。
 #### `ScriptStringBuffer::AddRef`（方法）
 
 ```cpp
@@ -9253,6 +9898,15 @@ bool TryAppendInPlace(const ScriptValue& other)
 
 - 参数 `other`：右操作数（仅支持字符串）。
 - 返回：完成原地追加返回 true；否则调用方回退到常规 Add。
+#### `ScriptValue::StringBuffer`（方法）
+
+```cpp
+ScriptStringBuffer* StringBuffer() const noexcept
+```
+
+字符串共享缓冲指针（非字符串返回 nullptr；用于写时复制判定）。
+
+- 返回：缓冲指针。
 #### `ScriptValue::ScriptValue`（方法）
 
 ```cpp
@@ -9606,6 +10260,24 @@ void BindNames(const std::vector<std::string>* table)
 绑定模块名字表（槽下标与名字表下标一一对应）。 **持有副本**：传入的表通常属于临时的编译产物（ScriptModule）， 存指针会在模块销毁后悬垂。同名槽位继承既有值 —— 跨执行的全局 （前一轮脚本定义的函数 / 变量）必须在新模块下继续可见。
 
 - 参数 `table`：模块的名字表。
+#### `ScriptGlobals::Slots`（方法）
+
+```cpp
+const std::vector<ScriptValue>& Slots() const noexcept
+```
+
+全部槽值（垃圾回收的根遍历用）。
+
+- 返回：槽值数组引用。
+#### `ScriptGlobals::DynamicValues`（方法）
+
+```cpp
+const std::vector<ScriptValue>& DynamicValues() const noexcept
+```
+
+按名字键控的全局值（垃圾回收的根遍历用）。
+
+- 返回：名字键控值数组引用。
 #### `ScriptGlobals::GetGlobalSlot`（方法）
 
 ```cpp
@@ -9809,6 +10481,51 @@ Collections::List<ScriptField> Fields
 ```
 
 字段序列（插入序）。
+
+#### `ScriptRuntime::ScriptObject::CachedFieldId`（字段）
+
+```cpp
+mutable Int32 CachedFieldId = -1
+```
+
+最近一次按驻留 id 命中的字段下标与 id（形状缓存，-1 表示无效）。
+
+- 说明：字段只追加、按 id 查表是脚本对象访问的最热路径；缓存「上一次命中的 (id, 下标)」后，同一形状上的重复访问（`o.x += 1` 之类）由 O(字段数) 降为 O(1)。删除字段会让后续下标位移，因此在删除时置为失效。
+#### `ScriptRuntime::ScriptObject::CachedFieldIndex`（字段）
+
+```cpp
+mutable UInt32 CachedFieldIndex
+```
+
+与 CachedFieldId 对应的字段下标。
+
+#### `ScriptRuntime::ScriptObject::FindById`（方法）
+
+```cpp
+const ScriptValue* FindById(Int32 id) const noexcept
+```
+
+按驻留 id 取字段值指针（带最近命中缓存）。
+
+- 参数 `id`：驻留键 id。
+- 返回：字段值指针；不存在时返回 nullptr。
+#### `ScriptRuntime::ScriptObject::FindById`（方法）
+
+```cpp
+ScriptValue* FindById(Int32 id) noexcept
+```
+
+按驻留 id 取可写字段指针（热路径原地更新用）。
+
+- 参数 `id`：驻留键 id。
+- 返回：字段值指针；不存在时返回 nullptr。
+#### `ScriptRuntime::ScriptObject::InvalidateFieldCache`（方法）
+
+```cpp
+void InvalidateFieldCache() const noexcept
+```
+
+让形状缓存失效（字段删除 / 下标位移后调用）。
 
 #### `ScriptRuntime::FunctionInfo`（类型）
 
@@ -10081,6 +10798,246 @@ ScriptValue CreateObject()
 创建空对象。
 
 - 返回：对象值。
+#### `ScriptRuntime::ScriptGcStatistics`（类型）
+
+```cpp
+struct ScriptGcStatistics final {
+```
+
+垃圾回收统计。
+
+#### `ScriptRuntime::ScriptGcStatistics::Collections`（字段）
+
+```cpp
+UInt64 Collections
+```
+
+已完成的回收轮数。
+
+#### `ScriptRuntime::ScriptGcStatistics::ReclaimedArrays`（字段）
+
+```cpp
+UInt64 ReclaimedArrays
+```
+
+累计回收的数组槽数量。
+
+#### `ScriptRuntime::ScriptGcStatistics::ReclaimedObjects`（字段）
+
+```cpp
+UInt64 ReclaimedObjects
+```
+
+累计回收的对象槽数量。
+
+#### `ScriptRuntime::ScriptGcStatistics::ReclaimedFunctions`（字段）
+
+```cpp
+UInt64 ReclaimedFunctions
+```
+
+累计回收的函数槽数量。
+
+#### `ScriptRuntime::ScriptGcStatistics::ReclaimedEnvironments`（字段）
+
+```cpp
+UInt64 ReclaimedEnvironments
+```
+
+累计回收的闭包环境槽数量。
+
+#### `ScriptRuntime::ScriptGcStatistics::TrimmedSlots`（字段）
+
+```cpp
+UInt64 TrimmedSlots
+```
+
+压缩时释放的尾部槽数量。
+
+#### `ScriptRuntime::ScriptGcStatistics::LiveArrays`（字段）
+
+```cpp
+SizeType LiveArrays
+```
+
+当前存活的数组数量。
+
+#### `ScriptRuntime::ScriptGcStatistics::LiveObjects`（字段）
+
+```cpp
+SizeType LiveObjects
+```
+
+当前存活的对象数量。
+
+#### `ScriptRuntime::ScriptGcStatistics::LiveFunctions`（字段）
+
+```cpp
+SizeType LiveFunctions
+```
+
+当前存活的函数数量。
+
+#### `ScriptRuntime::ScriptGcStatistics::LiveEnvironments`（字段）
+
+```cpp
+SizeType LiveEnvironments
+```
+
+当前存活的闭包环境数量。
+
+#### `ScriptRuntime::ScriptGcStatistics::PoolCapacity`（字段）
+
+```cpp
+SizeType PoolCapacity
+```
+
+四个池的当前容量合计（压缩后应显著下降）。
+
+#### `ScriptRuntime::SetGarbageCollectorEnabled`（方法）
+
+```cpp
+void SetGarbageCollectorEnabled(bool enabled) noexcept
+```
+
+是否启用垃圾回收（默认关闭；关闭时池只追加、行为与旧版一致）。
+
+- 参数 `enabled`：启用为 true。
+#### `ScriptRuntime::GarbageCollectorEnabled`（方法）
+
+```cpp
+bool GarbageCollectorEnabled() const noexcept
+```
+
+垃圾回收是否启用。
+
+- 返回：启用时返回 true。
+#### `ScriptRuntime::SetGcThreshold`（方法）
+
+```cpp
+void SetGcThreshold(UInt64 allocations) noexcept
+```
+
+设置自动回收阈值（累计分配次数）。
+
+- 参数 `allocations`：阈值；0 表示不自动回收，只能显式调用。
+#### `ScriptRuntime::PinValue`（方法）
+
+```cpp
+void PinValue(const ScriptValue& value)
+```
+
+把一个值固定为 GC 根：宿主持有的句柄（回调、绑定对象等）必须固定， 否则一旦回收，句柄槽会被后续分配复用，宿主侧就会读到不相干的对象。
+
+- 参数 `value`：要固定的值（按句柄与类型匹配）。
+#### `ScriptRuntime::UnpinValue`（方法）
+
+```cpp
+void UnpinValue(const ScriptValue& value)
+```
+
+取消固定（按句柄与类型移除一条记录）。
+
+- 参数 `value`：要取消固定的值。
+#### `ScriptRuntime::PinnedRootCount`（方法）
+
+```cpp
+SizeType PinnedRootCount() const noexcept
+```
+
+已固定的根数量。
+
+- 返回：根数量。
+#### `ScriptRuntime::SetGcRootVisitor`（方法）
+
+```cpp
+void SetGcRootVisitor(void (*visitor)(void* context, ScriptRuntime& runtime), void* context) noexcept
+```
+
+注册额外的根访问器：虚拟机用它把操作数栈、帧局部窗口、栈顶缓存等内部根 交给回收器；访问器内部调用 `MarkValue` 逐个标记。
+
+- 参数 `visitor`：访问器函数指针（可为 nullptr 取消注册）。
+- 参数 `context`：传给访问器的上下文（通常是虚拟机实例）。
+#### `ScriptRuntime::GcPending`（方法）
+
+```cpp
+bool GcPending() const noexcept
+```
+
+是否已请求回收（分配超过阈值时置位，由虚拟机在安全点触发）。
+
+- 返回：需要回收时返回 true。
+#### `ScriptRuntime::void`（方法）
+
+```cpp
+void (*GcRootVisitorFn() const noexcept)(void*, ScriptRuntime&)
+```
+
+当前根访问器（嵌套执行时由内层保存、退出时恢复，形成根链）。
+
+- 返回：访问器函数指针；未注册时为 nullptr。
+#### `ScriptRuntime::GcRootVisitorContext`（方法）
+
+```cpp
+void* GcRootVisitorContext() const noexcept
+```
+
+当前根访问器的上下文。
+
+- 返回：上下文指针。
+#### `ScriptRuntime::MarkValue`（方法）
+
+```cpp
+void MarkValue(const ScriptValue& value)
+```
+
+标记一个值可达的全部堆对象（回收器内部与根访问器使用）。
+
+- 参数 `value`：根值。
+#### `ScriptRuntime::MarkEnvironment`（方法）
+
+```cpp
+void MarkEnvironment(UInt32 environment)
+```
+
+标记一个闭包环境为根（虚拟机用它保护调用帧正在使用的环境， 环境句柄并不是 `ScriptValue`，所以不能走 `MarkValue`）。
+
+- 参数 `environment`：环境句柄；无效句柄直接忽略。
+#### `ScriptRuntime::GcStatistics`（方法）
+
+```cpp
+const ScriptGcStatistics& GcStatistics() const noexcept
+```
+
+当前统计快照。
+
+- 返回：统计引用。
+#### `ScriptRuntime::CollectGarbage`（方法）
+
+```cpp
+bool CollectGarbage()
+```
+
+执行一轮标记-清除 + 压缩：标记从根可达的数组 / 对象 / 函数 / 闭包环境， 未标记的槽被清空并进入空闲链复用，尾部空槽被裁掉，存活数组元素缓冲收缩。
+
+- 返回：真正执行了回收返回 true（未启用 GC 时返回 false）。
+#### `ScriptRuntime::AddGcRoot`（方法）
+
+```cpp
+void AddGcRoot(const ScriptValue& value)
+```
+
+追加一个额外的临时根（宿主在一次调用期间临时持有的值）。
+
+- 参数 `value`：值。
+#### `ScriptRuntime::ClearGcRoots`（方法）
+
+```cpp
+void ClearGcRoots()
+```
+
+清空额外根（通常在返回宿主前清除）。
+
 #### `ScriptRuntime::CreateNamedObject`（方法）
 
 ```cpp
@@ -10093,6 +11050,17 @@ ScriptValue CreateNamedObject(const UInt32* keyIds, const ScriptValue* values, S
 - 参数 `values`：值。
 - 参数 `pairs`：键值对数。
 - 返回：对象值。
+#### `ScriptRuntime::UniqueStringBuffer`（方法）
+
+```cpp
+ScriptStringBuffer* UniqueStringBuffer(ScriptValue& value)
+```
+
+取「唯一持有」的字符串缓冲（写时复制）：共享时先克隆一份独立文本再返回。
+
+- 参数 `value`：字符串槽值；函数返回后它指向可安全原地追加的缓冲。
+- 返回：可原地追加的缓冲；值不是字符串时返回 nullptr。
+- 说明：JIT 的「追加循环」（`s = s + '字面量'`）需要把 N 轮追加折叠成一次批量填充， 前提是槽里的缓冲只被这一处引用；共享时克隆一次（O(当前长度)）即可， 之后所有轮次都是原地追加，语义与逐轮拼接完全一致。
 #### `ScriptRuntime::CreateEnvironment`（方法）
 
 ```cpp
@@ -10124,6 +11092,16 @@ ScriptValue GetCapture(UInt32 environment, UInt32 slot) const
 - 参数 `environment`：环境句柄。
 - 参数 `slot`：单元槽。
 - 返回：值；无效句柄为 undefined。
+#### `ScriptRuntime::EnvironmentSlots`（方法）
+
+```cpp
+std::vector<ScriptValue>* EnvironmentSlots(UInt32 environment) noexcept
+```
+
+闭包环境的单元数组（JIT 内联闭包体时直接读写数值单元用）。
+
+- 参数 `environment`：环境句柄。
+- 返回：单元数组指针；句柄无效时返回 nullptr。
 #### `ScriptRuntime::SetCapture`（方法）
 
 ```cpp
@@ -10553,6 +11531,42 @@ void InstallStandardLibrary()
 
 安装标准库（构造时调用一次）。
 
+#### `ScriptRuntime::AllocateArraySlot`（方法）
+
+```cpp
+UInt32 AllocateArraySlot()
+```
+
+分配一个数组槽（优先复用空闲槽，并按阈值请求回收）。
+
+- 返回：槽下标。
+#### `ScriptRuntime::AllocateObjectSlot`（方法）
+
+```cpp
+UInt32 AllocateObjectSlot()
+```
+
+分配一个对象槽（优先复用空闲槽）。
+
+- 返回：槽下标。
+#### `ScriptRuntime::AllocateFunctionSlot`（方法）
+
+```cpp
+UInt32 AllocateFunctionSlot()
+```
+
+分配一个函数槽（优先复用空闲槽）。
+
+- 返回：槽下标。
+#### `ScriptRuntime::AllocateEnvironmentSlot`（方法）
+
+```cpp
+UInt32 AllocateEnvironmentSlot()
+```
+
+分配一个闭包环境槽（优先复用空闲槽）。
+
+- 返回：槽下标。
 #### `ArrayItems`（方法）
 
 ```cpp
@@ -13734,6 +14748,16 @@ void Dec(X64Register destination, X64Width width = X64Width::Qword)
 
 - 参数 `destination`：目标寄存器。
 - 参数 `width`：操作宽度，默认 64 位。
+#### `X64Assembler::Div`（方法）
+
+```cpp
+void Div(X64Register source, X64Width width = X64Width::Qword)
+```
+
+无符号除法（DIV r/m8|16|32|64）：RDX:RAX 除以 source，商在 RAX、余数在 RDX。
+
+- 参数 `source`：除数寄存器。
+- 参数 `width`：操作宽度，默认 64 位。
 #### `X64Assembler::Shift`（方法）
 
 ```cpp
@@ -13904,6 +14928,26 @@ void Xorpd(X64XmmRegister destination, X64XmmRegister source)
 
 - 参数 `destination`：目标寄存器。
 - 参数 `source`：源寄存器。
+#### `X64Assembler::Cvttsd2si`（方法）
+
+```cpp
+void Cvttsd2si(X64Register destination, X64XmmRegister source)
+```
+
+标量双精度按向零取整截断为 64 位整数（CVTTSD2SI r64, xmm）。
+
+- 参数 `destination`：目标通用寄存器。
+- 参数 `source`：源 XMM 寄存器。
+#### `X64Assembler::Cvtsi2sd`（方法）
+
+```cpp
+void Cvtsi2sd(X64XmmRegister destination, X64Register source)
+```
+
+64 位整数转换为标量双精度（CVTSI2SD xmm, r64）。
+
+- 参数 `destination`：目标 XMM 寄存器。
+- 参数 `source`：源通用寄存器。
 #### `X64Assembler::Addsd`（方法）
 
 ```cpp
