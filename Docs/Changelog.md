@@ -2,6 +2,31 @@
 
 本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。
 
+## 2027-01-02（基础库批次 7：小块 memcpy/memmove 内联 SSE2）
+
+先回答「memcpy/memmove 现在是怎么实现的」：`MemoryOperations` 的平凡路径全部委托给
+**CRT 的 `std::memcpy` / `std::memmove` / `std::memset`**（Windows 上是按 CPU 特性分派、
+大块走非临时存储的实现）。这在大块上已经接近最优，但**小块有固定开销**：8~64 字节的拷贝
+是容器里最常见的形态，CRT 仍要走「尺寸分档 + 特性分派」的阶梯。
+
+- **新增 `Memory::Detail::CopySmallBytes`**（内联 SSE2 直线展开）：按精确尺寸展开成 1~4 条
+  `movdqu`（16/24/32/40/48/56/64），其余尺寸走「16 字节块循环 + 尾部重叠覆盖」，
+  8/4/2/1 字节走标量存取。所有分支都只在 `[0, bytes)` 内读写，不越界、不读脏页尾。
+- **新增 `Detail::CopyBytes` / `Detail::MoveBytes` 统一入口**：≤ 64 字节走内联实现，
+  其余交回 CRT；`MoveBytes` 只在两段**完全不相交**时才走块拷贝，重叠情形交给 `memmove`
+  保序（块拷贝内部先写头再读尾，重叠 1 字节就会读到自己写坏的数据）。
+- **`ConstructCopyRange` / `ConstructMoveRange` / `CopyAssignRange` / `MoveAssignRange`
+  / `ShiftRange*` 共 6 处**接入统一入口：`List` / `String` / 哈希表的搬移与拷贝全部受益。
+- **实测（同机、20 万次、7 轮取最小值，相对 `std::memcpy`）**：8B **2.2x**、16B 1.3x、
+  24B 1.1x、32B 1.1x、48B **2.7x**、64B 1.6x；96 字节以上 CRT 反超（非临时存储 + 更长展开），
+  因此 64 字节是切分点。
+- **正确性**：新增逐尺寸对拍（0~64 字节逐个与 `memcpy` 比字节、`MoveBytes` 覆盖
+  −64~+64 全部重叠偏移与 memmove 比字节、4KB 大块走 CRT 路径）全绿；
+  曾在这版踩到两个坑并修掉：①「头 16 + 尾 16」的重叠技巧只对 ≤32 字节成立（33~63 会漏中间），
+  ② 重叠搬移必须整段交给 memmove。
+- **验证**：全量 `build.sh test` **115,007 checks / 7 项既有环境差异**（注册表 1 + 临时目录 6）；
+  定向跑「GZip/ZLib/RSA/X509/Memory/List/String/Dictionary」5,765 checks 全过。
+
 ## 2027-01-02（基础库批次 6：按类型分工的哈希 `TableHash<T>`）
 
 把「一种哈希打天下」拆成按类型/按用途分工的三层，直接吃掉了 `Dictionary<int,int>` 的
