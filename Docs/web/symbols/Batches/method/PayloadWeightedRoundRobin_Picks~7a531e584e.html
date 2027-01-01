@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PayloadWeightedRoundRobin::Picks（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>PayloadWeightedRoundRobin::Picks</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0241_B0250.h</code> · 第 15855 行 · 命名空间 <code>ASL::Extension::B0241</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Picks() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得累计选取次数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>PayloadWeightedRoundRobin</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：选取计数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0241_B0250.h&quot;
+
+using ExampleType = ASL::Extension::B0241::PayloadWeightedRoundRobin;
+ExampleType instance{};
+instance.Picks();</code></pre>
+<h2>预期结果</h2>
+<p>选取计数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/PayloadWeightedRoundRobin_PayloadWeightedRoundRobin~3f439b36d3.html">PayloadWeightedRoundRobin::PayloadWeightedRoundRobin</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PayloadWeightedRoundRobin_Add~23a418d996.html">PayloadWeightedRoundRobin::Add</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PayloadWeightedRoundRobin_Count~5f724e696f.html">PayloadWeightedRoundRobin::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PayloadWeightedRoundRobin_TotalWeight~62b5296bc4.html">PayloadWeightedRoundRobin::TotalWeight</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PayloadWeightedRoundRobin_Pick~d7e1f8e7d2.html">PayloadWeightedRoundRobin::Pick</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PayloadWeightedRoundRobin_Picks~7a531e584e.html">PayloadWeightedRoundRobin::Picks</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/PayloadWeightedRoundRobin_Clear~e8f38deb78.html">PayloadWeightedRoundRobin::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

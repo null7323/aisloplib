@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TimerWindowMetric::Min（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TimerWindowMetric::Min</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0061_B0070.h</code> · 第 1410 行 · 命名空间 <code>ASL::Extension::B0061</code></p>
+<h2>签名</h2>
+<pre><code>Float64 Min() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得窗口内最小值。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TimerWindowMetric</code> 实例。 返回类型：<code>Float64</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Float64</code></li>
+<li><strong>返回说明</strong>：最小值；空窗口为 0。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0061_B0070.h&quot;
+
+using ExampleType = ASL::Extension::B0061::TimerWindowMetric;
+ExampleType instance{};
+instance.Min();</code></pre>
+<h2>预期结果</h2>
+<p>最小值；空窗口为 0。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/TimerWindowMetric_TimerWindowMetric~b059071b08.html">TimerWindowMetric::TimerWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Capacity~680d41cf0e.html">TimerWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Count~e2c23bce27.html">TimerWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Push~1e01cc398d.html">TimerWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Sum~eeb18fa097.html">TimerWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Average~e37879a6c0.html">TimerWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Min~f39b970a45.html">TimerWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Max~9effe1f659.html">TimerWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_TotalPushed~1ba1a40bcf.html">TimerWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Reset~bc9e64ed08.html">TimerWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Domain~0ff1e61973.html">TimerWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_TimerWindowMetric~52ff3453c6.html">TimerWindowMetric::TimerWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Capacity~ee9429ee3f.html">TimerWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Count~cf9bc37d18.html">TimerWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Push~0fe860f33a.html">TimerWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Sum~5d81da1105.html">TimerWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Average~315d2c9599.html">TimerWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Min~9881926441.html">TimerWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Max~c447d75a05.html">TimerWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_TotalPushed~436368e082.html">TimerWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Reset~018ec5b8ac.html">TimerWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Domain~d371f51902.html">TimerWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_TimerWindowMetric~a9151b4a1e.html">TimerWindowMetric::TimerWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Capacity~95ca488185.html">TimerWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Count~706fdfb6c1.html">TimerWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Push~1c9258e684.html">TimerWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Sum~086f893972.html">TimerWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Average~1ddab9338b.html">TimerWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Min~5dfe146e1e.html">TimerWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Max~967bd5f9f1.html">TimerWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_TotalPushed~3bfdf49f02.html">TimerWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Reset~91778e8145.html">TimerWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Domain~d35a151847.html">TimerWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_TimerWindowMetric~b0bebcbda2.html">TimerWindowMetric::TimerWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Capacity~a75c53b1c9.html">TimerWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Count~fdaee9b0b0.html">TimerWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Push~d8ed82491c.html">TimerWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Sum~f208d4b2d4.html">TimerWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Average~e3b631b5e1.html">TimerWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimerWindowMetric_Min~87eeae9384.html">TimerWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

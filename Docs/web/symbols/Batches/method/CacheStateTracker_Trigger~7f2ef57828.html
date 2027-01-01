@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CacheStateTracker::Trigger（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CacheStateTracker::Trigger</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0161_B0170.h</code> · 第 3975 行 · 命名空间 <code>ASL::Extension::B0161</code></p>
+<h2>签名</h2>
+<pre><code>bool Trigger(Int32 event)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按事件触发状态转移并记录历史。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CacheStateTracker</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>event</code></td><td><code>Int32</code></td><td>事件编号。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：存在合法转移返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0161_B0170.h&quot;
+
+using ExampleType = ASL::Extension::B0161::CacheStateTracker;
+ExampleType instance{};
+instance.Trigger(1);</code></pre>
+<h2>预期结果</h2>
+<p>存在合法转移返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/CacheStateTracker_CacheStateTracker~360c830152.html">CacheStateTracker::CacheStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_AddTransition~972d95b3a2.html">CacheStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_Trigger~2ef99e8e7c.html">CacheStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_State~827d672f9d.html">CacheStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_HistoryCount~10b0dfec6b.html">CacheStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_Applied~6b30ffbc69.html">CacheStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_HistoryAt~6b74d6741e.html">CacheStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_Reset~68ed197536.html">CacheStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_Domain~ddab9c5be9.html">CacheStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_CacheStateTracker~5942604cfa.html">CacheStateTracker::CacheStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_AddTransition~4c56ad4bde.html">CacheStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_Trigger~cd28562075.html">CacheStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_State~5e3708131f.html">CacheStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_HistoryCount~d877366ad5.html">CacheStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_Applied~9324940eab.html">CacheStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_HistoryAt~96356308b5.html">CacheStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_Reset~56181fbe42.html">CacheStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_Domain~d0bbaa899c.html">CacheStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_CacheStateTracker~bfa03ba6a8.html">CacheStateTracker::CacheStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_AddTransition~01475e4187.html">CacheStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_Trigger~4d741fb0e2.html">CacheStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_State~9adcd56852.html">CacheStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_HistoryCount~cbc0cb45c4.html">CacheStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_Applied~344a539738.html">CacheStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_HistoryAt~78d7a24874.html">CacheStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_Reset~f3613aeddf.html">CacheStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_Domain~79d85ad55e.html">CacheStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_CacheStateTracker~c48295b51b.html">CacheStateTracker::CacheStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_AddTransition~9cd9bf5496.html">CacheStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_Trigger~7f2ef57828.html">CacheStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_State~93778c5a01.html">CacheStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_HistoryCount~7bf630af61.html">CacheStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_Applied~194d1dd9c1.html">CacheStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_HistoryAt~b50ab5a16f.html">CacheStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_Reset~79d1b92e47.html">CacheStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CacheStateTracker_Domain~ea65078930.html">CacheStateTracker::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -60,6 +60,13 @@
   `SortedDictionary` 插入 0.95x、`String::CompareTo` 1.03~1.05x（memcmp 口径，持平）。
 - **验证**：全量 `build.sh test` **114,976 checks**，8 项失败与上一轮完全一致（既有环境差异）。
 
+## 2027-01-01（Extension 第二轮 100 批次扩充 + 深度优化基准）
+
+- **新增 100 批次 × 20 个类型级别**（`ASL::Extension::B0201..B0300`，共 2000 个类型）：20 类工程原型 —— 聚批、指纹去重窗口、分位数直方图、漏桶、加权轮询、环形日志、Delta+ZigZag 变长编码、定宽位打包、游程编码、Top-K 堆、流式方差、EWMA 平滑、分桶直方图、指纹计数、租约、周期配额、优先级去重、双缓冲、分块、哈希树；全部与主库（.NET BCL 对齐 + 性能内核）及既有 Extension 模块不重叠。
+- **深度优化**：DedupWindow 由 O(窗口) 线性扫描改为 FNV-1a 64 位指纹线性探测索引（环形淘汰联动）；MovingVariance 由 Welford 依赖链改为 sum/sumSq 无依赖累加；SlidingMax 双端队列去 erase(begin())；BitPacker/DeltaEncoder/RLE 增加输出容量预留；PercentileTracker 负值合并进无符号比较。
+- **基准**（`Extension/Benchmarks/`，release，Windows x64，3 轮取稳态）：DedupWindow 1M 查询 7~10 ns/op，**25~36x 快于 std::unordered_set**；SlidingMax 1M×w64 **3.8~5.0x** 快于朴素 O(n·w)；TopK 1M 推入（k=100）**3.9~4.1x** 快于 nth_element；MovingVariance 1M **1.8~2.0x** 快于两遍法；Delta/BitPacker/RLE 与手写内联基线持平（0.77~0.94x，基线无限额校验）。
+- **独立测试**：`Extension/Tests` 300 个批次测试、9900 项检查全过；XML 133,344 块非法 0、占位注释 0、2487 头、101,148 符号 100% 已文档化。
+
 ## 2027-01-01（Bridge 跨语言桥接层 + 200 批次 Extension/Bridge 扩充）
 
 - **新增 `Bridge/` 顶层目录**（与 `ASL/`、`Extension/` 并列），不依赖 `ASL::Scripting` 主库虚拟机：提供 `BridgeValue` 九种中立类型、`BridgeLimits` 资源校验、`BridgeError`/`BridgeStatus`、代际不透明句柄表 `BridgeHandleTable<T>`、动态库加载器、函数注册表与异常屏障、强类型编组器，以及稳定 C ABI（`ASLBridge_CallJson` 等）。

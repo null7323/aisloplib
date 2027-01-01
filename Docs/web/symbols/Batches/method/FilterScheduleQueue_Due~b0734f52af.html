@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FilterScheduleQueue::Due（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>FilterScheduleQueue::Due</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0161_B0170.h</code> · 第 5195 行 · 命名空间 <code>ASL::Extension::B0161</code></p>
+<h2>签名</h2>
+<pre><code>std::vector&lt;Task&gt; Due(Int64 now)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>弹出所有截止时间不晚于 now 的任务。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>FilterScheduleQueue</code> 实例。 返回类型：<code>std::vector&lt;Task&gt;</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>now</code></td><td><code>Int64</code></td><td>当前时间。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>std::vector&lt;Task&gt;</code></li>
+<li><strong>返回说明</strong>：弹出的任务列表。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0161_B0170.h&quot;
+
+using ExampleType = ASL::Extension::B0161::FilterScheduleQueue;
+ExampleType instance{};
+instance.Due(1);</code></pre>
+<h2>预期结果</h2>
+<p>弹出的任务列表。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/type/FilterScheduleQueue_Task~99b8f93309.html">FilterScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/FilterScheduleQueue_FilterScheduleQueue~c613afece2.html">FilterScheduleQueue::FilterScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterScheduleQueue_Count~0d445237d5.html">FilterScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterScheduleQueue_Capacity~c05f358c4a.html">FilterScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterScheduleQueue_Push~5e44b6a0a8.html">FilterScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterScheduleQueue_Pop~c653b48027.html">FilterScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterScheduleQueue_Due~8af7f00894.html">FilterScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterScheduleQueue_Clear~67b14f5738.html">FilterScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/FilterScheduleQueue_Task~d3691b5885.html">FilterScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/FilterScheduleQueue_FilterScheduleQueue~36122ff947.html">FilterScheduleQueue::FilterScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterScheduleQueue_Count~ea95c97724.html">FilterScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterScheduleQueue_Capacity~d66bf368f7.html">FilterScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterScheduleQueue_Push~b8d62a5c3e.html">FilterScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterScheduleQueue_Pop~e2a1de4dee.html">FilterScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterScheduleQueue_Due~12a81abfc4.html">FilterScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterScheduleQueue_Clear~45f912ea03.html">FilterScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/FilterScheduleQueue_Task~90fd4cb775.html">FilterScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/FilterScheduleQueue_FilterScheduleQueue~ae3e1c297f.html">FilterScheduleQueue::FilterScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterScheduleQueue_Count~b0e7054ac6.html">FilterScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterScheduleQueue_Capacity~aa003e659f.html">FilterScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterScheduleQueue_Push~8002d278ac.html">FilterScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterScheduleQueue_Pop~7568bea588.html">FilterScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterScheduleQueue_Due~37f1cf9a78.html">FilterScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterScheduleQueue_Clear~e2476077e6.html">FilterScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/FilterScheduleQueue_Task~4036ff9b1b.html">FilterScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/FilterScheduleQueue_FilterScheduleQueue~a77011c9be.html">FilterScheduleQueue::FilterScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterScheduleQueue_Count~e5ff30c092.html">FilterScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterScheduleQueue_Capacity~9928fe8b8d.html">FilterScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterScheduleQueue_Push~c44e372202.html">FilterScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterScheduleQueue_Pop~78c9537ffe.html">FilterScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterScheduleQueue_Due~b0734f52af.html">FilterScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterScheduleQueue_Clear~2478123de5.html">FilterScheduleQueue::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

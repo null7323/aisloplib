@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LineStateTracker::LineStateTracker（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>LineStateTracker::LineStateTracker</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0031_B0040.h</code> · 第 598 行 · 命名空间 <code>ASL::Extension::B0031</code></p>
+<h2>签名</h2>
+<pre><code>explicit LineStateTracker(Int32 initial = 0) noexcept : current_(initial)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造状态跟踪器。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>LineStateTracker</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>initial</code></td><td><code>Int32</code></td><td>初始状态编号。（默认 <code>0</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0031_B0040.h&quot;
+
+ASL::Extension::B0031::LineStateTracker instance();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/LineStateTracker_LineStateTracker~c77981f63e.html">LineStateTracker::LineStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_AddTransition~184250f084.html">LineStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_Trigger~3f755f6378.html">LineStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_State~f8a21424cc.html">LineStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_HistoryCount~72b6250f9e.html">LineStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_Applied~8aea41427a.html">LineStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_HistoryAt~0d2ba22420.html">LineStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_Reset~63b47f0934.html">LineStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_Domain~2bc0a9a06c.html">LineStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_LineStateTracker~72f25117b0.html">LineStateTracker::LineStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_AddTransition~e900b9000a.html">LineStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_Trigger~9aa472171c.html">LineStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_State~fbe9dfa2be.html">LineStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_HistoryCount~5395877094.html">LineStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_Applied~0ac970fb75.html">LineStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_HistoryAt~287c22a0ee.html">LineStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_Reset~6f0c66e538.html">LineStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_Domain~fae753d14a.html">LineStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_LineStateTracker~5faf6d09d5.html">LineStateTracker::LineStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_AddTransition~79edd8bbed.html">LineStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_Trigger~0bde2b8efd.html">LineStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_State~3243e7627b.html">LineStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_HistoryCount~b3465ec4d9.html">LineStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_Applied~46f5942a24.html">LineStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_HistoryAt~a57ec27a2c.html">LineStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_Reset~2bc76c9df3.html">LineStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_Domain~494e139c86.html">LineStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_LineStateTracker~90ca3534a4.html">LineStateTracker::LineStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_AddTransition~64928f1968.html">LineStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_Trigger~52b23819a8.html">LineStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_State~ade4ae3830.html">LineStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_HistoryCount~91a768ffe6.html">LineStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_Applied~b641a0c1c3.html">LineStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_HistoryAt~50d903b4cb.html">LineStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_Reset~59e3b2d005.html">LineStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineStateTracker_Domain~1a6ce9ecdd.html">LineStateTracker::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

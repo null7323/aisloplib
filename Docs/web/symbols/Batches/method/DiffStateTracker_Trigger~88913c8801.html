@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiffStateTracker::Trigger（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>DiffStateTracker::Trigger</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0081_B0090.h</code> · 第 1959 行 · 命名空间 <code>ASL::Extension::B0081</code></p>
+<h2>签名</h2>
+<pre><code>bool Trigger(Int32 event)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按事件触发状态转移并记录历史。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>DiffStateTracker</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>event</code></td><td><code>Int32</code></td><td>事件编号。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：存在合法转移返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0081_B0090.h&quot;
+
+using ExampleType = ASL::Extension::B0081::DiffStateTracker;
+ExampleType instance{};
+instance.Trigger(1);</code></pre>
+<h2>预期结果</h2>
+<p>存在合法转移返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/DiffStateTracker_DiffStateTracker~f75f076d19.html">DiffStateTracker::DiffStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_AddTransition~e796bc559e.html">DiffStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_Trigger~a012d14259.html">DiffStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_State~bc02459b7c.html">DiffStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_HistoryCount~dc0ade422e.html">DiffStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_Applied~462b76bc1e.html">DiffStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_HistoryAt~f2b5a22f1b.html">DiffStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_Reset~b663aab34e.html">DiffStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_Domain~15e0fdb199.html">DiffStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_DiffStateTracker~ac646a6424.html">DiffStateTracker::DiffStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_AddTransition~34ede6ed1d.html">DiffStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_Trigger~88913c8801.html">DiffStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_State~9f7640b900.html">DiffStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_HistoryCount~68d245d446.html">DiffStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_Applied~73203d01c1.html">DiffStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_HistoryAt~4660fdb34a.html">DiffStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_Reset~ca8c4d018c.html">DiffStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_Domain~dff392fbf1.html">DiffStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_DiffStateTracker~1b92941f71.html">DiffStateTracker::DiffStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_AddTransition~580f87a3b8.html">DiffStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_Trigger~365c67f4b7.html">DiffStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_State~674d2ff8ad.html">DiffStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_HistoryCount~176b7f8859.html">DiffStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_Applied~a32f45cadc.html">DiffStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_HistoryAt~afefade40b.html">DiffStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_Reset~11c8965545.html">DiffStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_Domain~ec1b9d3916.html">DiffStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_DiffStateTracker~21f3c111ce.html">DiffStateTracker::DiffStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_AddTransition~3b737cd2c9.html">DiffStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_Trigger~9e6cd6bf1f.html">DiffStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_State~f1db5e69f6.html">DiffStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_HistoryCount~f3bcbbff8e.html">DiffStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_Applied~ee14460211.html">DiffStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_HistoryAt~da117a1842.html">DiffStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_Reset~4253584212.html">DiffStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffStateTracker_Domain~d9201eb985.html">DiffStateTracker::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

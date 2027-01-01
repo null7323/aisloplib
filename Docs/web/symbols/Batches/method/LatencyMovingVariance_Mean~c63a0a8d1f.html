@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LatencyMovingVariance::Mean（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>LatencyMovingVariance::Mean</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0201_B0210.h</code> · 第 7690 行 · 命名空间 <code>ASL::Extension::B0201</code></p>
+<h2>签名</h2>
+<pre><code>Float64 Mean() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得当前均值。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>LatencyMovingVariance</code> 实例。 返回类型：<code>Float64</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Float64</code></li>
+<li><strong>返回说明</strong>：均值；无样本为 0。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0201_B0210.h&quot;
+
+using ExampleType = ASL::Extension::B0201::LatencyMovingVariance;
+ExampleType instance{};
+instance.Mean();</code></pre>
+<h2>预期结果</h2>
+<p>均值；无样本为 0。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/LatencyMovingVariance_LatencyMovingVariance~4211053286.html">LatencyMovingVariance::LatencyMovingVariance</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LatencyMovingVariance_Count~227ae2f64c.html">LatencyMovingVariance::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LatencyMovingVariance_Mean~c63a0a8d1f.html">LatencyMovingVariance::Mean</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LatencyMovingVariance_Variance~b750b34dde.html">LatencyMovingVariance::Variance</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LatencyMovingVariance_PopulationVariance~2047467fdb.html">LatencyMovingVariance::PopulationVariance</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LatencyMovingVariance_Push~4430443036.html">LatencyMovingVariance::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LatencyMovingVariance_Merge~96e0e50369.html">LatencyMovingVariance::Merge</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LatencyMovingVariance_Reset~762713f7a3.html">LatencyMovingVariance::Reset</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

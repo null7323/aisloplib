@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TemplateScheduleQueue::Clear（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TemplateScheduleQueue::Clear</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0031_B0040.h</code> · 第 2524 行 · 命名空间 <code>ASL::Extension::B0031</code></p>
+<h2>签名</h2>
+<pre><code>void Clear() noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>清空队列但保留序号计数器。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TemplateScheduleQueue</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0031_B0040.h&quot;
+
+using ExampleType = ASL::Extension::B0031::TemplateScheduleQueue;
+ExampleType instance{};
+instance.Clear();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/type/TemplateScheduleQueue_Task~04f780848d.html">TemplateScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/TemplateScheduleQueue_TemplateScheduleQueue~11519d7398.html">TemplateScheduleQueue::TemplateScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateScheduleQueue_Count~99bd8b7c44.html">TemplateScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateScheduleQueue_Capacity~7239fd137c.html">TemplateScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateScheduleQueue_Push~c5260d7783.html">TemplateScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateScheduleQueue_Pop~5210d3025e.html">TemplateScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateScheduleQueue_Due~885554c1db.html">TemplateScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateScheduleQueue_Clear~523aa81367.html">TemplateScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/TemplateScheduleQueue_Task~bd2e45351f.html">TemplateScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/TemplateScheduleQueue_TemplateScheduleQueue~281ac6b89e.html">TemplateScheduleQueue::TemplateScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateScheduleQueue_Count~2f2490764c.html">TemplateScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateScheduleQueue_Capacity~780e7a8197.html">TemplateScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateScheduleQueue_Push~fcc653e6bb.html">TemplateScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateScheduleQueue_Pop~200ab81881.html">TemplateScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateScheduleQueue_Due~1b589090fd.html">TemplateScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateScheduleQueue_Clear~8043253460.html">TemplateScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/TemplateScheduleQueue_Task~b10b775de2.html">TemplateScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/TemplateScheduleQueue_TemplateScheduleQueue~9b87d6377d.html">TemplateScheduleQueue::TemplateScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateScheduleQueue_Count~84f88cfec3.html">TemplateScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateScheduleQueue_Capacity~04030d7e79.html">TemplateScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateScheduleQueue_Push~af97c6408e.html">TemplateScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateScheduleQueue_Pop~ec03f4f515.html">TemplateScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateScheduleQueue_Due~e8a635cbee.html">TemplateScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateScheduleQueue_Clear~25857b48b7.html">TemplateScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/TemplateScheduleQueue_Task~dba1e91b22.html">TemplateScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/TemplateScheduleQueue_TemplateScheduleQueue~be4dd8dcd4.html">TemplateScheduleQueue::TemplateScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateScheduleQueue_Count~83e54e4c38.html">TemplateScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateScheduleQueue_Capacity~8a9654de28.html">TemplateScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateScheduleQueue_Push~a28a0d2011.html">TemplateScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateScheduleQueue_Pop~a68b6baa73.html">TemplateScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateScheduleQueue_Due~71f7746b34.html">TemplateScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateScheduleQueue_Clear~40d90fb7cf.html">TemplateScheduleQueue::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FilterStateTracker::State（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>FilterStateTracker::State</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0061_B0070.h</code> · 第 3992 行 · 命名空间 <code>ASL::Extension::B0061</code></p>
+<h2>签名</h2>
+<pre><code>Int32 State() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得当前状态。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>FilterStateTracker</code> 实例。 返回类型：<code>Int32</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Int32</code></li>
+<li><strong>返回说明</strong>：状态编号。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0061_B0070.h&quot;
+
+using ExampleType = ASL::Extension::B0061::FilterStateTracker;
+ExampleType instance{};
+instance.State();</code></pre>
+<h2>预期结果</h2>
+<p>状态编号。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/FilterStateTracker_FilterStateTracker~add09ef8b4.html">FilterStateTracker::FilterStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_AddTransition~f7f3b2be4c.html">FilterStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_Trigger~77cb5ed4dc.html">FilterStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_State~e90190d6c0.html">FilterStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_HistoryCount~a110b55715.html">FilterStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_Applied~48afd4242d.html">FilterStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_HistoryAt~332fe0b348.html">FilterStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_Reset~6e1aad5904.html">FilterStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_Domain~d427dacd7c.html">FilterStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_FilterStateTracker~8958955fdb.html">FilterStateTracker::FilterStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_AddTransition~32a10f9dcc.html">FilterStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_Trigger~200ba27b5b.html">FilterStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_State~1e0f984e1a.html">FilterStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_HistoryCount~fa30d90d40.html">FilterStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_Applied~55a516c5fb.html">FilterStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_HistoryAt~db2b338320.html">FilterStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_Reset~885a294756.html">FilterStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_Domain~bbea9bc872.html">FilterStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_FilterStateTracker~7d45348c00.html">FilterStateTracker::FilterStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_AddTransition~7a277e9592.html">FilterStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_Trigger~8bd3a8c961.html">FilterStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_State~75d0bae373.html">FilterStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_HistoryCount~aa5b3e5951.html">FilterStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_Applied~d5735b1a07.html">FilterStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_HistoryAt~38addaa332.html">FilterStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_Reset~76e1e08065.html">FilterStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_Domain~86255451b9.html">FilterStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_FilterStateTracker~ec9021761d.html">FilterStateTracker::FilterStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_AddTransition~048b189e44.html">FilterStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_Trigger~9b140120ad.html">FilterStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_State~9bd95b7572.html">FilterStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_HistoryCount~5bc87cacfd.html">FilterStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_Applied~17ba9e69f9.html">FilterStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_HistoryAt~94c8f1f89e.html">FilterStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_Reset~be7d6d7fda.html">FilterStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterStateTracker_Domain~c2b2dd7376.html">FilterStateTracker::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

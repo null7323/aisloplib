@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RetryKeyIndex::Put（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RetryKeyIndex::Put</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0111_B0120.h</code> · 第 5533 行 · 命名空间 <code>ASL::Extension::B0111</code></p>
+<h2>签名</h2>
+<pre><code>void Put(const String&amp; key, Int64 value)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>插入或覆盖键值；满容量时淘汰最久未触碰条目。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>RetryKeyIndex</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>key</code></td><td><code>const String&amp;</code></td><td>键名。</td></tr><tr><td><code>value</code></td><td><code>Int64</code></td><td>整数值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0111_B0120.h&quot;
+
+using ExampleType = ASL::Extension::B0111::RetryKeyIndex;
+ExampleType instance{};
+instance.Put(ASL::String(&quot;value&quot;), 1);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/RetryKeyIndex_RetryKeyIndex~7e58abe718.html">RetryKeyIndex::RetryKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Capacity~1180c57e16.html">RetryKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Count~c754f8e9e3.html">RetryKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Hits~8edf5cd0e3.html">RetryKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Misses~fae2a26db6.html">RetryKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Put~1f63e4cb56.html">RetryKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Get~6397c1e278.html">RetryKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Remove~aab8c135bf.html">RetryKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Clear~15979c4ef5.html">RetryKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Domain~802986c559.html">RetryKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_RetryKeyIndex~e1d0370649.html">RetryKeyIndex::RetryKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Capacity~4bfb52b5d8.html">RetryKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Count~e6ba5227c7.html">RetryKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Hits~7c7507ed81.html">RetryKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Misses~de222ead50.html">RetryKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Put~756014ade7.html">RetryKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Get~8764c3f41d.html">RetryKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Remove~f531630a25.html">RetryKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Clear~fc4b80ec73.html">RetryKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Domain~08b1cad151.html">RetryKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_RetryKeyIndex~d11a9b5579.html">RetryKeyIndex::RetryKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Capacity~1a6931f29e.html">RetryKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Count~f6c44899de.html">RetryKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Hits~db02a10237.html">RetryKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Misses~0c582557b7.html">RetryKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Put~47c91cef4f.html">RetryKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Get~ccc8237f43.html">RetryKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Remove~bec2a07543.html">RetryKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Clear~514ec2e4ef.html">RetryKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Domain~8fa0d57d9f.html">RetryKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_RetryKeyIndex~fa4fc08949.html">RetryKeyIndex::RetryKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Capacity~b38f5a346e.html">RetryKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Count~116090a12c.html">RetryKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Hits~aaffa8b997.html">RetryKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Misses~18532871db.html">RetryKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Put~a402c62141.html">RetryKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Get~88a9d84bbd.html">RetryKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Remove~06b6965619.html">RetryKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Clear~86026d295f.html">RetryKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryKeyIndex_Domain~699494872d.html">RetryKeyIndex::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

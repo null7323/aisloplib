@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IngestHistogramBuckets::BucketAt（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>IngestHistogramBuckets::BucketAt</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0291_B0300.h</code> · 第 14739 行 · 命名空间 <code>ASL::Extension::B0291</code></p>
+<h2>签名</h2>
+<pre><code>SizeType BucketAt(SizeType index) const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得指定桶计数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>IngestHistogramBuckets</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>index</code></td><td><code>SizeType</code></td><td>桶下标。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：计数；越界返回 0。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0291_B0300.h&quot;
+
+using ExampleType = ASL::Extension::B0291::IngestHistogramBuckets;
+ExampleType instance{};
+instance.BucketAt(1);</code></pre>
+<h2>预期结果</h2>
+<p>计数；越界返回 0。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/IngestHistogramBuckets_IngestHistogramBuckets~b1cdad13fc.html">IngestHistogramBuckets::IngestHistogramBuckets</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHistogramBuckets_BucketCount~a7d56f8bfe.html">IngestHistogramBuckets::BucketCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHistogramBuckets_Width~885e90eadb.html">IngestHistogramBuckets::Width</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHistogramBuckets_Lower~0c23bee281.html">IngestHistogramBuckets::Lower</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHistogramBuckets_InnerCount~ea0ac36625.html">IngestHistogramBuckets::InnerCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHistogramBuckets_Underflow~da07bfa412.html">IngestHistogramBuckets::Underflow</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHistogramBuckets_Overflow~aeee78079a.html">IngestHistogramBuckets::Overflow</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHistogramBuckets_Add~f9ff37b374.html">IngestHistogramBuckets::Add</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHistogramBuckets_BucketAt~4a691350d1.html">IngestHistogramBuckets::BucketAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHistogramBuckets_Peak~28dbd39cd0.html">IngestHistogramBuckets::Peak</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHistogramBuckets_Clear~43d68710d8.html">IngestHistogramBuckets::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHistogramBuckets_IngestHistogramBuckets~469f231b02.html">IngestHistogramBuckets::IngestHistogramBuckets</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHistogramBuckets_BucketCount~37f5468aab.html">IngestHistogramBuckets::BucketCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHistogramBuckets_Width~36fed8f8ce.html">IngestHistogramBuckets::Width</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHistogramBuckets_Lower~91ddb87c26.html">IngestHistogramBuckets::Lower</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHistogramBuckets_InnerCount~e07d4a024f.html">IngestHistogramBuckets::InnerCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHistogramBuckets_Underflow~fbe9682b2a.html">IngestHistogramBuckets::Underflow</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHistogramBuckets_Overflow~df165f30ab.html">IngestHistogramBuckets::Overflow</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHistogramBuckets_Add~e6451724fc.html">IngestHistogramBuckets::Add</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHistogramBuckets_BucketAt~781a094b5e.html">IngestHistogramBuckets::BucketAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHistogramBuckets_Peak~4a97029065.html">IngestHistogramBuckets::Peak</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHistogramBuckets_Clear~f5109d9a0c.html">IngestHistogramBuckets::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

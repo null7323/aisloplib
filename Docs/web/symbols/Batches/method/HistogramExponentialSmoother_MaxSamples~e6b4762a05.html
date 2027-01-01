@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HistogramExponentialSmoother::MaxSamples（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>HistogramExponentialSmoother::MaxSamples</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0261_B0270.h</code> · 第 7811 行 · 命名空间 <code>ASL::Extension::B0261</code></p>
+<h2>签名</h2>
+<pre><code>static constexpr SizeType MaxSamples() noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得平滑上限（与 34 对齐的文档常量）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::MaxSamples(...)</code> 直接调用，无需实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：名义上限。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0261_B0270.h&quot;
+
+ASL::Extension::B0261::HistogramExponentialSmoother::MaxSamples();</code></pre>
+<h2>预期结果</h2>
+<p>名义上限。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/HistogramExponentialSmoother_HistogramExponentialSmoother~efbe4da765.html">HistogramExponentialSmoother::HistogramExponentialSmoother</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HistogramExponentialSmoother_Alpha~878c84788e.html">HistogramExponentialSmoother::Alpha</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HistogramExponentialSmoother_Value~7e8ef0537b.html">HistogramExponentialSmoother::Value</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HistogramExponentialSmoother_HasValue~07b598537b.html">HistogramExponentialSmoother::HasValue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HistogramExponentialSmoother_Count~722ad19c5b.html">HistogramExponentialSmoother::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HistogramExponentialSmoother_Push~723902dcc4.html">HistogramExponentialSmoother::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HistogramExponentialSmoother_Reset~bb1d352d3b.html">HistogramExponentialSmoother::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HistogramExponentialSmoother_MaxSamples~e6b4762a05.html">HistogramExponentialSmoother::MaxSamples</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

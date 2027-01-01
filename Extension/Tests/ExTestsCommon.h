@@ -3,6 +3,7 @@
 // Extension 独立测试的共享声明（供主入口与各批次 TU 使用）。
 #include "../../ASL/Core/Types.h"
 
+#include <cmath>
 #include <cstdio>
 #include <vector>
 

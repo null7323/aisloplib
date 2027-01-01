@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TomlWindowMetric::TomlWindowMetric（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TomlWindowMetric::TomlWindowMetric</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0001_B0010.h</code> · 第 3384 行 · 命名空间 <code>ASL::Extension::B0001</code></p>
+<h2>签名</h2>
+<pre><code>explicit TomlWindowMetric(SizeType capacity = 162u) noexcept : capacity_(capacity &lt; 162u ? capacity : 162u)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造统计器并指定窗口容量。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TomlWindowMetric</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>capacity</code></td><td><code>SizeType</code></td><td>窗口容量（不超过类型上限）。（默认 <code>162u</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0001_B0010.h&quot;
+
+ASL::Extension::B0001::TomlWindowMetric instance();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/TomlWindowMetric_TomlWindowMetric~9f553a12bd.html">TomlWindowMetric::TomlWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Capacity~041bc90239.html">TomlWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Count~fb2afcfa53.html">TomlWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Push~1407495fc7.html">TomlWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Sum~d2810a6a60.html">TomlWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Average~01a8e267e8.html">TomlWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Min~30692e91a8.html">TomlWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Max~780758002c.html">TomlWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_TotalPushed~a8e19d4bc5.html">TomlWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Reset~4299ea06da.html">TomlWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Domain~bc13f19cb1.html">TomlWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_TomlWindowMetric~98fdedef58.html">TomlWindowMetric::TomlWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Capacity~75715bfc96.html">TomlWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Count~a2490258a2.html">TomlWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Push~7cbf373711.html">TomlWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Sum~64cce13449.html">TomlWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Average~ee66c31f63.html">TomlWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Min~389340683b.html">TomlWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Max~83f1e006fe.html">TomlWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_TotalPushed~19e55e0782.html">TomlWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Reset~c26c3b6013.html">TomlWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Domain~1a91d79a1d.html">TomlWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_TomlWindowMetric~eb5a764298.html">TomlWindowMetric::TomlWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Capacity~d7cdcc8c57.html">TomlWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Count~5c4897f24d.html">TomlWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Push~43731641dd.html">TomlWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Sum~f814cbf495.html">TomlWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Average~9973a3247c.html">TomlWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Min~3a061e1cf6.html">TomlWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Max~c9a7025d2e.html">TomlWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_TotalPushed~e425c8b5d3.html">TomlWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Reset~448956304e.html">TomlWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Domain~74204716ac.html">TomlWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_TomlWindowMetric~2e32445db2.html">TomlWindowMetric::TomlWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Capacity~1b4669167f.html">TomlWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Count~8285a857f8.html">TomlWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Push~e544048f3f.html">TomlWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Sum~6c73a5fb76.html">TomlWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Average~83404bc697.html">TomlWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlWindowMetric_Min~e1aa4a0812.html">TomlWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

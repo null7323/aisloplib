@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScanHistogramBuckets::Width（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ScanHistogramBuckets::Width</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0231_B0240.h</code> · 第 976 行 · 命名空间 <code>ASL::Extension::B0231</code></p>
+<h2>签名</h2>
+<pre><code>Float64 Width() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得桶宽。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ScanHistogramBuckets</code> 实例。 返回类型：<code>Float64</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Float64</code></li>
+<li><strong>返回说明</strong>：每桶宽度。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0231_B0240.h&quot;
+
+using ExampleType = ASL::Extension::B0231::ScanHistogramBuckets;
+ExampleType instance{};
+instance.Width();</code></pre>
+<h2>预期结果</h2>
+<p>每桶宽度。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/ScanHistogramBuckets_ScanHistogramBuckets~036a582106.html">ScanHistogramBuckets::ScanHistogramBuckets</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScanHistogramBuckets_BucketCount~cb51bfb607.html">ScanHistogramBuckets::BucketCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScanHistogramBuckets_Width~d8708894b2.html">ScanHistogramBuckets::Width</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScanHistogramBuckets_Lower~61c1c0a3d2.html">ScanHistogramBuckets::Lower</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScanHistogramBuckets_InnerCount~31e2ad14fe.html">ScanHistogramBuckets::InnerCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScanHistogramBuckets_Underflow~12d9bf98a2.html">ScanHistogramBuckets::Underflow</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScanHistogramBuckets_Overflow~66d55487a1.html">ScanHistogramBuckets::Overflow</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScanHistogramBuckets_Add~0fd8228a82.html">ScanHistogramBuckets::Add</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScanHistogramBuckets_BucketAt~6c18948ae0.html">ScanHistogramBuckets::BucketAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScanHistogramBuckets_Peak~94aef76405.html">ScanHistogramBuckets::Peak</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ScanHistogramBuckets_Clear~61f243b02d.html">ScanHistogramBuckets::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

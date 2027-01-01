@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CookieWindowMetric::Max（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CookieWindowMetric::Max</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0021_B0030.h</code> · 第 3440 行 · 命名空间 <code>ASL::Extension::B0021</code></p>
+<h2>签名</h2>
+<pre><code>Float64 Max() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得窗口内最大值。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CookieWindowMetric</code> 实例。 返回类型：<code>Float64</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Float64</code></li>
+<li><strong>返回说明</strong>：最大值；空窗口为 0。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0021_B0030.h&quot;
+
+using ExampleType = ASL::Extension::B0021::CookieWindowMetric;
+ExampleType instance{};
+instance.Max();</code></pre>
+<h2>预期结果</h2>
+<p>最大值；空窗口为 0。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/CookieWindowMetric_CookieWindowMetric~f101734aec.html">CookieWindowMetric::CookieWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Capacity~0dc47a5422.html">CookieWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Count~07250513ff.html">CookieWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Push~c9f156e99e.html">CookieWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Sum~76f632c213.html">CookieWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Average~692b845f96.html">CookieWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Min~c071a02419.html">CookieWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Max~adfe72a90a.html">CookieWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_TotalPushed~a216f5247d.html">CookieWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Reset~033c068956.html">CookieWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Domain~98c874c054.html">CookieWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_CookieWindowMetric~e4411da90e.html">CookieWindowMetric::CookieWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Capacity~a1e1e0cc11.html">CookieWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Count~f607337754.html">CookieWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Push~4048b49ba0.html">CookieWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Sum~e96809e84f.html">CookieWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Average~4ea4b13306.html">CookieWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Min~e71aca740a.html">CookieWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Max~2c1e5807c1.html">CookieWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_TotalPushed~1dfad1c275.html">CookieWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Reset~b0990fdec9.html">CookieWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Domain~8f269a2e80.html">CookieWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_CookieWindowMetric~3797485445.html">CookieWindowMetric::CookieWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Capacity~e9e3fc0195.html">CookieWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Count~f5d435051a.html">CookieWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Push~3ca6f3e705.html">CookieWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Sum~b81d9e20d1.html">CookieWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Average~b8144ca127.html">CookieWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Min~fd6c159f82.html">CookieWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Max~77bf031584.html">CookieWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_TotalPushed~d49f867251.html">CookieWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Reset~c26a391549.html">CookieWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Domain~4bc8fa08b5.html">CookieWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_CookieWindowMetric~dc7e180c47.html">CookieWindowMetric::CookieWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Capacity~31d0342893.html">CookieWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Count~9af96f4ddb.html">CookieWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Push~83ecadef2f.html">CookieWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Sum~82b0caf130.html">CookieWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Average~ffd25796f4.html">CookieWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CookieWindowMetric_Min~78a1a41909.html">CookieWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

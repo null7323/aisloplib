@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LogKeyIndex::Get（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>LogKeyIndex::Get</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0051_B0060.h</code> · 第 4891 行 · 命名空间 <code>ASL::Extension::B0051</code></p>
+<h2>签名</h2>
+<pre><code>bool Get(const String&amp; key, Int64&amp; output)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>按键读取值并更新最近使用时间戳。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>LogKeyIndex</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>key</code></td><td><code>const String&amp;</code></td><td>键名。</td></tr><tr><td><code>output</code></td><td><code>Int64&amp;</code></td><td>输出值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：命中返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0051_B0060.h&quot;
+
+ASL::Int64 output{};
+using ExampleType = ASL::Extension::B0051::LogKeyIndex;
+ExampleType instance{};
+instance.Get(ASL::String(&quot;value&quot;), output);</code></pre>
+<h2>预期结果</h2>
+<p>命中返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/LogKeyIndex_LogKeyIndex~4ec3f07af0.html">LogKeyIndex::LogKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Capacity~66e81e3970.html">LogKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Count~20c02e12d6.html">LogKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Hits~2cbe431e27.html">LogKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Misses~8fe7a854f0.html">LogKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Put~d86a0117c6.html">LogKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Get~f66a97db91.html">LogKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Remove~a53785df52.html">LogKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Clear~5d2045b610.html">LogKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Domain~686344b7e4.html">LogKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_LogKeyIndex~7e61a266e9.html">LogKeyIndex::LogKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Capacity~edce294a09.html">LogKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Count~959ecdf99f.html">LogKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Hits~7b2faec1f8.html">LogKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Misses~6b0b69f7f3.html">LogKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Put~d07ee34782.html">LogKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Get~421cf03c33.html">LogKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Remove~e2bc057d25.html">LogKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Clear~bebc4eab4b.html">LogKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Domain~5fb046c43a.html">LogKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_LogKeyIndex~1a24e0bce4.html">LogKeyIndex::LogKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Capacity~dd2d6cf711.html">LogKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Count~afd312417a.html">LogKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Hits~18bf626bc6.html">LogKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Misses~0f9ea2f4d1.html">LogKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Put~8a7c338d25.html">LogKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Get~893d6f3d63.html">LogKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Remove~840520b674.html">LogKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Clear~ade2fca022.html">LogKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Domain~857bbe0179.html">LogKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_LogKeyIndex~e82111cab8.html">LogKeyIndex::LogKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Capacity~fd2fab2c5d.html">LogKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Count~6cf1669bc8.html">LogKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Hits~ee0470696a.html">LogKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Misses~62ef0a6c4a.html">LogKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Put~fb6824bcc7.html">LogKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Get~83e3d2d1fe.html">LogKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Remove~a51c3c44ae.html">LogKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Clear~2dd5a342d3.html">LogKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LogKeyIndex_Domain~a2bc584ec6.html">LogKeyIndex::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

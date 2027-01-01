@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IngestRingJournal::LatestSeq（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>IngestRingJournal::LatestSeq</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0291_B0300.h</code> · 第 14164 行 · 命名空间 <code>ASL::Extension::B0291</code></p>
+<h2>签名</h2>
+<pre><code>UInt64 LatestSeq() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得最新序号（从 1 开始，0 表示空日志）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>IngestRingJournal</code> 实例。 返回类型：<code>UInt64</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UInt64</code></li>
+<li><strong>返回说明</strong>：最新序号。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0291_B0300.h&quot;
+
+using ExampleType = ASL::Extension::B0291::IngestRingJournal;
+ExampleType instance{};
+instance.LatestSeq();</code></pre>
+<h2>预期结果</h2>
+<p>最新序号。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/IngestRingJournal_IngestRingJournal~ba5084a38b.html">IngestRingJournal::IngestRingJournal</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestRingJournal_Capacity~3db1545709.html">IngestRingJournal::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestRingJournal_LatestSeq~98ce7c1e34.html">IngestRingJournal::LatestSeq</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestRingJournal_Overwritten~d42fa3c149.html">IngestRingJournal::Overwritten</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestRingJournal_Append~3f65450782.html">IngestRingJournal::Append</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestRingJournal_At~0d94e95a98.html">IngestRingJournal::At</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestRingJournal_Clear~262aecc46c.html">IngestRingJournal::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestRingJournal_IngestRingJournal~24c9a99029.html">IngestRingJournal::IngestRingJournal</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestRingJournal_Capacity~5880af0c33.html">IngestRingJournal::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestRingJournal_LatestSeq~d9d3d49fde.html">IngestRingJournal::LatestSeq</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestRingJournal_Overwritten~6ec85b7d2d.html">IngestRingJournal::Overwritten</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestRingJournal_Append~27b39fe2e1.html">IngestRingJournal::Append</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestRingJournal_At~ae0f0aef94.html">IngestRingJournal::At</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestRingJournal_Clear~1f777b4638.html">IngestRingJournal::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

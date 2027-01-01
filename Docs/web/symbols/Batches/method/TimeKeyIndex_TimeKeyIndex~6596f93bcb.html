@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TimeKeyIndex::TimeKeyIndex（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TimeKeyIndex::TimeKeyIndex</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0091_B0100.h</code> · 第 4167 行 · 命名空间 <code>ASL::Extension::B0091</code></p>
+<h2>签名</h2>
+<pre><code>explicit TimeKeyIndex(SizeType capacity = 365u) noexcept : capacity_(capacity &lt; 365u ? capacity : 365u)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造键索引并指定容量。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TimeKeyIndex</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>capacity</code></td><td><code>SizeType</code></td><td>最大条目数。（默认 <code>365u</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0091_B0100.h&quot;
+
+ASL::Extension::B0091::TimeKeyIndex instance();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/TimeKeyIndex_TimeKeyIndex~2c0675d5bb.html">TimeKeyIndex::TimeKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Capacity~78737129ec.html">TimeKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Count~eca86a54aa.html">TimeKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Hits~7cd9b61c19.html">TimeKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Misses~991e762303.html">TimeKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Put~42fae73894.html">TimeKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Get~b803816bca.html">TimeKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Remove~d6528f4f4f.html">TimeKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Clear~f728851adc.html">TimeKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Domain~1df5b0e633.html">TimeKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_TimeKeyIndex~6596f93bcb.html">TimeKeyIndex::TimeKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Capacity~378437ad10.html">TimeKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Count~0e9036db0a.html">TimeKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Hits~2b3725a265.html">TimeKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Misses~a74c532016.html">TimeKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Put~135e96dc93.html">TimeKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Get~6042d36354.html">TimeKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Remove~75b5746c01.html">TimeKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Clear~7421c4303a.html">TimeKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Domain~ad1557b088.html">TimeKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_TimeKeyIndex~4ba8676001.html">TimeKeyIndex::TimeKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Capacity~010a420afe.html">TimeKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Count~92b64667ec.html">TimeKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Hits~8929ba6936.html">TimeKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Misses~92af9f109d.html">TimeKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Put~31631ffa8d.html">TimeKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Get~3a7c5bd528.html">TimeKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Remove~9440c63473.html">TimeKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Clear~6b7175877d.html">TimeKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Domain~7bb1cc0a57.html">TimeKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_TimeKeyIndex~299292d9fc.html">TimeKeyIndex::TimeKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Capacity~86845a54f8.html">TimeKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Count~de7638b6d6.html">TimeKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Hits~ce8b136248.html">TimeKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Misses~1dd5da0e1a.html">TimeKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Put~9f8eaf9194.html">TimeKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Get~d627df1b7d.html">TimeKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Remove~177d0fc2f5.html">TimeKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Clear~bf029c12f5.html">TimeKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TimeKeyIndex_Domain~abd433ead2.html">TimeKeyIndex::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FilterWindowMetric::Reset（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>FilterWindowMetric::Reset</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0061_B0070.h</code> · 第 3457 行 · 命名空间 <code>ASL::Extension::B0061</code></p>
+<h2>签名</h2>
+<pre><code>void Reset() noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>清空窗口与累计计数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>FilterWindowMetric</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0061_B0070.h&quot;
+
+using ExampleType = ASL::Extension::B0061::FilterWindowMetric;
+ExampleType instance{};
+instance.Reset();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/FilterWindowMetric_FilterWindowMetric~d4a5e24786.html">FilterWindowMetric::FilterWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Capacity~4517adde57.html">FilterWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Count~548089adff.html">FilterWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Push~d229db557d.html">FilterWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Sum~4d0c0c8e73.html">FilterWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Average~95b43713dc.html">FilterWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Min~c5086d443d.html">FilterWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Max~c5f14f3e5f.html">FilterWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_TotalPushed~d90025ff95.html">FilterWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Reset~c559b63f95.html">FilterWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Domain~ce7fc42b40.html">FilterWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_FilterWindowMetric~9c7f6cbef4.html">FilterWindowMetric::FilterWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Capacity~6db4b9b780.html">FilterWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Count~ff64ca9e3d.html">FilterWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Push~fd757b41e3.html">FilterWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Sum~63b232499a.html">FilterWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Average~fdc201777b.html">FilterWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Min~399beaa557.html">FilterWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Max~f63312b9f3.html">FilterWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_TotalPushed~356ef4851e.html">FilterWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Reset~b5b51d354e.html">FilterWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Domain~a51a7c9539.html">FilterWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_FilterWindowMetric~d79d41ea4b.html">FilterWindowMetric::FilterWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Capacity~3533351184.html">FilterWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Count~a998327694.html">FilterWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Push~8dc514c336.html">FilterWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Sum~41d13d7cb4.html">FilterWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Average~504166a7ba.html">FilterWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Min~78ec445b43.html">FilterWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Max~231388ee50.html">FilterWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_TotalPushed~9ac3f9d553.html">FilterWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Reset~8d059e6610.html">FilterWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Domain~ea5df0f74d.html">FilterWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_FilterWindowMetric~c6d150e716.html">FilterWindowMetric::FilterWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Capacity~3cfe640b21.html">FilterWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Count~1956867182.html">FilterWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Push~501d35138e.html">FilterWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Sum~c11ad491e9.html">FilterWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Average~eb30a13ba4.html">FilterWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterWindowMetric_Min~53fbd85967.html">FilterWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

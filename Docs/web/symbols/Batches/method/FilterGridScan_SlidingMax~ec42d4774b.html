@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FilterGridScan::SlidingMax（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>FilterGridScan::SlidingMax</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0061_B0070.h</code> · 第 3905 行 · 命名空间 <code>ASL::Extension::B0061</code></p>
+<h2>签名</h2>
+<pre><code>static std::vector&lt;Int64&gt; SlidingMax( const std::vector&lt;Int64&gt;&amp; values, SizeType window)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>滑动窗口最大值（单调队列 O(n)）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::SlidingMax(...)</code> 直接调用，无需实例。 返回类型：<code>std::vector&lt;Int64&gt;</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>values</code></td><td><code>const std::vector&lt;Int64&gt;&amp;</code></td><td>输入序列。</td></tr><tr><td><code>window</code></td><td><code>SizeType</code></td><td>窗口大小。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>std::vector&lt;Int64&gt;</code></li>
+<li><strong>返回说明</strong>：长度为 max(0, n-window+1) 的窗口最大值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0061_B0070.h&quot;
+
+ASL::Extension::B0061::FilterGridScan::SlidingMax(1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>长度为 max(0, n-window+1) 的窗口最大值。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/FilterGridScan_FilterGridScan~ba6006c684.html">FilterGridScan::FilterGridScan</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterGridScan_PrefixSum~05bb3a1bde.html">FilterGridScan::PrefixSum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterGridScan_SlidingMax~e6075151c8.html">FilterGridScan::SlidingMax</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterGridScan_PositiveRuns~5674368acc.html">FilterGridScan::PositiveRuns</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterGridScan_Domain~359f97d7f7.html">FilterGridScan::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterGridScan_FilterGridScan~f910a5bd06.html">FilterGridScan::FilterGridScan</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterGridScan_PrefixSum~e1db01b399.html">FilterGridScan::PrefixSum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterGridScan_SlidingMax~ec42d4774b.html">FilterGridScan::SlidingMax</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterGridScan_PositiveRuns~c8b6b54193.html">FilterGridScan::PositiveRuns</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterGridScan_Domain~50d5067467.html">FilterGridScan::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterGridScan_FilterGridScan~0de25ecac4.html">FilterGridScan::FilterGridScan</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterGridScan_PrefixSum~635d6c16dd.html">FilterGridScan::PrefixSum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterGridScan_SlidingMax~483429096c.html">FilterGridScan::SlidingMax</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterGridScan_PositiveRuns~6fe9c262c6.html">FilterGridScan::PositiveRuns</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterGridScan_Domain~198d0b4f97.html">FilterGridScan::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterGridScan_FilterGridScan~ffbf533e41.html">FilterGridScan::FilterGridScan</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterGridScan_PrefixSum~679b616591.html">FilterGridScan::PrefixSum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterGridScan_SlidingMax~b787d4c327.html">FilterGridScan::SlidingMax</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterGridScan_PositiveRuns~f3e9882482.html">FilterGridScan::PositiveRuns</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FilterGridScan_Domain~0dd5a37f01.html">FilterGridScan::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CronStateTracker::HistoryCount（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CronStateTracker::HistoryCount</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0141_B0150.h</code> · 第 6012 行 · 命名空间 <code>ASL::Extension::B0141</code></p>
+<h2>签名</h2>
+<pre><code>SizeType HistoryCount() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得历史长度。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CronStateTracker</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：历史记录条数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0141_B0150.h&quot;
+
+using ExampleType = ASL::Extension::B0141::CronStateTracker;
+ExampleType instance{};
+instance.HistoryCount();</code></pre>
+<h2>预期结果</h2>
+<p>历史记录条数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/CronStateTracker_CronStateTracker~51c15ebb96.html">CronStateTracker::CronStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_AddTransition~ccf56e3c33.html">CronStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_Trigger~c30d54a99d.html">CronStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_State~12170275b8.html">CronStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_HistoryCount~c9a4e9d63c.html">CronStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_Applied~6e8e60ba6b.html">CronStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_HistoryAt~b41d562c95.html">CronStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_Reset~d821116d32.html">CronStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_Domain~b1bd0bf94d.html">CronStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_CronStateTracker~e37c2ceb66.html">CronStateTracker::CronStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_AddTransition~dadba2ae01.html">CronStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_Trigger~9999732ba2.html">CronStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_State~e7c1cbb849.html">CronStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_HistoryCount~b81d6c6d9b.html">CronStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_Applied~48dc37fda3.html">CronStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_HistoryAt~38cae45afb.html">CronStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_Reset~d3c8763015.html">CronStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_Domain~02e98716c0.html">CronStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_CronStateTracker~5ac5d4d7c7.html">CronStateTracker::CronStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_AddTransition~527f446683.html">CronStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_Trigger~5cc14b97c6.html">CronStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_State~5753db3a5b.html">CronStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_HistoryCount~8390cfe804.html">CronStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_Applied~e00e6ad95a.html">CronStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_HistoryAt~7bd2d23b59.html">CronStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_Reset~bcc30c673f.html">CronStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_Domain~c5e633f73d.html">CronStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_CronStateTracker~1dbd987176.html">CronStateTracker::CronStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_AddTransition~93f6920002.html">CronStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_Trigger~513b6bcc0e.html">CronStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_State~7a6a0b260d.html">CronStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_HistoryCount~4a93a780c4.html">CronStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_Applied~8a4194de7c.html">CronStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_HistoryAt~ae481a05d8.html">CronStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_Reset~47946b40e9.html">CronStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronStateTracker_Domain~bf69e9675d.html">CronStateTracker::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

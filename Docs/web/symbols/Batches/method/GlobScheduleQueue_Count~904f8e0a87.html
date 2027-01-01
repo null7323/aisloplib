@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GlobScheduleQueue::Count（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>GlobScheduleQueue::Count</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0021_B0030.h</code> · 第 5824 行 · 命名空间 <code>ASL::Extension::B0021</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Count() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得队列长度。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>GlobScheduleQueue</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：待处理任务数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0021_B0030.h&quot;
+
+using ExampleType = ASL::Extension::B0021::GlobScheduleQueue;
+ExampleType instance{};
+instance.Count();</code></pre>
+<h2>预期结果</h2>
+<p>待处理任务数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/type/GlobScheduleQueue_Task~8ae7f3c36c.html">GlobScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/GlobScheduleQueue_GlobScheduleQueue~e93f32ce0f.html">GlobScheduleQueue::GlobScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobScheduleQueue_Count~904f8e0a87.html">GlobScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobScheduleQueue_Capacity~e56c092961.html">GlobScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobScheduleQueue_Push~496e2a1e01.html">GlobScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobScheduleQueue_Pop~32b2474c8d.html">GlobScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobScheduleQueue_Due~56a5859016.html">GlobScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobScheduleQueue_Clear~e35634baec.html">GlobScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/GlobScheduleQueue_Task~c3efd1d57e.html">GlobScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/GlobScheduleQueue_GlobScheduleQueue~22449de557.html">GlobScheduleQueue::GlobScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobScheduleQueue_Count~ebeb101e63.html">GlobScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobScheduleQueue_Capacity~a5b53438bd.html">GlobScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobScheduleQueue_Push~c61b649e61.html">GlobScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobScheduleQueue_Pop~a615a058e3.html">GlobScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobScheduleQueue_Due~af701e6c50.html">GlobScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobScheduleQueue_Clear~d8c939859e.html">GlobScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/GlobScheduleQueue_Task~74ccdae1dc.html">GlobScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/GlobScheduleQueue_GlobScheduleQueue~e6719236e0.html">GlobScheduleQueue::GlobScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobScheduleQueue_Count~d7ec8511b7.html">GlobScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobScheduleQueue_Capacity~172820e031.html">GlobScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobScheduleQueue_Push~dc59b16820.html">GlobScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobScheduleQueue_Pop~3a1d482c32.html">GlobScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobScheduleQueue_Due~355852f5a8.html">GlobScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobScheduleQueue_Clear~ac49012da4.html">GlobScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/GlobScheduleQueue_Task~607775c0c3.html">GlobScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/GlobScheduleQueue_GlobScheduleQueue~d2e1293c36.html">GlobScheduleQueue::GlobScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobScheduleQueue_Count~eea38ad599.html">GlobScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobScheduleQueue_Capacity~455444b4b8.html">GlobScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobScheduleQueue_Push~51f588e227.html">GlobScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobScheduleQueue_Pop~757d851b29.html">GlobScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobScheduleQueue_Due~4a32f59c51.html">GlobScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobScheduleQueue_Clear~0ad5451cea.html">GlobScheduleQueue::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

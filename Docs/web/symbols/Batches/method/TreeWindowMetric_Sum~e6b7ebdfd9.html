@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TreeWindowMetric::Sum（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TreeWindowMetric::Sum</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0191_B0200.h</code> · 第 2071 行 · 命名空间 <code>ASL::Extension::B0191</code></p>
+<h2>签名</h2>
+<pre><code>Float64 Sum() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得窗口内样本和。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TreeWindowMetric</code> 实例。 返回类型：<code>Float64</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Float64</code></li>
+<li><strong>返回说明</strong>：和；空窗口为 0。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0191_B0200.h&quot;
+
+using ExampleType = ASL::Extension::B0191::TreeWindowMetric;
+ExampleType instance{};
+instance.Sum();</code></pre>
+<h2>预期结果</h2>
+<p>和；空窗口为 0。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/TreeWindowMetric_TreeWindowMetric~f7782653d5.html">TreeWindowMetric::TreeWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Capacity~ec99792fb1.html">TreeWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Count~9affd0c6a0.html">TreeWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Push~25e8da07d5.html">TreeWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Sum~aebc4bb214.html">TreeWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Average~ca6b8c975f.html">TreeWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Min~f850438c17.html">TreeWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Max~5e4c13d64c.html">TreeWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_TotalPushed~9e2a2050fb.html">TreeWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Reset~436c50ed3e.html">TreeWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Domain~17eca5b98b.html">TreeWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_TreeWindowMetric~940f25a430.html">TreeWindowMetric::TreeWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Capacity~61a97edd8b.html">TreeWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Count~10a61c767b.html">TreeWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Push~8de17900d1.html">TreeWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Sum~e50bcd05fa.html">TreeWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Average~ff5512c1d9.html">TreeWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Min~71650bec00.html">TreeWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Max~014af2a527.html">TreeWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_TotalPushed~652d330ddc.html">TreeWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Reset~dca1f3d937.html">TreeWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Domain~33458ecb30.html">TreeWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_TreeWindowMetric~6c05823ec6.html">TreeWindowMetric::TreeWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Capacity~643e9b2fb9.html">TreeWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Count~db34bb7f56.html">TreeWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Push~c09d73b70f.html">TreeWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Sum~1319d0fcd3.html">TreeWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Average~9a6907f339.html">TreeWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Min~614bf278b3.html">TreeWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Max~4fc4adbb2f.html">TreeWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_TotalPushed~c916a3b726.html">TreeWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Reset~afff6b6269.html">TreeWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Domain~8379c80862.html">TreeWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_TreeWindowMetric~752517e50b.html">TreeWindowMetric::TreeWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Capacity~c6319033c3.html">TreeWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Count~4c7543767a.html">TreeWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Push~c15d3f46a5.html">TreeWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Sum~e6b7ebdfd9.html">TreeWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Average~6dbec44ae7.html">TreeWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TreeWindowMetric_Min~2a6babb728.html">TreeWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

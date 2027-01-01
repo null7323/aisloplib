@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RedBlackTree::RedBlackTree（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Collections.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Collections.html">Collections</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RedBlackTree::RedBlackTree</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Collections/Implementation/RedBlackTree.h</code> · 第 749 行 · 命名空间 <code>ASL::Collections::Implementation</code></p>
+<h2>签名</h2>
+<pre><code>explicit RedBlackTree(const Compare&amp; compare) : header() , nodeCount(0) , comparator(compare) , keyExtractor() , nodeAllocator()</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>提供 <code>RedBlackTree</code> 相关的功能；具体语义见实现。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>RedBlackTree</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>compare</code></td><td><code>const Compare&amp;</code></td><td>其类型与用途由方法签名决定。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Collections/Implementation/RedBlackTree.h&quot;
+
+ASL::Collections::Implementation::RedBlackTree instance([](const auto&amp; a, const auto&amp; b) { return a &lt; b; });</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Collections/alias/RedBlackTree_Iterator~2c6767ccc2.html">RedBlackTree::Iterator</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/RedBlackTree_ConstIterator~3743af629d.html">RedBlackTree::ConstIterator</a> <span class="badge">别名</span></li><li><a href="../../Collections/method/RedBlackTree_RedBlackTree~8d502df6af.html">RedBlackTree::RedBlackTree</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/RedBlackTree_RedBlackTree~32f8a4d440.html">RedBlackTree::RedBlackTree</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/RedBlackTree_RedBlackTree~6bf0b9384b.html">RedBlackTree::RedBlackTree</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/RedBlackTree_RedBlackTree~f0485f8269.html">RedBlackTree::RedBlackTree</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/RedBlackTree_operator~5ffd94ed68.html">RedBlackTree::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/RedBlackTree_operator~a9a49d143e.html">RedBlackTree::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/RedBlackTree_-RedBlackTree~5de2979ed7.html">RedBlackTree::~RedBlackTree</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/RedBlackTree_Begin~b971892b26.html">RedBlackTree::Begin</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/RedBlackTree_Begin~819ef3db44.html">RedBlackTree::Begin</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/RedBlackTree_CBegin~146ec8f230.html">RedBlackTree::CBegin</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/RedBlackTree_End~7212f63bbf.html">RedBlackTree::End</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/RedBlackTree_End~21a8d0e5cc.html">RedBlackTree::End</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/RedBlackTree_CEnd~7331e6820d.html">RedBlackTree::CEnd</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/RedBlackTree_Find~c825dccb04.html">RedBlackTree::Find</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/RedBlackTree_Find~796078dd31.html">RedBlackTree::Find</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/RedBlackTree_LowerBound~c1f53fc79f.html">RedBlackTree::LowerBound</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/RedBlackTree_LowerBound~c13d411396.html">RedBlackTree::LowerBound</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/RedBlackTree_UpperBound~69ae9363d7.html">RedBlackTree::UpperBound</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/RedBlackTree_UpperBound~4a2248db88.html">RedBlackTree::UpperBound</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/RedBlackTree_CountKey~8f8c4c3489.html">RedBlackTree::CountKey</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/RedBlackTree_AttachNode~0a977e4e1c.html">RedBlackTree::AttachNode</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/RedBlackTree_InsertEqual~be7e9a8876.html">RedBlackTree::InsertEqual</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/RedBlackTree_InsertUnique~35fe720a87.html">RedBlackTree::InsertUnique</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/RedBlackTree_EmplaceUnique~f15a38a901.html">RedBlackTree::EmplaceUnique</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/RedBlackTree_Erase~2f2243cb0a.html">RedBlackTree::Erase</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/RedBlackTree_EraseKey~8dc3a29ed6.html">RedBlackTree::EraseKey</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/RedBlackTree_Clear~ae7ee2120a.html">RedBlackTree::Clear</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/RedBlackTree_Swap~52b4a0c46a.html">RedBlackTree::Swap</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/RedBlackTree_IsEmpty~11b29c3d63.html">RedBlackTree::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/RedBlackTree_Count~05788e7ef4.html">RedBlackTree::Count</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/RedBlackTree_VerifyIntegrity~c4b648b6cb.html">RedBlackTree::VerifyIntegrity</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

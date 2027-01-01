@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CronTokenLexer::ParsePair（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CronTokenLexer::ParsePair</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0141_B0150.h</code> · 第 5759 行 · 命名空间 <code>ASL::Extension::B0141</code></p>
+<h2>签名</h2>
+<pre><code>bool ParsePair(const String&amp; line, String&amp; keyOut, String&amp; valueOut) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>解析一行 key=value 配置（跳过以 &#x27;#&#x27; 开头的注释行）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CronTokenLexer</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>line</code></td><td><code>const String&amp;</code></td><td>单行文本。</td></tr><tr><td><code>keyOut</code></td><td><code>String&amp;</code></td><td>输出键。</td></tr><tr><td><code>valueOut</code></td><td><code>String&amp;</code></td><td>输出值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：解析成功返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0141_B0150.h&quot;
+
+ASL::String keyOut{};
+ASL::String valueOut{};
+using ExampleType = ASL::Extension::B0141::CronTokenLexer;
+ExampleType instance{};
+instance.ParsePair(ASL::String(&quot;value&quot;), keyOut, valueOut);</code></pre>
+<h2>预期结果</h2>
+<p>解析成功返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/CronTokenLexer_CronTokenLexer~903f578aec.html">CronTokenLexer::CronTokenLexer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronTokenLexer_Separator~3f0d2a2e98.html">CronTokenLexer::Separator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronTokenLexer_Tokenize~16c7ca7bdf.html">CronTokenLexer::Tokenize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronTokenLexer_ParsePair~415a3bfa21.html">CronTokenLexer::ParsePair</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronTokenLexer_Trim~5dae1c4adf.html">CronTokenLexer::Trim</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronTokenLexer_Domain~a72ccc07e3.html">CronTokenLexer::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronTokenLexer_CronTokenLexer~5e06394a49.html">CronTokenLexer::CronTokenLexer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronTokenLexer_Separator~f84b018367.html">CronTokenLexer::Separator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronTokenLexer_Tokenize~b10accf1b6.html">CronTokenLexer::Tokenize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronTokenLexer_ParsePair~f5408291a9.html">CronTokenLexer::ParsePair</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronTokenLexer_Trim~d18b7b572c.html">CronTokenLexer::Trim</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronTokenLexer_Domain~434ba3a9b3.html">CronTokenLexer::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronTokenLexer_CronTokenLexer~1b449c439f.html">CronTokenLexer::CronTokenLexer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronTokenLexer_Separator~fd7ba12ed1.html">CronTokenLexer::Separator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronTokenLexer_Tokenize~ef13d90a99.html">CronTokenLexer::Tokenize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronTokenLexer_ParsePair~21c2838e20.html">CronTokenLexer::ParsePair</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronTokenLexer_Trim~0fb43fa1f7.html">CronTokenLexer::Trim</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronTokenLexer_Domain~31a797dcb8.html">CronTokenLexer::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronTokenLexer_CronTokenLexer~05e67b10d8.html">CronTokenLexer::CronTokenLexer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronTokenLexer_Separator~36117bb7c0.html">CronTokenLexer::Separator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronTokenLexer_Tokenize~e78f405beb.html">CronTokenLexer::Tokenize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronTokenLexer_ParsePair~f7950c7ef0.html">CronTokenLexer::ParsePair</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronTokenLexer_Trim~5474836f1d.html">CronTokenLexer::Trim</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CronTokenLexer_Domain~c56bd0562b.html">CronTokenLexer::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

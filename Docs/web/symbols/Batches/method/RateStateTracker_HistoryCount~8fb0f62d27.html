@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RateStateTracker::HistoryCount（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RateStateTracker::HistoryCount</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0011_B0020.h</code> · 第 3996 行 · 命名空间 <code>ASL::Extension::B0011</code></p>
+<h2>签名</h2>
+<pre><code>SizeType HistoryCount() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得历史长度。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>RateStateTracker</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：历史记录条数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0011_B0020.h&quot;
+
+using ExampleType = ASL::Extension::B0011::RateStateTracker;
+ExampleType instance{};
+instance.HistoryCount();</code></pre>
+<h2>预期结果</h2>
+<p>历史记录条数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/RateStateTracker_RateStateTracker~4dab1c4227.html">RateStateTracker::RateStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_AddTransition~f62731f871.html">RateStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_Trigger~630fde1a75.html">RateStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_State~09be512a2e.html">RateStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_HistoryCount~8fb0f62d27.html">RateStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_Applied~6ff37e8d70.html">RateStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_HistoryAt~e5e492f077.html">RateStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_Reset~1b264ff266.html">RateStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_Domain~a2f8761bd7.html">RateStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_RateStateTracker~4badcaf5b0.html">RateStateTracker::RateStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_AddTransition~76113b24f0.html">RateStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_Trigger~4b871591de.html">RateStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_State~9e8c625a87.html">RateStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_HistoryCount~30eaeaa8c5.html">RateStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_Applied~51e34df0b3.html">RateStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_HistoryAt~369c40cba6.html">RateStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_Reset~12be9540a1.html">RateStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_Domain~093e727703.html">RateStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_RateStateTracker~783fcd0255.html">RateStateTracker::RateStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_AddTransition~bbdebf56a3.html">RateStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_Trigger~c84803d145.html">RateStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_State~d2ba342de8.html">RateStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_HistoryCount~ccb0c94a05.html">RateStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_Applied~a12e4d74eb.html">RateStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_HistoryAt~c6c03f931c.html">RateStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_Reset~f9e6a48027.html">RateStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_Domain~ccd48def08.html">RateStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_RateStateTracker~20e242d0cf.html">RateStateTracker::RateStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_AddTransition~419cafba98.html">RateStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_Trigger~6b10f67953.html">RateStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_State~ea895b16b1.html">RateStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_HistoryCount~dd13ea16dc.html">RateStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_Applied~bfb4c5b066.html">RateStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_HistoryAt~6471457a64.html">RateStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_Reset~659a33db95.html">RateStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateStateTracker_Domain~52fb4280fc.html">RateStateTracker::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

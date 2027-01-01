@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlagScheduleQueue::Due（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>FlagScheduleQueue::Due</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0171_B0180.h</code> · 第 2507 行 · 命名空间 <code>ASL::Extension::B0171</code></p>
+<h2>签名</h2>
+<pre><code>std::vector&lt;Task&gt; Due(Int64 now)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>弹出所有截止时间不晚于 now 的任务。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>FlagScheduleQueue</code> 实例。 返回类型：<code>std::vector&lt;Task&gt;</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>now</code></td><td><code>Int64</code></td><td>当前时间。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>std::vector&lt;Task&gt;</code></li>
+<li><strong>返回说明</strong>：弹出的任务列表。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0171_B0180.h&quot;
+
+using ExampleType = ASL::Extension::B0171::FlagScheduleQueue;
+ExampleType instance{};
+instance.Due(1);</code></pre>
+<h2>预期结果</h2>
+<p>弹出的任务列表。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/type/FlagScheduleQueue_Task~e0a6d9e225.html">FlagScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/FlagScheduleQueue_FlagScheduleQueue~7054e08b21.html">FlagScheduleQueue::FlagScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagScheduleQueue_Count~bb42ff1a07.html">FlagScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagScheduleQueue_Capacity~2fd6f55abe.html">FlagScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagScheduleQueue_Push~21d2173777.html">FlagScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagScheduleQueue_Pop~c22ebea389.html">FlagScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagScheduleQueue_Due~d37a66f246.html">FlagScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagScheduleQueue_Clear~f7edcba869.html">FlagScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/FlagScheduleQueue_Task~4ae830f29a.html">FlagScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/FlagScheduleQueue_FlagScheduleQueue~96ba656ea7.html">FlagScheduleQueue::FlagScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagScheduleQueue_Count~5f6d615ab5.html">FlagScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagScheduleQueue_Capacity~e47a5230fc.html">FlagScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagScheduleQueue_Push~7e7c27bb78.html">FlagScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagScheduleQueue_Pop~590e512b3c.html">FlagScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagScheduleQueue_Due~3271f12242.html">FlagScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagScheduleQueue_Clear~4f5a3c3751.html">FlagScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/FlagScheduleQueue_Task~a632df56a4.html">FlagScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/FlagScheduleQueue_FlagScheduleQueue~2840c2cb02.html">FlagScheduleQueue::FlagScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagScheduleQueue_Count~c46d70a78e.html">FlagScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagScheduleQueue_Capacity~1708923ea3.html">FlagScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagScheduleQueue_Push~6137062cdb.html">FlagScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagScheduleQueue_Pop~a647418556.html">FlagScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagScheduleQueue_Due~e71212fed3.html">FlagScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagScheduleQueue_Clear~fb29c46ec8.html">FlagScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/FlagScheduleQueue_Task~94aa15c2d0.html">FlagScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/FlagScheduleQueue_FlagScheduleQueue~ea377e1bdb.html">FlagScheduleQueue::FlagScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagScheduleQueue_Count~4b0ab8af69.html">FlagScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagScheduleQueue_Capacity~5574a48470.html">FlagScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagScheduleQueue_Push~0771ac8c14.html">FlagScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagScheduleQueue_Pop~d2b7539e26.html">FlagScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagScheduleQueue_Due~337f35cd64.html">FlagScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FlagScheduleQueue_Clear~14de7b2ae5.html">FlagScheduleQueue::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

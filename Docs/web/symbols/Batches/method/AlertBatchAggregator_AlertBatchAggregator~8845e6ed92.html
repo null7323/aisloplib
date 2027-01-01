@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AlertBatchAggregator::AlertBatchAggregator（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>AlertBatchAggregator::AlertBatchAggregator</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0231_B0240.h</code> · 第 13738 行 · 命名空间 <code>ASL::Extension::B0231</code></p>
+<h2>签名</h2>
+<pre><code>explicit AlertBatchAggregator(SizeType batchSize = 47u) noexcept : batchSize_(batchSize &lt; 47u ? batchSize : 47u)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造聚批器并指定单批上限。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>AlertBatchAggregator</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>batchSize</code></td><td><code>SizeType</code></td><td>单批最大条数。（默认 <code>47u</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0231_B0240.h&quot;
+
+ASL::Extension::B0231::AlertBatchAggregator instance();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/AlertBatchAggregator_AlertBatchAggregator~8845e6ed92.html">AlertBatchAggregator::AlertBatchAggregator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/AlertBatchAggregator_BatchSize~bed3a35ebe.html">AlertBatchAggregator::BatchSize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/AlertBatchAggregator_Pending~65a54aa00e.html">AlertBatchAggregator::Pending</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/AlertBatchAggregator_Batches~5b9eb4d479.html">AlertBatchAggregator::Batches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/AlertBatchAggregator_Add~eb9bdee30a.html">AlertBatchAggregator::Add</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/AlertBatchAggregator_TakeIfFull~8579b43f1b.html">AlertBatchAggregator::TakeIfFull</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/AlertBatchAggregator_Take~63488116d0.html">AlertBatchAggregator::Take</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/AlertBatchAggregator_Accepted~c936b1487a.html">AlertBatchAggregator::Accepted</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/AlertBatchAggregator_Reset~ff2c1ae6ca.html">AlertBatchAggregator::Reset</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StringWindowMetric::Average（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>StringWindowMetric::Average</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0051_B0060.h</code> · 第 1403 行 · 命名空间 <code>ASL::Extension::B0051</code></p>
+<h2>签名</h2>
+<pre><code>Float64 Average() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得窗口内平均值。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>StringWindowMetric</code> 实例。 返回类型：<code>Float64</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Float64</code></li>
+<li><strong>返回说明</strong>：平均值；空窗口为 0。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0051_B0060.h&quot;
+
+using ExampleType = ASL::Extension::B0051::StringWindowMetric;
+ExampleType instance{};
+instance.Average();</code></pre>
+<h2>预期结果</h2>
+<p>平均值；空窗口为 0。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/StringWindowMetric_StringWindowMetric~08aa661273.html">StringWindowMetric::StringWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Capacity~d23accf932.html">StringWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Count~99d53e7e50.html">StringWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Push~d1efe98640.html">StringWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Sum~0db7168174.html">StringWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Average~e21d201dc1.html">StringWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Min~f3325e5918.html">StringWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Max~4c8ddd044c.html">StringWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_TotalPushed~bec4e76598.html">StringWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Reset~f252d50fe8.html">StringWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Domain~5f170d85be.html">StringWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_StringWindowMetric~ec8bbdeb63.html">StringWindowMetric::StringWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Capacity~eeebc67c99.html">StringWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Count~1cbb0ae72b.html">StringWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Push~913f0aaa08.html">StringWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Sum~ab09cf73bf.html">StringWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Average~486d408b03.html">StringWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Min~0dbbb5fd2a.html">StringWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Max~2d27fc0535.html">StringWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_TotalPushed~4104af6836.html">StringWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Reset~efa1076d93.html">StringWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Domain~a1e78e7356.html">StringWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_StringWindowMetric~1603da732f.html">StringWindowMetric::StringWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Capacity~0ed41d7b7d.html">StringWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Count~0be8fac68e.html">StringWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Push~3ecd72c645.html">StringWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Sum~88797ee78b.html">StringWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Average~899dd06461.html">StringWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Min~55738d78d3.html">StringWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Max~4781f543e9.html">StringWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_TotalPushed~01ab4ab59f.html">StringWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Reset~9bcdcca81b.html">StringWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Domain~8300c4e86a.html">StringWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_StringWindowMetric~e8b05e3ed7.html">StringWindowMetric::StringWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Capacity~c33d8a0382.html">StringWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Count~6a568a402b.html">StringWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Push~6bbcc51d4d.html">StringWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Sum~a99a40ff66.html">StringWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Average~dd21673d8f.html">StringWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/StringWindowMetric_Min~815713d955.html">StringWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

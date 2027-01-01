@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetricWindowMetric::Average（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>MetricWindowMetric::Average</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0101_B0110.h</code> · 第 6107 行 · 命名空间 <code>ASL::Extension::B0101</code></p>
+<h2>签名</h2>
+<pre><code>Float64 Average() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得窗口内平均值。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>MetricWindowMetric</code> 实例。 返回类型：<code>Float64</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Float64</code></li>
+<li><strong>返回说明</strong>：平均值；空窗口为 0。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0101_B0110.h&quot;
+
+using ExampleType = ASL::Extension::B0101::MetricWindowMetric;
+ExampleType instance{};
+instance.Average();</code></pre>
+<h2>预期结果</h2>
+<p>平均值；空窗口为 0。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/MetricWindowMetric_MetricWindowMetric~e87a7457c1.html">MetricWindowMetric::MetricWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Capacity~1f3755452e.html">MetricWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Count~e5dcf88eb7.html">MetricWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Push~a33cf7d525.html">MetricWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Sum~62f7024f0a.html">MetricWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Average~90327fc903.html">MetricWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Min~a2e8151ede.html">MetricWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Max~33ea316c42.html">MetricWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_TotalPushed~4f89e471f3.html">MetricWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Reset~a075e7d57f.html">MetricWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Domain~05a0926126.html">MetricWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_MetricWindowMetric~5b033a80e7.html">MetricWindowMetric::MetricWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Capacity~3ef49ac553.html">MetricWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Count~be92dfe133.html">MetricWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Push~97de7a2d4d.html">MetricWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Sum~2fbb857d39.html">MetricWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Average~f477aec01c.html">MetricWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Min~0a53773480.html">MetricWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Max~fe7d2ee680.html">MetricWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_TotalPushed~b32ad2cf10.html">MetricWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Reset~ee095d52a1.html">MetricWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Domain~8e4c8aef2e.html">MetricWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_MetricWindowMetric~3d6b419779.html">MetricWindowMetric::MetricWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Capacity~abe6c8f90e.html">MetricWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Count~704a9949be.html">MetricWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Push~6073f364df.html">MetricWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Sum~df891ded8d.html">MetricWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Average~285e5c534c.html">MetricWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Min~44482ff8c4.html">MetricWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Max~dcc1ed2b8c.html">MetricWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_TotalPushed~dac54947ba.html">MetricWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Reset~d21f224990.html">MetricWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Domain~360b68ec09.html">MetricWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_MetricWindowMetric~a030237c99.html">MetricWindowMetric::MetricWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Capacity~57ed5cb11d.html">MetricWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Count~7b664262e3.html">MetricWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Push~ef534dbbb7.html">MetricWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Sum~1a86c1becf.html">MetricWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Average~94ec914fb0.html">MetricWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricWindowMetric_Min~de660efa60.html">MetricWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TomlKeyIndex::Put（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TomlKeyIndex::Put</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0001_B0010.h</code> · 第 3517 行 · 命名空间 <code>ASL::Extension::B0001</code></p>
+<h2>签名</h2>
+<pre><code>void Put(const String&amp; key, Int64 value)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>插入或覆盖键值；满容量时淘汰最久未触碰条目。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TomlKeyIndex</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>key</code></td><td><code>const String&amp;</code></td><td>键名。</td></tr><tr><td><code>value</code></td><td><code>Int64</code></td><td>整数值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0001_B0010.h&quot;
+
+using ExampleType = ASL::Extension::B0001::TomlKeyIndex;
+ExampleType instance{};
+instance.Put(ASL::String(&quot;value&quot;), 1);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/TomlKeyIndex_TomlKeyIndex~08b30ec8d1.html">TomlKeyIndex::TomlKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Capacity~bbe851ee34.html">TomlKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Count~8ce519750a.html">TomlKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Hits~b81bf4c3dd.html">TomlKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Misses~d9c211bac4.html">TomlKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Put~00b580acca.html">TomlKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Get~50d4e2ce2c.html">TomlKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Remove~e5b2ee5d0d.html">TomlKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Clear~d1fe679165.html">TomlKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Domain~057f1aa170.html">TomlKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_TomlKeyIndex~7896cb52c8.html">TomlKeyIndex::TomlKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Capacity~9863b4355c.html">TomlKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Count~79ffda9448.html">TomlKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Hits~b7e2f94774.html">TomlKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Misses~ad480572e3.html">TomlKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Put~8b82b513f2.html">TomlKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Get~2e2effc597.html">TomlKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Remove~295181fd53.html">TomlKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Clear~b0406fe194.html">TomlKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Domain~b57893d9bb.html">TomlKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_TomlKeyIndex~2e2ed05e8f.html">TomlKeyIndex::TomlKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Capacity~80690ad468.html">TomlKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Count~f2ee062664.html">TomlKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Hits~0725d5b1d2.html">TomlKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Misses~12e3eca625.html">TomlKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Put~743024bb94.html">TomlKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Get~dbf71e2a20.html">TomlKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Remove~2d24e3dbe5.html">TomlKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Clear~c8c846361b.html">TomlKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Domain~265ca231a3.html">TomlKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_TomlKeyIndex~61962c394f.html">TomlKeyIndex::TomlKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Capacity~564206e259.html">TomlKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Count~f2e92623d1.html">TomlKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Hits~58c9841037.html">TomlKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Misses~6ff2b97dcf.html">TomlKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Put~02b3c71f3e.html">TomlKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Get~f0836ab5ae.html">TomlKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Remove~f54c45f4f9.html">TomlKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Clear~aa579fb7ba.html">TomlKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlKeyIndex_Domain~fca792707a.html">TomlKeyIndex::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

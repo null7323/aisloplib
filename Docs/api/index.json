@@ -1,5 +1,5 @@
 {
-  "headers": 2477,
+  "headers": 2487,
   "modules": [
     {
       "module": "ASL.h",
@@ -33,12 +33,12 @@
     },
     {
       "module": "Batches",
-      "headers": 40,
-      "types": 3400,
-      "methods": 21000,
-      "fields": 1200,
-      "symbols": 25600,
-      "documented": 25600,
+      "headers": 50,
+      "types": 5500,
+      "methods": 36700,
+      "fields": 1400,
+      "symbols": 43600,
+      "documented": 43600,
       "undocumented": 0
     },
     {

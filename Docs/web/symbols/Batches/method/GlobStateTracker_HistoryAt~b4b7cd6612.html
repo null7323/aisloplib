@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GlobStateTracker::HistoryAt（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>GlobStateTracker::HistoryAt</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0021_B0030.h</code> · 第 6021 行 · 命名空间 <code>ASL::Extension::B0021</code></p>
+<h2>签名</h2>
+<pre><code>Int32 HistoryAt(SizeType index) const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>读取指定步之前的状态。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>GlobStateTracker</code> 实例。 返回类型：<code>Int32</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>index</code></td><td><code>SizeType</code></td><td>历史下标。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Int32</code></li>
+<li><strong>返回说明</strong>：状态编号；越界返回 -1。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0021_B0030.h&quot;
+
+using ExampleType = ASL::Extension::B0021::GlobStateTracker;
+ExampleType instance{};
+instance.HistoryAt(1);</code></pre>
+<h2>预期结果</h2>
+<p>状态编号；越界返回 -1。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/GlobStateTracker_GlobStateTracker~d84816578b.html">GlobStateTracker::GlobStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_AddTransition~e8fc6c9a87.html">GlobStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_Trigger~01051272e6.html">GlobStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_State~61049c0f58.html">GlobStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_HistoryCount~f17648c0bc.html">GlobStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_Applied~28537d64fc.html">GlobStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_HistoryAt~b4b7cd6612.html">GlobStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_Reset~c10d226608.html">GlobStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_Domain~ba4fdda822.html">GlobStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_GlobStateTracker~cdceb5176e.html">GlobStateTracker::GlobStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_AddTransition~b8f07e701b.html">GlobStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_Trigger~570101391c.html">GlobStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_State~508bbd48d7.html">GlobStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_HistoryCount~2f8b4c817c.html">GlobStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_Applied~a6a638de4b.html">GlobStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_HistoryAt~f9932df813.html">GlobStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_Reset~6c5aff06b8.html">GlobStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_Domain~b0a3e0e41c.html">GlobStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_GlobStateTracker~59bd068179.html">GlobStateTracker::GlobStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_AddTransition~d8602fc90b.html">GlobStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_Trigger~de1665733b.html">GlobStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_State~31bd2a460e.html">GlobStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_HistoryCount~bcdfa23d0f.html">GlobStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_Applied~b40d7ab939.html">GlobStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_HistoryAt~225dd346f7.html">GlobStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_Reset~037a3e9f50.html">GlobStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_Domain~72a61016e6.html">GlobStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_GlobStateTracker~c6a1e41455.html">GlobStateTracker::GlobStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_AddTransition~803e11d8dd.html">GlobStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_Trigger~df4c29ccfa.html">GlobStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_State~deb10a0795.html">GlobStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_HistoryCount~be97864d0e.html">GlobStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_Applied~7d44e0a893.html">GlobStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_HistoryAt~77e077805c.html">GlobStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_Reset~d07d6dd9b0.html">GlobStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GlobStateTracker_Domain~0d26e92900.html">GlobStateTracker::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

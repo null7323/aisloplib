@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ValidateStateTracker::ValidateStateTracker（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ValidateStateTracker::ValidateStateTracker</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0041_B0050.h</code> · 第 6646 行 · 命名空间 <code>ASL::Extension::B0041</code></p>
+<h2>签名</h2>
+<pre><code>explicit ValidateStateTracker(Int32 initial = 0) noexcept : current_(initial)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造状态跟踪器。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ValidateStateTracker</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>initial</code></td><td><code>Int32</code></td><td>初始状态编号。（默认 <code>0</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0041_B0050.h&quot;
+
+ASL::Extension::B0041::ValidateStateTracker instance();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/ValidateStateTracker_ValidateStateTracker~6526cb09ed.html">ValidateStateTracker::ValidateStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateStateTracker_AddTransition~06fe16c437.html">ValidateStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateStateTracker_Trigger~c95602fd23.html">ValidateStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateStateTracker_State~b622ab6a17.html">ValidateStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateStateTracker_HistoryCount~cdef2cda46.html">ValidateStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateStateTracker_Applied~7d51bd7927.html">ValidateStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateStateTracker_HistoryAt~de3e8e1835.html">ValidateStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateStateTracker_Reset~53a103f2b6.html">ValidateStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateStateTracker_Domain~435a0162d4.html">ValidateStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateStateTracker_ValidateStateTracker~6106f94b6d.html">ValidateStateTracker::ValidateStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateStateTracker_AddTransition~323eefbee3.html">ValidateStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateStateTracker_Trigger~1b95d8adee.html">ValidateStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateStateTracker_State~974b92f22e.html">ValidateStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateStateTracker_HistoryCount~6422c4a282.html">ValidateStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateStateTracker_Applied~8795b6ffdc.html">ValidateStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateStateTracker_HistoryAt~6931fe153a.html">ValidateStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateStateTracker_Reset~14b5224290.html">ValidateStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateStateTracker_Domain~4b8d9aa5f6.html">ValidateStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateStateTracker_ValidateStateTracker~143d565fa8.html">ValidateStateTracker::ValidateStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateStateTracker_AddTransition~92bf9097ce.html">ValidateStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateStateTracker_Trigger~eb02177d10.html">ValidateStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateStateTracker_State~a2512d7e93.html">ValidateStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateStateTracker_HistoryCount~00fb442ffd.html">ValidateStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateStateTracker_Applied~ff10e75159.html">ValidateStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateStateTracker_HistoryAt~172fd5f511.html">ValidateStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateStateTracker_Reset~5171c3d364.html">ValidateStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ValidateStateTracker_Domain~f4c8d897a1.html">ValidateStateTracker::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

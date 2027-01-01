@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TomlScheduleQueue::Push（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TomlScheduleQueue::Push</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0051_B0060.h</code> · 第 4490 行 · 命名空间 <code>ASL::Extension::B0051</code></p>
+<h2>签名</h2>
+<pre><code>bool Push(Int64 deadline, Int64 payload)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>入队一个任务；满容量返回 false。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TomlScheduleQueue</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>deadline</code></td><td><code>Int64</code></td><td>截止时间。</td></tr><tr><td><code>payload</code></td><td><code>Int64</code></td><td>负载值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：入队成功返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0051_B0060.h&quot;
+
+using ExampleType = ASL::Extension::B0051::TomlScheduleQueue;
+ExampleType instance{};
+instance.Push(1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>入队成功返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/type/TomlScheduleQueue_Task~a7675ffb4d.html">TomlScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/TomlScheduleQueue_TomlScheduleQueue~ce80c07ad9.html">TomlScheduleQueue::TomlScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlScheduleQueue_Count~289c702344.html">TomlScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlScheduleQueue_Capacity~c65368850d.html">TomlScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlScheduleQueue_Push~233c813b01.html">TomlScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlScheduleQueue_Pop~d719995799.html">TomlScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlScheduleQueue_Due~46963d25af.html">TomlScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlScheduleQueue_Clear~f3c56e28e9.html">TomlScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/TomlScheduleQueue_Task~156144fd5f.html">TomlScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/TomlScheduleQueue_TomlScheduleQueue~5ade0318a0.html">TomlScheduleQueue::TomlScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlScheduleQueue_Count~b1bf2f2f72.html">TomlScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlScheduleQueue_Capacity~5f20e76f1a.html">TomlScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlScheduleQueue_Push~d245ac4874.html">TomlScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlScheduleQueue_Pop~6ad222daf9.html">TomlScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlScheduleQueue_Due~62d440ab64.html">TomlScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlScheduleQueue_Clear~7a671b9dee.html">TomlScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/TomlScheduleQueue_Task~9a442a665c.html">TomlScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/TomlScheduleQueue_TomlScheduleQueue~34cca88e88.html">TomlScheduleQueue::TomlScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlScheduleQueue_Count~d1214ffa7a.html">TomlScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlScheduleQueue_Capacity~33c3d5e283.html">TomlScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlScheduleQueue_Push~ce9f847258.html">TomlScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlScheduleQueue_Pop~2966eea0b0.html">TomlScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlScheduleQueue_Due~b440d05832.html">TomlScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlScheduleQueue_Clear~5f9b53ec5d.html">TomlScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/TomlScheduleQueue_Task~03196cdb35.html">TomlScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/TomlScheduleQueue_TomlScheduleQueue~7b127a66eb.html">TomlScheduleQueue::TomlScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlScheduleQueue_Count~8e64ef95c8.html">TomlScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlScheduleQueue_Capacity~9ccd8d2d5f.html">TomlScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlScheduleQueue_Push~442f6e1dd3.html">TomlScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlScheduleQueue_Pop~afc68efe59.html">TomlScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlScheduleQueue_Due~a0bdf076bf.html">TomlScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TomlScheduleQueue_Clear~9695e3cffb.html">TomlScheduleQueue::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

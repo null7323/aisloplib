@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VisitorHistogramBuckets::Underflow（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>VisitorHistogramBuckets::Underflow</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0211_B0220.h</code> · 第 9558 行 · 命名空间 <code>ASL::Extension::B0211</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Underflow() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得低于下界的样本数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>VisitorHistogramBuckets</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：下溢计数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0211_B0220.h&quot;
+
+using ExampleType = ASL::Extension::B0211::VisitorHistogramBuckets;
+ExampleType instance{};
+instance.Underflow();</code></pre>
+<h2>预期结果</h2>
+<p>下溢计数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/VisitorHistogramBuckets_VisitorHistogramBuckets~7259df49ab.html">VisitorHistogramBuckets::VisitorHistogramBuckets</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/VisitorHistogramBuckets_BucketCount~d9276df461.html">VisitorHistogramBuckets::BucketCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/VisitorHistogramBuckets_Width~6001374828.html">VisitorHistogramBuckets::Width</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/VisitorHistogramBuckets_Lower~e5e140e6b2.html">VisitorHistogramBuckets::Lower</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/VisitorHistogramBuckets_InnerCount~1759a39e14.html">VisitorHistogramBuckets::InnerCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/VisitorHistogramBuckets_Underflow~7b1bd8a4c1.html">VisitorHistogramBuckets::Underflow</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/VisitorHistogramBuckets_Overflow~01639b0aaa.html">VisitorHistogramBuckets::Overflow</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/VisitorHistogramBuckets_Add~6ee268ea39.html">VisitorHistogramBuckets::Add</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/VisitorHistogramBuckets_BucketAt~8fa13d9aeb.html">VisitorHistogramBuckets::BucketAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/VisitorHistogramBuckets_Peak~dd8728a531.html">VisitorHistogramBuckets::Peak</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/VisitorHistogramBuckets_Clear~788d492751.html">VisitorHistogramBuckets::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TicketLeaseQuotaTracker::Used（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TicketLeaseQuotaTracker::Used</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0271_B0280.h</code> · 第 11574 行 · 命名空间 <code>ASL::Extension::B0271</code></p>
+<h2>签名</h2>
+<pre><code>Int64 Used() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得本窗口已用量。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TicketLeaseQuotaTracker</code> 实例。 返回类型：<code>Int64</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Int64</code></li>
+<li><strong>返回说明</strong>：已用量。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0271_B0280.h&quot;
+
+using ExampleType = ASL::Extension::B0271::TicketLeaseQuotaTracker;
+ExampleType instance{};
+instance.Used();</code></pre>
+<h2>预期结果</h2>
+<p>已用量。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/TicketLeaseQuotaTracker_TicketLeaseQuotaTracker~e6f789b8d9.html">TicketLeaseQuotaTracker::TicketLeaseQuotaTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TicketLeaseQuotaTracker_Quota~ca5259173d.html">TicketLeaseQuotaTracker::Quota</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TicketLeaseQuotaTracker_Window~3d389a9013.html">TicketLeaseQuotaTracker::Window</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TicketLeaseQuotaTracker_Used~329d95f9ef.html">TicketLeaseQuotaTracker::Used</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TicketLeaseQuotaTracker_Remaining~c3d4216798.html">TicketLeaseQuotaTracker::Remaining</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TicketLeaseQuotaTracker_Windows~17bf910b59.html">TicketLeaseQuotaTracker::Windows</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TicketLeaseQuotaTracker_Consume~df2f6e590f.html">TicketLeaseQuotaTracker::Consume</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TicketLeaseQuotaTracker_Tick~511588e250.html">TicketLeaseQuotaTracker::Tick</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TicketLeaseQuotaTracker_Reset~16d8def9c1.html">TicketLeaseQuotaTracker::Reset</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

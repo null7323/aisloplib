@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConfigKeyIndex::Remove（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ConfigKeyIndex::Remove</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0011_B0020.h</code> · 第 5582 行 · 命名空间 <code>ASL::Extension::B0011</code></p>
+<h2>签名</h2>
+<pre><code>bool Remove(const String&amp; key)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>删除指定键。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ConfigKeyIndex</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>key</code></td><td><code>const String&amp;</code></td><td>键名。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：删除成功返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0011_B0020.h&quot;
+
+using ExampleType = ASL::Extension::B0011::ConfigKeyIndex;
+ExampleType instance{};
+instance.Remove(ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>删除成功返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/ConfigKeyIndex_ConfigKeyIndex~331c867efc.html">ConfigKeyIndex::ConfigKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Capacity~e70409799c.html">ConfigKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Count~b50f01a3ca.html">ConfigKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Hits~6a4a5924d4.html">ConfigKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Misses~4c72048077.html">ConfigKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Put~abffd71dc2.html">ConfigKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Get~9a2f50cdef.html">ConfigKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Remove~0b06b97aa2.html">ConfigKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Clear~27afd659fe.html">ConfigKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Domain~cf3662b487.html">ConfigKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_ConfigKeyIndex~a47403511b.html">ConfigKeyIndex::ConfigKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Capacity~e951e2c3f1.html">ConfigKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Count~89386feb12.html">ConfigKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Hits~bed74b4c4b.html">ConfigKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Misses~e21aed7ffa.html">ConfigKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Put~717776effb.html">ConfigKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Get~00f2f603d9.html">ConfigKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Remove~aa7c0d8653.html">ConfigKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Clear~82360371e3.html">ConfigKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Domain~25be53f968.html">ConfigKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_ConfigKeyIndex~fd0c69cc88.html">ConfigKeyIndex::ConfigKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Capacity~db5078971a.html">ConfigKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Count~45b4ba7273.html">ConfigKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Hits~f0fcfdaf28.html">ConfigKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Misses~31600c8e12.html">ConfigKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Put~8812bca5c6.html">ConfigKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Get~da34ddaa3b.html">ConfigKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Remove~f48eaf2a77.html">ConfigKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Clear~97d8a6fb82.html">ConfigKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Domain~d9f8bfd9bc.html">ConfigKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_ConfigKeyIndex~b394d1d9f1.html">ConfigKeyIndex::ConfigKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Capacity~6f5758e38a.html">ConfigKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Count~f280f5387c.html">ConfigKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Hits~3b2d28ce99.html">ConfigKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Misses~c38120a41c.html">ConfigKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Put~3becafd3dc.html">ConfigKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Get~de49046428.html">ConfigKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Remove~1de66130cc.html">ConfigKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Clear~ce2ac16650.html">ConfigKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigKeyIndex_Domain~1f489fef7a.html">ConfigKeyIndex::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

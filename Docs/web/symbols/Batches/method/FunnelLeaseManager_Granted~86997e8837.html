@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FunnelLeaseManager::Granted（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>FunnelLeaseManager::Granted</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0281_B0290.h</code> · 第 4656 行 · 命名空间 <code>ASL::Extension::B0281</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Granted() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得累计授予次数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>FunnelLeaseManager</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：授予计数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0281_B0290.h&quot;
+
+using ExampleType = ASL::Extension::B0281::FunnelLeaseManager;
+ExampleType instance{};
+instance.Granted();</code></pre>
+<h2>预期结果</h2>
+<p>授予计数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/FunnelLeaseManager_FunnelLeaseManager~531bf6b431.html">FunnelLeaseManager::FunnelLeaseManager</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FunnelLeaseManager_MaxActive~d17431041a.html">FunnelLeaseManager::MaxActive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FunnelLeaseManager_Active~710e9f3dcd.html">FunnelLeaseManager::Active</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FunnelLeaseManager_Expired~5aa3dd165f.html">FunnelLeaseManager::Expired</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FunnelLeaseManager_Grant~583d3bc9f3.html">FunnelLeaseManager::Grant</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FunnelLeaseManager_Renew~eec148d215.html">FunnelLeaseManager::Renew</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FunnelLeaseManager_Tick~0ebd492d16.html">FunnelLeaseManager::Tick</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FunnelLeaseManager_Holds~453e69dedc.html">FunnelLeaseManager::Holds</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FunnelLeaseManager_Granted~86997e8837.html">FunnelLeaseManager::Granted</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/FunnelLeaseManager_Clear~43cd5b449b.html">FunnelLeaseManager::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

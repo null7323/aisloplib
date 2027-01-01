@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnvWindowMetric::TotalPushed（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>EnvWindowMetric::TotalPushed</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0011_B0020.h</code> · 第 6142 行 · 命名空间 <code>ASL::Extension::B0011</code></p>
+<h2>签名</h2>
+<pre><code>SizeType TotalPushed() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得累计压入样本总数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>EnvWindowMetric</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：总数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0011_B0020.h&quot;
+
+using ExampleType = ASL::Extension::B0011::EnvWindowMetric;
+ExampleType instance{};
+instance.TotalPushed();</code></pre>
+<h2>预期结果</h2>
+<p>总数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/EnvWindowMetric_EnvWindowMetric~b6da67661d.html">EnvWindowMetric::EnvWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Capacity~b50830dd99.html">EnvWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Count~d1f186b254.html">EnvWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Push~1c451e55ae.html">EnvWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Sum~728d6eb97f.html">EnvWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Average~a45a55d57f.html">EnvWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Min~bf85fcea2f.html">EnvWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Max~7293026c9c.html">EnvWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_TotalPushed~45686612bd.html">EnvWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Reset~2904d5cf69.html">EnvWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Domain~14a0b25e7f.html">EnvWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_EnvWindowMetric~7561d10158.html">EnvWindowMetric::EnvWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Capacity~f43f5d8f4f.html">EnvWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Count~34bec29fef.html">EnvWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Push~c2f54b3b62.html">EnvWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Sum~c607863711.html">EnvWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Average~e18e66f2d9.html">EnvWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Min~5164cd6357.html">EnvWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Max~569efdb5b2.html">EnvWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_TotalPushed~bb05e2f938.html">EnvWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Reset~dfb7d7a564.html">EnvWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Domain~82006ab997.html">EnvWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_EnvWindowMetric~5b60630edd.html">EnvWindowMetric::EnvWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Capacity~c58275fbe3.html">EnvWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Count~45b9ec56f6.html">EnvWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Push~e241c126a7.html">EnvWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Sum~67f9681c90.html">EnvWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Average~37c5c25744.html">EnvWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Min~d1b3e5e1cb.html">EnvWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Max~93f594c51c.html">EnvWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_TotalPushed~bc96b354f3.html">EnvWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Reset~0d0714e728.html">EnvWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Domain~9b3684df49.html">EnvWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_EnvWindowMetric~6841e257f1.html">EnvWindowMetric::EnvWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Capacity~0afd7f578c.html">EnvWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Count~fe01bfbebb.html">EnvWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Push~c8b187230a.html">EnvWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Sum~a864f34be7.html">EnvWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Average~5bf27f56b9.html">EnvWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvWindowMetric_Min~37bbee3275.html">EnvWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

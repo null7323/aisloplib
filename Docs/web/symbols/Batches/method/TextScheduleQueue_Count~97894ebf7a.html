@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TextScheduleQueue::Count（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TextScheduleQueue::Count</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0051_B0060.h</code> · 第 1120 行 · 命名空间 <code>ASL::Extension::B0051</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Count() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得队列长度。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TextScheduleQueue</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：待处理任务数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0051_B0060.h&quot;
+
+using ExampleType = ASL::Extension::B0051::TextScheduleQueue;
+ExampleType instance{};
+instance.Count();</code></pre>
+<h2>预期结果</h2>
+<p>待处理任务数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/type/TextScheduleQueue_Task~4877b93e97.html">TextScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/TextScheduleQueue_TextScheduleQueue~8734f1572f.html">TextScheduleQueue::TextScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextScheduleQueue_Count~0a8ec55093.html">TextScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextScheduleQueue_Capacity~1b22b7e30e.html">TextScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextScheduleQueue_Push~b8c100915c.html">TextScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextScheduleQueue_Pop~6be8de40b1.html">TextScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextScheduleQueue_Due~fc5d7cda22.html">TextScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextScheduleQueue_Clear~8d04b45889.html">TextScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/TextScheduleQueue_Task~ccf355c61a.html">TextScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/TextScheduleQueue_TextScheduleQueue~94d938cfd3.html">TextScheduleQueue::TextScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextScheduleQueue_Count~97894ebf7a.html">TextScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextScheduleQueue_Capacity~bc2a81c471.html">TextScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextScheduleQueue_Push~5d5800feb4.html">TextScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextScheduleQueue_Pop~42bf0ad363.html">TextScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextScheduleQueue_Due~82b966fe3d.html">TextScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextScheduleQueue_Clear~e637501322.html">TextScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/TextScheduleQueue_Task~fd11b79c78.html">TextScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/TextScheduleQueue_TextScheduleQueue~3f99d4ac63.html">TextScheduleQueue::TextScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextScheduleQueue_Count~63a7d596b0.html">TextScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextScheduleQueue_Capacity~aec37a29b0.html">TextScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextScheduleQueue_Push~70dc228a82.html">TextScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextScheduleQueue_Pop~6b6a125964.html">TextScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextScheduleQueue_Due~34ae539bc7.html">TextScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextScheduleQueue_Clear~3c7e6b5e5b.html">TextScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/TextScheduleQueue_Task~8df6d945da.html">TextScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/TextScheduleQueue_TextScheduleQueue~b9c2beb981.html">TextScheduleQueue::TextScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextScheduleQueue_Count~0cc4bcd428.html">TextScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextScheduleQueue_Capacity~19352a857b.html">TextScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextScheduleQueue_Push~29f71839f1.html">TextScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextScheduleQueue_Pop~c1837892b3.html">TextScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextScheduleQueue_Due~f894d8a3ed.html">TextScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TextScheduleQueue_Clear~e58f2bf246.html">TextScheduleQueue::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

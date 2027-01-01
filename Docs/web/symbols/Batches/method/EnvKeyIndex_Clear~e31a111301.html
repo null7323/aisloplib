@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnvKeyIndex::Clear（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>EnvKeyIndex::Clear</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0171_B0180.h</code> · 第 1564 行 · 命名空间 <code>ASL::Extension::B0171</code></p>
+<h2>签名</h2>
+<pre><code>void Clear() noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>清空全部条目与计数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>EnvKeyIndex</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0171_B0180.h&quot;
+
+using ExampleType = ASL::Extension::B0171::EnvKeyIndex;
+ExampleType instance{};
+instance.Clear();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/EnvKeyIndex_EnvKeyIndex~2cb5e0c3d3.html">EnvKeyIndex::EnvKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Capacity~9994f13cd7.html">EnvKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Count~98073491db.html">EnvKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Hits~f611bf5edc.html">EnvKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Misses~e6b91436e8.html">EnvKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Put~242c2b95b2.html">EnvKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Get~7b1f7be343.html">EnvKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Remove~1bce54c01c.html">EnvKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Clear~acb4a294fa.html">EnvKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Domain~6973594372.html">EnvKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_EnvKeyIndex~e57c7f6cb2.html">EnvKeyIndex::EnvKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Capacity~5d7bee0811.html">EnvKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Count~e0a7677140.html">EnvKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Hits~21db3ff1bf.html">EnvKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Misses~4d44c9976f.html">EnvKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Put~8edd3e259a.html">EnvKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Get~6cc34386e4.html">EnvKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Remove~f69afefb1b.html">EnvKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Clear~1f051dac8e.html">EnvKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Domain~b621e0e2c1.html">EnvKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_EnvKeyIndex~bff78cfcf6.html">EnvKeyIndex::EnvKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Capacity~84d150fdbd.html">EnvKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Count~b3b30353cc.html">EnvKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Hits~1cec352b1a.html">EnvKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Misses~aec17dad32.html">EnvKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Put~2e0e7f6228.html">EnvKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Get~e408f15e51.html">EnvKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Remove~379e7955f3.html">EnvKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Clear~6ad7b9b4c6.html">EnvKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Domain~a206a1760a.html">EnvKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_EnvKeyIndex~ee0370f0e6.html">EnvKeyIndex::EnvKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Capacity~01ca11bf1b.html">EnvKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Count~40faaad0e6.html">EnvKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Hits~c8d177fe2e.html">EnvKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Misses~6c1e926698.html">EnvKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Put~85de0f9182.html">EnvKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Get~e51656521f.html">EnvKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Remove~0ce1b74df1.html">EnvKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Clear~e31a111301.html">EnvKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvKeyIndex_Domain~1892cc0569.html">EnvKeyIndex::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

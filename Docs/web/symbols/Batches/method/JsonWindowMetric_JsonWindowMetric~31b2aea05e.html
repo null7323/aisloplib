@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JsonWindowMetric::JsonWindowMetric（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>JsonWindowMetric::JsonWindowMetric</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0101_B0110.h</code> · 第 4056 行 · 命名空间 <code>ASL::Extension::B0101</code></p>
+<h2>签名</h2>
+<pre><code>explicit JsonWindowMetric(SizeType capacity = 87u) noexcept : capacity_(capacity &lt; 87u ? capacity : 87u)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造统计器并指定窗口容量。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>JsonWindowMetric</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>capacity</code></td><td><code>SizeType</code></td><td>窗口容量（不超过类型上限）。（默认 <code>87u</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0101_B0110.h&quot;
+
+ASL::Extension::B0101::JsonWindowMetric instance();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/JsonWindowMetric_JsonWindowMetric~f5b7ed95dd.html">JsonWindowMetric::JsonWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Capacity~0b7674bb7a.html">JsonWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Count~d99231d0f0.html">JsonWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Push~a25b3c8dcc.html">JsonWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Sum~3071b61a1b.html">JsonWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Average~ccb029a890.html">JsonWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Min~f588373dc2.html">JsonWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Max~55eda5c981.html">JsonWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_TotalPushed~b079bf37b4.html">JsonWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Reset~22eab1ce9a.html">JsonWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Domain~12758ed9e7.html">JsonWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_JsonWindowMetric~9d71408bac.html">JsonWindowMetric::JsonWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Capacity~2bca922700.html">JsonWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Count~c9fda8b8b2.html">JsonWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Push~b72bd2cf65.html">JsonWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Sum~70a192996f.html">JsonWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Average~2777a360e6.html">JsonWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Min~f35af9c77d.html">JsonWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Max~715b7d5c60.html">JsonWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_TotalPushed~b0e96a44ba.html">JsonWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Reset~94d157c667.html">JsonWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Domain~1b0719cd7e.html">JsonWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_JsonWindowMetric~31b2aea05e.html">JsonWindowMetric::JsonWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Capacity~c24a1d5593.html">JsonWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Count~e09c16903a.html">JsonWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Push~3e232c8c83.html">JsonWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Sum~7ba6b50132.html">JsonWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Average~068e770d07.html">JsonWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Min~542b1f02fe.html">JsonWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Max~a45cfb2748.html">JsonWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_TotalPushed~584d34a8b9.html">JsonWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Reset~325091efa8.html">JsonWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Domain~e54413dc3b.html">JsonWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_JsonWindowMetric~804d15fd25.html">JsonWindowMetric::JsonWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Capacity~8ede42d9b5.html">JsonWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Count~bc34a3a5e4.html">JsonWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Push~45f845934a.html">JsonWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Sum~8ba7dedf77.html">JsonWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Average~428ca85706.html">JsonWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonWindowMetric_Min~19ca2aee86.html">JsonWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

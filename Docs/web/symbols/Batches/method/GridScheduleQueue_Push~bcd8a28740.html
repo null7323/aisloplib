@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GridScheduleQueue::Push（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>GridScheduleQueue::Push</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0031_B0040.h</code> · 第 5834 行 · 命名空间 <code>ASL::Extension::B0031</code></p>
+<h2>签名</h2>
+<pre><code>bool Push(Int64 deadline, Int64 payload)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>入队一个任务；满容量返回 false。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>GridScheduleQueue</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>deadline</code></td><td><code>Int64</code></td><td>截止时间。</td></tr><tr><td><code>payload</code></td><td><code>Int64</code></td><td>负载值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：入队成功返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0031_B0040.h&quot;
+
+using ExampleType = ASL::Extension::B0031::GridScheduleQueue;
+ExampleType instance{};
+instance.Push(1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>入队成功返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/type/GridScheduleQueue_Task~d8e27e8d7f.html">GridScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/GridScheduleQueue_GridScheduleQueue~2f14399fff.html">GridScheduleQueue::GridScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridScheduleQueue_Count~f7badfaabe.html">GridScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridScheduleQueue_Capacity~c9587364ac.html">GridScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridScheduleQueue_Push~bcd8a28740.html">GridScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridScheduleQueue_Pop~b0487195fe.html">GridScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridScheduleQueue_Due~eea2d983b1.html">GridScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridScheduleQueue_Clear~eb57719e69.html">GridScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/GridScheduleQueue_Task~94cb6c6470.html">GridScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/GridScheduleQueue_GridScheduleQueue~ac056445c0.html">GridScheduleQueue::GridScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridScheduleQueue_Count~4c11cb4736.html">GridScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridScheduleQueue_Capacity~d083c82e9c.html">GridScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridScheduleQueue_Push~e72c0d1cea.html">GridScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridScheduleQueue_Pop~1cbdf56997.html">GridScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridScheduleQueue_Due~9437182c97.html">GridScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridScheduleQueue_Clear~67c903b98c.html">GridScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/GridScheduleQueue_Task~863545429a.html">GridScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/GridScheduleQueue_GridScheduleQueue~0022c9ebca.html">GridScheduleQueue::GridScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridScheduleQueue_Count~41b9668910.html">GridScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridScheduleQueue_Capacity~5c69e81785.html">GridScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridScheduleQueue_Push~1fab8a2bb8.html">GridScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridScheduleQueue_Pop~6d9854852a.html">GridScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridScheduleQueue_Due~cfcf93f709.html">GridScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridScheduleQueue_Clear~9a4aaf7941.html">GridScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/GridScheduleQueue_Task~dd1ccb3fe8.html">GridScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/GridScheduleQueue_GridScheduleQueue~9f9fb7c9cc.html">GridScheduleQueue::GridScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridScheduleQueue_Count~f743052169.html">GridScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridScheduleQueue_Capacity~c614fc418a.html">GridScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridScheduleQueue_Push~a5d8319913.html">GridScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridScheduleQueue_Pop~8d03597462.html">GridScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridScheduleQueue_Due~5b4dc71aca.html">GridScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridScheduleQueue_Clear~e202161d23.html">GridScheduleQueue::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

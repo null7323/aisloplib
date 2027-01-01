@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RetryStateTracker::RetryStateTracker（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RetryStateTracker::RetryStateTracker</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0061_B0070.h</code> · 第 5302 行 · 命名空间 <code>ASL::Extension::B0061</code></p>
+<h2>签名</h2>
+<pre><code>explicit RetryStateTracker(Int32 initial = 0) noexcept : current_(initial)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造状态跟踪器。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>RetryStateTracker</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>initial</code></td><td><code>Int32</code></td><td>初始状态编号。（默认 <code>0</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0061_B0070.h&quot;
+
+ASL::Extension::B0061::RetryStateTracker instance();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/RetryStateTracker_RetryStateTracker~8cbbcedebb.html">RetryStateTracker::RetryStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_AddTransition~c5af184bfd.html">RetryStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_Trigger~815bca3458.html">RetryStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_State~2e10a7de03.html">RetryStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_HistoryCount~51b66f38c4.html">RetryStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_Applied~0b44af471d.html">RetryStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_HistoryAt~29b1ef6a94.html">RetryStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_Reset~01eb98b666.html">RetryStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_Domain~332ce86992.html">RetryStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_RetryStateTracker~82e0769cc8.html">RetryStateTracker::RetryStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_AddTransition~5cf879c93b.html">RetryStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_Trigger~8e70e7ad9e.html">RetryStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_State~b4916e8a98.html">RetryStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_HistoryCount~a97a3ab56f.html">RetryStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_Applied~65526e6441.html">RetryStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_HistoryAt~706299ab88.html">RetryStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_Reset~e1cc348f3e.html">RetryStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_Domain~3f1c138507.html">RetryStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_RetryStateTracker~7e0a217f08.html">RetryStateTracker::RetryStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_AddTransition~31acdfbb95.html">RetryStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_Trigger~4b32dd982d.html">RetryStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_State~ab16b7526c.html">RetryStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_HistoryCount~c404263a30.html">RetryStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_Applied~0cdf9cd7ce.html">RetryStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_HistoryAt~5c7f4826f9.html">RetryStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_Reset~5a3cdde68a.html">RetryStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_Domain~30679833de.html">RetryStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_RetryStateTracker~59323d8900.html">RetryStateTracker::RetryStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_AddTransition~e0156eeab0.html">RetryStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_Trigger~a7b8847203.html">RetryStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_State~4bb4730314.html">RetryStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_HistoryCount~e4b00a4402.html">RetryStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_Applied~b27114a105.html">RetryStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_HistoryAt~e55fbd6f27.html">RetryStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_Reset~39fedc6b75.html">RetryStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RetryStateTracker_Domain~14d15bf029.html">RetryStateTracker::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>P99LeakyBucket::Consumed（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>P99LeakyBucket::Consumed</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0241_B0250.h</code> · 第 7201 行 · 命名空间 <code>ASL::Extension::B0241</code></p>
+<h2>签名</h2>
+<pre><code>Int64 Consumed() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得累计取水量。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>P99LeakyBucket</code> 实例。 返回类型：<code>Int64</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Int64</code></li>
+<li><strong>返回说明</strong>：取水计数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0241_B0250.h&quot;
+
+using ExampleType = ASL::Extension::B0241::P99LeakyBucket;
+ExampleType instance{};
+instance.Consumed();</code></pre>
+<h2>预期结果</h2>
+<p>取水计数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/P99LeakyBucket_P99LeakyBucket~6feb0146d6.html">P99LeakyBucket::P99LeakyBucket</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/P99LeakyBucket_Level~2e2dc15fdd.html">P99LeakyBucket::Level</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/P99LeakyBucket_Capacity~daf4f9d0e4.html">P99LeakyBucket::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/P99LeakyBucket_TryConsume~6537a8708f.html">P99LeakyBucket::TryConsume</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/P99LeakyBucket_Tick~c8b8e3c17b.html">P99LeakyBucket::Tick</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/P99LeakyBucket_Dropped~a5c257fd27.html">P99LeakyBucket::Dropped</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/P99LeakyBucket_Consumed~34cf907a44.html">P99LeakyBucket::Consumed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/P99LeakyBucket_Reset~4b63aec283.html">P99LeakyBucket::Reset</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

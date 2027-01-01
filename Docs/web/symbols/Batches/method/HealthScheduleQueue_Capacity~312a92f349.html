@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HealthScheduleQueue::Capacity（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>HealthScheduleQueue::Capacity</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0061_B0070.h</code> · 第 5828 行 · 命名空间 <code>ASL::Extension::B0061</code></p>
+<h2>签名</h2>
+<pre><code>static constexpr SizeType Capacity() noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得容量上限。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Capacity(...)</code> 直接调用，无需实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：最大任务数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0061_B0070.h&quot;
+
+ASL::Extension::B0061::HealthScheduleQueue::Capacity();</code></pre>
+<h2>预期结果</h2>
+<p>最大任务数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/type/HealthScheduleQueue_Task~4391cee74b.html">HealthScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/HealthScheduleQueue_HealthScheduleQueue~8838352264.html">HealthScheduleQueue::HealthScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthScheduleQueue_Count~0484a74405.html">HealthScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthScheduleQueue_Capacity~451e1bddcd.html">HealthScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthScheduleQueue_Push~813c5a019e.html">HealthScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthScheduleQueue_Pop~9a17a64273.html">HealthScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthScheduleQueue_Due~ead542fb0f.html">HealthScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthScheduleQueue_Clear~67538bb901.html">HealthScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/HealthScheduleQueue_Task~b07bb026fe.html">HealthScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/HealthScheduleQueue_HealthScheduleQueue~45d722de3e.html">HealthScheduleQueue::HealthScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthScheduleQueue_Count~3bc945d111.html">HealthScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthScheduleQueue_Capacity~312a92f349.html">HealthScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthScheduleQueue_Push~a917f2a1dd.html">HealthScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthScheduleQueue_Pop~68b183a445.html">HealthScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthScheduleQueue_Due~50173f5dab.html">HealthScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthScheduleQueue_Clear~2582285459.html">HealthScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/HealthScheduleQueue_Task~223f5bcf8a.html">HealthScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/HealthScheduleQueue_HealthScheduleQueue~de408ebe75.html">HealthScheduleQueue::HealthScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthScheduleQueue_Count~cc5c4a6666.html">HealthScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthScheduleQueue_Capacity~6fdb3868ac.html">HealthScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthScheduleQueue_Push~9a685eeddc.html">HealthScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthScheduleQueue_Pop~dd825b23ea.html">HealthScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthScheduleQueue_Due~d24642bd10.html">HealthScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthScheduleQueue_Clear~b6e01c1017.html">HealthScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/HealthScheduleQueue_Task~fd6daefc44.html">HealthScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/HealthScheduleQueue_HealthScheduleQueue~0af58feab9.html">HealthScheduleQueue::HealthScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthScheduleQueue_Count~03c7717887.html">HealthScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthScheduleQueue_Capacity~1e31070709.html">HealthScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthScheduleQueue_Push~228c7b1f12.html">HealthScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthScheduleQueue_Pop~b3feb18d11.html">HealthScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthScheduleQueue_Due~117a65573f.html">HealthScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/HealthScheduleQueue_Clear~868505e5e4.html">HealthScheduleQueue::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

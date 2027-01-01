@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetricStateTracker::HistoryCount（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>MetricStateTracker::HistoryCount</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0161_B0170.h</code> · 第 636 行 · 命名空间 <code>ASL::Extension::B0161</code></p>
+<h2>签名</h2>
+<pre><code>SizeType HistoryCount() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得历史长度。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>MetricStateTracker</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：历史记录条数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0161_B0170.h&quot;
+
+using ExampleType = ASL::Extension::B0161::MetricStateTracker;
+ExampleType instance{};
+instance.HistoryCount();</code></pre>
+<h2>预期结果</h2>
+<p>历史记录条数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/MetricStateTracker_MetricStateTracker~dafdb0b866.html">MetricStateTracker::MetricStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_AddTransition~fec68bd8b8.html">MetricStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_Trigger~9f970e8ce6.html">MetricStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_State~0236d37ca9.html">MetricStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_HistoryCount~d8a048659c.html">MetricStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_Applied~d92ce2a9ae.html">MetricStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_HistoryAt~8b30ead9e6.html">MetricStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_Reset~1ff17b66ab.html">MetricStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_Domain~fa4b36c355.html">MetricStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_MetricStateTracker~8b47252bde.html">MetricStateTracker::MetricStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_AddTransition~fbd4af7ddb.html">MetricStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_Trigger~1dc95b4dcd.html">MetricStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_State~6e0c77ec57.html">MetricStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_HistoryCount~1e3897a91f.html">MetricStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_Applied~32116bf858.html">MetricStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_HistoryAt~77424852fb.html">MetricStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_Reset~015350a2b5.html">MetricStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_Domain~8216c0a8e4.html">MetricStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_MetricStateTracker~c12b111754.html">MetricStateTracker::MetricStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_AddTransition~4a2677e693.html">MetricStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_Trigger~e5ed6ecf00.html">MetricStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_State~ea8c2945fc.html">MetricStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_HistoryCount~3ba2ab33f0.html">MetricStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_Applied~e3f31fc7fa.html">MetricStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_HistoryAt~fbc61fca70.html">MetricStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_Reset~99f2c50502.html">MetricStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_Domain~0495fd2b74.html">MetricStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_MetricStateTracker~9c1074c570.html">MetricStateTracker::MetricStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_AddTransition~794a877fbf.html">MetricStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_Trigger~43870461d9.html">MetricStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_State~92bd6edb78.html">MetricStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_HistoryCount~6605d43c78.html">MetricStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_Applied~59573965dc.html">MetricStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_HistoryAt~37cc6c3b30.html">MetricStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_Reset~8672c946f4.html">MetricStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricStateTracker_Domain~4af61a4d01.html">MetricStateTracker::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

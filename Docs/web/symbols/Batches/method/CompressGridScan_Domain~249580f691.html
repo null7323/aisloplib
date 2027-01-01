@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CompressGridScan::Domain（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CompressGridScan::Domain</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0191_B0200.h</code> · 第 5294 行 · 命名空间 <code>ASL::Extension::B0191</code></p>
+<h2>签名</h2>
+<pre><code>const char* Domain() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得域标识。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CompressGridScan</code> 实例。 返回类型：<code>const char*</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>const char*</code></li>
+<li><strong>返回说明</strong>：域名文本。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0191_B0200.h&quot;
+
+using ExampleType = ASL::Extension::B0191::CompressGridScan;
+ExampleType instance{};
+instance.Domain();</code></pre>
+<h2>预期结果</h2>
+<p>域名文本。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/CompressGridScan_CompressGridScan~fb1a8fa3bc.html">CompressGridScan::CompressGridScan</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressGridScan_PrefixSum~e39381b2f8.html">CompressGridScan::PrefixSum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressGridScan_SlidingMax~71aafa42b6.html">CompressGridScan::SlidingMax</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressGridScan_PositiveRuns~bc8285768d.html">CompressGridScan::PositiveRuns</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressGridScan_Domain~992fb8681f.html">CompressGridScan::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressGridScan_CompressGridScan~4c7eea0d0c.html">CompressGridScan::CompressGridScan</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressGridScan_PrefixSum~9cf7bd872f.html">CompressGridScan::PrefixSum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressGridScan_SlidingMax~f095e200c7.html">CompressGridScan::SlidingMax</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressGridScan_PositiveRuns~bb142db0ff.html">CompressGridScan::PositiveRuns</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressGridScan_Domain~30fdf7a377.html">CompressGridScan::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressGridScan_CompressGridScan~4d10b64ef4.html">CompressGridScan::CompressGridScan</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressGridScan_PrefixSum~ddaacf99a2.html">CompressGridScan::PrefixSum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressGridScan_SlidingMax~93fe25cda2.html">CompressGridScan::SlidingMax</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressGridScan_PositiveRuns~5e3797dac1.html">CompressGridScan::PositiveRuns</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressGridScan_Domain~f0c3c17562.html">CompressGridScan::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressGridScan_CompressGridScan~eb95199882.html">CompressGridScan::CompressGridScan</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressGridScan_PrefixSum~fd8a131e35.html">CompressGridScan::PrefixSum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressGridScan_SlidingMax~ef0fdecff9.html">CompressGridScan::SlidingMax</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressGridScan_PositiveRuns~08dbe7201c.html">CompressGridScan::PositiveRuns</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CompressGridScan_Domain~249580f691.html">CompressGridScan::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

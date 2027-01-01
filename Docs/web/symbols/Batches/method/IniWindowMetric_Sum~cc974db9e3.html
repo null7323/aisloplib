@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IniWindowMetric::Sum（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>IniWindowMetric::Sum</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0151_B0160.h</code> · 第 4087 行 · 命名空间 <code>ASL::Extension::B0151</code></p>
+<h2>签名</h2>
+<pre><code>Float64 Sum() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得窗口内样本和。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>IniWindowMetric</code> 实例。 返回类型：<code>Float64</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Float64</code></li>
+<li><strong>返回说明</strong>：和；空窗口为 0。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0151_B0160.h&quot;
+
+using ExampleType = ASL::Extension::B0151::IniWindowMetric;
+ExampleType instance{};
+instance.Sum();</code></pre>
+<h2>预期结果</h2>
+<p>和；空窗口为 0。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/IniWindowMetric_IniWindowMetric~473bd64423.html">IniWindowMetric::IniWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Capacity~3383a923f1.html">IniWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Count~f34b19467c.html">IniWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Push~bdd18358d6.html">IniWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Sum~790af93567.html">IniWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Average~f411d80319.html">IniWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Min~f24e643815.html">IniWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Max~090ae76449.html">IniWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_TotalPushed~bd4ded1147.html">IniWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Reset~756f5205e0.html">IniWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Domain~742b8e0eff.html">IniWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_IniWindowMetric~84b6316f62.html">IniWindowMetric::IniWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Capacity~c9cfb8e5f7.html">IniWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Count~64121b6219.html">IniWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Push~f1ccfeb282.html">IniWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Sum~a944b9c7af.html">IniWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Average~7b8b363be3.html">IniWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Min~4049f8841f.html">IniWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Max~ae362c2599.html">IniWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_TotalPushed~4afb61a98e.html">IniWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Reset~bb6eb36f38.html">IniWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Domain~c10cc24641.html">IniWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_IniWindowMetric~50dbb2b8f0.html">IniWindowMetric::IniWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Capacity~a7e0c090d8.html">IniWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Count~2b87fdcc59.html">IniWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Push~7101bc4b19.html">IniWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Sum~44feba3397.html">IniWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Average~f072a5b2e4.html">IniWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Min~bdf4fc806c.html">IniWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Max~d35616d873.html">IniWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_TotalPushed~b83850b12d.html">IniWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Reset~bcfb9f2236.html">IniWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Domain~c9b45a350c.html">IniWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_IniWindowMetric~c92ae1ae73.html">IniWindowMetric::IniWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Capacity~d4c5ed2c7f.html">IniWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Count~2a836c8624.html">IniWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Push~acd8095c1b.html">IniWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Sum~cc974db9e3.html">IniWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Average~402df03cf7.html">IniWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniWindowMetric_Min~b735a9cd87.html">IniWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

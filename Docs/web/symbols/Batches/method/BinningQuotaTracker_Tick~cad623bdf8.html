@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BinningQuotaTracker::Tick（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>BinningQuotaTracker::Tick</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0291_B0300.h</code> · 第 8157 行 · 命名空间 <code>ASL::Extension::B0291</code></p>
+<h2>签名</h2>
+<pre><code>void Tick(Int64 ticks = 1)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>推进时间并在窗口滚动时重置配额。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>BinningQuotaTracker</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>ticks</code></td><td><code>Int64</code></td><td>经过的 tick 数。（默认 <code>1</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0291_B0300.h&quot;
+
+using ExampleType = ASL::Extension::B0291::BinningQuotaTracker;
+ExampleType instance{};
+instance.Tick();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/BinningQuotaTracker_BinningQuotaTracker~cad14f14ac.html">BinningQuotaTracker::BinningQuotaTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BinningQuotaTracker_Quota~a7c6e8b68b.html">BinningQuotaTracker::Quota</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BinningQuotaTracker_Window~1c7b2bc207.html">BinningQuotaTracker::Window</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BinningQuotaTracker_Used~b0a8bf4b77.html">BinningQuotaTracker::Used</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BinningQuotaTracker_Remaining~1d6f9a511d.html">BinningQuotaTracker::Remaining</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BinningQuotaTracker_Windows~9084591cd8.html">BinningQuotaTracker::Windows</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BinningQuotaTracker_Consume~a771af149a.html">BinningQuotaTracker::Consume</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BinningQuotaTracker_Tick~cad623bdf8.html">BinningQuotaTracker::Tick</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BinningQuotaTracker_Reset~4d059baea5.html">BinningQuotaTracker::Reset</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

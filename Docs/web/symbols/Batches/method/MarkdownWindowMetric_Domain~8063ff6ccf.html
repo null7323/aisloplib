@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarkdownWindowMetric::Domain（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>MarkdownWindowMetric::Domain</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0181_B0190.h</code> · 第 4811 行 · 命名空间 <code>ASL::Extension::B0181</code></p>
+<h2>签名</h2>
+<pre><code>const char* Domain() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得域标识。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>MarkdownWindowMetric</code> 实例。 返回类型：<code>const char*</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>const char*</code></li>
+<li><strong>返回说明</strong>：域名文本。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0181_B0190.h&quot;
+
+using ExampleType = ASL::Extension::B0181::MarkdownWindowMetric;
+ExampleType instance{};
+instance.Domain();</code></pre>
+<h2>预期结果</h2>
+<p>域名文本。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/MarkdownWindowMetric_MarkdownWindowMetric~59bdb60ade.html">MarkdownWindowMetric::MarkdownWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Capacity~d8c0e334a0.html">MarkdownWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Count~2c575f0d76.html">MarkdownWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Push~27cdfcb0ca.html">MarkdownWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Sum~5ca6574256.html">MarkdownWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Average~9959a95718.html">MarkdownWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Min~8170573131.html">MarkdownWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Max~ae17011b97.html">MarkdownWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_TotalPushed~da4ef95f6b.html">MarkdownWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Reset~8151ab1a3a.html">MarkdownWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Domain~14c77146b2.html">MarkdownWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_MarkdownWindowMetric~6a61dc0db0.html">MarkdownWindowMetric::MarkdownWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Capacity~690aaa3622.html">MarkdownWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Count~1568a638fe.html">MarkdownWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Push~93b18231d0.html">MarkdownWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Sum~7184f491c5.html">MarkdownWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Average~4421bec83c.html">MarkdownWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Min~63bc6a8ba9.html">MarkdownWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Max~941488b212.html">MarkdownWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_TotalPushed~6e5afec2f9.html">MarkdownWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Reset~928154a18c.html">MarkdownWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Domain~f0ebcfc729.html">MarkdownWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_MarkdownWindowMetric~2b25507415.html">MarkdownWindowMetric::MarkdownWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Capacity~45ba807632.html">MarkdownWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Count~3614f8750d.html">MarkdownWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Push~b6ba515b00.html">MarkdownWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Sum~d35721abc4.html">MarkdownWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Average~98e96a71b6.html">MarkdownWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Min~caa23be1ea.html">MarkdownWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Max~34ceb1b15c.html">MarkdownWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_TotalPushed~50c0d7ff49.html">MarkdownWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Reset~bde660c0ce.html">MarkdownWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Domain~637121a4ad.html">MarkdownWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_MarkdownWindowMetric~91d25ea8f0.html">MarkdownWindowMetric::MarkdownWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Capacity~18875ad0f2.html">MarkdownWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Count~275d3726b7.html">MarkdownWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Push~cfe7e41387.html">MarkdownWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Sum~774374b757.html">MarkdownWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Average~a62877da1b.html">MarkdownWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MarkdownWindowMetric_Min~01cbf9a61c.html">MarkdownWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

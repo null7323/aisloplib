@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EncodeStateTracker::State（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>EncodeStateTracker::State</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0091_B0100.h</code> · 第 3320 行 · 命名空间 <code>ASL::Extension::B0091</code></p>
+<h2>签名</h2>
+<pre><code>Int32 State() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得当前状态。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>EncodeStateTracker</code> 实例。 返回类型：<code>Int32</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Int32</code></li>
+<li><strong>返回说明</strong>：状态编号。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0091_B0100.h&quot;
+
+using ExampleType = ASL::Extension::B0091::EncodeStateTracker;
+ExampleType instance{};
+instance.State();</code></pre>
+<h2>预期结果</h2>
+<p>状态编号。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/EncodeStateTracker_EncodeStateTracker~870f47a710.html">EncodeStateTracker::EncodeStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_AddTransition~6e1d9c1242.html">EncodeStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_Trigger~c38d06ad1b.html">EncodeStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_State~652b0b2743.html">EncodeStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_HistoryCount~f47c1a7daa.html">EncodeStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_Applied~bb7610cc93.html">EncodeStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_HistoryAt~bcc15c2492.html">EncodeStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_Reset~1eafed1295.html">EncodeStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_Domain~b406c7efae.html">EncodeStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_EncodeStateTracker~6e792c868c.html">EncodeStateTracker::EncodeStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_AddTransition~bcc005a63a.html">EncodeStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_Trigger~5ffd4d1a51.html">EncodeStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_State~9b2805bf7c.html">EncodeStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_HistoryCount~ee43e3fdd9.html">EncodeStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_Applied~5adecfeb74.html">EncodeStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_HistoryAt~4e3ab2fef8.html">EncodeStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_Reset~4fb8cd04fc.html">EncodeStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_Domain~08c94a849a.html">EncodeStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_EncodeStateTracker~1e0e5b654b.html">EncodeStateTracker::EncodeStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_AddTransition~eb8a28eafc.html">EncodeStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_Trigger~5bd6d10f3b.html">EncodeStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_State~e0311390b3.html">EncodeStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_HistoryCount~2e9a631426.html">EncodeStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_Applied~4f9cdc14a3.html">EncodeStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_HistoryAt~f59b83b4c4.html">EncodeStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_Reset~83fad67035.html">EncodeStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_Domain~7dbedfa599.html">EncodeStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_EncodeStateTracker~3018ffeab7.html">EncodeStateTracker::EncodeStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_AddTransition~55ac5a043a.html">EncodeStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_Trigger~24a03c6285.html">EncodeStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_State~549e180f05.html">EncodeStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_HistoryCount~00a32f4ce3.html">EncodeStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_Applied~458102c9ab.html">EncodeStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_HistoryAt~d1ba82cdb3.html">EncodeStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_Reset~511c899da2.html">EncodeStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeStateTracker_Domain~65a2c5251e.html">EncodeStateTracker::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

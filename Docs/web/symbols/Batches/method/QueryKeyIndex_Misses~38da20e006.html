@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QueryKeyIndex::Misses（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>QueryKeyIndex::Misses</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0171_B0180.h</code> · 第 4184 行 · 命名空间 <code>ASL::Extension::B0171</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Misses() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得未命中次数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>QueryKeyIndex</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：未命中计数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0171_B0180.h&quot;
+
+using ExampleType = ASL::Extension::B0171::QueryKeyIndex;
+ExampleType instance{};
+instance.Misses();</code></pre>
+<h2>预期结果</h2>
+<p>未命中计数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/QueryKeyIndex_QueryKeyIndex~2260613ebf.html">QueryKeyIndex::QueryKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Capacity~d4426fa769.html">QueryKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Count~a6fc474003.html">QueryKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Hits~a81db3de54.html">QueryKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Misses~d04205af4f.html">QueryKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Put~bbaa2986e7.html">QueryKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Get~3cca5ecef4.html">QueryKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Remove~ea235330bf.html">QueryKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Clear~687298f81b.html">QueryKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Domain~ada09372d4.html">QueryKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_QueryKeyIndex~90b493875b.html">QueryKeyIndex::QueryKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Capacity~1624b21b77.html">QueryKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Count~591dc7da99.html">QueryKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Hits~cee03d4c77.html">QueryKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Misses~6789561abd.html">QueryKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Put~529d3d49c9.html">QueryKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Get~e08abcfe6c.html">QueryKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Remove~db33c14d33.html">QueryKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Clear~cad5fab950.html">QueryKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Domain~029522d77e.html">QueryKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_QueryKeyIndex~cdd5296db2.html">QueryKeyIndex::QueryKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Capacity~dcdf4e03d1.html">QueryKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Count~378e92539f.html">QueryKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Hits~b579d0d6bc.html">QueryKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Misses~1ce8e7bc4e.html">QueryKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Put~ff334979a3.html">QueryKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Get~43783efa07.html">QueryKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Remove~cf5581cbe7.html">QueryKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Clear~7dcf0dfd02.html">QueryKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Domain~9954be2ef9.html">QueryKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_QueryKeyIndex~30413991e2.html">QueryKeyIndex::QueryKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Capacity~85dc961858.html">QueryKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Count~bb886ef6b5.html">QueryKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Hits~dae2f24ab6.html">QueryKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Misses~38da20e006.html">QueryKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Put~5728accd89.html">QueryKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Get~e7e310d107.html">QueryKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Remove~2136d1bc63.html">QueryKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Clear~cd83fa66e4.html">QueryKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/QueryKeyIndex_Domain~680ce802d2.html">QueryKeyIndex::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

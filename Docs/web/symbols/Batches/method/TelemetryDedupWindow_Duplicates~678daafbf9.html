@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TelemetryDedupWindow::Duplicates（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TelemetryDedupWindow::Duplicates</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0291_B0300.h</code> · 第 15555 行 · 命名空间 <code>ASL::Extension::B0291</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Duplicates() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得判定为重复的次数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TelemetryDedupWindow</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：重复计数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0291_B0300.h&quot;
+
+using ExampleType = ASL::Extension::B0291::TelemetryDedupWindow;
+ExampleType instance{};
+instance.Duplicates();</code></pre>
+<h2>预期结果</h2>
+<p>重复计数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/TelemetryDedupWindow_TelemetryDedupWindow~9bc566f4e3.html">TelemetryDedupWindow::TelemetryDedupWindow</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TelemetryDedupWindow_Capacity~858d43010e.html">TelemetryDedupWindow::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TelemetryDedupWindow_Count~5de41149f3.html">TelemetryDedupWindow::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TelemetryDedupWindow_Duplicates~cbc8a5376a.html">TelemetryDedupWindow::Duplicates</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TelemetryDedupWindow_Uniques~60ac7bad56.html">TelemetryDedupWindow::Uniques</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TelemetryDedupWindow_Seen~1ceb6d75dc.html">TelemetryDedupWindow::Seen</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TelemetryDedupWindow_Reset~d5eac47b33.html">TelemetryDedupWindow::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TelemetryDedupWindow_TelemetryDedupWindow~d01a6516e0.html">TelemetryDedupWindow::TelemetryDedupWindow</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TelemetryDedupWindow_Capacity~77909c816c.html">TelemetryDedupWindow::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TelemetryDedupWindow_Count~c834f58d89.html">TelemetryDedupWindow::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TelemetryDedupWindow_Duplicates~678daafbf9.html">TelemetryDedupWindow::Duplicates</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TelemetryDedupWindow_Uniques~19626e3d27.html">TelemetryDedupWindow::Uniques</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TelemetryDedupWindow_Seen~a9137fb207.html">TelemetryDedupWindow::Seen</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TelemetryDedupWindow_Reset~57455f158f.html">TelemetryDedupWindow::Reset</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RateGridScan::PositiveRuns（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RateGridScan::PositiveRuns</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0161_B0170.h</code> · 第 5952 行 · 命名空间 <code>ASL::Extension::B0161</code></p>
+<h2>签名</h2>
+<pre><code>static SizeType PositiveRuns(const std::vector&lt;Int64&gt;&amp; values)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>统计区间内非负连续段数量。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::PositiveRuns(...)</code> 直接调用，无需实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>values</code></td><td><code>const std::vector&lt;Int64&gt;&amp;</code></td><td>输入序列。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：连续非负段个数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0161_B0170.h&quot;
+
+ASL::Extension::B0161::RateGridScan::PositiveRuns(1);</code></pre>
+<h2>预期结果</h2>
+<p>连续非负段个数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/RateGridScan_RateGridScan~c1fe497e2f.html">RateGridScan::RateGridScan</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_PrefixSum~9d229eaffb.html">RateGridScan::PrefixSum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_SlidingMax~01fce3e91e.html">RateGridScan::SlidingMax</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_PositiveRuns~08a7e340bf.html">RateGridScan::PositiveRuns</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_Domain~44ea6547fd.html">RateGridScan::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_RateGridScan~8b8872c27d.html">RateGridScan::RateGridScan</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_PrefixSum~431f5b954e.html">RateGridScan::PrefixSum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_SlidingMax~5a8d54c55c.html">RateGridScan::SlidingMax</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_PositiveRuns~17ff325d24.html">RateGridScan::PositiveRuns</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_Domain~73d92b30e6.html">RateGridScan::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_RateGridScan~3445a0732a.html">RateGridScan::RateGridScan</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_PrefixSum~8e8cbcfac8.html">RateGridScan::PrefixSum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_SlidingMax~223c9fe1a3.html">RateGridScan::SlidingMax</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_PositiveRuns~8408163e2b.html">RateGridScan::PositiveRuns</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_Domain~2a840bd16f.html">RateGridScan::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_RateGridScan~f9ef4193e9.html">RateGridScan::RateGridScan</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_PrefixSum~cbe60b4600.html">RateGridScan::PrefixSum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_SlidingMax~c5e0465d35.html">RateGridScan::SlidingMax</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_PositiveRuns~400c066759.html">RateGridScan::PositiveRuns</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RateGridScan_Domain~108ac1f1da.html">RateGridScan::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

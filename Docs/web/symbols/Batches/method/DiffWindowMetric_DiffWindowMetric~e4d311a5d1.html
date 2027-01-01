@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiffWindowMetric::DiffWindowMetric（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>DiffWindowMetric::DiffWindowMetric</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0181_B0190.h</code> · 第 2712 行 · 命名空间 <code>ASL::Extension::B0181</code></p>
+<h2>签名</h2>
+<pre><code>explicit DiffWindowMetric(SizeType capacity = 69u) noexcept : capacity_(capacity &lt; 69u ? capacity : 69u)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造统计器并指定窗口容量。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>DiffWindowMetric</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>capacity</code></td><td><code>SizeType</code></td><td>窗口容量（不超过类型上限）。（默认 <code>69u</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0181_B0190.h&quot;
+
+ASL::Extension::B0181::DiffWindowMetric instance();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/DiffWindowMetric_DiffWindowMetric~60e06461d9.html">DiffWindowMetric::DiffWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Capacity~4423121582.html">DiffWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Count~053f9a46e7.html">DiffWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Push~3024d4847c.html">DiffWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Sum~861b4504df.html">DiffWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Average~b5d1b360c4.html">DiffWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Min~d664323420.html">DiffWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Max~96a287262f.html">DiffWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_TotalPushed~5618a905bc.html">DiffWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Reset~e26325fb14.html">DiffWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Domain~68ca770cf9.html">DiffWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_DiffWindowMetric~6b085b2a12.html">DiffWindowMetric::DiffWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Capacity~267327a7d6.html">DiffWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Count~478b1d316c.html">DiffWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Push~d2bf66e6ac.html">DiffWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Sum~cb5763f949.html">DiffWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Average~ea263d2012.html">DiffWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Min~10f0d82970.html">DiffWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Max~97aa3bf79c.html">DiffWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_TotalPushed~4165641e18.html">DiffWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Reset~f92b0f3eb7.html">DiffWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Domain~cb6189f311.html">DiffWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_DiffWindowMetric~1ac39ecbee.html">DiffWindowMetric::DiffWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Capacity~72cb1acadc.html">DiffWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Count~d8e7123d27.html">DiffWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Push~f65094b32f.html">DiffWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Sum~eba76bc2be.html">DiffWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Average~ca7f1949e6.html">DiffWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Min~2e0760c07a.html">DiffWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Max~9d1a49bff0.html">DiffWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_TotalPushed~393897de5a.html">DiffWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Reset~4a61874ec3.html">DiffWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Domain~e8fa14bb41.html">DiffWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_DiffWindowMetric~e4d311a5d1.html">DiffWindowMetric::DiffWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Capacity~30d54a881d.html">DiffWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Count~4202786d1a.html">DiffWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Push~4d6cc7a71d.html">DiffWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Sum~3a099f23eb.html">DiffWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Average~4730a11800.html">DiffWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/DiffWindowMetric_Min~d96f1f3fb0.html">DiffWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

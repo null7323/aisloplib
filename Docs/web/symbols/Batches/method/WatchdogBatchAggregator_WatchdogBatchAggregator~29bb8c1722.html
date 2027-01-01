@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WatchdogBatchAggregator::WatchdogBatchAggregator（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>WatchdogBatchAggregator::WatchdogBatchAggregator</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0201_B0210.h</code> · 第 3454 行 · 命名空间 <code>ASL::Extension::B0201</code></p>
+<h2>签名</h2>
+<pre><code>explicit WatchdogBatchAggregator(SizeType batchSize = 119u) noexcept : batchSize_(batchSize &lt; 119u ? batchSize : 119u)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造聚批器并指定单批上限。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>WatchdogBatchAggregator</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>batchSize</code></td><td><code>SizeType</code></td><td>单批最大条数。（默认 <code>119u</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0201_B0210.h&quot;
+
+ASL::Extension::B0201::WatchdogBatchAggregator instance();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/WatchdogBatchAggregator_WatchdogBatchAggregator~29bb8c1722.html">WatchdogBatchAggregator::WatchdogBatchAggregator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WatchdogBatchAggregator_BatchSize~e5d72bbab6.html">WatchdogBatchAggregator::BatchSize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WatchdogBatchAggregator_Pending~88db9f6295.html">WatchdogBatchAggregator::Pending</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WatchdogBatchAggregator_Batches~be11c1c1d6.html">WatchdogBatchAggregator::Batches</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WatchdogBatchAggregator_Add~225ff04862.html">WatchdogBatchAggregator::Add</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WatchdogBatchAggregator_TakeIfFull~149f5e8d66.html">WatchdogBatchAggregator::TakeIfFull</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WatchdogBatchAggregator_Take~522270633b.html">WatchdogBatchAggregator::Take</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WatchdogBatchAggregator_Accepted~f5c97019fe.html">WatchdogBatchAggregator::Accepted</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/WatchdogBatchAggregator_Reset~77d9b78b65.html">WatchdogBatchAggregator::Reset</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

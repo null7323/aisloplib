@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IniStateTracker::Reset（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>IniStateTracker::Reset</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0101_B0110.h</code> · 第 4012 行 · 命名空间 <code>ASL::Extension::B0101</code></p>
+<h2>签名</h2>
+<pre><code>void Reset(Int32 state = 0) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>重置状态并清空历史。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>IniStateTracker</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>state</code></td><td><code>Int32</code></td><td>新初始状态。（默认 <code>0</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0101_B0110.h&quot;
+
+using ExampleType = ASL::Extension::B0101::IniStateTracker;
+ExampleType instance{};
+instance.Reset();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/IniStateTracker_IniStateTracker~0ef8f3934f.html">IniStateTracker::IniStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_AddTransition~69768bf2a5.html">IniStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_Trigger~cbd1a3c4a0.html">IniStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_State~9e157d9713.html">IniStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_HistoryCount~547cb21225.html">IniStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_Applied~fd4a1df562.html">IniStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_HistoryAt~d030097cec.html">IniStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_Reset~a8decf2dfa.html">IniStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_Domain~d3ef9d5671.html">IniStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_IniStateTracker~b0bad085b3.html">IniStateTracker::IniStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_AddTransition~bfec4f6c7f.html">IniStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_Trigger~b41e3217d6.html">IniStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_State~2e0a0b83e2.html">IniStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_HistoryCount~985012ca85.html">IniStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_Applied~0c8b5e96e5.html">IniStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_HistoryAt~9331fcd219.html">IniStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_Reset~0da3db040d.html">IniStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_Domain~7d6e7355e4.html">IniStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_IniStateTracker~7b099a85d7.html">IniStateTracker::IniStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_AddTransition~5d511d6ae1.html">IniStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_Trigger~1901387742.html">IniStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_State~79f735073f.html">IniStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_HistoryCount~bb31d07a99.html">IniStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_Applied~3d78f8fbf0.html">IniStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_HistoryAt~5bf954a0f2.html">IniStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_Reset~dee5930cf5.html">IniStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_Domain~c7ad51f26b.html">IniStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_IniStateTracker~84a11fbeb3.html">IniStateTracker::IniStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_AddTransition~e5af537216.html">IniStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_Trigger~c77f7de91e.html">IniStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_State~d9e7c3b60f.html">IniStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_HistoryCount~48c8bba3a5.html">IniStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_Applied~9d3a44e6c3.html">IniStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_HistoryAt~0b4871bc2f.html">IniStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_Reset~a8e6251e5f.html">IniStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IniStateTracker_Domain~adcaccd8eb.html">IniStateTracker::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

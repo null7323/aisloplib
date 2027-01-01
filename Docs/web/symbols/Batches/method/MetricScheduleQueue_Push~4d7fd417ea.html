@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MetricScheduleQueue::Push（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>MetricScheduleQueue::Push</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0051_B0060.h</code> · 第 5834 行 · 命名空间 <code>ASL::Extension::B0051</code></p>
+<h2>签名</h2>
+<pre><code>bool Push(Int64 deadline, Int64 payload)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>入队一个任务；满容量返回 false。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>MetricScheduleQueue</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>deadline</code></td><td><code>Int64</code></td><td>截止时间。</td></tr><tr><td><code>payload</code></td><td><code>Int64</code></td><td>负载值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：入队成功返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0051_B0060.h&quot;
+
+using ExampleType = ASL::Extension::B0051::MetricScheduleQueue;
+ExampleType instance{};
+instance.Push(1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>入队成功返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/type/MetricScheduleQueue_Task~8a2b988583.html">MetricScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/MetricScheduleQueue_MetricScheduleQueue~f7cec9df9c.html">MetricScheduleQueue::MetricScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricScheduleQueue_Count~ec0b5efab9.html">MetricScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricScheduleQueue_Capacity~745c2facf1.html">MetricScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricScheduleQueue_Push~2c40b70629.html">MetricScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricScheduleQueue_Pop~af360af01f.html">MetricScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricScheduleQueue_Due~f1689e82ec.html">MetricScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricScheduleQueue_Clear~e9896a9513.html">MetricScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/MetricScheduleQueue_Task~58385a6269.html">MetricScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/MetricScheduleQueue_MetricScheduleQueue~2ecde5d4fc.html">MetricScheduleQueue::MetricScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricScheduleQueue_Count~a2f8b8f655.html">MetricScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricScheduleQueue_Capacity~e4c7b96271.html">MetricScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricScheduleQueue_Push~4d7fd417ea.html">MetricScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricScheduleQueue_Pop~83990e4b3f.html">MetricScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricScheduleQueue_Due~39a0b73c70.html">MetricScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricScheduleQueue_Clear~fb3725eae0.html">MetricScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/MetricScheduleQueue_Task~18b44bcff7.html">MetricScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/MetricScheduleQueue_MetricScheduleQueue~50efe1657c.html">MetricScheduleQueue::MetricScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricScheduleQueue_Count~ce386ff849.html">MetricScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricScheduleQueue_Capacity~6d38ff4ce6.html">MetricScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricScheduleQueue_Push~8f204890d5.html">MetricScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricScheduleQueue_Pop~c37434972e.html">MetricScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricScheduleQueue_Due~1b72314e35.html">MetricScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricScheduleQueue_Clear~fe0cc214e1.html">MetricScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/MetricScheduleQueue_Task~147e7bab41.html">MetricScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/MetricScheduleQueue_MetricScheduleQueue~314500479e.html">MetricScheduleQueue::MetricScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricScheduleQueue_Count~731047fb95.html">MetricScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricScheduleQueue_Capacity~9358a81032.html">MetricScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricScheduleQueue_Push~b2f4eb3989.html">MetricScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricScheduleQueue_Pop~a5ddb0c528.html">MetricScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricScheduleQueue_Due~34fa8f6ebb.html">MetricScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/MetricScheduleQueue_Clear~26bb4e93d6.html">MetricScheduleQueue::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

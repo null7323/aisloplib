@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConfigWindowMetric::Reset（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ConfigWindowMetric::Reset</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0011_B0020.h</code> · 第 5473 行 · 命名空间 <code>ASL::Extension::B0011</code></p>
+<h2>签名</h2>
+<pre><code>void Reset() noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>清空窗口与累计计数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ConfigWindowMetric</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0011_B0020.h&quot;
+
+using ExampleType = ASL::Extension::B0011::ConfigWindowMetric;
+ExampleType instance{};
+instance.Reset();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/ConfigWindowMetric_ConfigWindowMetric~c48aee6e23.html">ConfigWindowMetric::ConfigWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Capacity~cfb4fae085.html">ConfigWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Count~c3c8a47418.html">ConfigWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Push~108397f479.html">ConfigWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Sum~eb4d5f34b9.html">ConfigWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Average~c484e57839.html">ConfigWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Min~87207ab0ec.html">ConfigWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Max~74c64ac897.html">ConfigWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_TotalPushed~cac764526c.html">ConfigWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Reset~7972e2e71c.html">ConfigWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Domain~3b9975d876.html">ConfigWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_ConfigWindowMetric~a1cedf15bf.html">ConfigWindowMetric::ConfigWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Capacity~af566c9c95.html">ConfigWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Count~33dc68812b.html">ConfigWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Push~a5f68603ab.html">ConfigWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Sum~6095c9049d.html">ConfigWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Average~6b89780354.html">ConfigWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Min~2b332faff0.html">ConfigWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Max~d84ebfc3e6.html">ConfigWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_TotalPushed~a64c649b60.html">ConfigWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Reset~089eb1dfbf.html">ConfigWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Domain~4d22c957e9.html">ConfigWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_ConfigWindowMetric~3aadb19f0c.html">ConfigWindowMetric::ConfigWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Capacity~66e2a69b15.html">ConfigWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Count~915b2b3049.html">ConfigWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Push~eb78e2254c.html">ConfigWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Sum~b59024884d.html">ConfigWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Average~a13c971c75.html">ConfigWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Min~f5cf770585.html">ConfigWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Max~56b96723e4.html">ConfigWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_TotalPushed~72a969589f.html">ConfigWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Reset~57708027e0.html">ConfigWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Domain~e514992503.html">ConfigWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_ConfigWindowMetric~bf071760a4.html">ConfigWindowMetric::ConfigWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Capacity~ec92278f85.html">ConfigWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Count~6b11293034.html">ConfigWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Push~cf13224931.html">ConfigWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Sum~41d99445c0.html">ConfigWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Average~9c9efc2a9d.html">ConfigWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ConfigWindowMetric_Min~c0e8427b2c.html">ConfigWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

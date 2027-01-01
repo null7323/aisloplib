@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TemplateRuleValidator::TemplateRuleValidator（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TemplateRuleValidator::TemplateRuleValidator</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0081_B0090.h</code> · 第 2949 行 · 命名空间 <code>ASL::Extension::B0081</code></p>
+<h2>签名</h2>
+<pre><code>explicit TemplateRuleValidator(SizeType minLength = 1, SizeType maxLength = 189u) noexcept : min_(minLength), max_(maxLength &lt; 189u ? maxLength : 189u)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造校验器。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TemplateRuleValidator</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>minLength</code></td><td><code>SizeType</code></td><td>最小长度。（默认 <code>1</code>）</td></tr><tr><td><code>maxLength</code></td><td><code>SizeType</code></td><td>最大长度。（默认 <code>189u</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0081_B0090.h&quot;
+
+ASL::Extension::B0081::TemplateRuleValidator instance(1);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/TemplateRuleValidator_TemplateRuleValidator~d08c807c78.html">TemplateRuleValidator::TemplateRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateRuleValidator_Validate~7da122bbb5.html">TemplateRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateRuleValidator_Normalize~8b595b2740.html">TemplateRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateRuleValidator_Checksum~34db089072.html">TemplateRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateRuleValidator_RangeText~5f3ed7a095.html">TemplateRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateRuleValidator_Domain~a296f57dc2.html">TemplateRuleValidator::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateRuleValidator_TemplateRuleValidator~fbded35dfb.html">TemplateRuleValidator::TemplateRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateRuleValidator_Validate~fd26ad13ef.html">TemplateRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateRuleValidator_Normalize~791468397a.html">TemplateRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateRuleValidator_Checksum~8f81494487.html">TemplateRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateRuleValidator_RangeText~0024d014da.html">TemplateRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateRuleValidator_Domain~b6e416b721.html">TemplateRuleValidator::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateRuleValidator_TemplateRuleValidator~34cbb941de.html">TemplateRuleValidator::TemplateRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateRuleValidator_Validate~36f7238e3f.html">TemplateRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateRuleValidator_Normalize~bbd0339ceb.html">TemplateRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateRuleValidator_Checksum~bbe35d5553.html">TemplateRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateRuleValidator_RangeText~c43f062d23.html">TemplateRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateRuleValidator_Domain~9e6b411234.html">TemplateRuleValidator::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateRuleValidator_TemplateRuleValidator~b699f0198a.html">TemplateRuleValidator::TemplateRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateRuleValidator_Validate~0902cea3d7.html">TemplateRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateRuleValidator_Normalize~9c0b55f2b0.html">TemplateRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateRuleValidator_Checksum~2efacbdbea.html">TemplateRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateRuleValidator_RangeText~a8c7e790e0.html">TemplateRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TemplateRuleValidator_Domain~bd181e2577.html">TemplateRuleValidator::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

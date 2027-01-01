@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LineKeyIndex::LineKeyIndex（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>LineKeyIndex::LineKeyIndex</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0181_B0190.h</code> · 第 2151 行 · 命名空间 <code>ASL::Extension::B0181</code></p>
+<h2>签名</h2>
+<pre><code>explicit LineKeyIndex(SizeType capacity = 52u) noexcept : capacity_(capacity &lt; 52u ? capacity : 52u)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造键索引并指定容量。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>LineKeyIndex</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>capacity</code></td><td><code>SizeType</code></td><td>最大条目数。（默认 <code>52u</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0181_B0190.h&quot;
+
+ASL::Extension::B0181::LineKeyIndex instance();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/LineKeyIndex_LineKeyIndex~e79ee18c14.html">LineKeyIndex::LineKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Capacity~38b345b9d1.html">LineKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Count~8ca8ae8616.html">LineKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Hits~2b154c7de1.html">LineKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Misses~780f3fb4bb.html">LineKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Put~f2c8737ea8.html">LineKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Get~e51a312691.html">LineKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Remove~0c69f0fced.html">LineKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Clear~918a90e2f5.html">LineKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Domain~e4d901828c.html">LineKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_LineKeyIndex~f430be2e65.html">LineKeyIndex::LineKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Capacity~d6d7bf9351.html">LineKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Count~2417af9f91.html">LineKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Hits~1f7c9505f8.html">LineKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Misses~4a43983fbf.html">LineKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Put~ec72462c30.html">LineKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Get~54464a1791.html">LineKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Remove~0ec1b6096a.html">LineKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Clear~9368488636.html">LineKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Domain~8eb996ebd2.html">LineKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_LineKeyIndex~6aa0be7bff.html">LineKeyIndex::LineKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Capacity~1127fa50f3.html">LineKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Count~2f96c856ec.html">LineKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Hits~967922df4e.html">LineKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Misses~33980f85dd.html">LineKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Put~f32451f0a7.html">LineKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Get~e79189b3f2.html">LineKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Remove~4f79b2be7f.html">LineKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Clear~50401423e6.html">LineKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Domain~16b86bb3f6.html">LineKeyIndex::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_LineKeyIndex~211cb36cce.html">LineKeyIndex::LineKeyIndex</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Capacity~91c1a0150b.html">LineKeyIndex::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Count~54da1bfed4.html">LineKeyIndex::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Hits~cf42707c55.html">LineKeyIndex::Hits</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Misses~b0c1294f3e.html">LineKeyIndex::Misses</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Put~c69c5acefe.html">LineKeyIndex::Put</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Get~928c4314d9.html">LineKeyIndex::Get</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Remove~c21270b42c.html">LineKeyIndex::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Clear~9d2871371f.html">LineKeyIndex::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/LineKeyIndex_Domain~f2b3870dbe.html">LineKeyIndex::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

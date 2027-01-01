@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TelemetryExponentialSmoother::Count（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TelemetryExponentialSmoother::Count</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0291_B0300.h</code> · 第 16342 行 · 命名空间 <code>ASL::Extension::B0291</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Count() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得累计喂入样本数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TelemetryExponentialSmoother</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：样本数量。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0291_B0300.h&quot;
+
+using ExampleType = ASL::Extension::B0291::TelemetryExponentialSmoother;
+ExampleType instance{};
+instance.Count();</code></pre>
+<h2>预期结果</h2>
+<p>样本数量。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/TelemetryExponentialSmoother_TelemetryExponentialSmoother~497b52cf0a.html">TelemetryExponentialSmoother::TelemetryExponentialSmoother</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TelemetryExponentialSmoother_Alpha~19dadfc8aa.html">TelemetryExponentialSmoother::Alpha</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TelemetryExponentialSmoother_Value~1b488104b2.html">TelemetryExponentialSmoother::Value</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TelemetryExponentialSmoother_HasValue~2f161b0c0b.html">TelemetryExponentialSmoother::HasValue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TelemetryExponentialSmoother_Count~e299195ad9.html">TelemetryExponentialSmoother::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TelemetryExponentialSmoother_Push~57f71b0e51.html">TelemetryExponentialSmoother::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TelemetryExponentialSmoother_Reset~8f8770671c.html">TelemetryExponentialSmoother::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TelemetryExponentialSmoother_MaxSamples~62faf2ff32.html">TelemetryExponentialSmoother::MaxSamples</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TelemetryExponentialSmoother_TelemetryExponentialSmoother~a06a206177.html">TelemetryExponentialSmoother::TelemetryExponentialSmoother</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TelemetryExponentialSmoother_Alpha~a5760e85fb.html">TelemetryExponentialSmoother::Alpha</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TelemetryExponentialSmoother_Value~cffe7e09ad.html">TelemetryExponentialSmoother::Value</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TelemetryExponentialSmoother_HasValue~c8cfa88b64.html">TelemetryExponentialSmoother::HasValue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TelemetryExponentialSmoother_Count~ef9a8565eb.html">TelemetryExponentialSmoother::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TelemetryExponentialSmoother_Push~7f22376784.html">TelemetryExponentialSmoother::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TelemetryExponentialSmoother_Reset~82f57a6f7e.html">TelemetryExponentialSmoother::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TelemetryExponentialSmoother_MaxSamples~5ba0320a64.html">TelemetryExponentialSmoother::MaxSamples</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

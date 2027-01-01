@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IngestPriorityDeduper::Size（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>IngestPriorityDeduper::Size</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0291_B0300.h</code> · 第 15074 行 · 命名空间 <code>ASL::Extension::B0291</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Size() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得条目数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>IngestPriorityDeduper</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：条目数量。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0291_B0300.h&quot;
+
+using ExampleType = ASL::Extension::B0291::IngestPriorityDeduper;
+ExampleType instance{};
+instance.Size();</code></pre>
+<h2>预期结果</h2>
+<p>条目数量。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/IngestPriorityDeduper_IngestPriorityDeduper~c41f356e10.html">IngestPriorityDeduper::IngestPriorityDeduper</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestPriorityDeduper_Size~566bd2b7ee.html">IngestPriorityDeduper::Size</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestPriorityDeduper_Capacity~aa7f366d2c.html">IngestPriorityDeduper::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestPriorityDeduper_Superseded~59f48c207f.html">IngestPriorityDeduper::Superseded</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestPriorityDeduper_Offer~2fda0019f9.html">IngestPriorityDeduper::Offer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestPriorityDeduper_Best~0f67306bcd.html">IngestPriorityDeduper::Best</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestPriorityDeduper_TopKey~7b24573b82.html">IngestPriorityDeduper::TopKey</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestPriorityDeduper_Remove~cfbb16f07f.html">IngestPriorityDeduper::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestPriorityDeduper_Clear~a0adec893f.html">IngestPriorityDeduper::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestPriorityDeduper_IngestPriorityDeduper~d530021a20.html">IngestPriorityDeduper::IngestPriorityDeduper</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestPriorityDeduper_Size~217a209057.html">IngestPriorityDeduper::Size</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestPriorityDeduper_Capacity~9291312c05.html">IngestPriorityDeduper::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestPriorityDeduper_Superseded~59003b5b97.html">IngestPriorityDeduper::Superseded</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestPriorityDeduper_Offer~bd3104eb2d.html">IngestPriorityDeduper::Offer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestPriorityDeduper_Best~ef60106379.html">IngestPriorityDeduper::Best</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestPriorityDeduper_TopKey~13d965a066.html">IngestPriorityDeduper::TopKey</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestPriorityDeduper_Remove~84977c08dc.html">IngestPriorityDeduper::Remove</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestPriorityDeduper_Clear~b83e12c5b7.html">IngestPriorityDeduper::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

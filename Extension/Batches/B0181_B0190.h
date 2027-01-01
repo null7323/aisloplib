@@ -550,17 +550,22 @@ namespace ASL::Extension::B0181
             {
                 return result;
             }
+            // 双端队列用 [head, tail) 区间表示，避免 erase(begin()) 的搬移开销。
             std::vector<SizeType> deque;
             deque.reserve(values.size());
+            SizeType head = 0;
+            SizeType tail = 0;
             for (SizeType i = 0; i < values.size(); ++i)
             {
-                while (!deque.empty() && values[deque.back()] <= values[i])
+                while (tail > head && values[deque[tail - 1u]] <= values[i])
                 {
-                    deque.pop_back();
+                    --tail;
                 }
-                deque.push_back(i);
-                if (deque.front() + window <= i) { deque.erase(deque.begin()); }
-                if (i + 1 >= window) { result.push_back(values[deque.front()]); }
+                if (tail == deque.size()) { deque.push_back(i); }
+                else { deque[tail] = i; }
+                ++tail;
+                if (deque[head] + window <= i) { ++head; }
+                if (i + 1u >= window) { result.push_back(values[deque[head]]); }
             }
             return result;
         }
@@ -1217,17 +1222,22 @@ namespace ASL::Extension::B0182
             {
                 return result;
             }
+            // 双端队列用 [head, tail) 区间表示，避免 erase(begin()) 的搬移开销。
             std::vector<SizeType> deque;
             deque.reserve(values.size());
+            SizeType head = 0;
+            SizeType tail = 0;
             for (SizeType i = 0; i < values.size(); ++i)
             {
-                while (!deque.empty() && values[deque.back()] <= values[i])
+                while (tail > head && values[deque[tail - 1u]] <= values[i])
                 {
-                    deque.pop_back();
+                    --tail;
                 }
-                deque.push_back(i);
-                if (deque.front() + window <= i) { deque.erase(deque.begin()); }
-                if (i + 1 >= window) { result.push_back(values[deque.front()]); }
+                if (tail == deque.size()) { deque.push_back(i); }
+                else { deque[tail] = i; }
+                ++tail;
+                if (deque[head] + window <= i) { ++head; }
+                if (i + 1u >= window) { result.push_back(values[deque[head]]); }
             }
             return result;
         }
@@ -1884,17 +1894,22 @@ namespace ASL::Extension::B0183
             {
                 return result;
             }
+            // 双端队列用 [head, tail) 区间表示，避免 erase(begin()) 的搬移开销。
             std::vector<SizeType> deque;
             deque.reserve(values.size());
+            SizeType head = 0;
+            SizeType tail = 0;
             for (SizeType i = 0; i < values.size(); ++i)
             {
-                while (!deque.empty() && values[deque.back()] <= values[i])
+                while (tail > head && values[deque[tail - 1u]] <= values[i])
                 {
-                    deque.pop_back();
+                    --tail;
                 }
-                deque.push_back(i);
-                if (deque.front() + window <= i) { deque.erase(deque.begin()); }
-                if (i + 1 >= window) { result.push_back(values[deque.front()]); }
+                if (tail == deque.size()) { deque.push_back(i); }
+                else { deque[tail] = i; }
+                ++tail;
+                if (deque[head] + window <= i) { ++head; }
+                if (i + 1u >= window) { result.push_back(values[deque[head]]); }
             }
             return result;
         }
@@ -2551,17 +2566,22 @@ namespace ASL::Extension::B0184
             {
                 return result;
             }
+            // 双端队列用 [head, tail) 区间表示，避免 erase(begin()) 的搬移开销。
             std::vector<SizeType> deque;
             deque.reserve(values.size());
+            SizeType head = 0;
+            SizeType tail = 0;
             for (SizeType i = 0; i < values.size(); ++i)
             {
-                while (!deque.empty() && values[deque.back()] <= values[i])
+                while (tail > head && values[deque[tail - 1u]] <= values[i])
                 {
-                    deque.pop_back();
+                    --tail;
                 }
-                deque.push_back(i);
-                if (deque.front() + window <= i) { deque.erase(deque.begin()); }
-                if (i + 1 >= window) { result.push_back(values[deque.front()]); }
+                if (tail == deque.size()) { deque.push_back(i); }
+                else { deque[tail] = i; }
+                ++tail;
+                if (deque[head] + window <= i) { ++head; }
+                if (i + 1u >= window) { result.push_back(values[deque[head]]); }
             }
             return result;
         }
@@ -3218,17 +3238,22 @@ namespace ASL::Extension::B0185
             {
                 return result;
             }
+            // 双端队列用 [head, tail) 区间表示，避免 erase(begin()) 的搬移开销。
             std::vector<SizeType> deque;
             deque.reserve(values.size());
+            SizeType head = 0;
+            SizeType tail = 0;
             for (SizeType i = 0; i < values.size(); ++i)
             {
-                while (!deque.empty() && values[deque.back()] <= values[i])
+                while (tail > head && values[deque[tail - 1u]] <= values[i])
                 {
-                    deque.pop_back();
+                    --tail;
                 }
-                deque.push_back(i);
-                if (deque.front() + window <= i) { deque.erase(deque.begin()); }
-                if (i + 1 >= window) { result.push_back(values[deque.front()]); }
+                if (tail == deque.size()) { deque.push_back(i); }
+                else { deque[tail] = i; }
+                ++tail;
+                if (deque[head] + window <= i) { ++head; }
+                if (i + 1u >= window) { result.push_back(values[deque[head]]); }
             }
             return result;
         }
@@ -3885,17 +3910,22 @@ namespace ASL::Extension::B0186
             {
                 return result;
             }
+            // 双端队列用 [head, tail) 区间表示，避免 erase(begin()) 的搬移开销。
             std::vector<SizeType> deque;
             deque.reserve(values.size());
+            SizeType head = 0;
+            SizeType tail = 0;
             for (SizeType i = 0; i < values.size(); ++i)
             {
-                while (!deque.empty() && values[deque.back()] <= values[i])
+                while (tail > head && values[deque[tail - 1u]] <= values[i])
                 {
-                    deque.pop_back();
+                    --tail;
                 }
-                deque.push_back(i);
-                if (deque.front() + window <= i) { deque.erase(deque.begin()); }
-                if (i + 1 >= window) { result.push_back(values[deque.front()]); }
+                if (tail == deque.size()) { deque.push_back(i); }
+                else { deque[tail] = i; }
+                ++tail;
+                if (deque[head] + window <= i) { ++head; }
+                if (i + 1u >= window) { result.push_back(values[deque[head]]); }
             }
             return result;
         }
@@ -4552,17 +4582,22 @@ namespace ASL::Extension::B0187
             {
                 return result;
             }
+            // 双端队列用 [head, tail) 区间表示，避免 erase(begin()) 的搬移开销。
             std::vector<SizeType> deque;
             deque.reserve(values.size());
+            SizeType head = 0;
+            SizeType tail = 0;
             for (SizeType i = 0; i < values.size(); ++i)
             {
-                while (!deque.empty() && values[deque.back()] <= values[i])
+                while (tail > head && values[deque[tail - 1u]] <= values[i])
                 {
-                    deque.pop_back();
+                    --tail;
                 }
-                deque.push_back(i);
-                if (deque.front() + window <= i) { deque.erase(deque.begin()); }
-                if (i + 1 >= window) { result.push_back(values[deque.front()]); }
+                if (tail == deque.size()) { deque.push_back(i); }
+                else { deque[tail] = i; }
+                ++tail;
+                if (deque[head] + window <= i) { ++head; }
+                if (i + 1u >= window) { result.push_back(values[deque[head]]); }
             }
             return result;
         }
@@ -5219,17 +5254,22 @@ namespace ASL::Extension::B0188
             {
                 return result;
             }
+            // 双端队列用 [head, tail) 区间表示，避免 erase(begin()) 的搬移开销。
             std::vector<SizeType> deque;
             deque.reserve(values.size());
+            SizeType head = 0;
+            SizeType tail = 0;
             for (SizeType i = 0; i < values.size(); ++i)
             {
-                while (!deque.empty() && values[deque.back()] <= values[i])
+                while (tail > head && values[deque[tail - 1u]] <= values[i])
                 {
-                    deque.pop_back();
+                    --tail;
                 }
-                deque.push_back(i);
-                if (deque.front() + window <= i) { deque.erase(deque.begin()); }
-                if (i + 1 >= window) { result.push_back(values[deque.front()]); }
+                if (tail == deque.size()) { deque.push_back(i); }
+                else { deque[tail] = i; }
+                ++tail;
+                if (deque[head] + window <= i) { ++head; }
+                if (i + 1u >= window) { result.push_back(values[deque[head]]); }
             }
             return result;
         }
@@ -5886,17 +5926,22 @@ namespace ASL::Extension::B0189
             {
                 return result;
             }
+            // 双端队列用 [head, tail) 区间表示，避免 erase(begin()) 的搬移开销。
             std::vector<SizeType> deque;
             deque.reserve(values.size());
+            SizeType head = 0;
+            SizeType tail = 0;
             for (SizeType i = 0; i < values.size(); ++i)
             {
-                while (!deque.empty() && values[deque.back()] <= values[i])
+                while (tail > head && values[deque[tail - 1u]] <= values[i])
                 {
-                    deque.pop_back();
+                    --tail;
                 }
-                deque.push_back(i);
-                if (deque.front() + window <= i) { deque.erase(deque.begin()); }
-                if (i + 1 >= window) { result.push_back(values[deque.front()]); }
+                if (tail == deque.size()) { deque.push_back(i); }
+                else { deque[tail] = i; }
+                ++tail;
+                if (deque[head] + window <= i) { ++head; }
+                if (i + 1u >= window) { result.push_back(values[deque[head]]); }
             }
             return result;
         }
@@ -6553,17 +6598,22 @@ namespace ASL::Extension::B0190
             {
                 return result;
             }
+            // 双端队列用 [head, tail) 区间表示，避免 erase(begin()) 的搬移开销。
             std::vector<SizeType> deque;
             deque.reserve(values.size());
+            SizeType head = 0;
+            SizeType tail = 0;
             for (SizeType i = 0; i < values.size(); ++i)
             {
-                while (!deque.empty() && values[deque.back()] <= values[i])
+                while (tail > head && values[deque[tail - 1u]] <= values[i])
                 {
-                    deque.pop_back();
+                    --tail;
                 }
-                deque.push_back(i);
-                if (deque.front() + window <= i) { deque.erase(deque.begin()); }
-                if (i + 1 >= window) { result.push_back(values[deque.front()]); }
+                if (tail == deque.size()) { deque.push_back(i); }
+                else { deque[tail] = i; }
+                ++tail;
+                if (deque[head] + window <= i) { ++head; }
+                if (i + 1u >= window) { result.push_back(values[deque[head]]); }
             }
             return result;
         }

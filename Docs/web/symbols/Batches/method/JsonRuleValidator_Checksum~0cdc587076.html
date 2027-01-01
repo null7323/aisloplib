@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JsonRuleValidator::Checksum（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>JsonRuleValidator::Checksum</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0001_B0010.h</code> · 第 3000 行 · 命名空间 <code>ASL::Extension::B0001</code></p>
+<h2>签名</h2>
+<pre><code>static UInt32 Checksum(const String&amp; text) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>计算文本的简单 32 位校验值（供去重分桶）。</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::Checksum(...)</code> 直接调用，无需实例。 返回类型：<code>UInt32</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>text</code></td><td><code>const String&amp;</code></td><td>文本。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UInt32</code></li>
+<li><strong>返回说明</strong>：32 位无符号校验值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0001_B0010.h&quot;
+
+ASL::Extension::B0001::JsonRuleValidator::Checksum(ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>32 位无符号校验值。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/JsonRuleValidator_JsonRuleValidator~2abcf43b0e.html">JsonRuleValidator::JsonRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonRuleValidator_Validate~affed0d2bc.html">JsonRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonRuleValidator_Normalize~cee2065269.html">JsonRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonRuleValidator_Checksum~0cdc587076.html">JsonRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonRuleValidator_RangeText~10ea3a903a.html">JsonRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonRuleValidator_Domain~1b3d2acb26.html">JsonRuleValidator::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonRuleValidator_JsonRuleValidator~366d0e490f.html">JsonRuleValidator::JsonRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonRuleValidator_Validate~2753202964.html">JsonRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonRuleValidator_Normalize~8bcec4a187.html">JsonRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonRuleValidator_Checksum~da87b19c34.html">JsonRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonRuleValidator_RangeText~38299b02f2.html">JsonRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonRuleValidator_Domain~509cc5961b.html">JsonRuleValidator::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonRuleValidator_JsonRuleValidator~11af8f0d94.html">JsonRuleValidator::JsonRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonRuleValidator_Validate~c72b39a5d4.html">JsonRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonRuleValidator_Normalize~26e1fcc108.html">JsonRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonRuleValidator_Checksum~7132f4d9e4.html">JsonRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonRuleValidator_RangeText~e51a2fb4e4.html">JsonRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonRuleValidator_Domain~fad6ca3591.html">JsonRuleValidator::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonRuleValidator_JsonRuleValidator~9af868d157.html">JsonRuleValidator::JsonRuleValidator</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonRuleValidator_Validate~41fa917a9e.html">JsonRuleValidator::Validate</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonRuleValidator_Normalize~fcbbc626b3.html">JsonRuleValidator::Normalize</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonRuleValidator_Checksum~1efdc73632.html">JsonRuleValidator::Checksum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonRuleValidator_RangeText~c18c2e5c83.html">JsonRuleValidator::RangeText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/JsonRuleValidator_Domain~87895988f3.html">JsonRuleValidator::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GridStateTracker::Domain（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>GridStateTracker::Domain</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0081_B0090.h</code> · 第 6709 行 · 命名空间 <code>ASL::Extension::B0081</code></p>
+<h2>签名</h2>
+<pre><code>const char* Domain() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得域标识。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>GridStateTracker</code> 实例。 返回类型：<code>const char*</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>const char*</code></li>
+<li><strong>返回说明</strong>：域名文本。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0081_B0090.h&quot;
+
+using ExampleType = ASL::Extension::B0081::GridStateTracker;
+ExampleType instance{};
+instance.Domain();</code></pre>
+<h2>预期结果</h2>
+<p>域名文本。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/GridStateTracker_GridStateTracker~0cffbac144.html">GridStateTracker::GridStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_AddTransition~9ae6291778.html">GridStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_Trigger~2db4264ff1.html">GridStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_State~af4ecdd2c7.html">GridStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_HistoryCount~c6aa7d149a.html">GridStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_Applied~c3be074e09.html">GridStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_HistoryAt~5206dcff1b.html">GridStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_Reset~600fc28a02.html">GridStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_Domain~ac6c775bf2.html">GridStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_GridStateTracker~8c9df2a3c0.html">GridStateTracker::GridStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_AddTransition~d037b1c71c.html">GridStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_Trigger~7fd95898e2.html">GridStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_State~a4d26cdef1.html">GridStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_HistoryCount~82b5fe411c.html">GridStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_Applied~dda9afed01.html">GridStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_HistoryAt~e8e4713ca5.html">GridStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_Reset~370c952e53.html">GridStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_Domain~6ae13d0452.html">GridStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_GridStateTracker~e4627e62c7.html">GridStateTracker::GridStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_AddTransition~1b7799592a.html">GridStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_Trigger~2bbc6c3e1e.html">GridStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_State~8b4e5f457c.html">GridStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_HistoryCount~0ca0d16992.html">GridStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_Applied~eea17c80b9.html">GridStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_HistoryAt~ff5b44cba0.html">GridStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_Reset~0a76ec11b9.html">GridStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_Domain~5da9605779.html">GridStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_GridStateTracker~672d270167.html">GridStateTracker::GridStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_AddTransition~4088a34094.html">GridStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_Trigger~58bd972f3e.html">GridStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_State~29c72130d2.html">GridStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_HistoryCount~88be3e6bd3.html">GridStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_Applied~9d2f6538a9.html">GridStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_HistoryAt~3207a1fd2f.html">GridStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_Reset~fa20053799.html">GridStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/GridStateTracker_Domain~4561624927.html">GridStateTracker::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

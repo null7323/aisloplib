@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IngestQuotaTracker::IngestQuotaTracker（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>IngestQuotaTracker::IngestQuotaTracker</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0201_B0210.h</code> · 第 1263 行 · 命名空间 <code>ASL::Extension::B0201</code></p>
+<h2>签名</h2>
+<pre><code>IngestQuotaTracker(Int64 quota = 83, Int64 windowTicks = 100) noexcept : quota_(quota), window_(windowTicks &gt; 0 ? windowTicks : 1)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造配额跟踪器。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>IngestQuotaTracker</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>quota</code></td><td><code>Int64</code></td><td>每窗口配额。（默认 <code>83</code>）</td></tr><tr><td><code>windowTicks</code></td><td><code>Int64</code></td><td>窗口长度（tick 数）。（默认 <code>100</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0201_B0210.h&quot;
+
+ASL::Extension::B0201::IngestQuotaTracker instance(1);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/IngestQuotaTracker_IngestQuotaTracker~8e2b6eb9cf.html">IngestQuotaTracker::IngestQuotaTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestQuotaTracker_Quota~de031469fc.html">IngestQuotaTracker::Quota</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestQuotaTracker_Window~b9b3ad99c8.html">IngestQuotaTracker::Window</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestQuotaTracker_Used~4c86b2fb96.html">IngestQuotaTracker::Used</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestQuotaTracker_Remaining~d94758c395.html">IngestQuotaTracker::Remaining</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestQuotaTracker_Windows~5700ee6c04.html">IngestQuotaTracker::Windows</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestQuotaTracker_Consume~6c7ac3467b.html">IngestQuotaTracker::Consume</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestQuotaTracker_Tick~03bef7f61a.html">IngestQuotaTracker::Tick</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestQuotaTracker_Reset~28798d91d0.html">IngestQuotaTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestQuotaTracker_IngestQuotaTracker~9cd96d927c.html">IngestQuotaTracker::IngestQuotaTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestQuotaTracker_Quota~0be7e86ec5.html">IngestQuotaTracker::Quota</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestQuotaTracker_Window~39c412acbe.html">IngestQuotaTracker::Window</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestQuotaTracker_Used~36b4e1ad41.html">IngestQuotaTracker::Used</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestQuotaTracker_Remaining~a467057d56.html">IngestQuotaTracker::Remaining</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestQuotaTracker_Windows~c22b2e2aa6.html">IngestQuotaTracker::Windows</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestQuotaTracker_Consume~9b62b7d1ed.html">IngestQuotaTracker::Consume</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestQuotaTracker_Tick~ee49956289.html">IngestQuotaTracker::Tick</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestQuotaTracker_Reset~e9ea07c41c.html">IngestQuotaTracker::Reset</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

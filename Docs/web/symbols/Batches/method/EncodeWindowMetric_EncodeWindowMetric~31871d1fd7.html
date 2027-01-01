@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EncodeWindowMetric::EncodeWindowMetric（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>EncodeWindowMetric::EncodeWindowMetric</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0191_B0200.h</code> · 第 4056 行 · 命名空间 <code>ASL::Extension::B0191</code></p>
+<h2>签名</h2>
+<pre><code>explicit EncodeWindowMetric(SizeType capacity = 287u) noexcept : capacity_(capacity &lt; 287u ? capacity : 287u)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造统计器并指定窗口容量。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>EncodeWindowMetric</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>capacity</code></td><td><code>SizeType</code></td><td>窗口容量（不超过类型上限）。（默认 <code>287u</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0191_B0200.h&quot;
+
+ASL::Extension::B0191::EncodeWindowMetric instance();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/EncodeWindowMetric_EncodeWindowMetric~babd0f858c.html">EncodeWindowMetric::EncodeWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Capacity~2a9062660a.html">EncodeWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Count~7f521eccc9.html">EncodeWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Push~c6668d6bb9.html">EncodeWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Sum~6a7cd592cb.html">EncodeWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Average~0ed3806042.html">EncodeWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Min~db12e7bdf6.html">EncodeWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Max~07d7c48305.html">EncodeWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_TotalPushed~1227ffa874.html">EncodeWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Reset~bb11517871.html">EncodeWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Domain~8b85044e21.html">EncodeWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_EncodeWindowMetric~82e904dc62.html">EncodeWindowMetric::EncodeWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Capacity~de52f44d49.html">EncodeWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Count~a1644f5d88.html">EncodeWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Push~6b7f08a497.html">EncodeWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Sum~23874c993f.html">EncodeWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Average~db5ea7c984.html">EncodeWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Min~3402cb0457.html">EncodeWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Max~13f8ae7d0e.html">EncodeWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_TotalPushed~f827231fda.html">EncodeWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Reset~caf0d3eb59.html">EncodeWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Domain~17e8bbae04.html">EncodeWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_EncodeWindowMetric~62d358ab78.html">EncodeWindowMetric::EncodeWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Capacity~c78472ed30.html">EncodeWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Count~4238eadab9.html">EncodeWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Push~e415ebf9c2.html">EncodeWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Sum~0ae0115331.html">EncodeWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Average~3332cbba0b.html">EncodeWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Min~189826e7f5.html">EncodeWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Max~d10c08715f.html">EncodeWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_TotalPushed~aa14d72d69.html">EncodeWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Reset~ced03db88b.html">EncodeWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Domain~7bd1c0edb1.html">EncodeWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_EncodeWindowMetric~31871d1fd7.html">EncodeWindowMetric::EncodeWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Capacity~95a456acc9.html">EncodeWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Count~845bed83f3.html">EncodeWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Push~391116ac2f.html">EncodeWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Sum~978655f0d7.html">EncodeWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Average~56cd8907f2.html">EncodeWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeWindowMetric_Min~170af569ff.html">EncodeWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

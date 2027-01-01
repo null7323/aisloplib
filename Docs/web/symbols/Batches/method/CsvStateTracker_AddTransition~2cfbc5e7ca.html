@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CsvStateTracker::AddTransition（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CsvStateTracker::AddTransition</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0101_B0110.h</code> · 第 3293 行 · 命名空间 <code>ASL::Extension::B0101</code></p>
+<h2>签名</h2>
+<pre><code>bool AddTransition(Int32 from, Int32 event, Int32 to)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>登记一条状态转移；超过上限返回 false。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CsvStateTracker</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>from</code></td><td><code>Int32</code></td><td>起始状态。</td></tr><tr><td><code>event</code></td><td><code>Int32</code></td><td>事件编号。</td></tr><tr><td><code>to</code></td><td><code>Int32</code></td><td>目标状态。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：登记成功返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0101_B0110.h&quot;
+
+using ExampleType = ASL::Extension::B0101::CsvStateTracker;
+ExampleType instance{};
+instance.AddTransition(1, 1, 1);</code></pre>
+<h2>预期结果</h2>
+<p>登记成功返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/CsvStateTracker_CsvStateTracker~8983ef57f5.html">CsvStateTracker::CsvStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_AddTransition~ef387e6d49.html">CsvStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_Trigger~e185b0f22f.html">CsvStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_State~66357ffd7e.html">CsvStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_HistoryCount~68ae69d45d.html">CsvStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_Applied~8baf5f2c81.html">CsvStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_HistoryAt~4b40b244a1.html">CsvStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_Reset~dd3d559ab4.html">CsvStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_Domain~a18abd7dc3.html">CsvStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_CsvStateTracker~46378ddc2f.html">CsvStateTracker::CsvStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_AddTransition~9329812d6b.html">CsvStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_Trigger~d0a13c994c.html">CsvStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_State~b243d653af.html">CsvStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_HistoryCount~ea82ed87a3.html">CsvStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_Applied~1dd8da68a2.html">CsvStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_HistoryAt~a760af94db.html">CsvStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_Reset~9fb0941261.html">CsvStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_Domain~d066604f0b.html">CsvStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_CsvStateTracker~3add983b73.html">CsvStateTracker::CsvStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_AddTransition~2cfbc5e7ca.html">CsvStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_Trigger~da29dd4e83.html">CsvStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_State~d1df299c1d.html">CsvStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_HistoryCount~729560ef2e.html">CsvStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_Applied~d09d959238.html">CsvStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_HistoryAt~133e74f50d.html">CsvStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_Reset~206d5e203b.html">CsvStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_Domain~769e0fb1eb.html">CsvStateTracker::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_CsvStateTracker~5f13f91014.html">CsvStateTracker::CsvStateTracker</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_AddTransition~6aaed48cd6.html">CsvStateTracker::AddTransition</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_Trigger~286dc9cee3.html">CsvStateTracker::Trigger</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_State~5603196bdc.html">CsvStateTracker::State</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_HistoryCount~2131197aa9.html">CsvStateTracker::HistoryCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_Applied~12f61dc60f.html">CsvStateTracker::Applied</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_HistoryAt~ac740b9dff.html">CsvStateTracker::HistoryAt</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_Reset~df1bd3f6f5.html">CsvStateTracker::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CsvStateTracker_Domain~794993052e.html">CsvStateTracker::Domain</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

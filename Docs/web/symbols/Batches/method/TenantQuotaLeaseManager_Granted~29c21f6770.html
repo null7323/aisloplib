@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TenantQuotaLeaseManager::Granted（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TenantQuotaLeaseManager::Granted</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0251_B0260.h</code> · 第 13226 行 · 命名空间 <code>ASL::Extension::B0251</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Granted() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得累计授予次数。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TenantQuotaLeaseManager</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：授予计数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0251_B0260.h&quot;
+
+using ExampleType = ASL::Extension::B0251::TenantQuotaLeaseManager;
+ExampleType instance{};
+instance.Granted();</code></pre>
+<h2>预期结果</h2>
+<p>授予计数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/TenantQuotaLeaseManager_TenantQuotaLeaseManager~9b4499302b.html">TenantQuotaLeaseManager::TenantQuotaLeaseManager</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TenantQuotaLeaseManager_MaxActive~907c2c1b1c.html">TenantQuotaLeaseManager::MaxActive</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TenantQuotaLeaseManager_Active~7247c6c439.html">TenantQuotaLeaseManager::Active</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TenantQuotaLeaseManager_Expired~ab272d3679.html">TenantQuotaLeaseManager::Expired</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TenantQuotaLeaseManager_Grant~0473cedc75.html">TenantQuotaLeaseManager::Grant</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TenantQuotaLeaseManager_Renew~5f8e2f1119.html">TenantQuotaLeaseManager::Renew</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TenantQuotaLeaseManager_Tick~7384492fc8.html">TenantQuotaLeaseManager::Tick</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TenantQuotaLeaseManager_Holds~a1567fd79c.html">TenantQuotaLeaseManager::Holds</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TenantQuotaLeaseManager_Granted~29c21f6770.html">TenantQuotaLeaseManager::Granted</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/TenantQuotaLeaseManager_Clear~63faf43df2.html">TenantQuotaLeaseManager::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

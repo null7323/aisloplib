@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CliWindowMetric::CliWindowMetric（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CliWindowMetric::CliWindowMetric</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0121_B0130.h</code> · 第 2040 行 · 命名空间 <code>ASL::Extension::B0121</code></p>
+<h2>签名</h2>
+<pre><code>explicit CliWindowMetric(SizeType capacity = 369u) noexcept : capacity_(capacity &lt; 369u ? capacity : 369u)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>构造统计器并指定窗口容量。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CliWindowMetric</code> 实例。 返回类型：<code>void</code> 或构造/析构，无显式返回值。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>capacity</code></td><td><code>SizeType</code></td><td>窗口容量（不超过类型上限）。（默认 <code>369u</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void / 无</code></li>
+<li><strong>返回说明</strong>：无显式返回值。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0121_B0130.h&quot;
+
+ASL::Extension::B0121::CliWindowMetric instance();</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/CliWindowMetric_CliWindowMetric~8e205abf2d.html">CliWindowMetric::CliWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Capacity~0a918e47b5.html">CliWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Count~f0fc33bceb.html">CliWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Push~cfae038152.html">CliWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Sum~8c4d73c84e.html">CliWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Average~3a654d32c9.html">CliWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Min~bc7d254d87.html">CliWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Max~3a74803531.html">CliWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_TotalPushed~4ba50233cb.html">CliWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Reset~efc9a09eb6.html">CliWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Domain~83d73bff98.html">CliWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_CliWindowMetric~0cd110cb32.html">CliWindowMetric::CliWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Capacity~5f990f4c90.html">CliWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Count~09906b4ea6.html">CliWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Push~10dad6fb2b.html">CliWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Sum~2b4320b01f.html">CliWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Average~2709b07e99.html">CliWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Min~eb2363710c.html">CliWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Max~130084bde3.html">CliWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_TotalPushed~718f752209.html">CliWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Reset~8623f6a739.html">CliWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Domain~ed057afbbe.html">CliWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_CliWindowMetric~c41ff28c1e.html">CliWindowMetric::CliWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Capacity~d775d1d5a6.html">CliWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Count~f1b685129a.html">CliWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Push~93952338b9.html">CliWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Sum~b197b96e1f.html">CliWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Average~8fa6f0c365.html">CliWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Min~4664e1eea6.html">CliWindowMetric::Min</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Max~537b97bf28.html">CliWindowMetric::Max</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_TotalPushed~06e6920032.html">CliWindowMetric::TotalPushed</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Reset~34460b4bd1.html">CliWindowMetric::Reset</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Domain~c41bbb0723.html">CliWindowMetric::Domain</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_CliWindowMetric~49b46c6aaf.html">CliWindowMetric::CliWindowMetric</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Capacity~b6d1d77a17.html">CliWindowMetric::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Count~621587bd3a.html">CliWindowMetric::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Push~ce374e1156.html">CliWindowMetric::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Sum~77d14eb352.html">CliWindowMetric::Sum</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Average~c900dd252b.html">CliWindowMetric::Average</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CliWindowMetric_Min~1ddc4a6486.html">CliWindowMetric::Min</a> <span class="badge">方法</span></li><li class="muted">… 另有 4 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

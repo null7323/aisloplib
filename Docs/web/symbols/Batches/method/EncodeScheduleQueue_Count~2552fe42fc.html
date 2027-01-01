@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EncodeScheduleQueue::Count（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>EncodeScheduleQueue::Count</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0041_B0050.h</code> · 第 2464 行 · 命名空间 <code>ASL::Extension::B0041</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Count() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得队列长度。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>EncodeScheduleQueue</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：待处理任务数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0041_B0050.h&quot;
+
+using ExampleType = ASL::Extension::B0041::EncodeScheduleQueue;
+ExampleType instance{};
+instance.Count();</code></pre>
+<h2>预期结果</h2>
+<p>待处理任务数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/type/EncodeScheduleQueue_Task~8ea736310b.html">EncodeScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/EncodeScheduleQueue_EncodeScheduleQueue~3f87b83a42.html">EncodeScheduleQueue::EncodeScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeScheduleQueue_Count~2552fe42fc.html">EncodeScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeScheduleQueue_Capacity~e8b5202cd8.html">EncodeScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeScheduleQueue_Push~d8c25ff3c5.html">EncodeScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeScheduleQueue_Pop~6177f4b148.html">EncodeScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeScheduleQueue_Due~7d60d08411.html">EncodeScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeScheduleQueue_Clear~d5c6cb2a27.html">EncodeScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/EncodeScheduleQueue_Task~4e8cd24bcb.html">EncodeScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/EncodeScheduleQueue_EncodeScheduleQueue~f3a36f6ad1.html">EncodeScheduleQueue::EncodeScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeScheduleQueue_Count~a3cd0f8ed0.html">EncodeScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeScheduleQueue_Capacity~0d233d4f44.html">EncodeScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeScheduleQueue_Push~3152fb1b2d.html">EncodeScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeScheduleQueue_Pop~4030d23169.html">EncodeScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeScheduleQueue_Due~56ea429930.html">EncodeScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeScheduleQueue_Clear~bf9236eca7.html">EncodeScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/EncodeScheduleQueue_Task~7b4cfe4652.html">EncodeScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/EncodeScheduleQueue_EncodeScheduleQueue~da323ff25a.html">EncodeScheduleQueue::EncodeScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeScheduleQueue_Count~4aff449752.html">EncodeScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeScheduleQueue_Capacity~f8c9be82bf.html">EncodeScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeScheduleQueue_Push~c7e58e231c.html">EncodeScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeScheduleQueue_Pop~469645ac04.html">EncodeScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeScheduleQueue_Due~d696935302.html">EncodeScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeScheduleQueue_Clear~7364942808.html">EncodeScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/EncodeScheduleQueue_Task~9d2625e1c1.html">EncodeScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/EncodeScheduleQueue_EncodeScheduleQueue~416755a80d.html">EncodeScheduleQueue::EncodeScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeScheduleQueue_Count~63cd2c0134.html">EncodeScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeScheduleQueue_Capacity~0c17c55a83.html">EncodeScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeScheduleQueue_Push~f6ad1abe47.html">EncodeScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeScheduleQueue_Pop~9dbdd4f9ff.html">EncodeScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeScheduleQueue_Due~48dc0619af.html">EncodeScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EncodeScheduleQueue_Clear~0c18a428b8.html">EncodeScheduleQueue::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

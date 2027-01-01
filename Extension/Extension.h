@@ -267,3 +267,15 @@
 #include "Batches/B0171_B0180.h"
 #include "Batches/B0181_B0190.h"
 #include "Batches/B0191_B0200.h"
+
+// ---- 第二轮 100 批次 Extension 分组头（每批 20 个类型）----
+#include "Batches/B0201_B0210.h"
+#include "Batches/B0211_B0220.h"
+#include "Batches/B0221_B0230.h"
+#include "Batches/B0231_B0240.h"
+#include "Batches/B0241_B0250.h"
+#include "Batches/B0251_B0260.h"
+#include "Batches/B0261_B0270.h"
+#include "Batches/B0271_B0280.h"
+#include "Batches/B0281_B0290.h"
+#include "Batches/B0291_B0300.h"

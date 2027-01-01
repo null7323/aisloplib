@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IngestHashTree::LeafHash（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>IngestHashTree::LeafHash</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0201_B0210.h</code> · 第 1668 行 · 命名空间 <code>ASL::Extension::B0201</code></p>
+<h2>签名</h2>
+<pre><code>UInt64 LeafHash(SizeType index) const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得指定叶子的指纹。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>IngestHashTree</code> 实例。 返回类型：<code>UInt64</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>index</code></td><td><code>SizeType</code></td><td>叶子下标。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UInt64</code></li>
+<li><strong>返回说明</strong>：指纹值；越界返回 0。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0201_B0210.h&quot;
+
+using ExampleType = ASL::Extension::B0201::IngestHashTree;
+ExampleType instance{};
+instance.LeafHash(1);</code></pre>
+<h2>预期结果</h2>
+<p>指纹值；越界返回 0。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/IngestHashTree_IngestHashTree~40ff868036.html">IngestHashTree::IngestHashTree</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHashTree_MaxLeaves~3c00194f71.html">IngestHashTree::MaxLeaves</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHashTree_SetLeaf~37f0489e86.html">IngestHashTree::SetLeaf</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHashTree_LeafCount~3a89190dcf.html">IngestHashTree::LeafCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHashTree_Height~ef76a40030.html">IngestHashTree::Height</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHashTree_Build~80bb3d0109.html">IngestHashTree::Build</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHashTree_Root~f5cc463d92.html">IngestHashTree::Root</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHashTree_LeafHash~db389963b5.html">IngestHashTree::LeafHash</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHashTree_Clear~8c82bb2ca4.html">IngestHashTree::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHashTree_IngestHashTree~b5e7d272d9.html">IngestHashTree::IngestHashTree</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHashTree_MaxLeaves~a1e0f74f42.html">IngestHashTree::MaxLeaves</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHashTree_SetLeaf~dd3454acbd.html">IngestHashTree::SetLeaf</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHashTree_LeafCount~768525880d.html">IngestHashTree::LeafCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHashTree_Height~867d348d88.html">IngestHashTree::Height</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHashTree_Build~df4071a529.html">IngestHashTree::Build</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHashTree_Root~f1e4edb41d.html">IngestHashTree::Root</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHashTree_LeafHash~af340f194c.html">IngestHashTree::LeafHash</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/IngestHashTree_Clear~b76224bff9.html">IngestHashTree::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EnvScheduleQueue::Count（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>EnvScheduleQueue::Count</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0171_B0180.h</code> · 第 1792 行 · 命名空间 <code>ASL::Extension::B0171</code></p>
+<h2>签名</h2>
+<pre><code>SizeType Count() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得队列长度。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>EnvScheduleQueue</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：待处理任务数。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0171_B0180.h&quot;
+
+using ExampleType = ASL::Extension::B0171::EnvScheduleQueue;
+ExampleType instance{};
+instance.Count();</code></pre>
+<h2>预期结果</h2>
+<p>待处理任务数。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/type/EnvScheduleQueue_Task~d84775daaf.html">EnvScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/EnvScheduleQueue_EnvScheduleQueue~6421507bf1.html">EnvScheduleQueue::EnvScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvScheduleQueue_Count~4196acd081.html">EnvScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvScheduleQueue_Capacity~15e55bde62.html">EnvScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvScheduleQueue_Push~c61476c1fb.html">EnvScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvScheduleQueue_Pop~bff536f9e7.html">EnvScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvScheduleQueue_Due~2ec343f383.html">EnvScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvScheduleQueue_Clear~b3928bc374.html">EnvScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/EnvScheduleQueue_Task~6ebfd1153e.html">EnvScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/EnvScheduleQueue_EnvScheduleQueue~ec98ad4adc.html">EnvScheduleQueue::EnvScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvScheduleQueue_Count~a552471f83.html">EnvScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvScheduleQueue_Capacity~5cd4240858.html">EnvScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvScheduleQueue_Push~28eb093834.html">EnvScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvScheduleQueue_Pop~3e84463451.html">EnvScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvScheduleQueue_Due~6e15e844fe.html">EnvScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvScheduleQueue_Clear~709b5c2b6d.html">EnvScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/EnvScheduleQueue_Task~87ff25cb3d.html">EnvScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/EnvScheduleQueue_EnvScheduleQueue~2be6ef1f98.html">EnvScheduleQueue::EnvScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvScheduleQueue_Count~938dec0aed.html">EnvScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvScheduleQueue_Capacity~07e0d641bb.html">EnvScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvScheduleQueue_Push~c33d59032f.html">EnvScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvScheduleQueue_Pop~c642b6166b.html">EnvScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvScheduleQueue_Due~a826d9a2d9.html">EnvScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvScheduleQueue_Clear~6453456c3a.html">EnvScheduleQueue::Clear</a> <span class="badge">方法</span></li><li><a href="../../Batches/type/EnvScheduleQueue_Task~0ab561336e.html">EnvScheduleQueue::Task</a> <span class="badge">类型</span></li><li><a href="../../Batches/method/EnvScheduleQueue_EnvScheduleQueue~984d1e0aef.html">EnvScheduleQueue::EnvScheduleQueue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvScheduleQueue_Count~2cf403c3f1.html">EnvScheduleQueue::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvScheduleQueue_Capacity~6a8a57270c.html">EnvScheduleQueue::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvScheduleQueue_Push~1e4b58f122.html">EnvScheduleQueue::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvScheduleQueue_Pop~237a6eac11.html">EnvScheduleQueue::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvScheduleQueue_Due~792e339668.html">EnvScheduleQueue::Due</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/EnvScheduleQueue_Clear~c178719837.html">EnvScheduleQueue::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>
