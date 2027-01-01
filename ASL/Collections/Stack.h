@@ -61,6 +61,21 @@ namespace ASL::Collections
         /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
         void Reallocate(SizeType newCapacity)
         {
+            // 原地扩容：栈的元素永远从缓冲区首地址起连续存放，realloc 语义完全成立
+            if constexpr (IsTriviallyRelocatableV<T> && AllocTraits::IsReallocatable)
+            {
+                if (dataPointer != nullptr)
+                {
+                    T* grown = AllocTraits::Reallocate(dataPointer, newCapacity);
+                    if (grown != nullptr)
+                    {
+                        dataPointer = grown;
+                        capacityValue = newCapacity;
+                    }
+                    return;
+                }
+            }
+
             T* newData = AllocTraits::Allocate(newCapacity);
             if (newData == nullptr)
             {

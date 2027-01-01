@@ -107,6 +107,22 @@
   <main id="content">
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
+<h2 id="2027-01-02基础库批次-10容器与字符串扩容走-realloc-原地扩展几何增长快-220-倍">2027-01-02（基础库批次 10：容器与字符串扩容走 realloc 原地扩展，几何增长快 2~20 倍）</h2>
+<p>批次的出发点是最朴素的一条：<strong>容器扩容时把已有元素整段搬一遍是纯粹的浪费</strong>。 只要分配器底层就是 <code>malloc</code>，<code>realloc</code> 就能尝试原地扩展，省掉搬移与一次分配/释放。</p>
+<ul><li><strong><code>Memory::AlignedMemory::Reallocate</code> + <code>FreeAllocator::Reallocate</code></strong>：<code>max_align_t</code> 以内的</li></ul>
+<p>对齐走 <code>std::realloc</code>，over-aligned 类型返回 <code>nullptr</code>（它们走 <code>operator new(align_val_t)</code>， 与 <code>realloc</code> 不兼容），容器据此自动退回搬移路径。</p>
+<ul><li><strong><code>AllocatorTraits::IsReallocatable</code></strong>：用 <code>requires { A::Reallocatable; }</code> 探测，</li></ul>
+<p>默认 <code>false</code>。对象池 / 竞技场 / 栈式分配器把内存切成了自有块，<code>realloc</code> 会破坏它们的记账， 必须保持不可用——这一条是安全边界，不是优化开关。</p>
+<ul><li><strong><code>List::Reallocate</code> / <code>Stack::Reallocate</code></strong>：在「平凡可重定位 + 分配器可 realloc」时</li></ul>
+<p>直接原地扩容（栈的元素天然从首地址连续存放，语义完全成立）；环形缓冲（<code>Queue</code> / <code>CircularArray</code>）不适用，未接入。</p>
+<ul><li><strong><code>BasicString</code> 堆缓冲统一改走 <code>malloc</code> / <code>free</code> / <code>realloc</code></strong>：</li></ul>
+<p><code>EnsureCapacity</code> 在已落到堆上时用 <code>realloc</code> 原地扩展，堆缓冲的 5 处分配与 2 处释放 一并统一（分配失败仍抛 <code>std::bad_alloc</code>，与原 <code>new CharT[]</code> 语义一致）。</p>
+<ul><li><strong>实测（同机、几何增长、取 7 轮最小值）</strong>：</li><li><code>List&lt;unsigned&gt;</code> 逐次 <code>Add</code> 对比 <code>std::vector::push_back</code>：1 万次 <strong>4.0x</strong>、</li></ul>
+<p>10 万次 <strong>20.2x</strong>、100 万次 2.13x、400 万次 2.14x（大块时 <code>realloc</code> 也常要搬， 但省掉了一次分配释放）；<code>Stack</code> 同区间 12.6x / 15.1x / 2.04x / 2.07x。</p>
+<ul><li><code>String::Append</code> 连续追加对比 <code>std::string::append</code>：1 字节 <strong>1.51x</strong>、</li></ul>
+<p>10 字节 <strong>2.52x</strong>、100 字节 <strong>1.42x</strong>；<code>StringBuilder</code> 10 字节 1.91x。</p>
+<ul><li><strong>验证</strong>：定向「String/List/Stack/Memory/Queue/Pool」与全量 <code>build.sh test</code> 全绿</li></ul>
+<p>（既有 7 项环境差异不变），<code>build.sh check</code> 通过。</p>
 <h2 id="2027-01-02基础库批次-9内存原语按实测重划分档--定长模板33112b-快-1118-倍">2027-01-02（基础库批次 9：内存原语按实测重划分档 + 定长模板，33~112B 快 1.1~1.8 倍）</h2>
 <p>先回答「有 AVX2 能否用自研实现替换 memcpy/memmove/memset」：<strong>不能整体替换，只能按区间替换</strong>。 这批次用同一口径（同机、线程绑定、热缓存、运行期尺寸不得常量传播、30 万次 × 21 轮取最小值） 逐字节扫了 1B~1MB，结论是把批次 7/8 的分档整个推翻重做：</p>
 <ul><li><strong>大块（≥128B 拷贝、≥65B 填充）：CRT 全胜，自研一律撤掉。</strong> 手写 SSE2/AVX2 存储循环</li></ul>

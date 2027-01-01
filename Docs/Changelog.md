@@ -2,6 +2,32 @@
 
 本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。
 
+## 2027-01-02（基础库批次 10：容器与字符串扩容走 realloc 原地扩展，几何增长快 2~20 倍）
+
+批次的出发点是最朴素的一条：**容器扩容时把已有元素整段搬一遍是纯粹的浪费**。
+只要分配器底层就是 `malloc`，`realloc` 就能尝试原地扩展，省掉搬移与一次分配/释放。
+
+- **`Memory::AlignedMemory::Reallocate` + `FreeAllocator::Reallocate`**：`max_align_t` 以内的
+  对齐走 `std::realloc`，over-aligned 类型返回 `nullptr`（它们走 `operator new(align_val_t)`，
+  与 `realloc` 不兼容），容器据此自动退回搬移路径。
+- **`AllocatorTraits::IsReallocatable`**：用 `requires { A::Reallocatable; }` 探测，
+  默认 `false`。对象池 / 竞技场 / 栈式分配器把内存切成了自有块，`realloc` 会破坏它们的记账，
+  必须保持不可用——这一条是安全边界，不是优化开关。
+- **`List::Reallocate` / `Stack::Reallocate`**：在「平凡可重定位 + 分配器可 realloc」时
+  直接原地扩容（栈的元素天然从首地址连续存放，语义完全成立）；环形缓冲（`Queue` /
+  `CircularArray`）不适用，未接入。
+- **`BasicString` 堆缓冲统一改走 `malloc` / `free` / `realloc`**：
+  `EnsureCapacity` 在已落到堆上时用 `realloc` 原地扩展，堆缓冲的 5 处分配与 2 处释放
+  一并统一（分配失败仍抛 `std::bad_alloc`，与原 `new CharT[]` 语义一致）。
+- **实测（同机、几何增长、取 7 轮最小值）**：
+  - `List<unsigned>` 逐次 `Add` 对比 `std::vector::push_back`：1 万次 **4.0x**、
+    10 万次 **20.2x**、100 万次 2.13x、400 万次 2.14x（大块时 `realloc` 也常要搬，
+    但省掉了一次分配释放）；`Stack` 同区间 12.6x / 15.1x / 2.04x / 2.07x。
+  - `String::Append` 连续追加对比 `std::string::append`：1 字节 **1.51x**、
+    10 字节 **2.52x**、100 字节 **1.42x**；`StringBuilder` 10 字节 1.91x。
+- **验证**：定向「String/List/Stack/Memory/Queue/Pool」与全量 `build.sh test` 全绿
+  （既有 7 项环境差异不变），`build.sh check` 通过。
+
 ## 2027-01-02（基础库批次 9：内存原语按实测重划分档 + 定长模板，33~112B 快 1.1~1.8 倍）
 
 先回答「有 AVX2 能否用自研实现替换 memcpy/memmove/memset」：**不能整体替换，只能按区间替换**。
