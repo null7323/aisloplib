@@ -10089,7 +10089,7 @@
 <h4 id="hyperloglogadd方法"><code>HyperLogLog::Add</code>（方法）</h4>
 <pre><code class="language-cpp">void Add(const T&amp; value)</code></pre>
 <p>加入任意可哈希元素。</p>
-<ul><li>参数 <code>value</code>：元素。</li><li>类型参数 <code>T</code>：元素类型。</li></ul>
+<ul><li>参数 <code>value</code>：元素。</li><li>类型参数 <code>T</code>：元素类型。</li><li>说明：这里<strong>必须</strong>再叠一层 splitmix64：<code>ASL::Hash&lt;T&gt;</code> 是给哈希表用的轻量混合器， 只保证低位散布均匀；而 HyperLogLog 读的是「哈希最高位的前导零个数」， 需要位级独立的高质量混合。两层分工后，字典查找保持低延迟， 基数估计的质量由这一层负责（实测 1 万 / 2 万基数的误差仍在 ±10% 内）。</li></ul>
 <h4 id="hyperloglogestimate方法"><code>HyperLogLog::Estimate</code>（方法）</h4>
 <pre><code class="language-cpp">Float64 Estimate() const noexcept</code></pre>
 <p>估计不同元素个数（含小基数线性计数修正）。</p>

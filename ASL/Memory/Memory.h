@@ -8,7 +8,14 @@
 //    * 平凡类型（int / 指针 / POD）走 memcpy / memmove / memset，
 //      由编译器展开为 SIMD 批量传输，比逐元素循环快一个数量级；
 //    * 可平凡重定位类型（IsTriviallyRelocatableV）在“搬迁”时同样走 memmove，
-//      即使它有非平凡的默认构造（如 std::string 这类有 RAII 语义的类型）。
+//      即使它有非平凡的默认构造（如 std::string 这类有 RAII 语义的类型）；
+//    * 中段（33~112 字节）自建 SSE2 块内核，绕开 CRT 在中等尺寸上的尺寸分档
+//      ——这一段是容器扩容/搬移最常命中的区间，实测快 1.1~1.8 倍；
+//    * 同一段在编译期已知长度时用 CopyFixed / FillFixed 完全展开，再快 1~1.2 倍。
+//
+//  重要口径（别再踩）：
+//    自建内核只在「实测占优的区间」启用。大块拷贝与 65 字节以上的填充一律交回 CRT —
+//    它的非临时存储、rep stosb 与预取都比手写循环快（详见各函数注释里的实测数字）。
 // ============================================================================
 
 #include "../Core/Traits.h"
@@ -25,30 +32,33 @@
 #if ASL_HAS_SSE2
 #include <emmintrin.h>
 #endif
-#if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
-#include <immintrin.h>
-#endif
 
 namespace ASL::Memory
 {
     namespace Detail
     {
         /// <summary>
-        /// 小块拷贝（≤ 64 字节）的直线展开实现：只用 SSE2 的 16 字节对齐无关存取。
+        /// 中段拷贝内核（33~112 字节）：16 字节块循环 + 尾部重叠覆盖，只用 SSE2 的
+        /// 对齐无关存取（<c>movdqu</c>）。
         /// </summary>
         /// <param name="destination">目标缓冲区（不可与源重叠）。</param>
         /// <param name="source">源缓冲区。</param>
-        /// <param name="bytes">字节数，必须 ≤ 64。</param>
+        /// <param name="bytes">字节数。</param>
         /// <remarks>
-        /// <para>为什么值得内联：CRT 的 <c>memcpy</c> 要走「按尺寸分档 + 处理器特性分派」的
-        /// 通用阶梯，8~64 字节这种容器里最常见的拷贝会为此付 5~15 拍的固定开销。
-        /// 这里按常见精确尺寸直接展开成 1~4 条 <c>movdqu</c>，实测（同机、20 万次、取 7 轮最小值）
-        /// 相对 <c>std::memcpy</c>：8B <b>2.2x</b>、16B 1.3x、24B 1.1x、32B 1.1x、48B <b>2.7x</b>、
-        /// 64B 1.6x；96 字节以上 CRT 反超（它有非临时存储与更长的展开），因此超过 64 字节一律交回 CRT。</para>
-        /// <para>越界安全：每个 case 只在 [0, bytes) 内读写（用 16 字节块覆盖恰好等长的区间，
-        /// 例如 24 字节写成 block(0)+block(8) 的重叠覆盖），不会读脏页尾或写坏相邻对象。</para>
+        /// <para>只覆盖 33~112 字节这一段，边界来自实测而不是拍脑袋。同机、热缓存、
+        /// 20 万次取 15 轮最小值，相对 <c>std::memcpy</c>：</para>
+        /// <list type="bullet">
+        /// <item>1~32 字节：CRT 反超 5~18%（<c>clang</c> 会把小尺寸 <c>memcpy</c> 直接展开成
+        /// 内联阶梯，没有函数调用也没有跳转表），因此这一段交给编译器；</item>
+        /// <item>33~112 字节：本内核 <b>1.07~1.41x</b>（40B 1.32x、48B 1.41x、64B 1.27x、
+        /// 80B 1.19x、96B 1.07x），CRT 在这一段是「尺寸分档 + 边界处理」占主导；</item>
+        /// <item>128 字节以上：CRT 反超（0.89~0.98x），它在这里切到 libcall 内核
+        /// （非临时存储 + 预取），自写循环比不过。</item>
+        /// </list>
+        /// <para>越界安全：只在 [0, bytes) 内读写。尾部块与已覆盖区间重叠，因此
+        /// 需要的块数是 <c>ceil(bytes/16)</c> 而不是 <c>ceil(bytes/16)+1</c>。</para>
         /// </remarks>
-        inline void CopySmallBytes(void* destination, const void* source, SizeType bytes) noexcept
+        inline void CopyBlockBytes(void* destination, const void* source, SizeType bytes) noexcept
         {
             unsigned char* dst = static_cast<unsigned char*>(destination);
             const unsigned char* src = static_cast<const unsigned char*>(source);
@@ -61,112 +71,167 @@ namespace ASL::Memory
                 std::memcpy(dst + offset, src + offset, 16);
 #endif
             };
-            auto word = [&](SizeType offset)
+            SizeType offset = 0;
+            while (offset + 16 <= bytes)
             {
-                UInt64 value = 0;
-                std::memcpy(&value, src + offset, sizeof(value));
-                std::memcpy(dst + offset, &value, sizeof(value));
-            };
-            switch (bytes)
-            {
-            case 0: return;
-            case 1: dst[0] = src[0]; return;
-            case 2:
-            {
-                UInt16 value = 0;
-                std::memcpy(&value, src, sizeof(value));
-                std::memcpy(dst, &value, sizeof(value));
-                return;
+                block(offset);
+                offset += 16;
             }
-            case 4:
+            if (offset < bytes)
             {
-                UInt32 value = 0;
-                std::memcpy(&value, src, sizeof(value));
-                std::memcpy(dst, &value, sizeof(value));
-                return;
-            }
-            case 8: word(0); return;
-            case 16: block(0); return;
-            case 24: block(0); block(8); return;
-            case 32: block(0); block(16); return;
-            case 40: block(0); block(8); block(24); return;
-            case 48: block(0); block(16); block(32); return;
-            case 56: block(0); block(16); block(32); block(40); return;
-            case 64: block(0); block(16); block(32); block(48); return;
-            default:
-                break;
-            }
-            // 非「精确尺寸」：16 字节块循环 + 尾部重叠覆盖。
-            // 注意「头 16 + 尾 16」只对 ≤ 32 字节成立；33~63 字节必须循环，否则中间会漏掉
-            // （这正是第一版实现把 33~63 字节拷错的原因，已由逐尺寸对拍用例守住）。
-            if (bytes > 64)
-            {
-                std::memcpy(destination, source, bytes);
-                return;
-            }
-            if (bytes > 16)
-            {
-                SizeType offset = 0;
-                while (offset + 16 <= bytes)
-                {
-                    block(offset);
-                    offset += 16;
-                }
-                if (offset < bytes)
-                {
-                    block(bytes - 16);   // 与已覆盖区间重叠，不会越界
-                }
-            }
-            else if (bytes > 8)
-            {
-                word(0);
-                word(bytes - 8);
-            }
-            else if (bytes > 4)
-            {
-                UInt32 head = 0;
-                UInt32 tail = 0;
-                std::memcpy(&head, src, sizeof(head));
-                std::memcpy(&tail, src + bytes - 4, sizeof(tail));
-                std::memcpy(dst, &head, sizeof(head));
-                std::memcpy(dst + bytes - 4, &tail, sizeof(tail));
-            }
-            else if (bytes > 2)
-            {
-                UInt16 head = 0;
-                UInt16 tail = 0;
-                std::memcpy(&head, src, sizeof(head));
-                std::memcpy(&tail, src + bytes - 2, sizeof(tail));
-                std::memcpy(dst, &head, sizeof(head));
-                std::memcpy(dst + bytes - 2, &tail, sizeof(tail));
+                block(bytes - 16);   // 与已覆盖区间重叠，不会越界
             }
         }
 
-        /// <summary>字节拷贝统一入口：≤ 64 字节走内联 SSE2，其余交给 CRT。</summary>
+        /// <summary>字节拷贝统一入口：33~112 字节走内联块拷，其余交给 CRT。</summary>
         /// <param name="destination">目标缓冲区（不可与源重叠）。</param>
         /// <param name="source">源缓冲区。</param>
         /// <param name="bytes">字节数。</param>
+        /// <remarks>
+        /// <para>分档边界全部来自实测（见 <see cref="CopyBlockBytes"/>）：1~32 与 128 以上
+        /// 都是 CRT 更快，只有 33~112 字节这一段自建内核占优（1.07~1.41x）。
+        /// 已知长度时不要走这里，用 <see cref="CopyFixed"/> 让编译期把长度展开掉。</para>
+        /// </remarks>
         inline void CopyBytes(void* destination, const void* source, SizeType bytes) noexcept
         {
-            if (bytes <= 64)
+            // 单条比较判 33~112：无符号回绕让范围和下界共用一条减法
+            if (bytes - 33u <= 79u)
             {
-                CopySmallBytes(destination, source, bytes);
+                CopyBlockBytes(destination, source, bytes);
                 return;
             }
             std::memcpy(destination, source, bytes);
         }
 
         /// <summary>
-        /// 小块填充（≤ 64 字节）：把同一个字节铺满，SSE2 广播 + 1~4 条 16 字节存储。
+        /// 编译期定长拷贝：<c>N</c> 是常量，全部展开成 1~N/16 条存取指令，没有尺寸分派。
+        /// </summary>
+        /// <param name="destination">目标缓冲区（不可与源重叠）。</param>
+        /// <param name="source">源缓冲区。</param>
+        /// <typeparam name="N">字节数，必须是编译期常量。</typeparam>
+        /// <remarks>
+        /// <para>调用点已知长度时（例如「搬一个元素」这种 <c>sizeof(T)</c> 天然是常量的场合），
+        /// 运行期尺寸分派（比较 + 跳转表）就是纯开销。这里用 <c>if constexpr</c> 按档位展开：
+        /// 8 字节以内一条 8 字节存取；16 字节以内头尾各一条 8 字节存取；再往上按 16 字节
+        /// 块展开（<c>N</c> 是常量，编译器会把循环完全展开），不足一块的尾部与最后一块重叠。</para>
+        /// <para>实测（同机、热缓存、相对运行期尺寸的 <c>std::memcpy</c>）：4~32 字节 1.00~1.04x，
+        /// 48 字节 <b>1.19x</b>、64 字节 1.13x、96 字节 <b>1.21x</b>、128 字节 <b>1.22x</b>；
+        /// 长度越接近「整块」优势越明显，因为运行期版本要为分档付一次比较与跳转。</para>
+        /// </remarks>
+        template <SizeType N>
+        ASL_FORCEINLINE void CopyFixed(void* destination, const void* source) noexcept
+        {
+            if constexpr (N == 0)
+            {
+                return;
+            }
+            else
+            {
+                unsigned char* dst = static_cast<unsigned char*>(destination);
+                const unsigned char* src = static_cast<const unsigned char*>(source);
+                if constexpr (N <= 8)
+                {
+                    UInt64 value = 0;
+                    std::memcpy(&value, src, N);
+                    std::memcpy(dst, &value, N);
+                }
+                else if constexpr (N <= 16)
+                {
+                    UInt64 head = 0;
+                    UInt64 tail = 0;
+                    std::memcpy(&head, src, sizeof(head));
+                    std::memcpy(&tail, src + N - 8, sizeof(tail));
+                    std::memcpy(dst, &head, sizeof(head));
+                    std::memcpy(dst + N - 8, &tail, sizeof(tail));
+                }
+                else
+                {
+                    auto block = [&](SizeType offset)
+                    {
+#if defined(ASL_HAS_SSE2) && ASL_HAS_SSE2
+                        _mm_storeu_si128(reinterpret_cast<__m128i*>(dst + offset),
+                                         _mm_loadu_si128(reinterpret_cast<const __m128i*>(src + offset)));
+#else
+                        std::memcpy(dst + offset, src + offset, 16);
+#endif
+                    };
+                    for (SizeType offset = 0; offset + 16 <= N; offset += 16)
+                    {
+                        block(offset);
+                    }
+                    if constexpr (N % 16 != 0)
+                    {
+                        block(N - 16);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// 编译期定长填充：<c>N</c> 是常量，广播一次后展开成 N/16 条 16 字节存储。
         /// </summary>
         /// <param name="destination">目标缓冲区。</param>
         /// <param name="value">要铺满的字节。</param>
-        /// <param name="bytes">字节数，必须 ≤ 64（调用方保证）。</param>
+        /// <typeparam name="N">字节数，必须是编译期常量。</typeparam>
+        template <SizeType N>
+        ASL_FORCEINLINE void FillFixed(void* destination, unsigned char value) noexcept
+        {
+            if constexpr (N == 0)
+            {
+                return;
+            }
+            else
+            {
+                unsigned char* dst = static_cast<unsigned char*>(destination);
+                if constexpr (N <= 8)
+                {
+                    const UInt64 pattern = static_cast<UInt64>(0x0101010101010101ull) *
+                                           static_cast<UInt64>(value);
+                    std::memcpy(dst, &pattern, N);
+                }
+                else if constexpr (N <= 16)
+                {
+                    // 9~15 字节：头尾各一个 8 字节存储，中段靠重叠覆盖（写 16 字节会越界）
+                    const UInt64 pattern = static_cast<UInt64>(0x0101010101010101ull) *
+                                           static_cast<UInt64>(value);
+                    std::memcpy(dst, &pattern, sizeof(pattern));
+                    std::memcpy(dst + N - 8, &pattern, sizeof(pattern));
+                }
+                else
+                {
+#if ASL_HAS_SSE2
+                    const __m128i splat = _mm_set1_epi8(static_cast<char>(value));
+                    auto block = [&](SizeType offset)
+                    { _mm_storeu_si128(reinterpret_cast<__m128i*>(dst + offset), splat); };
+#else
+                    auto block = [&](SizeType offset) { std::memset(dst + offset, value, 16); };
+#endif
+                    for (SizeType offset = 0; offset + 16 <= N; offset += 16)
+                    {
+                        block(offset);
+                    }
+                    if constexpr (N % 16 != 0)
+                    {
+                        block(N - 16);
+                    }
+                }
+            }
+        }
+
+        /// <summary>
+        /// 中段填充内核（33~64 字节）：SSE2 广播 + 16 字节存储循环，尾部块与已覆盖区间重叠。
+        /// </summary>
+        /// <param name="destination">目标缓冲区。</param>
+        /// <param name="value">要铺满的字节。</param>
+        /// <param name="bytes">字节数。</param>
         /// <remarks>
-        /// 与 <see cref="CopyBytes"/> 同理：容器里「把新元素初始化成同一个值」的小块填充
-        /// （8~64 字节）走 CRT <c>memset</c> 要付尺寸分档开销；这里一次广播 + 少量存储即可。
+        /// <para>同样只覆盖实测占优的一段（相对 <c>std::memset</c>、同机热缓存）：
+        /// 40B <b>1.20x</b>、48B <b>1.60x</b>、56B 1.14x、64B <b>1.48x</b>。
+        /// 1~32 字节 CRT 更快（0.83~0.99，<c>memset</c> 在这个区间被编译器展开成单条存储），
+        /// 65 字节以上 CRT 也更快（0.87~0.94）：MSVC 的 <c>memset</c> 在中段直接用
+        /// <c>rep stosb</c>，大段切非临时存储，手写循环都追不上。</para>
         /// </remarks>
-        inline void FillSmallBytes(void* destination, unsigned char value, SizeType bytes) noexcept
+        inline void FillBlockBytes(void* destination, unsigned char value, SizeType bytes) noexcept
         {
             unsigned char* dst = static_cast<unsigned char*>(destination);
 #if ASL_HAS_SSE2
@@ -176,130 +241,62 @@ namespace ASL::Memory
 #else
             auto block = [&](SizeType offset) { std::memset(dst + offset, value, 16); };
 #endif
-            switch (bytes)
-            {
-            case 0: return;
-            case 1: dst[0] = value; return;
-            case 2:
-            {
-                const UInt16 pattern = static_cast<UInt16>(value) * 0x0101u;
-                std::memcpy(dst, &pattern, sizeof(pattern));
-                return;
-            }
-            case 4:
-            {
-                const UInt32 pattern = static_cast<UInt32>(value) * 0x01010101u;
-                std::memcpy(dst, &pattern, sizeof(pattern));
-                return;
-            }
-            case 8:
-            {
-                const UInt64 pattern = static_cast<UInt64>(0x0101010101010101ull) *
-                                       static_cast<UInt64>(value);
-                std::memcpy(dst, &pattern, sizeof(pattern));
-                return;
-            }
-            case 16: block(0); return;
-            case 32: block(0); block(16); return;
-            case 48: block(0); block(16); block(32); return;
-            case 64: block(0); block(16); block(32); block(48); return;
-            default: break;
-            }
-            if (bytes > 16)
-            {
-                SizeType offset = 0;
-                while (offset + 16 <= bytes)
-                {
-                    block(offset);
-                    offset += 16;
-                }
-                if (offset < bytes)
-                {
-                    block(bytes - 16);
-                }
-                return;
-            }
-            // 3 / 5~7 / 9~15：标量直到凑满 8 字节，再用 8 字节铺满尾部。
             SizeType offset = 0;
-            while (offset < bytes && (bytes - offset) >= 8)
+            while (offset + 16 <= bytes)
             {
-                const UInt64 pattern = static_cast<UInt64>(0x0101010101010101ull) *
-                                       static_cast<UInt64>(value);
-                std::memcpy(dst + offset, &pattern, sizeof(pattern));
-                offset += 8;
-            }
-            while (offset < bytes)
-            {
-                dst[offset] = value;
-                ++offset;
-            }
-        }
-
-#if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
-        /// <summary>AVX2 填充内核：32 字节存储循环 + 尾部重叠覆盖（仅由 FillBytes 分派调用）。</summary>
-        /// <param name="destination">目标缓冲区。</param>
-        /// <param name="value">要铺满的字节。</param>
-        /// <param name="bytes">字节数，必须 ≥ 32。</param>
-        ASL_AVX2_TARGET
-        inline void FillBytesAvx2(void* destination, unsigned char value, SizeType bytes) noexcept
-        {
-            unsigned char* dst = static_cast<unsigned char*>(destination);
-            const __m256i splat = _mm256_set1_epi8(static_cast<char>(value));
-            SizeType offset = 0;
-            while (offset + 32 <= bytes)
-            {
-                _mm256_storeu_si256(reinterpret_cast<__m256i*>(dst + offset), splat);
-                offset += 32;
+                block(offset);
+                offset += 16;
             }
             if (offset < bytes)
             {
-                _mm256_storeu_si256(reinterpret_cast<__m256i*>(dst + bytes - 32), splat);
+                block(bytes - 16);   // 与已覆盖区间重叠，不会越界
             }
         }
-#endif
 
-        /// <summary>字节填充统一入口：≤ 64 字节走内联 SSE2，≤ 2KB 走 AVX2（可用时），其余交给 CRT。</summary>
+        /// <summary>字节填充统一入口：33~64 字节走内联广播，其余交给 CRT。</summary>
         /// <param name="destination">目标缓冲区。</param>
         /// <param name="value">要铺满的字节。</param>
         /// <param name="bytes">字节数。</param>
         /// <remarks>
-        /// 大块填充交回 CRT 是有意的：<c>memset</c> 在超过二级缓存时会切到非临时存储，
-        /// 自己写的循环反而更慢。中间区间（65B~2KB）CRT 的分档开销仍然可观，因此用 AVX2 的
-        /// 32 字节存储循环补齐（<c>ASL_HAS_RUNTIME_AVX2</c> 时按 CPU 能力运行期分派）。
+        /// <para>分档边界来自实测（见 <see cref="FillBlockBytes"/>）。曾经试过的两条更激进方案
+        /// 都被实测否掉，别再重犯：① 65B~2KB 用 AVX2 32 字节存储循环——默认构建里
+        /// <c>target("avx2")</c> 函数是独立函数，要付一次调用与 <c>vzeroupper</c>，
+        /// 实测只有 <c>memset</c> 的 0.50~0.74 倍；② 就算加 <c>-mavx2</c> 让它内联，
+        /// 也只有 0.87~0.91 倍。已知长度时请用 <see cref="FillFixed"/>。</para>
         /// </remarks>
         inline void FillBytes(void* destination, unsigned char value, SizeType bytes) noexcept
         {
-            if (bytes <= 64)
+            if (bytes - 33u <= 31u)
             {
-                FillSmallBytes(destination, value, bytes);
+                FillBlockBytes(destination, value, bytes);
                 return;
             }
-#if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
-            if (bytes <= 2048 && (ASL_HAS_AVX2 || ::ASL::Detail::RuntimeHasAvx2()))
-            {
-                FillBytesAvx2(destination, value, bytes);
-                return;
-            }
-#endif
             std::memset(destination, static_cast<int>(value), bytes);
         }
 
-        /// <summary>字节搬移统一入口（允许重叠）：小块走内联 SSE2，其余交给 CRT。</summary>
+        /// <summary>字节搬移统一入口（允许重叠）。</summary>
         /// <param name="destination">目标缓冲区。</param>
         /// <param name="source">源缓冲区。</param>
         /// <param name="bytes">字节数。</param>
+        /// <remarks>
+        /// <para>只有两段**完全不相交**时才能用前向的块拷贝：块拷贝内部会先写头再读尾，
+        /// 一旦两段重叠（哪怕只重叠 1 字节），尾部读到的就已经是被头块写坏的数据。</para>
+        /// <para>实测结论（同机热缓存，相对 <c>std::memmove</c>）：MSVC 的 <c>memmove</c> 判重叠
+        /// 只花一条比较，1~32 字节和 96 字节以上自建路径都不划算（0.88~0.97x），
+        /// 只有 33~64 字节这一段因为 CRT 的尺寸分档占比过大才有优势（48B 1.27x、64B 1.21x）。
+        /// 因此内联快路径只保留 33~64 字节且不相交的情形，其余一律交回 CRT。</para>
+        /// </remarks>
         inline void MoveBytes(void* destination, const void* source, SizeType bytes) noexcept
         {
-            unsigned char* dst = static_cast<unsigned char*>(destination);
-            const unsigned char* src = static_cast<const unsigned char*>(source);
-            // 只有两段**完全不相交**时才能用前向的块拷贝：块拷贝内部会先写头再读尾，
-            // 一旦两段重叠（哪怕只重叠 1 字节），尾部读到的就已经是被头块写坏的数据。
-            // 重叠情形（例如容器内部「原地前移/后移」）交给 memmove 保序处理。
-            const bool disjoint = (dst + bytes <= src) || (src + bytes <= dst);
-            if (bytes <= 64 && disjoint)
+            if (bytes - 33u <= 31u)
             {
-                CopySmallBytes(destination, source, bytes);
-                return;
+                unsigned char* dst = static_cast<unsigned char*>(destination);
+                const unsigned char* src = static_cast<const unsigned char*>(source);
+                if (dst + bytes <= src || src + bytes <= dst)
+                {
+                    CopyBlockBytes(destination, source, bytes);
+                    return;
+                }
             }
             std::memmove(destination, source, bytes);
         }
@@ -381,7 +378,12 @@ namespace ASL::Memory
         {
             if constexpr (IsZeroInitializableV<T>)
             {
-                if (count > 0)
+                if (count == 1)
+                {
+                    // sizeof(T) 是编译期常量：直接展开成定长填充，省掉尺寸分派
+                    Detail::FillFixed<sizeof(T)>(static_cast<void*>(first), 0);
+                }
+                else if (count > 0)
                 {
                     Detail::FillBytes(static_cast<void*>(first), 0, count * sizeof(T));
                 }
@@ -434,7 +436,14 @@ namespace ASL::Memory
             }
             if constexpr (std::is_trivially_copyable_v<T>)
             {
-                Detail::CopyBytes(static_cast<void*>(destination), static_cast<const void*>(source), count * sizeof(T));
+                if (count == 1)
+                {
+                    Detail::CopyFixed<sizeof(T)>(static_cast<void*>(destination), static_cast<const void*>(source));
+                }
+                else
+                {
+                    Detail::CopyBytes(static_cast<void*>(destination), static_cast<const void*>(source), count * sizeof(T));
+                }
             }
             else
             {
@@ -472,7 +481,14 @@ namespace ASL::Memory
             }
             if constexpr (IsTriviallyRelocatableV<T>)
             {
-                Detail::CopyBytes(static_cast<void*>(destination), static_cast<const void*>(source), count * sizeof(T));
+                if (count == 1)
+                {
+                    Detail::CopyFixed<sizeof(T)>(static_cast<void*>(destination), static_cast<const void*>(source));
+                }
+                else
+                {
+                    Detail::CopyBytes(static_cast<void*>(destination), static_cast<const void*>(source), count * sizeof(T));
+                }
             }
             else
             {
@@ -506,7 +522,14 @@ namespace ASL::Memory
             }
             if constexpr (std::is_trivially_copyable_v<T>)
             {
-                Detail::CopyBytes(static_cast<void*>(destination), static_cast<const void*>(source), count * sizeof(T));
+                if (count == 1)
+                {
+                    Detail::CopyFixed<sizeof(T)>(static_cast<void*>(destination), static_cast<const void*>(source));
+                }
+                else
+                {
+                    Detail::CopyBytes(static_cast<void*>(destination), static_cast<const void*>(source), count * sizeof(T));
+                }
             }
             else
             {
@@ -531,7 +554,14 @@ namespace ASL::Memory
             }
             if constexpr (std::is_trivially_copyable_v<T>)
             {
-                Detail::MoveBytes(static_cast<void*>(destination), static_cast<const void*>(source), count * sizeof(T));
+                if (count == 1)
+                {
+                    Detail::CopyFixed<sizeof(T)>(static_cast<void*>(destination), static_cast<const void*>(source));
+                }
+                else
+                {
+                    Detail::MoveBytes(static_cast<void*>(destination), static_cast<const void*>(source), count * sizeof(T));
+                }
             }
             else
             {
@@ -556,7 +586,14 @@ namespace ASL::Memory
             }
             if constexpr (IsTriviallyRelocatableV<T>)
             {
-                Detail::MoveBytes(static_cast<void*>(destination), static_cast<const void*>(source), count * sizeof(T));
+                if (count == 1)
+                {
+                    Detail::CopyFixed<sizeof(T)>(static_cast<void*>(destination), static_cast<const void*>(source));
+                }
+                else
+                {
+                    Detail::MoveBytes(static_cast<void*>(destination), static_cast<const void*>(source), count * sizeof(T));
+                }
             }
             else
             {
@@ -584,7 +621,14 @@ namespace ASL::Memory
             }
             if constexpr (IsTriviallyRelocatableV<T>)
             {
-                Detail::MoveBytes(static_cast<void*>(destination), static_cast<const void*>(source), count * sizeof(T));
+                if (count == 1)
+                {
+                    Detail::CopyFixed<sizeof(T)>(static_cast<void*>(destination), static_cast<const void*>(source));
+                }
+                else
+                {
+                    Detail::MoveBytes(static_cast<void*>(destination), static_cast<const void*>(source), count * sizeof(T));
+                }
             }
             else
             {

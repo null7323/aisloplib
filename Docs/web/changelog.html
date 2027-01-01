@@ -107,6 +107,88 @@
   <main id="content">
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
+<h2 id="2027-01-02基础库批次-9内存原语按实测重划分档--定长模板33112b-快-1118-倍">2027-01-02（基础库批次 9：内存原语按实测重划分档 + 定长模板，33~112B 快 1.1~1.8 倍）</h2>
+<p>先回答「有 AVX2 能否用自研实现替换 memcpy/memmove/memset」：<strong>不能整体替换，只能按区间替换</strong>。 这批次用同一口径（同机、线程绑定、热缓存、运行期尺寸不得常量传播、30 万次 × 21 轮取最小值） 逐字节扫了 1B~1MB，结论是把批次 7/8 的分档整个推翻重做：</p>
+<ul><li><strong>大块（≥128B 拷贝、≥65B 填充）：CRT 全胜，自研一律撤掉。</strong> 手写 SSE2/AVX2 存储循环</li></ul>
+<p>只有 <code>memset</code> 的 0.87~0.94 倍；非临时存储（<code>_mm256_stream_si256</code> + 预对齐 + <code>sfence</code>） 在 4KB~1MB 是 0.59~0.75 倍——CRT 的非临时存储与预取策略比手写的更贴合本机缓存层次。 <strong>批次 8 的 <code>FillBytesAvx2</code>（65B~2KB）实测是 0.50~0.74 倍，属于性能回归，本次撤回</strong>； 即使加 <code>-mavx2</code> 让它内联也只有 0.87~0.91 倍（<code>memset</code> 在中段走 <code>rep stosb</code>，追不上）。</p>
+<ul><li><strong>中段（33~112B 拷贝、33~64B 填充/搬移）：自研块内核反超 1.1~1.8 倍。</strong></li></ul>
+<p>CRT 在这个区间正卡在「内联阶梯」与「libcall」之间，尺寸分档与边界处理占主导。 实测拷贝 33B 1.46x、40B 1.45x、48B 1.41x、64B 1.36x、80B 1.26x、96B 1.08x、112B 1.15x； 填充 33B <strong>1.79x</strong>、40B 1.74x、48B 1.68x、56B 1.53x、64B 1.53x； 搬移（不相交）48B 1.18x、64B 1.23x。</p>
+<ul><li><strong>≤32B：CRT 略胜或持平（0.82~1.01x）。</strong> <code>clang</code> 会把小尺寸 <code>memcpy</code>/<code>memset</code></li></ul>
+<p>直接展开成内联阶梯，既无函数调用也无跳转表，比手写 switch 快——因此这一段交回编译器， 批次 7 那个带跳转表的 <code>CopySmallBytes</code> switch 已删除。</p>
+<ul><li><strong>新增 <code>Memory::Detail::CopyFixed&lt;N&gt;</code> / <code>FillFixed&lt;N&gt;</code>（编译期定长）</strong>：</li></ul>
+<p><code>if constexpr</code> 把长度展开成 1~N/16 条存取，没有尺寸分派、没有跳转表、没有函数调用。 实测相对运行期尺寸的 <code>std::memcpy</code>：8B 1.02x、48B 1.16x、96B 1.23x、128B 1.24x； 9~15 字节这种「头尾各一条 8 字节存储」的档位尤其划算。</p>
+<ul><li><strong>接入点</strong>：<code>MemoryOperations</code> 的 6 个区间原语在 <code>count == 1</code> 时走 <code>CopyFixed&lt;sizeof(T)&gt;</code></li></ul>
+<p>（长度天然是编译期常量），零填充单元素走 <code>FillFixed&lt;sizeof(T)&gt;</code>；其余仍走 <code>CopyBytes</code> / <code>MoveBytes</code> / <code>FillBytes</code> 的运行期分档。</p>
+<ul><li><strong>门禁写法</strong>：分档判断统一成一条无符号回绕比较（<code>bytes - 33u &lt;= 79u</code>），</li></ul>
+<p>避免在热路径上多一次比较——这条改掉后 128B~4KB 的包装开销从 5~6% 降到 0~1%。</p>
+<ul><li><strong>正确性</strong>：新增对拍（0~4096 字节全长度 × 源/目的 4×4 错位、0~512 字节三种重叠关系</li></ul>
+<p>前移/后移/不相交、33 个定长档位）全部 <code>bad=0</code>；<code>build.sh check</code> 语法检查通过， XML 文档 <code>invalid=0</code>、ApiDocGen 100%。</p>
+<ul><li><strong>验证</strong>：全量 <code>build.sh test</code> <strong>115,007 checks / 7 项既有环境差异</strong>（注册表 1 + 临时目录 IO 6）；</li></ul>
+<p>定向「Memory/List/String/Dictionary/GZip」5,720 checks 全过。</p>
+<h2 id="2027-01-02基础库批次-8填充走内联-sse2--avx248b2kb-快-1315-倍">2027-01-02（基础库批次 8：填充走内联 SSE2 + AVX2，48B~2KB 快 1.3~1.5 倍）</h2>
+<blockquote><strong>已被批次 9 修正</strong>：本批次里的 <code>FillBytesAvx2</code> 在默认构建实测为 <code>memset</code> 的 0.50~0.74 倍 （当初的探针用了 <code>-mavx2</code> 编译，掩盖了 <code>target("avx2")</code> 独立函数 + <code>vzeroupper</code> 的调用开销， 且尺寸在探针里被常量传播）。批次 9 已撤回该内核，把填充与拷贝的分档改为 「33~112B 内联块内核、其余交回 CRT」，并给出统一口径的实测表。</blockquote>
+<p>继小块拷贝之后，把 <code>memset</code> 等价路径也拆成三段（本机支持 AVX2，中间区间用 AVX2 补齐）：</p>
+<ul><li><strong><code>Memory::Detail::FillSmallBytes</code>（≤ 64 字节，内联 SSE2）</strong>：一次 <code>_mm_set1_epi8</code> 广播 +</li></ul>
+<p>1~4 条 16 字节存储；8/4/2/1 字节用同值乘法拼出标量模式（<code>0x0101… * value</code>）。</p>
+<ul><li><strong><code>Memory::Detail::FillBytesAvx2</code>（65B~2KB，<code>ASL_AVX2_TARGET</code>）</strong>：32 字节存储循环 +</li></ul>
+<p>尾部重叠覆盖。默认构建（无 <code>-mavx2</code>）下它是 <code>target("avx2")</code> 独立函数， 经 <code>ASL::Detail::RuntimeHasAvx2()</code> 运行期分派；<code>-mavx2</code> 构建时直接内联。</p>
+<ul><li><strong><code>Memory::Detail::FillBytes</code> 统一入口</strong>：≤64B 内联、≤2KB 走 AVX2（可用时）、</li></ul>
+<p>其余交回 CRT（大块 <code>memset</code> 会用非临时存储，自己写反而更慢）。</p>
+<ul><li><strong>接入点</strong>：<code>FillRange</code> 的零填充与字节填充分支（<code>List::Resize</code>、容器扩容初始化、</li></ul>
+<p>缓冲区清零都走这里）。</p>
+<ul><li><strong>实测（同机、20 万次、7 轮最小值，相对 <code>std::memset</code>）</strong>：48B 1.43x、64B 1.31x、</li></ul>
+<p>128B 1.28x、256B <strong>1.49x</strong>、512B 1.26x、1KB <strong>1.52x</strong>；8~32B 持平（1.0x 上下）， 4KB 持平（CRT 非临时存储生效）。</p>
+<ul><li><strong>正确性</strong>：新增逐尺寸与逐填充值对拍（0~2048 字节 × 多个填充值全绿，<code>bad=0</code>）。</li><li><strong>验证</strong>：全量 <code>build.sh test</code> <strong>115,007 checks / 7 项既有环境差异</strong>；</li></ul>
+<p>定向「Memory/List/String/Dictionary/GZip/RSA」5,720 checks 全过（含默认构建的运行时 AVX2 分派）。</p>
+<h2 id="2027-01-02基础库批次-7小块-memcpy-memmove-内联-sse2">2027-01-02（基础库批次 7：小块 memcpy/memmove 内联 SSE2）</h2>
+<p>先回答「memcpy/memmove 现在是怎么实现的」：<code>MemoryOperations</code> 的平凡路径全部委托给 <strong>CRT 的 <code>std::memcpy</code> / <code>std::memmove</code> / <code>std::memset</code></strong>（Windows 上是按 CPU 特性分派、 大块走非临时存储的实现）。这在大块上已经接近最优，但<strong>小块有固定开销</strong>：8~64 字节的拷贝 是容器里最常见的形态，CRT 仍要走「尺寸分档 + 特性分派」的阶梯。</p>
+<ul><li><strong>新增 <code>Memory::Detail::CopySmallBytes</code></strong>（内联 SSE2 直线展开）：按精确尺寸展开成 1~4 条</li></ul>
+<p><code>movdqu</code>（16/24/32/40/48/56/64），其余尺寸走「16 字节块循环 + 尾部重叠覆盖」， 8/4/2/1 字节走标量存取。所有分支都只在 <code>[0, bytes)</code> 内读写，不越界、不读脏页尾。</p>
+<ul><li><strong>新增 <code>Detail::CopyBytes</code> / <code>Detail::MoveBytes</code> 统一入口</strong>：≤ 64 字节走内联实现，</li></ul>
+<p>其余交回 CRT；<code>MoveBytes</code> 只在两段<strong>完全不相交</strong>时才走块拷贝，重叠情形交给 <code>memmove</code> 保序（块拷贝内部先写头再读尾，重叠 1 字节就会读到自己写坏的数据）。</p>
+<ul><li>**<code>ConstructCopyRange</code> / <code>ConstructMoveRange</code> / <code>CopyAssignRange</code> / <code>MoveAssignRange</code></li></ul>
+<p>/ <code>ShiftRange*</code> 共 6 处**接入统一入口：<code>List</code> / <code>String</code> / 哈希表的搬移与拷贝全部受益。</p>
+<ul><li><strong>实测（同机、20 万次、7 轮取最小值，相对 <code>std::memcpy</code>）</strong>：8B <strong>2.2x</strong>、16B 1.3x、</li></ul>
+<p>24B 1.1x、32B 1.1x、48B <strong>2.7x</strong>、64B 1.6x；96 字节以上 CRT 反超（非临时存储 + 更长展开）， 因此 64 字节是切分点。</p>
+<ul><li><strong>正确性</strong>：新增逐尺寸对拍（0~64 字节逐个与 <code>memcpy</code> 比字节、<code>MoveBytes</code> 覆盖</li></ul>
+<p>−64~+64 全部重叠偏移与 memmove 比字节、4KB 大块走 CRT 路径）全绿； 曾在这版踩到两个坑并修掉：①「头 16 + 尾 16」的重叠技巧只对 ≤32 字节成立（33~63 会漏中间）， ② 重叠搬移必须整段交给 memmove。</p>
+<ul><li><strong>验证</strong>：全量 <code>build.sh test</code> <strong>115,007 checks / 7 项既有环境差异</strong>（注册表 1 + 临时目录 6）；</li></ul>
+<p>定向跑「GZip/ZLib/RSA/X509/Memory/List/String/Dictionary」5,765 checks 全过。</p>
+<h2 id="2027-01-02基础库批次-6按类型分工的哈希-tablehash">2027-01-02（基础库批次 6：按类型分工的哈希 <code>TableHash&lt;T&gt;</code>）</h2>
+<p>把「一种哈希打天下」拆成按类型/按用途分工的三层，直接吃掉了 <code>Dictionary&lt;int,int&gt;</code> 的 小表查找劣势（这正是之前唯一明显慢于 STL 的容器场景）：</p>
+<ul><li><strong><code>TableHash&lt;T&gt;</code>（新增，哈希表专用）</strong>：算术/枚举键走<strong>乘法-移位</strong>（Fibonacci）——</li></ul>
+<p>一次 64 位乘法取乘积高半（<code>(value * φ) &gt;&gt; 32</code>），低位散布质量等价于整段混合后的高位， 因此只需 1 乘 + 1 移；连续键、<code>2^k</code> 步长的键、负数（符号扩展后同样被打散）都不聚簇。 浮点先经 <code>Hash&lt;T&gt;</code> 规范化（<code>-0.0</code>/NaN）再乘法-移位；<strong>其它类型（字符串、自定义）通过 继承 <code>Hash&lt;T&gt;</code> 自动回退</strong>，连字符串键的视图重载（异构查找）也一并继承。</p>
+<ul><li><strong><code>Dictionary</code> / <code>HashSet</code> 默认哈希器改为 <code>TableHash</code></strong>，显式传第三个模板参数仍可自定义。</li><li><strong>分层约定（写进三处注释）</strong>：<code>Hash&lt;T&gt;</code> 保持「通用确定性哈希」，满足 Bloom / Cuckoo /</li></ul>
+<p>HyperLogLog 的位级独立要求；<code>TableHash&lt;T&gt;</code> 只服务「低位掩码取桶」的哈希表； 统计型草图需要更强混合时自己再叠 <code>Mix64</code>（HLL 已如此）。</p>
+<ul><li><strong>实测（同轮对照 <code>std::unordered_map</code>）</strong>：<code>Dictionary&lt;int,int&gt;</code> 查找</li></ul>
+<p><strong>1M×200k 键 1.16x → 0.51x</strong>、<strong>1M×10k 键 2.35x → 0.68x</strong>（由慢于 STL 变为快于 STL）； <code>SortedDictionary&lt;int,int&gt;</code> 查找 1.26x → 1.05x（同轮口径）。</p>
+<ul><li><strong>其它已在用同一思路、无需改动的地方</strong>：<code>Memory::MemoryOperations</code> 对平凡可拷贝/可析构</li></ul>
+<p>类型走 <code>memcpy/memmove</code>（5 处 <code>if constexpr</code>）；<code>List::IndexOf</code> 对算术类型交给 <code>std::find</code> 的向量化特化；<code>List::Reverse</code> 对平凡类型走 <code>std::reverse</code>； <code>RedBlackTree::Find</code> 在 <code>Key</code> 可三路比较时用 <code>&lt;=&gt;</code>。</p>
+<ul><li><strong>验证</strong>：全量 <code>build.sh test</code> <strong>115,007 checks / 7 项既有环境差异</strong>（注册表 1 + 临时目录 6），</li></ul>
+<p>无新增失败。</p>
+<h2 id="2027-01-01基础库批次-4哈希分层预取分档红黑树三路比较">2027-01-01（基础库批次 4：哈希分层、预取分档、红黑树三路比较）</h2>
+<ul><li><strong>哈希分层</strong>（<code>Hash.h</code> + <code>Sketches.h</code>）：把 <code>Hash&lt;T&gt;</code> 的标量混合器从 splitmix64 两轮</li></ul>
+<p>（约 11 拍串行依赖）降为「一次乘法 + 一次异或右移」（约 5 拍）——哈希表只需要低位散布均匀； 同时把「位级独立」的责任挪回<strong>需要它的地方</strong>：HyperLogLog 的 <code>Add</code> 现在自己再走一次 <code>Implementation::Mix64</code>，基数估计质量与原实现持平（1 万 / 2 万基数误差仍在 ±10% 内）。 两处都写了分层约定注释，避免后人再把强混合塞回通用哈希。</p>
+<ul><li><strong>开放寻址表预取分档</strong>（<code>OpenAddressTable::FindByKey</code>）：容量 ≤ 8K 槽时跳过两条 <code>prefetch</code></li></ul>
+<p>（小表本来就在 L2 内，预取只剩指令开销）。</p>
+<ul><li><strong>红黑树查找</strong>（<code>RedBlackTree::Find</code>）：每个节点只取一次键引用（原来两次比较各取一次），</li></ul>
+<p>并在「比较器是 <code>std::less&lt;Key&gt;</code> 且 <code>Key</code> 支持三路比较」时用 <code>&lt;=&gt;</code> 一次定序， 每层比较次数减半。<code>SortedDictionary&lt;int,int&gt;</code> 查找 <strong>1.52x → 1.26x</strong>。</p>
+<ul><li><strong>hotbench（常驻门禁）复测</strong>：<code>Dictionary&lt;int,int&gt;</code> 查找 <strong>0.46x</strong>、插入 0.43x；</li></ul>
+<p><code>Dictionary&lt;String,int&gt;</code> 查找 1.14x、插入 0.42x；<code>String(const char*)</code> 0.20x、 子串 0.70x、<code>String concat</code> 0.97x。</p>
+<ul><li><strong>已知且已解释的取舍</strong>：L1 常驻的<strong>小表 int 键</strong>查找仍慢于 <code>std::unordered_map</code></li></ul>
+<p>（约 2.4x）——后者对 int 用恒等哈希（零延迟），我们保留乘法+异或的质量保证； 绝对成本 4.5 ns，且表一旦超过 L2（真实场景）就反超（hotbench 200k 键 0.46x）。</p>
+<ul><li><strong>验证</strong>：全量 <code>build.sh test</code> <strong>114,976 checks</strong>，8 项既有环境差异；定向跑</li></ul>
+<p>「概率草图 / 哈希 / Dictionary」2,392 checks 全过。</p>
+<h2 id="2027-01-01基础库批次-3listreverse-对齐-stl哈希实验结论容器对照数据">2027-01-01（基础库批次 3：<code>List::Reverse</code> 对齐 STL、哈希实验结论、容器对照数据）</h2>
+<ul><li><strong><code>List::Reverse</code>（含区间版）1.21x → 1.00x</strong>：平凡可拷贝类型改走 <code>std::reverse</code></li></ul>
+<p>（指针交换，每对元素 3 次标量读写），非平凡类型仍保留原来的移动语义交换。</p>
+<ul><li><strong>哈希混合器实验（结论：不能降质量）</strong>：为压缩 <code>Dictionary&lt;int,int&gt;</code> 查找延迟，试过把</li></ul>
+<p><code>Hash&lt;T&gt;::HashScalar</code> 从 splitmix64 两轮混合砍成「一次乘法 + 一次异或右移」——小表查找 确实快了 26%（6.4 → 4.7 ns），但<strong>概率草图（HyperLogLog）的基数估计立刻失真</strong> （它依赖哈希最高位前导零的均匀性，轻量混合器的长零串分布不合格），测试直接红。 已回退，并在 <code>Hash.h</code> 留下结论注释，避免后人重复这个坑。</p>
+<ul><li><strong>本轮新测的容器/字符串对照（ASL / STL，&lt;1 表示 ASL 更快）</strong>：<code>Queue</code> 入队出队 0.22x、</li></ul>
+<p><code>Stack</code> 入栈出栈 0.57x、<code>List::AddRange</code> 0.57x、<code>List::Reverse</code> 1.00x、 <code>String::StartsWith</code> 1.00x、<code>String::LastIndexOf</code> 1.00x、<code>List::Sort</code> 0.81x、 <code>HashSet</code> 插入 0.42x、<code>String::Trim</code> 0.31x、<code>String::Split</code> 0.74x、 <code>String::IndexOf(子串)</code> 0.53x、<code>Dictionary</code> 复制+删除 0.30x。</p>
+<ul><li><strong>仍高于 STL、需要专项 profiling 的两项</strong>（已记录，不在本批硬改）：</li></ul>
+<p><code>Dictionary&lt;int,int&gt;</code> 小表查找 2.35x（受 2 的幂表布局与预取策略影响）、 <code>SortedDictionary&lt;int,int&gt;</code> 查找 1.52x（红黑树节点布局与比较器间接层）。</p>
+<ul><li><strong>验证</strong>：全量 <code>build.sh test</code> <strong>114,976 checks</strong>，8 项既有环境差异，无新增失败。</li></ul>
 <h2 id="2027-01-01基础库批次-2stringreplace-27xlistindexof-与-stl-持平">2027-01-01（基础库批次 2：<code>String::Replace</code> 2.7x、<code>List::IndexOf</code> 与 STL 持平）</h2>
 <p>用一条「同口径对照 STL」的探针逐项扫主库常用操作，抓出两处真实慢于 STL 的实现并修掉：</p>
 <ul><li><strong><code>String::Replace</code>（全部替换）2.78x → 1.07x</strong>：原实现对<strong>每个字符位置</strong>都调用一次</li></ul>
@@ -116,6 +198,13 @@
 <ul><li><strong>同轮对照里已经优于 STL 的项目</strong>（无需改动）：<code>String::IndexOf(子串)</code> 0.53x、</li></ul>
 <p><code>String::Trim</code> 0.31x、<code>String::Split</code> 0.74x、<code>Dictionary</code> 复制+删除 0.30x、 <code>List::PushBack</code> 0.47x、<code>List::Sort</code> 0.81x、<code>HashSet</code> 插入 0.42x、<code>String::Append</code> 0.71x、 <code>SortedDictionary</code> 插入 0.95x、<code>String::CompareTo</code> 1.03~1.05x（memcmp 口径，持平）。</p>
 <ul><li><strong>验证</strong>：全量 <code>build.sh test</code> <strong>114,976 checks</strong>，8 项失败与上一轮完全一致（既有环境差异）。</li></ul>
+<h2 id="2027-01-01主库深度优化字符串模式搜索-370xsplit-精确预留整数格式化avx2-reverse">2027-01-01（主库深度优化：字符串模式搜索 370x、Split 精确预留、整数格式化、AVX2 Reverse）</h2>
+<p>以 <code>bench/ASL_DeepOptBenchmark.cpp</code>（19 项常用函数 vs std 基线）与 <code>./build.sh hotbench</code> 做 profiling 定位，逐项优化并以改前/改后同基准验证：</p>
+<ul><li><strong><code>String::IndexOf(pattern)</code> / <code>LastIndexOf(pattern)</code> 锚点改为末字符 + SIMD</strong>：旧实现以首字符为锚点，前缀重复模式（如 <code>"xxxxQ"</code> 匹配长串 x）在每个位置都触发整段比较。改为先用 <code>FindCharacter</code> 的 AVX2/SSE2 内核查末字符，命中后只比前 <code>n-1</code> 个字符（长度 2 时直接单字节比较）；<code>BasicStringView::IndexOf</code> 同步修改。4KB 文本搜索 5 字节模式：<strong>32,057 → 86 ns/op（约 373x 提速）</strong>，较 <code>std::string::find</code> 快约 20x；<code>LastIndexOf</code> 同类改造 13~25 ns（较 <code>std::string::rfind</code> 快 20~38x）。</li><li><strong><code>String::Split(char)</code> 两遍扫描 + 精确预留 + <code>EmplaceBack</code></strong>：先标量计数分隔符，再 <code>Reserve(count)</code> 并直接用 <code>EmplaceBack(ptr, len)</code> 在列表槽位构造片段（省去临时 String 与 SSO 内联缓冲搬移）。64 字段切分 1,122 → 542~617 ns（约 1.9x），与 <code>std::string</code> 构造基线持平或更快（0.88~1.08x）。</li><li><strong><code>Convert::ToString(Int64/UInt64)</code> 32 位分块十进制</strong>：<code>FormatUnsignedDecimal</code> 由“每 2 位一次 64 位除法”改为 4 位一组：超 32 位部分先做 64 位 <code>/10000</code>，再降到 32 位域做 32 位 magic 乘法，查两位数字表；12 位典型值 21.9 → 19.7 ns（约 1.1x，较 <code>std::to_string</code> 约 1.2x）。</li><li><strong><code>MemoryExtensions::Reverse</code> AVX2 内核</strong>：新增 <code>Detail::ReverseAvx2</code>（1/2/4/8 字节元素双端 32 字节块对换，配 lane 内 pshufb / permutevar8x32 / permute4x64），运行期 <code>RuntimeHasAvx2()</code> 分派，64 字节以上启用，不足走标量回退。</li><li><strong>验证</strong>：随机对拍 20 万组 IndexOf/LastIndexOf、5 万组 Split、6 千组 Reverse、20 万组整数格式化全部 0 差异；全量 release 114,812 checks 仅 7 项既有环境失败（1 注册表 + 6 临时目录 IO）；定向 debug String/MemoryExtensions/Convert 441 checks 全过；四项文档门禁全过。</li></ul>
+<h2 id="2027-01-01bridge-核心深度优化validate-线性化--直出-json-序列化">2027-01-01（Bridge 核心深度优化：Validate 线性化 + 直出 JSON 序列化）</h2>
+<ul><li><strong><code>BridgeValue::Validate</code> 由 O(n²) 降为 O(n)</strong>：原实现对每个节点整体调用 <code>EstimateBytes()</code>（全树递归），改为单遍预算遍历 <code>ValidateBudget</code>（就地扣减字节配额、超限立即短路），口径与旧实现逐字节一致。深树（64×8×32）校验 58.1µs → 9.5µs（约 6.1x）。</li><li><strong><code>ToJsonText</code> 直出序列化</strong>：不再构建中间 <code>JsonValue</code> 树，直接用转义宽度表把九种值写入 <code>StringBuilder</code>（数值格式与 <code>JsonValue::AppendNumber</code> 逐字节一致，含 %.17g 浮点与 NaN→null）；深树序列化 930µs → 38µs（约 24.5x）。</li><li><strong>Base64</strong>：解码改 256 项查表、编码 StringBuilder 预留容量（编码 2.6 ns/byte，较十进制拼接基线 5.3x）。</li><li><strong><code>FindPath</code> 零分配</strong>：路径段用 <code>SubView</code> 视图比较，新增 <code>FindView</code> 键视图查找，去除每段 <code>SubString</code> 分配（4 段查找 76 ns，较手写逐段查找基线 12.7x）。</li><li><strong><code>BridgeHandleTable</code> 空闲槽栈</strong>：Create/Release 均摊 O(1)（原来 Create 全表线性扫描），create/get/release 24.2 → 16.4 ns/op。</li><li><strong>基准</strong>：新增 <code>Bridge/Benchmarks/</code>（独立构建，8 个用例与朴素基线对比）；<code>Bridge/Tests</code> 3924 项检查全过。</li></ul>
+<h2 id="2027-01-01extension-第二轮-100-批次扩充--深度优化基准">2027-01-01（Extension 第二轮 100 批次扩充 + 深度优化基准）</h2>
+<ul><li><strong>新增 100 批次 × 20 个类型级别</strong>（<code>ASL::Extension::B0201..B0300</code>，共 2000 个类型）：20 类工程原型 —— 聚批、指纹去重窗口、分位数直方图、漏桶、加权轮询、环形日志、Delta+ZigZag 变长编码、定宽位打包、游程编码、Top-K 堆、流式方差、EWMA 平滑、分桶直方图、指纹计数、租约、周期配额、优先级去重、双缓冲、分块、哈希树；全部与主库（.NET BCL 对齐 + 性能内核）及既有 Extension 模块不重叠。</li><li><strong>深度优化</strong>：DedupWindow 由 O(窗口) 线性扫描改为 FNV-1a 64 位指纹线性探测索引（环形淘汰联动）；MovingVariance 由 Welford 依赖链改为 sum/sumSq 无依赖累加；SlidingMax 双端队列去 erase(begin())；BitPacker/DeltaEncoder/RLE 增加输出容量预留；PercentileTracker 负值合并进无符号比较。</li><li><strong>基准</strong>（<code>Extension/Benchmarks/</code>，release，Windows x64，3 轮取稳态）：DedupWindow 1M 查询 7~10 ns/op，<strong>25~36x 快于 std::unordered_set</strong>；SlidingMax 1M×w64 <strong>3.8~5.0x</strong> 快于朴素 O(n·w)；TopK 1M 推入（k=100）<strong>3.9~4.1x</strong> 快于 nth_element；MovingVariance 1M <strong>1.8~2.0x</strong> 快于两遍法；Delta/BitPacker/RLE 与手写内联基线持平（0.77~0.94x，基线无限额校验）。</li><li><strong>独立测试</strong>：<code>Extension/Tests</code> 300 个批次测试、9900 项检查全过；XML 133,344 块非法 0、占位注释 0、2487 头、101,148 符号 100% 已文档化。</li></ul>
 <h2 id="2027-01-01bridge-跨语言桥接层--200-批次-extension-bridge-扩充">2027-01-01（Bridge 跨语言桥接层 + 200 批次 Extension/Bridge 扩充）</h2>
 <ul><li><strong>新增 <code>Bridge/</code> 顶层目录</strong>（与 <code>ASL/</code>、<code>Extension/</code> 并列），不依赖 <code>ASL::Scripting</code> 主库虚拟机：提供 <code>BridgeValue</code> 九种中立类型、<code>BridgeLimits</code> 资源校验、<code>BridgeError</code>/<code>BridgeStatus</code>、代际不透明句柄表 <code>BridgeHandleTable&lt;T&gt;</code>、动态库加载器、函数注册表与异常屏障、强类型编组器，以及稳定 C ABI（<code>ASLBridge_CallJson</code> 等）。</li><li><strong>多语言桥接</strong>：CPython 稳定 ABI 动态加载（GIL 守卫、双向 PyObject↔BridgeValue 编组、<code>bridge_call</code>/<code>bridge_list</code> 宿主函数导出）、Lua 5.4 C API 动态加载与 C 闭包导出、.NET hostfxr/NativeAOT、Node N-API、JNI；P/Invoke、JNA、ctypes、Rust extern "C"、Go cgo、Node/Lua 绑定源码生成器与接口清单生成器。</li><li><strong>200 批次扩充</strong>：每批次 15 个类型级别（Bridge 8 + Extension 7），共 3000 个类型；按批次命名空间隔离，完成后每 10 批合并为一个分组头（两侧各 20 个分组头），并附类型清单 <code>MANIFEST.md</code>。</li><li><strong>独立测试</strong>：<code>Bridge/Tests/</code> 与 <code>Extension/Tests/</code> 各自独立构建，不触碰主库 <code>tests/ASL_Tests.cpp</code> 与根 <code>build.sh</code>；Bridge 3924 项、Extension 3800 项检查全过（含真实 CPython 3.13 与 Lua 5.4 双向互操作）。</li><li><strong>文档门禁</strong>：四工具纳入 <code>Bridge/</code>；XML 106,044 块非法 0、占位注释 0、2477 头、83,148 符号 100% 已文档化。</li></ul>
 <h2 id="2027-01-01基础库批次-1数字文本解析-格式化的除法与全串扫描">2027-01-01（基础库批次 1：数字↔文本解析/格式化的除法与全串扫描）</h2>

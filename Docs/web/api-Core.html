@@ -110,11 +110,11 @@
 <div class="table-wrap"><table><thead><tr><th>指标</th><th>数量</th></tr></thead><tbody>
 <tr><td>头文件</td><td>32</td></tr>
 <tr><td>类型 / 别名</td><td>191</td></tr>
-<tr><td>方法 / 函数</td><td>909</td></tr>
+<tr><td>方法 / 函数</td><td>910</td></tr>
 <tr><td>字段</td><td>74</td></tr>
 <tr><td>枚举值</td><td>223</td></tr>
-<tr><td>符号总数</td><td>1397</td></tr>
-<tr><td>已文档化</td><td>1397</td></tr>
+<tr><td>符号总数</td><td>1398</td></tr>
+<tr><td>已文档化</td><td>1398</td></tr>
 </tbody></table></div>
 <h2 id="头文件">头文件</h2>
 <ul><li><code>ASL/Core/BitCorePerfKernels.h</code></li><li><code>ASL/Core/BitField.h</code></li><li><code>ASL/Core/Core.h</code></li><li><code>ASL/Core/CoreTraits.h</code></li><li><code>ASL/Core/CpuFeatures.h</code></li><li><code>ASL/Core/Delegate.h</code></li><li><code>ASL/Core/EnumArray.h</code></li><li><code>ASL/Core/EnumFlags.h</code></li><li><code>ASL/Core/Expected.h</code></li><li><code>ASL/Core/Features.h</code></li><li><code>ASL/Core/Half.h</code></li><li><code>ASL/Core/Hash.h</code></li><li><code>ASL/Core/IndexRange.h</code></li><li><code>ASL/Core/Interfaces.h</code></li><li><code>ASL/Core/Math.h</code></li><li><code>ASL/Core/MathF.h</code></li><li><code>ASL/Core/NativeHandle.h</code></li><li><code>ASL/Core/PerfKernelCommon.h</code></li><li><code>ASL/Core/StringComparison.h</code></li><li><code>ASL/Core/SystemTypes.h</code></li><li><code>ASL/Core/Traits.h</code></li><li><code>ASL/Core/Tuple.h</code></li><li><code>ASL/Core/Types.h</code></li><li><code>ASL/Core/Utility.h</code></li><li><code>ASL/Core/Version.h</code></li><li><code>Bridge/Core/BridgeCAbi.h</code></li><li><code>Bridge/Core/BridgeDynamicLibrary.h</code></li><li><code>Bridge/Core/BridgeError.h</code></li><li><code>Bridge/Core/BridgeHandleTable.h</code></li><li><code>Bridge/Core/BridgeMarshalling.h</code></li><li><code>Bridge/Core/BridgeRegistry.h</code></li><li><code>Bridge/Core/BridgeValue.h</code></li></ul>
@@ -4674,7 +4674,7 @@
 <h4 id="bridgehandletablecreate方法"><code>BridgeHandleTable::Create</code>（方法）</h4>
 <pre><code class="language-cpp">BridgeHandle Create(T value)</code></pre>
 <p>把对象托管进表并返回不透明句柄。</p>
-<ul><li>参数 <code>value</code>：要托管的对象。</li><li>返回：新的唯一句柄。</li></ul>
+<ul><li>参数 <code>value</code>：要托管的对象。</li><li>返回：新的唯一句柄。</li><li>说明：优先从空闲槽栈取槽，均摊 O(1)；栈空时追加新槽。</li></ul>
 <h4 id="bridgehandletabletryget方法"><code>BridgeHandleTable::TryGet</code>（方法）</h4>
 <pre><code class="language-cpp">T* TryGet(BridgeHandle handle) noexcept</code></pre>
 <p>按句柄读取对象指针。</p>
@@ -5107,6 +5107,10 @@
 <pre><code class="language-cpp">const BridgeValue* Find(const String&amp; key) const noexcept</code></pre>
 <p>查找对象成员。</p>
 <ul><li>参数 <code>key</code>：键名。</li><li>返回：成员值指针；不存在或类型不符时返回 nullptr。</li></ul>
+<h4 id="bridgevaluefindview方法"><code>BridgeValue::FindView</code>（方法）</h4>
+<pre><code class="language-cpp">const BridgeValue* FindView(const StringView&amp; key) const noexcept</code></pre>
+<p>按键视图查找对象成员（热路径零分配）。</p>
+<ul><li>参数 <code>key</code>：键名视图。</li><li>返回：成员值指针；不存在或类型不符时返回 nullptr。</li></ul>
 <h4 id="bridgevaluefindpath方法"><code>BridgeValue::FindPath</code>（方法）</h4>
 <pre><code class="language-cpp">const BridgeValue* FindPath(const String&amp; path) const</code></pre>
 <p>按路径查找嵌套成员（点号分隔；数组用十进制下标）。</p>
@@ -5126,7 +5130,7 @@
 <h4 id="bridgevaluetojsontext方法"><code>BridgeValue::ToJsonText</code>（方法）</h4>
 <pre><code class="language-cpp">String ToJsonText() const</code></pre>
 <p>把值序列化为 JSON 文本（Handle 写为无符号整数）。</p>
-<ul><li>返回：JSON 文本；Bytes 写为 base64 字符串。</li></ul>
+<ul><li>返回：JSON 文本；Bytes 写为 base64 字符串。</li><li>说明：直接写入 StringBuilder，不经中间 JsonValue 树，与 <code>ToJson().ToText(false)</code> 的输出逐字节一致。</li></ul>
 <h4 id="bridgevaluetojson方法"><code>BridgeValue::ToJson</code>（方法）</h4>
 <pre><code class="language-cpp">Serialization::JsonValue ToJson() const</code></pre>
 <p>转换为 ASL JSON 值。</p>
