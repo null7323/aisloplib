@@ -311,24 +311,64 @@ namespace ASL::Runtime
         static char* FormatUnsignedDecimal(char* bufferEnd, UInt64 magnitude) noexcept
         {
             char* cursor = bufferEnd;
-            while (magnitude >= 100)
+            // 四位一组（两位查表两次）：先在 64 位域处理超过 32 位的部分（最多两次），
+            // 再降到 32 位域做 32 位除法——32 位 magic 乘法比 64 位短，且组数减半。
+            // 12 位典型值：1 次 64 位除法 + 1 次 32 位除法 + 3 次查表。
+            while (magnitude > 0xFFFFFFFFULL)
             {
-                const SizeType twoDigits = static_cast<SizeType>(magnitude % 100);
-                magnitude /= 100;
-                cursor -= 2;
-                cursor[0] = Detail::DigitPairs.digits[twoDigits * 2];
-                cursor[1] = Detail::DigitPairs.digits[twoDigits * 2 + 1];
+                const UInt64 chunk = magnitude % 10000ULL;
+                magnitude /= 10000ULL;
+                const SizeType value = static_cast<SizeType>(chunk);
+                const SizeType upper = value / 100u;
+                const SizeType lower = value % 100u;
+                cursor -= 4;
+                cursor[0] = Detail::DigitPairs.digits[upper * 2];
+                cursor[1] = Detail::DigitPairs.digits[upper * 2 + 1];
+                cursor[2] = Detail::DigitPairs.digits[lower * 2];
+                cursor[3] = Detail::DigitPairs.digits[lower * 2 + 1];
             }
-            if (magnitude >= 10)
+            UInt32 low = static_cast<UInt32>(magnitude);
+            while (low >= 10000u)
             {
-                const SizeType twoDigits = static_cast<SizeType>(magnitude);
+                const UInt32 quotient = low / 10000u;
+                const UInt32 chunk = low - quotient * 10000u;
+                low = quotient;
+                const SizeType upper = chunk / 100u;
+                const SizeType lower = chunk % 100u;
+                cursor -= 4;
+                cursor[0] = Detail::DigitPairs.digits[upper * 2];
+                cursor[1] = Detail::DigitPairs.digits[upper * 2 + 1];
+                cursor[2] = Detail::DigitPairs.digits[lower * 2];
+                cursor[3] = Detail::DigitPairs.digits[lower * 2 + 1];
+            }
+            if (low >= 1000u)
+            {
+                const SizeType upper = low / 100u;
+                const SizeType lower = low % 100u;
+                cursor -= 4;
+                cursor[0] = Detail::DigitPairs.digits[upper * 2];
+                cursor[1] = Detail::DigitPairs.digits[upper * 2 + 1];
+                cursor[2] = Detail::DigitPairs.digits[lower * 2];
+                cursor[3] = Detail::DigitPairs.digits[lower * 2 + 1];
+            }
+            else if (low >= 100u)
+            {
+                const SizeType upper = low / 100u;
+                const SizeType lower = low % 100u;
+                cursor -= 3;
+                cursor[0] = static_cast<char>('0' + static_cast<int>(upper));
+                cursor[1] = Detail::DigitPairs.digits[lower * 2];
+                cursor[2] = Detail::DigitPairs.digits[lower * 2 + 1];
+            }
+            else if (low >= 10u)
+            {
                 cursor -= 2;
-                cursor[0] = Detail::DigitPairs.digits[twoDigits * 2];
-                cursor[1] = Detail::DigitPairs.digits[twoDigits * 2 + 1];
+                cursor[0] = Detail::DigitPairs.digits[static_cast<SizeType>(low) * 2];
+                cursor[1] = Detail::DigitPairs.digits[static_cast<SizeType>(low) * 2 + 1];
             }
             else
             {
-                *--cursor = static_cast<char>('0' + static_cast<int>(magnitude));
+                *--cursor = static_cast<char>('0' + static_cast<int>(low));
             }
             return cursor;
         }

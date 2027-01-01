@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MemoryExtensions::SequenceCompareTo（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Buffers.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Buffers.html">Buffers</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>MemoryExtensions::SequenceCompareTo</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Buffers/MemoryExtensions.h</code> · 第 1185 行 · 命名空间 <code>ASL</code></p>
+<h2>签名</h2>
+<pre><code>static Int32 SequenceCompareTo(Collections::Span&lt;T&gt; left, Collections::Span&lt;T&gt; right) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>负 / 零 / 正，语义同 SequenceCompareTo</p><h3>要点</h3><p>调用约定：静态成员，可通过 <code>类型::SequenceCompareTo(...)</code> 直接调用，无需实例。 返回类型：<code>Int32</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>left</code></td><td><code>Collections::Span&lt;T&gt;</code></td><td>参数 left 的含义与约束见语义说明。</td></tr><tr><td><code>right</code></td><td><code>Collections::Span&lt;T&gt;</code></td><td>参数 right 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Int32</code></li>
+<li><strong>返回说明</strong>：返回 <code>Int32</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Buffers/MemoryExtensions.h&quot;
+
+ASL::MemoryExtensions::SequenceCompareTo({}, {});</code></pre>
+<h2>预期结果</h2>
+<p>返回按语义计算得到的数值结果；非法输入时按接口约定返回回退值或错误码。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Buffers/method/MemoryExtensions_AsSpan~fb9589eee6.html">MemoryExtensions::AsSpan</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_AsSpan~88d0b86d11.html">MemoryExtensions::AsSpan</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_AsSpan~b834e66797.html">MemoryExtensions::AsSpan</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_IndexOf~9f38b7401a.html">MemoryExtensions::IndexOf</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_LastIndexOf~d82ceddd33.html">MemoryExtensions::LastIndexOf</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_IndexOfAny~50f96b1f8d.html">MemoryExtensions::IndexOfAny</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_Contains~aa156ba51b.html">MemoryExtensions::Contains</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_Count~a7a52d2227.html">MemoryExtensions::Count</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_IndexOfAnyExcept~0dfd64a104.html">MemoryExtensions::IndexOfAnyExcept</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_ContainsAnyExcept~6d0150244e.html">MemoryExtensions::ContainsAnyExcept</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_IndexOfAnyInRange~205135c63d.html">MemoryExtensions::IndexOfAnyInRange</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_IndexOfAnyExceptInRange~88a8fcecab.html">MemoryExtensions::IndexOfAnyExceptInRange</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_LastIndexOfAnyInRange~f1704e8417.html">MemoryExtensions::LastIndexOfAnyInRange</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_ContainsAnyInRange~4a52996e99.html">MemoryExtensions::ContainsAnyInRange</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_ContainsAnyExceptInRange~5213e7b72f.html">MemoryExtensions::ContainsAnyExceptInRange</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_Replace~5cd0a3a349.html">MemoryExtensions::Replace</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_Replace~ffcc4b1553.html">MemoryExtensions::Replace</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_LastIndexOfAny~d6834f4a82.html">MemoryExtensions::LastIndexOfAny</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_ContainsAny~9d97e70c20.html">MemoryExtensions::ContainsAny</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_SequenceEqual~07bf6772f1.html">MemoryExtensions::SequenceEqual</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_CommonPrefixLength~69059f2e25.html">MemoryExtensions::CommonPrefixLength</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_CommonSuffixLength~1edff5c40a.html">MemoryExtensions::CommonSuffixLength</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_Overlaps~81d1225f86.html">MemoryExtensions::Overlaps</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_SequenceCompareTo~85380b975e.html">MemoryExtensions::SequenceCompareTo</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_StartsWith~f6c282983b.html">MemoryExtensions::StartsWith</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_EndsWith~9c149dc4ae.html">MemoryExtensions::EndsWith</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_Fill~4a7ecc543f.html">MemoryExtensions::Fill</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_Clear~f0cefe740b.html">MemoryExtensions::Clear</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_Reverse~7346c1eb17.html">MemoryExtensions::Reverse</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_CopyTo~c7c8ea5bdb.html">MemoryExtensions::CopyTo</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_ToUpperInvariant~f5d42056b5.html">MemoryExtensions::ToUpperInvariant</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_ToLowerInvariant~b14a1dd85b.html">MemoryExtensions::ToLowerInvariant</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_Trim~1302459455.html">MemoryExtensions::Trim</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_Trim~ae21feb208.html">MemoryExtensions::Trim</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_TrimStart~cc1c9b0c5d.html">MemoryExtensions::TrimStart</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_TrimEnd~2695c4d209.html">MemoryExtensions::TrimEnd</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_Sort~fd8ada54e0.html">MemoryExtensions::Sort</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_Sort~1dca34abcd.html">MemoryExtensions::Sort</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_IsSorted~d247351e1c.html">MemoryExtensions::IsSorted</a> <span class="badge">方法</span></li><li><a href="../../Buffers/method/MemoryExtensions_BinarySearch~12a13de306.html">MemoryExtensions::BinarySearch</a> <span class="badge">方法</span></li><li class="muted">… 另有 3 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

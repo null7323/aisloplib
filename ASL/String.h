@@ -1667,24 +1667,36 @@ namespace ASL
             {
                 return IndexOf(pattern.viewData[0]);
             }
+            // 末字符锚点：先用 SIMD 找 pattern 的最后一个字符，命中后再核对前缀。
+            // 旧实现以首字符为锚点，对 "xxxxQ" 这类前缀重复的模式会在每个位置都
+            // 触发一次 5 字节比较（4KB 文本实测 32µs，是 std::string::find 的 16 倍）；
+            // 末字符通常信息量更大（或直接缺失，只扫一遍就返回）。
             const SizeType limit = viewLength - pattern.viewLength;
-            for (SizeType start = 0; start <= limit; ++start)
+            const SizeType prefixLength = pattern.viewLength - 1;
+            const CharT anchor = pattern.viewData[prefixLength];
+            SizeType start = 0;
+            while (start <= limit)
             {
-                const CharT* candidate = Traits::Find(viewData + start, viewLength - start,
-                                                      pattern.viewData[0]);
+                const CharT* candidate = Traits::Find(viewData + start + prefixLength,
+                                                      viewLength - (start + prefixLength), anchor);
                 if (candidate == nullptr)
                 {
                     return NPos;
                 }
-                start = static_cast<SizeType>(candidate - viewData);
-                if (start > limit)
+                const SizeType anchorPosition = static_cast<SizeType>(candidate - viewData);
+                const SizeType begin = anchorPosition - prefixLength;
+                if (begin > limit)
                 {
                     return NPos;
                 }
-                if (Traits::Compare(viewData + start, pattern.viewData, pattern.viewLength) == 0)
+                const bool prefixMatch = (prefixLength == 1)
+                    ? (viewData[begin] == pattern.viewData[0])
+                    : (Traits::Compare(viewData + begin, pattern.viewData, prefixLength) == 0);
+                if (prefixMatch)
                 {
-                    return start;
+                    return begin;
                 }
+                start = begin + 1;
             }
             return NPos;
         }
@@ -3709,28 +3721,34 @@ namespace ASL
                 return InvalidIndex;
             }
 
-            const CharT first = pattern[0];
             const SizeType limit = textLength - patternLength;
-
+            // 末字符锚点：旧实现以首字符为锚点，前缀重复的模式（如 "xxxxQ" 匹配
+            // 一长串 x）会在每个位置触发整段比较，4KB 文本实测比 std::find 慢 16 倍。
+            // 改为先用 SIMD 查末字符，命中后只比对前 patternLength-1 个字符。
+            const SizeType prefixLength = patternLength - 1;
+            const CharT anchor = pattern[prefixLength];
             SizeType from = start;
             while (from <= limit)
             {
-                // 用 Traits::Find 快速跳过不匹配的首字符
-                const CharT* candidate = Traits::Find(characters + from, textLength - from, first);
+                const CharT* candidate = Traits::Find(characters + from + prefixLength,
+                                                      textLength - (from + prefixLength), anchor);
                 if (candidate == nullptr)
                 {
                     return InvalidIndex;
                 }
-                const SizeType offset = static_cast<SizeType>(candidate - characters);
-                if (offset > limit)
+                const SizeType begin = static_cast<SizeType>(candidate - characters) - prefixLength;
+                if (begin > limit)
                 {
                     return InvalidIndex;
                 }
-                if (Traits::Compare(candidate, pattern, patternLength) == 0)
+                const bool prefixMatch = (prefixLength == 1)
+                    ? (characters[begin] == pattern[0])
+                    : (Traits::Compare(characters + begin, pattern, prefixLength) == 0);
+                if (prefixMatch)
                 {
-                    return offset;
+                    return begin;
                 }
-                from = offset + 1;
+                from = begin + 1;
             }
             return InvalidIndex;
         }
@@ -3776,24 +3794,37 @@ namespace ASL
             }
 
             const SizeType limit = lastAllowed - patternLength + 1;   // 匹配允许的最大起点
-            SizeType searchEnd = limit + 1;   // 首字符的搜索区间 [0, searchEnd)
-            while (searchEnd > 0)
+            // 与 IndexOfSpan 对称：以末字符为锚点反向 SIMD 查找，命中后只比前缀，
+            // 避免前缀重复模式在反向扫描时每个位置都做整段比较。
+            const SizeType lastIndex = patternLength - 1;
+            const SizeType prefixLength = lastIndex;
+            const CharT anchor = pattern[lastIndex];
+            SizeType searchEnd = limit + patternLength;   // 锚点的搜索区间 [0, searchEnd)
+            while (searchEnd > lastIndex)
             {
-                const CharT* found = Traits::FindLast(characters, searchEnd, pattern[0]);
+                const CharT* found = Traits::FindLast(characters, searchEnd, anchor);
                 if (found == nullptr)
                 {
                     return InvalidIndex;
                 }
-                const SizeType candidate = static_cast<SizeType>(found - characters);
-                if (Traits::Compare(characters + candidate, pattern, patternLength) == 0)
-                {
-                    return candidate;
-                }
-                if (candidate == 0)
+                const SizeType anchorPosition = static_cast<SizeType>(found - characters);
+                if (anchorPosition < lastIndex)
                 {
                     return InvalidIndex;
                 }
-                searchEnd = candidate;
+                const SizeType candidate = anchorPosition - lastIndex;
+                const bool prefixMatch = (prefixLength == 1)
+                    ? (characters[candidate] == pattern[0])
+                    : (Traits::Compare(characters + candidate, pattern, prefixLength) == 0);
+                if (prefixMatch)
+                {
+                    return candidate;
+                }
+                if (anchorPosition == 0)
+                {
+                    return InvalidIndex;
+                }
+                searchEnd = anchorPosition;
             }
             return InvalidIndex;
         }
@@ -4319,16 +4350,26 @@ namespace ASL
         [[nodiscard]] Collections::List<BasicString> Split(CharT separator) const
         {
             Collections::List<BasicString> parts;
+            // 先标量计数再精确预留：旧实现靠 PushBack 按几何级数扩容，
+            // 64 段时扩容搬移占了可观比例；标量计数一遍只读一遍内存。
+            SizeType count = 1;
+            for (SizeType i = 0; i < textLength; ++i)
+            {
+                if (characters[i] == separator) { ++count; }
+            }
+            parts.Reserve(count);
             SizeType start = 0;
             for (SizeType i = 0; i < textLength; ++i)
             {
                 if (characters[i] == separator)
                 {
-                    parts.PushBack(SubString(start, i - start));
+                    // EmplaceBack 直接在列表槽位构造：SSO 串的 move 构造仍要
+                    // 拷内联缓冲，省掉临时对象 + 一次搬移。
+                    parts.EmplaceBack(characters + start, i - start);
                     start = i + 1;
                 }
             }
-            parts.PushBack(SubString(start, textLength - start));
+            parts.EmplaceBack(characters + start, textLength - start);
             return parts;
         }
 

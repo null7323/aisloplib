@@ -306,6 +306,100 @@ namespace ASL
 
         template <typename T>
         ASL_AVX2_TARGET
+        /// <summary>AVX2 原地反转数组（1/2/4/8 字节平凡元素，双端 32 字节块对换）。</summary>
+        /// <param name="data">数组首地址。</param>
+        /// <param name="count">元素个数。</param>
+        inline void ReverseAvx2(T* data, SizeType count) noexcept
+        {
+            SizeType left = 0;
+            SizeType right = count;
+            if constexpr (sizeof(T) == 1)
+            {
+                const __m256i mask = _mm256_setr_epi8(
+                    15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0,
+                    15, 14, 13, 12, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 0);
+                while (right - left >= 64)
+                {
+                    const __m256i a = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(reinterpret_cast<const UInt8*>(data) + left));
+                    const __m256i b = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(reinterpret_cast<const UInt8*>(data) + right - 32));
+                    const __m256i ra = _mm256_permute2x128_si256(
+                        _mm256_shuffle_epi8(a, mask), _mm256_shuffle_epi8(a, mask), 0x01);
+                    const __m256i rb = _mm256_permute2x128_si256(
+                        _mm256_shuffle_epi8(b, mask), _mm256_shuffle_epi8(b, mask), 0x01);
+                    _mm256_storeu_si256(
+                        reinterpret_cast<__m256i*>(reinterpret_cast<UInt8*>(data) + left), rb);
+                    _mm256_storeu_si256(
+                        reinterpret_cast<__m256i*>(reinterpret_cast<UInt8*>(data) + right - 32), ra);
+                    left += 32;
+                    right -= 32;
+                }
+            }
+            else if constexpr (sizeof(T) == 2)
+            {
+                const __m256i mask = _mm256_setr_epi8(
+                    14, 15, 12, 13, 10, 11, 8, 9, 6, 7, 4, 5, 2, 3, 0, 1,
+                    14, 15, 12, 13, 10, 11, 8, 9, 6, 7, 4, 5, 2, 3, 0, 1);
+                while (right - left >= 32)
+                {
+                    const __m256i a = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(data + left));
+                    const __m256i b = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(data + right - 16));
+                    const __m256i ra = _mm256_permute2x128_si256(
+                        _mm256_shuffle_epi8(a, mask), _mm256_shuffle_epi8(a, mask), 0x01);
+                    const __m256i rb = _mm256_permute2x128_si256(
+                        _mm256_shuffle_epi8(b, mask), _mm256_shuffle_epi8(b, mask), 0x01);
+                    _mm256_storeu_si256(reinterpret_cast<__m256i*>(data + left), rb);
+                    _mm256_storeu_si256(reinterpret_cast<__m256i*>(data + right - 16), ra);
+                    left += 16;
+                    right -= 16;
+                }
+            }
+            else if constexpr (sizeof(T) == 4)
+            {
+                const __m256i index = _mm256_setr_epi32(7, 6, 5, 4, 3, 2, 1, 0);
+                while (right - left >= 16)
+                {
+                    __m256i a = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(data + left));
+                    __m256i b = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(data + right - 8));
+                    a = _mm256_permutevar8x32_epi32(a, index);
+                    b = _mm256_permutevar8x32_epi32(b, index);
+                    _mm256_storeu_si256(reinterpret_cast<__m256i*>(data + left), b);
+                    _mm256_storeu_si256(reinterpret_cast<__m256i*>(data + right - 8), a);
+                    left += 8;
+                    right -= 8;
+                }
+            }
+            else if constexpr (sizeof(T) == 8)
+            {
+                while (right - left >= 8)
+                {
+                    __m256i a = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(data + left));
+                    __m256i b = _mm256_loadu_si256(
+                        reinterpret_cast<const __m256i*>(data + right - 4));
+                    a = _mm256_permute4x64_epi64(a, 0x1B);
+                    b = _mm256_permute4x64_epi64(b, 0x1B);
+                    _mm256_storeu_si256(reinterpret_cast<__m256i*>(data + left), b);
+                    _mm256_storeu_si256(reinterpret_cast<__m256i*>(data + right - 4), a);
+                    left += 4;
+                    right -= 4;
+                }
+            }
+            for (; left < right; ++left, --right)
+            {
+                T temporary = data[left];
+                data[left] = data[right - 1];
+                data[right - 1] = temporary;
+            }
+        }
+
+        template <typename T>
+        ASL_AVX2_TARGET
         /// <summary>AVX2 原地把等于旧值的元素替换为新值（1/2/4 字节整数）。</summary>
         /// <param name="data">可写数组首地址。</param>
         /// <param name="count">元素个数。</param>
@@ -1260,6 +1354,22 @@ namespace ASL
         /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
         static void Reverse(Collections::Span<T> span) noexcept
         {
+#if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+            if constexpr ((sizeof(T) == 1 || sizeof(T) == 2 || sizeof(T) == 4 || sizeof(T) == 8) &&
+                          std::is_trivially_copyable_v<T>)
+            {
+#if ASL_HAS_AVX2
+                Detail::ReverseAvx2(span.Data(), span.Count());
+                return;
+#else
+                if (span.Count() * sizeof(T) >= 64 && Detail::RuntimeHasAvx2())
+                {
+                    Detail::ReverseAvx2(span.Data(), span.Count());
+                    return;
+                }
+#endif
+            }
+#endif
             for (SizeType i = 0; i < span.Count() / 2; ++i)
             {
                 T temporary = span[i];

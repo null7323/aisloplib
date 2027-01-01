@@ -60,6 +60,16 @@
   `SortedDictionary` 插入 0.95x、`String::CompareTo` 1.03~1.05x（memcmp 口径，持平）。
 - **验证**：全量 `build.sh test` **114,976 checks**，8 项失败与上一轮完全一致（既有环境差异）。
 
+## 2027-01-01（主库深度优化：字符串模式搜索 370x、Split 精确预留、整数格式化、AVX2 Reverse）
+
+以 `bench/ASL_DeepOptBenchmark.cpp`（19 项常用函数 vs std 基线）与 `./build.sh hotbench` 做 profiling 定位，逐项优化并以改前/改后同基准验证：
+
+- **`String::IndexOf(pattern)` / `LastIndexOf(pattern)` 锚点改为末字符 + SIMD**：旧实现以首字符为锚点，前缀重复模式（如 `"xxxxQ"` 匹配长串 x）在每个位置都触发整段比较。改为先用 `FindCharacter` 的 AVX2/SSE2 内核查末字符，命中后只比前 `n-1` 个字符（长度 2 时直接单字节比较）；`BasicStringView::IndexOf` 同步修改。4KB 文本搜索 5 字节模式：**32,057 → 86 ns/op（约 373x 提速）**，较 `std::string::find` 快约 20x；`LastIndexOf` 同类改造 13~25 ns（较 `std::string::rfind` 快 20~38x）。
+- **`String::Split(char)` 两遍扫描 + 精确预留 + `EmplaceBack`**：先标量计数分隔符，再 `Reserve(count)` 并直接用 `EmplaceBack(ptr, len)` 在列表槽位构造片段（省去临时 String 与 SSO 内联缓冲搬移）。64 字段切分 1,122 → 542~617 ns（约 1.9x），与 `std::string` 构造基线持平或更快（0.88~1.08x）。
+- **`Convert::ToString(Int64/UInt64)` 32 位分块十进制**：`FormatUnsignedDecimal` 由“每 2 位一次 64 位除法”改为 4 位一组：超 32 位部分先做 64 位 `/10000`，再降到 32 位域做 32 位 magic 乘法，查两位数字表；12 位典型值 21.9 → 19.7 ns（约 1.1x，较 `std::to_string` 约 1.2x）。
+- **`MemoryExtensions::Reverse` AVX2 内核**：新增 `Detail::ReverseAvx2`（1/2/4/8 字节元素双端 32 字节块对换，配 lane 内 pshufb / permutevar8x32 / permute4x64），运行期 `RuntimeHasAvx2()` 分派，64 字节以上启用，不足走标量回退。
+- **验证**：随机对拍 20 万组 IndexOf/LastIndexOf、5 万组 Split、6 千组 Reverse、20 万组整数格式化全部 0 差异；全量 release 114,812 checks 仅 7 项既有环境失败（1 注册表 + 6 临时目录 IO）；定向 debug String/MemoryExtensions/Convert 441 checks 全过；四项文档门禁全过。
+
 ## 2027-01-01（Bridge 核心深度优化：Validate 线性化 + 直出 JSON 序列化）
 
 - **`BridgeValue::Validate` 由 O(n²) 降为 O(n)**：原实现对每个节点整体调用 `EstimateBytes()`（全树递归），改为单遍预算遍历 `ValidateBudget`（就地扣减字节配额、超限立即短路），口径与旧实现逐字节一致。深树（64×8×32）校验 58.1µs → 9.5µs（约 6.1x）。
