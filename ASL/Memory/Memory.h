@@ -25,6 +25,9 @@
 #if ASL_HAS_SSE2
 #include <emmintrin.h>
 #endif
+#if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+#include <immintrin.h>
+#endif
 
 namespace ASL::Memory
 {
@@ -153,6 +156,134 @@ namespace ASL::Memory
             std::memcpy(destination, source, bytes);
         }
 
+        /// <summary>
+        /// 小块填充（≤ 64 字节）：把同一个字节铺满，SSE2 广播 + 1~4 条 16 字节存储。
+        /// </summary>
+        /// <param name="destination">目标缓冲区。</param>
+        /// <param name="value">要铺满的字节。</param>
+        /// <param name="bytes">字节数，必须 ≤ 64（调用方保证）。</param>
+        /// <remarks>
+        /// 与 <see cref="CopyBytes"/> 同理：容器里「把新元素初始化成同一个值」的小块填充
+        /// （8~64 字节）走 CRT <c>memset</c> 要付尺寸分档开销；这里一次广播 + 少量存储即可。
+        /// </remarks>
+        inline void FillSmallBytes(void* destination, unsigned char value, SizeType bytes) noexcept
+        {
+            unsigned char* dst = static_cast<unsigned char*>(destination);
+#if ASL_HAS_SSE2
+            const __m128i splat = _mm_set1_epi8(static_cast<char>(value));
+            auto block = [&](SizeType offset)
+            { _mm_storeu_si128(reinterpret_cast<__m128i*>(dst + offset), splat); };
+#else
+            auto block = [&](SizeType offset) { std::memset(dst + offset, value, 16); };
+#endif
+            switch (bytes)
+            {
+            case 0: return;
+            case 1: dst[0] = value; return;
+            case 2:
+            {
+                const UInt16 pattern = static_cast<UInt16>(value) * 0x0101u;
+                std::memcpy(dst, &pattern, sizeof(pattern));
+                return;
+            }
+            case 4:
+            {
+                const UInt32 pattern = static_cast<UInt32>(value) * 0x01010101u;
+                std::memcpy(dst, &pattern, sizeof(pattern));
+                return;
+            }
+            case 8:
+            {
+                const UInt64 pattern = static_cast<UInt64>(0x0101010101010101ull) *
+                                       static_cast<UInt64>(value);
+                std::memcpy(dst, &pattern, sizeof(pattern));
+                return;
+            }
+            case 16: block(0); return;
+            case 32: block(0); block(16); return;
+            case 48: block(0); block(16); block(32); return;
+            case 64: block(0); block(16); block(32); block(48); return;
+            default: break;
+            }
+            if (bytes > 16)
+            {
+                SizeType offset = 0;
+                while (offset + 16 <= bytes)
+                {
+                    block(offset);
+                    offset += 16;
+                }
+                if (offset < bytes)
+                {
+                    block(bytes - 16);
+                }
+                return;
+            }
+            // 3 / 5~7 / 9~15：标量直到凑满 8 字节，再用 8 字节铺满尾部。
+            SizeType offset = 0;
+            while (offset < bytes && (bytes - offset) >= 8)
+            {
+                const UInt64 pattern = static_cast<UInt64>(0x0101010101010101ull) *
+                                       static_cast<UInt64>(value);
+                std::memcpy(dst + offset, &pattern, sizeof(pattern));
+                offset += 8;
+            }
+            while (offset < bytes)
+            {
+                dst[offset] = value;
+                ++offset;
+            }
+        }
+
+#if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+        /// <summary>AVX2 填充内核：32 字节存储循环 + 尾部重叠覆盖（仅由 FillBytes 分派调用）。</summary>
+        /// <param name="destination">目标缓冲区。</param>
+        /// <param name="value">要铺满的字节。</param>
+        /// <param name="bytes">字节数，必须 ≥ 32。</param>
+        ASL_AVX2_TARGET
+        inline void FillBytesAvx2(void* destination, unsigned char value, SizeType bytes) noexcept
+        {
+            unsigned char* dst = static_cast<unsigned char*>(destination);
+            const __m256i splat = _mm256_set1_epi8(static_cast<char>(value));
+            SizeType offset = 0;
+            while (offset + 32 <= bytes)
+            {
+                _mm256_storeu_si256(reinterpret_cast<__m256i*>(dst + offset), splat);
+                offset += 32;
+            }
+            if (offset < bytes)
+            {
+                _mm256_storeu_si256(reinterpret_cast<__m256i*>(dst + bytes - 32), splat);
+            }
+        }
+#endif
+
+        /// <summary>字节填充统一入口：≤ 64 字节走内联 SSE2，≤ 2KB 走 AVX2（可用时），其余交给 CRT。</summary>
+        /// <param name="destination">目标缓冲区。</param>
+        /// <param name="value">要铺满的字节。</param>
+        /// <param name="bytes">字节数。</param>
+        /// <remarks>
+        /// 大块填充交回 CRT 是有意的：<c>memset</c> 在超过二级缓存时会切到非临时存储，
+        /// 自己写的循环反而更慢。中间区间（65B~2KB）CRT 的分档开销仍然可观，因此用 AVX2 的
+        /// 32 字节存储循环补齐（<c>ASL_HAS_RUNTIME_AVX2</c> 时按 CPU 能力运行期分派）。
+        /// </remarks>
+        inline void FillBytes(void* destination, unsigned char value, SizeType bytes) noexcept
+        {
+            if (bytes <= 64)
+            {
+                FillSmallBytes(destination, value, bytes);
+                return;
+            }
+#if ASL_HAS_AVX2 || ASL_HAS_RUNTIME_AVX2
+            if (bytes <= 2048 && (ASL_HAS_AVX2 || ::ASL::Detail::RuntimeHasAvx2()))
+            {
+                FillBytesAvx2(destination, value, bytes);
+                return;
+            }
+#endif
+            std::memset(destination, static_cast<int>(value), bytes);
+        }
+
         /// <summary>字节搬移统一入口（允许重叠）：小块走内联 SSE2，其余交给 CRT。</summary>
         /// <param name="destination">目标缓冲区。</param>
         /// <param name="source">源缓冲区。</param>
@@ -252,7 +383,7 @@ namespace ASL::Memory
             {
                 if (count > 0)
                 {
-                    std::memset(static_cast<void*>(first), 0, count * sizeof(T));
+                    Detail::FillBytes(static_cast<void*>(first), 0, count * sizeof(T));
                 }
             }
             else
@@ -276,7 +407,8 @@ namespace ASL::Memory
             {
                 if (count > 0)
                 {
-                    std::memset(static_cast<void*>(first), static_cast<int>(value), count);
+                    Detail::FillBytes(static_cast<void*>(first),
+                                  static_cast<unsigned char>(value), count);
                 }
             }
             else

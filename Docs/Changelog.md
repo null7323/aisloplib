@@ -2,6 +2,26 @@
 
 本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。
 
+## 2027-01-02（基础库批次 8：填充走内联 SSE2 + AVX2，48B~2KB 快 1.3~1.5 倍）
+
+继小块拷贝之后，把 `memset` 等价路径也拆成三段（本机支持 AVX2，中间区间用 AVX2 补齐）：
+
+- **`Memory::Detail::FillSmallBytes`（≤ 64 字节，内联 SSE2）**：一次 `_mm_set1_epi8` 广播 +
+  1~4 条 16 字节存储；8/4/2/1 字节用同值乘法拼出标量模式（`0x0101… * value`）。
+- **`Memory::Detail::FillBytesAvx2`（65B~2KB，`ASL_AVX2_TARGET`）**：32 字节存储循环 +
+  尾部重叠覆盖。默认构建（无 `-mavx2`）下它是 `target("avx2")` 独立函数，
+  经 `ASL::Detail::RuntimeHasAvx2()` 运行期分派；`-mavx2` 构建时直接内联。
+- **`Memory::Detail::FillBytes` 统一入口**：≤64B 内联、≤2KB 走 AVX2（可用时）、
+  其余交回 CRT（大块 `memset` 会用非临时存储，自己写反而更慢）。
+- **接入点**：`FillRange` 的零填充与字节填充分支（`List::Resize`、容器扩容初始化、
+  缓冲区清零都走这里）。
+- **实测（同机、20 万次、7 轮最小值，相对 `std::memset`）**：48B 1.43x、64B 1.31x、
+  128B 1.28x、256B **1.49x**、512B 1.26x、1KB **1.52x**；8~32B 持平（1.0x 上下），
+  4KB 持平（CRT 非临时存储生效）。
+- **正确性**：新增逐尺寸与逐填充值对拍（0~2048 字节 × 多个填充值全绿，`bad=0`）。
+- **验证**：全量 `build.sh test` **115,007 checks / 7 项既有环境差异**；
+  定向「Memory/List/String/Dictionary/GZip/RSA」5,720 checks 全过（含默认构建的运行时 AVX2 分派）。
+
 ## 2027-01-02（基础库批次 7：小块 memcpy/memmove 内联 SSE2）
 
 先回答「memcpy/memmove 现在是怎么实现的」：`MemoryOperations` 的平凡路径全部委托给
