@@ -60,6 +60,15 @@
   `SortedDictionary` 插入 0.95x、`String::CompareTo` 1.03~1.05x（memcmp 口径，持平）。
 - **验证**：全量 `build.sh test` **114,976 checks**，8 项失败与上一轮完全一致（既有环境差异）。
 
+## 2027-01-01（Bridge 核心深度优化：Validate 线性化 + 直出 JSON 序列化）
+
+- **`BridgeValue::Validate` 由 O(n²) 降为 O(n)**：原实现对每个节点整体调用 `EstimateBytes()`（全树递归），改为单遍预算遍历 `ValidateBudget`（就地扣减字节配额、超限立即短路），口径与旧实现逐字节一致。深树（64×8×32）校验 58.1µs → 9.5µs（约 6.1x）。
+- **`ToJsonText` 直出序列化**：不再构建中间 `JsonValue` 树，直接用转义宽度表把九种值写入 `StringBuilder`（数值格式与 `JsonValue::AppendNumber` 逐字节一致，含 %.17g 浮点与 NaN→null）；深树序列化 930µs → 38µs（约 24.5x）。
+- **Base64**：解码改 256 项查表、编码 StringBuilder 预留容量（编码 2.6 ns/byte，较十进制拼接基线 5.3x）。
+- **`FindPath` 零分配**：路径段用 `SubView` 视图比较，新增 `FindView` 键视图查找，去除每段 `SubString` 分配（4 段查找 76 ns，较手写逐段查找基线 12.7x）。
+- **`BridgeHandleTable` 空闲槽栈**：Create/Release 均摊 O(1)（原来 Create 全表线性扫描），create/get/release 24.2 → 16.4 ns/op。
+- **基准**：新增 `Bridge/Benchmarks/`（独立构建，8 个用例与朴素基线对比）；`Bridge/Tests` 3924 项检查全过。
+
 ## 2027-01-01（Extension 第二轮 100 批次扩充 + 深度优化基准）
 
 - **新增 100 批次 × 20 个类型级别**（`ASL::Extension::B0201..B0300`，共 2000 个类型）：20 类工程原型 —— 聚批、指纹去重窗口、分位数直方图、漏桶、加权轮询、环形日志、Delta+ZigZag 变长编码、定宽位打包、游程编码、Top-K 堆、流式方差、EWMA 平滑、分桶直方图、指纹计数、租约、周期配额、优先级去重、双缓冲、分块、哈希树；全部与主库（.NET BCL 对齐 + 性能内核）及既有 Extension 模块不重叠。

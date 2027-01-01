@@ -6,11 +6,11 @@
 |---|---:|
 | 头文件 | 32 |
 | 类型 / 别名 | 191 |
-| 方法 / 函数 | 909 |
+| 方法 / 函数 | 910 |
 | 字段 | 74 |
 | 枚举值 | 223 |
-| 符号总数 | 1397 |
-| 已文档化 | 1397 |
+| 符号总数 | 1398 |
+| 已文档化 | 1398 |
 
 ## 头文件
 
@@ -11718,6 +11718,7 @@ BridgeHandle Create(T value)
 
 - 参数 `value`：要托管的对象。
 - 返回：新的唯一句柄。
+- 说明：优先从空闲槽栈取槽，均摊 O(1)；栈空时追加新槽。
 #### `BridgeHandleTable::TryGet`（方法）
 
 ```cpp
@@ -12799,6 +12800,16 @@ const BridgeValue* Find(const String& key) const noexcept
 
 - 参数 `key`：键名。
 - 返回：成员值指针；不存在或类型不符时返回 nullptr。
+#### `BridgeValue::FindView`（方法）
+
+```cpp
+const BridgeValue* FindView(const StringView& key) const noexcept
+```
+
+按键视图查找对象成员（热路径零分配）。
+
+- 参数 `key`：键名视图。
+- 返回：成员值指针；不存在或类型不符时返回 nullptr。
 #### `BridgeValue::FindPath`（方法）
 
 ```cpp
@@ -12848,6 +12859,7 @@ String ToJsonText() const
 把值序列化为 JSON 文本（Handle 写为无符号整数）。
 
 - 返回：JSON 文本；Bytes 写为 base64 字符串。
+- 说明：直接写入 StringBuilder，不经中间 JsonValue 树，与 `ToJson().ToText(false)` 的输出逐字节一致。
 #### `BridgeValue::ToJson`（方法）
 
 ```cpp

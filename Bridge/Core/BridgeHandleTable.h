@@ -105,27 +105,27 @@ namespace ASL::Bridge
         /// <summary>把对象托管进表并返回不透明句柄。</summary>
         /// <param name="value">要托管的对象。</param>
         /// <returns>新的唯一句柄。</returns>
+        /// <remarks>优先从空闲槽栈取槽，均摊 O(1)；栈空时追加新槽。</remarks>
         [[nodiscard]] BridgeHandle Create(T value)
         {
-            for (SizeType i = 0; i < slots.size(); ++i)
+            SizeType index = 0;
+            if (!freeSlots.empty())
             {
-                if (!slots[i].occupied)
-                {
-                    ++slots[i].generation;
-                    if (slots[i].generation == 0) { slots[i].generation = 1; }
-                    slots[i].object = std::move(value);
-                    slots[i].occupied = true;
-                    ++liveCount;
-                    return BridgeHandle(Encode(i, slots[i].generation));
-                }
+                index = freeSlots.back();
+                freeSlots.pop_back();
             }
-            const SizeType index = slots.size();
-            slots.emplace_back();
-            slots.back().generation = 1;
-            slots.back().object = std::move(value);
-            slots.back().occupied = true;
+            else
+            {
+                index = slots.size();
+                slots.emplace_back();
+            }
+            Slot& slot = slots[index];
+            ++slot.generation;
+            if (slot.generation == 0) { slot.generation = 1; }
+            slot.object = std::move(value);
+            slot.occupied = true;
             ++liveCount;
-            return BridgeHandle(Encode(index, slots.back().generation));
+            return BridgeHandle(Encode(index, slot.generation));
         }
 
         /// <summary>按句柄读取对象指针。</summary>
@@ -170,6 +170,7 @@ namespace ASL::Bridge
             slots[index].occupied = false;
             slots[index].object = T();
             --liveCount;
+            freeSlots.push_back(index);
             return true;
         }
 
@@ -188,8 +189,10 @@ namespace ASL::Bridge
         /// <summary>清空全部对象并递增所有槽的代际。</summary>
         void Clear() noexcept
         {
-            for (Slot& slot : slots)
+            freeSlots.clear();
+            for (SizeType i = 0; i < slots.size(); ++i)
             {
+                Slot& slot = slots[i];
                 if (slot.occupied)
                 {
                     ++slot.generation;
@@ -197,6 +200,7 @@ namespace ASL::Bridge
                     slot.object = T();
                     slot.occupied = false;
                 }
+                freeSlots.push_back(i);
             }
             liveCount = 0;
         }
@@ -236,6 +240,8 @@ namespace ASL::Bridge
 
         /// <summary>全部槽位。</summary>
         std::vector<Slot> slots;
+        /// <summary>空闲槽号栈（LIFO 复用，均摊 O(1) 分配）。</summary>
+        std::vector<SizeType> freeSlots;
         /// <summary>存活句柄计数。</summary>
         SizeType liveCount = 0;
     };

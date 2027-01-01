@@ -388,10 +388,18 @@ namespace ASL::Bridge
         /// <returns>成员值指针；不存在或类型不符时返回 nullptr。</returns>
         [[nodiscard]] const BridgeValue* Find(const String& key) const noexcept
         {
+            return FindView(key.View());
+        }
+
+        /// <summary>按键视图查找对象成员（热路径零分配）。</summary>
+        /// <param name="key">键名视图。</param>
+        /// <returns>成员值指针；不存在或类型不符时返回 nullptr。</returns>
+        [[nodiscard]] const BridgeValue* FindView(const StringView& key) const noexcept
+        {
             if (kind != BridgeValueKind::Object) { return nullptr; }
             for (const Member& member : objectValue)
             {
-                if (member.First == key) { return &member.Second; }
+                if (member.First.View() == key) { return &member.Second; }
             }
             return nullptr;
         }
@@ -411,11 +419,11 @@ namespace ASL::Bridge
                 {
                     if (path[i] == '.') { dot = i; break; }
                 }
-                const String segment = path.SubString(start, dot - start);
+                const auto segment = path.SubView(start, dot - start);
                 if (current == nullptr || segment.IsEmpty()) { return nullptr; }
                 if (current->kind == BridgeValueKind::Object)
                 {
-                    current = current->Find(segment);
+                    current = current->FindView(segment);
                 }
                 else if (current->kind == BridgeValueKind::Array)
                 {
@@ -466,8 +474,99 @@ namespace ASL::Bridge
         /// <returns>全部在限额内返回 true。</returns>
         [[nodiscard]] bool Validate(const BridgeLimits& limits, BridgeError& error) const
         {
-            return ValidateNode(limits, 0, error);
+            SizeType budget = limits.MaxBytes;
+            return ValidateBudget(limits, 0, budget, error);
         }
+
+    private:
+        /// <summary>单遍预算遍历校验：深度、条目数与字节配额一次完成。</summary>
+        /// <param name="limits">资源上限。</param>
+        /// <param name="depth">当前深度。</param>
+        /// <param name="budget">剩余字节预算（就地扣减）。</param>
+        /// <param name="error">错误输出。</param>
+        /// <returns>符合限额返回 true。</returns>
+        /// <remarks>与逐节点 EstimateBytes 的口径一致，但整体复杂度 O(n)，
+        /// 超限时立即短路返回。</remarks>
+        [[nodiscard]] bool ValidateBudget(const BridgeLimits& limits, SizeType depth,
+                                          SizeType& budget, BridgeError& error) const
+        {
+            if (depth > limits.MaxDepth)
+            {
+                error = BridgeError(BridgeStatus::LimitExceeded,
+                                    String("bridge value exceeds depth or byte budget"),
+                                    String("BridgeValue"));
+                return false;
+            }
+            SizeType own = sizeof(BridgeValue);
+            if (kind == BridgeValueKind::String)
+            {
+                own += stringValue.Length();
+                if (stringValue.Length() > limits.MaxStringBytes)
+                {
+                    error = BridgeError(BridgeStatus::LimitExceeded,
+                                        String("string exceeds MaxStringBytes"),
+                                        String("BridgeValue"));
+                    return false;
+                }
+            }
+            else if (kind == BridgeValueKind::Bytes)
+            {
+                own += bytesValue.size();
+                if (bytesValue.size() > limits.MaxStringBytes)
+                {
+                    error = BridgeError(BridgeStatus::LimitExceeded,
+                                        String("byte buffer exceeds MaxStringBytes"),
+                                        String("BridgeValue"));
+                    return false;
+                }
+            }
+            else if (kind == BridgeValueKind::Object)
+            {
+                for (const Member& member : objectValue) { own += member.First.Length(); }
+            }
+            if (own > budget)
+            {
+                error = BridgeError(BridgeStatus::LimitExceeded,
+                                    String("bridge value exceeds depth or byte budget"),
+                                    String("BridgeValue"));
+                return false;
+            }
+            budget -= own;
+            if (kind == BridgeValueKind::Array)
+            {
+                if (arrayValue.size() > limits.MaxEntries)
+                {
+                    error = BridgeError(BridgeStatus::LimitExceeded,
+                                        String("array exceeds MaxEntries"),
+                                        String("BridgeValue"));
+                    return false;
+                }
+                for (const BridgeValue& item : arrayValue)
+                {
+                    if (!item.ValidateBudget(limits, depth + 1, budget, error)) { return false; }
+                }
+            }
+            else if (kind == BridgeValueKind::Object)
+            {
+                if (objectValue.size() > limits.MaxEntries)
+                {
+                    error = BridgeError(BridgeStatus::LimitExceeded,
+                                        String("object exceeds MaxEntries"),
+                                        String("BridgeValue"));
+                    return false;
+                }
+                for (const Member& member : objectValue)
+                {
+                    if (!member.Second.ValidateBudget(limits, depth + 1, budget, error))
+                    {
+                        return false;
+                    }
+                }
+            }
+            return true;
+        }
+
+    public:
 
         /// <summary>按结构相等比较两个值（浮点精确比较）。</summary>
         /// <param name="other">另一个值。</param>
@@ -508,9 +607,13 @@ namespace ASL::Bridge
 
         /// <summary>把值序列化为 JSON 文本（Handle 写为无符号整数）。</summary>
         /// <returns>JSON 文本；Bytes 写为 base64 字符串。</returns>
+        /// <remarks>直接写入 StringBuilder，不经中间 JsonValue 树，与
+        /// <c>ToJson().ToText(false)</c> 的输出逐字节一致。</remarks>
         [[nodiscard]] String ToJsonText() const
         {
-            return ToJson().ToText(false);
+            StringBuilder builder;
+            WriteJsonTo(builder);
+            return builder.ToStringMove();
         }
 
         /// <summary>转换为 ASL JSON 值。</summary>
@@ -624,6 +727,7 @@ namespace ASL::Bridge
             static constexpr char Alphabet[] =
                 "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/";
             StringBuilder builder;
+            builder.Reserve((length + 2u) / 3u * 4u + 4u);
             SizeType i = 0;
             while (i + 3 <= length)
             {
@@ -665,14 +769,11 @@ namespace ASL::Bridge
         {
             output.clear();
             if ((text.Length() & 3u) != 0) { return false; }
+            // 256 项解码表：合法字符给 0..63，其余为 -1（一次查表替代多分支）。
             auto DecodeChar = [](char c) -> Int32
             {
-                if (c >= 'A' && c <= 'Z') { return c - 'A'; }
-                if (c >= 'a' && c <= 'z') { return c - 'a' + 26; }
-                if (c >= '0' && c <= '9') { return c - '0' + 52; }
-                if (c == '+') { return 62; }
-                if (c == '/') { return 63; }
-                return -1;
+                static const SignedByteTable table;
+                return table.values[static_cast<unsigned char>(c)];
             };
             for (SizeType i = 0; i < text.Length(); i += 4)
             {
@@ -714,11 +815,163 @@ namespace ASL::Bridge
         }
 
     private:
+        /// <summary>Base64 解码查表结构。</summary>
+        struct SignedByteTable final
+        {
+            /// <summary>解码表：合法字符 0..63，非法 -1。</summary>
+            Int32 values[256];
+            /// <summary>构造默认解码表。</summary>
+            SignedByteTable() noexcept
+            {
+                for (int i = 0; i < 256; ++i) { values[i] = -1; }
+                for (int i = 0; i < 26; ++i)
+                {
+                    values[static_cast<unsigned char>('A' + i)] = i;
+                    values[static_cast<unsigned char>('a' + i)] = i + 26;
+                }
+                for (int i = 0; i < 10; ++i)
+                {
+                    values[static_cast<unsigned char>('0' + i)] = i + 52;
+                }
+                values[static_cast<unsigned char>('+')] = 62;
+                values[static_cast<unsigned char>('/')] = 63;
+            }
+        };
+
+        /// <summary>按 JSON 转义表写出带引号字符串（与 JsonValue::AppendQuoted 一致）。</summary>
+        /// <param name="builder">目标构造器。</param>
+        /// <param name="text">原始文本。</param>
+        static void AppendJsonQuoted(StringBuilder& builder, const String& text)
+        {
+            builder.Append('"');
+            const UInt8* table = Serialization::JsonValue::EscapeWidthTable();
+            const SizeType length = text.Length();
+            SizeType safeStart = 0;
+            for (SizeType i = 0; i < length; ++i)
+            {
+                const unsigned char code = static_cast<unsigned char>(text[i]);
+                const UInt8 width = table[code];
+                if (width == 1) { continue; }
+                if (i > safeStart)
+                {
+                    builder.Append(text.SubView(safeStart, i - safeStart));
+                }
+                switch (code)
+                {
+                case '"':  builder.Append("\\\""); break;
+                case '\\': builder.Append("\\\\"); break;
+                case '\b': builder.Append("\\b"); break;
+                case '\f': builder.Append("\\f"); break;
+                case '\n': builder.Append("\\n"); break;
+                case '\r': builder.Append("\\r"); break;
+                case '\t': builder.Append("\\t"); break;
+                default:
+                {
+                    static const char digits[] = "0123456789abcdef";
+                    char buffer[6] = { '\\', 'u', '0', '0',
+                                       digits[(code >> 4) & 0xFu],
+                                       digits[code & 0xFu] };
+                    builder.Append(buffer, 6u);
+                    break;
+                }
+                }
+                safeStart = i + 1;
+            }
+            if (length > safeStart)
+            {
+                builder.Append(text.SubView(safeStart, length - safeStart));
+            }
+            builder.Append('"');
+        }
+
+        /// <summary>按 JSON 数值格式写出（与 JsonValue::AppendNumber 一致）。</summary>
+        /// <param name="builder">目标构造器。</param>
+        /// <param name="value">浮点值。</param>
+        static void AppendJsonNumber(StringBuilder& builder, Float64 value)
+        {
+            if (std::isnan(value) || std::isinf(value))
+            {
+                builder.Append("null");
+                return;
+            }
+            if (value == static_cast<Float64>(static_cast<Int64>(value)) &&
+                value >= -9.0e15 && value <= 9.0e15)
+            {
+                builder.Append(static_cast<Int64>(value));
+                return;
+            }
+            char buffer[40];
+            const int written = std::snprintf(buffer, sizeof(buffer), "%.17g", value);
+            builder.Append(buffer, static_cast<SizeType>(written));
+        }
+
+        /// <summary>把当前值递归写成紧凑 JSON 文本。</summary>
+        /// <param name="builder">目标构造器。</param>
+        void WriteJsonTo(StringBuilder& builder) const
+        {
+            switch (kind)
+            {
+            case BridgeValueKind::Null:
+                builder.Append("null");
+                return;
+            case BridgeValueKind::Boolean:
+                builder.Append(booleanValue ? "true" : "false");
+                return;
+            case BridgeValueKind::Integer:
+                builder.Append(integerValue);
+                return;
+            case BridgeValueKind::Float:
+                AppendJsonNumber(builder, floatValue);
+                return;
+            case BridgeValueKind::Handle:
+                builder.Append(handleValue);
+                return;
+            case BridgeValueKind::String:
+                AppendJsonQuoted(builder, stringValue);
+                return;
+            case BridgeValueKind::Bytes:
+                AppendJsonQuoted(builder,
+                                 EncodeBase64(bytesValue.data(), bytesValue.size()));
+                return;
+            case BridgeValueKind::Array:
+            {
+                builder.Append('[');
+                bool first = true;
+                for (const BridgeValue& item : arrayValue)
+                {
+                    if (!first) { builder.Append(','); }
+                    first = false;
+                    item.WriteJsonTo(builder);
+                }
+                builder.Append(']');
+                return;
+            }
+            case BridgeValueKind::Object:
+            {
+                builder.Append('{');
+                bool first = true;
+                for (const Member& member : objectValue)
+                {
+                    if (!first) { builder.Append(','); }
+                    first = false;
+                    AppendJsonQuoted(builder, member.First);
+                    builder.Append(':');
+                    member.Second.WriteJsonTo(builder);
+                }
+                builder.Append('}');
+                return;
+            }
+            default:
+                builder.Append("null");
+                return;
+            }
+        }
+
         /// <summary>把整数文本解析为 Int64（仅允许可选负号和十进制数字）。</summary>
-        /// <param name="text">待解析文本。</param>
+        /// <param name="text">待解析文本视图。</param>
         /// <param name="output">输出整数。</param>
         /// <returns>解析成功返回 true。</returns>
-        static bool ParseDecimal(const String& text, Int64& output) noexcept
+        static bool ParseDecimal(const StringView& text, Int64& output) noexcept
         {
             if (text.IsEmpty()) { return false; }
             SizeType i = 0;
@@ -739,67 +992,6 @@ namespace ASL::Bridge
             return true;
         }
 
-        /// <summary>递归校验节点深度、容器大小与估算字节数。</summary>
-        /// <param name="limits">资源上限。</param>
-        /// <param name="depth">当前深度。</param>
-        /// <param name="error">错误输出。</param>
-        /// <returns>符合限额返回 true。</returns>
-        [[nodiscard]] bool ValidateNode(const BridgeLimits& limits, SizeType depth,
-                                        BridgeError& error) const
-        {
-            if (depth > limits.MaxDepth || EstimateBytes() > limits.MaxBytes)
-            {
-                error = BridgeError(BridgeStatus::LimitExceeded,
-                                    String("bridge value exceeds depth or byte budget"),
-                                    String("BridgeValue"));
-                return false;
-            }
-            if (kind == BridgeValueKind::String &&
-                stringValue.Length() > limits.MaxStringBytes)
-            {
-                error = BridgeError(BridgeStatus::LimitExceeded,
-                                    String("string exceeds MaxStringBytes"),
-                                    String("BridgeValue"));
-                return false;
-            }
-            if (kind == BridgeValueKind::Bytes &&
-                bytesValue.size() > limits.MaxStringBytes)
-            {
-                error = BridgeError(BridgeStatus::LimitExceeded,
-                                    String("byte buffer exceeds MaxStringBytes"),
-                                    String("BridgeValue"));
-                return false;
-            }
-            if (kind == BridgeValueKind::Array)
-            {
-                if (arrayValue.size() > limits.MaxEntries)
-                {
-                    error = BridgeError(BridgeStatus::LimitExceeded,
-                                        String("array exceeds MaxEntries"),
-                                        String("BridgeValue"));
-                    return false;
-                }
-                for (const BridgeValue& item : arrayValue)
-                {
-                    if (!item.ValidateNode(limits, depth + 1, error)) { return false; }
-                }
-            }
-            if (kind == BridgeValueKind::Object)
-            {
-                if (objectValue.size() > limits.MaxEntries)
-                {
-                    error = BridgeError(BridgeStatus::LimitExceeded,
-                                        String("object exceeds MaxEntries"),
-                                        String("BridgeValue"));
-                    return false;
-                }
-                for (const Member& member : objectValue)
-                {
-                    if (!member.Second.ValidateNode(limits, depth + 1, error)) { return false; }
-                }
-            }
-            return true;
-        }
 
         /// <summary>当前类型标签。</summary>
         BridgeValueKind kind;

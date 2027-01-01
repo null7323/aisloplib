@@ -7,8 +7,8 @@
 |---|---:|
 | 模块 | 71 |
 | 头文件 | 2487 |
-| 符号总数 | 101148 |
-| 已文档化 | 101148 |
+| 符号总数 | 101149 |
+| 已文档化 | 101149 |
 | 覆盖率 | 100.00% |
 
 ## 模块索引
@@ -30,7 +30,7 @@
 | [ComponentModel](api-ComponentModel.md) | 7 | 41 | 182 | 16 | 239 | 100.00% |
 | [Compression](api-Compression.md) | 21 | 67 | 325 | 58 | 460 | 100.00% |
 | [Configuration](api-Configuration.md) | 13 | 39 | 206 | 28 | 293 | 100.00% |
-| [Core](api-Core.md) | 32 | 191 | 909 | 74 | 1397 | 100.00% |
+| [Core](api-Core.md) | 32 | 191 | 910 | 74 | 1398 | 100.00% |
 | [Cryptography](api-Cryptography.md) | 73 | 184 | 797 | 152 | 1185 | 100.00% |
 | [Data](api-Data.md) | 51 | 132 | 813 | 70 | 1093 | 100.00% |
 | [Decimal.h](api-Decimal.h.md) | 1 | 21 | 231 | 55 | 311 | 100.00% |

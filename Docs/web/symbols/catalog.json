@@ -1,6 +1,6 @@
 {
  "headers": 2487,
- "symbols": 101148,
+ "symbols": 101149,
  "items": [
   {
    "t": "AgentClient",
@@ -545669,7 +545669,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/BridgeHandleTable_Create~42668c7f28.html",
+   "h": "Core/method/BridgeHandleTable_Create~f232f59bc5.html",
    "d": "把对象托管进表并返回不透明句柄。"
   },
   {
@@ -545709,7 +545709,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/BridgeHandleTable_Contains~fab7c49d71.html",
+   "h": "Core/method/BridgeHandleTable_Contains~aa0257fac8.html",
    "d": "判断句柄当前是否有效。"
   },
   {
@@ -545719,7 +545719,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/BridgeHandleTable_Count~fd7609ea3a.html",
+   "h": "Core/method/BridgeHandleTable_Count~cb4453f4dc.html",
    "d": "取得当前存活对象数量。"
   },
   {
@@ -545729,7 +545729,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/BridgeHandleTable_Clear~2466faa935.html",
+   "h": "Core/method/BridgeHandleTable_Clear~8d4720bff7.html",
    "d": "清空全部对象并递增所有槽的代际。"
   },
   {
@@ -545739,7 +545739,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/BridgeHandleTable_ResolveOrError~35ca7edd53.html",
+   "h": "Core/method/BridgeHandleTable_ResolveOrError~7562666e52.html",
    "d": "按桥接错误约定校验句柄，失败时填写错误对象。"
   },
   {
@@ -546843,13 +546843,23 @@
    "d": "查找对象成员。"
   },
   {
+   "t": "BridgeValue::FindView",
+   "n": "FindView",
+   "s": "BridgeValue",
+   "k": "method",
+   "kl": "方法",
+   "m": "Core",
+   "h": "Core/method/BridgeValue_FindView~c61ec08c98.html",
+   "d": "按键视图查找对象成员（热路径零分配）。"
+  },
+  {
    "t": "BridgeValue::FindPath",
    "n": "FindPath",
    "s": "BridgeValue",
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/BridgeValue_FindPath~8cc633025e.html",
+   "h": "Core/method/BridgeValue_FindPath~acc1e49051.html",
    "d": "按路径查找嵌套成员（点号分隔；数组用十进制下标）。"
   },
   {
@@ -546859,7 +546869,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/BridgeValue_EstimateBytes~718555a547.html",
+   "h": "Core/method/BridgeValue_EstimateBytes~de4997d7dc.html",
    "d": "估算整棵值树占用的字节数（用于限额检查）。"
   },
   {
@@ -546869,7 +546879,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/BridgeValue_Validate~26b629b08e.html",
+   "h": "Core/method/BridgeValue_Validate~87209bf3cf.html",
    "d": "按资源上限校验整棵值树。"
   },
   {
@@ -546879,7 +546889,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/BridgeValue_Equals~6f6cb0a636.html",
+   "h": "Core/method/BridgeValue_Equals~7101efe296.html",
    "d": "按结构相等比较两个值（浮点精确比较）。"
   },
   {
@@ -546889,7 +546899,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/BridgeValue_ToJsonText~2fefa2333f.html",
+   "h": "Core/method/BridgeValue_ToJsonText~37ca441a42.html",
    "d": "把值序列化为 JSON 文本（Handle 写为无符号整数）。"
   },
   {
@@ -546899,7 +546909,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/BridgeValue_ToJson~2eb4cab578.html",
+   "h": "Core/method/BridgeValue_ToJson~d62ab053d9.html",
    "d": "转换为 ASL JSON 值。"
   },
   {
@@ -546909,7 +546919,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/BridgeValue_FromJsonText~35ad181323.html",
+   "h": "Core/method/BridgeValue_FromJsonText~a6c3b68898.html",
    "d": "从 JSON 文本解析 BridgeValue（Bytes 不支持自动还原，保持为 String）。"
   },
   {
@@ -546919,7 +546929,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/BridgeValue_FromJson~31fa7e6a28.html",
+   "h": "Core/method/BridgeValue_FromJson~188f55461a.html",
    "d": "从 ASL JsonValue 转换为 BridgeValue。"
   },
   {
@@ -546929,7 +546939,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/BridgeValue_EncodeBase64~58b7497c47.html",
+   "h": "Core/method/BridgeValue_EncodeBase64~bbd38602c9.html",
    "d": "把字节序列编码为规范 Base64 文本。"
   },
   {
@@ -546939,7 +546949,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/BridgeValue_DecodeBase64~e24b426804.html",
+   "h": "Core/method/BridgeValue_DecodeBase64~b8c40c057c.html",
    "d": "解码规范 Base64 文本（拒绝非法字符与尾位非零）。"
   },
   {
@@ -546949,7 +546959,7 @@
    "k": "method",
    "kl": "方法",
    "m": "Core",
-   "h": "Core/method/BridgeValue_Reset~83bdb4c9a9.html",
+   "h": "Core/method/BridgeValue_Reset~f500d99a7b.html",
    "d": "重置为指定类型并清空旧容器。"
   },
   {
