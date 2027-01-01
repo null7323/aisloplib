@@ -21,8 +21,15 @@
 
 namespace ASL::Collections
 {
+    /// <summary>
+    /// 哈希集合（开放寻址 + 指纹 + 自适应负载因子）。
+    /// </summary>
+    /// <remarks>
+    /// 默认哈希器是 <see cref="ASL::TableHash"/>：集合只按低位掩码取桶，
+    /// 算术/枚举元素因此走「一次乘法 + 一次右移」，字符串等类型自动回退到 `Hash&lt;T&gt;`。
+    /// </remarks>
     template <typename T,
-              typename Hasher = ASL::Hash<T>,
+              typename Hasher = ASL::TableHash<T>,
               typename Equal = ASL::EqualTo<T>,
               typename Allocator = ASL::Memory::DefaultAllocator<T>>
     /// <summary>类型 <c>HashSet</c>：职责与用法见下列公开成员。</summary>

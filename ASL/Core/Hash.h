@@ -384,6 +384,85 @@ namespace ASL
     using DefaultHash = Hash<T>;
 
     // ------------------------------------------------------------------------
+    // TableHash<T>：哈希表专用哈希（按类型选最优混合强度的第二个轴）
+    // ------------------------------------------------------------------------
+    namespace TableHashDetail
+    {
+        /// <summary>
+        /// Fibonacci（multiply-shift）混合：一次乘法，取乘积高半。
+        /// </summary>
+        /// <param name="value">待混合的整数（键的位模式）。</param>
+        /// <returns>混合后的哈希；其低位的散布质量等价于整段混合后的高位。</returns>
+        /// <remarks>
+        /// 哈希表只按**低位掩码**取桶，所以真正需要的是「低位均匀」。对一次 64 位乘法来说，
+        /// 乘积的高 32 位才是充分混合的部分（乘法把低位的差异向上扩散），因此
+        /// <c>(value * φ) &gt;&gt; 32</c> 得到的低位既均匀又便宜：一次乘 + 一次右移。
+        /// 连续键、2^k 步长的键、以及负数（符号扩展进来后同样被乘法打散）都不会聚簇。
+        /// </remarks>
+        [[nodiscard]] inline UInt64 MultiplyShift(UInt64 value) noexcept
+        {
+            return (value * GoldenRatio64) >> 32;
+        }
+    }
+
+    /// <summary>
+    /// 哈希表专用哈希函数对象：默认与 <see cref="Hash"/> 完全一致（继承它的全部重载，
+    /// 包括字符串键的视图重载，异构查找因此照常可用）。
+    /// </summary>
+    /// <remarks>
+    /// 与 `Hash&lt;T&gt;` 的分工：`Hash&lt;T&gt;` 是**通用确定性哈希**，要同时满足统计型结构
+    /// （Bloom / Cuckoo / HyperLogLog 需要位级独立）的强度要求；而哈希表只需要低位散布均匀，
+    /// 因此对算术/枚举类型给出更便宜的乘法-移位实现（见下方约束特化）。
+    /// 字符串、自定义类型仍走 `Hash&lt;T&gt;`——它们本身已经是高质量混合器，没必要再叠一层。
+    /// </remarks>
+    template <typename T>
+    struct TableHash : Hash<T>
+    {
+        /// <summary>完整继承 <see cref="Hash"/> 的重载集合（含视图重载）。</summary>
+        using Hash<T>::operator();
+    };
+
+    /// <summary>算术类型的哈希表哈希：位模式 → 乘法-移位（一次乘法 + 一次右移）。</summary>
+    template <typename T>
+        requires std::is_arithmetic_v<T>
+    struct TableHash<T>
+    {
+        /// <summary>返回算术键的哈希值。</summary>
+        /// <param name="value">键值。</param>
+        /// <returns>哈希值；哈希表按低位掩码取桶。</returns>
+        [[nodiscard]] SizeType operator()(T value) const noexcept
+        {
+            if constexpr (std::is_floating_point_v<T>)
+            {
+                // 浮点先经 Hash<T> 规范化（-0.0 与 +0.0 同哈希、NaN 折叠），再乘法-移位。
+                return static_cast<SizeType>(
+                    TableHashDetail::MultiplyShift(static_cast<UInt64>(Hash<T>{}(value))));
+            }
+            else
+            {
+                // 整型/布尔/字符：位模式直接乘法-移位（有符号值符号扩展后同样被打散）。
+                return static_cast<SizeType>(
+                    TableHashDetail::MultiplyShift(static_cast<UInt64>(value)));
+            }
+        }
+    };
+
+    /// <summary>枚举类型的哈希表哈希：底层整数 → 乘法-移位。</summary>
+    template <typename T>
+        requires std::is_enum_v<T>
+    struct TableHash<T>
+    {
+        /// <summary>返回枚举键的哈希值。</summary>
+        /// <param name="value">键值。</param>
+        /// <returns>哈希值。</returns>
+        [[nodiscard]] SizeType operator()(T value) const noexcept
+        {
+            return static_cast<SizeType>(TableHashDetail::MultiplyShift(
+                static_cast<UInt64>(static_cast<std::underlying_type_t<T>>(value))));
+        }
+    };
+
+    // ------------------------------------------------------------------------
     // 常用类型特化
     // ------------------------------------------------------------------------
 

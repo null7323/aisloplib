@@ -28,9 +28,18 @@
 
 namespace ASL::Collections
 {
+    /// <summary>
+    /// 键值字典（开放寻址 + 指纹 + 自适应负载因子）。
+    /// </summary>
+    /// <remarks>
+    /// 默认哈希器是 <see cref="ASL::TableHash"/> 而不是 <see cref="ASL::Hash"/>：
+    /// 哈希表只按低位掩码取桶，算术/枚举键因此可以走「一次乘法 + 一次右移」的
+    /// 乘法-移位混合（比通用混合器少一半串行延迟），字符串等类型自动回退到 `Hash&lt;Key&gt;`。
+    /// 需要统计型强混合（或自定义分布）时显式传第三个模板参数即可。
+    /// </remarks>
     template <typename Key,
               typename T,
-              typename Hasher = ASL::Hash<Key>,
+              typename Hasher = ASL::TableHash<Key>,
               typename Equal = ASL::EqualTo<Key>,
               typename Allocator = ASL::Memory::DefaultAllocator<ASL::Pair<Key, T>>>
     /// <summary>类型 <c>Dictionary</c>：职责与用法见下列公开成员。</summary>
