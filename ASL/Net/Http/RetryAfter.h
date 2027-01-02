@@ -206,7 +206,7 @@ namespace ASL::Net::Http
             HttpRetryAfter result;
             if (!TryParse(text, result))
             {
-                Runtime::ThrowHelper::ThrowArgument("invalid Retry-After header value", "text");
+                Runtime::ThrowHelpers::ThrowArgument("invalid Retry-After header value", "text");
             }
             return result;
         }

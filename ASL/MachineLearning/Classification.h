@@ -70,7 +70,7 @@ namespace ASL::MachineLearning
         {
             if (rows_.IsEmpty())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("KNearestNeighborsModel is not fitted");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("KNearestNeighborsModel is not fitted");
             }
             SizeType k = neighbors < 1 ? 1 : neighbors;
             if (k > rows_.Count()) { k = rows_.Count(); }
@@ -140,7 +140,7 @@ namespace ASL::MachineLearning
             columns_ = data.FeatureCount();
             if (rows == 0 || columns_ == 0)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("GaussianNaiveBayesModel needs training rows");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("GaussianNaiveBayesModel needs training rows");
             }
             classes_ = MlDataView::Row();
             std::vector<SizeType> classIndex(rows, 0);
@@ -204,7 +204,7 @@ namespace ASL::MachineLearning
         {
             if (classes_.IsEmpty() || row.Count() != columns_)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("GaussianNaiveBayesModel is not fitted");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("GaussianNaiveBayesModel is not fitted");
             }
             Float64 bestScore = 0.0;
             Float64 bestLabel = 0.0;
@@ -422,7 +422,7 @@ namespace ASL::MachineLearning
         {
             if (data.IsEmpty())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("DecisionTreeClassifier needs training rows");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("DecisionTreeClassifier needs training rows");
             }
             nodes_.clear();
             depth_ = 0;
@@ -438,7 +438,7 @@ namespace ASL::MachineLearning
         {
             if (nodes_.empty())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("DecisionTreeClassifier is not fitted");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("DecisionTreeClassifier is not fitted");
             }
             Int64 current = 0;
             while (!nodes_[static_cast<SizeType>(current)].Leaf)

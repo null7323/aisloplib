@@ -2465,7 +2465,7 @@ namespace ASL::Xml::Schema
         XmlElement* root = document.DocumentElement();
         if (root == nullptr)
         {
-            throw XmlSchemaException(String("XSD document has no root element."));
+            Runtime::ThrowHelper::Throw<XmlSchemaException>(String("XSD document has no root element."));
         }
 
         XmlSchema schema;

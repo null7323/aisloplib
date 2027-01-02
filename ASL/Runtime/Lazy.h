@@ -168,7 +168,7 @@ namespace ASL
         {
             if (!factory)
             {
-                Runtime::ThrowHelper::ThrowArgumentNull("valueFactory");
+                Runtime::ThrowHelpers::ThrowArgumentNull("valueFactory");
             }
         }
 

@@ -167,7 +167,7 @@ namespace ASL::Mathematics::Numerical
         static_assert(std::is_floating_point_v<T>, "Trapezoid requires a floating-point type.");
         if (intervals == 0)
         {
-            Runtime::ThrowHelper::ThrowArgument("At least one interval is required.", "intervals");
+            Runtime::ThrowHelpers::ThrowArgument("At least one interval is required.", "intervals");
         }
         const T step = (upper - lower) / static_cast<T>(intervals);
         T total = (function(lower) + function(upper)) / T(2);
@@ -190,7 +190,7 @@ namespace ASL::Mathematics::Numerical
         static_assert(std::is_floating_point_v<T>, "Simpson requires a floating-point type.");
         if (intervals < 2)
         {
-            Runtime::ThrowHelper::ThrowArgument("At least two intervals are required.", "intervals");
+            Runtime::ThrowHelpers::ThrowArgument("At least two intervals are required.", "intervals");
         }
         if ((intervals % 2) != 0) { ++intervals; }
         const T step = (upper - lower) / static_cast<T>(intervals);
@@ -311,7 +311,7 @@ namespace ASL::Mathematics::Numerical
         static_assert(std::is_floating_point_v<T>, "GaussLegendre requires a floating-point type.");
         if (order == 0 || order > 32)
         {
-            Runtime::ThrowHelper::ThrowArgument("Order must be in [1, 32].", "order");
+            Runtime::ThrowHelpers::ThrowArgument("Order must be in [1, 32].", "order");
         }
         const T halfLength = (upper - lower) / T(2);
         const T middle = (lower + upper) / T(2);
@@ -365,7 +365,7 @@ namespace ASL::Mathematics::Numerical
         static_assert(std::is_floating_point_v<T>, "Euler requires a floating-point type.");
         if (steps == 0)
         {
-            Runtime::ThrowHelper::ThrowArgument("At least one step is required.", "steps");
+            Runtime::ThrowHelpers::ThrowArgument("At least one step is required.", "steps");
         }
         const T step = (endTime - initialTime) / static_cast<T>(steps);
         Collections::List<OdePoint<T>> trajectory;
@@ -396,7 +396,7 @@ namespace ASL::Mathematics::Numerical
         static_assert(std::is_floating_point_v<T>, "RungeKutta4 requires a floating-point type.");
         if (steps == 0)
         {
-            Runtime::ThrowHelper::ThrowArgument("At least one step is required.", "steps");
+            Runtime::ThrowHelpers::ThrowArgument("At least one step is required.", "steps");
         }
         const T step = (endTime - initialTime) / static_cast<T>(steps);
         Collections::List<OdePoint<T>> trajectory;
@@ -477,7 +477,7 @@ namespace ASL::Mathematics::Numerical
         static_assert(std::is_floating_point_v<T>, "DormandPrince requires a floating-point type.");
         if (!(tolerance > T(0)))
         {
-            Runtime::ThrowHelper::ThrowArgument("Tolerance must be positive.", "tolerance");
+            Runtime::ThrowHelpers::ThrowArgument("Tolerance must be positive.", "tolerance");
         }
 
         const T span = endTime - initialTime;
@@ -546,7 +546,7 @@ namespace ASL::Mathematics::Numerical
         if (fUpper == T(0)) { return upper; }
         if ((fLower < T(0)) == (fUpper < T(0)))
         {
-            Runtime::ThrowHelper::ThrowArgument("Bisection requires a sign change on [lower, upper].", "lower");
+            Runtime::ThrowHelpers::ThrowArgument("Bisection requires a sign change on [lower, upper].", "lower");
         }
         T middle = (lower + upper) / T(2);
         for (SizeType iteration = 0; iteration < maxIterations; ++iteration)
@@ -568,7 +568,7 @@ namespace ASL::Mathematics::Numerical
             }
         }
         // ThrowInvalidOperation 是 [[noreturn]]，这里不能再写 return（会触发 C4702）
-        Runtime::ThrowHelper::ThrowInvalidOperation("Bisection did not converge within maxIterations.");
+        Runtime::ThrowHelpers::ThrowInvalidOperation("Bisection did not converge within maxIterations.");
     }
 
     template <typename TFunction, typename TDerivative, typename T>
@@ -589,7 +589,7 @@ namespace ASL::Mathematics::Numerical
             const T slope = derivative(x);
             if (slope == T(0))
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("Newton derivative is zero.");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("Newton derivative is zero.");
             }
             const T next = x - function(x) / slope;
             if (Absolute(next - x) <= tolerance)
@@ -598,6 +598,6 @@ namespace ASL::Mathematics::Numerical
             }
             x = next;
         }
-        Runtime::ThrowHelper::ThrowInvalidOperation("Newton did not converge within maxIterations.");
+        Runtime::ThrowHelpers::ThrowInvalidOperation("Newton did not converge within maxIterations.");
     }
 }  // namespace ASL::Mathematics::Numerical

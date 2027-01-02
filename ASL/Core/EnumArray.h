@@ -145,7 +145,7 @@ namespace ASL
             const SizeType index = IndexOf(key);
             if (index >= N)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("key");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("key");
             }
             return values[index];
         }
@@ -158,7 +158,7 @@ namespace ASL
             const SizeType index = IndexOf(key);
             if (index >= N)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("key");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("key");
             }
             return values[index];
         }

@@ -131,7 +131,7 @@ namespace ASL::Mathematics
         {
             if (values.Count() < minimum)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("values");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("values");
             }
         }
 
@@ -141,7 +141,7 @@ namespace ASL::Mathematics
         {
             if (!(value > ScalarTraits<T>::Zero() && value <= ScalarTraits<T>::One()))
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("smoothing rate");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("smoothing rate");
             }
         }
 
@@ -156,7 +156,7 @@ namespace ASL::Mathematics
             RequireSize(values, 1);
             if (window == 0 || window > values.Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("window");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("window");
             }
             Collections::List<T> result;
             T sum = ScalarTraits<T>::Zero();
@@ -232,7 +232,7 @@ namespace ASL::Mathematics
         {
             if (seasonLength < 2 || values.Count() < 2 * seasonLength)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("seasonLength");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("seasonLength");
             }
             RequireRate(alpha);
             RequireRate(beta);
@@ -298,7 +298,7 @@ namespace ASL::Mathematics
             RequireSize(values, 2);
             if (maxLag >= values.Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("maxLag");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("maxLag");
             }
             T mean = ScalarTraits<T>::Zero();
             for (SizeType i = 0; i < values.Count(); ++i) { mean += values[i]; }
@@ -338,7 +338,7 @@ namespace ASL::Mathematics
             RequireSize(values, 1);
             if (order >= values.Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("order");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("order");
             }
             std::vector<T> current;
             current.reserve(values.Count());
@@ -366,7 +366,7 @@ namespace ASL::Mathematics
         {
             if (seasonLength < 2 || values.Count() < 2 * seasonLength)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("seasonLength");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("seasonLength");
             }
             std::vector<T> sums(seasonLength, ScalarTraits<T>::Zero());
             std::vector<SizeType> counts(seasonLength, 0);

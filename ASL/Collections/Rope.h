@@ -67,7 +67,7 @@
 //  异常约定（与 ASL 容器一致）
 //  --------------------------------------------------------------------------
 //  * At / Insert / Erase / Replace / SubString 的 position 超出
-//    [0, Length()] 时抛 Runtime::ThrowHelper::ThrowArgumentOutOfRange；
+//    [0, Length()] 时抛 Runtime::ThrowHelpers::ThrowArgumentOutOfRange；
 //  * Erase / Replace 的 count 超过"从 position 到末尾"的长度时**裁剪**，
 //    不抛异常（与 GapBuffer::Delete 的约定一致，便于写"删到行尾"这类代码）；
 //  * SubString 的 count 同样裁剪；SubString(0, 0) 返回空串；
@@ -651,7 +651,7 @@ namespace ASL::Collections
         {
             if (!root || index >= root->total)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
 
             const Implementation::RopeNode* node = root.get();
@@ -742,7 +742,7 @@ namespace ASL::Collections
             const SizeType length = Length();
             if (position > length)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("position");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("position");
             }
             if (text.Length() == 0) { return; }
 
@@ -779,7 +779,7 @@ namespace ASL::Collections
             const SizeType length = Length();
             if (position > length)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("position");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("position");
             }
             if (count == 0 || position == length) { return; }
 
@@ -806,7 +806,7 @@ namespace ASL::Collections
             const SizeType length = Length();
             if (position > length)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("position");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("position");
             }
 
             const SizeType remaining = length - position;
@@ -876,7 +876,7 @@ namespace ASL::Collections
             const SizeType length = Length();
             if (position > length)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("position");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("position");
             }
 
             const SizeType remaining = length - position;

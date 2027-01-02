@@ -254,7 +254,7 @@ namespace ASL::MachineLearning
             const SizeType columns = features.Count();
             if (layers_.IsEmpty() || columns != layers_[0].inputs)
             {
-                Runtime::ThrowHelper::ThrowArgument(
+                Runtime::ThrowHelpers::ThrowArgument(
                     "NeuralNetworkModel feature dimension mismatch", "features");
             }
             std::vector<Float64> current(columns, 0.0);
@@ -451,12 +451,12 @@ namespace ASL::MachineLearning
             const SizeType columns = data.FeatureCount();
             if (rows == 0 || columns == 0)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation(
+                Runtime::ThrowHelpers::ThrowInvalidOperation(
                     "NeuralNetworkModel needs training rows");
             }
             if (options.Task == NeuralTaskKind::Classification && options.ClassCount < 2)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("ClassCount must be >= 2");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("ClassCount must be >= 2");
             }
             options_ = options;
             lossHistory_.Clear();
@@ -714,7 +714,7 @@ namespace ASL::MachineLearning
         {
             if (fitted_ == false)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("NeuralNetworkModel is not fitted");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("NeuralNetworkModel is not fitted");
             }
             std::vector<std::vector<Float64>> activations;
             std::vector<std::vector<Float64>> preActivations;
@@ -742,7 +742,7 @@ namespace ASL::MachineLearning
         {
             if (fitted_ == false)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("NeuralNetworkModel is not fitted");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("NeuralNetworkModel is not fitted");
             }
             if (output == nullptr || scratch == nullptr || layers_.IsEmpty()) { return false; }
             const SizeType outputWidth = layers_[layers_.Count() - 1].outputs;

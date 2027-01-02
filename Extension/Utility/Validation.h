@@ -288,7 +288,7 @@ namespace ASL::Utility
         {
             if (!errors_.IsEmpty())
             {
-                Runtime::ThrowHelper::ThrowArgument("validation failed", "value");
+                Runtime::ThrowHelpers::ThrowArgument("validation failed", "value");
             }
         }
     };

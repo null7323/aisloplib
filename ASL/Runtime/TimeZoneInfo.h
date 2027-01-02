@@ -121,12 +121,12 @@ namespace ASL
         {
             if (zoneId.IsEmpty())
             {
-                Runtime::ThrowHelper::ThrowArgumentNull("id");
+                Runtime::ThrowHelpers::ThrowArgumentNull("id");
             }
             if (baseUtcOffset.Ticks() <= -TimeSpan::TicksPerDay ||
                 baseUtcOffset.Ticks() >= TimeSpan::TicksPerDay)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("baseUtcOffset");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("baseUtcOffset");
             }
             return TimeZoneInfo(zoneId, display, standard, baseUtcOffset.Ticks(), false);
         }
@@ -162,7 +162,7 @@ namespace ASL
                                             String("Custom Standard Time"));
             }
 
-            Runtime::ThrowHelper::ThrowArgument("The time zone ID was not found on the local computer.", "id");
+            Runtime::ThrowHelpers::ThrowArgument("The time zone ID was not found on the local computer.", "id");
         }
 
         /// <summary>系统时区列表：本实现只提供 UTC 与带固定偏移的 UTC±HH:MM 全集</summary>
@@ -275,7 +275,7 @@ namespace ASL
         {
             if (value.Kind() == DateTimeKind::Local)
             {
-                Runtime::ThrowHelper::ThrowArgument("The UTC time zone cannot be converted.", "dateTime");
+                Runtime::ThrowHelpers::ThrowArgument("The UTC time zone cannot be converted.", "dateTime");
             }
             Int64 utcTicks = value.Ticks();
             Int64 offset = destination.systemLocal ? LocalOffsetTicksAt(utcTicks)
@@ -292,7 +292,7 @@ namespace ASL
         {
             if (value.Kind() == DateTimeKind::Utc)
             {
-                Runtime::ThrowHelper::ThrowArgument("The UTC time zone cannot be converted.", "dateTime");
+                Runtime::ThrowHelpers::ThrowArgument("The UTC time zone cannot be converted.", "dateTime");
             }
             Int64 offset = source.systemLocal ? LocalOffsetTicksAt(value.Ticks())
                                               : source.baseUtcOffsetTicks;

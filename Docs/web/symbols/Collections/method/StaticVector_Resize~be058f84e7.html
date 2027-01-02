@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StaticVector::Resize（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Collections.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Collections.html">Collections</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>StaticVector::Resize</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Collections/StaticVector.h</code> · 第 298 行 · 命名空间 <code>ASL::Collections</code></p>
+<h2>签名</h2>
+<pre><code>void Resize(SizeType newCount)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>调整元素个数（新增元素要求 T 可默认构造）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>StaticVector</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>newCount</code></td><td><code>SizeType</code></td><td>新的元素个数。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回计数、长度或容量；空对象返回 0。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Collections/StaticVector.h&quot;
+
+using ExampleType = ASL::Collections::StaticVector;
+ExampleType instance{};
+instance.Resize(1);</code></pre>
+<h2>预期结果</h2>
+<p>返回计数、长度或容量；空对象返回 0。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Collections/method/StaticVector_StaticVector~e05da83205.html">StaticVector::StaticVector</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_StaticVector~a1f42539f6.html">StaticVector::StaticVector</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_StaticVector~0622d81b95.html">StaticVector::StaticVector</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_StaticVector~26ecd335f7.html">StaticVector::StaticVector</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_-StaticVector~f6492d0d9d.html">StaticVector::~StaticVector</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_operator~2e3ff45918.html">StaticVector::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_operator~5fe2a2337d.html">StaticVector::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/field/StaticVector_CapacityValue~da30378e95.html">StaticVector::CapacityValue</a> <span class="badge">字段</span></li><li><a href="../../Collections/method/StaticVector_MaxCapacity~03ca5ba1f8.html">StaticVector::MaxCapacity</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_Count~606a1dd80d.html">StaticVector::Count</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_CapacityCount~58eac9190e.html">StaticVector::CapacityCount</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_IsEmpty~467a538a7a.html">StaticVector::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_IsFull~9fbba53fa2.html">StaticVector::IsFull</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_Data~80ac467166.html">StaticVector::Data</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_Data~354e92620e.html">StaticVector::Data</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_Begin~e33d5fa137.html">StaticVector::Begin</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_End~f15c2f7884.html">StaticVector::End</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_Begin~5aa6b601ce.html">StaticVector::Begin</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_End~1815b998b8.html">StaticVector::End</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_operator~29edda9080.html">StaticVector::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_operator~2b4e4cfab0.html">StaticVector::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_At~ba4e895595.html">StaticVector::At</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_Front~751f13a534.html">StaticVector::Front</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_Back~fca6da5de6.html">StaticVector::Back</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_EmplaceBack~0192ac3cc9.html">StaticVector::EmplaceBack</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_PushBack~5d12779c1c.html">StaticVector::PushBack</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_PushBack~de63b62f09.html">StaticVector::PushBack</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_push_back~2e9201b1b3.html">StaticVector::push_back</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_push_back~4d07dfc465.html">StaticVector::push_back</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_emplace_back~1f8504e69b.html">StaticVector::emplace_back</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_size~812d147ed2.html">StaticVector::size</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_empty~4ba2c5d6cd.html">StaticVector::empty</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_PopBack~b8dbbb30fe.html">StaticVector::PopBack</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_Clear~4e84b0432b.html">StaticVector::Clear</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_Resize~be058f84e7.html">StaticVector::Resize</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_AsSpan~c3dae732d8.html">StaticVector::AsSpan</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/StaticVector_AsSpan~4ca6a7002a.html">StaticVector::AsSpan</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

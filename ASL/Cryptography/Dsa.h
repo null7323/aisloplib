@@ -129,7 +129,7 @@ namespace ASL::Cryptography
             Mathematics::BigInt inverse;
             if (!Mathematics::BigInt::TryModularInverse(value, modulus, inverse))
             {
-                throw Runtime::InvalidOperationException(String("DSA: modular inverse does not exist."));
+                Runtime::ThrowHelper::Throw<Runtime::InvalidOperationException>(String("DSA: modular inverse does not exist."));
             }
             inverse = inverse.Modulo(modulus);
             if (inverse.Sign() < 0)
@@ -192,7 +192,7 @@ namespace ASL::Cryptography
         {
             if (source.P.IsZero() || source.Q.IsZero() || source.G.IsZero())
             {
-                throw Runtime::ArgumentException(String("DSA: p, q and g are required."));
+                Runtime::ThrowHelper::Throw<Runtime::ArgumentException>(String("DSA: p, q and g are required."));
             }
             parameters = source;
             hasPrivateKey = !source.X.IsZero();
@@ -233,7 +233,7 @@ namespace ASL::Cryptography
             const SizeType qBits = (keySizeBits <= 1024) ? 160 : 256;
             if (keySizeBits < 512 || keySizeBits > 4096)
             {
-                throw Runtime::ArgumentOutOfRangeException(
+                Runtime::ThrowHelper::Throw<Runtime::ArgumentOutOfRangeException>(
                     String("DSA key size must be within [512, 4096]."));
             }
 
@@ -297,7 +297,7 @@ namespace ASL::Cryptography
             }
             if (g == Mathematics::BigInt(1))
             {
-                throw Runtime::InvalidOperationException(String("DSA: failed to find a generator."));
+                Runtime::ThrowHelper::Throw<Runtime::InvalidOperationException>(String("DSA: failed to find a generator."));
             }
 
             // 4) 私钥 x ∈ [1, q-1]，公钥 y = g^x mod p
@@ -324,7 +324,7 @@ namespace ASL::Cryptography
             Mathematics::BigInt s;
             if (!TrySignHash(hash, hashLength, r, s))
             {
-                throw Runtime::InvalidOperationException(String("DSA: signing failed."));
+                Runtime::ThrowHelper::Throw<Runtime::InvalidOperationException>(String("DSA: signing failed."));
             }
 
             Asn1::DerWriter writer;
@@ -345,7 +345,7 @@ namespace ASL::Cryptography
             Mathematics::BigInt s;
             if (!TrySignHash(hash, hashLength, r, s))
             {
-                throw Runtime::InvalidOperationException(String("DSA: signing failed."));
+                Runtime::ThrowHelper::Throw<Runtime::InvalidOperationException>(String("DSA: signing failed."));
             }
 
             const SizeType partSize = (static_cast<SizeType>(parameters.Q.BitLength()) + 7) / 8;
@@ -367,7 +367,7 @@ namespace ASL::Cryptography
         {
             if (!hasPrivateKey)
             {
-                throw Runtime::InvalidOperationException(String("DSA: private key is missing."));
+                Runtime::ThrowHelper::Throw<Runtime::InvalidOperationException>(String("DSA: private key is missing."));
             }
 
             const Mathematics::BigInt z = HashToInteger(hash, hashLength);

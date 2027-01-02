@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../Runtime/ThrowHelper.h"
+
 // ============================================================================
 //  ASL/Collections/List.h
 //  List<T, Allocator> —— 连续内存动态数组
@@ -992,10 +994,11 @@ namespace ASL::Collections
         //      list.IndexOf(x) / list.RemoveAll(pred) / list.Sort() …
         //  两者完全等价，可以在同一个文件里混用。
         //
-        //  注意：容器层不依赖 Runtime::ThrowHelper —— Runtime/Exceptions.h 会
-        //  反向包含 String.h，而 String.h 又需要 List（Split 的返回类型），
-        //  直接包含会形成头文件环。因此越界一律抛标准库的 std::out_of_range /
-        //  std::invalid_argument（语义与 ArgumentOutOfRangeException 等价）。
+        //  注意：容器层依赖的是零依赖核心 Runtime/ThrowHelper.h（泛型
+        //  Throw<T>，不反向包含 String.h，无头文件环）；越界一律抛标准库的
+        //  std::out_of_range / std::invalid_argument（语义与
+        //  ArgumentOutOfRangeException 等价），抛出点经 ThrowHelper 收敛
+        //  到 noinline 冷函数，减小代码体积。
         // --------------------------------------------------------------------
 
         /// <summary>对应 List&lt;T&gt;.Add</summary>
@@ -1209,7 +1212,7 @@ namespace ASL::Collections
             SizeType offset = CheckIndex(index);
             if (count < 0 || offset + static_cast<SizeType>(count) > elementCount)
             {
-                throw std::out_of_range("List: count");
+                Runtime::ThrowHelper::Throw<std::out_of_range>("List: count");
             }
             Erase(dataPointer + offset, dataPointer + offset + static_cast<SizeType>(count));
         }
@@ -1267,7 +1270,7 @@ namespace ASL::Collections
             const SizeType offset = CheckIndex(index);
             if (count < 0 || static_cast<SizeType>(count) > elementCount - offset)
             {
-                throw std::out_of_range("List: count");
+                Runtime::ThrowHelper::Throw<std::out_of_range>("List: count");
             }
             const SizeType length = static_cast<SizeType>(count);
             if constexpr (std::is_trivially_copyable_v<T>)
@@ -1294,7 +1297,7 @@ namespace ASL::Collections
             const SizeType offset = CheckIndex(index);
             if (count < 0 || static_cast<SizeType>(count) > elementCount - offset)
             {
-                throw std::out_of_range("List: count");
+                Runtime::ThrowHelper::Throw<std::out_of_range>("List: count");
             }
             ASL::Algorithms::Sorting::Sort(dataPointer + offset,
                                            dataPointer + offset + static_cast<SizeType>(count),
@@ -1401,7 +1404,7 @@ namespace ASL::Collections
             const SizeType offset = CheckIndex(startIndex);
             if (count < 0 || static_cast<SizeType>(count) > elementCount - offset)
             {
-                throw std::out_of_range("List: count");
+                Runtime::ThrowHelper::Throw<std::out_of_range>("List: count");
             }
             const SizeType limit = offset + static_cast<SizeType>(count);
             for (SizeType i = offset; i < limit; ++i)
@@ -1469,7 +1472,7 @@ namespace ASL::Collections
             }
             if (startIndex < 0 || static_cast<SizeType>(startIndex) > elementCount)
             {
-                throw std::out_of_range("List: startIndex");
+                Runtime::ThrowHelper::Throw<std::out_of_range>("List: startIndex");
             }
             SizeType start = static_cast<SizeType>(startIndex);
             if (start >= elementCount)
@@ -1496,12 +1499,12 @@ namespace ASL::Collections
         {
             if (startIndex < 0 || static_cast<SizeType>(startIndex) >= elementCount)
             {
-                throw std::out_of_range("List: startIndex");
+                Runtime::ThrowHelper::Throw<std::out_of_range>("List: startIndex");
             }
             const SizeType start = static_cast<SizeType>(startIndex);
             if (count < 0 || static_cast<SizeType>(count) > start + 1)
             {
-                throw std::out_of_range("List: count");
+                Runtime::ThrowHelper::Throw<std::out_of_range>("List: count");
             }
             const SizeType low = start + 1 - static_cast<SizeType>(count);
             for (SizeType i = start + 1; i > low; --i)
@@ -1557,7 +1560,7 @@ namespace ASL::Collections
             SizeType offset = CheckIndex(index);
             if (count < 0 || offset + static_cast<SizeType>(count) > elementCount)
             {
-                throw std::out_of_range("List: count");
+                Runtime::ThrowHelper::Throw<std::out_of_range>("List: count");
             }
             List result;
             result.PushRange(dataPointer + offset, static_cast<SizeType>(count));
@@ -1596,7 +1599,7 @@ namespace ASL::Collections
             const SizeType offset = CheckIndex(index);
             if (count < 0 || static_cast<SizeType>(count) > elementCount - offset)
             {
-                throw std::out_of_range("List: count");
+                Runtime::ThrowHelper::Throw<std::out_of_range>("List: count");
             }
             const SizeType limit = offset + static_cast<SizeType>(count);
             SizeType low = offset;
@@ -1627,7 +1630,7 @@ namespace ASL::Collections
         {
             if (newCapacity < elementCount)
             {
-                throw std::out_of_range("List: capacity");
+                Runtime::ThrowHelper::Throw<std::out_of_range>("List: capacity");
             }
             Reserve(newCapacity);
         }
@@ -1646,7 +1649,7 @@ namespace ASL::Collections
         {
             if (capacity > AllocTraits::MaxSize())
             {
-                throw std::out_of_range("List: capacity");
+                Runtime::ThrowHelper::Throw<std::out_of_range>("List: capacity");
             }
             if (capacity > capacityValue)
             {
@@ -1673,13 +1676,13 @@ namespace ASL::Collections
         {
             if (destination == nullptr)
             {
-                throw std::invalid_argument("List: destination array is null");
+                Runtime::ThrowHelper::Throw<std::invalid_argument>("List: destination array is null");
             }
             const SizeType start = CheckIndex(index);
             if (arrayIndex < 0 || count < 0 ||
                 static_cast<SizeType>(count) > elementCount - start)
             {
-                throw std::out_of_range("List: range");
+                Runtime::ThrowHelper::Throw<std::out_of_range>("List: range");
             }
             for (Int32 i = 0; i < count; ++i)
             {
@@ -1696,7 +1699,7 @@ namespace ASL::Collections
         {
             if (destination == nullptr)
             {
-                throw std::invalid_argument("List: destination array is null");
+                Runtime::ThrowHelper::Throw<std::invalid_argument>("List: destination array is null");
             }
             for (SizeType i = 0; i < elementCount; ++i)
             {
@@ -1721,7 +1724,7 @@ namespace ASL::Collections
         {
             if (index < 0 || static_cast<SizeType>(index) > elementCount)
             {
-                throw std::out_of_range("List: index");
+                Runtime::ThrowHelper::Throw<std::out_of_range>("List: index");
             }
             return static_cast<SizeType>(index);
         }

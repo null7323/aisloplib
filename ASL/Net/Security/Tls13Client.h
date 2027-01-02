@@ -286,7 +286,7 @@ namespace ASL::Net::Security
                 const Int64 result = transport.Write(bytes + written, length - written);
                 if (result <= 0)
                 {
-                    throw Tls13Exception(String("TLS 1.3: transport write failed"));
+                    Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: transport write failed"));
                 }
                 written += static_cast<SizeType>(result);
             }
@@ -421,7 +421,7 @@ namespace ASL::Net::Security
 
                 if (length < TagSize + 1)
                 {
-                    throw Tls13Exception(String("TLS 1.3: encrypted record is too short"));
+                    Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: encrypted record is too short"));
                 }
                 const SizeType cipherLength = length - TagSize;
 
@@ -436,7 +436,7 @@ namespace ASL::Net::Security
                 if (!gcm.Decrypt(fragment.Data(), cipherLength, nonce, header, 5, tag,
                                  plaintext.Data()))
                 {
-                    throw Tls13Exception(String("TLS 1.3: record authentication failed"));
+                    Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: record authentication failed"));
                 }
                 ++readKeys.sequence;
 
@@ -448,7 +448,7 @@ namespace ASL::Net::Security
                 }
                 if (end == 0)
                 {
-                    throw Tls13Exception(String("TLS 1.3: record has no content type"));
+                    Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: record has no content type"));
                 }
                 const Byte type = plaintext[end - 1];
                 content.Clear();
@@ -484,7 +484,7 @@ namespace ASL::Net::Security
                 peerClosed = true;
                 return false;
             }
-            throw Tls13Exception(String("TLS 1.3: peer sent a fatal alert"), description);
+            Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: peer sent a fatal alert"), description);
         }
 
         // ---- 握手消息 ------------------------------------------------------
@@ -539,7 +539,7 @@ namespace ASL::Net::Security
                     else if (innerType == ContentApplicationData)
                     {
                         // 握手期间的前 0-RTT 数据不接受
-                        throw Tls13Exception(
+                        Runtime::ThrowHelper::Throw<Tls13Exception>(
                             String("TLS 1.3: unexpected application data during handshake"));
                     }
                 }
@@ -560,7 +560,7 @@ namespace ASL::Net::Security
                     }
                     else if (innerType == ContentApplicationData)
                     {
-                        throw Tls13Exception(
+                        Runtime::ThrowHelper::Throw<Tls13Exception>(
                             String("TLS 1.3: unexpected application data during handshake"));
                     }
                 }
@@ -738,19 +738,19 @@ namespace ASL::Net::Security
         {
             if (body.Count() < 4)
             {
-                throw Tls13Exception(String("TLS 1.3: truncated Certificate message"));
+                Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: truncated Certificate message"));
             }
             const SizeType contextLength = body[0];
             SizeType offset = 1 + contextLength;
             if (offset + 3 > body.Count())
             {
-                throw Tls13Exception(String("TLS 1.3: malformed Certificate message"));
+                Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: malformed Certificate message"));
             }
             const SizeType listLength = ReadUInt24(body.Data() + offset);
             offset += 3;
             if (offset + listLength > body.Count() || listLength < 3)
             {
-                throw Tls13Exception(String("TLS 1.3: malformed certificate list"));
+                Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: malformed certificate list"));
             }
 
             bool first = true;
@@ -762,7 +762,7 @@ namespace ASL::Net::Security
                 cursor += 3;
                 if (cursor + certLength > listEnd)
                 {
-                    throw Tls13Exception(String("TLS 1.3: truncated certificate entry"));
+                    Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: truncated certificate entry"));
                 }
                 if (first)
                 {
@@ -784,14 +784,14 @@ namespace ASL::Net::Security
 
             if (serverCertificateDer.IsEmpty())
             {
-                throw Tls13Exception(String("TLS 1.3: server did not send a certificate"));
+                Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: server did not send a certificate"));
             }
             serverCertificate =
                 ASL::Security::Cryptography::X509Certificates::X509Certificate2::CreateFromDer(
                     serverCertificateDer.Data(), serverCertificateDer.Count());
             if (!serverCertificate.HasRsaPublicKey())
             {
-                throw Tls13Exception(
+                Runtime::ThrowHelper::Throw<Tls13Exception>(
                     String("TLS 1.3: server certificate does not carry an RSA public key "
                            "(ECDSA chains are not supported)"));
             }
@@ -805,17 +805,17 @@ namespace ASL::Net::Security
         {
             if (body.Count() < 4)
             {
-                throw Tls13Exception(String("TLS 1.3: truncated CertificateVerify message"));
+                Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: truncated CertificateVerify message"));
             }
             const UInt16 scheme = ReadUInt16(body.Data());
             const SizeType signatureLength = ReadUInt16(body.Data() + 2);
             if (4 + signatureLength > body.Count())
             {
-                throw Tls13Exception(String("TLS 1.3: truncated CertificateVerify signature"));
+                Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: truncated CertificateVerify signature"));
             }
             if (scheme != SchemeRsaPssRsaeSha256)
             {
-                throw Tls13Exception(
+                Runtime::ThrowHelper::Throw<Tls13Exception>(
                     String("TLS 1.3: unsupported CertificateVerify algorithm "
                            "(only rsa_pss_rsae_sha256 is supported)"));
             }
@@ -839,7 +839,7 @@ namespace ASL::Net::Security
             if (!ASL::Cryptography::RsaPss::VerifyHash(publicKey, digest.Data(), digest.Count(),
                                                        body.Data() + 4, signatureLength, 32))
             {
-                throw Tls13Exception(
+                Runtime::ThrowHelper::Throw<Tls13Exception>(
                     String("TLS 1.3: server CertificateVerify signature is invalid"));
             }
         }
@@ -852,7 +852,7 @@ namespace ASL::Net::Security
             const Collections::List<Byte> expected = FinishedVerifyData(serverHandshakeSecret, hash);
             if (body.Count() != expected.Count())
             {
-                throw Tls13Exception(String("TLS 1.3: malformed Finished message"));
+                Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: malformed Finished message"));
             }
             Byte difference = 0;
             for (SizeType i = 0; i < expected.Count(); ++i)
@@ -861,7 +861,7 @@ namespace ASL::Net::Security
             }
             if (difference != 0)
             {
-                throw Tls13Exception(String("TLS 1.3: server Finished verification failed"));
+                Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: server Finished verification failed"));
             }
         }
 
@@ -944,7 +944,7 @@ namespace ASL::Net::Security
         {
             if (authenticated)
             {
-                throw Tls13Exception(String("TLS 1.3: this client is already authenticated"));
+                Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: this client is already authenticated"));
             }
             serverName = targetHost;
 
@@ -960,18 +960,18 @@ namespace ASL::Net::Security
             Collections::List<Byte> body;
             if (!ReadHandshake(type, body))
             {
-                throw Tls13Exception(
+                Runtime::ThrowHelper::Throw<Tls13Exception>(
                     String("TLS 1.3: the server closed the connection right after ClientHello "
                            "(usually means no shared cipher suite or signature algorithm; this "
                            "client only supports RSA certificates with rsa_pss_rsae_sha256)"));
             }
             if (type != HandshakeServerHello)
             {
-                throw Tls13Exception(String("TLS 1.3: expected ServerHello"));
+                Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: expected ServerHello"));
             }
             if (body.Count() < 38)
             {
-                throw Tls13Exception(String("TLS 1.3: truncated ServerHello"));
+                Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: truncated ServerHello"));
             }
 
             // 检测 HelloRetryRequest（server_random 是固定常量）
@@ -988,7 +988,7 @@ namespace ASL::Net::Security
                 }
                 if (difference == 0)
                 {
-                    throw Tls13Exception(
+                    Runtime::ThrowHelper::Throw<Tls13Exception>(
                         String("TLS 1.3: server sent HelloRetryRequest, which is not supported"));
                 }
             }
@@ -997,25 +997,25 @@ namespace ASL::Net::Security
             SizeType cursor = 35 + sessionIdLength;
             if (cursor + 3 > body.Count())
             {
-                throw Tls13Exception(String("TLS 1.3: malformed ServerHello"));
+                Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: malformed ServerHello"));
             }
             cipherSuite = ReadUInt16(body.Data() + cursor);
             cursor += 3;   // cipher_suite + compression_method
 
             if (cipherSuite != CipherAes128GcmSha256)
             {
-                throw Tls13Exception(
+                Runtime::ThrowHelper::Throw<Tls13Exception>(
                     String("TLS 1.3: server selected an unsupported cipher suite"));
             }
             if (cursor + 2 > body.Count())
             {
-                throw Tls13Exception(String("TLS 1.3: ServerHello has no extensions"));
+                Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: ServerHello has no extensions"));
             }
             const SizeType extensionLength = ReadUInt16(body.Data() + cursor);
             cursor += 2;
             if (cursor + extensionLength > body.Count())
             {
-                throw Tls13Exception(String("TLS 1.3: truncated ServerHello extensions"));
+                Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: truncated ServerHello extensions"));
             }
 
             bool versionOk = false;
@@ -1029,7 +1029,7 @@ namespace ASL::Net::Security
                 cursor += 4;
                 if (cursor + dataLength > extensionEnd)
                 {
-                    throw Tls13Exception(String("TLS 1.3: malformed ServerHello extension"));
+                    Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: malformed ServerHello extension"));
                 }
                 if (extensionType == 0x002B && dataLength == 2)
                 {
@@ -1041,12 +1041,12 @@ namespace ASL::Net::Security
                     const SizeType keyLength = ReadUInt16(body.Data() + cursor + 2);
                     if (group != GroupX25519)
                     {
-                        throw Tls13Exception(
+                        Runtime::ThrowHelper::Throw<Tls13Exception>(
                             String("TLS 1.3: server chose an unsupported key share group"));
                     }
                     if (4 + keyLength > dataLength)
                     {
-                        throw Tls13Exception(String("TLS 1.3: truncated server key share"));
+                        Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: truncated server key share"));
                     }
                     serverKeyShare.Clear();
                     for (SizeType i = 0; i < keyLength; ++i)
@@ -1060,11 +1060,11 @@ namespace ASL::Net::Security
 
             if (!versionOk)
             {
-                throw Tls13Exception(String("TLS 1.3: server did not confirm TLS 1.3"));
+                Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: server did not confirm TLS 1.3"));
             }
             if (!haveServerKey || serverKeyShare.Count() != 32)
             {
-                throw Tls13Exception(String("TLS 1.3: server did not provide an x25519 key share"));
+                Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: server did not provide an x25519 key share"));
             }
 
             {
@@ -1077,7 +1077,7 @@ namespace ASL::Net::Security
             if (!keyExchange.TryDeriveSharedSecret(serverKeyShare.Data(), serverKeyShare.Count(),
                                                    sharedSecret))
             {
-                throw Tls13Exception(String("TLS 1.3: server key share produced a zero secret"));
+                Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: server key share produced a zero secret"));
             }
 
             // ---- 握手密钥 ----
@@ -1097,7 +1097,7 @@ namespace ASL::Net::Security
             // ---- EncryptedExtensions ----
             if (!ReadHandshake(type, body) || type != HandshakeEncryptedExtensions)
             {
-                throw Tls13Exception(String("TLS 1.3: expected EncryptedExtensions"));
+                Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: expected EncryptedExtensions"));
             }
             {
                 // 只解析 ALPN，其余扩展忽略
@@ -1142,7 +1142,7 @@ namespace ASL::Net::Security
             // ---- Certificate ----
             if (!ReadHandshake(type, body) || type != HandshakeCertificate)
             {
-                throw Tls13Exception(String("TLS 1.3: expected Certificate"));
+                Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: expected Certificate"));
             }
             ParseCertificate(body);
             {
@@ -1153,7 +1153,7 @@ namespace ASL::Net::Security
             // ---- CertificateVerify ----
             if (!ReadHandshake(type, body) || type != HandshakeCertificateVerify)
             {
-                throw Tls13Exception(String("TLS 1.3: expected CertificateVerify"));
+                Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: expected CertificateVerify"));
             }
             VerifyCertificateVerify(body);
             {
@@ -1164,7 +1164,7 @@ namespace ASL::Net::Security
             // ---- server Finished ----
             if (!ReadHandshake(type, body) || type != HandshakeFinished)
             {
-                throw Tls13Exception(String("TLS 1.3: expected Finished"));
+                Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: expected Finished"));
             }
             VerifyServerFinished(body, serverHandshakeSecret);
             {
@@ -1227,7 +1227,7 @@ namespace ASL::Net::Security
         {
             if (!authenticated)
             {
-                throw Tls13Exception(String("TLS 1.3: handshake has not completed"));
+                Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: handshake has not completed"));
             }
             while (pendingOffset >= pendingAppData.Count())
             {
@@ -1259,7 +1259,7 @@ namespace ASL::Net::Security
                         }
                         else if (messageType != HandshakeNewSessionTicket)
                         {
-                            throw Tls13Exception(String("TLS 1.3: unexpected post-handshake "
+                            Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: unexpected post-handshake "
                                                         "message"));
                         }
                     }
@@ -1267,7 +1267,7 @@ namespace ASL::Net::Security
                 }
                 else
                 {
-                    throw Tls13Exception(String("TLS 1.3: unexpected record type"));
+                    Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: unexpected record type"));
                 }
             }
 
@@ -1290,7 +1290,7 @@ namespace ASL::Net::Security
         {
             if (!authenticated)
             {
-                throw Tls13Exception(String("TLS 1.3: handshake has not completed"));
+                Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: handshake has not completed"));
             }
             if (length == 0)
             {
@@ -1330,7 +1330,7 @@ namespace ASL::Net::Security
         [[noreturn]] void RotateKeys(Byte requestUpdate)
         {
             (void)requestUpdate;
-            throw Tls13Exception(String("TLS 1.3: KeyUpdate is not supported by this client"));
+            Runtime::ThrowHelper::Throw<Tls13Exception>(String("TLS 1.3: KeyUpdate is not supported by this client"));
         }
     };
 }  // namespace ASL::Net::Security

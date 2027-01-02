@@ -413,7 +413,7 @@ namespace ASL::IO::Pipes
             HANDLE writePipe = nullptr;
             if (::CreatePipe(&readPipe, &writePipe, &attributes, static_cast<DWORD>(bufferSize)) == 0)
             {
-                Runtime::ThrowHelper::ThrowIo("CreatePipe failed");
+                Runtime::ThrowHelpers::ThrowIo("CreatePipe failed");
             }
             if (direction == PipeDirection::Out)
             {
@@ -432,7 +432,7 @@ namespace ASL::IO::Pipes
             int descriptors[2] = { -1, -1 };
             if (::pipe(descriptors) != 0)
             {
-                Runtime::ThrowHelper::ThrowIo("pipe() failed");
+                Runtime::ThrowHelpers::ThrowIo("pipe() failed");
             }
             if (direction == PipeDirection::Out)
             {
@@ -506,19 +506,19 @@ namespace ASL::IO::Pipes
         {
             if (handleString.IsEmpty())
             {
-                Runtime::ThrowHelper::ThrowArgument("Empty pipe handle", "handleString");
+                Runtime::ThrowHelpers::ThrowArgument("Empty pipe handle", "handleString");
             }
             IntPtr handle = reinterpret_cast<IntPtr>(static_cast<NativeInteger>(std::strtoll(handleString.CStr(), nullptr, 10)));
 #if defined(_WIN32)
             if (handle == 0)
             {
-                Runtime::ThrowHelper::ThrowIo("Invalid pipe handle");
+                Runtime::ThrowHelpers::ThrowIo("Invalid pipe handle");
             }
             nativeHandle = handle;
 #else
             if (handle < 0)
             {
-                Runtime::ThrowHelper::ThrowIo("Invalid pipe handle");
+                Runtime::ThrowHelpers::ThrowIo("Invalid pipe handle");
             }
             nativeHandle = handle;
 #endif
@@ -567,7 +567,7 @@ namespace ASL::IO::Pipes
         {
             if (name.IsEmpty())
             {
-                Runtime::ThrowHelper::ThrowArgument("Pipe name must not be empty", "name");
+                Runtime::ThrowHelpers::ThrowArgument("Pipe name must not be empty", "name");
             }
 #if defined(_WIN32)
             String fullName = String("\\\\.\\pipe\\") + name;
@@ -598,7 +598,7 @@ namespace ASL::IO::Pipes
                 static_cast<DWORD>(outBufferSize), static_cast<DWORD>(inBufferSize), 0, nullptr);
             if (handle == INVALID_HANDLE_VALUE)
             {
-                Runtime::ThrowHelper::ThrowIo("CreateNamedPipe failed");
+                Runtime::ThrowHelpers::ThrowIo("CreateNamedPipe failed");
             }
             nativeHandle = reinterpret_cast<IntPtr>(handle);
 #else
@@ -609,7 +609,7 @@ namespace ASL::IO::Pipes
             ::unlink(fifoPath.CStr());
             if (::mkfifo(fifoPath.CStr(), 0600) != 0)
             {
-                Runtime::ThrowHelper::ThrowIo("mkfifo failed");
+                Runtime::ThrowHelpers::ThrowIo("mkfifo failed");
             }
 #endif
         }
@@ -651,7 +651,7 @@ namespace ASL::IO::Pipes
                 DWORD error = ::GetLastError();
                 if (error != ERROR_PIPE_CONNECTED)
                 {
-                    Runtime::ThrowHelper::ThrowIo("ConnectNamedPipe failed");
+                    Runtime::ThrowHelpers::ThrowIo("ConnectNamedPipe failed");
                 }
             }
             connected = true;
@@ -660,7 +660,7 @@ namespace ASL::IO::Pipes
             int descriptor = ::open(fifoPath.CStr(), flags);
             if (descriptor < 0)
             {
-                Runtime::ThrowHelper::ThrowIo("open(fifo) failed");
+                Runtime::ThrowHelpers::ThrowIo("open(fifo) failed");
             }
             nativeHandle = descriptor;
             connected = true;
@@ -816,7 +816,7 @@ namespace ASL::IO::Pipes
                 }
                 if (::GetLastError() != ERROR_PIPE_BUSY)
                 {
-                    Runtime::ThrowHelper::ThrowIo("Could not open named pipe");
+                    Runtime::ThrowHelpers::ThrowIo("Could not open named pipe");
                 }
                 if (timeoutMilliseconds >= 0 && waited >= timeoutMilliseconds)
                 {
@@ -835,7 +835,7 @@ namespace ASL::IO::Pipes
             int descriptor = ::open(fifoPath.CStr(), flags);
             if (descriptor < 0)
             {
-                Runtime::ThrowHelper::ThrowIo("Could not open named pipe (FIFO)");
+                Runtime::ThrowHelpers::ThrowIo("Could not open named pipe (FIFO)");
             }
             nativeHandle = descriptor;
             connected = true;

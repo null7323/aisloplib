@@ -241,7 +241,7 @@ namespace ASL::Text
         {
             if (groupIndex >= groups.Count())
             {
-                throw Runtime::ArgumentOutOfRangeException(String("groupIndex"));
+                Runtime::ThrowHelper::Throw<Runtime::ArgumentOutOfRangeException>(String("groupIndex"));
             }
             return groups[groupIndex];
         }
@@ -260,7 +260,7 @@ namespace ASL::Text
         {
             if (groupIndex < 0)
             {
-                throw Runtime::ArgumentOutOfRangeException(String("groupIndex"));
+                Runtime::ThrowHelper::Throw<Runtime::ArgumentOutOfRangeException>(String("groupIndex"));
             }
             return Groups(static_cast<SizeType>(groupIndex));
         }
@@ -278,7 +278,7 @@ namespace ASL::Text
                     return groups[i];
                 }
             }
-            throw Runtime::ArgumentException(String("Unknown group name: ") + String(name));
+            Runtime::ThrowHelper::Throw<Runtime::ArgumentException>(String("Unknown group name: ") + String(name));
         }
 
         /// <summary>判断当前对象是否具有 <c>HasGroup</c> 描述的特征或成员。</summary>
@@ -595,7 +595,7 @@ namespace ASL::Text
 
         [[noreturn]] void Fail(const char* reason) const
         {
-            throw Runtime::ArgumentException(
+            Runtime::ThrowHelper::Throw<Runtime::ArgumentException>(
                 String("Invalid regular expression: ") + String(reason) +
                 String(" (at position ") + PositionText() + String(")"));
         }

@@ -185,17 +185,17 @@ namespace ASL::MachineLearning
             const SizeType columns = data.FeatureCount();
             if (rows == 0 || columns == 0)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("SpectralClusteringModel needs training rows");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("SpectralClusteringModel needs training rows");
             }
             SizeType clusters = options.ClusterCount < 1 ? 1 : options.ClusterCount;
             if (clusters > rows) { clusters = rows; }
             if (!(options.Gamma > 0.0))
             {
-                Runtime::ThrowHelper::ThrowArgument("Gamma must be positive.", "options.Gamma");
+                Runtime::ThrowHelpers::ThrowArgument("Gamma must be positive.", "options.Gamma");
             }
             if (!(options.JacobiMaxSweeps > 0))
             {
-                Runtime::ThrowHelper::ThrowArgument("JacobiMaxSweeps must be positive.", "options.JacobiMaxSweeps");
+                Runtime::ThrowHelpers::ThrowArgument("JacobiMaxSweeps must be positive.", "options.JacobiMaxSweeps");
             }
 
             gamma_ = options.Gamma;
@@ -244,7 +244,7 @@ namespace ASL::MachineLearning
             std::vector<std::vector<Float64>> vectors;
             if (!JacobiEigenSymmetric(laplacian, vectors, rows, options.JacobiMaxSweeps))
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation(
+                Runtime::ThrowHelpers::ThrowInvalidOperation(
                     "SpectralClusteringModel Jacobi eigendecomposition did not converge");
             }
             std::vector<SizeType> order(rows);
@@ -307,13 +307,13 @@ namespace ASL::MachineLearning
         {
             if (clusterCount_ == 0)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("SpectralClusteringModel is not fitted");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("SpectralClusteringModel is not fitted");
             }
             // 维度校验：训练特征数与查询维度不一致时 SquaredDistance 会
             // 以 query 长度循环索引训练行（裸下标）→ 堆越界读
             if (row.Count() != trainingFeatureCount_)
             {
-                Runtime::ThrowHelper::ThrowArgument(
+                Runtime::ThrowHelpers::ThrowArgument(
                     "SpectralClusteringModel feature dimension mismatch",
                     "row");
             }

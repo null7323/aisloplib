@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../Runtime/ThrowHelper.h"
+
 // ============================================================================
 //  ASL/Runtime/Guid.h
 //  全局唯一标识符（对应 System.Guid）
@@ -242,7 +244,7 @@ namespace ASL::Runtime
             if (specifier != 'D' && specifier != 'N' &&
                 specifier != 'B' && specifier != 'P' && specifier != 'X')
             {
-                throw FormatException(String("Guid format specifier is not recognized"));
+                Runtime::ThrowHelper::Throw<FormatException>(String("Guid format specifier is not recognized"));
             }
             return specifier;
         }
@@ -303,7 +305,7 @@ namespace ASL::Runtime
         {
             if (source.Count() != 16)
             {
-                throw ArgumentException(String("Guid byte span must contain exactly 16 bytes"));
+                Runtime::ThrowHelper::Throw<ArgumentException>(String("Guid byte span must contain exactly 16 bytes"));
             }
             AssignBytes(source.Data(), bigEndian);
         }
@@ -317,7 +319,7 @@ namespace ASL::Runtime
         {
             if (source == nullptr || length != 16)
             {
-                throw ArgumentException(String("Guid byte array must contain exactly 16 bytes"));
+                Runtime::ThrowHelper::Throw<ArgumentException>(String("Guid byte array must contain exactly 16 bytes"));
             }
             AssignBytes(source, bigEndian);
         }
@@ -558,7 +560,7 @@ namespace ASL::Runtime
         {
             if (format.Length() != 1 || format.Data() == nullptr)
             {
-                throw FormatException(String("Guid format specifier is not recognized"));
+                Runtime::ThrowHelper::Throw<FormatException>(String("Guid format specifier is not recognized"));
             }
             return ToString(format[0]);
         }
@@ -686,7 +688,7 @@ namespace ASL::Runtime
             Guid result;
             if (!TryParse(text, result))
             {
-                throw FormatException(String("Guid string is not in a recognized format"));
+                Runtime::ThrowHelper::Throw<FormatException>(String("Guid string is not in a recognized format"));
             }
             return result;
         }
@@ -716,7 +718,7 @@ namespace ASL::Runtime
             Guid result;
             if (!TryParseExact(text, format, result))
             {
-                throw FormatException(String("Guid string is not in the expected format"));
+                Runtime::ThrowHelper::Throw<FormatException>(String("Guid string is not in the expected format"));
             }
             return result;
         }

@@ -173,7 +173,7 @@ namespace ASL::Threading
         {
             if (IsExpired())
             {
-                Runtime::ThrowHelper::ThrowTimeout();
+                Runtime::ThrowHelpers::ThrowTimeout();
             }
         }
 

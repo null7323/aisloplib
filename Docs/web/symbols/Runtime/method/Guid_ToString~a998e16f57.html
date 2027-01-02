@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guid::ToString（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Runtime.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Runtime.html">Runtime</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Guid::ToString</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Runtime/Guid.h</code> · 第 502 行 · 命名空间 <code>ASL::Runtime</code></p>
+<h2>签名</h2>
+<pre><code>String ToString(char format = &#x27;D&#x27;) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>format 取 &#x27;D&#x27; / &#x27;N&#x27; / &#x27;B&#x27; / &#x27;P&#x27; / &#x27;X&#x27;（大小写均可），非法格式抛 FormatException。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Guid</code> 实例。 返回类型：<code>String</code>。 错误处理：非法输入或失败路径遵循语义说明，通常返回 false/空结果且不破坏既有输出。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>format</code></td><td><code>char</code></td><td>目标格式。（默认 <code>&#x27;D&#x27;</code>）</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Runtime/Guid.h&quot;
+
+using ExampleType = ASL::Runtime::Guid;
+ExampleType instance{};
+instance.ToString();</code></pre>
+<h2>预期结果</h2>
+<p>条件成立时返回 <code>true</code>，否则返回 <code>false</code>。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Runtime/method/Guid_Guid~9eb696a37a.html">Guid::Guid</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_Guid~515696f20e.html">Guid::Guid</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_Guid~64dbc94024.html">Guid::Guid</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_Guid~a0a3ba83fc.html">Guid::Guid</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_Guid~faab64a3a8.html">Guid::Guid</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_NewGuid~b1128c80ce.html">Guid::NewGuid</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_Empty~2b84186ade.html">Guid::Empty</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_Data~99c4c66b0f.html">Guid::Data</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_GetHashCode~03241cd74f.html">Guid::GetHashCode</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_IsEmpty~f3d40c8969.html">Guid::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_Version~161a8d5206.html">Guid::Version</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_AssignBytes~6bee207e0e.html">Guid::AssignBytes</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_CopyBytes~09b7ea973c.html">Guid::CopyBytes</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_ToByteArray~d9fcf262ff.html">Guid::ToByteArray</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_TryWriteBytes~02bc4cd908.html">Guid::TryWriteBytes</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_TryWriteBytes~519e3375ca.html">Guid::TryWriteBytes</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_TryWriteBytes~d09857974f.html">Guid::TryWriteBytes</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_ToString~a998e16f57.html">Guid::ToString</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_ToString~043cce76a1.html">Guid::ToString</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_TryFormat~e62aab341e.html">Guid::TryFormat</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_TryParse~221fa57a95.html">Guid::TryParse</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_TryParse~517de31476.html">Guid::TryParse</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_TryParse~3de94e6a1e.html">Guid::TryParse</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_TrimView~1d0b54e88d.html">Guid::TrimView</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_EqualsIgnoreCase~d049844f7d.html">Guid::EqualsIgnoreCase</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_Parse~675ae6d817.html">Guid::Parse</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_Parse~d2c713c623.html">Guid::Parse</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_Parse~f92e05fa29.html">Guid::Parse</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_ParseExact~006b64848d.html">Guid::ParseExact</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_ParseExact~a555daaa02.html">Guid::ParseExact</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_TryParseExact~bb105f5b6a.html">Guid::TryParseExact</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_TryParseExact~d64ab960a9.html">Guid::TryParseExact</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_TryParseExact~420cfe993d.html">Guid::TryParseExact</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_CompareTo~1a495c78a0.html">Guid::CompareTo</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_operator~1d1d347089.html">Guid::operator</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_operator~cf5e614e50.html">Guid::operator</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_operator~6911b158ea.html">Guid::operator</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_operator~9d8bc9163f.html">Guid::operator</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_operator~cf4d049793.html">Guid::operator</a> <span class="badge">方法</span></li><li><a href="../../Runtime/method/Guid_operator~80851e6fcd.html">Guid::operator</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

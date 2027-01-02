@@ -152,11 +152,11 @@ namespace ASL::Collections
         {
             if (row >= rows)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("row");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("row");
             }
             if (column >= columns)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("column");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("column");
             }
         }
 
@@ -166,7 +166,7 @@ namespace ASL::Collections
         {
             if (row >= rows)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("row");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("row");
             }
         }
 
@@ -176,7 +176,7 @@ namespace ASL::Collections
         {
             if (column >= columns)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("column");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("column");
             }
         }
 

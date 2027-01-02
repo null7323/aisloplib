@@ -593,7 +593,7 @@ namespace ASL
         {
             if (ASL_UNLIKELY(operations == nullptr))
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("Delegate invoked while empty");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("Delegate invoked while empty");
             }
             return operations->Invoker(static_cast<const void*>(buffer),
                                        std::forward<Args>(arguments)...);
@@ -1001,7 +1001,7 @@ namespace ASL
         {
             if (ASL_UNLIKELY(invoker == nullptr))
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("DelegateRef invoked while empty");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("DelegateRef invoked while empty");
             }
             return invoker(static_cast<const void*>(state), std::forward<Args>(arguments)...);
         }
@@ -1239,7 +1239,7 @@ namespace ASL
         {
             if (ASL_UNLIKELY(operations == nullptr))
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation(
+                Runtime::ThrowHelpers::ThrowInvalidOperation(
                     "MoveOnlyDelegate invoked while empty");
             }
             return operations->Invoker(static_cast<const void*>(buffer),

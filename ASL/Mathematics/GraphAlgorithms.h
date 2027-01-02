@@ -83,7 +83,7 @@ namespace ASL::Mathematics
         {
             if (vertex >= adjacency_.size())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("vertex");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("vertex");
             }
         }
 
@@ -180,7 +180,7 @@ namespace ASL::Mathematics
                 {
                     if (edge.Weight < ScalarTraits<T>::Zero())
                     {
-                        Runtime::ThrowHelper::ThrowInvalidOperation(
+                        Runtime::ThrowHelpers::ThrowInvalidOperation(
                             "Dijkstra needs non-negative edge weights");
                     }
                 }
@@ -243,7 +243,7 @@ namespace ASL::Mathematics
                 [&](SizeType vertex) { order.PushBack(vertex); });
             if (processed != count)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("graph contains a cycle");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("graph contains a cycle");
             }
             return order;
         }

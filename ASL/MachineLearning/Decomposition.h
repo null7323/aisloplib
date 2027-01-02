@@ -66,7 +66,7 @@ namespace ASL::MachineLearning
             const SizeType columns = data.FeatureCount();
             if (rows < 2 || columns == 0)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("PcaModel needs at least two rows");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("PcaModel needs at least two rows");
             }
             SizeType wanted = componentCount < 1 ? 1 : componentCount;
             if (wanted > columns) { wanted = columns; }
@@ -155,7 +155,7 @@ namespace ASL::MachineLearning
         {
             if (!fitted_ || row.Count() != mean_.Count())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("PcaModel is not fitted");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("PcaModel is not fitted");
             }
             MlDataView::Row scores;
             const SizeType components_Count = components_.Count();
@@ -179,7 +179,7 @@ namespace ASL::MachineLearning
         {
             if (!fitted_)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("PcaModel is not fitted");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("PcaModel is not fitted");
             }
             MlDataView::Row result;
             const SizeType mean_Count = mean_.Count();

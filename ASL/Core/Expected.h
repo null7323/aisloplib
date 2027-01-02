@@ -119,7 +119,7 @@ namespace ASL
         /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
         [[noreturn]] static void ThrowBadAccess()
         {
-            Runtime::ThrowHelper::ThrowInvalidOperation("Expected does not hold the requested state.");
+            Runtime::ThrowHelpers::ThrowInvalidOperation("Expected does not hold the requested state.");
         }
 
     public:
@@ -321,7 +321,7 @@ namespace ASL
         /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
         [[noreturn]] static void ThrowBadAccess()
         {
-            Runtime::ThrowHelper::ThrowInvalidOperation("Expected does not hold the requested state.");
+            Runtime::ThrowHelpers::ThrowInvalidOperation("Expected does not hold the requested state.");
         }
 
     public:

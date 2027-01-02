@@ -242,7 +242,7 @@ namespace ASL::OSLibrary::Windows
             Collections::List<Byte> buffer;
             if (!TryRead(processId, address, size, buffer))
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation(
+                Runtime::ThrowHelpers::ThrowInvalidOperation(
                     "ProcessMemory::Read failed (OpenProcess / ReadProcessMemory).");
             }
             return buffer;
@@ -662,7 +662,7 @@ namespace ASL::OSLibrary::Windows
             T value{};
             if (!TryRead(processId, address, value))
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation(
+                Runtime::ThrowHelpers::ThrowInvalidOperation(
                     "ProcessMemory::Read<T> failed (OpenProcess / ReadProcessMemory).");
             }
             return value;

@@ -437,7 +437,7 @@ namespace ASL::Data
                 {
                     return static_cast<Int64>(numeric);
                 }
-                Runtime::ThrowHelper::ThrowFormat();
+                Runtime::ThrowHelpers::ThrowFormat();
             }
             case DataValueKind::DateTime: return dateTime.Ticks();
             }
@@ -451,7 +451,7 @@ namespace ASL::Data
             const Int64 value = AsInt64();
             if (value < NumericLimits::MinValue<Int32>() || value > NumericLimits::MaxValue<Int32>())
             {
-                Runtime::ThrowHelper::ThrowOverflow();
+                Runtime::ThrowHelpers::ThrowOverflow();
             }
             return static_cast<Int32>(value);
         }
@@ -473,7 +473,7 @@ namespace ASL::Data
                 {
                     return parsed;
                 }
-                Runtime::ThrowHelper::ThrowFormat();
+                Runtime::ThrowHelpers::ThrowFormat();
             }
             case DataValueKind::DateTime: return static_cast<double>(dateTime.Ticks());
             }
@@ -511,7 +511,7 @@ namespace ASL::Data
                 {
                     return parsed;
                 }
-                Runtime::ThrowHelper::ThrowFormat();
+                Runtime::ThrowHelpers::ThrowFormat();
             }
             case DataValueKind::Boolean:
             case DataValueKind::Integer:  return DateTime::FromTicks(storage.integer);

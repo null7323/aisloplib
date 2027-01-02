@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ComPtr::operator（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Graphics.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Graphics.html">Graphics</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ComPtr::operator</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Graphics/Com/ComPtr.h</code> · 第 215 行 · 命名空间 <code>ASL::Graphics::Com</code></p>
+<h2>签名</h2>
+<pre><code>bool operator==(const ComPtr&amp; other) const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>相等比较。</p><h3>要点</h3><p>调用约定：实例成员，需通过 <code>ComPtr</code> 对象调用。 返回类型：<code>bool operator==</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>other</code></td><td><code>const ComPtr&amp;</code></td><td>另一个。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool operator==</code></li>
+<li><strong>返回说明</strong>：相同返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Graphics/Com/ComPtr.h&quot;
+
+using ExampleType = ASL::Graphics::Com::ComPtr;
+ExampleType instance{};
+instance.operator({});</code></pre>
+<h2>预期结果</h2>
+<p>相同返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Graphics/method/ComPtr_ComPtr~ed0060056f.html">ComPtr::ComPtr</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/ComPtr_ComPtr~7ce94e79ff.html">ComPtr::ComPtr</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/ComPtr_ComPtr~48cfaec2c9.html">ComPtr::ComPtr</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/ComPtr_ComPtr~9be36c9393.html">ComPtr::ComPtr</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/ComPtr_ComPtr~5aa28928ad.html">ComPtr::ComPtr</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/ComPtr_-ComPtr~11cb87d219.html">ComPtr::~ComPtr</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/ComPtr_operator~ac656f6e9b.html">ComPtr::operator</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/ComPtr_operator~217ff9bf30.html">ComPtr::operator</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/ComPtr_operator~fee8d5eee9.html">ComPtr::operator</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/ComPtr_Reset~c697e24a59.html">ComPtr::Reset</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/ComPtr_Release~720539a6be.html">ComPtr::Release</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/ComPtr_Attach~2a25e0dd74.html">ComPtr::Attach</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/ComPtr_Detach~62116e6f45.html">ComPtr::Detach</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/ComPtr_Get~e4903e5880.html">ComPtr::Get</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/ComPtr_GetAddressOf~5e992a2711.html">ComPtr::GetAddressOf</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/ComPtr_GetAddressOf~30dc34b9d1.html">ComPtr::GetAddressOf</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/ComPtr_ReleaseAndGetAddressOf~8d4736de0d.html">ComPtr::ReleaseAndGetAddressOf</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/ComPtr_Swap~0226115fcc.html">ComPtr::Swap</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/ComPtr_operator~f717b0dc08.html">ComPtr::operator</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/ComPtr_operator~8e3bf5f0a4.html">ComPtr::operator</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/ComPtr_bool~f251fee7f0.html">ComPtr::bool</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/ComPtr_operator~cdfab1da6c.html">ComPtr::operator</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/ComPtr_operator~651a9f87bc.html">ComPtr::operator</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/ComPtr_operator~0b96cac309.html">ComPtr::operator</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/ComPtr_operator~84ea33ac9b.html">ComPtr::operator</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/ComPtr_As~ef44785cbd.html">ComPtr::As</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/ComPtr_As~5a0e19661b.html">ComPtr::As</a> <span class="badge">方法</span></li><li><a href="../../Graphics/method/ComPtr_AsIID~6460f35f05.html">ComPtr::AsIID</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

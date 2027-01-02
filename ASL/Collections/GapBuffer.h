@@ -103,7 +103,7 @@ namespace ASL::Collections
             const SizeType count = Count();
             if (position > count)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("position");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("position");
             }
             if (position == gapStart) { return; }
 
@@ -186,7 +186,7 @@ namespace ASL::Collections
         {
             if (index >= Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             return (*this)[index];
         }

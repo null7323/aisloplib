@@ -268,7 +268,7 @@ namespace ASL::Collections
             SizeType position = 0;
             if (!index.TryGetValue(key, position))
             {
-                Runtime::ThrowHelper::ThrowKeyNotFound();
+                Runtime::ThrowHelpers::ThrowKeyNotFound();
             }
             return items[position].Value;
         }

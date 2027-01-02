@@ -49,7 +49,7 @@ namespace ASL::Mathematics
         {
             if (!(alpha > ScalarTraits<T>::Zero() && alpha <= ScalarTraits<T>::One()))
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("alpha");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("alpha");
             }
         }
 
@@ -60,7 +60,7 @@ namespace ASL::Mathematics
         {
             if (span == 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("span");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("span");
             }
             return ExponentialMovingAverage(ScalarTraits<T>::FromDouble(2.0) / (ScalarTraits<T>::FromSize(span) + ScalarTraits<T>::One()));
         }
@@ -120,7 +120,7 @@ namespace ASL::Mathematics
         {
             if (capacity == 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("capacity");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("capacity");
             }
         }
 
@@ -384,7 +384,7 @@ namespace ASL::Mathematics
         {
             if (!(quantile > ScalarTraits<T>::Zero() && quantile < ScalarTraits<T>::One()))
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("quantile");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("quantile");
             }
             initial_.reserve(5);
             const T p = quantile;
@@ -478,7 +478,7 @@ namespace ASL::Mathematics
         {
             if (count_ == 0)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("P2QuantileEstimator has no samples");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("P2QuantileEstimator has no samples");
             }
             if (count_ < 5)
             {

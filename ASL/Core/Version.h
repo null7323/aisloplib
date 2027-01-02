@@ -213,7 +213,7 @@ namespace ASL
         {
             if (fieldCount < 0 || fieldCount > 4)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("fieldCount");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("fieldCount");
             }
 
             StringBuilder builder;
@@ -241,7 +241,7 @@ namespace ASL
             Version result;
             if (!TryParse(text, result))
             {
-                Runtime::ThrowHelper::ThrowFormat();
+                Runtime::ThrowHelpers::ThrowFormat();
             }
             return result;
         }
@@ -254,7 +254,7 @@ namespace ASL
             Version result;
             if (!TryParse(text, result))
             {
-                Runtime::ThrowHelper::ThrowFormat();
+                Runtime::ThrowHelpers::ThrowFormat();
             }
             return result;
         }
@@ -268,7 +268,7 @@ namespace ASL
             Version result;
             if (!TryParse(data, length, result))
             {
-                Runtime::ThrowHelper::ThrowFormat();
+                Runtime::ThrowHelpers::ThrowFormat();
             }
             return result;
         }

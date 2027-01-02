@@ -572,7 +572,7 @@ namespace ASL
         {
             if (switchName.IsEmpty())
             {
-                throw Runtime::ArgumentNullException(String("switchName"));
+                Runtime::ThrowHelper::Throw<Runtime::ArgumentNullException>(String("switchName"));
             }
             std::lock_guard<std::mutex> lock(Sync());
             Switches().InsertOrAssign(switchName, isEnabled);
@@ -596,7 +596,7 @@ namespace ASL
         {
             if (name.IsEmpty())
             {
-                throw Runtime::ArgumentNullException(String("name"));
+                Runtime::ThrowHelper::Throw<Runtime::ArgumentNullException>(String("name"));
             }
             std::lock_guard<std::mutex> lock(Sync());
             DataSlots().InsertOrAssign(name, value);

@@ -124,7 +124,7 @@ namespace ASL::Collections::Concurrent
             }
             if (addingCompleted)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("Adding is completed");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("Adding is completed");
             }
             items.PushBack(item);
             lock.unlock();
@@ -168,7 +168,7 @@ namespace ASL::Collections::Concurrent
             notEmpty.wait(lock, [this]() { return !items.IsEmpty() || addingCompleted; });
             if (items.IsEmpty())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("The collection has completed");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("The collection has completed");
             }
             T item = std::move(items[0]);
             items.PopFront();

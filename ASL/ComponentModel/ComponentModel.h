@@ -352,11 +352,11 @@ namespace ASL::ComponentModel
         {
             if (running.load(std::memory_order_acquire))
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("BackgroundWorker is already running");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("BackgroundWorker is already running");
             }
             if (!worker)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("No worker function registered");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("No worker function registered");
             }
             if (thread.joinable())
             {

@@ -747,7 +747,7 @@ namespace ASL
             if (!Implementation::Int128DivideWords(dividend.Low, dividend.High, divisor.Low, divisor.High,
                                                    quotientLow, quotientHigh, remainderLow, remainderHigh))
             {
-                throw Runtime::DivideByZeroException(String("UInt128: attempted to divide by zero."));
+                Runtime::ThrowHelper::Throw<Runtime::DivideByZeroException>(String("UInt128: attempted to divide by zero."));
             }
             quotient = UInt128(quotientLow, quotientHigh);
             remainder = UInt128(remainderLow, remainderHigh);
@@ -999,7 +999,7 @@ namespace ASL
         {
             if (divisor.IsZero())
             {
-                throw Runtime::DivideByZeroException(String("Int128: attempted to divide by zero."));
+                Runtime::ThrowHelper::Throw<Runtime::DivideByZeroException>(String("Int128: attempted to divide by zero."));
             }
 
             const bool dividendNegative = dividend.IsNegative();
@@ -1638,7 +1638,7 @@ namespace ASL
         }
         if (radix != 2 && radix != 8 && radix != 16)
         {
-            throw Runtime::ArgumentOutOfRangeException(String("UInt128: radix must be 2, 8, 10 or 16."));
+            Runtime::ThrowHelper::Throw<Runtime::ArgumentOutOfRangeException>(String("UInt128: radix must be 2, 8, 10 or 16."));
         }
 
         UInt64 low = 0;
@@ -1919,7 +1919,7 @@ namespace ASL
 #if ASL_HAS_INT128
         if (IsZero(divisor))
         {
-            throw Runtime::DivideByZeroException(String("UInt128: attempted to divide by zero."));
+            Runtime::ThrowHelper::Throw<Runtime::DivideByZeroException>(String("UInt128: attempted to divide by zero."));
         }
         quotient = dividend / divisor;
         remainder = dividend % divisor;
@@ -1934,7 +1934,7 @@ namespace ASL
                                                Implementation::Int128HighWord(divisor),
                                                quotientLow, quotientHigh, remainderLow, remainderHigh))
         {
-            throw Runtime::DivideByZeroException(String("UInt128: attempted to divide by zero."));
+            Runtime::ThrowHelper::Throw<Runtime::DivideByZeroException>(String("UInt128: attempted to divide by zero."));
         }
         quotient = Implementation::MakeUInt128(quotientLow, quotientHigh);
         remainder = Implementation::MakeUInt128(remainderLow, remainderHigh);
@@ -1956,7 +1956,7 @@ namespace ASL
     {
         if (IsZero(divisor))
         {
-            throw Runtime::DivideByZeroException(String("Int128: attempted to divide by zero."));
+            Runtime::ThrowHelper::Throw<Runtime::DivideByZeroException>(String("Int128: attempted to divide by zero."));
         }
 
         const bool dividendNegative = IsNegative(dividend);
@@ -2188,7 +2188,7 @@ namespace ASL
         UInt128 result = 0;
         if (!TryParse(text, result))
         {
-            throw Runtime::FormatException(String("UInt128: invalid input string."));
+            Runtime::ThrowHelper::Throw<Runtime::FormatException>(String("UInt128: invalid input string."));
         }
         return result;
     }
@@ -2202,7 +2202,7 @@ namespace ASL
         UInt128 result = 0;
         if (!TryParse(text, result))
         {
-            throw Runtime::FormatException(String("UInt128: invalid input string."));
+            Runtime::ThrowHelper::Throw<Runtime::FormatException>(String("UInt128: invalid input string."));
         }
         return result;
     }
@@ -2215,7 +2215,7 @@ namespace ASL
         Int128 result = 0;
         if (!TryParse(text, result))
         {
-            throw Runtime::FormatException(String("Int128: invalid input string."));
+            Runtime::ThrowHelper::Throw<Runtime::FormatException>(String("Int128: invalid input string."));
         }
         return result;
     }
@@ -2229,7 +2229,7 @@ namespace ASL
         Int128 result = 0;
         if (!TryParse(text, result))
         {
-            throw Runtime::FormatException(String("Int128: invalid input string."));
+            Runtime::ThrowHelper::Throw<Runtime::FormatException>(String("Int128: invalid input string."));
         }
         return result;
     }

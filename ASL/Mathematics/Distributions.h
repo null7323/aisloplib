@@ -106,7 +106,7 @@ namespace ASL::Mathematics::Distributions
         {
             if (!(standardDeviation > T(0)))
             {
-                Runtime::ThrowHelper::ThrowArgument("Standard deviation must be positive.", "standardDeviation");
+                Runtime::ThrowHelpers::ThrowArgument("Standard deviation must be positive.", "standardDeviation");
             }
         }
 
@@ -164,7 +164,7 @@ namespace ASL::Mathematics::Distributions
         {
             if (!(probability > T(0) && probability < T(1)))
             {
-                Runtime::ThrowHelper::ThrowArgument("Probability must be within (0, 1).", "probability");
+                Runtime::ThrowHelpers::ThrowArgument("Probability must be within (0, 1).", "probability");
             }
             T z = Implementation::StandardNormalQuantileApproximation(probability);
             // 一步 Halley 修正，把 Acklam 的 1e-9 提到 1e-15
@@ -200,7 +200,7 @@ namespace ASL::Mathematics::Distributions
         {
             if (!(rate > T(0)))
             {
-                Runtime::ThrowHelper::ThrowArgument("Rate must be positive.", "rate");
+                Runtime::ThrowHelpers::ThrowArgument("Rate must be positive.", "rate");
             }
         }
 
@@ -250,7 +250,7 @@ namespace ASL::Mathematics::Distributions
         {
             if (!(probability >= T(0) && probability < T(1)))
             {
-                Runtime::ThrowHelper::ThrowArgument("Probability must be within [0, 1).", "probability");
+                Runtime::ThrowHelpers::ThrowArgument("Probability must be within [0, 1).", "probability");
             }
             return -std::log(T(1) - probability) / rateValue;
         }
@@ -277,7 +277,7 @@ namespace ASL::Mathematics::Distributions
         {
             if (!(upper > lower))
             {
-                Runtime::ThrowHelper::ThrowArgument("Upper bound must exceed the lower bound.", "upper");
+                Runtime::ThrowHelpers::ThrowArgument("Upper bound must exceed the lower bound.", "upper");
             }
         }
 
@@ -327,7 +327,7 @@ namespace ASL::Mathematics::Distributions
         {
             if (!(probability >= T(0) && probability <= T(1)))
             {
-                Runtime::ThrowHelper::ThrowArgument("Probability must be within [0, 1].", "probability");
+                Runtime::ThrowHelpers::ThrowArgument("Probability must be within [0, 1].", "probability");
             }
             return lowerValue + probability * (upperValue - lowerValue);
         }

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TracingContext::TraceState（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Net.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Net.html">Net</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>TracingContext::TraceState</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Net/Tracing/TracingContext.h</code> · 第 147 行 · 命名空间 <code>ASL::Net::Tracing</code></p>
+<h2>签名</h2>
+<pre><code>const String&amp; TraceState() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得透传的 tracestate 文本。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>TracingContext</code> 实例。 返回类型：<code>const String&amp;</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>const String&amp;</code></li>
+<li><strong>返回说明</strong>：vendor 键值文本（原样传递）。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Net/Tracing/TracingContext.h&quot;
+
+using ExampleType = ASL::Net::Tracing::TracingContext;
+ExampleType instance{};
+instance.TraceState();</code></pre>
+<h2>预期结果</h2>
+<p>vendor 键值文本（原样传递）。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Net/method/TracingContext_TracingContext~516a84e710.html">TracingContext::TracingContext</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TracingContext_TracingContext~3101430d7d.html">TracingContext::TracingContext</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TracingContext_TryParse~01a5a3d56d.html">TracingContext::TryParse</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TracingContext_ToTraceParent~9f0f26afd4.html">TracingContext::ToTraceParent</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TracingContext_CreateChild~7547f221fa.html">TracingContext::CreateChild</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TracingContext_NewRoot~d36327acbc.html">TracingContext::NewRoot</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TracingContext_IsValid~e82f755f0c.html">TracingContext::IsValid</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TracingContext_TraceId~bad87f910b.html">TracingContext::TraceId</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TracingContext_SpanId~a51c750511.html">TracingContext::SpanId</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TracingContext_Sampled~c12df985b0.html">TracingContext::Sampled</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TracingContext_SetSampled~2cb7080d6d.html">TracingContext::SetSampled</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TracingContext_TraceState~fe8d2eec73.html">TracingContext::TraceState</a> <span class="badge">方法</span></li><li><a href="../../Net/method/TracingContext_SetTraceState~a39b30a4eb.html">TracingContext::SetTraceState</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -60,13 +60,13 @@ namespace ASL::Mathematics
         {
             if (nodes.Count() != values.Count() || nodes.Count() < minimumPoints)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("nodes/values");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("nodes/values");
             }
             for (SizeType i = 1; i < nodes.Count(); ++i)
             {
                 if (!(nodes[i] > nodes[i - 1]))
                 {
-                    Runtime::ThrowHelper::ThrowArgumentOutOfRange("nodes must be strictly increasing");
+                    Runtime::ThrowHelpers::ThrowArgumentOutOfRange("nodes must be strictly increasing");
                 }
             }
         }
@@ -175,7 +175,7 @@ namespace ASL::Mathematics
             const SizeType count = nodes.Count();
             if (count < 2 || degree >= count)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("degree");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("degree");
             }
             const SizeType order = degree + 1;
             std::vector<T> powers(2 * order - 1, ScalarTraits<T>::Zero());
@@ -205,7 +205,7 @@ namespace ASL::Mathematics
             }
             if (!InterpolationDetail::Solve(matrix, right))
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation(
+                Runtime::ThrowHelpers::ThrowInvalidOperation(
                     "singular normal equations; lower the degree or scale the nodes");
             }
             Collections::List<T> result;
@@ -273,7 +273,7 @@ namespace ASL::Mathematics
         {
             if (!fitted_)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("NewtonInterpolator is not fitted");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("NewtonInterpolator is not fitted");
             }
             T result = coefficients_[coefficients_.Count() - 1];
             for (SizeType i = coefficients_.Count() - 1; i > 0; --i)
@@ -367,7 +367,7 @@ namespace ASL::Mathematics
         {
             if (!fitted_)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("NaturalCubicSpline is not fitted");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("NaturalCubicSpline is not fitted");
             }
             const SizeType n = nodes_.Count();
             if (x <= nodes_[0])

@@ -130,7 +130,7 @@ namespace ASL::Globalization
             const Entry* entry = Lookup(upper.CStr());
             if (entry == nullptr)
             {
-                Runtime::ThrowHelper::ThrowArgument("The region name is not supported.", "name");
+                Runtime::ThrowHelpers::ThrowArgument("The region name is not supported.", "name");
             }
             return RegionInfo(*entry);
         }

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../Runtime/ThrowHelper.h"
+
 // ============================================================================
 //  ASL/Core/CoreTraits.h
 //  类型特征与内省：StringComparisonTypes / TypeToken / HashCode / CallableTraits / StringInterner
@@ -566,7 +568,7 @@ namespace ASL
             }
             if (strings.size() > static_cast<SizeType>((std::numeric_limits<UInt32>::max)()))
             {
-                throw std::length_error("StringInterner exhausted UInt32 IDs");
+                Runtime::ThrowHelper::Throw<std::length_error>("StringInterner exhausted UInt32 IDs");
             }
 
             UInt32 id = static_cast<UInt32>(strings.size());

@@ -87,7 +87,7 @@ namespace ASL::MachineLearning
         {
             if (actual.Count() != predicted.Count() || actual.IsEmpty())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("regression inputs must be non-empty and equal length");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("regression inputs must be non-empty and equal length");
             }
             const SizeType count = actual.Count();
             Float64 squareSum = 0.0;
@@ -125,7 +125,7 @@ namespace ASL::MachineLearning
         {
             if (actualLabels.Count() != scores.Count() || actualLabels.IsEmpty())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("classification inputs must be non-empty and equal length");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("classification inputs must be non-empty and equal length");
             }
             const SizeType count = actualLabels.Count();
             BinaryClassificationMetrics result;
@@ -199,7 +199,7 @@ namespace ASL::MachineLearning
         {
             if (data.Count() != labels.Count() || data.IsEmpty())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("clustering inputs must be non-empty and equal length");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("clustering inputs must be non-empty and equal length");
             }
             const SizeType count = data.Count();
             ClusteringMetrics result;
@@ -262,7 +262,7 @@ namespace ASL::MachineLearning
         {
             if (actual.Count() != predicted.Count() || actual.IsEmpty())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("accuracy inputs must be non-empty and equal length");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("accuracy inputs must be non-empty and equal length");
             }
             SizeType correct = 0;
             for (SizeType i = 0; i < actual.Count(); ++i)

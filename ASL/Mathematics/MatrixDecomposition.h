@@ -118,7 +118,7 @@ namespace ASL::Mathematics
             const SizeType n = matrix.RowCount();
             if (n == 0 || n != matrix.ColumnCount())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("matrix must be square");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("matrix must be square");
             }
             return n;
         }
@@ -251,7 +251,7 @@ namespace ASL::Mathematics
             LuResult<T> result;
             if (!LuCore(matrix, result))
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("matrix is singular");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("matrix is singular");
             }
             return result;
         }
@@ -265,12 +265,12 @@ namespace ASL::Mathematics
         {
             if (!decomposition.Success)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("LU decomposition is invalid");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("LU decomposition is invalid");
             }
             const SizeType n = decomposition.Upper.RowCount();
             if (right.Count() != n)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("right");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("right");
             }
             std::vector<T> intermediate(n, ScalarTraits<T>::Zero());
             for (SizeType i = 0; i < n; ++i)
@@ -316,7 +316,7 @@ namespace ASL::Mathematics
             CholeskyResult<T> result;
             if (!CholeskyCore(matrix, result))
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("matrix is not positive definite");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("matrix is not positive definite");
             }
             return result;
         }
@@ -330,7 +330,7 @@ namespace ASL::Mathematics
             const SizeType n = matrix.ColumnCount();
             if (m == 0 || n == 0 || m < n)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("matrix must be m x n with m >= n");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("matrix must be m x n with m >= n");
             }
             Matrix<T> r = matrix;
             Matrix<T> q = Matrix<T>::Identity(m);
@@ -403,7 +403,7 @@ namespace ASL::Mathematics
                 {
                     if (ScalarTraits<T>::Abs(matrix(r, c) - matrix(c, r)) > scaledTolerance)
                     {
-                        Runtime::ThrowHelper::ThrowInvalidOperation("matrix must be symmetric");
+                        Runtime::ThrowHelpers::ThrowInvalidOperation("matrix must be symmetric");
                     }
                 }
             }

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../../Runtime/ThrowHelper.h"
+
 // ============================================================================
 //  ASL/OSLibrary/Windows/Registry.h
 //  Windows 注册表薄封装
@@ -134,7 +136,7 @@ namespace ASL::OSLibrary::Windows
             RegistryKey result = TryOpen(hive, subKey, access);
             if (!result.IsValid())
             {
-                throw Win32Exception("RegOpenKeyEx", static_cast<UInt32>(::GetLastError()));
+                Runtime::ThrowHelper::Throw<Win32Exception>("RegOpenKeyEx", static_cast<UInt32>(::GetLastError()));
             }
             return result;
         }
@@ -160,7 +162,7 @@ namespace ASL::OSLibrary::Windows
             RegistryKey result = TryCreate(hive, subKey, access);
             if (!result.IsValid())
             {
-                throw Win32Exception("RegCreateKeyEx", static_cast<UInt32>(::GetLastError()));
+                Runtime::ThrowHelper::Throw<Win32Exception>("RegCreateKeyEx", static_cast<UInt32>(::GetLastError()));
             }
             return result;
         }
@@ -199,7 +201,7 @@ namespace ASL::OSLibrary::Windows
         /// <summary>写入字符串值；valueName 为空表示默认值。</summary>
         void SetString(const String& valueName, const String& value)
         {
-            if (!IsValid()) { throw Win32Exception("RegSetValueEx", ERROR_INVALID_HANDLE); }
+            if (!IsValid()) { Runtime::ThrowHelper::Throw<Win32Exception>("RegSetValueEx", ERROR_INVALID_HANDLE); }
             const std::wstring name = Internal::Widen(valueName);
             const std::wstring text = Internal::Widen(value);
             const DWORD bytes = static_cast<DWORD>((text.size() + 1) * sizeof(wchar_t));
@@ -207,7 +209,7 @@ namespace ASL::OSLibrary::Windows
                                                   reinterpret_cast<const BYTE*>(text.c_str()), bytes);
             if (status != ERROR_SUCCESS)
             {
-                throw Win32Exception("RegSetValueEx", static_cast<UInt32>(status));
+                Runtime::ThrowHelper::Throw<Win32Exception>("RegSetValueEx", static_cast<UInt32>(status));
             }
         }
 
@@ -232,14 +234,14 @@ namespace ASL::OSLibrary::Windows
         /// <summary>写入 32 位整数值。</summary>
         void SetUInt32(const String& valueName, UInt32 value)
         {
-            if (!IsValid()) { throw Win32Exception("RegSetValueEx", ERROR_INVALID_HANDLE); }
+            if (!IsValid()) { Runtime::ThrowHelper::Throw<Win32Exception>("RegSetValueEx", ERROR_INVALID_HANDLE); }
             const std::wstring name = Internal::Widen(valueName);
             const DWORD raw = static_cast<DWORD>(value);
             const LONG status = ::RegSetValueExW(Native(*this), name.c_str(), 0, REG_DWORD,
                                                   reinterpret_cast<const BYTE*>(&raw), sizeof(raw));
             if (status != ERROR_SUCCESS)
             {
-                throw Win32Exception("RegSetValueEx", static_cast<UInt32>(status));
+                Runtime::ThrowHelper::Throw<Win32Exception>("RegSetValueEx", static_cast<UInt32>(status));
             }
         }
 
@@ -375,14 +377,14 @@ namespace ASL::OSLibrary::Windows
         /// <param name="value">数值。</param>
         void SetQWord(const String& valueName, UInt64 value)
         {
-            if (!IsValid()) { throw Win32Exception("RegSetValueEx", ERROR_INVALID_HANDLE); }
+            if (!IsValid()) { Runtime::ThrowHelper::Throw<Win32Exception>("RegSetValueEx", ERROR_INVALID_HANDLE); }
             const std::wstring name = Internal::Widen(valueName);
             const ULONGLONG raw = static_cast<ULONGLONG>(value);
             const LONG status = ::RegSetValueExW(Native(*this), name.c_str(), 0, REG_QWORD,
                                                  reinterpret_cast<const BYTE*>(&raw), sizeof(raw));
             if (status != ERROR_SUCCESS)
             {
-                throw Win32Exception("RegSetValueEx", static_cast<UInt32>(status));
+                Runtime::ThrowHelper::Throw<Win32Exception>("RegSetValueEx", static_cast<UInt32>(status));
             }
         }
 
@@ -414,14 +416,14 @@ namespace ASL::OSLibrary::Windows
         /// <param name="size">字节数。</param>
         void SetBinary(const String& valueName, const UInt8* data, SizeType size)
         {
-            if (!IsValid()) { throw Win32Exception("RegSetValueEx", ERROR_INVALID_HANDLE); }
+            if (!IsValid()) { Runtime::ThrowHelper::Throw<Win32Exception>("RegSetValueEx", ERROR_INVALID_HANDLE); }
             const std::wstring name = Internal::Widen(valueName);
             const DWORD bytes = static_cast<DWORD>(size);
             const LONG status = ::RegSetValueExW(Native(*this), name.c_str(), 0, REG_BINARY,
                                                  data, bytes);
             if (status != ERROR_SUCCESS)
             {
-                throw Win32Exception("RegSetValueEx", static_cast<UInt32>(status));
+                Runtime::ThrowHelper::Throw<Win32Exception>("RegSetValueEx", static_cast<UInt32>(status));
             }
         }
 
@@ -466,7 +468,7 @@ namespace ASL::OSLibrary::Windows
         /// <param name="values">字符串列表。</param>
         void SetMultiString(const String& valueName, const std::vector<String>& values)
         {
-            if (!IsValid()) { throw Win32Exception("RegSetValueEx", ERROR_INVALID_HANDLE); }
+            if (!IsValid()) { Runtime::ThrowHelper::Throw<Win32Exception>("RegSetValueEx", ERROR_INVALID_HANDLE); }
             const std::wstring name = Internal::Widen(valueName);
             std::wstring packed;
             for (const String& value : values)
@@ -481,7 +483,7 @@ namespace ASL::OSLibrary::Windows
                                                  bytes);
             if (status != ERROR_SUCCESS)
             {
-                throw Win32Exception("RegSetValueEx", static_cast<UInt32>(status));
+                Runtime::ThrowHelper::Throw<Win32Exception>("RegSetValueEx", static_cast<UInt32>(status));
             }
         }
     };

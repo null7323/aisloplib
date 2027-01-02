@@ -120,7 +120,7 @@ namespace ASL::IO::Compression
         {
             if (!TryDecompress(input, inputSize, output, maxOutputSize))
             {
-                Runtime::ThrowHelper::ThrowInvalidData("Invalid DEFLATE stream");
+                Runtime::ThrowHelpers::ThrowInvalidData("Invalid DEFLATE stream");
             }
             return output.Count();
         }
@@ -144,7 +144,7 @@ namespace ASL::IO::Compression
             if (!::ASL::Compression::Deflate::Compress(input, inputSize, output,
                                                        TranslateLevel(level), error))
             {
-                Runtime::ThrowHelper::ThrowInvalidData("Failed to compress DEFLATE stream");
+                Runtime::ThrowHelpers::ThrowInvalidData("Failed to compress DEFLATE stream");
             }
         }
 
@@ -234,7 +234,7 @@ namespace ASL::IO::Compression
             finalized = true;
             if (!encoder.Finish(pendingOutput, lastError))
             {
-                Runtime::ThrowHelper::ThrowInvalidData("Failed to finish DEFLATE stream");
+                Runtime::ThrowHelpers::ThrowInvalidData("Failed to finish DEFLATE stream");
             }
             (void)DrainPending();
             (void)inner->Flush();
@@ -357,20 +357,20 @@ namespace ASL::IO::Compression
                 const Int64 got = inner->Read(chunk, sizeof(chunk));
                 if (got < 0)
                 {
-                    Runtime::ThrowHelper::ThrowIo("Failed to read compressed stream");
+                    Runtime::ThrowHelpers::ThrowIo("Failed to read compressed stream");
                 }
                 const bool endOfInput = (got == 0);
                 decoded.Clear();
                 readOffset = 0;
                 if (!decoder.Write(chunk, static_cast<SizeType>(got), decoded, lastError))
                 {
-                    Runtime::ThrowHelper::ThrowInvalidData("Invalid DEFLATE stream");
+                    Runtime::ThrowHelpers::ThrowInvalidData("Invalid DEFLATE stream");
                 }
                 if (endOfInput)
                 {
                     if (!decoder.Finish(decoded, lastError) || !decoder.IsComplete())
                     {
-                        Runtime::ThrowHelper::ThrowInvalidData("Truncated DEFLATE stream");
+                        Runtime::ThrowHelpers::ThrowInvalidData("Truncated DEFLATE stream");
                     }
                     finalized = true;
                 }
@@ -427,11 +427,11 @@ namespace ASL::IO::Compression
             {
                 if (!encoder.Flush(pendingOutput, lastError))
                 {
-                    Runtime::ThrowHelper::ThrowInvalidData("Failed to flush DEFLATE stream");
+                    Runtime::ThrowHelpers::ThrowInvalidData("Failed to flush DEFLATE stream");
                 }
                 if (!DrainPending())
                 {
-                    Runtime::ThrowHelper::ThrowIo("Failed to write compressed data");
+                    Runtime::ThrowHelpers::ThrowIo("Failed to write compressed data");
                 }
             }
             return true;

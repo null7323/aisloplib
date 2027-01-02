@@ -142,7 +142,7 @@ namespace ASL::Scripting
         {
             if (!(intervalMilliseconds > 0.0) || !std::isfinite(intervalMilliseconds))
             {
-                Runtime::ThrowHelper::ThrowArgument(
+                Runtime::ThrowHelpers::ThrowArgument(
                     "Interval must be a positive finite number.", "intervalMilliseconds");
             }
             return Schedule(std::move(callback), intervalMilliseconds, true, std::move(arguments));
@@ -184,7 +184,7 @@ namespace ASL::Scripting
         {
             if (pumping_)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation(
+                Runtime::ThrowHelpers::ThrowInvalidOperation(
                     "ScriptEventLoop::Pump must not be re-entered");
             }
             pumping_ = true;
@@ -343,7 +343,7 @@ namespace ASL::Scripting
             RequireCallable(callback, "callback");
             if (!std::isfinite(delayMilliseconds))
             {
-                Runtime::ThrowHelper::ThrowArgument(
+                Runtime::ThrowHelpers::ThrowArgument(
                     "Delay must be a finite number.", "delayMilliseconds");
             }
             const Float64 delay = std::max(delayMilliseconds, 0.0) / 1000.0;
@@ -421,7 +421,7 @@ namespace ASL::Scripting
         {
             if (!value.IsCallable())
             {
-                Runtime::ThrowHelper::ThrowArgument(
+                Runtime::ThrowHelpers::ThrowArgument(
                     "Event loop tasks require a callable callback.", parameterName);
             }
         }
@@ -437,7 +437,7 @@ namespace ASL::Scripting
             auto* loop = static_cast<ScriptEventLoop*>(context);
             if (loop == nullptr || count < 1)
             {
-                Runtime::ThrowHelper::ThrowArgument("setTimeout needs a callback.", "arguments");
+                Runtime::ThrowHelpers::ThrowArgument("setTimeout needs a callback.", "arguments");
             }
             const Float64 delay = count > 1 ? ScriptRuntime::ToNumber(arguments[1]) : 0.0;
             std::vector<ScriptValue> extra(arguments + (count > 2 ? 2 : count),
@@ -455,7 +455,7 @@ namespace ASL::Scripting
             auto* loop = static_cast<ScriptEventLoop*>(context);
             if (loop == nullptr || count < 1)
             {
-                Runtime::ThrowHelper::ThrowArgument("setInterval needs a callback.", "arguments");
+                Runtime::ThrowHelpers::ThrowArgument("setInterval needs a callback.", "arguments");
             }
             const Float64 interval = count > 1 ? ScriptRuntime::ToNumber(arguments[1]) : 0.0;
             std::vector<ScriptValue> extra(arguments + (count > 2 ? 2 : count),
@@ -489,7 +489,7 @@ namespace ASL::Scripting
             auto* loop = static_cast<ScriptEventLoop*>(context);
             if (loop == nullptr || count < 1)
             {
-                Runtime::ThrowHelper::ThrowArgument("queueMicrotask needs a callback.", "arguments");
+                Runtime::ThrowHelpers::ThrowArgument("queueMicrotask needs a callback.", "arguments");
             }
             std::vector<ScriptValue> extra(arguments + (count > 1 ? 1 : count),
                                            arguments + count);

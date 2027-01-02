@@ -83,7 +83,7 @@ namespace ASL::Mathematics
                     const T& value = transition[row][column];
                     if (value < zero)
                     {
-                        Runtime::ThrowHelper::ThrowArgument(
+                        Runtime::ThrowHelpers::ThrowArgument(
                             "transition probabilities must be non-negative",
                             "transition");
                     }
@@ -92,7 +92,7 @@ namespace ASL::Mathematics
                 const T deviation = ScalarTraits<T>::Abs(sum - one);
                 if (deviation > tolerance)
                 {
-                    Runtime::ThrowHelper::ThrowArgument(
+                    Runtime::ThrowHelpers::ThrowArgument(
                         "each transition row must sum to 1", "transition");
                 }
             }
@@ -104,7 +104,7 @@ namespace ASL::Mathematics
         {
             if (state >= transition_.size())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("state");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("state");
             }
         }
 
@@ -118,7 +118,7 @@ namespace ASL::Mathematics
         {
             if (transition.Count() == 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("transition");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("transition");
             }
             const SizeType states = transition.Count();
             transition_.assign(states, std::vector<T>(states, ScalarTraits<T>::Zero()));
@@ -126,7 +126,7 @@ namespace ASL::Mathematics
             {
                 if (transition[row].Count() != states)
                 {
-                    Runtime::ThrowHelper::ThrowArgument(
+                    Runtime::ThrowHelpers::ThrowArgument(
                         "transition must be a square matrix", "transition");
                 }
                 for (SizeType column = 0; column < states; ++column)
@@ -146,7 +146,7 @@ namespace ASL::Mathematics
                           "MarkovChain::Uniform needs a scalar closed under division.");
             if (states == 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("states");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("states");
             }
             const T probability = ScalarTraits<T>::One() / ScalarTraits<T>::FromSize(states);
             Collections::List<Row> rows;
@@ -224,7 +224,7 @@ namespace ASL::Mathematics
         {
             if (distribution.Count() != transition_.size())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("distribution");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("distribution");
             }
             const SizeType states = transition_.size();
             Row result;
@@ -271,7 +271,7 @@ namespace ASL::Mathematics
             const SizeType states = transition_.size();
             if (states == 0)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("empty Markov chain");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("empty Markov chain");
             }
             Matrix<T> system(states, states);
             Matrix<T> right(states, 1);
@@ -298,7 +298,7 @@ namespace ASL::Mathematics
             Matrix<T> solution;
             if (!system.TrySolve(right, solution))
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation(
+                Runtime::ThrowHelpers::ThrowInvalidOperation(
                     "stationary distribution is not unique");
             }
             Row result;
@@ -334,7 +334,7 @@ namespace ASL::Mathematics
         {
             if (initial.Count() != transition_.size() || maxIterations == 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("initial/maxIterations");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("initial/maxIterations");
             }
             Row current = initial;
             iterations = 0;
@@ -414,7 +414,7 @@ namespace ASL::Mathematics
             Matrix<T> solution;
             if (!system.TrySolve(right, solution))
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation(
+                Runtime::ThrowHelpers::ThrowInvalidOperation(
                     "hitting times are infinite or not unique");
             }
             for (SizeType row = 0; row < m; ++row)

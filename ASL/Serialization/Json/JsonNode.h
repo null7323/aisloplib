@@ -361,7 +361,7 @@ namespace ASL::Serialization
         {
             if (item == nullptr)
             {
-                Runtime::ThrowHelper::ThrowArgumentNull("item");
+                Runtime::ThrowHelpers::ThrowArgumentNull("item");
             }
             items.PushBack(std::move(item));
             return *this;
@@ -383,11 +383,11 @@ namespace ASL::Serialization
         {
             if (index > items.Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             if (item == nullptr)
             {
-                Runtime::ThrowHelper::ThrowArgumentNull("item");
+                Runtime::ThrowHelpers::ThrowArgumentNull("item");
             }
             items.Insert(items.Begin() + index, std::move(item));
             return *this;
@@ -556,11 +556,11 @@ namespace ASL::Serialization
         {
             if (value == nullptr)
             {
-                Runtime::ThrowHelper::ThrowArgumentNull("value");
+                Runtime::ThrowHelpers::ThrowArgumentNull("value");
             }
             if (ContainsKey(key))
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("An item with the same key has already been added");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("An item with the same key has already been added");
             }
             members.PushBack(Pair<String, JsonNodePtr>(key, std::move(value)));
             return *this;
@@ -574,7 +574,7 @@ namespace ASL::Serialization
         {
             if (value == nullptr)
             {
-                Runtime::ThrowHelper::ThrowArgumentNull("value");
+                Runtime::ThrowHelpers::ThrowArgumentNull("value");
             }
             SizeType index = IndexOfKey(key);
             if (index == InvalidIndex)
@@ -659,7 +659,7 @@ namespace ASL::Serialization
     {
         if (!IsObject())
         {
-            Runtime::ThrowHelper::ThrowInvalidOperation("The node is not a JSON object");
+            Runtime::ThrowHelpers::ThrowInvalidOperation("The node is not a JSON object");
         }
         return *static_cast<JsonObject*>(this);
     }
@@ -670,7 +670,7 @@ namespace ASL::Serialization
     {
         if (!IsObject())
         {
-            Runtime::ThrowHelper::ThrowInvalidOperation("The node is not a JSON object");
+            Runtime::ThrowHelpers::ThrowInvalidOperation("The node is not a JSON object");
         }
         return *static_cast<const JsonObject*>(this);
     }
@@ -681,7 +681,7 @@ namespace ASL::Serialization
     {
         if (!IsArray())
         {
-            Runtime::ThrowHelper::ThrowInvalidOperation("The node is not a JSON array");
+            Runtime::ThrowHelpers::ThrowInvalidOperation("The node is not a JSON array");
         }
         return *static_cast<JsonArray*>(this);
     }
@@ -692,7 +692,7 @@ namespace ASL::Serialization
     {
         if (!IsArray())
         {
-            Runtime::ThrowHelper::ThrowInvalidOperation("The node is not a JSON array");
+            Runtime::ThrowHelpers::ThrowInvalidOperation("The node is not a JSON array");
         }
         return *static_cast<const JsonArray*>(this);
     }

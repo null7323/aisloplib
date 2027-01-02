@@ -314,7 +314,7 @@ namespace ASL::Text
                     {
                         if (policy_ == MissingVariablePolicy::Throw)
                         {
-                            ASL::Runtime::ThrowHelper::ThrowInvalidOperation(
+                            ASL::Runtime::ThrowHelpers::ThrowInvalidOperation(
                                 "missing template variable");
                         }
                         if (policy_ == MissingVariablePolicy::KeepPlaceholder)

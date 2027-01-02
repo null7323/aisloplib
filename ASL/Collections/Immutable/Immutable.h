@@ -148,7 +148,7 @@ namespace ASL::Collections
         {
             if (items == nullptr || index >= items->Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             return (*items)[index];
         }
@@ -272,7 +272,7 @@ namespace ASL::Collections
             List<T> copy = CloneItems();
             if (index > copy.Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             copy.Insert(copy.Begin() + index, value);
             return ImmutableArray<T>(Memory::MakeShared<List<T>>(std::move(copy)));
@@ -285,7 +285,7 @@ namespace ASL::Collections
         {
             if (items == nullptr || index >= items->Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             List<T> copy = CloneItems();
             copy.Erase(copy.Begin() + index);
@@ -309,7 +309,7 @@ namespace ASL::Collections
         {
             if (items == nullptr || index >= items->Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             List<T> copy = CloneItems();
             copy[index] = value;
@@ -435,7 +435,7 @@ namespace ASL::Collections
         {
             if (items == nullptr || index >= items->Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             return (*items)[index];
         }
@@ -446,7 +446,7 @@ namespace ASL::Collections
         {
             if (Count() == 0)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("Sequence contains no elements");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("Sequence contains no elements");
             }
             return (*items)[0];
         }
@@ -457,7 +457,7 @@ namespace ASL::Collections
         {
             if (Count() == 0)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("Sequence contains no elements");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("Sequence contains no elements");
             }
             return (*items)[items->Count() - 1];
         }
@@ -545,7 +545,7 @@ namespace ASL::Collections
             List<T> copy = CloneItems();
             if (index > copy.Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             copy.Insert(copy.Begin() + index, value);
             return Wrap(std::move(copy));
@@ -558,7 +558,7 @@ namespace ASL::Collections
         {
             if (items == nullptr || index >= items->Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             List<T> copy = CloneItems();
             copy.Erase(copy.Begin() + index);
@@ -582,7 +582,7 @@ namespace ASL::Collections
         {
             if (items == nullptr || index >= items->Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             List<T> copy = CloneItems();
             copy[index] = value;
@@ -701,7 +701,7 @@ namespace ASL::Collections
         {
             if (head == nullptr)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("Stack is empty");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("Stack is empty");
             }
             return head->Value;
         }
@@ -729,7 +729,7 @@ namespace ASL::Collections
         {
             if (head == nullptr)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("Stack is empty");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("Stack is empty");
             }
             value = head->Value;
             return ImmutableStack<T>(head->Next);
@@ -838,7 +838,7 @@ namespace ASL::Collections
         {
             if (IsEmpty())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("Queue is empty");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("Queue is empty");
             }
             return Normalize().front.Peek();
         }
@@ -866,7 +866,7 @@ namespace ASL::Collections
         {
             if (IsEmpty())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("Queue is empty");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("Queue is empty");
             }
             ImmutableQueue<T> normalized = Normalize();
             ImmutableStack<T> remaining = normalized.front.Pop(value);
@@ -1013,7 +1013,7 @@ namespace ASL::Collections
         {
             if (ContainsKey(key))
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("An item with the same key has already been added");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("An item with the same key has already been added");
             }
             Dictionary<K, V> copy = CloneEntries();
             copy.Insert(key, value);
@@ -1028,7 +1028,7 @@ namespace ASL::Collections
         {
             if (ContainsKey(key))
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("An item with the same key has already been added");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("An item with the same key has already been added");
             }
             Dictionary<K, V> copy = CloneEntries();
             copy.Insert(key, std::move(value));

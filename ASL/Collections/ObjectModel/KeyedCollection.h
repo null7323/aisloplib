@@ -58,7 +58,7 @@ namespace ASL::Collections::ObjectModel
         {
             if (!selector)
             {
-                Runtime::ThrowHelper::ThrowArgumentNull("keySelector");
+                Runtime::ThrowHelpers::ThrowArgumentNull("keySelector");
             }
         }
 
@@ -92,7 +92,7 @@ namespace ASL::Collections::ObjectModel
             const SizeType* position = index.TryGetValue(key);
             if (position == nullptr)
             {
-                Runtime::ThrowHelper::ThrowKeyNotFound();
+                Runtime::ThrowHelpers::ThrowKeyNotFound();
             }
             return items[*position];
         }
@@ -121,7 +121,7 @@ namespace ASL::Collections::ObjectModel
         {
             if (!TryAdd(item))
             {
-                Runtime::ThrowHelper::ThrowArgument("Duplicate key", "item");
+                Runtime::ThrowHelpers::ThrowArgument("Duplicate key", "item");
             }
         }
 

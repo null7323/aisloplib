@@ -128,12 +128,12 @@ namespace ASL::Globalization
             (void)year;
             if (month < 1 || month > 12)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("month");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("month");
             }
             UInt8 maximum = DaysInMonth(static_cast<Int64>(year), month, gregorian);
             if (day < 1 || day > maximum)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("day");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("day");
             }
         }
 
@@ -148,7 +148,7 @@ namespace ASL::Globalization
         {
             if (!(fraction >= 0.0 && fraction < 1.0))
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("fraction");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("fraction");
             }
         }
 
@@ -308,7 +308,7 @@ namespace ASL::Globalization
         {
             if (!std::isfinite(jd) || jd < -9.0e15 || jd > 9.0e15)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("jd");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("jd");
             }
 
             Float64 shifted = jd + 0.5;
@@ -352,7 +352,7 @@ namespace ASL::Globalization
         {
             if (!std::isfinite(jd) || jd < -9.0e15 || jd > 9.0e15)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("jd");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("jd");
             }
 
             Float64 shifted = jd + 0.5;

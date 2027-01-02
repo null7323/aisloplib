@@ -226,7 +226,7 @@ namespace ASL::Collections::ObjectModel
         {
             if (index > items.Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             items.Insert(items.Begin() + index, std::move(value));
             NotifyCollectionChangedEventArgs<T> arguments;
@@ -244,7 +244,7 @@ namespace ASL::Collections::ObjectModel
         {
             if (index > items.Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             items.Insert(items.Begin() + index, value);
             NotifyCollectionChangedEventArgs<T> arguments;
@@ -281,7 +281,7 @@ namespace ASL::Collections::ObjectModel
         {
             if (index >= items.Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             T removed = items[index];
             items.Erase(items.Begin() + index);
@@ -300,7 +300,7 @@ namespace ASL::Collections::ObjectModel
         {
             if (index >= items.Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             T previous = items[index];
             items[index] = value;
@@ -321,7 +321,7 @@ namespace ASL::Collections::ObjectModel
         {
             if (from >= items.Count() || to >= items.Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("from");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("from");
             }
             T moved = items[from];
             items.Erase(items.Begin() + from);

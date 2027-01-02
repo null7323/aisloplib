@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../Runtime/ThrowHelper.h"
+
 // ============================================================================
 //  ASL/Runtime/Convert.h
 //  类型转换与字节表示（对应 System.Convert / BitConverter / Buffer）
@@ -71,11 +73,11 @@ namespace ASL::Runtime
                           "BitConverter::ToValue requires a trivially copyable type.");
             if (bytes == nullptr)
             {
-                throw ArgumentNullException(String("bytes"));
+                Runtime::ThrowHelper::Throw<ArgumentNullException>(String("bytes"));
             }
             if (startIndex + sizeof(T) > length)
             {
-                throw ArgumentOutOfRangeException(String("startIndex"));
+                Runtime::ThrowHelper::Throw<ArgumentOutOfRangeException>(String("startIndex"));
             }
             T value;
             std::memcpy(&value, bytes + startIndex, sizeof(T));
@@ -198,11 +200,11 @@ namespace ASL::Runtime
             }
             if (source == nullptr)
             {
-                throw ArgumentNullException(String("source"));
+                Runtime::ThrowHelper::Throw<ArgumentNullException>(String("source"));
             }
             if (destination == nullptr)
             {
-                throw ArgumentNullException(String("destination"));
+                Runtime::ThrowHelper::Throw<ArgumentNullException>(String("destination"));
             }
             const Byte* from = static_cast<const Byte*>(source) + sourceOffset;
             Byte* to = static_cast<Byte*>(destination) + destinationOffset;
@@ -427,7 +429,7 @@ namespace ASL::Runtime
         {
             if (!IsDotNetNumberForm(view))
             {
-                throw FormatException(String("Invalid number: ") + String(view.data, view.length));
+                Runtime::ThrowHelper::Throw<FormatException>(String("Invalid number: ") + String(view.data, view.length));
             }
         }
 
@@ -535,9 +537,9 @@ namespace ASL::Runtime
             switch (ParseIntegerCore(data, length, negative, magnitude))
             {
             case NumberStatus::Format:
-                throw FormatException(String("Input string was not in a correct format"));
+                Runtime::ThrowHelper::Throw<FormatException>(String("Input string was not in a correct format"));
             case NumberStatus::Overflow:
-                throw OverflowException(String("Number is out of Int64 range"));
+                Runtime::ThrowHelper::Throw<OverflowException>(String("Number is out of Int64 range"));
             default:
                 break;
             }
@@ -546,13 +548,13 @@ namespace ASL::Runtime
             {
                 if (magnitude > static_cast<UInt64>(NumericLimits::MaxValue<Int64>()) + 1ull)
                 {
-                    throw OverflowException(String("Number is out of Int64 range"));
+                    Runtime::ThrowHelper::Throw<OverflowException>(String("Number is out of Int64 range"));
                 }
                 return static_cast<Int64>(0ull - magnitude);
             }
             if (magnitude > static_cast<UInt64>(NumericLimits::MaxValue<Int64>()))
             {
-                throw OverflowException(String("Number is out of Int64 range"));
+                Runtime::ThrowHelper::Throw<OverflowException>(String("Number is out of Int64 range"));
             }
             return static_cast<Int64>(magnitude);
         }
@@ -572,7 +574,7 @@ namespace ASL::Runtime
             const TextView view = TrimView(data, length);
             if (view.IsEmpty())
             {
-                throw FormatException(String("Empty string is not a valid number"));
+                Runtime::ThrowHelper::Throw<FormatException>(String("Empty string is not a valid number"));
             }
 
             // 快速路径：绝大多数输入是"纯十进制、整串可解析"，直接对视图零拷贝解析。
@@ -606,12 +608,12 @@ namespace ASL::Runtime
             const double value = std::strtod(text, &end);
             if (end == text)
             {
-                throw FormatException(String("Invalid number: ") + heapBuffer);
+                Runtime::ThrowHelper::Throw<FormatException>(String("Invalid number: ") + heapBuffer);
             }
             if (*end != '\0')
             {
                 // 尾部空白已被 TrimView 去掉，走到这里说明中间夹了非法字符
-                throw FormatException(String("Trailing characters in number: ")
+                Runtime::ThrowHelper::Throw<FormatException>(String("Trailing characters in number: ")
                                       + String(view.data, view.length));
             }
             return value;
@@ -626,7 +628,7 @@ namespace ASL::Runtime
             const Int64 value = ToInt64Core(data, length);
             if (value < NumericLimits::MinValue<Int32>() || value > NumericLimits::MaxValue<Int32>())
             {
-                throw OverflowException(String("Number is out of Int32 range"));
+                Runtime::ThrowHelper::Throw<OverflowException>(String("Number is out of Int32 range"));
             }
             return static_cast<Int32>(value);
         }
@@ -648,7 +650,7 @@ namespace ASL::Runtime
             {
                 return false;
             }
-            throw FormatException(String("String was not recognized as a valid Boolean"));
+            Runtime::ThrowHelper::Throw<FormatException>(String("String was not recognized as a valid Boolean"));
         }
 
         template <typename T>
@@ -664,7 +666,7 @@ namespace ASL::Runtime
             if (value < static_cast<Int64>(NumericLimits::MinValue<T>())
                 || value > static_cast<Int64>(NumericLimits::MaxValue<T>()))
             {
-                throw OverflowException(String("Number is out of range for the target type"));
+                Runtime::ThrowHelper::Throw<OverflowException>(String("Number is out of range for the target type"));
             }
             return static_cast<T>(value);
         }
@@ -1124,7 +1126,7 @@ namespace ASL::Runtime
         {
             if (base < 2 || base > 36)
             {
-                throw ArgumentOutOfRangeException(String("base"));
+                Runtime::ThrowHelper::Throw<ArgumentOutOfRangeException>(String("base"));
             }
             if (base == 10)
             {
@@ -1597,7 +1599,7 @@ namespace ASL::Runtime
         {
             if (data == nullptr && length != 0)
             {
-                ThrowHelper::ThrowArgumentNull("data");
+                ThrowHelpers::ThrowArgumentNull("data");
             }
             return ToBase64String(data + offset, length, options);
         }
@@ -1626,7 +1628,7 @@ namespace ASL::Runtime
         {
             if (destination == nullptr)
             {
-                ThrowHelper::ThrowArgumentNull("destination");
+                ThrowHelpers::ThrowArgumentNull("destination");
             }
             const String encoded = ToBase64String(data, offset, length, options);
             std::memcpy(destination + destinationOffset, encoded.CStr(), encoded.Length());
@@ -1667,7 +1669,7 @@ namespace ASL::Runtime
             if (!DecodeBase64Strict(data == nullptr ? "" : data,
                                     data == nullptr ? 0 : length, output))
             {
-                throw FormatException(String("Invalid Base64 string"));
+                Runtime::ThrowHelper::Throw<FormatException>(String("Invalid Base64 string"));
             }
             return output;
         }
@@ -1682,7 +1684,7 @@ namespace ASL::Runtime
         {
             if (data == nullptr && length != 0)
             {
-                ThrowHelper::ThrowArgumentNull("data");
+                ThrowHelpers::ThrowArgumentNull("data");
             }
             return FromBase64String(data + offset, length);
         }
@@ -1775,7 +1777,7 @@ namespace ASL::Runtime
             if (!DecodeHexStrict(data == nullptr ? "" : data,
                                  data == nullptr ? 0 : length, output))
             {
-                throw FormatException(String("Invalid hexadecimal string"));
+                Runtime::ThrowHelper::Throw<FormatException>(String("Invalid hexadecimal string"));
             }
             return output;
         }

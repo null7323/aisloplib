@@ -369,7 +369,7 @@ namespace ASL::Runtime::InteropServices
             void* pointer = NativeMemory::Alloc(byteCount);
             if (pointer == nullptr)
             {
-                ThrowHelper::ThrowOutOfMemory();
+                ThrowHelpers::ThrowOutOfMemory();
             }
             return pointer;
         }

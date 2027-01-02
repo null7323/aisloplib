@@ -664,7 +664,7 @@ namespace ASL::Data
 
             [[noreturn]] void Fail(const char* message) const
             {
-                throw DataException(String(message) + String(": ") + source);
+                Runtime::ThrowHelper::Throw<DataException>(String(message) + String(": ") + source);
             }
 
             /// <summary>忽略 ASCII 大小写比较文本与关键字字面量。</summary>
@@ -1211,7 +1211,7 @@ namespace ASL::Data
         {
             if (parentColumnIndex == InvalidIndex || childColumnIndex == InvalidIndex)
             {
-                throw DataException(String("DataRelation: column not found"));
+                Runtime::ThrowHelper::Throw<DataException>(String("DataRelation: column not found"));
             }
         }
 
@@ -1484,7 +1484,7 @@ namespace ASL::Data
         const SizeType index = owner->IndexOfColumn(columnName);
         if (index == InvalidIndex)
         {
-            throw DataException(String("Column not found: ") + columnName);
+            Runtime::ThrowHelper::Throw<DataException>(String("Column not found: ") + columnName);
         }
         return index;
     }
@@ -1498,7 +1498,7 @@ namespace ASL::Data
         EnsureAccessible();
         if (owner == nullptr || index >= values.Count())
         {
-            Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+            Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
         }
         const DataColumn& column = owner->columns[index];
         if (column.ReadOnly() && state != DataRowState::Detached)
@@ -1588,7 +1588,7 @@ namespace ASL::Data
     {
         if (index >= rows.Count())
         {
-            Runtime::ThrowHelper::ThrowIndexOutOfRange();
+            Runtime::ThrowHelpers::ThrowIndexOutOfRange();
         }
         return *rows[index];
     }
@@ -1600,7 +1600,7 @@ namespace ASL::Data
     {
         if (index >= rows.Count())
         {
-            Runtime::ThrowHelper::ThrowIndexOutOfRange();
+            Runtime::ThrowHelpers::ThrowIndexOutOfRange();
         }
         return *rows[index];
     }
@@ -1690,7 +1690,7 @@ namespace ASL::Data
     {
         if (index >= rows.Count())
         {
-            Runtime::ThrowHelper::ThrowIndexOutOfRange();
+            Runtime::ThrowHelpers::ThrowIndexOutOfRange();
         }
         delete rows[index];
         rows.RemoveAt(static_cast<Int32>(index));
@@ -1763,7 +1763,7 @@ namespace ASL::Data
     {
         if (index >= owner->columns.Count())
         {
-            Runtime::ThrowHelper::ThrowIndexOutOfRange();
+            Runtime::ThrowHelpers::ThrowIndexOutOfRange();
         }
         return owner->columns[index];
     }
@@ -1775,7 +1775,7 @@ namespace ASL::Data
     {
         if (index >= owner->columns.Count())
         {
-            Runtime::ThrowHelper::ThrowIndexOutOfRange();
+            Runtime::ThrowHelpers::ThrowIndexOutOfRange();
         }
         return owner->columns[index];
     }
@@ -1788,7 +1788,7 @@ namespace ASL::Data
         const SizeType index = owner->IndexOfColumn(name);
         if (index == InvalidIndex)
         {
-            throw DataException(String("Column not found: ") + name);
+            Runtime::ThrowHelper::Throw<DataException>(String("Column not found: ") + name);
         }
         return owner->columns[index];
     }
@@ -1801,7 +1801,7 @@ namespace ASL::Data
         const SizeType index = owner->IndexOfColumn(name);
         if (index == InvalidIndex)
         {
-            throw DataException(String("Column not found: ") + name);
+            Runtime::ThrowHelper::Throw<DataException>(String("Column not found: ") + name);
         }
         return owner->columns[index];
     }
@@ -1833,7 +1833,7 @@ namespace ASL::Data
     {
         if (owner->IndexOfColumn(column.ColumnName()) != InvalidIndex)
         {
-            throw DuplicateNameException(String("A column named '") + column.ColumnName() +
+            Runtime::ThrowHelper::Throw<DuplicateNameException>(String("A column named '") + column.ColumnName() +
                                          String("' already belongs to this table."));
         }
         DataColumn copy = column;
@@ -1882,7 +1882,7 @@ namespace ASL::Data
     {
         if (index >= owner->columns.Count())
         {
-            Runtime::ThrowHelper::ThrowIndexOutOfRange();
+            Runtime::ThrowHelpers::ThrowIndexOutOfRange();
         }
         owner->columns.RemoveAt(static_cast<Int32>(index));
         // 主键列序号需要跟着调整
@@ -1924,7 +1924,7 @@ namespace ASL::Data
         const SizeType index = owner->IndexOfColumn(name);
         if (index == InvalidIndex)
         {
-            throw DataException(String("Column not found: ") + name);
+            Runtime::ThrowHelper::Throw<DataException>(String("Column not found: ") + name);
         }
         RemoveAt(index);
     }
@@ -2077,7 +2077,7 @@ namespace ASL::Data
         {
             if (index >= columns.Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("columnIndices");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("columnIndices");
             }
             primaryKey.PushBack(index);
         }
@@ -2094,7 +2094,7 @@ namespace ASL::Data
             const SizeType index = IndexOfColumn(String(columnName));
             if (index == InvalidIndex)
             {
-                throw DataException(String("Primary key column not found: ") + String(columnName));
+                Runtime::ThrowHelper::Throw<DataException>(String("Primary key column not found: ") + String(columnName));
             }
             primaryKey.PushBack(index);
         }
@@ -2128,7 +2128,7 @@ namespace ASL::Data
             }
             if (!columns[i].AllowDBNull() && row.values[i].IsNull())
             {
-                throw NoNullAllowedException(String("Column '") + columns[i].ColumnName() +
+                Runtime::ThrowHelper::Throw<NoNullAllowedException>(String("Column '") + columns[i].ColumnName() +
                                              String("' does not allow null values."));
             }
         }
@@ -2154,7 +2154,7 @@ namespace ASL::Data
                 }
                 if (other->values[c] == key)
                 {
-                    throw ConstraintException(String("Column '") + columns[c].ColumnName() +
+                    Runtime::ThrowHelper::Throw<ConstraintException>(String("Column '") + columns[c].ColumnName() +
                                               String("' is unique; duplicate value: ") + key.AsString());
                 }
             }
@@ -2182,7 +2182,7 @@ namespace ASL::Data
                 }
                 if (same)
                 {
-                    throw ConstraintException(String("Primary key violation on table '") + name + String("'."));
+                    Runtime::ThrowHelper::Throw<ConstraintException>(String("Primary key violation on table '") + name + String("'."));
                 }
             }
         }
@@ -2208,7 +2208,7 @@ namespace ASL::Data
             String text = value.AsString();
             if (column.MaxLength() > 0 && text.Length() > column.MaxLength())
             {
-                throw ConstraintException(String("Value exceeds MaxLength of column '") +
+                Runtime::ThrowHelper::Throw<ConstraintException>(String("Value exceeds MaxLength of column '") +
                                           column.ColumnName() + String("'."));
             }
             return DataValue(std::move(text));
@@ -2220,7 +2220,7 @@ namespace ASL::Data
             const Int64 number = value.AsInt64();
             if (number < NumericLimits::MinValue<Int16>() || number > NumericLimits::MaxValue<Int16>())
             {
-                Runtime::ThrowHelper::ThrowOverflow();
+                Runtime::ThrowHelpers::ThrowOverflow();
             }
             return DataValue(static_cast<Int16>(number));
         }
@@ -2229,7 +2229,7 @@ namespace ASL::Data
             const Int64 number = value.AsInt64();
             if (number < NumericLimits::MinValue<Int32>() || number > NumericLimits::MaxValue<Int32>())
             {
-                Runtime::ThrowHelper::ThrowOverflow();
+                Runtime::ThrowHelpers::ThrowOverflow();
             }
             return DataValue(static_cast<Int32>(number));
         }
@@ -2240,7 +2240,7 @@ namespace ASL::Data
             const Int64 number = value.AsInt64();
             if (number < 0 || number > static_cast<Int64>(NumericLimits::MaxValue<UInt32>()))
             {
-                Runtime::ThrowHelper::ThrowOverflow();
+                Runtime::ThrowHelpers::ThrowOverflow();
             }
             return DataValue(static_cast<UInt32>(number));
         }
@@ -2249,7 +2249,7 @@ namespace ASL::Data
             const Int64 number = value.AsInt64();
             if (number < 0)
             {
-                Runtime::ThrowHelper::ThrowOverflow();
+                Runtime::ThrowHelpers::ThrowOverflow();
             }
             return DataValue(number);
         }
@@ -2288,15 +2288,15 @@ namespace ASL::Data
     {
         if (row == nullptr)
         {
-            Runtime::ThrowHelper::ThrowArgumentNull("row");
+            Runtime::ThrowHelpers::ThrowArgumentNull("row");
         }
         if (row->owner != this)
         {
-            throw DataException(String("Row belongs to another table."));
+            Runtime::ThrowHelper::Throw<DataException>(String("Row belongs to another table."));
         }
         if (row->values.Count() != columns.Count())
         {
-            throw DataException(String("Row column count does not match the table."));
+            Runtime::ThrowHelper::Throw<DataException>(String("Row column count does not match the table."));
         }
 
         // 自增列补齐
@@ -2572,7 +2572,7 @@ namespace ASL::Data
                 const SizeType index = IndexOfColumn(tokens[0]);
                 if (index == InvalidIndex)
                 {
-                    throw DataException(String("Sort column not found: ") + tokens[0]);
+                    Runtime::ThrowHelper::Throw<DataException>(String("Sort column not found: ") + tokens[0]);
                 }
                 keys.PushBack(SortKey{ index, descending });
             }
@@ -2608,14 +2608,14 @@ namespace ASL::Data
         const SizeType close = text.LastIndexOf(')');
         if (open == InvalidIndex || close == InvalidIndex || close < open)
         {
-            throw DataException(String("Invalid aggregate expression: ") + expression);
+            Runtime::ThrowHelper::Throw<DataException>(String("Invalid aggregate expression: ") + expression);
         }
         const String function = text.SubString(0, open).Trim();
         const String columnName = text.SubString(open + 1, close - open - 1).Trim();
         const SizeType columnIndex = IndexOfColumn(columnName);
         if (columnIndex == InvalidIndex)
         {
-            throw DataException(String("Aggregate column not found: ") + columnName);
+            Runtime::ThrowHelper::Throw<DataException>(String("Aggregate column not found: ") + columnName);
         }
 
         Collections::List<DataRow*> rows = Select(filter);
@@ -2631,7 +2631,7 @@ namespace ASL::Data
         const bool isMax = Implementation::IdentifierEquals(function, String("MAX"), true);
         if (!isSum && !isAvg && !isMin && !isMax)
         {
-            throw DataException(String("Unsupported aggregate function: ") + function);
+            Runtime::ThrowHelper::Throw<DataException>(String("Unsupported aggregate function: ") + function);
         }
 
         bool hasValue = false;
@@ -2902,7 +2902,7 @@ namespace ASL::Data
         const SizeType index = owner.IndexOfColumn(name);
         if (index == InvalidIndex)
         {
-            throw DataException(String("Column not found in filter: ") + name);
+            Runtime::ThrowHelper::Throw<DataException>(String("Column not found in filter: ") + name);
         }
         return index;
     }
@@ -3197,7 +3197,7 @@ namespace ASL::Data
     {
         if (index >= owner->tables.Count())
         {
-            Runtime::ThrowHelper::ThrowIndexOutOfRange();
+            Runtime::ThrowHelpers::ThrowIndexOutOfRange();
         }
         return *owner->tables[index];
     }
@@ -3209,7 +3209,7 @@ namespace ASL::Data
     {
         if (index >= owner->tables.Count())
         {
-            Runtime::ThrowHelper::ThrowIndexOutOfRange();
+            Runtime::ThrowHelpers::ThrowIndexOutOfRange();
         }
         return *owner->tables[index];
     }
@@ -3222,7 +3222,7 @@ namespace ASL::Data
         DataTable* table = Find(tableName);
         if (table == nullptr)
         {
-            throw DataException(String("Table not found: ") + tableName);
+            Runtime::ThrowHelper::Throw<DataException>(String("Table not found: ") + tableName);
         }
         return *table;
     }
@@ -3235,7 +3235,7 @@ namespace ASL::Data
         DataTable* table = owner->FindTable(tableName);
         if (table == nullptr)
         {
-            throw DataException(String("Table not found: ") + tableName);
+            Runtime::ThrowHelper::Throw<DataException>(String("Table not found: ") + tableName);
         }
         return *table;
     }
@@ -3247,7 +3247,7 @@ namespace ASL::Data
     {
         if (Contains(tableName))
         {
-            throw DuplicateNameException(String("A table named '") + tableName +
+            Runtime::ThrowHelper::Throw<DuplicateNameException>(String("A table named '") + tableName +
                                          String("' already belongs to this DataSet."));
         }
         DataTable* table = new DataTable(tableName);
@@ -3263,7 +3263,7 @@ namespace ASL::Data
     {
         if (Contains(table.TableName()))
         {
-            throw DuplicateNameException(String("A table named '") + table.TableName() +
+            Runtime::ThrowHelper::Throw<DuplicateNameException>(String("A table named '") + table.TableName() +
                                          String("' already belongs to this DataSet."));
         }
         DataTable* created = new DataTable(std::move(table));
@@ -3400,7 +3400,7 @@ namespace ASL::Data
         DataTable* childTable = FindTable(childTableName);
         if (parentTable == nullptr || childTable == nullptr)
         {
-            throw DataException(String("DataRelation: table not found"));
+            Runtime::ThrowHelper::Throw<DataException>(String("DataRelation: table not found"));
         }
         relations.PushBack(DataRelation(relationName, *parentTable, parentColumnName,
                                         *childTable, childColumnName));

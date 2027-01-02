@@ -91,7 +91,7 @@ namespace ASL::Threading
         {
             if (!TrySetResult(std::move(value)))
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("Task already completed");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("Task already completed");
             }
         }
 
@@ -176,7 +176,7 @@ namespace ASL::Threading
         {
             if (!TrySetResult())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("Task already completed");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("Task already completed");
             }
         }
 

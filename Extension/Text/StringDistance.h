@@ -143,7 +143,7 @@ namespace ASL::Text
         {
             if (first.Length() != second.Length())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("HammingDistance 要求两个字符串等长");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("HammingDistance 要求两个字符串等长");
             }
             SizeType distance = 0;
             for (SizeType i = 0; i < first.Length(); ++i)

@@ -103,7 +103,7 @@ namespace ASL::Dynamic
             DynamicValue* found = members.TryGetValue(name);
             if (found == nullptr)
             {
-                Runtime::ThrowHelper::ThrowKeyNotFound();
+                Runtime::ThrowHelpers::ThrowKeyNotFound();
             }
             return *found;
         }
@@ -116,7 +116,7 @@ namespace ASL::Dynamic
             const DynamicValue* found = members.TryGetValue(name);
             if (found == nullptr)
             {
-                Runtime::ThrowHelper::ThrowKeyNotFound();
+                Runtime::ThrowHelpers::ThrowKeyNotFound();
             }
             return *found;
         }
@@ -129,7 +129,7 @@ namespace ASL::Dynamic
         {
             if (!members.TryAdd(name, value))
             {
-                Runtime::ThrowHelper::ThrowArgument("An item with the same key has already been added.", "key");
+                Runtime::ThrowHelpers::ThrowArgument("An item with the same key has already been added.", "key");
             }
         }
 
@@ -144,7 +144,7 @@ namespace ASL::Dynamic
         {
             if (!members.TryAdd(name, std::move(value)))
             {
-                Runtime::ThrowHelper::ThrowArgument("An item with the same key has already been added.", "key");
+                Runtime::ThrowHelpers::ThrowArgument("An item with the same key has already been added.", "key");
             }
         }
 
@@ -260,7 +260,7 @@ namespace ASL::Dynamic
             DynamicValue result;
             if (!target.TryGetMember(name, result))
             {
-                Runtime::ThrowHelper::ThrowKeyNotFound();
+                Runtime::ThrowHelpers::ThrowKeyNotFound();
             }
             return result;
         }
@@ -274,7 +274,7 @@ namespace ASL::Dynamic
         {
             if (!target.TrySetMember(name, value))
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("The member is not settable on this object.");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("The member is not settable on this object.");
             }
         }
 

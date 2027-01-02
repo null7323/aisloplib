@@ -58,7 +58,7 @@ namespace ASL::Mathematics
         {
             if (capacity == 0)
             {
-                ASL::Runtime::ThrowHelper::ThrowArgumentOutOfRange("capacity");
+                ASL::Runtime::ThrowHelpers::ThrowArgumentOutOfRange("capacity");
             }
             sample_.reserve(capacity);
         }
@@ -146,7 +146,7 @@ namespace ASL::Mathematics
         {
             if (capacity == 0)
             {
-                ASL::Runtime::ThrowHelper::ThrowArgumentOutOfRange("capacity");
+                ASL::Runtime::ThrowHelpers::ThrowArgumentOutOfRange("capacity");
             }
             sample_.reserve(capacity);
         }
@@ -250,7 +250,7 @@ namespace ASL::Mathematics
         {
             if (capacity == 0)
             {
-                ASL::Runtime::ThrowHelper::ThrowArgumentOutOfRange("capacity");
+                ASL::Runtime::ThrowHelpers::ThrowArgumentOutOfRange("capacity");
             }
         }
 
@@ -357,7 +357,7 @@ namespace ASL::Mathematics
             const SizeType n = items.Count();
             if (n == 0 || weights.Count() != n)
             {
-                ASL::Runtime::ThrowHelper::ThrowArgumentOutOfRange("items/weights");
+                ASL::Runtime::ThrowHelpers::ThrowArgumentOutOfRange("items/weights");
             }
             std::vector<Float64> scaled(n, 0.0);
             Float64 total = 0.0;
@@ -365,7 +365,7 @@ namespace ASL::Mathematics
             {
                 if (!(weights[i] > 0.0) || !std::isfinite(weights[i]))
                 {
-                    ASL::Runtime::ThrowHelper::ThrowArgumentOutOfRange("weights");
+                    ASL::Runtime::ThrowHelpers::ThrowArgumentOutOfRange("weights");
                 }
                 total += weights[i];
             }
@@ -415,7 +415,7 @@ namespace ASL::Mathematics
         {
             if (!fitted_)
             {
-                ASL::Runtime::ThrowHelper::ThrowInvalidOperation("WeightedPicker is not fitted");
+                ASL::Runtime::ThrowHelpers::ThrowInvalidOperation("WeightedPicker is not fitted");
             }
             std::uniform_int_distribution<SizeType> pick(0, items_.size() - 1);
             const SizeType column = pick(generator_);

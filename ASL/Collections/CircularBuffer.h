@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../Runtime/ThrowHelper.h"
+
 // ============================================================================
 //  ASL/Collections/CircularBuffer.h
 //  CircularBuffer<T> —— Boost.CircularBuffer 风格的定容环形缓冲
@@ -278,7 +280,7 @@ namespace ASL::Collections
         {
             if (index >= elementCount)
             {
-                throw std::out_of_range("CircularBuffer: index");
+                Runtime::ThrowHelper::Throw<std::out_of_range>("CircularBuffer: index");
             }
             return buffer[Physical(index)];
         }

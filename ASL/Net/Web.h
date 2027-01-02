@@ -736,7 +736,7 @@ namespace ASL::Net
         {
             if (cookieName.IsEmpty())
             {
-                Runtime::ThrowHelper::ThrowArgument("Cookie name cannot be empty", "name");
+                Runtime::ThrowHelpers::ThrowArgument("Cookie name cannot be empty", "name");
             }
         }
 
@@ -1250,7 +1250,7 @@ namespace ASL::Net
             Int32 maximum = address.IsIPv4() ? 32 : 128;
             if (prefix < 0 || prefix > maximum)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("prefixLength");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("prefixLength");
             }
             MaskAddress();
         }
@@ -1393,7 +1393,7 @@ namespace ASL::Net
             IPNetwork network;
             if (!network.TryParse(text))
             {
-                Runtime::ThrowHelper::ThrowFormat();
+                Runtime::ThrowHelpers::ThrowFormat();
             }
             return network;
         }
@@ -1499,12 +1499,12 @@ namespace ASL::Net
             Int32 maximum = baseAddress.IsIPv4() ? 32 : 128;
             if (newPrefix < prefixLength || newPrefix > maximum)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("newPrefix");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("newPrefix");
             }
             Int32 extraBits = newPrefix - prefixLength;
             if (extraBits >= 17)
             {
-                Runtime::ThrowHelper::ThrowArgument(
+                Runtime::ThrowHelpers::ThrowArgument(
                     "splitting would produce more than 65536 networks", "newPrefix");
             }
             SizeType pieces = static_cast<SizeType>(1) << extraBits;
@@ -1549,7 +1549,7 @@ namespace ASL::Net
         {
             if (first.IsIPv4() != last.IsIPv4())
             {
-                Runtime::ThrowHelper::ThrowArgument("address family mismatch", "first/last");
+                Runtime::ThrowHelpers::ThrowArgument("address family mismatch", "first/last");
             }
             SizeType byteCount = first.ByteCount();
             Int32 prefix = 0;

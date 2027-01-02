@@ -168,7 +168,7 @@ namespace ASL::Collections
             const SizeType index = LowerBoundCore(key);
             if (index >= entries.Count() || !Equivalent(entries[index].key, key))
             {
-                Runtime::ThrowHelper::ThrowKeyNotFound();
+                Runtime::ThrowHelpers::ThrowKeyNotFound();
             }
             return entries[index].value;
         }
@@ -181,7 +181,7 @@ namespace ASL::Collections
             const SizeType index = LowerBoundCore(key);
             if (index >= entries.Count() || !Equivalent(entries[index].key, key))
             {
-                Runtime::ThrowHelper::ThrowKeyNotFound();
+                Runtime::ThrowHelpers::ThrowKeyNotFound();
             }
             return entries[index].value;
         }

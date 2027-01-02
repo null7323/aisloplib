@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../../Runtime/ThrowHelper.h"
+
 // ============================================================================
 //  ASL/Xml/Linq/XDocument.h
 //  LINQ to XML 风格的元素模型（对应 System.Xml.Linq）

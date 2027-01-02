@@ -97,7 +97,7 @@ namespace ASL::Time
         {
             if (days.size() == 0 || days.size() >= 7)
             {
-                Runtime::ThrowHelper::ThrowArgument(
+                Runtime::ThrowHelpers::ThrowArgument(
                     "weekend must contain 1..6 days", "days");
             }
             for (Int32 i = 0; i < 7; ++i) { weekend_[i] = false; }
@@ -122,7 +122,7 @@ namespace ASL::Time
         {
             if (month < 1 || month > 12 || day < 1 || day > 31)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("month/day");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("month/day");
             }
             annualHolidays_.emplace_back(static_cast<UInt32>(month), static_cast<UInt32>(day));
         }
@@ -171,7 +171,7 @@ namespace ASL::Time
         {
             if (steps <= 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("steps");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("steps");
             }
             DateOnly cursor = start;
             Int32 remaining = steps;
@@ -182,7 +182,7 @@ namespace ASL::Time
                 if (IsBusinessDay(cursor)) { --remaining; }
                 if (++guard > 400000)
                 {
-                    Runtime::ThrowHelper::ThrowInvalidOperation(
+                    Runtime::ThrowHelpers::ThrowInvalidOperation(
                         "calendar has no business days within range");
                 }
             }
@@ -197,7 +197,7 @@ namespace ASL::Time
         {
             if (steps <= 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("steps");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("steps");
             }
             DateOnly cursor = start;
             Int32 remaining = steps;
@@ -208,7 +208,7 @@ namespace ASL::Time
                 if (IsBusinessDay(cursor)) { --remaining; }
                 if (++guard > 400000)
                 {
-                    Runtime::ThrowHelper::ThrowInvalidOperation(
+                    Runtime::ThrowHelpers::ThrowInvalidOperation(
                         "calendar has no business days within range");
                 }
             }
@@ -284,7 +284,7 @@ namespace ASL::Time
         {
             if (month < 1 || month > 12 || n <= 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("month/n");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("month/n");
             }
             DateOnly cursor(year, month, 1);
             Int32 remaining = n;
@@ -292,7 +292,7 @@ namespace ASL::Time
             {
                 if (static_cast<Int32>(cursor.Month()) != month)
                 {
-                    Runtime::ThrowHelper::ThrowArgumentOutOfRange("n");
+                    Runtime::ThrowHelpers::ThrowArgumentOutOfRange("n");
                 }
                 if (IsBusinessDay(cursor) && --remaining == 0) { return cursor; }
                 cursor = cursor.AddDays(1);
@@ -307,7 +307,7 @@ namespace ASL::Time
         {
             if (month < 1 || month > 12)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("month");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("month");
             }
             const DateOnly first(year, month, 1);
             const DateOnly next = first.AddMonths(1);

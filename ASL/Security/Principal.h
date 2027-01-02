@@ -328,7 +328,7 @@ namespace ASL::Security
                 HANDLE token = nullptr;
                 if (!::OpenProcessToken(::GetCurrentProcess(), TOKEN_QUERY | TOKEN_DUPLICATE, &token))
                 {
-                    throw SecurityException(String("OpenProcessToken failed."));
+                    Runtime::ThrowHelper::Throw<SecurityException>(String("OpenProcessToken failed."));
                 }
                 Memory::SharedPointer<WindowsIdentity> identity = Memory::MakeShared<WindowsIdentity>();
                 identity->tokenHandle = token;
@@ -410,18 +410,18 @@ namespace ASL::Security
             {
                 if (tokenHandle == nullptr)
                 {
-                    throw SecurityException(String("Cannot impersonate without a token."));
+                    Runtime::ThrowHelper::Throw<SecurityException>(String("Cannot impersonate without a token."));
                 }
                 HANDLE duplicate = nullptr;
                 if (!::DuplicateTokenEx(tokenHandle, TOKEN_ALL_ACCESS, nullptr, SecurityImpersonation,
                                         TokenImpersonation, &duplicate))
                 {
-                    throw SecurityException(String("DuplicateTokenEx failed."));
+                    Runtime::ThrowHelper::Throw<SecurityException>(String("DuplicateTokenEx failed."));
                 }
                 if (!::ImpersonateLoggedOnUser(duplicate))
                 {
                     ::CloseHandle(duplicate);
-                    throw SecurityException(String("ImpersonateLoggedOnUser failed."));
+                    Runtime::ThrowHelper::Throw<SecurityException>(String("ImpersonateLoggedOnUser failed."));
                 }
                 ::CloseHandle(duplicate);
                 return Memory::MakeShared<WindowsImpersonationContext>();

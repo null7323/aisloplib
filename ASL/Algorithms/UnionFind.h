@@ -222,7 +222,7 @@ namespace ASL::Algorithms
             // 使 Find 的热路径只留下一次比较与一次可选调用。
             if (element >= parents.size())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("element");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("element");
             }
         }
 

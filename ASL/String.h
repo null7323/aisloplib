@@ -1,5 +1,7 @@
 #pragma once
 
+#include "Runtime/ThrowHelper.h"
+
 // ============================================================================
 //  ASL/String.h
 //  不可变字符串 BasicString / 可变构建器 StringBuilder
@@ -2638,7 +2640,7 @@ namespace ASL
             void* memory = std::malloc(sizeof(CharT) * (capacity + 1));
             if (memory == nullptr)
             {
-                throw std::bad_alloc();
+                Runtime::ThrowHelper::Throw<std::bad_alloc>();
             }
             return static_cast<CharT*>(memory);
         }
@@ -2674,7 +2676,7 @@ namespace ASL
                     static_cast<void*>(characters), sizeof(CharT) * (newCapacity + 1)));
                 if (fresh == nullptr)
                 {
-                    throw std::bad_alloc();
+                    Runtime::ThrowHelper::Throw<std::bad_alloc>();
                 }
                 characters = fresh;
             }

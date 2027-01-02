@@ -55,11 +55,11 @@ namespace ASL::Reflection
         {
             if (typeName.IsEmpty())
             {
-                throw Runtime::ArgumentNullException(String("typeName"));
+                Runtime::ThrowHelper::Throw<Runtime::ArgumentNullException>(String("typeName"));
             }
             if (!factory)
             {
-                throw Runtime::ArgumentNullException(String("factory"));
+                Runtime::ThrowHelper::Throw<Runtime::ArgumentNullException>(String("factory"));
             }
             std::lock_guard<std::mutex> guard(Sync());
             Registry()[ToKey(typeName)] = std::move(factory);
@@ -122,7 +122,7 @@ namespace ASL::Reflection
             void* instance = CreateInstance(typeName);
             if (instance == nullptr)
             {
-                throw Runtime::InvalidOperationException(
+                Runtime::ThrowHelper::Throw<Runtime::InvalidOperationException>(
                     String("No parameterless constructor registered for type: ") + typeName);
             }
             return instance;

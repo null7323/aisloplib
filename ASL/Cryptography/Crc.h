@@ -266,7 +266,7 @@ namespace ASL::Cryptography
         {
             if (width != 8 && width != 16 && width != 32 && width != 64)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("Width");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("Width");
             }
         }
 

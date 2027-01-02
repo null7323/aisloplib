@@ -967,7 +967,7 @@ namespace ASL::Diagnostics
         {
             if (!HasExited())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("Process has not exited");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("Process has not exited");
             }
             return cachedExitCode;
         }

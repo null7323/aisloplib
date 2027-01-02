@@ -113,7 +113,7 @@ namespace ASL::Threading
         {
             if (millisecondsTimeout < WaitHandle::Infinite)
             {
-                throw Runtime::ArgumentOutOfRangeException(
+                Runtime::ThrowHelper::Throw<Runtime::ArgumentOutOfRangeException>(
                     String("millisecondsTimeout must be -1 or a non-negative value."));
             }
         }
@@ -224,7 +224,7 @@ namespace ASL::Threading
         {
             if (handles == nullptr || count == 0)
             {
-                throw Runtime::ArgumentException(String("handles must not be empty."));
+                Runtime::ThrowHelper::Throw<Runtime::ArgumentException>(String("handles must not be empty."));
             }
             Implementation::ValidateTimeout(millisecondsTimeout);
             const auto deadline = Implementation::WaitDeadline(millisecondsTimeout);
@@ -252,7 +252,7 @@ namespace ASL::Threading
         {
             if (handles == nullptr || count == 0)
             {
-                throw Runtime::ArgumentException(String("handles must not be empty."));
+                Runtime::ThrowHelper::Throw<Runtime::ArgumentException>(String("handles must not be empty."));
             }
             Implementation::ValidateTimeout(millisecondsTimeout);
             const auto deadline = Implementation::WaitDeadline(millisecondsTimeout);
@@ -416,7 +416,7 @@ namespace ASL::Threading
         {
             if (initialCount < 0 || maxCount <= 0 || initialCount > maxCount)
             {
-                throw Runtime::ArgumentOutOfRangeException(
+                Runtime::ThrowHelper::Throw<Runtime::ArgumentOutOfRangeException>(
                     String("initialCount must be within [0, maxCount]."));
             }
         }
@@ -499,7 +499,7 @@ namespace ASL::Threading
         {
             if (releaseCount < 1)
             {
-                throw Runtime::ArgumentOutOfRangeException(
+                Runtime::ThrowHelper::Throw<Runtime::ArgumentOutOfRangeException>(
                     String("releaseCount must be at least 1."));
             }
             Int32 result = 0;
@@ -507,7 +507,7 @@ namespace ASL::Threading
                 std::lock_guard<std::mutex> lock(mutex);
                 if (currentCount > maximumCount - releaseCount)
                 {
-                    throw Runtime::InvalidOperationException(
+                    Runtime::ThrowHelper::Throw<Runtime::InvalidOperationException>(
                         String("SemaphoreSlim count would exceed the maximum."));
                 }
                 currentCount += releaseCount;
@@ -818,7 +818,7 @@ namespace ASL::Threading
         {
             if (!EnterReadLockCore(WaitHandle::Infinite))
             {
-                throw Runtime::TimeoutException(String("Failed to acquire the read lock."));
+                Runtime::ThrowHelper::Throw<Runtime::TimeoutException>(String("Failed to acquire the read lock."));
             }
         }
 
@@ -840,7 +840,7 @@ namespace ASL::Threading
             const auto found = readerDepths.find(self);
             if (found == readerDepths.end() || found->second <= 0)
             {
-                throw SynchronizationLockException(
+                Runtime::ThrowHelper::Throw<SynchronizationLockException>(
                     String("ExitReadLock without a matching EnterReadLock."));
             }
             if (--found->second == 0)
@@ -859,7 +859,7 @@ namespace ASL::Threading
         {
             if (!EnterWriteLockCore(WaitHandle::Infinite))
             {
-                throw Runtime::TimeoutException(String("Failed to acquire the write lock."));
+                Runtime::ThrowHelper::Throw<Runtime::TimeoutException>(String("Failed to acquire the write lock."));
             }
         }
 
@@ -879,7 +879,7 @@ namespace ASL::Threading
             std::lock_guard<std::mutex> lock(gate);
             if (writeRecursion <= 0 || writerOwner != std::this_thread::get_id())
             {
-                throw SynchronizationLockException(
+                Runtime::ThrowHelper::Throw<SynchronizationLockException>(
                     String("ExitWriteLock without a matching EnterWriteLock."));
             }
             if (--writeRecursion == 0)
@@ -898,7 +898,7 @@ namespace ASL::Threading
         {
             if (!EnterUpgradeableCore(WaitHandle::Infinite))
             {
-                throw Runtime::TimeoutException(
+                Runtime::ThrowHelper::Throw<Runtime::TimeoutException>(
                     String("Failed to acquire the upgradeable read lock."));
             }
         }
@@ -919,7 +919,7 @@ namespace ASL::Threading
             std::lock_guard<std::mutex> lock(gate);
             if (!upgradeableHeld || upgradeableOwner != std::this_thread::get_id())
             {
-                throw SynchronizationLockException(
+                Runtime::ThrowHelper::Throw<SynchronizationLockException>(
                     String("ExitUpgradeableReadLock without a matching enter."));
             }
             upgradeableHeld = false;
@@ -942,7 +942,7 @@ namespace ASL::Threading
             {
                 if (policy == LockRecursionPolicy::NoRecursion)
                 {
-                    throw LockRecursionException(
+                    Runtime::ThrowHelper::Throw<LockRecursionException>(
                         String("Recursive read lock acquisition is not allowed."));
                 }
                 ++existing->second;
@@ -994,7 +994,7 @@ namespace ASL::Threading
             {
                 if (policy == LockRecursionPolicy::NoRecursion)
                 {
-                    throw LockRecursionException(
+                    Runtime::ThrowHelper::Throw<LockRecursionException>(
                         String("Recursive write lock acquisition is not allowed."));
                 }
                 ++writeRecursion;
@@ -1056,7 +1056,7 @@ namespace ASL::Threading
 
             if (upgradeableHeld && upgradeableOwner == self)
             {
-                throw LockRecursionException(
+                Runtime::ThrowHelper::Throw<LockRecursionException>(
                     String("The upgradeable read lock is already held by this thread."));
             }
 

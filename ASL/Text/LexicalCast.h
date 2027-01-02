@@ -272,7 +272,7 @@ namespace ASL::Text
             Target result{};
             if (!TryParseValue<Target>(text, result))
             {
-                throw BadLexicalCast();
+                Runtime::ThrowHelper::Throw<BadLexicalCast>();
             }
             return result;
         }

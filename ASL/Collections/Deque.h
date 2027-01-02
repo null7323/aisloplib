@@ -843,7 +843,7 @@ namespace ASL::Collections
         {
             if (offset > elementCount)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             if (elementCount == 0)
             {
@@ -893,7 +893,7 @@ namespace ASL::Collections
         {
             if (offset >= elementCount)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             if (offset < elementCount / 2)
             {
@@ -959,7 +959,7 @@ namespace ASL::Collections
         {
             if (index > elementCount)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             for (SizeType i = 0; i < count; ++i)
             {
@@ -991,7 +991,7 @@ namespace ASL::Collections
         {
             if (index > elementCount)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             const SizeType available = elementCount - index;
             if (count > available)

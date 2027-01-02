@@ -64,13 +64,13 @@ namespace ASL::Mathematics
         {
             if (firstColumn.Count() == 0 || firstColumn.Count() != firstRow.Count())
             {
-                Runtime::ThrowHelper::ThrowArgument(
+                Runtime::ThrowHelpers::ThrowArgument(
                     "Toeplitz first column and first row must have the same non-zero length",
                     "firstColumn/firstRow");
             }
             if (!(firstColumn[0] == firstRow[0]))
             {
-                Runtime::ThrowHelper::ThrowArgument(
+                Runtime::ThrowHelpers::ThrowArgument(
                     "Toeplitz diagonal must agree on both ends", "firstColumn/firstRow");
             }
             for (SizeType i = 0; i < firstColumn.Count(); ++i)
@@ -100,7 +100,7 @@ namespace ASL::Mathematics
         {
             if (row >= Size() || column >= Size())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("row/column");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("row/column");
             }
             return column >= row ? firstRow_[column - row] : firstColumn_[row - column];
         }
@@ -135,7 +135,7 @@ namespace ASL::Mathematics
         {
             if (vector.Count() != Size())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("vector");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("vector");
             }
             Collections::List<T> result;
             for (SizeType row = 0; row < Size(); ++row)
@@ -176,7 +176,7 @@ namespace ASL::Mathematics
         {
             if (firstRow.Count() == 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("firstRow");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("firstRow");
             }
             for (SizeType i = 0; i < firstRow.Count(); ++i) { firstRow_[i] = firstRow[i]; }
         }
@@ -193,7 +193,7 @@ namespace ASL::Mathematics
         {
             if (row >= Size() || column >= Size())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("row/column");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("row/column");
             }
             const SizeType offset = (column + Size() - row) % Size();
             return firstRow_[offset];
@@ -228,7 +228,7 @@ namespace ASL::Mathematics
         {
             if (vector.Count() != Size())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("vector");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("vector");
             }
             Collections::List<T> result;
             for (SizeType row = 0; row < Size(); ++row)
@@ -286,7 +286,7 @@ namespace ASL::Mathematics
         {
             if (nodes.Count() == 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("nodes");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("nodes");
             }
             for (SizeType i = 0; i < nodes.Count(); ++i) { nodes_[i] = nodes[i]; }
         }
@@ -303,7 +303,7 @@ namespace ASL::Mathematics
         {
             if (row >= Size() || column >= Size())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("row/column");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("row/column");
             }
             return Power(nodes_[row], column);
         }
@@ -355,7 +355,7 @@ namespace ASL::Mathematics
                           "VandermondeMatrix::Solve needs a scalar closed under division.");
             if (values.Count() != Size())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("values");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("values");
             }
             const SizeType n = Size();
             std::vector<T> divided(values.Count());
@@ -432,7 +432,7 @@ namespace ASL::Mathematics
                           "HilbertMatrix needs a scalar closed under division.");
             if (row >= size_ || column >= size_)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("row/column");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("row/column");
             }
             return ScalarTraits<T>::One() /
                    ScalarTraits<T>::FromSize(row + column + 1);

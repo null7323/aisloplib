@@ -87,7 +87,7 @@ namespace ASL::Mathematics
         {
             if (denominatorValue == 0)
             {
-                Runtime::ThrowHelper::ThrowDivideByZero();
+                Runtime::ThrowHelpers::ThrowDivideByZero();
             }
             const bool negative = (numeratorValue < 0) != (denominatorValue < 0);
             const UnsignedType n = Magnitude(numeratorValue);
@@ -166,7 +166,7 @@ namespace ASL::Mathematics
         {
             if (numeratorValue == 0)
             {
-                Runtime::ThrowHelper::ThrowDivideByZero();
+                Runtime::ThrowHelpers::ThrowDivideByZero();
             }
             return Create(denominatorValue, numeratorValue);
         }
@@ -269,7 +269,7 @@ namespace ASL::Mathematics
         {
             if (other.numeratorValue == 0)
             {
-                Runtime::ThrowHelper::ThrowDivideByZero();
+                Runtime::ThrowHelpers::ThrowDivideByZero();
             }
             return Create(numeratorValue * other.denominatorValue,
                           denominatorValue * other.numeratorValue);

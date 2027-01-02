@@ -360,7 +360,7 @@ namespace ASL
             Half result;
             if (!TryParse(text, result))
             {
-                Runtime::ThrowHelper::ThrowFormat();
+                Runtime::ThrowHelpers::ThrowFormat();
             }
             return result;
         }
@@ -373,7 +373,7 @@ namespace ASL
             Half result;
             if (!TryParse(text, result))
             {
-                Runtime::ThrowHelper::ThrowFormat();
+                Runtime::ThrowHelpers::ThrowFormat();
             }
             return result;
         }

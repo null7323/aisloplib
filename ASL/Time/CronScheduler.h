@@ -91,7 +91,7 @@ namespace ASL::Time
             ScheduleEntry entry;
             if (!CronExpression::TryParse(cronText, entry.Expression))
             {
-                Runtime::ThrowHelper::ThrowArgument(
+                Runtime::ThrowHelpers::ThrowArgument(
                     "Cron 表达式非法：段数须为 5 或 6，字段取值/范围/步长必须在允许区间内",
                     "cronText");
             }

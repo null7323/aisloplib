@@ -47,7 +47,7 @@ namespace ASL::Mathematics
         {
             if (left > std::numeric_limits<UInt64>::max() - right)
             {
-                Runtime::ThrowHelper::ThrowOverflow();
+                Runtime::ThrowHelpers::ThrowOverflow();
             }
             return left + right;
         }
@@ -60,7 +60,7 @@ namespace ASL::Mathematics
         {
             if (left != 0 && right > std::numeric_limits<UInt64>::max() / left)
             {
-                Runtime::ThrowHelper::ThrowOverflow();
+                Runtime::ThrowHelpers::ThrowOverflow();
             }
             return left * right;
         }
@@ -205,7 +205,7 @@ namespace ASL::Mathematics
         {
             if (n >= 32)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("n");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("n");
             }
             Collections::List<Collections::List<UInt32>> result;
             for (UInt32 mask = 0; mask < (1u << n); ++mask)
@@ -335,7 +335,7 @@ namespace ASL::Mathematics
                 const UInt32 count = counts[i];
                 if (count > std::numeric_limits<UInt32>::max() - total)
                 {
-                    Runtime::ThrowHelper::ThrowOverflow();
+                    Runtime::ThrowHelpers::ThrowOverflow();
                 }
                 total += count;
                 result = CheckedMultiply(result, BinomialChecked(total, count));
@@ -365,7 +365,7 @@ namespace ASL::Mathematics
                 denominator /= second;
                 if (denominator != 1)
                 {
-                    Runtime::ThrowHelper::ThrowOverflow();
+                    Runtime::ThrowHelpers::ThrowOverflow();
                 }
                 result = CheckedMultiply(result, numerator);
             }

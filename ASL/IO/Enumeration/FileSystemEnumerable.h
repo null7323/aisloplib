@@ -538,7 +538,7 @@ namespace ASL::IO::Enumeration
             {
                 if (!current.options.IgnoreInaccessible)
                 {
-                    Runtime::ThrowHelper::ThrowIo("Failed to enumerate directory");
+                    Runtime::ThrowHelpers::ThrowIo("Failed to enumerate directory");
                 }
                 return;
             }

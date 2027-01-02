@@ -70,7 +70,7 @@ namespace ASL::Mathematics
         {
             if (!(tolerance > ScalarTraits<T>::Zero()) || maxTerms == 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("tolerance/maxTerms");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("tolerance/maxTerms");
             }
             SeriesResult<T> result;
             T sum = ScalarTraits<T>::Zero();
@@ -164,7 +164,7 @@ namespace ASL::Mathematics
         {
             if (denominators.IsEmpty() || !(tolerance > ScalarTraits<T>::Zero()) || maxIterations == 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange(
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange(
                     "denominators/tolerance/maxIterations");
             }
             T fraction = denominators[0];

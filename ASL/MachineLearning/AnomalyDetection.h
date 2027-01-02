@@ -57,7 +57,7 @@ namespace ASL::MachineLearning
         {
             if (!fitted || row.Count() != dimension)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation(typeName);
+                Runtime::ThrowHelpers::ThrowInvalidOperation(typeName);
             }
         }
     }
@@ -94,7 +94,7 @@ namespace ASL::MachineLearning
             const SizeType d = data.FeatureCount();
             if (n == 0 || d == 0)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("ZScoreAnomalyDetector needs training rows");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("ZScoreAnomalyDetector needs training rows");
             }
             std::vector<Float64> means(d, 0.0);
             std::vector<Float64> variances(d, 0.0);
@@ -254,7 +254,7 @@ namespace ASL::MachineLearning
             const SizeType n = data.Count();
             if (n < 2 || data.FeatureCount() == 0)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("LocalOutlierFactor needs at least two rows");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("LocalOutlierFactor needs at least two rows");
             }
             rows_ = Collections::List<MlDataView::Row>();
             for (SizeType r = 0; r < n; ++r) { rows_.Add(data.Features(r)); }
@@ -335,7 +335,7 @@ namespace ASL::MachineLearning
         {
             if (!fitted_ || index >= scores_.size())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             return scores_[index];
         }
@@ -556,7 +556,7 @@ namespace ASL::MachineLearning
             const SizeType d = data.FeatureCount();
             if (n == 0 || d == 0 || options.TreeCount == 0)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("IsolationForest needs training rows");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("IsolationForest needs training rows");
             }
             sampleSize_ = options.SampleSize == 0 ? n : std::min(options.SampleSize, n);
             if (sampleSize_ < 1) { sampleSize_ = 1; }

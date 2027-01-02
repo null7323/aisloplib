@@ -761,7 +761,7 @@ namespace ASL::Channels
         {
             if (capacity == 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("capacity");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("capacity");
             }
             return Channel<T>(capacity, true, BoundedChannelFullMode::Wait);
         }
@@ -773,7 +773,7 @@ namespace ASL::Channels
         {
             if (options.Capacity == 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("options.Capacity");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("options.Capacity");
             }
             return Channel<T>(options.Capacity, true, options.FullMode);
         }

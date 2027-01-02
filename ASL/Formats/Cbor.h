@@ -154,7 +154,7 @@ namespace ASL::Formats::Cbor
         /// <returns>操作结果。</returns>
         [[noreturn]] inline void ThrowContent(const char* message)
         {
-            throw CborContentException(String(message));
+            Runtime::ThrowHelper::Throw<CborContentException>(String(message));
         }
 
         /// <summary>半精度（binary16）转 double</summary>
@@ -305,7 +305,7 @@ namespace ASL::Formats::Cbor
         {
             if (data == nullptr && length != 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentNull("data");
+                Runtime::ThrowHelpers::ThrowArgumentNull("data");
             }
             WriteTypeAndValue(CborMajorType::ByteString, static_cast<UInt64>(length));
             for (SizeType i = 0; i < length; ++i)
@@ -501,7 +501,7 @@ namespace ASL::Formats::Cbor
         {
             if (data == nullptr && length != 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentNull("data");
+                Runtime::ThrowHelpers::ThrowArgumentNull("data");
             }
             for (SizeType i = 0; i < length; ++i)
             {
@@ -751,7 +751,7 @@ namespace ASL::Formats::Cbor
             const UInt64 value = ReadUInt64();
             if (value > NumericLimits::MaxValue<UInt32>())
             {
-                Runtime::ThrowHelper::ThrowOverflow();
+                Runtime::ThrowHelpers::ThrowOverflow();
             }
             return static_cast<UInt32>(value);
         }
@@ -767,7 +767,7 @@ namespace ASL::Formats::Cbor
             {
                 if (argument > static_cast<UInt64>(NumericLimits::MaxValue<Int64>()))
                 {
-                    Runtime::ThrowHelper::ThrowOverflow();
+                    Runtime::ThrowHelpers::ThrowOverflow();
                 }
                 return static_cast<Int64>(argument);
             }
@@ -785,7 +785,7 @@ namespace ASL::Formats::Cbor
             const Int64 value = ReadInt64();
             if (value < NumericLimits::MinValue<Int32>() || value > NumericLimits::MaxValue<Int32>())
             {
-                Runtime::ThrowHelper::ThrowOverflow();
+                Runtime::ThrowHelpers::ThrowOverflow();
             }
             return static_cast<Int32>(value);
         }

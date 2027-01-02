@@ -1007,9 +1007,11 @@ namespace ASL::Net::Http
             {
                 transport.pending.Clear();
                 transport.pendingOffset = 0;
-                for (SizeType i = offset; i < buffer.Count(); ++i)
+                const SizeType leftover = buffer.Count() - offset;
+                if (leftover != 0)
                 {
-                    transport.pending.Add(buffer[i]);
+                    // 批量搬运残留：旧实现逐字节 Add，残留一大就变成纯拷贝循环
+                    transport.pending.PushRange(buffer.Data() + offset, leftover);
                 }
             }
 
@@ -1233,6 +1235,38 @@ namespace ASL::Net::Http
                 ++index;
             }
             return any;
+        }
+
+        /// <summary>零分配解析十进制 Content-Length：跳过前导空白，读到非数字为止。</summary>
+        /// <param name="text">Content-Length 头文本（可含空白）。</param>
+        /// <returns>解析出的字节数；无数字或溢出时返回 0（按"无正文"处理）。</returns>
+        /// <remarks>取代旧实现中为 strtoull 临时构造的 std::string，头解析热路径
+        /// 不再产生堆分配。</remarks>
+        [[nodiscard]] inline SizeType ParseContentLength(const String& text)
+        {
+            SizeType index = 0;
+            const SizeType textLength = text.Length();
+            while (index < textLength &&
+                   (text[index] == ' ' || text[index] == '\t'))
+            {
+                ++index;
+            }
+            if (index >= textLength || text[index] < '0' || text[index] > '9')
+            {
+                return 0;
+            }
+            UInt64 value = 0;
+            while (index < textLength && text[index] >= '0' && text[index] <= '9')
+            {
+                const UInt32 digit = static_cast<UInt32>(text[index] - '0');
+                if (value > ((std::numeric_limits<UInt64>::max)() - digit) / 10)
+                {
+                    return 0;
+                }
+                value = value * 10 + digit;
+                ++index;
+            }
+            return static_cast<SizeType>(value);
         }
 
     }  // namespace Implementation
@@ -1612,6 +1646,8 @@ namespace ASL::Net::Http
                 // 块大小 16 KiB——对 SSE 是几条事件的粒度，对长下载也不会
                 // 让回调过碎；接收器返回 false 即中止（例如用户取消）。
                 constexpr SizeType kStreamBlock = 16 * 1024;
+                // 复用同一块缓冲：逐块 Clear 后填新数据，避免每块都重新分配
+                Collections::List<Byte> chunk;
                 if (transferEncoding.Contains(String("chunked")))
                 {
                     while (true)
@@ -1634,7 +1670,8 @@ namespace ASL::Net::Http
                             }
                             break;
                         }
-                        Collections::List<Byte> chunk;
+                        // 复用同一块缓冲：逐块 Clear 后填新数据，避免反复分配
+                        chunk.Clear();
                         if (!reader.ReadInto(chunk, static_cast<SizeType>(chunkSize)))
                         {
                             break;
@@ -1650,18 +1687,21 @@ namespace ASL::Net::Http
                 }
                 else if (!contentLengthText.IsEmpty())
                 {
-                    std::string lengthStd(contentLengthText.Data(), contentLengthText.Length());
-                    SizeType remaining =
-                        static_cast<SizeType>(std::strtoull(lengthStd.c_str(), nullptr, 10));
-                    while (remaining > 0 && !streamAborted)
+                    const SizeType remaining = Implementation::ParseContentLength(contentLengthText);
+                    SizeType delivered = 0;
+                    // 复用同一块缓冲：逐块 Clear 后填新数据，避免每个 16KiB 块都新分配
+                    Collections::List<Byte> block;
+                    while (delivered < remaining && !streamAborted)
                     {
-                        Collections::List<Byte> block;
-                        const SizeType take = remaining < kStreamBlock ? remaining : kStreamBlock;
+                        const SizeType take = remaining - delivered < kStreamBlock
+                                                  ? remaining - delivered
+                                                  : kStreamBlock;
+                        block.Clear();
                         if (!reader.ReadInto(block, take))
                         {
                             break;
                         }
-                        remaining -= take;
+                        delivered += take;
                         if (!(*bodySink)(block.Data(), block.Count()))
                         {
                             streamAborted = true;
@@ -1671,9 +1711,10 @@ namespace ASL::Net::Http
                 else
                 {
                     // 连接关闭定界：读到 EOF 为止（ReadSome 少读不算失败）
+                    Collections::List<Byte> block;
                     while (true)
                     {
-                        Collections::List<Byte> block;
+                        block.Clear();
                         if (!reader.ReadSome(block, kStreamBlock))
                         {
                             break;
@@ -1719,8 +1760,9 @@ namespace ASL::Net::Http
             }
             else if (!contentLengthText.IsEmpty())
             {
-                std::string lengthStd(contentLengthText.Data(), contentLengthText.Length());
-                SizeType length = static_cast<SizeType>(std::strtoull(lengthStd.c_str(), nullptr, 10));
+                const SizeType length = Implementation::ParseContentLength(contentLengthText);
+                // Content-Length 已知：一次预留到位，避免正文收集过程中的反复扩容搬运
+                content.Reserve(length);
                 (void)reader.ReadInto(content, length);
             }
             else
@@ -1733,8 +1775,9 @@ namespace ASL::Net::Http
             if (!content.IsEmpty() ||
                 (bodySink == nullptr && request.Method != HttpMethod::Head()))
             {
-                response.Content = Memory::MakeShared<ByteArrayContent>(
-                    reinterpret_cast<const Byte*>(content.Data()), content.Count());
+                // 已收集缓冲整体移动进 ByteArrayContent：响应体不再被复制第二份，
+                // 内存峰值从两份正文降为一份。
+                response.Content = Memory::MakeShared<ByteArrayContent>(std::move(content));
                 String contentType = response.Headers.GetOrEmpty(String("Content-Type"));
                 if (!contentType.IsEmpty())
                 {

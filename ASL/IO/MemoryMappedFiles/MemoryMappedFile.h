@@ -279,7 +279,7 @@ namespace ASL::IO::MemoryMappedFiles
             static_assert(std::is_trivially_copyable_v<T>, "Read requires a trivial type");
             if (position < 0 || static_cast<UInt64>(position) + sizeof(T) > length)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("position");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("position");
             }
             T value{};
             std::memcpy(&value, static_cast<const Byte*>(address) + position, sizeof(T));
@@ -296,11 +296,11 @@ namespace ASL::IO::MemoryMappedFiles
             static_assert(std::is_trivially_copyable_v<T>, "Write requires a trivial type");
             if (!CanWrite())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("View is read-only");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("View is read-only");
             }
             if (position < 0 || static_cast<UInt64>(position) + sizeof(T) > length)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("position");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("position");
             }
             std::memcpy(static_cast<Byte*>(address) + position, &value, sizeof(T));
         }
@@ -330,7 +330,7 @@ namespace ASL::IO::MemoryMappedFiles
             static_assert(std::is_trivially_copyable_v<T>, "ReadArray requires a trivial type");
             if (position < 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("position");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("position");
             }
             SizeType available = static_cast<SizeType>(length - static_cast<SizeType>(position)) / sizeof(T);
             SizeType take = count < available ? count : available;
@@ -358,11 +358,11 @@ namespace ASL::IO::MemoryMappedFiles
             static_assert(std::is_trivially_copyable_v<T>, "WriteArray requires a trivial type");
             if (!CanWrite())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("View is read-only");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("View is read-only");
             }
             if (position < 0 || offset > source.Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("position");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("position");
             }
             SizeType available = static_cast<SizeType>(length - static_cast<SizeType>(position)) / sizeof(T);
             SizeType take = count < available ? count : available;
@@ -611,16 +611,16 @@ namespace ASL::IO::MemoryMappedFiles
             size.QuadPart = static_cast<LONGLONG>(newLength);
             if (!::SetFilePointerEx(file, size, nullptr, FILE_BEGIN))
             {
-                Runtime::ThrowHelper::ThrowIOException("SetFilePointerEx failed");
+                Runtime::ThrowHelpers::ThrowIOException("SetFilePointerEx failed");
             }
             if (!::SetEndOfFile(file))
             {
-                Runtime::ThrowHelper::ThrowIOException("SetEndOfFile failed");
+                Runtime::ThrowHelpers::ThrowIOException("SetEndOfFile failed");
             }
 #else
             if (::ftruncate(fileDescriptor, static_cast<off_t>(newLength)) != 0)
             {
-                Runtime::ThrowHelper::ThrowIOException("ftruncate failed");
+                Runtime::ThrowHelpers::ThrowIOException("ftruncate failed");
             }
 #endif
         }
@@ -634,13 +634,13 @@ namespace ASL::IO::MemoryMappedFiles
         {
             if (!IsOpen())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("Memory mapped file is closed");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("Memory mapped file is closed");
             }
             UInt64 viewOffset = static_cast<UInt64>(offset);
             UInt64 viewSize = size > 0 ? static_cast<UInt64>(size) : (capacity - viewOffset);
             if (viewOffset >= capacity || viewSize == 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("offset");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("offset");
             }
             if (viewOffset + viewSize > capacity)
             {
@@ -654,7 +654,7 @@ namespace ASL::IO::MemoryMappedFiles
                                             high, low, static_cast<SIZE_T>(viewSize));
             if (address == nullptr)
             {
-                Runtime::ThrowHelper::ThrowIOException("MapViewOfFile failed");
+                Runtime::ThrowHelpers::ThrowIOException("MapViewOfFile failed");
             }
 #else
             int prot = PROT_READ;
@@ -666,7 +666,7 @@ namespace ASL::IO::MemoryMappedFiles
                                    fileDescriptor, static_cast<off_t>(viewOffset));
             if (address == MAP_FAILED)
             {
-                Runtime::ThrowHelper::ThrowIOException("mmap failed");
+                Runtime::ThrowHelpers::ThrowIOException("mmap failed");
             }
 #endif
             mappedLength = static_cast<SizeType>(viewSize);
@@ -683,7 +683,7 @@ namespace ASL::IO::MemoryMappedFiles
                                            static_cast<DWORD>(capacity & 0xFFFFFFFFull), nullptr);
             if (mapping == nullptr)
             {
-                Runtime::ThrowHelper::ThrowIOException("CreateFileMapping failed");
+                Runtime::ThrowHelpers::ThrowIOException("CreateFileMapping failed");
             }
 #endif
         }
@@ -822,12 +822,12 @@ namespace ASL::IO::MemoryMappedFiles
                                         FILE_ATTRIBUTE_NORMAL, nullptr);
             if (result.file == INVALID_HANDLE_VALUE)
             {
-                Runtime::ThrowHelper::ThrowFileNotFound(path);
+                Runtime::ThrowHelpers::ThrowFileNotFound(path);
             }
             LARGE_INTEGER size{};
             if (!::GetFileSizeEx(result.file, &size) || size.QuadPart <= 0)
             {
-                Runtime::ThrowHelper::ThrowIOException("Cannot map an empty file");
+                Runtime::ThrowHelpers::ThrowIOException("Cannot map an empty file");
             }
             result.capacity = static_cast<UInt64>(size.QuadPart);
 #else
@@ -835,12 +835,12 @@ namespace ASL::IO::MemoryMappedFiles
             result.fileDescriptor = ::open(path.CStr(), flags);
             if (result.fileDescriptor < 0)
             {
-                Runtime::ThrowHelper::ThrowFileNotFound(path);
+                Runtime::ThrowHelpers::ThrowFileNotFound(path);
             }
             struct stat info{};
             if (::fstat(result.fileDescriptor, &info) != 0 || info.st_size <= 0)
             {
-                Runtime::ThrowHelper::ThrowIOException("Cannot map an empty file");
+                Runtime::ThrowHelpers::ThrowIOException("Cannot map an empty file");
             }
             result.capacity = static_cast<UInt64>(info.st_size);
 #endif
@@ -855,7 +855,7 @@ namespace ASL::IO::MemoryMappedFiles
         {
             if (capacity <= 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("capacity");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("capacity");
             }
             MemoryMappedFile result;
             result.filePath = path;
@@ -869,14 +869,14 @@ namespace ASL::IO::MemoryMappedFiles
                                         FILE_ATTRIBUTE_NORMAL, nullptr);
             if (result.file == INVALID_HANDLE_VALUE)
             {
-                Runtime::ThrowHelper::ThrowIOException("CreateFileW failed");
+                Runtime::ThrowHelpers::ThrowIOException("CreateFileW failed");
             }
             result.AdjustFileLength(result.capacity);
 #else
             result.fileDescriptor = ::open(path.CStr(), O_RDWR | O_CREAT | O_TRUNC, 0644);
             if (result.fileDescriptor < 0)
             {
-                Runtime::ThrowHelper::ThrowIOException("open failed");
+                Runtime::ThrowHelpers::ThrowIOException("open failed");
             }
             result.AdjustFileLength(result.capacity);
 #endif
@@ -891,7 +891,7 @@ namespace ASL::IO::MemoryMappedFiles
         {
             if (capacity <= 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("capacity");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("capacity");
             }
             MemoryMappedFile result;
             result.filePath = path;
@@ -905,7 +905,7 @@ namespace ASL::IO::MemoryMappedFiles
                                         FILE_ATTRIBUTE_NORMAL, nullptr);
             if (result.file == INVALID_HANDLE_VALUE)
             {
-                Runtime::ThrowHelper::ThrowIOException("CreateFileW failed");
+                Runtime::ThrowHelpers::ThrowIOException("CreateFileW failed");
             }
             LARGE_INTEGER size{};
             if (::GetFileSizeEx(result.file, &size) && size.QuadPart < capacity)
@@ -920,7 +920,7 @@ namespace ASL::IO::MemoryMappedFiles
             result.fileDescriptor = ::open(path.CStr(), O_RDWR | O_CREAT, 0644);
             if (result.fileDescriptor < 0)
             {
-                Runtime::ThrowHelper::ThrowIOException("open failed");
+                Runtime::ThrowHelpers::ThrowIOException("open failed");
             }
             struct stat info{};
             if (::fstat(result.fileDescriptor, &info) == 0 &&

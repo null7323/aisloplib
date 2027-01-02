@@ -131,7 +131,7 @@ namespace ASL::Formats::Toml
             String message = String("TOML value is not a ");
             message = message + String(expected);
             message = message + String(".");
-            Runtime::ThrowHelper::ThrowInvalidOperation(message.CStr());
+            Runtime::ThrowHelpers::ThrowInvalidOperation(message.CStr());
         }
 
     public:
@@ -352,7 +352,7 @@ namespace ASL::Formats::Toml
         /// <returns>元素引用。</returns>
         [[nodiscard]] const Value& operator[](SizeType index) const
         {
-            if (index >= items.Count()) { Runtime::ThrowHelper::ThrowIndexOutOfRange(); }
+            if (index >= items.Count()) { Runtime::ThrowHelpers::ThrowIndexOutOfRange(); }
             return items[index];
         }
 
@@ -420,7 +420,7 @@ namespace ASL::Formats::Toml
         /// <returns>键引用。</returns>
         [[nodiscard]] const String& KeyAt(SizeType index) const
         {
-            if (index >= entries.Count()) { Runtime::ThrowHelper::ThrowIndexOutOfRange(); }
+            if (index >= entries.Count()) { Runtime::ThrowHelpers::ThrowIndexOutOfRange(); }
             return entries[index].Key;
         }
 
@@ -429,7 +429,7 @@ namespace ASL::Formats::Toml
         /// <returns>值引用。</returns>
         [[nodiscard]] const Value& ValueAt(SizeType index) const
         {
-            if (index >= entries.Count()) { Runtime::ThrowHelper::ThrowIndexOutOfRange(); }
+            if (index >= entries.Count()) { Runtime::ThrowHelpers::ThrowIndexOutOfRange(); }
             return entries[index].Value;
         }
 
@@ -648,7 +648,7 @@ namespace ASL::Formats::Toml
             /// <param name="message">描述。</param>
             [[noreturn]] void Fail(const char* message) const
             {
-                throw ParseFailure{ line, column, String(message) };
+                Runtime::ThrowHelper::Throw<ParseFailure>(line, column, String(message));
             }
 
             /// <summary>是否为十进制数字。</summary>

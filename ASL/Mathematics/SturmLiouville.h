@@ -88,16 +88,16 @@ namespace ASL::Mathematics
                       "SolveSturmLiouville requires a floating-point type.");
         if (!(b > a))
         {
-            Runtime::ThrowHelper::ThrowArgument("Right endpoint must exceed left endpoint.", "b");
+            Runtime::ThrowHelpers::ThrowArgument("Right endpoint must exceed left endpoint.", "b");
         }
         if (gridPoints < 2)
         {
-            Runtime::ThrowHelper::ThrowArgument("At least two interior grid points are required.",
+            Runtime::ThrowHelpers::ThrowArgument("At least two interior grid points are required.",
                                                 "gridPoints");
         }
         if (eigenCount == 0 || eigenCount > gridPoints)
         {
-            Runtime::ThrowHelper::ThrowArgumentOutOfRange("eigenCount");
+            Runtime::ThrowHelpers::ThrowArgumentOutOfRange("eigenCount");
         }
 
         const T h = (b - a) / static_cast<T>(gridPoints + 1);
@@ -114,7 +114,7 @@ namespace ASL::Mathematics
             const T wi = w(x);
             if (!(wi > T(0)) || !std::isfinite(wi))
             {
-                Runtime::ThrowHelper::ThrowArgument("w(x) must be positive and finite.", "w");
+                Runtime::ThrowHelpers::ThrowArgument("w(x) must be positive and finite.", "w");
             }
             sqrtW[i] = std::sqrt(wi);
         }
@@ -126,7 +126,7 @@ namespace ASL::Mathematics
             if (!(pLeft > T(0)) || !(pRight > T(0)) || !std::isfinite(pLeft) ||
                 !std::isfinite(pRight))
             {
-                Runtime::ThrowHelper::ThrowArgument("p(x) must be positive and finite.", "p");
+                Runtime::ThrowHelpers::ThrowArgument("p(x) must be positive and finite.", "p");
             }
             const T diagonal = (pLeft + pRight) * invH2 + q(x);
             matrix(i, i) = diagonal / (sqrtW[i] * sqrtW[i]);

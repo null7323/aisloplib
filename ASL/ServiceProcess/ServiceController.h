@@ -260,7 +260,7 @@ namespace ASL::ServiceProcess
         {
             if (serviceName.IsEmpty())
             {
-                Runtime::ThrowHelper::ThrowArgumentNull("name");
+                Runtime::ThrowHelpers::ThrowArgumentNull("name");
             }
         }
 

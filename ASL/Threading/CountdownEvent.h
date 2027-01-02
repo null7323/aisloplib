@@ -55,7 +55,7 @@ namespace ASL::Threading
         {
             if (initialCountValue < 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("initialCount");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("initialCount");
             }
         }
 
@@ -102,17 +102,17 @@ namespace ASL::Threading
         {
             if (count < 1)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("count");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("count");
             }
             {
                 std::lock_guard<std::mutex> lock(mutex);
                 if (currentCount == 0)
                 {
-                    Runtime::ThrowHelper::ThrowInvalidOperation("Countdown already reached zero");
+                    Runtime::ThrowHelpers::ThrowInvalidOperation("Countdown already reached zero");
                 }
                 if (count > currentCount)
                 {
-                    Runtime::ThrowHelper::ThrowInvalidOperation("Signal count exceeds current count");
+                    Runtime::ThrowHelpers::ThrowInvalidOperation("Signal count exceeds current count");
                 }
                 currentCount -= count;
                 if (currentCount != 0)
@@ -138,7 +138,7 @@ namespace ASL::Threading
         {
             if (count < 1)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("count");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("count");
             }
             std::lock_guard<std::mutex> lock(mutex);
             if (currentCount == 0)
@@ -163,7 +163,7 @@ namespace ASL::Threading
         {
             if (!TryAddCount(count))
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("Countdown already reached zero");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("Countdown already reached zero");
             }
         }
 
@@ -181,7 +181,7 @@ namespace ASL::Threading
         {
             if (count < 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("count");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("count");
             }
             {
                 std::lock_guard<std::mutex> lock(mutex);

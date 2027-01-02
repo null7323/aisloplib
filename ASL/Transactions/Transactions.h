@@ -257,11 +257,11 @@ namespace ASL::Transactions
             (void)options;
             if (status != TransactionStatus::Active)
             {
-                throw TransactionException(String("The transaction is not active."));
+                Runtime::ThrowHelper::Throw<TransactionException>(String("The transaction is not active."));
             }
             if (notification == nullptr)
             {
-                Runtime::ThrowHelper::ThrowArgumentNull("notification");
+                Runtime::ThrowHelpers::ThrowArgumentNull("notification");
             }
             volatileEnlistments.PushBack(notification);
         }
@@ -271,7 +271,7 @@ namespace ASL::Transactions
         {
             if (status != TransactionStatus::Active)
             {
-                throw TransactionException(String("The transaction is not active."));
+                Runtime::ThrowHelper::Throw<TransactionException>(String("The transaction is not active."));
             }
             return rollbackActions.Add(std::move(action));
         }
@@ -410,7 +410,7 @@ namespace ASL::Transactions
             CommitInternal();
             if (Status() == TransactionStatus::RolledBack)
             {
-                throw TransactionAbortedException();
+                Runtime::ThrowHelper::Throw<TransactionAbortedException>();
             }
         }
 
@@ -533,7 +533,7 @@ namespace ASL::Transactions
         {
             if (disposed)
             {
-                throw TransactionException(String("The transaction scope has already completed."));
+                Runtime::ThrowHelper::Throw<TransactionException>(String("The transaction scope has already completed."));
             }
             if (DateTime::UtcNow() > deadline)
             {

@@ -106,7 +106,7 @@ namespace ASL::Globalization
         {
             if (week < 1 || week > WeeksInYear(year))
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("week");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("week");
             }
 
             Time::DateTime january4 = Time::DateTime::FromComponents(year, 1, 4);

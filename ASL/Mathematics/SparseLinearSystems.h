@@ -131,7 +131,7 @@ namespace ASL::Mathematics
                 const SparseEntry<T>& entry = entries[i];
                 if (entry.Row >= rows || entry.Column >= columns)
                 {
-                    Runtime::ThrowHelper::ThrowArgumentOutOfRange("entry indices");
+                    Runtime::ThrowHelpers::ThrowArgumentOutOfRange("entry indices");
                 }
                 if (entry.Value == ScalarTraits<T>::Zero()) { continue; }
                 perRow[entry.Row].emplace_back(entry.Column, entry.Value);
@@ -187,7 +187,7 @@ namespace ASL::Mathematics
         {
             if (row >= rows_ || column >= columns_)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("row/column");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("row/column");
             }
             for (SizeType k = rowPointers_[row]; k < rowPointers_[row + 1]; ++k)
             {
@@ -212,7 +212,7 @@ namespace ASL::Mathematics
         {
             if (vector.Count() != columns_)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("vector");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("vector");
             }
             Collections::List<T> result;
             for (SizeType r = 0; r < rows_; ++r)
@@ -321,7 +321,7 @@ namespace ASL::Mathematics
             const SizeType n = matrix.RowCount();
             if (n == 0 || n != matrix.ColumnCount() || right.Count() != n)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("matrix/right");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("matrix/right");
             }
             return n;
         }
@@ -340,7 +340,7 @@ namespace ASL::Mathematics
             const SizeType n = Validate(matrix, right);
             if (maxIterations == 0 || !(tolerance > ScalarTraits<T>::Zero()))
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("tolerance/maxIterations");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("tolerance/maxIterations");
             }
             const std::vector<T> b = ToVector(right);
             std::vector<T> x(n, ScalarTraits<T>::Zero());
@@ -358,7 +358,7 @@ namespace ASL::Mathematics
                 const T curvature = Dot(direction, product);
                 if (!(curvature > ScalarTraits<T>::Zero()))
                 {
-                    Runtime::ThrowHelper::ThrowInvalidOperation(
+                    Runtime::ThrowHelpers::ThrowInvalidOperation(
                         "conjugate gradient needs a positive definite matrix");
                 }
                 const T alpha = residualSquare / curvature;
@@ -395,13 +395,13 @@ namespace ASL::Mathematics
             const SizeType n = Validate(matrix, right);
             if (maxIterations == 0 || !(tolerance > ScalarTraits<T>::Zero()))
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("tolerance/maxIterations");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("tolerance/maxIterations");
             }
             for (SizeType i = 0; i < n; ++i)
             {
                 if (matrix.Diagonal(i) == ScalarTraits<T>::Zero())
                 {
-                    Runtime::ThrowHelper::ThrowInvalidOperation("zero diagonal entry");
+                    Runtime::ThrowHelpers::ThrowInvalidOperation("zero diagonal entry");
                 }
             }
             const std::vector<T> b = ToVector(right);
@@ -439,13 +439,13 @@ namespace ASL::Mathematics
             const SizeType n = Validate(matrix, right);
             if (maxIterations == 0 || !(tolerance > ScalarTraits<T>::Zero()))
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("tolerance/maxIterations");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("tolerance/maxIterations");
             }
             for (SizeType i = 0; i < n; ++i)
             {
                 if (matrix.Diagonal(i) == ScalarTraits<T>::Zero())
                 {
-                    Runtime::ThrowHelper::ThrowInvalidOperation("zero diagonal entry");
+                    Runtime::ThrowHelpers::ThrowInvalidOperation("zero diagonal entry");
                 }
             }
             const std::vector<T> b = ToVector(right);

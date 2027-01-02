@@ -160,7 +160,7 @@ namespace ASL::Buffers
         {
             if (written + count > capacity)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("count");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("count");
             }
             written += count;
         }

@@ -235,7 +235,7 @@ namespace ASL::Runtime::CompilerServices
         {
             if (!TryEnsureSufficientExecutionStack())
             {
-                ThrowHelper::ThrowInvalidOperation("Insufficient execution stack");
+                ThrowHelpers::ThrowInvalidOperation("Insufficient execution stack");
             }
         }
 

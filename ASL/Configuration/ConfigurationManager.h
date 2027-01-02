@@ -405,7 +405,7 @@ namespace ASL::Configuration
         {
             if (!IO::File::Exists(path))
             {
-                throw ConfigurationErrorsException(String("Configuration file not found: ") + path);
+                Runtime::ThrowHelper::Throw<ConfigurationErrorsException>(String("Configuration file not found: ") + path);
             }
             Configuration configuration;
             configuration.filePath = path;
@@ -526,7 +526,7 @@ namespace ASL::Configuration
             Xml::XmlElement* root = document.DocumentElement();
             if (root == nullptr || root->LocalName().CompareTo(String("configuration")) != 0)
             {
-                throw ConfigurationErrorsException(
+                Runtime::ThrowHelper::Throw<ConfigurationErrorsException>(
                     String("Root element must be <configuration>."));
             }
 

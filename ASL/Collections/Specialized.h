@@ -92,7 +92,7 @@ namespace ASL::Collections::Specialized
             {
                 if (maxValue < 1)
                 {
-                    Runtime::ThrowHelper::ThrowArgumentOutOfRange("maxValue");
+                    Runtime::ThrowHelpers::ThrowArgumentOutOfRange("maxValue");
                 }
                 UInt16 bits = 1;
                 while (bits <= static_cast<UInt16>(maxValue) && bits != 0)
@@ -101,7 +101,7 @@ namespace ASL::Collections::Specialized
                 }
                 if (bits == 0)
                 {
-                    Runtime::ThrowHelper::ThrowArgumentOutOfRange("maxValue");
+                    Runtime::ThrowHelpers::ThrowArgumentOutOfRange("maxValue");
                 }
                 return Section(static_cast<UInt16>(bits - 1), 0);
             }
@@ -124,7 +124,7 @@ namespace ASL::Collections::Specialized
                 UInt32 shifted = static_cast<UInt32>(created.Mask()) << offset;
                 if (shifted > 0xFFFF)
                 {
-                    Runtime::ThrowHelper::ThrowArgumentOutOfRange("maxValue");
+                    Runtime::ThrowHelpers::ThrowArgumentOutOfRange("maxValue");
                 }
                 return Section(static_cast<UInt16>(shifted), offset);
             }
@@ -188,7 +188,7 @@ namespace ASL::Collections::Specialized
         {
             if (bit < 0 || bit >= 32)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("bit");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("bit");
             }
             return (bits & (1u << bit)) != 0;
         }
@@ -208,7 +208,7 @@ namespace ASL::Collections::Specialized
         {
             if (bit < 0 || bit >= 32)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("bit");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("bit");
             }
             UInt32 mask = 1u << bit;
             bits = value ? (bits | mask) : (bits & ~mask);
@@ -250,7 +250,7 @@ namespace ASL::Collections::Specialized
             UInt32 maximum = section.Mask() >> section.Offset();
             if (value < 0 || static_cast<UInt32>(value) > maximum)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("value");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("value");
             }
             bits = (bits & ~static_cast<UInt32>(section.Mask())) |
                    ((static_cast<UInt32>(value) << section.Offset()) & section.Mask());
@@ -421,7 +421,7 @@ namespace ASL::Collections::Specialized
             SizeType index = IndexOf(name);
             if (index == InvalidIndex || position >= entries[index].Values.Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("position");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("position");
             }
             entries[index].Values[position] = value;
         }
@@ -641,7 +641,7 @@ namespace ASL::Collections::Specialized
         {
             if (index > items.Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             items.Insert(items.Begin() + index, value);
         }
@@ -665,7 +665,7 @@ namespace ASL::Collections::Specialized
         {
             if (index >= items.Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             items.Erase(items.Begin() + index);
         }
@@ -736,7 +736,7 @@ namespace ASL::Collections::Specialized
             String folded = Implementation::FoldKey(key);
             if (items.Contains(folded))
             {
-                Runtime::ThrowHelper::ThrowArgument("Duplicate key", "key");
+                Runtime::ThrowHelpers::ThrowArgument("Duplicate key", "key");
             }
             items.Insert(folded, value);
             originalKeys.PushBack(key);
@@ -874,7 +874,7 @@ namespace ASL::Collections::Specialized
         {
             if (IndexOf(key) != InvalidIndex)
             {
-                Runtime::ThrowHelper::ThrowArgument("Duplicate key", "key");
+                Runtime::ThrowHelpers::ThrowArgument("Duplicate key", "key");
             }
             items.PushBack(std::make_pair(key, value));
         }
@@ -994,7 +994,7 @@ namespace ASL::Collections::Specialized
             {
                 if (large.Contains(key))
                 {
-                    Runtime::ThrowHelper::ThrowArgument("Duplicate key", "key");
+                    Runtime::ThrowHelpers::ThrowArgument("Duplicate key", "key");
                 }
                 large.Insert(key, value);
                 return;
@@ -1137,7 +1137,7 @@ namespace ASL::Collections::Specialized
         {
             if (IndexOf(key) != InvalidIndex)
             {
-                Runtime::ThrowHelper::ThrowArgument("Duplicate key", "key");
+                Runtime::ThrowHelpers::ThrowArgument("Duplicate key", "key");
             }
             items.PushBack(std::make_pair(key, value));
         }
@@ -1151,11 +1151,11 @@ namespace ASL::Collections::Specialized
         {
             if (index > items.Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             if (IndexOf(key) != InvalidIndex)
             {
-                Runtime::ThrowHelper::ThrowArgument("Duplicate key", "key");
+                Runtime::ThrowHelpers::ThrowArgument("Duplicate key", "key");
             }
             items.Insert(items.Begin() + index, std::make_pair(key, value));
         }
@@ -1178,7 +1178,7 @@ namespace ASL::Collections::Specialized
         {
             if (index >= items.Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             return items[index].second;
         }
@@ -1190,7 +1190,7 @@ namespace ASL::Collections::Specialized
         {
             if (index >= items.Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             return items[index].first;
         }
@@ -1218,7 +1218,7 @@ namespace ASL::Collections::Specialized
         {
             if (index >= items.Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             items[index].second = value;
         }
@@ -1250,7 +1250,7 @@ namespace ASL::Collections::Specialized
         {
             if (index >= items.Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             items.Erase(items.Begin() + index);
         }

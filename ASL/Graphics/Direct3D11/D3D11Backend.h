@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../../Runtime/ThrowHelper.h"
+
 // ============================================================================
 //  ASL/Graphics/Direct3D11/D3D11Backend.h
 //  Direct3D 11 后端：设备、资源、管线、命令列表、交换链、像素回读
@@ -961,7 +963,7 @@ namespace ASL::Graphics::Direct3D11
                                                         DXGI_FORMAT_UNKNOWN, 0);
             if (FAILED(hr))
             {
-                throw GraphicsException(String("IDXGISwapChain::ResizeBuffers failed (") +
+                Runtime::ThrowHelper::Throw<GraphicsException>(String("IDXGISwapChain::ResizeBuffers failed (") +
                                             FormatErrorCode(static_cast<Int32>(hr)) + String(")"),
                                         static_cast<Int32>(hr));
             }
@@ -1245,7 +1247,7 @@ namespace ASL::Graphics::Direct3D11
             auto* pixel = static_cast<D3D11Shader*>(const_cast<void*>(desc.PixelShader));
             if (vertex == nullptr || pixel == nullptr)
             {
-                throw GraphicsException(String("CreatePipeline requires both vertex and pixel shaders"));
+                Runtime::ThrowHelper::Throw<GraphicsException>(String("CreatePipeline requires both vertex and pixel shaders"));
             }
 
             ComPtr<ID3D11InputLayout> layout;
@@ -1349,7 +1351,7 @@ namespace ASL::Graphics::Direct3D11
         {
             if (nativeWindow == nullptr)
             {
-                throw GraphicsException(String("CreateSwapChain requires a valid window handle"));
+                Runtime::ThrowHelper::Throw<GraphicsException>(String("CreateSwapChain requires a valid window handle"));
             }
             ComPtr<IDXGIDevice> dxgiDevice;
             ComPtr<IDXGIAdapter> adapter;
@@ -1549,7 +1551,7 @@ namespace ASL::Graphics::Direct3D11
             }
             else
             {
-                throw GraphicsException(String("D3D11 backend does not support compute shaders in this layer"));
+                Runtime::ThrowHelper::Throw<GraphicsException>(String("D3D11 backend does not support compute shaders in this layer"));
             }
             return MakeRef<D3D11Shader>(stage, std::move(shader), std::move(blob));
         }

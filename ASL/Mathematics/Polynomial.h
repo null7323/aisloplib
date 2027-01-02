@@ -298,7 +298,7 @@ namespace ASL::Mathematics
                           "Polynomial::Divide needs a scalar type closed under division.");
             if (divisor.IsZero())
             {
-                Runtime::ThrowHelper::ThrowDivideByZero();
+                Runtime::ThrowHelpers::ThrowDivideByZero();
             }
             if (IsZero() || Degree() < divisor.Degree())
             {
@@ -348,14 +348,14 @@ namespace ASL::Mathematics
             Collections::List<PolynomialRoot> result;
             if (IsZero())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation(
+                Runtime::ThrowHelpers::ThrowInvalidOperation(
                     "zero polynomial has infinitely many roots");
             }
             const SizeType degree = Degree();
             if (degree == 0) { return result; }
             if (!(tolerance > 0.0) || maxIterations == 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("tolerance/maxIterations");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("tolerance/maxIterations");
             }
             if (degree == 1)
             {
@@ -368,7 +368,7 @@ namespace ASL::Mathematics
             const Float64 leading = ScalarTraits<T>::ToDouble(coefficients_.back());
             if (leading == 0.0)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation(
+                Runtime::ThrowHelpers::ThrowInvalidOperation(
                     "leading coefficient is not representable in double");
             }
             std::vector<std::complex<Float64>> roots(degree);

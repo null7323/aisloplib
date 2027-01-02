@@ -427,7 +427,7 @@ namespace ASL::Algorithms
                 }
                 if (left >= right)
                 {
-                    Runtime::ThrowHelper::ThrowInvalidOperation(
+                    Runtime::ThrowHelpers::ThrowInvalidOperation(
                         "SparseTable query range is empty");
                 }
             }

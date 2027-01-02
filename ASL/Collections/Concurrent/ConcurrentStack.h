@@ -118,7 +118,7 @@ namespace ASL::Collections::Concurrent
             T value{};
             if (!TryPop(value))
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("Stack is empty");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("Stack is empty");
             }
             return value;
         }

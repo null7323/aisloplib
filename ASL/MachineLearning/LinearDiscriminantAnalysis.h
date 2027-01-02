@@ -76,7 +76,7 @@ namespace ASL::MachineLearning
         {
             if (!fitted_)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation(operation);
+                Runtime::ThrowHelpers::ThrowInvalidOperation(operation);
             }
         }
 
@@ -93,7 +93,7 @@ namespace ASL::MachineLearning
             const SizeType d = data.FeatureCount();
             if (rows < 2 || d == 0)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation(
+                Runtime::ThrowHelpers::ThrowInvalidOperation(
                     "LinearDiscriminantAnalysisModel needs at least two non-empty rows");
             }
 
@@ -121,7 +121,7 @@ namespace ASL::MachineLearning
             if (components == 0 || static_cast<SizeType>(components) >= classCount ||
                 static_cast<SizeType>(components) > d)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("components");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("components");
             }
 
             // 1) 总均值 μ 与各类均值 μ_k。
@@ -248,7 +248,7 @@ namespace ASL::MachineLearning
             const SizeType d = static_cast<SizeType>(mean_.Count());
             if (row.Count() != d)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("row");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("row");
             }
             Collections::List<Float64> result;
             for (SizeType c = 0; c < static_cast<SizeType>(componentCount_); ++c)

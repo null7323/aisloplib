@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../../Runtime/ThrowHelper.h"
+
 // ============================================================================
 //  ASL/Graphics/OpenGL/OpenGLBackend.h
 //  OpenGL 3.3+ 核心配置后端：运行时装载函数指针 + 隐藏窗口上下文 + FBO 离屏
@@ -1847,7 +1849,7 @@ namespace ASL::Graphics::OpenGL
             {
                 // 多重采样在 GL 里只能由 renderbuffer 承担，而 renderbuffer 不能当
                 // 深度附件之外的用途使用，也不能采样——非渲染目标一律拒绝。
-                throw GraphicsException(
+                Runtime::ThrowHelper::Throw<GraphicsException>(
                     String("OpenGL: 只有渲染目标支持多重采样（请求的是其他用途）"));
             }
             auto texture = MakeRef<GlTexture>(&api, desc);
@@ -1923,7 +1925,7 @@ namespace ASL::Graphics::OpenGL
             auto* pixel = static_cast<GlShader*>(const_cast<void*>(desc.PixelShader));
             if (vertex == nullptr || pixel == nullptr)
             {
-                throw GraphicsException(String("CreatePipeline requires both vertex and pixel shaders"));
+                Runtime::ThrowHelper::Throw<GraphicsException>(String("CreatePipeline requires both vertex and pixel shaders"));
             }
 
             const Detail::GLuint program = api.glCreateProgram();
@@ -1945,7 +1947,7 @@ namespace ASL::Graphics::OpenGL
                     log = String(text.c_str());
                 }
                 api.glDeleteProgram(program);
-                throw GraphicsException(std::move(log));
+                Runtime::ThrowHelper::Throw<GraphicsException>(std::move(log));
             }
 
             // 把每个 uniform block 绑到"块序号"对应的槽位，于是
@@ -1982,7 +1984,7 @@ namespace ASL::Graphics::OpenGL
             (void)height;
             // 窗口呈现需要为外部 HWND 单独建 DC/HGLRC 并切换；本层的离屏路径已覆盖
             // 服务器端与测试场景，窗口宿主由 UiWindow（D3D11）提供。
-            throw GraphicsException(String("OpenGL backend does not host windows in this layer; "
+            Runtime::ThrowHelper::Throw<GraphicsException>(String("OpenGL backend does not host windows in this layer; "
                                            "use the Direct3D 11 backend for windowed rendering"));
         }
 

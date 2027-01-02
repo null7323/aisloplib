@@ -125,6 +125,20 @@ namespace ASL::Net
             (void)entries.InsertOrAssign(String(host), std::move(entry));
         }
 
+        /// <summary>写入或覆盖一个 host 的解析结果（地址列表按移动语义接管）</summary>
+        /// <remarks>与 <see cref="Put"/> 语义一致，但不再复制地址列表：调用方
+        /// 不再使用 addresses 时优先用本重载，可少一次全列表深拷贝。host 大小写不敏感。</remarks>
+        /// <param name="host">要写入的主机名。</param>
+        /// <param name="addresses">解析出的地址列表（内容被移动接管）。</param>
+        /// <param name="nowMs">当前时刻（毫秒，与 TryGet 的 nowMs 同一时间基准）。</param>
+        void Put(StringView host, Collections::List<String>&& addresses, Int64 nowMs)
+        {
+            DnsCacheEntry entry;
+            entry.Addresses = std::move(addresses);
+            entry.ExpiresAtMs = ComputeExpiresAt(nowMs);
+            (void)entries.InsertOrAssign(String(host), std::move(entry));
+        }
+
         /// <summary>尝试读取未过期的解析结果；过期项返回 false，但不会从缓存中移除</summary>
         /// <remarks>未命中（不存在或已过期）时不修改 addresses；命中时其内容被整体覆盖。host 大小写不敏感。</remarks>
         /// <param name="host">其类型与用途由方法签名决定。</param>
@@ -150,6 +164,24 @@ namespace ASL::Net
         {
             const DnsCacheEntry* entry = entries.TryGetValue(String(host));
             return entry != nullptr && nowMs < entry->ExpiresAtMs;
+        }
+
+        /// <summary>尝试只读访问未过期的解析结果（零拷贝）</summary>
+        /// <remarks>命中返回缓存内地址列表的常量指针（下一次 Put/PurgeExpired/Clear
+        /// 之前有效）；未命中或已过期返回 nullptr。适合只读消费场景，可免去
+        /// <see cref="TryGet"/> 的整列表深拷贝。host 大小写不敏感。</remarks>
+        /// <param name="host">要查询的主机名。</param>
+        /// <param name="nowMs">当前时刻（毫秒）。</param>
+        /// <returns>地址列表指针；未命中返回 nullptr。</returns>
+        [[nodiscard]] const Collections::List<String>* TryGetRef(StringView host,
+                                                                 Int64 nowMs) const
+        {
+            const DnsCacheEntry* entry = entries.TryGetValue(String(host));
+            if (entry == nullptr || nowMs >= entry->ExpiresAtMs)
+            {
+                return nullptr;
+            }
+            return &entry->Addresses;
         }
 
         /// <summary>缓存条目数，包含尚未被 PurgeExpired 清理的过期项</summary>

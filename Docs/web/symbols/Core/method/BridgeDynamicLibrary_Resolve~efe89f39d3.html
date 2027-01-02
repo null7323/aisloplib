@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BridgeDynamicLibrary::Resolve（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Core.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Core.html">Core</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>BridgeDynamicLibrary::Resolve</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Core/BridgeDynamicLibrary.h</code> · 第 170 行 · 命名空间 <code>ASL::Bridge</code></p>
+<h2>签名</h2>
+<pre><code>Fn Resolve(const char* symbolName, BridgeError&amp; error) const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把符号解析为指定函数指针类型（C++ 严格别名安全的 memcpy 转换）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>BridgeDynamicLibrary</code> 实例。 返回类型：<code>Fn</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>symbolName</code></td><td><code>const char*</code></td><td>导出符号名。</td></tr><tr><td><code>error</code></td><td><code>BridgeError&amp;</code></td><td>输出错误信息。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Fn</code></li>
+<li><strong>返回说明</strong>：函数指针；失败时为 nullptr。</li>
+<li><code>Fn</code>：目标函数指针类型。</li></ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Core/BridgeDynamicLibrary.h&quot;
+
+ASL::BridgeError error{};
+using ExampleType = ASL::Bridge::BridgeDynamicLibrary;
+ExampleType instance{};
+instance.Resolve(&quot;value&quot;, error);</code></pre>
+<h2>预期结果</h2>
+<p>函数指针；失败时为 nullptr。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Core/method/BridgeDynamicLibrary_BridgeDynamicLibrary~80fccc1f93.html">BridgeDynamicLibrary::BridgeDynamicLibrary</a> <span class="badge">方法</span></li><li><a href="../../Core/method/BridgeDynamicLibrary_-BridgeDynamicLibrary~b3653f5c0b.html">BridgeDynamicLibrary::~BridgeDynamicLibrary</a> <span class="badge">方法</span></li><li><a href="../../Core/method/BridgeDynamicLibrary_BridgeDynamicLibrary~a797327e29.html">BridgeDynamicLibrary::BridgeDynamicLibrary</a> <span class="badge">方法</span></li><li><a href="../../Core/method/BridgeDynamicLibrary_operator~6699552011.html">BridgeDynamicLibrary::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/BridgeDynamicLibrary_BridgeDynamicLibrary~b4e2e64eec.html">BridgeDynamicLibrary::BridgeDynamicLibrary</a> <span class="badge">方法</span></li><li><a href="../../Core/method/BridgeDynamicLibrary_operator~c7d842f981.html">BridgeDynamicLibrary::operator</a> <span class="badge">方法</span></li><li><a href="../../Core/method/BridgeDynamicLibrary_Open~579f72d08c.html">BridgeDynamicLibrary::Open</a> <span class="badge">方法</span></li><li><a href="../../Core/method/BridgeDynamicLibrary_Close~07f1207964.html">BridgeDynamicLibrary::Close</a> <span class="badge">方法</span></li><li><a href="../../Core/method/BridgeDynamicLibrary_IsOpen~37b118872a.html">BridgeDynamicLibrary::IsOpen</a> <span class="badge">方法</span></li><li><a href="../../Core/method/BridgeDynamicLibrary_ResolveRaw~8b16bc175e.html">BridgeDynamicLibrary::ResolveRaw</a> <span class="badge">方法</span></li><li><a href="../../Core/method/BridgeDynamicLibrary_Resolve~efe89f39d3.html">BridgeDynamicLibrary::Resolve</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

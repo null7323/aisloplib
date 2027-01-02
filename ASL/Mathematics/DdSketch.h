@@ -61,7 +61,7 @@ namespace ASL::Mathematics
         {
             if (!(relativeAccuracy > 0.0 && relativeAccuracy < 1.0))
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("relativeAccuracy");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("relativeAccuracy");
             }
             gamma = (1.0 + relativeAccuracy) / (1.0 - relativeAccuracy);
             logGamma = std::log(gamma);
@@ -145,7 +145,7 @@ namespace ASL::Mathematics
             Float64 result = 0.0;
             if (!TryQuantile(q, result))
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("DdSketch is empty");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("DdSketch is empty");
             }
             return result;
         }

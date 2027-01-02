@@ -82,7 +82,7 @@ namespace ASL::MachineLearning
         {
             if (!fitted_ || row.Count() != minimum_.Count())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("MinMaxNormalizer is not fitted");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("MinMaxNormalizer is not fitted");
             }
             MlDataView::Row result;
             const SizeType rowCount = row.Count();
@@ -174,7 +174,7 @@ namespace ASL::MachineLearning
         {
             if (!fitted_ || row.Count() != mean_.Count())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("MeanVarianceNormalizer is not fitted");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("MeanVarianceNormalizer is not fitted");
             }
             MlDataView::Row result;
             const SizeType rowCount = row.Count();
@@ -310,7 +310,7 @@ namespace ASL::MachineLearning
         {
             if (column >= data.FeatureCount())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("column");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("column");
             }
             MlDataView result;
             const SizeType dataCount = data.Count();

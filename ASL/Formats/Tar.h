@@ -396,7 +396,7 @@ namespace ASL::Formats
             if (stream->Write(block, Implementation::BlockSize) !=
                 static_cast<Int64>(Implementation::BlockSize))
             {
-                Runtime::ThrowHelper::ThrowIOException("TarWriter: failed to write header block");
+                Runtime::ThrowHelpers::ThrowIOException("TarWriter: failed to write header block");
             }
         }
 
@@ -517,7 +517,7 @@ namespace ASL::Formats
                 if (stream->Write(entry.Data.Data(), entry.Data.Count()) !=
                     static_cast<Int64>(entry.Data.Count()))
                 {
-                    Runtime::ThrowHelper::ThrowIOException("TarWriter: failed to write data");
+                    Runtime::ThrowHelpers::ThrowIOException("TarWriter: failed to write data");
                 }
                 WritePadding(entry.Data.Count());
             }
@@ -787,7 +787,7 @@ namespace ASL::Formats
                 UInt32 actual = Implementation::ComputeChecksum(header);
                 if (expected != 0 && expected != actual)
                 {
-                    Runtime::ThrowHelper::ThrowInvalidData("TarReader: header checksum mismatch");
+                    Runtime::ThrowHelpers::ThrowInvalidData("TarReader: header checksum mismatch");
                 }
 
                 char flag = header[156];
@@ -803,7 +803,7 @@ namespace ASL::Formats
                         Int64 read = stream->ReadExactly(paxData.Data(), static_cast<SizeType>(size));
                         if (read != static_cast<Int64>(size))
                         {
-                            Runtime::ThrowHelper::ThrowInvalidData("TarReader: truncated PAX header");
+                            Runtime::ThrowHelpers::ThrowInvalidData("TarReader: truncated PAX header");
                         }
                         SkipData(size);
                     }
@@ -825,7 +825,7 @@ namespace ASL::Formats
                         Int64 read = stream->ReadExactly(nameData.Data(), static_cast<SizeType>(size));
                         if (read != static_cast<Int64>(size))
                         {
-                            Runtime::ThrowHelper::ThrowInvalidData("TarReader: truncated long name");
+                            Runtime::ThrowHelpers::ThrowInvalidData("TarReader: truncated long name");
                         }
                         SizeType nameLength = static_cast<SizeType>(size);
                         while (nameLength > 0 && nameData[nameLength - 1] == 0)
@@ -887,7 +887,7 @@ namespace ASL::Formats
                     Int64 read = stream->ReadExactly(current.Data.Data(), static_cast<SizeType>(size));
                     if (read != static_cast<Int64>(size))
                     {
-                        Runtime::ThrowHelper::ThrowInvalidData("TarReader: truncated entry data");
+                        Runtime::ThrowHelpers::ThrowInvalidData("TarReader: truncated entry data");
                     }
                     SkipData(size);
                 }

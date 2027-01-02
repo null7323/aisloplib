@@ -166,7 +166,7 @@ namespace ASL::Drawing
         {
             if (pixelWidth < 0 || pixelHeight < 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("width");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("width");
             }
             AllocateZeroedPixels(static_cast<ASL::SizeType>(pixelWidth) *
                                  static_cast<ASL::SizeType>(pixelHeight));
@@ -313,11 +313,11 @@ namespace ASL::Drawing
         {
             if (x < 0 || x >= width)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("x");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("x");
             }
             if (y < 0 || y >= height)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("y");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("y");
             }
             return Color::FromArgb(pixels[static_cast<ASL::SizeType>(y) * static_cast<ASL::SizeType>(width) +
                                            static_cast<ASL::SizeType>(x)]);        }
@@ -331,11 +331,11 @@ namespace ASL::Drawing
         {
             if (x < 0 || x >= width)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("x");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("x");
             }
             if (y < 0 || y >= height)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("y");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("y");
             }
             pixels[static_cast<ASL::SizeType>(y) * static_cast<ASL::SizeType>(width) + static_cast<ASL::SizeType>(x)] = color.ToArgb();
         }
@@ -611,7 +611,7 @@ namespace ASL::Drawing
             Bitmap result;
             if (!FromFile(path, result))
             {
-                Runtime::ThrowHelper::ThrowArgument("The image could not be loaded from the specified file.", "filename");
+                Runtime::ThrowHelpers::ThrowArgument("The image could not be loaded from the specified file.", "filename");
             }
             return result;
         }

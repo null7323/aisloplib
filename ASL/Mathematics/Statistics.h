@@ -53,7 +53,7 @@ namespace ASL::Mathematics::Statistics
         {
             if (count == 0)
             {
-                Runtime::ThrowHelper::ThrowArgument(operation, "values");
+                Runtime::ThrowHelpers::ThrowArgument(operation, "values");
             }
         }
     }  // namespace Implementation
@@ -143,7 +143,7 @@ namespace ASL::Mathematics::Statistics
         Implementation::RequireNotEmpty(count, "Variance requires at least one value.");
         if (sample && count < 2)
         {
-            Runtime::ThrowHelper::ThrowArgument("Sample variance requires at least two values.", "values");
+            Runtime::ThrowHelpers::ThrowArgument("Sample variance requires at least two values.", "values");
         }
         const double average = static_cast<double>(Mean(values));
         double total = 0.0;
@@ -198,7 +198,7 @@ namespace ASL::Mathematics::Statistics
         Implementation::RequireNotEmpty(values.Count(), "Quantile requires at least one value.");
         if (!(quantile >= 0.0 && quantile <= 1.0))
         {
-            Runtime::ThrowHelper::ThrowArgument("Quantile must be within [0, 1].", "quantile");
+            Runtime::ThrowHelpers::ThrowArgument("Quantile must be within [0, 1].", "quantile");
         }
         const Collections::List<T> sorted = Implementation::SortedCopy(values);
         const double position = static_cast<double>(sorted.Count() - 1) * quantile;
@@ -223,7 +223,7 @@ namespace ASL::Mathematics::Statistics
         const SizeType count = values.Count();
         if (count < 3)
         {
-            Runtime::ThrowHelper::ThrowArgument("Skewness requires at least three values.", "values");
+            Runtime::ThrowHelpers::ThrowArgument("Skewness requires at least three values.", "values");
         }
         const double average = static_cast<double>(Mean(values));
         double m2 = 0.0;
@@ -254,7 +254,7 @@ namespace ASL::Mathematics::Statistics
         const SizeType count = values.Count();
         if (count < 4)
         {
-            Runtime::ThrowHelper::ThrowArgument("Kurtosis requires at least four values.", "values");
+            Runtime::ThrowHelpers::ThrowArgument("Kurtosis requires at least four values.", "values");
         }
         const double average = static_cast<double>(Mean(values));
         double m2 = 0.0;
@@ -284,13 +284,13 @@ namespace ASL::Mathematics::Statistics
     {
         if (x.Count() != y.Count())
         {
-            Runtime::ThrowHelper::ThrowArgument("Covariance requires equal-length sequences.", "y");
+            Runtime::ThrowHelpers::ThrowArgument("Covariance requires equal-length sequences.", "y");
         }
         const SizeType count = x.Count();
         Implementation::RequireNotEmpty(count, "Covariance requires at least one value.");
         if (sample && count < 2)
         {
-            Runtime::ThrowHelper::ThrowArgument("Sample covariance requires at least two values.", "y");
+            Runtime::ThrowHelpers::ThrowArgument("Sample covariance requires at least two values.", "y");
         }
         const double averageX = static_cast<double>(Mean(x));
         const double averageY = static_cast<double>(Mean(y));
@@ -347,7 +347,7 @@ namespace ASL::Mathematics::Statistics
     {
         if (x.Count() != y.Count() || x.Count() < 2)
         {
-            Runtime::ThrowHelper::ThrowArgument(
+            Runtime::ThrowHelpers::ThrowArgument(
                 "LinearRegression requires two equal-length sequences with at least two points.", "y");
         }
         const double averageX = static_cast<double>(Mean(x));
@@ -366,7 +366,7 @@ namespace ASL::Mathematics::Statistics
         }
         if (varianceX == 0.0)
         {
-            Runtime::ThrowHelper::ThrowArgument("LinearRegression requires distinct x values.", "x");
+            Runtime::ThrowHelpers::ThrowArgument("LinearRegression requires distinct x values.", "x");
         }
         LinearFit<T> fit;
         fit.Slope = static_cast<T>(covariance / varianceX);

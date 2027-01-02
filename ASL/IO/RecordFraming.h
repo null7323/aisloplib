@@ -44,7 +44,7 @@ namespace ASL::IO
         {
             if (payload.Count() > std::numeric_limits<UInt32>::max())
             {
-                Runtime::ThrowHelper::ThrowOverflow();
+                Runtime::ThrowHelpers::ThrowOverflow();
             }
             Byte header[4];
             const UInt32 length = static_cast<UInt32>(payload.Count());
@@ -94,11 +94,11 @@ namespace ASL::IO
                 const Int64 read = source.Read(cursor, length);
                 if (read < 0 || static_cast<UInt64>(read) > length)
                 {
-                    Runtime::ThrowHelper::ThrowIOException("Frame stream read failed");
+                    Runtime::ThrowHelpers::ThrowIOException("Frame stream read failed");
                 }
                 if (read == 0)
                 {
-                    Runtime::ThrowHelper::ThrowEndOfStream();
+                    Runtime::ThrowHelpers::ThrowEndOfStream();
                 }
                 cursor += static_cast<SizeType>(read);
                 length -= static_cast<SizeType>(read);
@@ -128,11 +128,11 @@ namespace ASL::IO
             }
             if (first < 0)
             {
-                Runtime::ThrowHelper::ThrowIOException("Frame stream read failed");
+                Runtime::ThrowHelpers::ThrowIOException("Frame stream read failed");
             }
             if (first != 1)
             {
-                Runtime::ThrowHelper::ThrowIOException("Invalid frame stream read count");
+                Runtime::ThrowHelpers::ThrowIOException("Invalid frame stream read count");
             }
             ReadExactly(stream, header + 1, 3);
             const UInt32 length = (static_cast<UInt32>(header[0]) << 24) |
@@ -141,7 +141,7 @@ namespace ASL::IO
                                   static_cast<UInt32>(header[3]);
             if (length > maxFrameLength || length > payload.MaxSize())
             {
-                Runtime::ThrowHelper::ThrowInvalidData("Frame length exceeds the configured limit");
+                Runtime::ThrowHelpers::ThrowInvalidData("Frame length exceeds the configured limit");
             }
 
             payload.Resize(length);
@@ -159,7 +159,7 @@ namespace ASL::IO
                                         static_cast<UInt32>(checksum[3]);
                 if (Hashing::Crc32C::Hash(payload.Data(), payload.Count()) != expected)
                 {
-                    Runtime::ThrowHelper::ThrowInvalidData("Frame CRC32C mismatch");
+                    Runtime::ThrowHelpers::ThrowInvalidData("Frame CRC32C mismatch");
                 }
             }
             return true;

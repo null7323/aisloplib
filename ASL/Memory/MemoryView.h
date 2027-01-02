@@ -269,7 +269,7 @@ namespace ASL::Memory
                           "MemoryView::Read requires a trivially copyable type.");
             if (!Implementation::IsBounded(offset, sizeof(T), byteLength_))
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("offset");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("offset");
             }
             T value{};
             std::memcpy(static_cast<void*>(&value),
@@ -289,7 +289,7 @@ namespace ASL::Memory
                           "MemoryView::Write requires a trivially copyable type.");
             if (!Implementation::IsBounded(offset, sizeof(T), byteLength_))
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("offset");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("offset");
             }
             std::memcpy(reinterpret_cast<void*>(address_ + static_cast<NativeUnsignedInteger>(offset)),
                         static_cast<const void*>(&value),

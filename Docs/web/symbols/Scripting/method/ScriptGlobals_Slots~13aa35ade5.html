@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScriptGlobals::Slots（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Scripting.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Scripting.html">Scripting</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ScriptGlobals::Slots</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Scripting/ScriptValue.h</code> · 第 588 行 · 命名空间 <code>ASL::Scripting</code></p>
+<h2>签名</h2>
+<pre><code>const std::vector&lt;ScriptValue&gt;&amp; Slots() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>全部槽值（垃圾回收的根遍历用）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ScriptGlobals</code> 实例。 返回类型：<code>const std::vector&lt;ScriptValue&gt;&amp;</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>const std::vector&lt;ScriptValue&gt;&amp;</code></li>
+<li><strong>返回说明</strong>：槽值数组引用。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Scripting/ScriptValue.h&quot;
+
+using ExampleType = ASL::Scripting::ScriptGlobals;
+ExampleType instance{};
+instance.Slots();</code></pre>
+<h2>预期结果</h2>
+<p>槽值数组引用。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Scripting/method/ScriptGlobals_BindNames~06fc55bb04.html">ScriptGlobals::BindNames</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptGlobals_Slots~13aa35ade5.html">ScriptGlobals::Slots</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptGlobals_DynamicValues~ae2f26d121.html">ScriptGlobals::DynamicValues</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptGlobals_GetGlobalSlot~178e106360.html">ScriptGlobals::GetGlobalSlot</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptGlobals_SetGlobalSlot~a8de456ad4.html">ScriptGlobals::SetGlobalSlot</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptGlobals_SlotRefRead~3f83ced729.html">ScriptGlobals::SlotRefRead</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptGlobals_SlotRef~09f72e9716.html">ScriptGlobals::SlotRef</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptGlobals_GlobalCount~dffac2032c.html">ScriptGlobals::GlobalCount</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptGlobals_GlobalNameAt~4a77e55c29.html">ScriptGlobals::GlobalNameAt</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptGlobals_HasGlobal~05820e1424.html">ScriptGlobals::HasGlobal</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptGlobals_RemoveGlobal~b1a885a462.html">ScriptGlobals::RemoveGlobal</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptGlobals_GetGlobal~e283148320.html">ScriptGlobals::GetGlobal</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptGlobals_SetGlobal~adbc39643b.html">ScriptGlobals::SetGlobal</a> <span class="badge">方法</span></li><li><a href="../../Scripting/method/ScriptGlobals_NameOf~718fb373a1.html">ScriptGlobals::NameOf</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

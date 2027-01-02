@@ -98,7 +98,7 @@ namespace ASL::MachineLearning
         {
             if (data.Count() < 2 || data.FeatureCount() == 0)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("SVM needs at least two labeled rows");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("SVM needs at least two labeled rows");
             }
             negative = data.Label(0);
             positive = data.Label(0);
@@ -110,14 +110,14 @@ namespace ASL::MachineLearning
             }
             if (!(negative < positive))
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("SVM needs two distinct labels");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("SVM needs two distinct labels");
             }
             for (SizeType r = 0; r < data.Count(); ++r)
             {
                 const Float64 label = data.Label(r);
                 if (label != negative && label != positive)
                 {
-                    Runtime::ThrowHelper::ThrowInvalidOperation("SVM supports exactly two classes");
+                    Runtime::ThrowHelpers::ThrowInvalidOperation("SVM supports exactly two classes");
                 }
             }
         }
@@ -138,7 +138,7 @@ namespace ASL::MachineLearning
         {
             if (first.Count() != second.Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("second");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("second");
             }
             const Float64 dot = MlSvmDetail::Dot(first, second);
             switch (options.Kind)
@@ -204,7 +204,7 @@ namespace ASL::MachineLearning
         {
             if (!(options.C > 0.0) || options.MaxIterations == 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("C/MaxIterations");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("C/MaxIterations");
             }
             Float64 negative = 0.0;
             Float64 positive = 0.0;
@@ -384,7 +384,7 @@ namespace ASL::MachineLearning
         {
             if (!fitted_ || row.Count() != dimension_)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("SupportVectorMachineModel is not fitted");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("SupportVectorMachineModel is not fitted");
             }
             Float64 score = bias_;
             const SizeType supportVectors_Count = supportVectors_.Count();
@@ -454,7 +454,7 @@ namespace ASL::MachineLearning
         {
             if (!(options.Regularization > 0.0) || options.Epochs == 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("Regularization/Epochs");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("Regularization/Epochs");
             }
             Float64 negative = 0.0;
             Float64 positive = 0.0;
@@ -550,7 +550,7 @@ namespace ASL::MachineLearning
         {
             if (!fitted_ || row.Count() != weights_.Count())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("LinearSvmModel is not fitted");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("LinearSvmModel is not fitted");
             }
             Float64 score = bias_;
             const SizeType weights_Count = weights_.Count();

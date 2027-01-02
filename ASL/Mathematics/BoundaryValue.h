@@ -205,19 +205,19 @@ namespace ASL::Mathematics::Numerical
         static_assert(std::is_floating_point_v<T>, "SolveBvpShooting requires a floating-point type.");
         if (!(b > a))
         {
-            Runtime::ThrowHelper::ThrowArgument("Right endpoint must exceed left endpoint.", "b");
+            Runtime::ThrowHelpers::ThrowArgument("Right endpoint must exceed left endpoint.", "b");
         }
         if (steps < 2)
         {
-            Runtime::ThrowHelper::ThrowArgument("At least two steps are required.", "steps");
+            Runtime::ThrowHelpers::ThrowArgument("At least two steps are required.", "steps");
         }
         if (maxIterations == 0)
         {
-            Runtime::ThrowHelper::ThrowArgument("At least one iteration is required.", "maxIterations");
+            Runtime::ThrowHelpers::ThrowArgument("At least one iteration is required.", "maxIterations");
         }
         if (!(tolerance > T(0)))
         {
-            Runtime::ThrowHelper::ThrowArgument("Tolerance must be positive.", "tolerance");
+            Runtime::ThrowHelpers::ThrowArgument("Tolerance must be positive.", "tolerance");
         }
 
         TFunction f = std::forward<TFunction>(function);
@@ -296,19 +296,19 @@ namespace ASL::Mathematics::Numerical
         static_assert(std::is_floating_point_v<T>, "SolveBvpFiniteDifference requires a floating-point type.");
         if (!(b > a))
         {
-            Runtime::ThrowHelper::ThrowArgument("Right endpoint must exceed left endpoint.", "b");
+            Runtime::ThrowHelpers::ThrowArgument("Right endpoint must exceed left endpoint.", "b");
         }
         if (steps < 2)
         {
-            Runtime::ThrowHelper::ThrowArgument("At least two steps are required.", "steps");
+            Runtime::ThrowHelpers::ThrowArgument("At least two steps are required.", "steps");
         }
         if (maxIterations == 0)
         {
-            Runtime::ThrowHelper::ThrowArgument("At least one iteration is required.", "maxIterations");
+            Runtime::ThrowHelpers::ThrowArgument("At least one iteration is required.", "maxIterations");
         }
         if (!(tolerance > T(0)))
         {
-            Runtime::ThrowHelper::ThrowArgument("Tolerance must be positive.", "tolerance");
+            Runtime::ThrowHelpers::ThrowArgument("Tolerance must be positive.", "tolerance");
         }
 
         TFunction f = std::forward<TFunction>(function);

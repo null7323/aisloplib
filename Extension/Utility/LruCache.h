@@ -272,7 +272,7 @@ namespace ASL::Utility
             Node* node = NodeTraits::Allocate(1);
             if (node == nullptr)
             {
-                Runtime::ThrowHelper::ThrowOutOfMemory();
+                Runtime::ThrowHelpers::ThrowOutOfMemory();
             }
             NodeTraits::Construct(node, TKey(key), value);
             LinkFront(node);
@@ -304,7 +304,7 @@ namespace ASL::Utility
             Node* node = NodeTraits::Allocate(1);
             if (node == nullptr)
             {
-                Runtime::ThrowHelper::ThrowOutOfMemory();
+                Runtime::ThrowHelpers::ThrowOutOfMemory();
             }
             NodeTraits::Construct(node, std::move(key), std::move(value));
             LinkFront(node);

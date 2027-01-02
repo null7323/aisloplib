@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../../Runtime/ThrowHelper.h"
+
 // ============================================================================
 //  ASL/Graphics/Vulkan/VulkanBackend.h
 //  Vulkan 后端：自带最小 ABI 声明 + 动态装载 vulkan-1.dll
@@ -1198,7 +1200,7 @@ namespace ASL::Graphics::Vulkan
                               : nullptr;
             if (color == nullptr)
             {
-                throw GraphicsException(String("Vulkan backend requires a color target to begin a render pass"));
+                Runtime::ThrowHelper::Throw<GraphicsException>(String("Vulkan backend requires a color target to begin a render pass"));
             }
 
             api->vkResetFences(device, 1, &fence);
@@ -1209,7 +1211,7 @@ namespace ASL::Graphics::Vulkan
             allocate.commandBufferCount = 1;
             if (api->vkAllocateCommandBuffers(device, &allocate, &commandBuffer) != Detail::VK_SUCCESS)
             {
-                throw GraphicsException(String("vkAllocateCommandBuffers failed"));
+                Runtime::ThrowHelper::Throw<GraphicsException>(String("vkAllocateCommandBuffers failed"));
             }
 
             Detail::VkCommandBufferBeginInfo begin{};
@@ -1250,7 +1252,7 @@ namespace ASL::Graphics::Vulkan
             submit.pCommandBuffers = &commandBuffer;
             if (api->vkQueueSubmit(queue, 1, &submit, fence) != Detail::VK_SUCCESS)
             {
-                throw GraphicsException(String("vkQueueSubmit failed"));
+                Runtime::ThrowHelper::Throw<GraphicsException>(String("vkQueueSubmit failed"));
             }
             api->vkWaitForFences(device, 1, &fence, 1, ~0ull);
             api->vkFreeCommandBuffers(device, pool, 1, &commandBuffer);
@@ -1301,7 +1303,7 @@ namespace ASL::Graphics::Vulkan
         /// <returns>操作结果。</returns>
         void Draw(UInt32, UInt32) override
         {
-            throw GraphicsException(String("Vulkan backend has no pipeline support yet："
+            Runtime::ThrowHelper::Throw<GraphicsException>(String("Vulkan backend has no pipeline support yet："
                                            "绘制需要 SPIR-V（本机无 Vulkan SDK / glslangValidator），"
                                            "故本层只提供资源管理与清除/回读路径"));
         }
@@ -1313,7 +1315,7 @@ namespace ASL::Graphics::Vulkan
         /// <returns>操作结果。</returns>
         void DrawIndexed(UInt32, UInt32, Int32) override
         {
-            throw GraphicsException(String("Vulkan backend has no pipeline support yet (needs SPIR-V)"));
+            Runtime::ThrowHelper::Throw<GraphicsException>(String("Vulkan backend has no pipeline support yet (needs SPIR-V)"));
         }
 
         /// <summary>函数 <c>CopyTexture</c>：按参数完成对应操作。</summary>
@@ -1555,7 +1557,7 @@ namespace ASL::Graphics::Vulkan
             Detail::VkBuffer buffer = nullptr;
             if (api.vkCreateBuffer(device, &info, nullptr, &buffer) != Detail::VK_SUCCESS)
             {
-                throw GraphicsException(String("vkCreateBuffer failed"));
+                Runtime::ThrowHelper::Throw<GraphicsException>(String("vkCreateBuffer failed"));
             }
             Detail::VkMemoryRequirements requirements{};
             api.vkGetBufferMemoryRequirements(device, buffer, &requirements);
@@ -1569,7 +1571,7 @@ namespace ASL::Graphics::Vulkan
             if (typeIndex == ~0u)
             {
                 api.vkDestroyBuffer(device, buffer, nullptr);
-                throw GraphicsException(String("no suitable memory type for buffer"));
+                Runtime::ThrowHelper::Throw<GraphicsException>(String("no suitable memory type for buffer"));
             }
 
             Detail::VkDeviceMemory memory = nullptr;
@@ -1580,13 +1582,13 @@ namespace ASL::Graphics::Vulkan
             if (api.vkAllocateMemory(device, &allocate, nullptr, &memory) != Detail::VK_SUCCESS)
             {
                 api.vkDestroyBuffer(device, buffer, nullptr);
-                throw GraphicsException(String("vkAllocateMemory failed (buffer)"));
+                Runtime::ThrowHelper::Throw<GraphicsException>(String("vkAllocateMemory failed (buffer)"));
             }
             if (api.vkBindBufferMemory(device, buffer, memory, 0) != Detail::VK_SUCCESS)
             {
                 api.vkDestroyBuffer(device, buffer, nullptr);
                 api.vkFreeMemory(device, memory, nullptr);
-                throw GraphicsException(String("vkBindBufferMemory failed"));
+                Runtime::ThrowHelper::Throw<GraphicsException>(String("vkBindBufferMemory failed"));
             }
 
             void* mapped = nullptr;
@@ -1610,7 +1612,7 @@ namespace ASL::Graphics::Vulkan
         {
             if (initialData != nullptr)
             {
-                throw GraphicsException(String("Vulkan backend does not upload initial texture data yet"));
+                Runtime::ThrowHelper::Throw<GraphicsException>(String("Vulkan backend does not upload initial texture data yet"));
             }
             Detail::VkImageCreateInfo info{};
             info.sType = Detail::VK_STRUCTURE_TYPE_IMAGE_CREATE_INFO;
@@ -1637,13 +1639,13 @@ namespace ASL::Graphics::Vulkan
             }
             if (info.format < 0)
             {
-                throw GraphicsException(String("Vulkan backend does not support this pixel format"));
+                Runtime::ThrowHelper::Throw<GraphicsException>(String("Vulkan backend does not support this pixel format"));
             }
 
             Detail::VkImage image = nullptr;
             if (api.vkCreateImage(device, &info, nullptr, &image) != Detail::VK_SUCCESS)
             {
-                throw GraphicsException(String("vkCreateImage failed"));
+                Runtime::ThrowHelper::Throw<GraphicsException>(String("vkCreateImage failed"));
             }
             Detail::VkMemoryRequirements requirements{};
             api.vkGetImageMemoryRequirements(device, image, &requirements);
@@ -1652,7 +1654,7 @@ namespace ASL::Graphics::Vulkan
             if (typeIndex == ~0u)
             {
                 api.vkDestroyImage(device, image, nullptr);
-                throw GraphicsException(String("no device-local memory for image"));
+                Runtime::ThrowHelper::Throw<GraphicsException>(String("no device-local memory for image"));
             }
 
             Detail::VkDeviceMemory memory = nullptr;
@@ -1663,7 +1665,7 @@ namespace ASL::Graphics::Vulkan
             if (api.vkAllocateMemory(device, &allocate, nullptr, &memory) != Detail::VK_SUCCESS)
             {
                 api.vkDestroyImage(device, image, nullptr);
-                throw GraphicsException(String("vkAllocateMemory failed (image)"));
+                Runtime::ThrowHelper::Throw<GraphicsException>(String("vkAllocateMemory failed (image)"));
             }
             api.vkBindImageMemory(device, image, memory, 0);
             return MakeRef<VkImageResource>(&api, device, image, memory, desc);
@@ -1676,7 +1678,7 @@ namespace ASL::Graphics::Vulkan
         /// <returns>操作结果。</returns>
         Ref<IShader> CreateShader(ShaderStage, const void*, SizeType) override
         {
-            throw GraphicsException(String("Vulkan backend requires SPIR-V bytecode produced by "
+            Runtime::ThrowHelper::Throw<GraphicsException>(String("Vulkan backend requires SPIR-V bytecode produced by "
                                            "glslangValidator / DXC (no Vulkan SDK installed)"));
         }
 
@@ -1690,7 +1692,7 @@ namespace ASL::Graphics::Vulkan
         Ref<IShader> CompileShader(ShaderStage, const char*, const char*, const char*,
                                    String*) override
         {
-            throw GraphicsException(String("Vulkan backend cannot compile GLSL/HLSL: "
+            Runtime::ThrowHelper::Throw<GraphicsException>(String("Vulkan backend cannot compile GLSL/HLSL: "
                                            "no glslangValidator in this environment"));
         }
 
@@ -1699,7 +1701,7 @@ namespace ASL::Graphics::Vulkan
         /// <returns>操作结果。</returns>
         Ref<IPipeline> CreatePipeline(const PipelineDesc&) override
         {
-            throw GraphicsException(String("Vulkan backend has no pipeline support yet (needs SPIR-V)"));
+            Runtime::ThrowHelper::Throw<GraphicsException>(String("Vulkan backend has no pipeline support yet (needs SPIR-V)"));
         }
 
         /// <summary>函数 <c>CreateCommandList</c>：按参数完成对应操作。</summary>
@@ -1718,7 +1720,7 @@ namespace ASL::Graphics::Vulkan
         /// <returns>操作结果。</returns>
         Ref<ISwapChain> CreateSwapChain(void*, UInt32, UInt32) override
         {
-            throw GraphicsException(String("Vulkan backend does not create swap chains in this layer"));
+            Runtime::ThrowHelper::Throw<GraphicsException>(String("Vulkan backend does not create swap chains in this layer"));
         }
 
         /// <summary>函数 <c>ReadTexture</c>：按参数完成对应操作。</summary>

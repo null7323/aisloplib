@@ -464,7 +464,7 @@ namespace ASL::OSLibrary::Windows
             if (!TryGetProcess(processId, info))
             {
                 const UInt32 code = Internal::LastError();
-                throw Win32Exception("OpenProcess",
+                Runtime::ThrowHelper::Throw<Win32Exception>("OpenProcess",
                                      code != 0 ? code : static_cast<UInt32>(Win32ErrorCode::InvalidParameter));
             }
             return info;

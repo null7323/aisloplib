@@ -249,7 +249,7 @@ namespace ASL::Linq
                     return *iterator;
                 }
             }
-            throw Runtime::InvalidOperationException(String("Sequence contains no matching element"));
+            Runtime::ThrowHelper::Throw<Runtime::InvalidOperationException>(String("Sequence contains no matching element"));
         }
 
         template <typename TContainer>
@@ -261,7 +261,7 @@ namespace ASL::Linq
             auto iterator = source.Begin();
             if (iterator == source.End())
             {
-                throw Runtime::InvalidOperationException(String("Sequence contains no elements"));
+                Runtime::ThrowHelper::Throw<Runtime::InvalidOperationException>(String("Sequence contains no elements"));
             }
             return *iterator;
         }
@@ -291,7 +291,7 @@ namespace ASL::Linq
             auto end = source.End();
             if (iterator == end)
             {
-                throw Runtime::InvalidOperationException(String("Sequence contains no elements"));
+                Runtime::ThrowHelper::Throw<Runtime::InvalidOperationException>(String("Sequence contains no elements"));
             }
             auto last = *iterator;
             for (; iterator != end; ++iterator)

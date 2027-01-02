@@ -36,6 +36,8 @@
 #include "Uri.h"
 #include "Http/HttpClient.h"
 
+#include <cstring>
+
 namespace ASL::Net
 {
     // ========================================================================
@@ -104,14 +106,14 @@ namespace ASL::Net
         /// <summary>提供 <c>TextToBytes</c> 相关的功能；具体语义见实现。</summary>
         /// <param name="text">输入文本（UTF-8 编码）。</param>
         /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
-        [[nodiscard]] Collections::List<Byte> TextToBytes(const String& text)
+        [[nodiscard]] static Collections::List<Byte> TextToBytes(const String& text)
         {
             Collections::List<Byte> bytes;
             bytes.Resize(text.Length());
-            const SizeType textLength = text.Length();
-            for (SizeType i = 0; i < textLength; ++i)
+            if (!text.IsEmpty())
             {
-                bytes[i] = static_cast<Byte>(text[i]);
+                // 一次整段拷贝：UTF-8 字节串按字节语义逐位对应
+                std::memcpy(bytes.Data(), text.CStr(), text.Length());
             }
             return bytes;
         }
@@ -151,7 +153,7 @@ namespace ASL::Net
                     message.Append(' ');
                     message.Append(response.ReasonPhrase.CStr(), response.ReasonPhrase.Length());
                 }
-                throw WebException(message.ToString(), response.StatusCode);
+                Runtime::ThrowHelper::Throw<WebException>(message.ToString(), response.StatusCode);
             }
             return response;
         }
@@ -214,10 +216,22 @@ namespace ASL::Net
         /// <summary>提供 <c>DownloadString</c> 相关的功能；具体语义见实现。</summary>
         /// <param name="address">其类型与用途由方法签名决定。</param>
         /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
+        /// <remarks>直接以内容视图构造结果字符串：下载正文全程只有一次拷贝，
+        /// 不再经过中间的 List&lt;Byte&gt; 深拷贝。</remarks>
         [[nodiscard]] String DownloadString(const String& address)
         {
-            return BytesToText(ExtractContent(Execute(address, Http::HttpMethod::Get(),
-                                                      Collections::List<Byte>(), String())));
+            const Http::HttpResponseMessage response =
+                Execute(address, Http::HttpMethod::Get(), Collections::List<Byte>(), String());
+            if (response.Content == nullptr)
+            {
+                return String();
+            }
+            Collections::Span<const Byte> span;
+            if (!response.Content->TryGetSpan(span) || span.Count() == 0)
+            {
+                return String();
+            }
+            return String(reinterpret_cast<const char*>(span.Data()), span.Count());
         }
 
         /// <summary>提供 <c>DownloadData</c> 相关的功能；具体语义见实现。</summary>
@@ -238,7 +252,7 @@ namespace ASL::Net
             const Collections::List<Byte> bytes = DownloadData(address);
             if (!IO::File::WriteAllBytes(fileName, bytes))
             {
-                throw Runtime::IOException(String("WebClient: failed to write to ") + fileName);
+                Runtime::ThrowHelper::Throw<Runtime::IOException>(String("WebClient: failed to write to ") + fileName);
             }
         }
 
@@ -292,7 +306,7 @@ namespace ASL::Net
             Collections::List<Byte> body;
             if (!IO::File::ReadAllBytes(fileName, body))
             {
-                throw Runtime::IOException(String("WebClient: failed to read ") + fileName);
+                Runtime::ThrowHelper::Throw<Runtime::IOException>(String("WebClient: failed to read ") + fileName);
             }
             return ExtractContent(Execute(address, Http::HttpMethod::Post(), body,
                                           String("application/octet-stream")));

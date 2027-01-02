@@ -206,7 +206,7 @@ namespace ASL::Collections
             SizeType index = LowerBound(key);
             if (index < items.Count() && KeyEquals(items[index].First, key))
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation(
+                Runtime::ThrowHelpers::ThrowInvalidOperation(
                     "An item with the same key has already been added");
             }
             items.Insert(items.Begin() + index, Entry(key, value));
@@ -221,7 +221,7 @@ namespace ASL::Collections
             SizeType index = LowerBound(key);
             if (index < items.Count() && KeyEquals(items[index].First, key))
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation(
+                Runtime::ThrowHelpers::ThrowInvalidOperation(
                     "An item with the same key has already been added");
             }
             items.Insert(items.Begin() + index, Entry(key, std::move(value)));
@@ -388,7 +388,7 @@ namespace ASL::Collections
         {
             if (index >= items.Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             return items[index].First;
         }
@@ -400,7 +400,7 @@ namespace ASL::Collections
         {
             if (index >= items.Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             return items[index].Second;
         }
@@ -412,7 +412,7 @@ namespace ASL::Collections
         {
             if (index >= items.Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             return items[index].Second;
         }
@@ -425,7 +425,7 @@ namespace ASL::Collections
         {
             if (index >= items.Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             items[index].Second = value;
         }

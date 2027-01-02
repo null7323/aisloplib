@@ -67,7 +67,7 @@ namespace ASL::Mathematics
         {
             if (first.Count() < minimum || first.Count() != second.Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("samples");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("samples");
             }
         }
 
@@ -204,7 +204,7 @@ namespace ASL::Mathematics
         {
             if (values.IsEmpty())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("values");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("values");
             }
             std::vector<Float64> sorted;
             sorted.reserve(values.Count());
@@ -246,13 +246,13 @@ namespace ASL::Mathematics
             const SizeType count = columns.Count();
             if (count == 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("columns");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("columns");
             }
             for (SizeType i = 1; i < count; ++i)
             {
                 if (columns[i].Count() != columns[0].Count())
                 {
-                    Runtime::ThrowHelper::ThrowArgumentOutOfRange("column lengths differ");
+                    Runtime::ThrowHelpers::ThrowArgumentOutOfRange("column lengths differ");
                 }
             }
             Collections::List<Collections::List<Float64>> matrix;
@@ -277,7 +277,7 @@ namespace ASL::Mathematics
             const SizeType count = columns.Count();
             if (count == 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("columns");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("columns");
             }
             Collections::List<Collections::List<Float64>> matrix;
             for (SizeType i = 0; i < count; ++i)
@@ -302,7 +302,7 @@ namespace ASL::Mathematics
             const SizeType n = sample.Count();
             if (n < 2)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("sample");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("sample");
             }
             const Float64 variance = InferenceDetail::SampleVariance(sample);
             TTestResult result;
@@ -332,7 +332,7 @@ namespace ASL::Mathematics
         {
             if (first.Count() < 2 || second.Count() < 2)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("samples");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("samples");
             }
             const Float64 n1 = static_cast<Float64>(first.Count());
             const Float64 n2 = static_cast<Float64>(second.Count());
@@ -380,7 +380,7 @@ namespace ASL::Mathematics
         {
             if (first.IsEmpty() || second.IsEmpty())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("samples");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("samples");
             }
             std::vector<Float64> a;
             std::vector<Float64> b;
@@ -419,7 +419,7 @@ namespace ASL::Mathematics
             if (sample.IsEmpty() || iterations == 0 ||
                 !(confidence > 0.0 && confidence < 1.0))
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("sample/iterations/confidence");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("sample/iterations/confidence");
             }
             std::mt19937 generator(seed);
             std::uniform_int_distribution<SizeType> pick(0, sample.Count() - 1);

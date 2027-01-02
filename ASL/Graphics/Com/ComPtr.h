@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../../Runtime/ThrowHelper.h"
+
 // ============================================================================
 //  ASL/Graphics/Com/ComPtr.h
 //  Direct3D 后端共用的 COM 基础设施：COM 智能指针 + HRESULT 检查
@@ -335,7 +337,7 @@ namespace ASL::Graphics::Com
         String message(what != nullptr ? what : "COM call");
         message += String(" failed (") +
                    FormatErrorCode(static_cast<Int32>(result)) + String(")");
-        throw GraphicsException(std::move(message), static_cast<Int32>(result));
+        Runtime::ThrowHelper::Throw<GraphicsException>(std::move(message), static_cast<Int32>(result));
     }
 
     /// <summary>把 32 位值转成 8 位十六进制文本（日志/错误信息用）。</summary>

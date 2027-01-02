@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../Runtime/ThrowHelper.h"
+
 // ============================================================================
 //  ASL/Scripting/ScriptValue.h
 //  脚本值：动态类型、句柄对象池、名字驻留表与运行时（ScriptRuntime）
@@ -1507,7 +1509,7 @@ namespace ASL::Scripting
                 {
                     if (slot > 1000000u)
                     {
-                        throw Runtime::InvalidOperationException(
+                        Runtime::ThrowHelper::Throw<Runtime::InvalidOperationException>(
                             String("ScriptRuntime::SetCapture: absurd slot ") +
                             String(std::to_string(slot).c_str()));
                     }

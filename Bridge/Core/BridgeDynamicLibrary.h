@@ -25,15 +25,23 @@
 #include "BridgeError.h"
 
 #if ASL_PLATFORM_WINDOWS && ASL_ENABLE_WINDOWS_API
-    extern "C"
-    {
-        /// <summary>Win32 LoadLibraryA 声明（与 SDK 一致）。</summary>
-        __declspec(dllimport) void* __stdcall LoadLibraryA(const char* fileName);
-        /// <summary>Win32 FreeLibrary 声明。</summary>
-        __declspec(dllimport) int __stdcall FreeLibrary(void* module);
-        /// <summary>Win32 GetProcAddress 声明。</summary>
-        __declspec(dllimport) void* __stdcall GetProcAddress(void* module, const char* name);
-    }
+    // 与 Windows SDK（libloaderapi.h，保护宏 _APISETLIBLOADER_）声明保持类型一致：
+    // HMODULE 即 HINSTANCE__*，FARPROC 在 x64 上为 long long (__stdcall*)()。
+    // 无论本头先于或后于 <windows.h> 被包含都不会产生冲突的重声明。
+    #ifndef _APISETLIBLOADER_
+        struct HINSTANCE__;
+        using AslFarProc = long long(__stdcall*)();
+        extern "C"
+        {
+            /// <summary>Win32 LoadLibraryA 声明（与 SDK 签名一致）。</summary>
+            __declspec(dllimport) HINSTANCE__* __stdcall LoadLibraryA(const char* fileName);
+            /// <summary>Win32 FreeLibrary 声明（与 SDK 签名一致）。</summary>
+            __declspec(dllimport) int __stdcall FreeLibrary(HINSTANCE__* module);
+            /// <summary>Win32 GetProcAddress 声明（与 SDK 签名一致）。</summary>
+            __declspec(dllimport) AslFarProc __stdcall GetProcAddress(HINSTANCE__* module,
+                                                                      const char* name);
+        }
+    #endif
 #elif ASL_PLATFORM_POSIX && ASL_ENABLE_PLATFORM_BINDINGS
     #include <dlfcn.h>
 #endif
@@ -111,7 +119,7 @@ namespace ASL::Bridge
         {
             if (handle == nullptr) { return; }
 #if ASL_PLATFORM_WINDOWS && ASL_ENABLE_WINDOWS_API
-            ::FreeLibrary(handle);
+            ::FreeLibrary(static_cast<HINSTANCE__*>(handle));
 #elif ASL_PLATFORM_POSIX && ASL_ENABLE_PLATFORM_BINDINGS
             ::dlclose(handle);
 #endif
@@ -136,7 +144,8 @@ namespace ASL::Bridge
                 return nullptr;
             }
 #if ASL_PLATFORM_WINDOWS && ASL_ENABLE_WINDOWS_API
-            void* address = ::GetProcAddress(handle, symbolName);
+            void* address = reinterpret_cast<void*>(
+                ::GetProcAddress(static_cast<HINSTANCE__*>(handle), symbolName));
 #elif ASL_PLATFORM_POSIX && ASL_ENABLE_PLATFORM_BINDINGS
             void* address = ::dlsym(handle, symbolName);
 #else

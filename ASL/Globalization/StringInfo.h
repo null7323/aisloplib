@@ -249,7 +249,7 @@ namespace ASL::Globalization
             if (startingIndex < 0 || count < 0 ||
                 static_cast<SizeType>(startingIndex) > starts.Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("startingIndex");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("startingIndex");
             }
             SizeType start = starts[static_cast<SizeType>(startingIndex)];
             SizeType endIndex = static_cast<SizeType>(startingIndex) + static_cast<SizeType>(count);

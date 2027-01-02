@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../Runtime/ThrowHelper.h"
+
 // ============================================================================
 //  ASL/Collections/LinkedList.h
 //  LinkedList<T, Allocator> —— 双向链表
@@ -634,7 +636,7 @@ namespace ASL::Collections
         {
             if (head == nullptr)
             {
-                throw std::out_of_range("LinkedList: the list is empty");
+                Runtime::ThrowHelper::Throw<std::out_of_range>("LinkedList: the list is empty");
             }
             Erase(Begin());
         }
@@ -646,7 +648,7 @@ namespace ASL::Collections
         {
             if (tail == nullptr)
             {
-                throw std::out_of_range("LinkedList: the list is empty");
+                Runtime::ThrowHelper::Throw<std::out_of_range>("LinkedList: the list is empty");
             }
             Node* node = tail;
             Unlink(node);

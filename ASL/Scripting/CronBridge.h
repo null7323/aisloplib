@@ -98,13 +98,13 @@ namespace ASL::Scripting
         {
             if (!callback.IsCallable())
             {
-                Runtime::ThrowHelper::ThrowArgument(
+                Runtime::ThrowHelpers::ThrowArgument(
                     "Cron job requires a callable callback.", "callback");
             }
             CronJob job;
             if (!Time::CronExpression::TryParse(cronText, job.Expression))
             {
-                Runtime::ThrowHelper::ThrowArgument(
+                Runtime::ThrowHelpers::ThrowArgument(
                     "Cron 表达式非法：段数须为 5 或 6，字段取值/范围/步长必须在允许区间内",
                     "cronText");
             }

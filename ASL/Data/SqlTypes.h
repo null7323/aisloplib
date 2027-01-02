@@ -99,7 +99,7 @@ namespace ASL::Data::SqlTypes
     /// <returns>操作结果。</returns>
     [[noreturn]] inline void ThrowNullValue()
     {
-        throw SqlNullValueException(String("Data is Null. This method or property cannot be called "
+        Runtime::ThrowHelper::Throw<SqlNullValueException>(String("Data is Null. This method or property cannot be called "
                                            "on Null values."));
     }
 
@@ -172,7 +172,7 @@ namespace ASL::Data::SqlTypes
             {
                 return SqlBoolean();
             }
-            throw Runtime::FormatException(String("Invalid SqlBoolean value: ") + text);
+            Runtime::ThrowHelper::Throw<Runtime::FormatException>(String("Invalid SqlBoolean value: ") + text);
         }
 
         /// <summary>返回对象的文本表示；主要用于日志与调试，格式不保证跨版本稳定。</summary>
@@ -382,7 +382,7 @@ namespace ASL::Data::SqlTypes
             SqlArithmetic result;
             if (!TryParse(text, result))
             {
-                throw Runtime::FormatException(String("Invalid SQL numeric value: ") + text);
+                Runtime::ThrowHelper::Throw<Runtime::FormatException>(String("Invalid SQL numeric value: ") + text);
             }
             return result;
         }
@@ -453,7 +453,7 @@ namespace ASL::Data::SqlTypes
             }
             if (other.storedValue == TValue(0))
             {
-                Runtime::ThrowHelper::ThrowDivideByZero();
+                Runtime::ThrowHelpers::ThrowDivideByZero();
             }
             if constexpr (std::is_integral_v<TValue>)
             {
@@ -464,7 +464,7 @@ namespace ASL::Data::SqlTypes
                     if (storedValue == NumericLimits::MinValue<TValue>() &&
                         other.storedValue == TValue(-1))
                     {
-                        Runtime::ThrowHelper::ThrowOverflow();
+                        Runtime::ThrowHelpers::ThrowOverflow();
                     }
                 }
                 return SqlArithmetic(static_cast<TValue>(storedValue / other.storedValue));
@@ -488,14 +488,14 @@ namespace ASL::Data::SqlTypes
             {
                 if (other.storedValue == TValue(0))
                 {
-                    Runtime::ThrowHelper::ThrowDivideByZero();
+                    Runtime::ThrowHelpers::ThrowDivideByZero();
                 }
                 if constexpr (std::is_signed_v<TValue>)
                 {
                     if (storedValue == NumericLimits::MinValue<TValue>() &&
                         other.storedValue == TValue(-1))
                     {
-                        Runtime::ThrowHelper::ThrowOverflow();
+                        Runtime::ThrowHelpers::ThrowOverflow();
                     }
                 }
                 return SqlArithmetic(static_cast<TValue>(storedValue % other.storedValue));
@@ -863,7 +863,7 @@ namespace ASL::Data::SqlTypes
             DateTime parsed;
             if (!DateTime::TryParse(text.CStr(), parsed))
             {
-                throw Runtime::FormatException(String("Invalid SqlDateTime value: ") + text);
+                Runtime::ThrowHelper::Throw<Runtime::FormatException>(String("Invalid SqlDateTime value: ") + text);
             }
             return SqlDateTime(parsed);
         }

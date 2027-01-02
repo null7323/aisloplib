@@ -243,7 +243,7 @@ namespace ASL::IO
         {
             if (buffer == nullptr || index < 0 || count < 0)
             {
-                throw Runtime::ArgumentOutOfRangeException(String("Invalid read range."));
+                Runtime::ThrowHelper::Throw<Runtime::ArgumentOutOfRangeException>(String("Invalid read range."));
             }
             Int32 read = 0;
             while (read < count)
@@ -825,7 +825,7 @@ namespace ASL::IO
         {
             if (closed)
             {
-                throw Runtime::ObjectDisposedException(String("StreamWriter"));
+                Runtime::ThrowHelper::Throw<Runtime::ObjectDisposedException>(String("StreamWriter"));
             }
             PushUnit(static_cast<UInt32>(value));
         }
@@ -845,7 +845,7 @@ namespace ASL::IO
                                                    buffer.Count() - written);
                 if (result <= 0)
                 {
-                    throw Runtime::IOException(
+                    Runtime::ThrowHelper::Throw<Runtime::IOException>(
                         String("StreamWriter: the underlying stream rejected the write."));
                 }
                 written += static_cast<SizeType>(result);

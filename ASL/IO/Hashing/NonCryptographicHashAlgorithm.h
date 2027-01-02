@@ -178,7 +178,7 @@ namespace ASL::IO::Hashing
             SizeType written = 0;
             if (!TryGetCurrentHash(destination, written))
             {
-                Runtime::ThrowHelper::ThrowArgument("Destination too short.", "destination");
+                Runtime::ThrowHelpers::ThrowArgument("Destination too short.", "destination");
             }
             return written;
         }

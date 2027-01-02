@@ -543,7 +543,7 @@ namespace ASL::Xml::Serialization
                     return String(entry.Name);
                 }
             }
-            Runtime::ThrowHelper::ThrowInvalidOperation(
+            Runtime::ThrowHelpers::ThrowInvalidOperation(
                 "XmlEnumTraits<T>::Entries() has no entry for this enum value.");
         }
 
@@ -620,7 +620,7 @@ namespace ASL::Xml::Serialization
         [[nodiscard]] static String Encode(const T&)
         {
             // 嵌套对象不能压成属性值
-            Runtime::ThrowHelper::ThrowInvalidOperation(
+            Runtime::ThrowHelpers::ThrowInvalidOperation(
                 "A type with XmlTypeContract cannot be encoded as an attribute value.");
         }
 
@@ -672,7 +672,7 @@ namespace ASL::Xml::Serialization
         /// <returns>操作结果。</returns>
         [[nodiscard]] static String Encode(const Collections::List<TElement>&)
         {
-            Runtime::ThrowHelper::ThrowInvalidOperation(
+            Runtime::ThrowHelpers::ThrowInvalidOperation(
                 "A List cannot be encoded as an attribute value.");
         }
 
@@ -767,7 +767,7 @@ namespace ASL::Xml::Serialization
         {
             if constexpr (XmlTypeContract<TMember>::IsDefined || IsListType<TMember>::value)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation(
+                Runtime::ThrowHelpers::ThrowInvalidOperation(
                     "Only scalar members can be mapped to XML attributes.");
             }
             else
@@ -781,7 +781,7 @@ namespace ASL::Xml::Serialization
         {
             if constexpr (XmlTypeContract<TMember>::IsDefined || IsListType<TMember>::value)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation(
+                Runtime::ThrowHelpers::ThrowInvalidOperation(
                     "Only scalar members can be mapped to XML text.");
             }
             else
@@ -797,7 +797,7 @@ namespace ASL::Xml::Serialization
         {
             if constexpr (!IsListType<TMember>::value)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation(
+                Runtime::ThrowHelpers::ThrowInvalidOperation(
                     "XmlMappingKind::Array requires a List<T> member.");
             }
             else
@@ -1035,7 +1035,7 @@ namespace ASL::Xml::Serialization
             T value{};
             if (!Deserialize(xml, value))
             {
-                Runtime::ThrowHelper::ThrowException("Failed to deserialize the XML document.");
+                Runtime::ThrowHelpers::ThrowException("Failed to deserialize the XML document.");
             }
             return value;
         }

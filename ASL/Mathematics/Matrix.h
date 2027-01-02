@@ -70,7 +70,7 @@ namespace ASL::Mathematics
         {
             if (rowCount == 0 || rowCount != columnCount)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation(operation);
+                Runtime::ThrowHelpers::ThrowInvalidOperation(operation);
             }
         }
 
@@ -81,7 +81,7 @@ namespace ASL::Mathematics
         {
             if (rowCount != other.rowCount || columnCount != other.columnCount)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation(operation);
+                Runtime::ThrowHelpers::ThrowInvalidOperation(operation);
             }
         }
 
@@ -185,7 +185,7 @@ namespace ASL::Mathematics
                 }
                 else if (current != width)
                 {
-                    Runtime::ThrowHelper::ThrowArgument("Matrix rows must have equal length.", "rows");
+                    Runtime::ThrowHelpers::ThrowArgument("Matrix rows must have equal length.", "rows");
                 }
             }
             Matrix result(height, width);
@@ -279,7 +279,7 @@ namespace ASL::Mathematics
         {
             if (row >= rowCount || column >= columnCount)
             {
-                Runtime::ThrowHelper::ThrowIndexOutOfRange();
+                Runtime::ThrowHelpers::ThrowIndexOutOfRange();
             }
             return elements[row * columnCount + column];
         }
@@ -292,7 +292,7 @@ namespace ASL::Mathematics
         {
             if (row >= rowCount || column >= columnCount)
             {
-                Runtime::ThrowHelper::ThrowIndexOutOfRange();
+                Runtime::ThrowHelpers::ThrowIndexOutOfRange();
             }
             return elements[row * columnCount + column];
         }
@@ -413,7 +413,7 @@ namespace ASL::Mathematics
         {
             if (columnCount != other.rowCount)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation(
+                Runtime::ThrowHelpers::ThrowInvalidOperation(
                     "Matrix multiplication requires matching inner dimensions.");
             }
             Matrix result(rowCount, other.columnCount);
@@ -703,7 +703,7 @@ namespace ASL::Mathematics
             Matrix result;
             if (!TryInverse(result))
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("Matrix is singular and cannot be inverted.");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("Matrix is singular and cannot be inverted.");
             }
             return result;
         }
@@ -720,7 +720,7 @@ namespace ASL::Mathematics
             RequireSquare("Solve requires a square matrix.");
             if (rightHandSide.rowCount != rowCount || rightHandSide.columnCount != 1)
             {
-                Runtime::ThrowHelper::ThrowArgument(
+                Runtime::ThrowHelpers::ThrowArgument(
                     "Right-hand side must be a column vector with the same row count.",
                     "rightHandSide");
             }
@@ -757,7 +757,7 @@ namespace ASL::Mathematics
             Matrix result;
             if (!TrySolve(rightHandSide, result))
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("Matrix is singular; system has no unique solution.");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("Matrix is singular; system has no unique solution.");
             }
             return result;
         }

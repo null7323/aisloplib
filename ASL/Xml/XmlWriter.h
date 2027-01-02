@@ -172,7 +172,7 @@ namespace ASL::Xml
         {
             if (openElements.IsEmpty())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("No open element to close");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("No open element to close");
             }
             String name = openElements[openElements.Count() - 1];
             openElements.PopBack();
@@ -220,7 +220,7 @@ namespace ASL::Xml
         {
             if (!startTagOpen)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation(
+                Runtime::ThrowHelpers::ThrowInvalidOperation(
                     "Attributes must be written before any content");
             }
             buffer.Append(' ');

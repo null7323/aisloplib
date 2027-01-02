@@ -251,12 +251,12 @@ namespace ASL::Serialization
         {
             if (scopes.Count() == 0 || !scopes[scopes.Count() - 1].isObject)
             {
-                throw Runtime::InvalidOperationException(
+                Runtime::ThrowHelper::Throw<Runtime::InvalidOperationException>(
                     String("Utf8JsonWriter: WritePropertyName is only valid inside an object."));
             }
             if (pendingName)
             {
-                throw Runtime::InvalidOperationException(
+                Runtime::ThrowHelper::Throw<Runtime::InvalidOperationException>(
                     String("Utf8JsonWriter: a property name is already pending."));
             }
 
@@ -825,12 +825,12 @@ namespace ASL::Serialization
         {
             if (scopes.Count() == 0 || scopes[scopes.Count() - 1].isObject != expectObject)
             {
-                throw Runtime::InvalidOperationException(
+                Runtime::ThrowHelper::Throw<Runtime::InvalidOperationException>(
                     String("Utf8JsonWriter: mismatched WriteEndObject / WriteEndArray."));
             }
             if (pendingName)
             {
-                throw Runtime::InvalidOperationException(
+                Runtime::ThrowHelper::Throw<Runtime::InvalidOperationException>(
                     String("Utf8JsonWriter: property name without a value."));
             }
 
@@ -855,7 +855,7 @@ namespace ASL::Serialization
             Scope& scope = scopes[scopes.Count() - 1];
             if (scope.isObject && !pendingName)
             {
-                throw Runtime::InvalidOperationException(
+                Runtime::ThrowHelper::Throw<Runtime::InvalidOperationException>(
                     String("Utf8JsonWriter: a value inside an object needs a property name."));
             }
 

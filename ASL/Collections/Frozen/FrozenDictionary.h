@@ -327,7 +327,7 @@ namespace ASL::Collections::Frozen
             const SizeType slot = FindSlot(key);
             if (slot == Implementation::FrozenHashIndex::NotFound)
             {
-                Runtime::ThrowHelper::ThrowKeyNotFound();
+                Runtime::ThrowHelpers::ThrowKeyNotFound();
             }
             return entries[slot].Value;
         }

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../Runtime/ThrowHelper.h"
+
 // ============================================================================
 //  ASL/Runtime/Random.h
 //  伪随机数生成器（对应 System.Random）
@@ -166,7 +168,7 @@ namespace ASL::Runtime
         {
             if (maxValue < 0)
             {
-                throw ArgumentOutOfRangeException(String("maxValue"));
+                Runtime::ThrowHelper::Throw<ArgumentOutOfRangeException>(String("maxValue"));
             }
             if (maxValue <= 1)
             {
@@ -183,7 +185,7 @@ namespace ASL::Runtime
         {
             if (minValue > maxValue)
             {
-                throw ArgumentOutOfRangeException(String("minValue"));
+                Runtime::ThrowHelper::Throw<ArgumentOutOfRangeException>(String("minValue"));
             }
             UInt64 span = static_cast<UInt64>(static_cast<Int64>(maxValue) - minValue);
             if (span == 0)
@@ -207,7 +209,7 @@ namespace ASL::Runtime
         {
             if (maxValue < 0)
             {
-                throw ArgumentOutOfRangeException(String("maxValue"));
+                Runtime::ThrowHelper::Throw<ArgumentOutOfRangeException>(String("maxValue"));
             }
             return maxValue <= 1 ? 0 : generator.NextInt64(0, maxValue);
         }
@@ -220,7 +222,7 @@ namespace ASL::Runtime
         {
             if (minValue > maxValue)
             {
-                throw ArgumentOutOfRangeException(String("minValue"));
+                Runtime::ThrowHelper::Throw<ArgumentOutOfRangeException>(String("minValue"));
             }
             return generator.NextInt64(minValue, maxValue);
         }

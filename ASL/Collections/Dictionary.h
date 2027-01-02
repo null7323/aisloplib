@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../Runtime/ThrowHelper.h"
+
 // ============================================================================
 //  ASL/Collections/Dictionary.h
 //  Dictionary<Key, T, Hasher, Equal, Allocator> —— 哈希关联容器
@@ -456,7 +458,7 @@ namespace ASL::Collections
         {
             if (!table.EmplaceKey(key, key, value).Second)
             {
-                throw std::invalid_argument("Dictionary: an item with the same key has already been added");
+                Runtime::ThrowHelper::Throw<std::invalid_argument>("Dictionary: an item with the same key has already been added");
             }
         }
 
@@ -468,7 +470,7 @@ namespace ASL::Collections
         {
             if (!table.EmplaceKey(key, key, std::move(value)).Second)
             {
-                throw std::invalid_argument("Dictionary: an item with the same key has already been added");
+                Runtime::ThrowHelper::Throw<std::invalid_argument>("Dictionary: an item with the same key has already been added");
             }
         }
 

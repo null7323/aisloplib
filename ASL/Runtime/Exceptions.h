@@ -26,6 +26,7 @@
 
 #include "../Core/Types.h"
 #include "../String.h"
+#include "ThrowHelper.h"
 
 #include <exception>
 #include <utility>
@@ -620,7 +621,7 @@ namespace ASL::Runtime
     };
 
     // ========================================================================
-    //  ThrowHelper —— 把"抛异常"从热路径里挪出去
+    //  ThrowHelpers —— 把"抛 ASL 异常"从热路径里挪出去（泛型核心见 ThrowHelper.h）
     //
     //  为什么必须 noinline
     //  -----------------------------------------------------------------------
@@ -633,8 +634,10 @@ namespace ASL::Runtime
     //  * 这也是 .NET JIT 里 ThrowHelper.ThrowXxx 的同一个思路：抛出点与检查点
     //    分离，JIT 才能把正常路径排成顺序执行。
     // ========================================================================
-    /// <summary>类型 <c>ThrowHelper</c>：职责与用法见下列公开成员。</summary>
-    class ThrowHelper
+    /// <summary>类型 <c>ThrowHelpers</c>：抛 ASL 异常体系的专用 noinline 函数集合。</summary>
+    /// <remarks>继承零依赖核心 <see cref="ThrowHelper"/> 的泛型
+    /// <c>Throw&lt;T&gt;</c>；本类新增的专用方法依赖本文件的异常类型定义。</remarks>
+    class ThrowHelpers : public ThrowHelper
     {
     public:
         /// <summary>通用的不内联抛出：ThrowHelper::Throw&lt;ArgumentException&gt;(String("..."));</summary>

@@ -666,7 +666,7 @@ namespace ASL::Time
             DateTimeFormatDetail::FormatBuffer buffer;
             if (!FormatInto(buffer, format))
             {
-                Runtime::ThrowHelper::ThrowFormat();
+                Runtime::ThrowHelpers::ThrowFormat();
             }
             return String(buffer.Data(), buffer.Length());
         }

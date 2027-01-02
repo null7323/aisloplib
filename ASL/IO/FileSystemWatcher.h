@@ -336,11 +336,11 @@ namespace ASL::IO
     {
         if (directory.IsEmpty())
         {
-            throw Runtime::ArgumentNullException(String("path"));
+            Runtime::ThrowHelper::Throw<Runtime::ArgumentNullException>(String("path"));
         }
         if (!Directory::Exists(directory))
         {
-            throw Runtime::DirectoryNotFoundException(String("Directory not found: ") + directory);
+            Runtime::ThrowHelper::Throw<Runtime::DirectoryNotFoundException>(String("Directory not found: ") + directory);
         }
     }
 

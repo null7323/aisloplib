@@ -663,7 +663,7 @@ namespace ASL::Graphics::Direct3D9
                     String message("D3D9: 不支持的顶点语义 \"");
                     message += String(element.Semantic != nullptr ? element.Semantic : "(null)");
                     message += String("\"（D3D9 的 D3DDECLUSAGE 是封闭枚举）");
-                    throw GraphicsException(std::move(message));
+                    Runtime::ThrowHelper::Throw<GraphicsException>(std::move(message));
                 }
 
                 D3DVERTEXELEMENT9 native{};
@@ -678,7 +678,7 @@ namespace ASL::Graphics::Direct3D9
                     String message("D3D9: 顶点元素不支持该格式（格式编号 ");
                     message += AdapterInfo::Decimal(static_cast<UInt64>(element.ElementFormat));
                     message += String("）");
-                    throw GraphicsException(std::move(message));
+                    Runtime::ThrowHelper::Throw<GraphicsException>(std::move(message));
                 }
 
                 // 同一 (usage, usageIndex) 出现两次会让声明无效（PARAMS/EXTRA 别名
@@ -691,7 +691,7 @@ namespace ASL::Graphics::Direct3D9
                         String message("D3D9: 顶点语义冲突——\"");
                         message += String(element.Semantic != nullptr ? element.Semantic : "(null)");
                         message += String("\" 与前面的元素落到同一个 D3DDECLUSAGE 槽位");
-                        throw GraphicsException(std::move(message));
+                        Runtime::ThrowHelper::Throw<GraphicsException>(std::move(message));
                     }
                 }
                 elements.push_back(native);
@@ -713,7 +713,7 @@ namespace ASL::Graphics::Direct3D9
                 IDirect3DVertexShader9* native = shader->VertexRaw();
                 if (native == nullptr)
                 {
-                    throw GraphicsException(String("D3D9: 管线需要顶点着色器，但传入的是像素着色器"));
+                    Runtime::ThrowHelper::Throw<GraphicsException>(String("D3D9: 管线需要顶点着色器，但传入的是像素着色器"));
                 }
                 native->AddRef();
                 vertexShader.Attach(native);
@@ -724,7 +724,7 @@ namespace ASL::Graphics::Direct3D9
                 IDirect3DPixelShader9* native = shader->PixelRaw();
                 if (native == nullptr)
                 {
-                    throw GraphicsException(String("D3D9: 管线需要像素着色器，但传入的是顶点着色器"));
+                    Runtime::ThrowHelper::Throw<GraphicsException>(String("D3D9: 管线需要像素着色器，但传入的是顶点着色器"));
                 }
                 native->AddRef();
                 pixelShader.Attach(native);
@@ -1277,7 +1277,7 @@ namespace ASL::Graphics::Direct3D9
 
             // 结构化/回读缓冲在 D3D9 里没有对应概念，明确拒绝而不是返回一个
             // 看起来能用、实际绑定不上的对象。
-            throw GraphicsException(String("D3D9: 不支持结构化/回读缓冲区"));
+            Runtime::ThrowHelper::Throw<GraphicsException>(String("D3D9: 不支持结构化/回读缓冲区"));
             return Ref<IBuffer>();   // 不可达，仅满足"所有路径有返回值"
         }
 
@@ -1293,7 +1293,7 @@ namespace ASL::Graphics::Direct3D9
             const D3DFORMAT format = Detail::ToD3DFormat(desc.PixelFormat);
             if (format == D3DFMT_UNKNOWN)
             {
-                throw GraphicsException(String("D3D9: 不支持的纹理格式"));
+                Runtime::ThrowHelper::Throw<GraphicsException>(String("D3D9: 不支持的纹理格式"));
             }
 
             // 多重采样只能走 CreateRenderTarget 建 surface（D3DUSAGE_RENDERTARGET 的
@@ -1302,13 +1302,13 @@ namespace ASL::Graphics::Direct3D9
             {
                 if (desc.Kind != TextureKind::RenderTarget)
                 {
-                    throw GraphicsException(
+                    Runtime::ThrowHelper::Throw<GraphicsException>(
                         String("D3D9: 只有渲染目标支持多重采样（请求的是其他用途）"));
                 }
                 const D3DMULTISAMPLE_TYPE multisample = Detail::ToMultisampleType(desc.SampleCount);
                 if (multisample == D3DMULTISAMPLE_NONE)
                 {
-                    throw GraphicsException(
+                    Runtime::ThrowHelper::Throw<GraphicsException>(
                         String("D3D9: 采样数只支持 2/4/8/16（请求值与驱动能力不符）"));
                 }
                 DWORD qualityLevels = 0;
@@ -1319,7 +1319,7 @@ namespace ASL::Graphics::Direct3D9
                     String message("D3D9: 该适配器不支持 ");
                     message += AdapterInfo::Decimal(desc.SampleCount);
                     message += String(" 倍多重采样的该格式渲染目标");
-                    throw GraphicsException(std::move(message));
+                    Runtime::ThrowHelper::Throw<GraphicsException>(std::move(message));
                 }
                 Detail::ComPtr<IDirect3DSurface9> multisampled;
                 Detail::ThrowIfFailed(

@@ -242,7 +242,7 @@ namespace ASL::Collections
         {
             if (heap.empty())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("IndexBinaryHeap is empty");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("IndexBinaryHeap is empty");
             }
             return std::pair<TId, T>(heap.front().Id, heap.front().Priority);
         }

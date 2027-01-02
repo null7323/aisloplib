@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FindLastCharacterAvx2（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-String.h.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-String.h.html">String.h</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>FindLastCharacterAvx2</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/String.h</code> · 第 119 行 · 命名空间 <code>ASL</code></p>
+<h2>签名</h2>
+<pre><code>ASL_AVX2_TARGET inline const CharT* FindLastCharacterAvx2(const CharT* text, SizeType count, CharT target) noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>AVX2 从尾部向前查找字符的内核。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 `<code> 实例。 返回类型：</code>ASL_AVX2_TARGET const CharT*`。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>text</code></td><td><code>const CharT*</code></td><td>参数 text 的含义与约束见语义说明。</td></tr><tr><td><code>count</code></td><td><code>SizeType</code></td><td>参数 count 的含义与约束见语义说明。</td></tr><tr><td><code>target</code></td><td><code>CharT</code></td><td>参数 target 的含义与约束见语义说明。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>ASL_AVX2_TARGET const CharT*</code></li>
+<li><strong>返回说明</strong>：返回 <code>ASL_AVX2_TARGET const CharT*</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/String.h&quot;
+
+ASL::FindLastCharacterAvx2(nullptr, 1, CharT{});</code></pre>
+<h2>预期结果</h2>
+<p>返回指向目标数据的指针（或 nullptr 表示空/未找到），生命周期遵循接口约定。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../String.h/method/FindCharacterAvx2~5cec8ae4c6.html">FindCharacterAvx2</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/FindLastCharacterAvx2~bf4285bb3b.html">FindLastCharacterAvx2</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/FindAnyCharacterAvx2~8429c9f2e1.html">FindAnyCharacterAvx2</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/FindLastAnyCharacterAvx2~fd81918762.html">FindLastAnyCharacterAvx2</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/LowerUpperAsciiAvx2~162a345181.html">LowerUpperAsciiAvx2</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/FindCharacter~7def4e5167.html">FindCharacter</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/FindLastCharacter~03e7489f49.html">FindLastCharacter</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/FindAnyCharacter~0106a63229.html">FindAnyCharacter</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/FindLastAnyCharacter~2e03c8a8b8.html">FindLastAnyCharacter</a> <span class="badge">方法</span></li><li><a href="../../String.h/type/DigitPairTable~edab054ab1.html">DigitPairTable</a> <span class="badge">类型</span></li><li><a href="../../String.h/method/LowerUpperAscii~b0e5adfb11.html">LowerUpperAscii</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/ScanSplitAvx2~68abbeb3f6.html">ScanSplitAvx2</a> <span class="badge">方法</span></li><li><a href="../../String.h/method/ScanSplitAnyAvx2~642855f78b.html">ScanSplitAnyAvx2</a> <span class="badge">方法</span></li><li><a href="../../String.h/type/CharTraits~3eac212e07.html">CharTraits</a> <span class="badge">类型</span></li><li><a href="../../String.h/type/CharTraits~2ae8f39f3f.html">CharTraits</a> <span class="badge">类型</span></li><li><a href="../../String.h/type/BasicStringView~e4676f928b.html">BasicStringView</a> <span class="badge">类型</span></li><li><a href="../../String.h/type/BasicString~1ff521e5bf.html">BasicString</a> <span class="badge">类型</span></li><li><a href="../../String.h/method/ToString~3f2e9d29d7.html">ToString</a> <span class="badge">方法</span></li><li><a href="../../String.h/alias/U8String~29646e3e43.html">U8String</a> <span class="badge">别名</span></li><li><a href="../../String.h/alias/String~8d6b825163.html">String</a> <span class="badge">别名</span></li><li><a href="../../String.h/alias/Char16String~0e4029862a.html">Char16String</a> <span class="badge">别名</span></li><li><a href="../../String.h/alias/Char32String~eeaa11ab35.html">Char32String</a> <span class="badge">别名</span></li><li><a href="../../String.h/alias/U16String~96174f3225.html">U16String</a> <span class="badge">别名</span></li><li><a href="../../String.h/alias/WString~8fdaa31ea6.html">WString</a> <span class="badge">别名</span></li><li><a href="../../String.h/alias/U16String~5bb311fd81.html">U16String</a> <span class="badge">别名</span></li><li><a href="../../String.h/alias/WString~30d02238f6.html">WString</a> <span class="badge">别名</span></li><li><a href="../../String.h/alias/U32String~551df0f2e7.html">U32String</a> <span class="badge">别名</span></li><li><a href="../../String.h/alias/U8StringView~fee188fa55.html">U8StringView</a> <span class="badge">别名</span></li><li><a href="../../String.h/alias/StringView~ac70527780.html">StringView</a> <span class="badge">别名</span></li><li><a href="../../String.h/alias/Char16StringView~620f50c488.html">Char16StringView</a> <span class="badge">别名</span></li><li><a href="../../String.h/alias/Char32StringView~8a388cb646.html">Char32StringView</a> <span class="badge">别名</span></li><li><a href="../../String.h/alias/U16StringView~85d646b92f.html">U16StringView</a> <span class="badge">别名</span></li><li><a href="../../String.h/alias/WStringView~66e2c8919a.html">WStringView</a> <span class="badge">别名</span></li><li><a href="../../String.h/alias/U16StringView~00ca9fe20c.html">U16StringView</a> <span class="badge">别名</span></li><li><a href="../../String.h/alias/WStringView~0ce4a5ccb9.html">WStringView</a> <span class="badge">别名</span></li><li><a href="../../String.h/alias/U32StringView~cf7af10876.html">U32StringView</a> <span class="badge">别名</span></li><li><a href="../../String.h/type/BasicStringBuilder~5cfeb85054.html">BasicStringBuilder</a> <span class="badge">类型</span></li><li><a href="../../String.h/alias/U8StringBuilder~fa308f9bd9.html">U8StringBuilder</a> <span class="badge">别名</span></li><li><a href="../../String.h/alias/StringBuilder~1821e7ed6c.html">StringBuilder</a> <span class="badge">别名</span></li><li><a href="../../String.h/alias/Char16StringBuilder~a0ba026af4.html">Char16StringBuilder</a> <span class="badge">别名</span></li><li class="muted">… 另有 8 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

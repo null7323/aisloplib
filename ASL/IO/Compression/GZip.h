@@ -255,7 +255,7 @@ namespace ASL::IO::Compression
         {
             if (!TryDecompress(input, inputSize, output, originalName, maxOutputSize))
             {
-                Runtime::ThrowHelper::ThrowInvalidData("Invalid gzip stream");
+                Runtime::ThrowHelpers::ThrowInvalidData("Invalid gzip stream");
             }
             return output.Count();
         }
@@ -377,7 +377,7 @@ namespace ASL::IO::Compression
         {
             if (!TryDecompress(input, inputSize, output, maxOutputSize))
             {
-                Runtime::ThrowHelper::ThrowInvalidData("Invalid zlib stream");
+                Runtime::ThrowHelpers::ThrowInvalidData("Invalid zlib stream");
             }
             return output.Count();
         }
@@ -932,7 +932,7 @@ namespace ASL::IO::Compression
                 Int64 read = inner->Read(buffer, sizeof(buffer));
                 if (read < 0)
                 {
-                    Runtime::ThrowHelper::ThrowIo("Failed to read gzip stream");
+                    Runtime::ThrowHelpers::ThrowIo("Failed to read gzip stream");
                 }
                 if (read == 0)
                 {
@@ -946,7 +946,7 @@ namespace ASL::IO::Compression
             }
             if (!GZip::TryDecompress(compressed.Data(), compressed.Count(), pendingOutput))
             {
-                Runtime::ThrowHelper::ThrowInvalidData("Invalid gzip stream");
+                Runtime::ThrowHelpers::ThrowInvalidData("Invalid gzip stream");
             }
             readPosition = 0;
         }
@@ -1135,7 +1135,7 @@ namespace ASL::IO::Compression
                 Int64 read = inner->Read(buffer, sizeof(buffer));
                 if (read < 0)
                 {
-                    Runtime::ThrowHelper::ThrowIo("Failed to read zlib stream");
+                    Runtime::ThrowHelpers::ThrowIo("Failed to read zlib stream");
                 }
                 if (read == 0)
                 {
@@ -1149,7 +1149,7 @@ namespace ASL::IO::Compression
             }
             if (!ZLib::TryDecompress(compressed.Data(), compressed.Count(), pendingOutput))
             {
-                Runtime::ThrowHelper::ThrowInvalidData("Invalid zlib stream");
+                Runtime::ThrowHelpers::ThrowInvalidData("Invalid zlib stream");
             }
             readPosition = 0;
         }

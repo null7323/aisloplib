@@ -103,7 +103,7 @@ namespace ASL::MachineLearning
             const SizeType columns = data.FeatureCount();
             if (rows == 0 || columns == 0)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("KMeansModel needs training rows");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("KMeansModel needs training rows");
             }
             SizeType clusters = options.ClusterCount < 1 ? 1 : options.ClusterCount;
             if (clusters > rows) { clusters = rows; }
@@ -251,7 +251,7 @@ namespace ASL::MachineLearning
         {
             if (centroids_.IsEmpty())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("KMeansModel is not fitted");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("KMeansModel is not fitted");
             }
             return Nearest(ToVector(row));
         }

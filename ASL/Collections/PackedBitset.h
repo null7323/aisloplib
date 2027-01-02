@@ -10,7 +10,7 @@
 /// 再判断边界：Count 直接累加 std::popcount，And/Or/Xor 也只需逐字处理。
 /// 若尾位被置 1，Count 会多算，Not（本类未提供）和 Xor 还会把污染扩散，故该不变式
 /// 是正确性的前提，而非仅仅节省一次判断。
-/// 越界访问沿用项目惯例：调用 ASL::Runtime::ThrowHelper::ThrowArgumentOutOfRange，
+/// 越界访问沿用项目惯例：调用 ASL::Runtime::ThrowHelpers::ThrowArgumentOutOfRange，
 /// 抛出 ASL::Runtime::ArgumentOutOfRangeException（继承自 std::exception）。
 /// </remarks>
 
@@ -65,7 +65,7 @@ namespace ASL::Collections
         {
             if (index >= bitCount)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
         }
 

@@ -246,7 +246,7 @@ namespace ASL::Net::Security
 
             if (!haveServerRandom || !haveCertificate || !havePublicKey)
             {
-                throw TlsException(String("Server did not send a usable RSA certificate."));
+                Runtime::ThrowHelper::Throw<TlsException>(String("Server did not send a usable RSA certificate."));
             }
             VerifyRemoteCertificate(targetHost);
 
@@ -290,14 +290,14 @@ namespace ASL::Net::Security
             Collections::List<Byte> body;
             if (!ReceiveHandshake(type, body) || type != 20)
             {
-                throw TlsException(String("Expected the server Finished message."));
+                Runtime::ThrowHelper::Throw<TlsException>(String("Expected the server Finished message."));
             }
             // ReceiveHandshake 已把这条 Finished 计入历史，校验时要排除它本身
             const Collections::List<Byte> expected =
                 ComputeVerifyData("server finished", 4 + body.Count());
             if (!EqualBytes(body, expected))
             {
-                throw TlsException(String("Server Finished verification failed."));
+                Runtime::ThrowHelper::Throw<TlsException>(String("Server Finished verification failed."));
             }
 
             authenticated = true;
@@ -318,12 +318,12 @@ namespace ASL::Net::Security
             Collections::List<Byte> body;
             if (!ReceiveHandshake(type, body) || type != 1)
             {
-                throw TlsException(String("Expected ClientHello."));
+                Runtime::ThrowHelper::Throw<TlsException>(String("Expected ClientHello."));
             }
             // 解析 ClientHello：version(2) random(32) sessionId
             if (body.Count() < 35)
             {
-                throw TlsException(String("Malformed ClientHello."));
+                Runtime::ThrowHelper::Throw<TlsException>(String("Malformed ClientHello."));
             }
             clientRandom.Clear();
             for (SizeType i = 2; i < 34; ++i)
@@ -368,22 +368,22 @@ namespace ASL::Net::Security
             // ClientKeyExchange
             if (!ReceiveHandshake(type, body) || type != 16)
             {
-                throw TlsException(String("Expected ClientKeyExchange."));
+                Runtime::ThrowHelper::Throw<TlsException>(String("Expected ClientKeyExchange."));
             }
             if (body.Count() < 3)
             {
-                throw TlsException(String("Malformed ClientKeyExchange."));
+                Runtime::ThrowHelper::Throw<TlsException>(String("Malformed ClientKeyExchange."));
             }
             const UInt32 encryptedLength = Implementation::ReadUInt16(body.Data());
             if (2 + encryptedLength > body.Count())
             {
-                throw TlsException(String("Truncated ClientKeyExchange."));
+                Runtime::ThrowHelper::Throw<TlsException>(String("Truncated ClientKeyExchange."));
             }
             Collections::List<Byte> premaster;
             if (!ASL::Cryptography::Rsa::Decrypt(privateKey, body.Data() + 2, encryptedLength,
                                                  premaster))
             {
-                throw TlsException(String("Failed to decrypt the premaster secret."));
+                Runtime::ThrowHelper::Throw<TlsException>(String("Failed to decrypt the premaster secret."));
             }
 
             DeriveKeys(premaster, true);
@@ -394,13 +394,13 @@ namespace ASL::Net::Security
 
             if (!ReceiveHandshake(type, body) || type != 20)
             {
-                throw TlsException(String("Expected the client Finished message."));
+                Runtime::ThrowHelper::Throw<TlsException>(String("Expected the client Finished message."));
             }
             const Collections::List<Byte> expectedClient =
                 ComputeVerifyData("client finished", 4 + body.Count());
             if (!EqualBytes(body, expectedClient))
             {
-                throw TlsException(String("Client Finished verification failed."));
+                Runtime::ThrowHelper::Throw<TlsException>(String("Client Finished verification failed."));
             }
 
             SendChangeCipherSpec();
@@ -450,7 +450,7 @@ namespace ASL::Net::Security
         {
             if (!authenticated)
             {
-                throw TlsException(String("TLS handshake has not completed."));
+                Runtime::ThrowHelper::Throw<TlsException>(String("TLS handshake has not completed."));
             }
             const Byte* data = static_cast<const Byte*>(buffer);
             SizeType written = 0;
@@ -481,7 +481,7 @@ namespace ASL::Net::Security
         {
             if (!authenticated)
             {
-                throw TlsException(String("TLS handshake has not completed."));
+                Runtime::ThrowHelper::Throw<TlsException>(String("TLS handshake has not completed."));
             }
             if (pendingReadOffset < pendingRead.Count())
             {
@@ -510,7 +510,7 @@ namespace ASL::Net::Security
                     {
                         return 0;
                     }
-                    throw TlsException(String("Received a fatal TLS alert."));
+                    Runtime::ThrowHelper::Throw<TlsException>(String("Received a fatal TLS alert."));
                 }
                 // 其它类型（握手）忽略
             }
@@ -586,7 +586,7 @@ namespace ASL::Net::Security
         {
             if (authenticated)
             {
-                throw TlsException(String("This SslStream is already authenticated."));
+                Runtime::ThrowHelper::Throw<TlsException>(String("This SslStream is already authenticated."));
             }
         }
 
@@ -640,7 +640,7 @@ namespace ASL::Net::Security
                 const Int64 result = inner.Write(bytes + written, length - written);
                 if (result <= 0)
                 {
-                    throw TlsException(String("Transport write failed."));
+                    Runtime::ThrowHelper::Throw<TlsException>(String("Transport write failed."));
                 }
                 written += static_cast<SizeType>(result);
             }
@@ -767,7 +767,7 @@ namespace ASL::Net::Security
             }
             if (length < 8 + 16)
             {
-                throw TlsException(String("Encrypted record is too short."));
+                Runtime::ThrowHelper::Throw<TlsException>(String("Encrypted record is too short."));
             }
             const SizeType cipherLength = length - 8 - 16;
             Byte nonce[12];
@@ -793,7 +793,7 @@ namespace ASL::Net::Security
             if (!gcm.Decrypt(fragment.Data() + 8, cipherLength, nonce, additional, 13,
                              fragment.Data() + 8 + cipherLength, plaintext.Data()))
             {
-                throw TlsException(String("Record authentication failed."));
+                Runtime::ThrowHelper::Throw<TlsException>(String("Record authentication failed."));
             }
             ++readKeys.sequence;
             payload = std::move(plaintext);
@@ -871,7 +871,7 @@ namespace ASL::Net::Security
                 }
                 if (recordType == 21)
                 {
-                    throw TlsException(String("TLS alert during handshake."));
+                    Runtime::ThrowHelper::Throw<TlsException>(String("TLS alert during handshake."));
                 }
                 // 其它记录（CCS 等）不应出现在这里
             }
@@ -896,19 +896,19 @@ namespace ASL::Net::Security
             {
                 if (!ReadRecord(type, payload))
                 {
-                    throw TlsException(String("Connection closed before ChangeCipherSpec."));
+                    Runtime::ThrowHelper::Throw<TlsException>(String("Connection closed before ChangeCipherSpec."));
                 }
                 if (type == 20)
                 {
                     if (payload.Count() != 1 || payload[0] != 0x01)
                     {
-                        throw TlsException(String("Malformed ChangeCipherSpec."));
+                        Runtime::ThrowHelper::Throw<TlsException>(String("Malformed ChangeCipherSpec."));
                     }
                     return;
                 }
                 if (type == 21)
                 {
-                    throw TlsException(String("TLS alert before ChangeCipherSpec."));
+                    Runtime::ThrowHelper::Throw<TlsException>(String("TLS alert before ChangeCipherSpec."));
                 }
             }
         }
@@ -943,7 +943,7 @@ namespace ASL::Net::Security
                 Collections::List<Byte> body;
                 if (!ReceiveHandshake(type, body))
                 {
-                    throw TlsException(String("Connection closed during handshake."));
+                    Runtime::ThrowHelper::Throw<TlsException>(String("Connection closed during handshake."));
                 }
                 if (type == 2)
                 {
@@ -955,7 +955,7 @@ namespace ASL::Net::Security
                 }
                 else if (type == 12)
                 {
-                    throw TlsException(String("Server requested a key exchange this client does not "
+                    Runtime::ThrowHelper::Throw<TlsException>(String("Server requested a key exchange this client does not "
                                               "support (only RSA key transport)."));
                 }
                 else if (type == 14)
@@ -964,7 +964,7 @@ namespace ASL::Net::Security
                 }
                 else if (type == 13)
                 {
-                    throw TlsException(String("Server requested a client certificate."));
+                    Runtime::ThrowHelper::Throw<TlsException>(String("Server requested a client certificate."));
                 }
             }
         }
@@ -976,12 +976,12 @@ namespace ASL::Net::Security
         {
             if (body.Count() < 38)
             {
-                throw TlsException(String("Malformed ServerHello."));
+                Runtime::ThrowHelper::Throw<TlsException>(String("Malformed ServerHello."));
             }
             const UInt32 version = Implementation::ReadUInt16(body.Data());
             if (version != 0x0303)
             {
-                throw TlsException(String("Server does not support TLS 1.2."));
+                Runtime::ThrowHelper::Throw<TlsException>(String("Server does not support TLS 1.2."));
             }
             serverRandom.Clear();
             for (SizeType i = 2; i < 34; ++i)
@@ -992,12 +992,12 @@ namespace ASL::Net::Security
             SizeType cursor = 35 + sessionIdLength;
             if (cursor + 3 > body.Count())
             {
-                throw TlsException(String("Truncated ServerHello."));
+                Runtime::ThrowHelper::Throw<TlsException>(String("Truncated ServerHello."));
             }
             const UInt32 cipherSuite = Implementation::ReadUInt16(body.Data() + cursor);
             if (cipherSuite != 0x009C)
             {
-                throw TlsException(String("Server selected an unsupported cipher suite."));
+                Runtime::ThrowHelper::Throw<TlsException>(String("Server selected an unsupported cipher suite."));
             }
             haveServerRandom = true;
         }
@@ -1009,17 +1009,17 @@ namespace ASL::Net::Security
         {
             if (body.Count() < 6)
             {
-                throw TlsException(String("Malformed Certificate message."));
+                Runtime::ThrowHelper::Throw<TlsException>(String("Malformed Certificate message."));
             }
             const SizeType listLength = Implementation::ReadUInt24(body.Data());
             if (3 + listLength > body.Count() || listLength < 3)
             {
-                throw TlsException(String("Truncated Certificate message."));
+                Runtime::ThrowHelper::Throw<TlsException>(String("Truncated Certificate message."));
             }
             const SizeType certificateLength = Implementation::ReadUInt24(body.Data() + 3);
             if (6 + certificateLength > body.Count())
             {
-                throw TlsException(String("Truncated certificate."));
+                Runtime::ThrowHelper::Throw<TlsException>(String("Truncated certificate."));
             }
             try
             {
@@ -1035,7 +1035,7 @@ namespace ASL::Net::Security
             }
             catch (const std::exception& error)
             {
-                throw TlsException(String("Failed to parse the server certificate: ") +
+                Runtime::ThrowHelper::Throw<TlsException>(String("Failed to parse the server certificate: ") +
                                    String(error.what()));
             }
         }
@@ -1048,7 +1048,7 @@ namespace ASL::Net::Security
             // 没有信任库：自签名证书至少校验自身签名；其余只做解析（不构建链）
             if (remoteCertificate.IsSelfSigned() && !remoteCertificate.Verify())
             {
-                throw TlsException(String("Server certificate signature is invalid."));
+                Runtime::ThrowHelper::Throw<TlsException>(String("Server certificate signature is invalid."));
             }
             if (targetHost.IsEmpty())
             {
@@ -1062,17 +1062,17 @@ namespace ASL::Net::Security
                 const SizeType star = subject.IndexOf(String("CN=*."));
                 if (star == InvalidIndex)
                 {
-                    throw TlsException(String("Certificate name does not match host: ") + targetHost);
+                    Runtime::ThrowHelper::Throw<TlsException>(String("Certificate name does not match host: ") + targetHost);
                 }
                 const SizeType dot = targetHost.IndexOf('.');
                 if (dot == InvalidIndex)
                 {
-                    throw TlsException(String("Certificate name does not match host: ") + targetHost);
+                    Runtime::ThrowHelper::Throw<TlsException>(String("Certificate name does not match host: ") + targetHost);
                 }
                 const String suffix = targetHost.SubString(dot + 1, targetHost.Length() - dot - 1);
                 if (!subject.Contains(suffix))
                 {
-                    throw TlsException(String("Certificate name does not match host: ") + targetHost);
+                    Runtime::ThrowHelper::Throw<TlsException>(String("Certificate name does not match host: ") + targetHost);
                 }
             }
         }

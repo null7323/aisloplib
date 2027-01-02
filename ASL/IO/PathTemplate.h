@@ -284,7 +284,7 @@ namespace ASL::IO
         {
             if (!Build(pattern))
             {
-                Runtime::ThrowHelper::ThrowArgument("invalid path template", "pattern");
+                Runtime::ThrowHelpers::ThrowArgument("invalid path template", "pattern");
             }
         }
 

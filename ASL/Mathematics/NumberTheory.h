@@ -68,7 +68,7 @@ namespace ASL::Mathematics
             const UInt64 maximum = std::numeric_limits<UInt64>::max();
             if (left != 0 && right > maximum / left)
             {
-                Runtime::ThrowHelper::ThrowOverflow();
+                Runtime::ThrowHelpers::ThrowOverflow();
             }
             return left * right;
         }
@@ -230,7 +230,7 @@ namespace ASL::Mathematics
             {
                 if (candidate > std::numeric_limits<UInt64>::max() - 2)
                 {
-                    Runtime::ThrowHelper::ThrowOverflow();
+                    Runtime::ThrowHelpers::ThrowOverflow();
                 }
                 candidate += 2;
             }
@@ -405,7 +405,7 @@ namespace ASL::Mathematics
                 denominator /= second;
                 if (denominator != 1)
                 {
-                    Runtime::ThrowHelper::ThrowOverflow();
+                    Runtime::ThrowHelpers::ThrowOverflow();
                 }
                 result = CheckedMultiply(result, numerator);
             }
@@ -420,7 +420,7 @@ namespace ASL::Mathematics
             const UInt64 doubled = static_cast<UInt64>(n) * 2ull;
             if (doubled > std::numeric_limits<UInt32>::max())
             {
-                Runtime::ThrowHelper::ThrowOverflow();
+                Runtime::ThrowHelpers::ThrowOverflow();
             }
             return Binomial(static_cast<UInt32>(doubled), n) / (static_cast<UInt64>(n) + 1ull);
         }
@@ -438,7 +438,7 @@ namespace ASL::Mathematics
             {
                 if (current > maximum - previous)
                 {
-                    Runtime::ThrowHelper::ThrowOverflow();
+                    Runtime::ThrowHelpers::ThrowOverflow();
                 }
                 const UInt64 next = previous + current;
                 previous = current;

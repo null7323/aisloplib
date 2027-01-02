@@ -138,7 +138,7 @@ namespace ASL::MachineLearning
             const SizeType columns = data.FeatureCount();
             if (rows == 0 || columns == 0)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("LinearRegressionModel needs training rows");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("LinearRegressionModel needs training rows");
             }
             std::vector<Float64> w(columns, 0.0);
             Float64 b = 0.0;
@@ -169,7 +169,7 @@ namespace ASL::MachineLearning
                 }
                 if (!MlLinearDetail::Solve(matrix, right))
                 {
-                    Runtime::ThrowHelper::ThrowInvalidOperation("singular linear system; try larger L2");
+                    Runtime::ThrowHelpers::ThrowInvalidOperation("singular linear system; try larger L2");
                 }
                 for (SizeType c = 0; c < columns; ++c) { w[c] = right[c]; }
                 b = options.FitIntercept ? right[columns] : 0.0;
@@ -238,7 +238,7 @@ namespace ASL::MachineLearning
         {
             if (!fitted_ || row.Count() != weights_.Count())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("LinearRegressionModel is not fitted");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("LinearRegressionModel is not fitted");
             }
             Float64 result = bias_;
             const SizeType weights_Count = weights_.Count();
@@ -292,14 +292,14 @@ namespace ASL::MachineLearning
             const SizeType columns = data.FeatureCount();
             if (rows == 0 || columns == 0)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("LogisticRegressionModel needs training rows");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("LogisticRegressionModel needs training rows");
             }
             for (SizeType r = 0; r < rows; ++r)
             {
                 const Float64 label = data.Label(r);
                 if (label != 0.0 && label != 1.0)
                 {
-                    Runtime::ThrowHelper::ThrowInvalidOperation("logistic labels must be 0 or 1");
+                    Runtime::ThrowHelpers::ThrowInvalidOperation("logistic labels must be 0 or 1");
                 }
             }
             std::vector<Float64> w(columns, 0.0);
@@ -370,7 +370,7 @@ namespace ASL::MachineLearning
         {
             if (!fitted_ || row.Count() != weights_.Count())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("LogisticRegressionModel is not fitted");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("LogisticRegressionModel is not fitted");
             }
             Float64 score = bias_;
             const SizeType weights_Count = weights_.Count();

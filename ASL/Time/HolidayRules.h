@@ -102,7 +102,7 @@ namespace ASL::Time
         {
             if (month < 1 || month > 12 || nth < 1 || nth > 5)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("month/nth");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("month/nth");
             }
 
             const DateOnly first = HolidayFirstWeekdayOfMonth(year, month, weekday);

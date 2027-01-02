@@ -542,7 +542,7 @@ namespace ASL::IO::Pipelines
             std::lock_guard<std::mutex> lock(state->mutex);
             if (state->writerCompleted)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("Pipe writer already completed");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("Pipe writer already completed");
             }
             state->buffer.PushRange(data, length);
         }

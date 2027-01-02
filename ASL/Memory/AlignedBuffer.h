@@ -59,7 +59,7 @@ namespace ASL::Memory
         {
             if (!IsValidAlignment(alignment))
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("alignment");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("alignment");
             }
         }
 
@@ -134,7 +134,7 @@ namespace ASL::Memory
             data_ = AlignedMemory::Allocate(size, alignment);
             if (data_ == nullptr)
             {
-                Runtime::ThrowHelper::ThrowOutOfMemory();
+                Runtime::ThrowHelpers::ThrowOutOfMemory();
             }
             size_ = size;
         }
@@ -154,7 +154,7 @@ namespace ASL::Memory
             void* memory = AlignedMemory::Allocate(size, alignment);
             if (memory == nullptr)
             {
-                Runtime::ThrowHelper::ThrowOutOfMemory();
+                Runtime::ThrowHelpers::ThrowOutOfMemory();
             }
             Implementation::FillBytes(memory, size, fill);
             data_ = memory;
@@ -175,7 +175,7 @@ namespace ASL::Memory
                 void* memory = AlignedMemory::Allocate(other.size_, other.alignment_);
                 if (memory == nullptr)
                 {
-                    Runtime::ThrowHelper::ThrowOutOfMemory();
+                    Runtime::ThrowHelpers::ThrowOutOfMemory();
                 }
                 Implementation::CopyBytes(memory, other.data_, other.size_);
                 data_ = memory;
@@ -200,7 +200,7 @@ namespace ASL::Memory
                 memory = AlignedMemory::Allocate(other.size_, other.alignment_);
                 if (memory == nullptr)
                 {
-                    Runtime::ThrowHelper::ThrowOutOfMemory();
+                    Runtime::ThrowHelpers::ThrowOutOfMemory();
                 }
                 Implementation::CopyBytes(memory, other.data_, other.size_);
             }
@@ -286,12 +286,12 @@ namespace ASL::Memory
             }
             if (alignment_ < alignof(T))
             {
-                Runtime::ThrowHelper::ThrowArgument(
+                Runtime::ThrowHelpers::ThrowArgument(
                     "AlignedBuffer::As<T>: alignment is smaller than alignof(T)", "T");
             }
             if (size_ % sizeof(T) != 0)
             {
-                Runtime::ThrowHelper::ThrowArgument(
+                Runtime::ThrowHelpers::ThrowArgument(
                     "AlignedBuffer::As<T>: size is not a multiple of sizeof(T)", "T");
             }
             return static_cast<T*>(data_);
@@ -309,12 +309,12 @@ namespace ASL::Memory
             }
             if (alignment_ < alignof(T))
             {
-                Runtime::ThrowHelper::ThrowArgument(
+                Runtime::ThrowHelpers::ThrowArgument(
                     "AlignedBuffer::As<T>: alignment is smaller than alignof(T)", "T");
             }
             if (size_ % sizeof(T) != 0)
             {
-                Runtime::ThrowHelper::ThrowArgument(
+                Runtime::ThrowHelpers::ThrowArgument(
                     "AlignedBuffer::As<T>: size is not a multiple of sizeof(T)", "T");
             }
             return static_cast<const T*>(data_);

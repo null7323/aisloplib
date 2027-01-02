@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../Runtime/ThrowHelper.h"
+
 // ============================================================================
 //  ASL/Threading/ThreadPrimitives.h
 //  线程同步原语：FuturePromiseLite / CyclicBarrier / CountDownLatch / SequenceLock / HazardPointer / TokenBucketLimiter / CountingSemaphore / Lock
@@ -748,7 +750,7 @@ namespace ASL::Threading
         {
             if (count < 1)
             {
-                throw std::invalid_argument("CountingSemaphore::Release count must be at least 1.");
+                Runtime::ThrowHelper::Throw<std::invalid_argument>("CountingSemaphore::Release count must be at least 1.");
             }
             {
                 std::lock_guard<std::mutex> lock(mutex_);
@@ -756,7 +758,7 @@ namespace ASL::Threading
                 if (maxCount_ > 0
                     && static_cast<Int64>(currentCount_) + static_cast<Int64>(count) > static_cast<Int64>(maxCount_))
                 {
-                    throw std::invalid_argument("CountingSemaphore::Release would exceed the maximum count.");
+                    Runtime::ThrowHelper::Throw<std::invalid_argument>("CountingSemaphore::Release would exceed the maximum count.");
                 }
                 currentCount_ += count;
             }

@@ -82,7 +82,7 @@ namespace ASL::MachineLearning
             }
             if (features.Count() != featureCount_)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("features");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("features");
             }
             rows_.Add(features);
             labels_.Add(label);
@@ -240,7 +240,7 @@ namespace ASL::MachineLearning
         {
             if (folds < 2 || foldIndex >= folds)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("folds/foldIndex");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("folds/foldIndex");
             }
             MlDataView shuffled = Shuffled(seed);
             training = MlDataView();

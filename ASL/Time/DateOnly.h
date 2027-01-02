@@ -126,7 +126,7 @@ namespace ASL::Time
             if (month < 1 || month > 12 || day < 1 ||
                 static_cast<UInt32>(day) > Implementation::DaysInMonth(year, static_cast<UInt32>(month)))
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("day");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("day");
             }
         }
 
@@ -400,7 +400,7 @@ namespace ASL::Time
                     buffer, format, Year(), static_cast<Int32>(Month()),
                     static_cast<Int32>(Day()), static_cast<Int32>(Weekday())))
             {
-                Runtime::ThrowHelper::ThrowFormat();
+                Runtime::ThrowHelpers::ThrowFormat();
             }
             return String(buffer.Data(), buffer.Length());
         }
@@ -469,7 +469,7 @@ namespace ASL::Time
             DateOnly value;
             if (!TryParseExact(text, format, value))
             {
-                Runtime::ThrowHelper::ThrowFormat();
+                Runtime::ThrowHelpers::ThrowFormat();
             }
             return value;
         }
@@ -482,7 +482,7 @@ namespace ASL::Time
             DateOnly result;
             if (!TryParse(text, result))
             {
-                Runtime::ThrowHelper::ThrowFormat();
+                Runtime::ThrowHelpers::ThrowFormat();
             }
             return result;
         }
@@ -496,7 +496,7 @@ namespace ASL::Time
             DateOnly result;
             if (!TryParse(text, result))
             {
-                Runtime::ThrowHelper::ThrowFormat();
+                Runtime::ThrowHelpers::ThrowFormat();
             }
             return result;
         }
@@ -509,7 +509,7 @@ namespace ASL::Time
             DateOnly result;
             if (!TryParse(text, result))
             {
-                Runtime::ThrowHelper::ThrowFormat();
+                Runtime::ThrowHelpers::ThrowFormat();
             }
             return result;
         }
@@ -523,7 +523,7 @@ namespace ASL::Time
             DateOnly result;
             if (!TryParse(data, length, result))
             {
-                Runtime::ThrowHelper::ThrowFormat();
+                Runtime::ThrowHelpers::ThrowFormat();
             }
             return result;
         }
@@ -711,11 +711,11 @@ namespace ASL::Time
         {
             if (millisecond < 0 || millisecond > 999)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("millisecond");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("millisecond");
             }
             if (ticks >= TimeSpan::TicksPerDay)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("hour");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("hour");
             }
         }
 
@@ -743,7 +743,7 @@ namespace ASL::Time
             Int64 value2 = value.Ticks();
             if (value2 < 0 || value2 >= TimeSpan::TicksPerDay)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("value");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("value");
             }
             return TimeOnly(value2);
         }
@@ -968,7 +968,7 @@ namespace ASL::Time
                     buffer, format, Hour(), Minute(), Second(),
                     ticks % TicksPerSecond))
             {
-                Runtime::ThrowHelper::ThrowFormat();
+                Runtime::ThrowHelpers::ThrowFormat();
             }
             return String(buffer.Data(), buffer.Length());
         }
@@ -1034,7 +1034,7 @@ namespace ASL::Time
             TimeOnly value;
             if (!TryParseExact(text, format, value))
             {
-                Runtime::ThrowHelper::ThrowFormat();
+                Runtime::ThrowHelpers::ThrowFormat();
             }
             return value;
         }
@@ -1048,7 +1048,7 @@ namespace ASL::Time
             TimeOnly result;
             if (!TryParse(data, length, result))
             {
-                Runtime::ThrowHelper::ThrowFormat();
+                Runtime::ThrowHelpers::ThrowFormat();
             }
             return result;
         }
@@ -1061,7 +1061,7 @@ namespace ASL::Time
             TimeOnly result;
             if (!TryParse(text, result))
             {
-                Runtime::ThrowHelper::ThrowFormat();
+                Runtime::ThrowHelpers::ThrowFormat();
             }
             return result;
         }
@@ -1075,7 +1075,7 @@ namespace ASL::Time
             TimeOnly result;
             if (!TryParse(text, result))
             {
-                Runtime::ThrowHelper::ThrowFormat();
+                Runtime::ThrowHelpers::ThrowFormat();
             }
             return result;
         }
@@ -1088,7 +1088,7 @@ namespace ASL::Time
             TimeOnly result;
             if (!TryParse(text, result))
             {
-                Runtime::ThrowHelper::ThrowFormat();
+                Runtime::ThrowHelpers::ThrowFormat();
             }
             return result;
         }
@@ -1198,15 +1198,15 @@ namespace ASL::Time
         {
             if (hour < 0 || hour > 23)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("hour");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("hour");
             }
             if (minute < 0 || minute > 59)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("minute");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("minute");
             }
             if (second < 0 || second > 59)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("second");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("second");
             }
             return hour;
         }

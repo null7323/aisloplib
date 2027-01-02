@@ -97,7 +97,7 @@ namespace ASL::Mathematics
         {
             if (!(left < right) || !(tolerance > ScalarTraits<T>::Zero()) || maxIterations == 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("left/right/tolerance");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("left/right/tolerance");
             }
             const T ratio = ScalarTraits<T>::FromDouble(0.6180339887498949);   // (√5 − 1) / 2
             T a = left;
@@ -154,7 +154,7 @@ namespace ASL::Mathematics
         {
             if (initial.IsEmpty() || !(learningRate > ScalarTraits<T>::Zero()) || maxIterations == 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("initial/learningRate");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("initial/learningRate");
             }
             const SizeType dimension = initial.Count();
             std::vector<T> point(dimension);
@@ -168,7 +168,7 @@ namespace ASL::Mathematics
                 const Collections::List<T> direction = gradient(current);
                 if (direction.Count() != dimension)
                 {
-                    Runtime::ThrowHelper::ThrowInvalidOperation("gradient dimension mismatch");
+                    Runtime::ThrowHelpers::ThrowInvalidOperation("gradient dimension mismatch");
                 }
                 T squareNorm = ScalarTraits<T>::Zero();
                 for (SizeType i = 0; i < dimension; ++i)
@@ -205,7 +205,7 @@ namespace ASL::Mathematics
         {
             if (initial.IsEmpty() || !(step > ScalarTraits<T>::Zero()) || maxIterations == 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("initial/step");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("initial/step");
             }
             const SizeType n = initial.Count();
             using Vertex = std::vector<T>;

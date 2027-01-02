@@ -868,7 +868,7 @@ namespace ASL::Xml::Xsl
                 {
                     return String("false");
                 }
-                throw XslTransformException(String("Unsupported XPath function: ") + name);
+                Runtime::ThrowHelper::Throw<XslTransformException>(String("Unsupported XPath function: ") + name);
             }
 
             // ---- 轴 --------------------------------------------------------
@@ -1641,13 +1641,13 @@ namespace ASL::Xml::Xsl
             XmlElement* root = document.DocumentElement();
             if (root == nullptr)
             {
-                throw XslTransformException(String("Stylesheet has no root element."));
+                Runtime::ThrowHelper::Throw<XslTransformException>(String("Stylesheet has no root element."));
             }
             const String& local = root->LocalName();
             if (local.CompareTo(String("stylesheet")) != 0 &&
                 local.CompareTo(String("transform")) != 0)
             {
-                throw XslTransformException(
+                Runtime::ThrowHelper::Throw<XslTransformException>(
                     String("Root element must be xsl:stylesheet or xsl:transform."));
             }
 
@@ -1761,7 +1761,7 @@ namespace ASL::Xml::Xsl
         {
             if (depth > 16)
             {
-                throw XslTransformException(String("xsl:include depth limit exceeded."));
+                Runtime::ThrowHelper::Throw<XslTransformException>(String("xsl:include depth limit exceeded."));
             }
             for (XmlNode* node : root.ChildNodes())
             {
@@ -1789,7 +1789,7 @@ namespace ASL::Xml::Xsl
                 String content;
                 if (!IO::File::ReadAllText(href, content))
                 {
-                    throw XslTransformException(String("Cannot read stylesheet '") + href +
+                    Runtime::ThrowHelper::Throw<XslTransformException>(String("Cannot read stylesheet '") + href +
                                                 String("'."));
                 }
                 XmlDocument includedDocument;
@@ -1902,7 +1902,7 @@ namespace ASL::Xml::Xsl
                 if (++depth > 256)
                 {
                     --depth;
-                    throw XslTransformException(String("Template recursion limit exceeded."));
+                    Runtime::ThrowHelper::Throw<XslTransformException>(String("Template recursion limit exceeded."));
                 }
 
                 const XslTemplate* matched = FindTemplate(node);
@@ -2222,13 +2222,13 @@ namespace ASL::Xml::Xsl
                     const XslTemplate* target = FindTemplateByName(instruction.name);
                     if (target == nullptr)
                     {
-                        throw XslTransformException(String("No template named '") +
+                        Runtime::ThrowHelper::Throw<XslTransformException>(String("No template named '") +
                                                     instruction.name + String("'."));
                     }
                     if (++depth > 256)
                     {
                         --depth;
-                        throw XslTransformException(String("Template recursion limit exceeded."));
+                        Runtime::ThrowHelper::Throw<XslTransformException>(String("Template recursion limit exceeded."));
                     }
                     const SizeType snapshot = bindings.Snapshot();
                     // with-param 在调用者上下文里求值
@@ -2424,7 +2424,7 @@ namespace ASL::Xml::Xsl
     {
         if (!loaded)
         {
-            throw XslTransformException(String("No stylesheet has been loaded."));
+            Runtime::ThrowHelper::Throw<XslTransformException>(String("No stylesheet has been loaded."));
         }
         Implementation::Transformer transformer(*this);
         return transformer.Run(input);

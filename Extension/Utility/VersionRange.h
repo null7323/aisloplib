@@ -354,7 +354,7 @@ namespace ASL::Utility
             VersionRange result;
             if (!TryParse(text, result))
             {
-                Runtime::ThrowHelper::ThrowFormat();
+                Runtime::ThrowHelpers::ThrowFormat();
             }
             return result;
         }

@@ -128,7 +128,7 @@ namespace ASL::Cryptography::Asn1
         /// <returns>操作结果。</returns>
         [[noreturn]] inline void ThrowAsn1(const char* message)
         {
-            throw Asn1Exception(String(message));
+            Runtime::ThrowHelper::Throw<Asn1Exception>(String(message));
         }
 
         /// <summary>从输入构造或解析出 <c>FromBigEndian</c> 对应的值；非法输入的处理方式见返回值说明。</summary>

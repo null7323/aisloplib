@@ -206,7 +206,7 @@ namespace ASL::Buffers::Binary
         {
             if (count < 0 || count > 64)
             {
-                throw Runtime::ArgumentOutOfRangeException(String("count"));
+                Runtime::ThrowHelper::Throw<Runtime::ArgumentOutOfRangeException>(String("count"));
             }
             if (count == 0)
             {
@@ -489,7 +489,7 @@ namespace ASL::Buffers::Binary
             UInt64 value = 0;
             if (!TryReadBits(count, value))
             {
-                throw Runtime::FormatException(String("BitReader: not enough bits"));
+                Runtime::ThrowHelper::Throw<Runtime::FormatException>(String("BitReader: not enough bits"));
             }
             return value;
         }
@@ -515,7 +515,7 @@ namespace ASL::Buffers::Binary
             UInt64 wide = 0;
             if (!TryReadBits(8, wide))
             {
-                throw Runtime::FormatException(String("BitReader: not enough bytes"));
+                Runtime::ThrowHelper::Throw<Runtime::FormatException>(String("BitReader: not enough bytes"));
             }
             return static_cast<UInt8>(wide & 0xFFu);
         }

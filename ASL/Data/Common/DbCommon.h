@@ -624,7 +624,7 @@ namespace ASL::Data::Common
         /// </remarks>
         virtual DbTransaction* BeginTransaction()
         {
-            Runtime::ThrowHelper::ThrowNotSupported("Transactions are not supported by this provider.");
+            Runtime::ThrowHelpers::ThrowNotSupported("Transactions are not supported by this provider.");
         }
 
         // ---- 通用 ----------------------------------------------------------

@@ -248,7 +248,7 @@ namespace ASL::OSLibrary::Windows
     /// <returns>本函数不会返回。</returns>
     [[noreturn]] inline void ThrowLastError(const char* operation = nullptr)
     {
-        throw Win32Exception(operation, Internal::LastError());
+        Runtime::ThrowHelper::Throw<Win32Exception>(operation, Internal::LastError());
     }
 
     /// <summary>条件失败时用当前线程的错误码抛异常。</summary>
@@ -280,7 +280,7 @@ namespace ASL::OSLibrary::Windows
     {
         if (code != 0)
         {
-            throw Win32Exception(operation, code);
+            Runtime::ThrowHelper::Throw<Win32Exception>(operation, code);
         }
     }
 
@@ -293,7 +293,7 @@ namespace ASL::OSLibrary::Windows
         {
             // HRESULT 也是 32 位；这里保留原始值，不做 Win32 反解，
             // 因为调用方通常关心的是「失败了」而不是「映射到哪个 Win32 码」。
-            throw Runtime::Exception(
+            Runtime::ThrowHelper::Throw<Runtime::Exception>(
                 String(operation != nullptr ? operation : "COM") + " 失败 (HRESULT 0x" +
                     std::to_string(static_cast<UInt32>(result)).c_str() + ")",
                 result);

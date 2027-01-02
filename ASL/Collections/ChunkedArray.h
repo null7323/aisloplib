@@ -61,7 +61,7 @@ namespace ASL::Collections
                 T* block = AllocTraits::Allocate(ChunkSize);
                 if (block == nullptr)
                 {
-                    Runtime::ThrowHelper::ThrowOutOfMemory();
+                    Runtime::ThrowHelpers::ThrowOutOfMemory();
                 }
                 chunks_.Add(block);
             }
@@ -106,7 +106,7 @@ namespace ASL::Collections
         {
             if (index > elementCount_)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             if (elementCount_ == 0)
             {
@@ -286,7 +286,7 @@ namespace ASL::Collections
         {
             if (index >= elementCount_)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             for (SizeType i = index; i + 1 < elementCount_; ++i)
             {

@@ -2,6 +2,43 @@
 
 本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。
 
+## 2027-01-02（网络库性能与内存优化 + 全库 ThrowHelper 收敛 + 内容扩充）
+
+### 一、全库裸 throw 收敛到 ThrowHelper（noinline 冷路径）
+
+* 新增零依赖核心头 `ASL/Runtime/ThrowHelper.h`（泛型 `Throw<T>`，不反向包含
+  String.h，容器层可安全包含）；Exceptions.h 中完整类改名 `ThrowHelpers` 并继承核心，
+  专用抛出方法（ThrowInvalidOperation 等）全部保留，668 处既有调用点同步迁移。
+* 全库（ASL + Extension + Bridge + tests）替换约 **354 处裸 `throw`** 为
+  `Runtime::ThrowHelper::Throw<Ex>(...)`；剩余的裸 throw 仅存在于
+  ThrowHelper 自身实现、异常类定义文件与 Bridge 绑定生成器的字符串模板中。
+* 顺带修复既有问题：`Bridge/Core/BridgeDynamicLibrary.h` 的 Win32 声明与
+  Windows SDK 冲突（Bridge.h 与 Extension.h 同翻译单元包含时编译失败）——
+  声明改为与 SDK 完全同签名（HMODULE = HINSTANCE__*、FARPROC）并以
+  `_APISETLIBLOADER_` 守卫，两种包含顺序均验证零错误。
+
+### 二、网络库内存占用优化（等价功能、以分配与搬运字节计）
+
+* `HttpClient`：响应正文组装改 `std::move`（256KB 响应少一次全量拷贝，4.50x）；
+  Content-Length 已知时一次 `Reserve`（1.24x）；流式路径复用块缓冲（2.16x）；
+  keep-alive 残留交还改批量 `PushRange`（8KB 残留 32.78x）；
+  头解析改零分配 `ParseContentLength`（3.49x，去掉为 strtoull 临时构造的 std::string）。
+* `WebClient`：`DownloadString` 改内容视图直转（2.75x，搬运字节减半）；
+  `TextToBytes` 改整段 memcpy。
+* `DnsCache`：新增移动版 `Put` 与零拷贝 `TryGetRef`（3.39x）。
+* 新增 `bench/ASL_NetMemoryBenchmark.cpp`（7 项，ns/op + bytes/op 双指标）。
+
+### 三、网络库内容扩充（10 个新模块）
+
+* `Net/Resilience/`：`CircuitBreaker`、`RetryPolicy`、`RequestThrottle`、
+  `HealthMonitor`、`EndpointSelector`、`ConnectionPool<T>`（与既有轻量策略类互补的
+  运行时组件）；
+* `Net/Tracing/`：`TracingContext`（W3C traceparent）、`CorrelationId`（X-Request-Id）；
+* 顶层：`GrpcFrame`（长度前缀帧 + 17 状态码）、`SseEventParser`（与 SseWriter 对称的
+  增量解析器）。
+* 全部纳入 `Net.h` 与 `ASL.h` 聚合；新增 `TestNetResilience` /
+  `TestNetTracingProtocols` 两组测试。
+
 ## 2027-01-02（Bridge / Extension 第三轮扩充 + 核心深度优化）
 
 ### 一、第三轮扩充（全新原型族，独立命名空间与测试）

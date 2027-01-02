@@ -607,7 +607,7 @@ namespace ASL::Threading
         {
             if (options.PermitLimit <= 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("PermitLimit");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("PermitLimit");
             }
             state->available = options.PermitLimit;
             state->permitLimit = options.PermitLimit;
@@ -652,11 +652,11 @@ namespace ASL::Threading
         {
             if (permitCount <= 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("permitCount");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("permitCount");
             }
             if (StoppingFlag())
             {
-                Runtime::ThrowHelper::ThrowObjectDisposed("ConcurrencyLimiter");
+                Runtime::ThrowHelpers::ThrowObjectDisposed("ConcurrencyLimiter");
             }
             {
                 std::lock_guard<std::mutex> lock(state->mutex);
@@ -796,11 +796,11 @@ namespace ASL::Threading
         {
             if (options.TokenLimit <= 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("TokenLimit");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("TokenLimit");
             }
             if (options.TokensPerPeriod <= 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("TokensPerPeriod");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("TokensPerPeriod");
             }
             state->tokens = options.TokenLimit;
             state->tokenLimit = options.TokenLimit;
@@ -863,11 +863,11 @@ namespace ASL::Threading
         {
             if (permitCount <= 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("permitCount");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("permitCount");
             }
             if (StoppingFlag())
             {
-                Runtime::ThrowHelper::ThrowObjectDisposed("TokenBucketRateLimiter");
+                Runtime::ThrowHelpers::ThrowObjectDisposed("TokenBucketRateLimiter");
             }
             {
                 std::lock_guard<std::mutex> lock(state->mutex);
@@ -1013,7 +1013,7 @@ namespace ASL::Threading
         {
             if (options.PermitLimit <= 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("PermitLimit");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("PermitLimit");
             }
             state->remaining = options.PermitLimit;
             state->permitLimit = options.PermitLimit;
@@ -1066,11 +1066,11 @@ namespace ASL::Threading
         {
             if (permitCount <= 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("permitCount");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("permitCount");
             }
             if (StoppingFlag())
             {
-                Runtime::ThrowHelper::ThrowObjectDisposed("FixedWindowRateLimiter");
+                Runtime::ThrowHelpers::ThrowObjectDisposed("FixedWindowRateLimiter");
             }
             {
                 std::lock_guard<std::mutex> lock(state->mutex);
@@ -1250,11 +1250,11 @@ namespace ASL::Threading
         {
             if (options.PermitLimit <= 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("PermitLimit");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("PermitLimit");
             }
             if (options.SegmentsPerWindow <= 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("SegmentsPerWindow");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("SegmentsPerWindow");
             }
             state->permitLimit = options.PermitLimit;
             state->segments = options.SegmentsPerWindow;
@@ -1300,11 +1300,11 @@ namespace ASL::Threading
         {
             if (permitCount <= 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("permitCount");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("permitCount");
             }
             if (StoppingFlag())
             {
-                Runtime::ThrowHelper::ThrowObjectDisposed("SlidingWindowRateLimiter");
+                Runtime::ThrowHelpers::ThrowObjectDisposed("SlidingWindowRateLimiter");
             }
             {
                 std::lock_guard<std::mutex> lock(state->mutex);

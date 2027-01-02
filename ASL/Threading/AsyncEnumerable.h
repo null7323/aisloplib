@@ -144,7 +144,7 @@ namespace ASL::Threading
         /// <summary>TaskError → 可抛的异常</summary>
         [[noreturn]] inline void ThrowTaskError(const TaskError& error)
         {
-            throw Runtime::InvalidOperationException(
+            Runtime::ThrowHelper::Throw<Runtime::InvalidOperationException>(
                 String(error.message[0] != '\0' ? error.message : "asynchronous operation failed"));
         }
     }  // namespace Implementation

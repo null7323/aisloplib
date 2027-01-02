@@ -79,6 +79,15 @@
 
 `DnsNameValidate`、`DnsRecordFormat`（A/AAAA/CNAME/TXT/MX 文本）、`MqttTopicMatch`（`+`/`#` 通配符）、`MqttVarintCodec`（剩余长度变长整数）、`StunAttributeParse`（TLV 遍历）、`RtpHeaderParse`（固定头与序列号回绕）、`SntpTimestamp`（NTP 时间戳与 Unix 换算）、`SmtpAddressParse`（显示名与信封路径）、`SshHostKeyFormat`（known_hosts 行解析）、`GitSmartHttpParse`（Smart HTTP 路径识别）、`ProxyUrlParse`（代理 URL）、`Socks5Handshake`（问候/CONNECT/回复帧）、`ProxyProtocolV2`（签名与头完整性）。
 
+## 7. 弹性治理运行时组件（2 类，`Net/Resilience/`）
+
+`HealthMonitor`（端点连续失败摘除、连续成功恢复、健康列表导出）、`ConnectionPool<T>`（按键 LIFO 借还、每键上限丢弃回调、空闲过期清理）。
+与既有实现的分工：`Timers::RetryPolicy` / `Timers::CircuitBreaker` / `Threading::CircuitBreaker` 覆盖重试与熔断、`NetTransportTools.h` 的 `RateLimiter*` / `LoadBalancerPick` / `ConnectionPoolPolicy` 覆盖限流与负载均衡策略，本目录只收录上述两者这类尚缺的运行时组件。
+
+## 8. 分布式追踪与协议解析（3 类，`Net/Tracing/` + 顶层）
+
+`TracingContext`（W3C traceparent 解析/生成、子区间派生、tracestate 透传）、`CorrelationId`（X-Request-Id 生成、提取回填、复用校验）、`GrpcFrame`（gRPC 长度前缀帧编解码、残缺尾帧处理、17 个状态码短语）。SSE 解析复用既有 `Agent::SseEventStream`。
+
 ## 快速示例
 
 ```cpp

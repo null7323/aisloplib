@@ -987,7 +987,7 @@ namespace ASL::Linq::Expressions
                 const Int64 divisor = right.AsInt64();
                 if (divisor == 0)
                 {
-                    Runtime::ThrowHelper::ThrowDivideByZero();
+                    Runtime::ThrowHelpers::ThrowDivideByZero();
                 }
                 return EvalValue::FromInteger(left.AsInt64() / divisor);
             }
@@ -996,7 +996,7 @@ namespace ASL::Linq::Expressions
                 const double divisor = right.AsDouble();
                 if (divisor == 0.0)
                 {
-                    Runtime::ThrowHelper::ThrowDivideByZero();
+                    Runtime::ThrowHelpers::ThrowDivideByZero();
                 }
                 return EvalValue::FromNumber(left.AsDouble() / divisor);
             }
@@ -1006,7 +1006,7 @@ namespace ASL::Linq::Expressions
                 const Int64 divisor = right.AsInt64();
                 if (divisor == 0)
                 {
-                    Runtime::ThrowHelper::ThrowDivideByZero();
+                    Runtime::ThrowHelpers::ThrowDivideByZero();
                 }
                 return EvalValue::FromInteger(left.AsInt64() % divisor);
             }

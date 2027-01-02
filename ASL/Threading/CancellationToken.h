@@ -112,7 +112,7 @@ namespace ASL::Threading
         {
             if (IsCancellationRequested())
             {
-                throw Runtime::OperationCanceledException();
+                Runtime::ThrowHelper::Throw<Runtime::OperationCanceledException>();
             }
         }
 

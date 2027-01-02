@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../Runtime/ThrowHelper.h"
+
 // ============================================================================
 //  ASL/Collections/StaticVector.h
 //  StaticVector<T, N> / SmallVector<T, InlineCapacity>
@@ -216,7 +218,7 @@ namespace ASL::Collections
         /// <returns>返回计数、长度或容量；空对象返回 0。</returns>
         [[nodiscard]] T& At(SizeType index)
         {
-            if (index >= elementCount) { throw std::out_of_range("StaticVector: index"); }
+            if (index >= elementCount) { Runtime::ThrowHelper::Throw<std::out_of_range>("StaticVector: index"); }
             return DataPointer()[index];
         }
 
@@ -236,7 +238,7 @@ namespace ASL::Collections
         {
             if (elementCount == Capacity)
             {
-                throw std::out_of_range("StaticVector: capacity exceeded");
+                Runtime::ThrowHelper::Throw<std::out_of_range>("StaticVector: capacity exceeded");
             }
             T* destination = DataPointer() + elementCount;
             ASL::Memory::MemoryOperations::ConstructAt(destination,
@@ -299,7 +301,7 @@ namespace ASL::Collections
                           "StaticVector::Resize requires a default-constructible T");
             if (newCount > Capacity)
             {
-                throw std::out_of_range("StaticVector: capacity exceeded");
+                Runtime::ThrowHelper::Throw<std::out_of_range>("StaticVector: capacity exceeded");
             }
             while (elementCount > newCount) { PopBack(); }
             while (elementCount < newCount) { EmplaceBack(); }
@@ -576,7 +578,7 @@ namespace ASL::Collections
         /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
         [[nodiscard]] T& At(SizeType index)
         {
-            if (index >= elementCount) { throw std::out_of_range("SmallVector: index"); }
+            if (index >= elementCount) { Runtime::ThrowHelper::Throw<std::out_of_range>("SmallVector: index"); }
             return dataPointer[index];
         }
 

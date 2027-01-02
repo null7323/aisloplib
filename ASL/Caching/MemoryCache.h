@@ -864,7 +864,7 @@ namespace ASL::Caching
         {
             if (percent <= 0 || percent > 100)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("percent");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("percent");
             }
             Collections::List<std::pair<String, Entry>> evicted;
             {
@@ -937,7 +937,7 @@ namespace ASL::Caching
         {
             if (disposed)
             {
-                Runtime::ThrowHelper::ThrowObjectDisposed("MemoryCache");
+                Runtime::ThrowHelpers::ThrowObjectDisposed("MemoryCache");
             }
         }
     };

@@ -146,7 +146,7 @@ namespace ASL::Mathematics
         {
             if (vertex >= graph_.size())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("vertex");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("vertex");
             }
         }
 
@@ -158,7 +158,7 @@ namespace ASL::Mathematics
         {
             if (vertexCount < 2)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("vertexCount");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("vertexCount");
             }
         }
 
@@ -180,7 +180,7 @@ namespace ASL::Mathematics
             RequireVertex(to);
             if (!(capacity >= ScalarTraits<T>::Zero()))
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("capacity");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("capacity");
             }
             Original original;
             original.From = from;
@@ -209,7 +209,7 @@ namespace ASL::Mathematics
             RequireVertex(sink);
             if (source == sink)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("source/sink");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("source/sink");
             }
             while (BuildLevels(source, sink))
             {
@@ -242,7 +242,7 @@ namespace ASL::Mathematics
         {
             if (edgeIndex >= originals_.size())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("edgeIndex");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("edgeIndex");
             }
             const Original& original = originals_[edgeIndex];
             return graph_[original.From][original.Index].Flow;
@@ -339,7 +339,7 @@ namespace ASL::Mathematics
                 const BipartiteEdge& edge = edges[i];
                 if (edge.Left >= leftCount || edge.Right >= rightCount)
                 {
-                    Runtime::ThrowHelper::ThrowArgumentOutOfRange("edge");
+                    Runtime::ThrowHelpers::ThrowArgumentOutOfRange("edge");
                 }
                 adjacency[edge.Left].push_back(edge.Right);
             }
@@ -386,7 +386,7 @@ namespace ASL::Mathematics
                     {
                         if (next >= n)
                         {
-                            Runtime::ThrowHelper::ThrowArgumentOutOfRange("adjacency");
+                            Runtime::ThrowHelpers::ThrowArgumentOutOfRange("adjacency");
                         }
                         if (color[next] < 0)
                         {
@@ -425,7 +425,7 @@ namespace ASL::Mathematics
                 {
                     if (next >= n)
                     {
-                        Runtime::ThrowHelper::ThrowArgumentOutOfRange("adjacency");
+                        Runtime::ThrowHelpers::ThrowArgumentOutOfRange("adjacency");
                     }
                     forward[vertex].push_back(next);
                     backward[next].push_back(vertex);

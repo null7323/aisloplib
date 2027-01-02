@@ -65,7 +65,7 @@ namespace ASL::Threading
         {
             if (participantCountValue <= 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("participantCount");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("participantCount");
             }
         }
 
@@ -113,7 +113,7 @@ namespace ASL::Threading
         {
             if (count <= 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("count");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("count");
             }
             {
                 std::lock_guard<std::mutex> lock(mutex);
@@ -138,14 +138,14 @@ namespace ASL::Threading
         {
             if (count <= 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("count");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("count");
             }
             {
                 std::lock_guard<std::mutex> lock(mutex);
                 ThrowIfDisposed();
                 if (count >= participantCount)
                 {
-                    Runtime::ThrowHelper::ThrowInvalidOperation(
+                    Runtime::ThrowHelpers::ThrowInvalidOperation(
                         "Cannot remove all participants from a barrier");
                 }
                 participantCount -= count;
@@ -205,7 +205,7 @@ namespace ASL::Threading
         {
             if (disposed)
             {
-                Runtime::ThrowHelper::ThrowObjectDisposed("Barrier");
+                Runtime::ThrowHelpers::ThrowObjectDisposed("Barrier");
             }
         }
 

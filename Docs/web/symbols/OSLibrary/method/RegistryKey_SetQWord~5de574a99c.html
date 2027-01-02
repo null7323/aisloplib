@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RegistryKey::SetQWord（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-OSLibrary.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-OSLibrary.html">OSLibrary</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RegistryKey::SetQWord</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/OSLibrary/Windows/Registry.h</code> · 第 378 行 · 命名空间 <code>ASL::OSLibrary::Windows</code></p>
+<h2>签名</h2>
+<pre><code>void SetQWord(const String&amp; valueName, UInt64 value)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>写入 64 位整数值。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>RegistryKey</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>valueName</code></td><td><code>const String&amp;</code></td><td>值名。</td></tr><tr><td><code>value</code></td><td><code>UInt64</code></td><td>数值。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回 <code>void</code>。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/OSLibrary/Windows/Registry.h&quot;
+
+using ExampleType = ASL::OSLibrary::Windows::RegistryKey;
+ExampleType instance{};
+instance.SetQWord(ASL::String(&quot;value&quot;), 1);</code></pre>
+<h2>预期结果</h2>
+<p>无返回值；调用按 &lt;summary&gt;/&lt;remarks&gt; 所述修改目标对象或完成初始化。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../OSLibrary/method/RegistryKey_RegistryKey~68d8ed3f02.html">RegistryKey::RegistryKey</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/RegistryKey_RegistryKey~e6f7d07a7c.html">RegistryKey::RegistryKey</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/RegistryKey_operator~09ce5749d2.html">RegistryKey::operator</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/RegistryKey_RegistryKey~7eb29f38ea.html">RegistryKey::RegistryKey</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/RegistryKey_operator~4c2c8d43bb.html">RegistryKey::operator</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/RegistryKey_IsValid~82557368ac.html">RegistryKey::IsValid</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/RegistryKey_bool~954e76236a.html">RegistryKey::bool</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/RegistryKey_TryOpen~709b19b03c.html">RegistryKey::TryOpen</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/RegistryKey_Open~97ae319832.html">RegistryKey::Open</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/RegistryKey_TryCreate~b21421ce08.html">RegistryKey::TryCreate</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/RegistryKey_Create~8726cc82df.html">RegistryKey::Create</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/RegistryKey_Delete~d2baff9889.html">RegistryKey::Delete</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/RegistryKey_TryGetString~13d4247bc9.html">RegistryKey::TryGetString</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/RegistryKey_SetString~b9d4bd1454.html">RegistryKey::SetString</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/RegistryKey_TryGetUInt32~7bdb255393.html">RegistryKey::TryGetUInt32</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/RegistryKey_SetUInt32~bf48c65d7f.html">RegistryKey::SetUInt32</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/RegistryKey_DeleteValue~0624915d3f.html">RegistryKey::DeleteValue</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/RegistryKey_DeleteSubKey~75f128fb84.html">RegistryKey::DeleteSubKey</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/RegistryKey_ValueCount~7efaf8d6d1.html">RegistryKey::ValueCount</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/RegistryKey_ValueNameAt~910da7333e.html">RegistryKey::ValueNameAt</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/RegistryKey_SubKeyCount~755a59e2bc.html">RegistryKey::SubKeyCount</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/RegistryKey_SubKeyNameAt~f088624370.html">RegistryKey::SubKeyNameAt</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/RegistryKey_TryGetType~8242d17990.html">RegistryKey::TryGetType</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/RegistryKey_TryGetQWord~b58c6b8f98.html">RegistryKey::TryGetQWord</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/RegistryKey_SetQWord~5de574a99c.html">RegistryKey::SetQWord</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/RegistryKey_TryGetBinary~fba2962c5a.html">RegistryKey::TryGetBinary</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/RegistryKey_SetBinary~8460b86a38.html">RegistryKey::SetBinary</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/RegistryKey_TryGetMultiString~f91c42e8af.html">RegistryKey::TryGetMultiString</a> <span class="badge">方法</span></li><li><a href="../../OSLibrary/method/RegistryKey_SetMultiString~eb8a322758.html">RegistryKey::SetMultiString</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

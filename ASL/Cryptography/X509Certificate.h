@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../Runtime/ThrowHelper.h"
+
 /// <summary>
 /// X.509 证书解析（RFC 5280 第 4.1 节），ASL::Cryptography::X509Certificate。
 /// </summary>
@@ -493,7 +495,7 @@ namespace ASL::Cryptography
         /// <summary>统一抛出 ASN.1 错误，供 TryParseDer 的 catch(...) 兜底。</summary>
         [[noreturn]] static void Fail()
         {
-            throw Asn1::Asn1Exception(String("Invalid X.509 certificate."));
+            Runtime::ThrowHelper::Throw<Asn1::Asn1Exception>(String("Invalid X.509 certificate."));
         }
 
         /// <summary>RFC 5280 第 4.1.2.4 节：RDNSequence → SET OF AttributeTypeAndValue。</summary>

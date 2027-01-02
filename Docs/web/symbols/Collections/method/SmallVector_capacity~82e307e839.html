@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmallVector::capacity（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Collections.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Collections.html">Collections</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>SmallVector::capacity</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Collections/StaticVector.h</code> · 第 633 行 · 命名空间 <code>ASL::Collections</code></p>
+<h2>签名</h2>
+<pre><code>SizeType capacity() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>容量（STL 风格别名）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>SmallVector</code> 实例。 返回类型：<code>SizeType</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>SizeType</code></li>
+<li><strong>返回说明</strong>：容量。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Collections/StaticVector.h&quot;
+
+using ExampleType = ASL::Collections::SmallVector;
+ExampleType instance{};
+instance.capacity();</code></pre>
+<h2>预期结果</h2>
+<p>容量。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Collections/method/SmallVector_SmallVector~a04966453e.html">SmallVector::SmallVector</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_SmallVector~e9db50957c.html">SmallVector::SmallVector</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_SmallVector~c5db638026.html">SmallVector::SmallVector</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_SmallVector~87af43d404.html">SmallVector::SmallVector</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_-SmallVector~ca7c501db1.html">SmallVector::~SmallVector</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_operator~3ab20826f9.html">SmallVector::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_operator~27ef1dad9e.html">SmallVector::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_Count~04d0c4a47a.html">SmallVector::Count</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_Capacity~a5dd2c0277.html">SmallVector::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_InlineCapacityValue~7fba7c4b22.html">SmallVector::InlineCapacityValue</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_IsInline~0b23e50f16.html">SmallVector::IsInline</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_IsEmpty~cc9a6c9a1f.html">SmallVector::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_Data~21de0bac21.html">SmallVector::Data</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_Data~3f9a912384.html">SmallVector::Data</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_Begin~8a2102efbd.html">SmallVector::Begin</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_End~c84e9c2f4b.html">SmallVector::End</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_Begin~6402f1287e.html">SmallVector::Begin</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_End~99544dceef.html">SmallVector::End</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_operator~9a81fbc45e.html">SmallVector::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_operator~612d61bb7e.html">SmallVector::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_At~0ee68a2dc3.html">SmallVector::At</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_Front~cf3d315886.html">SmallVector::Front</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_Back~928b03deb1.html">SmallVector::Back</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_Reserve~680db878c7.html">SmallVector::Reserve</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_Resize~dc65d55f58.html">SmallVector::Resize</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_Resize~ec3366ed0e.html">SmallVector::Resize</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_reserve~91425cf4a5.html">SmallVector::reserve</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_capacity~82e307e839.html">SmallVector::capacity</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_EmplaceBack~55f582030a.html">SmallVector::EmplaceBack</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_PushBack~5529f27b92.html">SmallVector::PushBack</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_PushBack~ad8426e66d.html">SmallVector::PushBack</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_PopBack~9c6a42b4a2.html">SmallVector::PopBack</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_Clear~f6c4285087.html">SmallVector::Clear</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_AsSpan~d5a27ef2b3.html">SmallVector::AsSpan</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/SmallVector_AsSpan~44a29fd654.html">SmallVector::AsSpan</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

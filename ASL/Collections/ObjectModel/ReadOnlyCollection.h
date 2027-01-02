@@ -74,7 +74,7 @@ namespace ASL::Collections::ObjectModel
         {
             if (index >= items.Count())
             {
-                Runtime::ThrowHelper::ThrowIndexOutOfRange();
+                Runtime::ThrowHelpers::ThrowIndexOutOfRange();
             }
             return items[index];
         }

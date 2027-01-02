@@ -91,7 +91,7 @@ namespace ASL::Text
         {
             if (width == 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("width");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("width");
             }
             const std::string source(text.Data(), text.Length());
             Collections::List<String> lines;

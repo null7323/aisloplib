@@ -109,7 +109,7 @@ namespace ASL::Mathematics
         {
             if (ring_.empty())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("ConsistentHashRing has no nodes");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("ConsistentHashRing has no nodes");
             }
             const auto it = std::lower_bound(
                 ring_.begin(), ring_.end(), point,
@@ -154,7 +154,7 @@ namespace ASL::Mathematics
         {
             if (replicas == 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("replicas");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("replicas");
             }
         }
 
@@ -177,7 +177,7 @@ namespace ASL::Mathematics
         {
             if (index >= nodes_.size())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             return nodes_[index];
         }

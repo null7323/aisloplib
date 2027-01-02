@@ -55,7 +55,7 @@ namespace ASL::Utility
         {
             if (code.Length() != 3)
             {
-                Runtime::ThrowHelper::ThrowArgument("currency code must be 3 letters", "currency");
+                Runtime::ThrowHelpers::ThrowArgument("currency code must be 3 letters", "currency");
             }
             char buffer[4] = {0, 0, 0, 0};
             for (SizeType i = 0; i < 3; ++i)
@@ -64,7 +64,7 @@ namespace ASL::Utility
                 if (character >= 'a' && character <= 'z') { character = static_cast<char>(character - 'a' + 'A'); }
                 if (character < 'A' || character > 'Z')
                 {
-                    Runtime::ThrowHelper::ThrowArgument("currency code must be 3 letters", "currency");
+                    Runtime::ThrowHelpers::ThrowArgument("currency code must be 3 letters", "currency");
                 }
                 buffer[i] = character;
             }
@@ -88,7 +88,7 @@ namespace ASL::Utility
         {
             if (!(currency_ == other.currency_))
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation(operation);
+                Runtime::ThrowHelpers::ThrowInvalidOperation(operation);
             }
         }
 
@@ -351,14 +351,14 @@ namespace ASL::Utility
         {
             if (ratios.Count() == 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("ratios");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("ratios");
             }
             Int64 sum = 0;
             for (SizeType i = 0; i < ratios.Count(); ++i)
             {
                 if (ratios[i] <= 0)
                 {
-                    Runtime::ThrowHelper::ThrowArgument("ratios must be positive", "ratios");
+                    Runtime::ThrowHelpers::ThrowArgument("ratios must be positive", "ratios");
                 }
                 sum += static_cast<Int64>(ratios[i]);
             }

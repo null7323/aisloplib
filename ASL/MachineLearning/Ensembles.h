@@ -150,7 +150,7 @@ namespace ASL::MachineLearning
             const SizeType d = data.FeatureCount();
             if (n == 0 || d == 0 || options.TreeCount == 0)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("RandomForestClassifier needs training rows");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("RandomForestClassifier needs training rows");
             }
             SizeType maxFeatures = options.MaxFeatures;
             if (maxFeatures == 0)
@@ -246,7 +246,7 @@ namespace ASL::MachineLearning
         {
             if (!fitted_ || row.Count() != dimension_)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("RandomForestClassifier is not fitted");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("RandomForestClassifier is not fitted");
             }
             Collections::List<Float64> votes;
             const SizeType trees_Size = trees_.size();
@@ -275,7 +275,7 @@ namespace ASL::MachineLearning
         {
             if (!fitted_ || row.Count() != dimension_)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("RandomForestClassifier is not fitted");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("RandomForestClassifier is not fitted");
             }
             const Float64 predicted = Predict(row);
             SizeType agreed = 0;
@@ -348,7 +348,7 @@ namespace ASL::MachineLearning
             const SizeType d = data.FeatureCount();
             if (n < 2 || d == 0 || options.Iterations == 0)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("AdaBoostClassifier needs training rows");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("AdaBoostClassifier needs training rows");
             }
             Float64 negative = data.Label(0);
             Float64 positive = data.Label(0);
@@ -359,7 +359,7 @@ namespace ASL::MachineLearning
             }
             if (!(negative < positive))
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("AdaBoost needs two distinct labels");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("AdaBoost needs two distinct labels");
             }
             std::vector<Float64> signs(n, 0.0);
             for (SizeType r = 0; r < n; ++r)
@@ -367,7 +367,7 @@ namespace ASL::MachineLearning
                 const Float64 label = data.Label(r);
                 if (label != negative && label != positive)
                 {
-                    Runtime::ThrowHelper::ThrowInvalidOperation("AdaBoost supports exactly two classes");
+                    Runtime::ThrowHelpers::ThrowInvalidOperation("AdaBoost supports exactly two classes");
                 }
                 signs[r] = label == positive ? 1.0 : -1.0;
             }
@@ -495,7 +495,7 @@ namespace ASL::MachineLearning
         {
             if (!fitted_ || row.Count() != dimension_)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("AdaBoostClassifier is not fitted");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("AdaBoostClassifier is not fitted");
             }
             Float64 score = 0.0;
             const SizeType stumps_Size = stumps_.size();
@@ -578,7 +578,7 @@ namespace ASL::MachineLearning
             const SizeType d = data.FeatureCount();
             if (n == 0 || d == 0 || options.Estimators == 0 || !(options.LearningRate > 0.0))
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("GradientBoostingRegressor needs training rows");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("GradientBoostingRegressor needs training rows");
             }
             Float64 mean = 0.0;
             for (SizeType r = 0; r < n; ++r) { mean += data.Label(r); }
@@ -701,7 +701,7 @@ namespace ASL::MachineLearning
         {
             if (!fitted_ || row.Count() != dimension_)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("GradientBoostingRegressor is not fitted");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("GradientBoostingRegressor is not fitted");
             }
             Float64 prediction = baseValue_;
             const SizeType stumps_Size = stumps_.size();

@@ -236,7 +236,7 @@ namespace ASL::Microsoft::Win32
                                                   &created, &disposition);
             if (status != ERROR_SUCCESS)
             {
-                throw Security::SecurityException(
+                Runtime::ThrowHelper::Throw<Security::SecurityException>(
                     String("RegCreateKeyEx failed for '") + subKeyName + String("' (error ") +
                     Runtime::Convert::ToString(static_cast<Int64>(status)) + String(")."));
             }
@@ -256,7 +256,7 @@ namespace ASL::Microsoft::Win32
             }
             if (status != ERROR_SUCCESS)
             {
-                throw Runtime::IOException(String("RegDeleteKey failed for '") + subKeyName +
+                Runtime::ThrowHelper::Throw<Runtime::IOException>(String("RegDeleteKey failed for '") + subKeyName +
                                            String("'."));
             }
         }
@@ -274,7 +274,7 @@ namespace ASL::Microsoft::Win32
             }
             if (status != ERROR_SUCCESS)
             {
-                throw Runtime::IOException(String("RegDeleteTree failed for '") + subKeyName +
+                Runtime::ThrowHelper::Throw<Runtime::IOException>(String("RegDeleteTree failed for '") + subKeyName +
                                            String("'."));
             }
         }
@@ -454,7 +454,7 @@ namespace ASL::Microsoft::Win32
                                                  size);
             if (status != ERROR_SUCCESS)
             {
-                throw Security::SecurityException(
+                Runtime::ThrowHelper::Throw<Security::SecurityException>(
                     String("RegSetValueEx failed for '") + valueName + String("' (error ") +
                     Runtime::Convert::ToString(static_cast<Int64>(status)) + String(")."));
             }
@@ -472,7 +472,7 @@ namespace ASL::Microsoft::Win32
                                                  sizeof(UInt32));
             if (status != ERROR_SUCCESS)
             {
-                throw Security::SecurityException(
+                Runtime::ThrowHelper::Throw<Security::SecurityException>(
                     String("RegSetValueEx failed for '") + valueName + String("' (error ") +
                     Runtime::Convert::ToString(static_cast<Int64>(status)) + String(")."));
             }
@@ -490,7 +490,7 @@ namespace ASL::Microsoft::Win32
                                                  sizeof(UInt64));
             if (status != ERROR_SUCCESS)
             {
-                throw Security::SecurityException(
+                Runtime::ThrowHelper::Throw<Security::SecurityException>(
                     String("RegSetValueEx failed for '") + valueName + String("' (error ") +
                     Runtime::Convert::ToString(static_cast<Int64>(status)) + String(")."));
             }
@@ -550,7 +550,7 @@ namespace ASL::Microsoft::Win32
             }
             if (status != ERROR_SUCCESS)
             {
-                throw Runtime::IOException(String("RegDeleteValue failed for '") + valueName +
+                Runtime::ThrowHelper::Throw<Runtime::IOException>(String("RegDeleteValue failed for '") + valueName +
                                            String("'."));
             }
         }
@@ -666,7 +666,7 @@ namespace ASL::Microsoft::Win32
             {
                 return CurrentConfig();
             }
-            throw Runtime::ArgumentException(String("Unknown registry base key: ") + name,
+            Runtime::ThrowHelper::Throw<Runtime::ArgumentException>(String("Unknown registry base key: ") + name,
                                              String("name"));
         }
 

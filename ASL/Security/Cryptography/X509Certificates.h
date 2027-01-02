@@ -175,7 +175,7 @@ namespace ASL::Security::Cryptography
                 {
                     return ASL::Cryptography::Sha512::Compute(data, length);
                 }
-                throw CryptographicException(String("Unsupported digest algorithm OID: ") + digestOid);
+                Runtime::ThrowHelper::Throw<CryptographicException>(String("Unsupported digest algorithm OID: ") + digestOid);
             }
 
             /// <summary>PKCS#1 v1.5 DigestInfo 的 DER 前缀（00 01 FF..FF 00 之后的部分）</summary>
@@ -206,7 +206,7 @@ namespace ASL::Security::Cryptography
                 }
                 else
                 {
-                    throw CryptographicException(String("Unsupported digest OID: ") + digestOid);
+                    Runtime::ThrowHelper::Throw<CryptographicException>(String("Unsupported digest OID: ") + digestOid);
                 }
                 return prefix;
             }
@@ -264,7 +264,7 @@ namespace ASL::Security::Cryptography
                 DateTime parsed;
                 if (!DateTime::TryParse(iso.CStr(), parsed))
                 {
-                    throw CryptographicException(String("Invalid certificate time: ") + iso);
+                    Runtime::ThrowHelper::Throw<CryptographicException>(String("Invalid certificate time: ") + iso);
                 }
                 return parsed;
             }
@@ -318,7 +318,7 @@ namespace ASL::Security::Cryptography
             {
                 if (data == nullptr || length == 0)
                 {
-                    throw CryptographicException(String("Certificate data is empty."));
+                    Runtime::ThrowHelper::Throw<CryptographicException>(String("Certificate data is empty."));
                 }
                 X509Certificate2 certificate;
                 certificate.rawData.Assign(data, length);
@@ -360,7 +360,7 @@ namespace ASL::Security::Cryptography
                 const Collections::List<Byte> der = DecodePem(pem);
                 if (der.IsEmpty())
                 {
-                    throw CryptographicException(String("No certificate found in PEM text."));
+                    Runtime::ThrowHelper::Throw<CryptographicException>(String("No certificate found in PEM text."));
                 }
                 return CreateFromDer(der);
             }
@@ -395,7 +395,7 @@ namespace ASL::Security::Cryptography
                 const Collections::List<Byte> content = IO::File::ReadAllBytes(path);
                 if (content.IsEmpty())
                 {
-                    throw CryptographicException(String("Certificate file is empty: ") + path);
+                    Runtime::ThrowHelper::Throw<CryptographicException>(String("Certificate file is empty: ") + path);
                 }
                 // 先按 PEM 尝试，失败再按 DER
                 X509Certificate2 certificate;
@@ -504,7 +504,7 @@ namespace ASL::Security::Cryptography
             {
                 if (!hasPublicKey)
                 {
-                    throw CryptographicException(String("Certificate has no RSA public key."));
+                    Runtime::ThrowHelper::Throw<CryptographicException>(String("Certificate has no RSA public key."));
                 }
                 return publicKey;
             }
@@ -669,7 +669,7 @@ namespace ASL::Security::Cryptography
                 }
                 catch (const std::exception& error)
                 {
-                    throw CryptographicException(String("Certificate parse failed at ") + stage +
+                    Runtime::ThrowHelper::Throw<CryptographicException>(String("Certificate parse failed at ") + stage +
                                                  String(": ") + String(error.what()));
                 }
             }
@@ -714,7 +714,7 @@ namespace ASL::Security::Cryptography
                     Int64 versionValue = 0;
                     if (!versionField.ReadInteger().TryToInt64(versionValue))
                     {
-                        throw CryptographicException(String("Invalid certificate version."));
+                        Runtime::ThrowHelper::Throw<CryptographicException>(String("Invalid certificate version."));
                     }
                     version = static_cast<Int32>(versionValue) + 1;
                 }

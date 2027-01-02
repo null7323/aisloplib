@@ -249,7 +249,7 @@ namespace ASL::Cryptography
             Mathematics::BigInt inverse;
             if (!Mathematics::BigInt::TryModularInverse(value, parameters.P, inverse))
             {
-                throw Runtime::InvalidOperationException(String("ECDSA: no inverse modulo p."));
+                Runtime::ThrowHelper::Throw<Runtime::InvalidOperationException>(String("ECDSA: no inverse modulo p."));
             }
             inverse = inverse.Modulo(parameters.P);
             if (inverse.Sign() < 0)
@@ -581,7 +581,7 @@ namespace ASL::Cryptography
         {
             if (source.N.IsZero() || source.P.IsZero())
             {
-                throw Runtime::ArgumentException(String("ECDSA: curve parameters are required."));
+                Runtime::ThrowHelper::Throw<Runtime::ArgumentException>(String("ECDSA: curve parameters are required."));
             }
             parameters = source;
             hasPrivateKey = !source.D.IsZero();
@@ -638,7 +638,7 @@ namespace ASL::Cryptography
             Mathematics::BigInt s;
             if (!TrySignHash(hash, hashLength, r, s))
             {
-                throw Runtime::InvalidOperationException(String("ECDSA: signing failed."));
+                Runtime::ThrowHelper::Throw<Runtime::InvalidOperationException>(String("ECDSA: signing failed."));
             }
 
             Asn1::DerWriter writer;
@@ -659,7 +659,7 @@ namespace ASL::Cryptography
             Mathematics::BigInt s;
             if (!TrySignHash(hash, hashLength, r, s))
             {
-                throw Runtime::InvalidOperationException(String("ECDSA: signing failed."));
+                Runtime::ThrowHelper::Throw<Runtime::InvalidOperationException>(String("ECDSA: signing failed."));
             }
 
             Collections::List<Byte> signature;
@@ -680,7 +680,7 @@ namespace ASL::Cryptography
         {
             if (!hasPrivateKey)
             {
-                throw Runtime::InvalidOperationException(String("ECDSA: private key is missing."));
+                Runtime::ThrowHelper::Throw<Runtime::InvalidOperationException>(String("ECDSA: private key is missing."));
             }
 
             const Mathematics::BigInt z = HashToInteger(hash, hashLength);

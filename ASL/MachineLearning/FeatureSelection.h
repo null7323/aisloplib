@@ -98,7 +98,7 @@ namespace ASL::MachineLearning
         {
             if (!fitted || row.Count() != dimension)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation(typeName);
+                Runtime::ThrowHelpers::ThrowInvalidOperation(typeName);
             }
         }
 
@@ -112,7 +112,7 @@ namespace ASL::MachineLearning
         {
             if (!fitted || (!data.IsEmpty() && data.FeatureCount() != dimension))
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation(typeName);
+                Runtime::ThrowHelpers::ThrowInvalidOperation(typeName);
             }
         }
     }
@@ -140,7 +140,7 @@ namespace ASL::MachineLearning
             const SizeType d = data.FeatureCount();
             if (n == 0 || d == 0)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("VarianceThresholdSelector needs training rows");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("VarianceThresholdSelector needs training rows");
             }
             std::vector<Float64> means(d, 0.0);
             for (SizeType r = 0; r < n; ++r)
@@ -231,7 +231,7 @@ namespace ASL::MachineLearning
             const SizeType d = data.FeatureCount();
             if (n < 2 || d == 0)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("AnovaFSelector needs training rows");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("AnovaFSelector needs training rows");
             }
             Collections::List<Float64> classes;
             std::vector<SizeType> groupOf(n, 0);
@@ -321,7 +321,7 @@ namespace ASL::MachineLearning
         {
             if (!fitted_)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("AnovaFSelector is not fitted");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("AnovaFSelector is not fitted");
             }
             selected_ = MlFeatureDetail::TopK(scores_, k);
             return selected_;
@@ -370,7 +370,7 @@ namespace ASL::MachineLearning
             const SizeType d = data.FeatureCount();
             if (n < 2 || d == 0)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("CorrelationFeatureSelector needs training rows");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("CorrelationFeatureSelector needs training rows");
             }
             Float64 labelSum = 0.0;
             for (SizeType r = 0; r < n; ++r) { labelSum += data.Label(r); }
@@ -425,7 +425,7 @@ namespace ASL::MachineLearning
         {
             if (!fitted_)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("CorrelationFeatureSelector is not fitted");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("CorrelationFeatureSelector is not fitted");
             }
             selected_ = MlFeatureDetail::TopK(scores_, k);
             return selected_;

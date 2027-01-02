@@ -238,7 +238,7 @@ namespace ASL::Threading
         {
             if (millisecondsTimeout < -1)
             {
-                throw Runtime::ArgumentOutOfRangeException(
+                Runtime::ThrowHelper::Throw<Runtime::ArgumentOutOfRangeException>(
                     String("millisecondsTimeout must be -1 or a non-negative value."));
             }
             if (millisecondsTimeout == -1)
@@ -344,7 +344,7 @@ namespace ASL::Threading
         {
             if (!tracking)
             {
-                throw Runtime::InvalidOperationException(
+                Runtime::ThrowHelper::Throw<Runtime::InvalidOperationException>(
                     String("Thread owner tracking is not enabled for this SpinLock."));
             }
             return owner.load(std::memory_order_acquire) == Implementation::CurrentThreadToken();
@@ -356,7 +356,7 @@ namespace ASL::Threading
         {
             if (!tracking)
             {
-                throw Runtime::InvalidOperationException(
+                Runtime::ThrowHelper::Throw<Runtime::InvalidOperationException>(
                     String("Thread owner tracking is not enabled for this SpinLock."));
             }
             return owner.load(std::memory_order_acquire);
@@ -371,7 +371,7 @@ namespace ASL::Threading
         {
             if (lockTaken)
             {
-                throw Runtime::ArgumentException(String("lockTaken must be false on entry."));
+                Runtime::ThrowHelper::Throw<Runtime::ArgumentException>(String("lockTaken must be false on entry."));
             }
 
             const Int32 token = tracking ? Implementation::CurrentThreadToken() : 1;
@@ -385,7 +385,7 @@ namespace ASL::Threading
 
             if (tracking && observed == token)
             {
-                throw LockRecursionException(
+                Runtime::ThrowHelper::Throw<LockRecursionException>(
                     String("The SpinLock is already held by the current thread."));
             }
 
@@ -405,7 +405,7 @@ namespace ASL::Threading
                 }
                 if (tracking && observed == token)
                 {
-                    throw LockRecursionException(
+                    Runtime::ThrowHelper::Throw<LockRecursionException>(
                         String("The SpinLock is already held by the current thread."));
                 }
             }
@@ -418,7 +418,7 @@ namespace ASL::Threading
         {
             if (lockTaken)
             {
-                throw Runtime::ArgumentException(String("lockTaken must be false on entry."));
+                Runtime::ThrowHelper::Throw<Runtime::ArgumentException>(String("lockTaken must be false on entry."));
             }
             const Int32 token = tracking ? Implementation::CurrentThreadToken() : 1;
             Int32 observed = 0;
@@ -430,7 +430,7 @@ namespace ASL::Threading
             }
             if (tracking && observed == token)
             {
-                throw LockRecursionException(
+                Runtime::ThrowHelper::Throw<LockRecursionException>(
                     String("The SpinLock is already held by the current thread."));
             }
         }
@@ -443,11 +443,11 @@ namespace ASL::Threading
         {
             if (lockTaken)
             {
-                throw Runtime::ArgumentException(String("lockTaken must be false on entry."));
+                Runtime::ThrowHelper::Throw<Runtime::ArgumentException>(String("lockTaken must be false on entry."));
             }
             if (millisecondsTimeout < -1)
             {
-                throw Runtime::ArgumentOutOfRangeException(
+                Runtime::ThrowHelper::Throw<Runtime::ArgumentOutOfRangeException>(
                     String("millisecondsTimeout must be -1 or a non-negative value."));
             }
             if (millisecondsTimeout == 0)
@@ -474,7 +474,7 @@ namespace ASL::Threading
                 }
                 if (tracking && observed == token)
                 {
-                    throw LockRecursionException(
+                    Runtime::ThrowHelper::Throw<LockRecursionException>(
                         String("The SpinLock is already held by the current thread."));
                 }
                 if (std::chrono::steady_clock::now() >= deadline)
@@ -518,12 +518,12 @@ namespace ASL::Threading
                 const Int32 current = owner.load(std::memory_order_relaxed);
                 if (current == 0)
                 {
-                    throw SynchronizationLockException(
+                    Runtime::ThrowHelper::Throw<SynchronizationLockException>(
                         String("The SpinLock is not held by any thread."));
                 }
                 if (current != Implementation::CurrentThreadToken())
                 {
-                    throw SynchronizationLockException(
+                    Runtime::ThrowHelper::Throw<SynchronizationLockException>(
                         String("The SpinLock is held by a different thread."));
                 }
             }

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../Runtime/ThrowHelper.h"
+
 // ============================================================================
 //  ASL/Runtime/Nullable.h
 //  Nullable<T>（对应 System.Nullable<T>）
@@ -69,7 +71,7 @@ namespace ASL::Runtime
         {
             if (!present)
             {
-                throw InvalidOperationException(String("Nullable has no value"));
+                Runtime::ThrowHelper::Throw<InvalidOperationException>(String("Nullable has no value"));
             }
             return value;
         }

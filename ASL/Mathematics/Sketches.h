@@ -102,7 +102,7 @@ namespace ASL::Mathematics
         {
             if (expectedItems == 0 || !(falsePositiveRate > 0.0 && falsePositiveRate < 1.0))
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("expectedItems/falsePositiveRate");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("expectedItems/falsePositiveRate");
             }
             const Float64 items = static_cast<Float64>(expectedItems);
             const Float64 ln2 = std::log(2.0);
@@ -124,7 +124,7 @@ namespace ASL::Mathematics
         {
             if (bitCount == 0 || hashCount == 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("bitCount/hashCount");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("bitCount/hashCount");
             }
             BloomFilter result(8, 0.5);
             result.bitCount_ = bitCount;
@@ -228,7 +228,7 @@ namespace ASL::Mathematics
         {
             if (other.bitCount_ != bitCount_ || other.hashCount_ != hashCount_)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("BloomFilter parameters mismatch");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("BloomFilter parameters mismatch");
             }
             for (SizeType i = 0; i < words_.size(); ++i) { words_[i] |= other.words_[i]; }
             insertions_ += other.insertions_;
@@ -271,7 +271,7 @@ namespace ASL::Mathematics
         {
             if (width == 0 || depth == 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("width/depth");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("width/depth");
             }
         }
 
@@ -283,7 +283,7 @@ namespace ASL::Mathematics
         {
             if (!(epsilon > 0.0 && epsilon < 1.0) || !(delta > 0.0 && delta < 1.0))
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("epsilon/delta");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("epsilon/delta");
             }
             const SizeType width = static_cast<SizeType>(std::ceil(std::exp(1.0) / epsilon));
             const SizeType depth = static_cast<SizeType>(std::ceil(std::log(1.0 / delta)));
@@ -367,7 +367,7 @@ namespace ASL::Mathematics
         {
             if (other.width_ != width_ || other.depth_ != depth_)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("CountMinSketch parameters mismatch");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("CountMinSketch parameters mismatch");
             }
             for (SizeType row = 0; row < depth_; ++row)
             {
@@ -413,7 +413,7 @@ namespace ASL::Mathematics
         {
             if (precision < 4 || precision > 16)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("precision");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("precision");
             }
             return static_cast<SizeType>(1) << precision;
         }
@@ -500,7 +500,7 @@ namespace ASL::Mathematics
         {
             if (other.precision_ != precision_)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("HyperLogLog precision mismatch");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("HyperLogLog precision mismatch");
             }
             for (SizeType i = 0; i < registers_.size(); ++i)
             {

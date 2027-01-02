@@ -441,7 +441,7 @@ namespace ASL::Text
         {
             if (gramSize == 0)
             {
-                Runtime::ThrowHelper::ThrowArgument(
+                Runtime::ThrowHelpers::ThrowArgument(
                     "gramSize must be greater than zero.",
                     "gramSize");
             }
@@ -600,7 +600,7 @@ namespace ASL::Text
             const SizeType length = a.Length();
             if (length != b.Length())
             {
-                Runtime::ThrowHelper::ThrowArgument(
+                Runtime::ThrowHelpers::ThrowArgument(
                     "Hamming distance requires both strings to have the same length.",
                     "b");
             }
@@ -1012,7 +1012,7 @@ namespace ASL::Text
         {
             if (gramSize == 0)
             {
-                Runtime::ThrowHelper::ThrowArgument(
+                Runtime::ThrowHelpers::ThrowArgument(
                     "gramSize must be greater than zero.",
                     "gramSize");
             }
@@ -1139,7 +1139,7 @@ namespace ASL::Text
         {
             if (gramSize == 0)
             {
-                Runtime::ThrowHelper::ThrowArgument(
+                Runtime::ThrowHelpers::ThrowArgument(
                     "gramSize must be greater than zero.",
                     "gramSize");
             }

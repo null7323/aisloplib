@@ -67,7 +67,7 @@ namespace ASL::Serialization
             {
                 if (!value.IsIntegerValue() && !std::isfinite(value.AsNumber()))
                 {
-                    Runtime::ThrowHelper::ThrowInvalidData("Canonical JSON rejects non-finite numbers");
+                    Runtime::ThrowHelpers::ThrowInvalidData("Canonical JSON rejects non-finite numbers");
                 }
                 if (value.IsIntegerValue())
                 {

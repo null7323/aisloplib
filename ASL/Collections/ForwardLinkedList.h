@@ -175,7 +175,7 @@ namespace ASL::Collections
         {
             if (index > elementCount)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             if (index == 0)
             {
@@ -186,7 +186,7 @@ namespace ASL::Collections
             Node* node = CreateNode(std::forward<TValue>(value));
             if (node == nullptr)
             {
-                Runtime::ThrowHelper::ThrowOutOfMemory();
+                Runtime::ThrowHelpers::ThrowOutOfMemory();
             }
             LinkAfter(previous, node);
         }
@@ -460,7 +460,7 @@ namespace ASL::Collections
             Node* node = CreateNode(value);
             if (node == nullptr)
             {
-                Runtime::ThrowHelper::ThrowOutOfMemory();
+                Runtime::ThrowHelpers::ThrowOutOfMemory();
             }
             node->next = head;
             head = node;
@@ -478,7 +478,7 @@ namespace ASL::Collections
             Node* node = CreateNode(std::move(value));
             if (node == nullptr)
             {
-                Runtime::ThrowHelper::ThrowOutOfMemory();
+                Runtime::ThrowHelpers::ThrowOutOfMemory();
             }
             node->next = head;
             head = node;
@@ -501,7 +501,7 @@ namespace ASL::Collections
             Node* node = CreateNode(value);
             if (node == nullptr)
             {
-                Runtime::ThrowHelper::ThrowOutOfMemory();
+                Runtime::ThrowHelpers::ThrowOutOfMemory();
             }
             LinkAfter(tail, node);
         }
@@ -518,7 +518,7 @@ namespace ASL::Collections
             Node* node = CreateNode(std::move(value));
             if (node == nullptr)
             {
-                Runtime::ThrowHelper::ThrowOutOfMemory();
+                Runtime::ThrowHelpers::ThrowOutOfMemory();
             }
             LinkAfter(tail, node);
         }
@@ -601,12 +601,12 @@ namespace ASL::Collections
         {
             if (pos.current == nullptr)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("InsertAfter 不接受 End 迭代器");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("InsertAfter 不接受 End 迭代器");
             }
             Node* node = CreateNode(std::move(value));
             if (node == nullptr)
             {
-                Runtime::ThrowHelper::ThrowOutOfMemory();
+                Runtime::ThrowHelpers::ThrowOutOfMemory();
             }
             LinkAfter(const_cast<Node*>(pos.current), node);
             return Iterator(node);
@@ -620,12 +620,12 @@ namespace ASL::Collections
         {
             if (pos.current == nullptr)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("InsertAfter 不接受 End 迭代器");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("InsertAfter 不接受 End 迭代器");
             }
             Node* node = CreateNode(value);
             if (node == nullptr)
             {
-                Runtime::ThrowHelper::ThrowOutOfMemory();
+                Runtime::ThrowHelpers::ThrowOutOfMemory();
             }
             LinkAfter(const_cast<Node*>(pos.current), node);
             return Iterator(node);
@@ -638,7 +638,7 @@ namespace ASL::Collections
         {
             if (pos.current == nullptr || pos.current->next == nullptr)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("EraseAfter 需要一个带后继的位置");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("EraseAfter 需要一个带后继的位置");
             }
             Node* victim = UnlinkAfter(const_cast<Node*>(pos.current));
             Node* following = victim->next;
@@ -673,7 +673,7 @@ namespace ASL::Collections
         {
             if (index > elementCount)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             // 先整体定位到起点前驱，然后沿链尾随插入，避免每次重新走 O(n)
             Node* previous = nullptr;
@@ -686,7 +686,7 @@ namespace ASL::Collections
                 Node* node = CreateNode(values[i]);
                 if (node == nullptr)
                 {
-                    Runtime::ThrowHelper::ThrowOutOfMemory();
+                    Runtime::ThrowHelpers::ThrowOutOfMemory();
                 }
                 if (previous == nullptr)
                 {
@@ -712,7 +712,7 @@ namespace ASL::Collections
         {
             if (index >= elementCount)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             if (index == 0)
             {
@@ -730,7 +730,7 @@ namespace ASL::Collections
         {
             if (index > elementCount)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             const SizeType available = elementCount - index;
             if (count > available)
@@ -1056,7 +1056,7 @@ namespace ASL::Collections
             }
             if (pos.current == nullptr)
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("SpliceAfter 不接受 End 迭代器");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("SpliceAfter 不接受 End 迭代器");
             }
             LinkRangeAfter(const_cast<Node*>(pos.current), other.head, other.tail, other.elementCount);
             other.head = nullptr;

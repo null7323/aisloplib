@@ -333,7 +333,7 @@ namespace ASL::IO
             if (ReadExactly(destination.Data(), destination.Count()) !=
                 static_cast<Int64>(destination.Count()))
             {
-                Runtime::ThrowHelper::ThrowEndOfStream();
+                Runtime::ThrowHelpers::ThrowEndOfStream();
             }
         }
 
@@ -348,7 +348,7 @@ namespace ASL::IO
         {
             if (minimumBytes > destination.Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("minimumBytes");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("minimumBytes");
             }
             Byte* cursor = destination.Data();
             SizeType total = 0;
@@ -363,7 +363,7 @@ namespace ASL::IO
             }
             if (total < minimumBytes && throwOnEndOfStream)
             {
-                Runtime::ThrowHelper::ThrowEndOfStream();
+                Runtime::ThrowHelpers::ThrowEndOfStream();
             }
             return total;
         }
@@ -469,7 +469,7 @@ namespace ASL::IO
         {
             if (!isOpen)
             {
-                Runtime::ThrowHelper::ThrowObjectDisposed("MemoryStream");
+                Runtime::ThrowHelpers::ThrowObjectDisposed("MemoryStream");
             }
         }
 
@@ -479,7 +479,7 @@ namespace ASL::IO
             EnsureReadable();
             if (!writable)
             {
-                Runtime::ThrowHelper::ThrowNotSupported("MemoryStream is not writable");
+                Runtime::ThrowHelpers::ThrowNotSupported("MemoryStream is not writable");
             }
         }
 
@@ -728,7 +728,7 @@ namespace ASL::IO
             EnsureReadable();
             if (!publiclyVisible)
             {
-                throw Runtime::UnauthorizedAccessException(
+                Runtime::ThrowHelper::Throw<Runtime::UnauthorizedAccessException>(
                     String("MemoryStream's internal buffer is not publicly visible"));
             }
             return buffer;
@@ -742,7 +742,7 @@ namespace ASL::IO
             EnsureReadable();
             if (!publiclyVisible)
             {
-                throw Runtime::UnauthorizedAccessException(
+                Runtime::ThrowHelper::Throw<Runtime::UnauthorizedAccessException>(
                     String("MemoryStream's internal buffer is not publicly visible"));
             }
             return buffer;
@@ -815,7 +815,7 @@ namespace ASL::IO
             EnsureWritable();
             if (value < buffer.Count())
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("value");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("value");
             }
             buffer.SetCapacity(value);
         }
@@ -843,7 +843,7 @@ namespace ASL::IO
                 destination.Write(buffer.Data(), buffer.Count()) !=
                     static_cast<Int64>(buffer.Count()))
             {
-                Runtime::ThrowHelper::ThrowIOException("MemoryStream.WriteTo failed");
+                Runtime::ThrowHelpers::ThrowIOException("MemoryStream.WriteTo failed");
             }
         }
 

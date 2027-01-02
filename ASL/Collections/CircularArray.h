@@ -87,7 +87,7 @@ namespace ASL::Collections
             T* fresh = AllocTraits::Allocate(newCapacity);
             if (fresh == nullptr)
             {
-                Runtime::ThrowHelper::ThrowOutOfMemory();
+                Runtime::ThrowHelpers::ThrowOutOfMemory();
             }
             for (SizeType i = 0; i < elementCount_; ++i)
             {
@@ -138,7 +138,7 @@ namespace ASL::Collections
         {
             if (index > elementCount_)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             // 先扩容再取末元素引用，否则 Reallocate 会让引用失效
             EnsureCapacity(elementCount_ + 1);
@@ -336,7 +336,7 @@ namespace ASL::Collections
         {
             if (index >= elementCount_)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
             }
             if (index < elementCount_ / 2)
             {

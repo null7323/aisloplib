@@ -79,7 +79,7 @@ namespace ASL::Collections
         {
             if (storage_.IsEmpty())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("Queue is empty");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("Queue is empty");
             }
             T value = std::move(storage_.Front());
             storage_.PopFront();

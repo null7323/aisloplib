@@ -102,7 +102,7 @@ namespace ASL::Cryptography
         {
             if (toExclusive <= fromInclusive)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("toExclusive");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("toExclusive");
             }
             UInt64 span = static_cast<UInt64>(static_cast<Int64>(toExclusive) - fromInclusive);
             UInt64 limit = (0xFFFFFFFFFFFFFFFFull / span) * span;   // 拒绝采样，消除模偏差

@@ -111,13 +111,13 @@ namespace ASL::Diagnostics
         {
             if (sourceName.IsEmpty())
             {
-                Runtime::ThrowHelper::ThrowArgumentNull("source");
+                Runtime::ThrowHelpers::ThrowArgumentNull("source");
             }
             const std::wstring wideSource = ToWide(sourceName);
             HANDLE handle = ::RegisterEventSourceW(nullptr, wideSource.c_str());
             if (handle == nullptr)
             {
-                Runtime::ThrowHelper::ThrowIOException("RegisterEventSource failed.");
+                Runtime::ThrowHelpers::ThrowIOException("RegisterEventSource failed.");
             }
             const std::wstring wideMessage = ToWide(message);
             const wchar_t* strings[1] = { wideMessage.c_str() };
@@ -126,7 +126,7 @@ namespace ASL::Diagnostics
             ::DeregisterEventSource(handle);
             if (!ok)
             {
-                Runtime::ThrowHelper::ThrowIOException("ReportEvent failed.");
+                Runtime::ThrowHelpers::ThrowIOException("ReportEvent failed.");
             }
         }
 
@@ -140,14 +140,14 @@ namespace ASL::Diagnostics
             Collections::List<EventLogEntry> entries;
             if (logName.IsEmpty())
             {
-                Runtime::ThrowHelper::ThrowArgumentNull("logName");
+                Runtime::ThrowHelpers::ThrowArgumentNull("logName");
             }
 
             const std::wstring wideLog = ToWide(logName);
             HANDLE handle = ::OpenEventLogW(nullptr, wideLog.c_str());
             if (handle == nullptr)
             {
-                Runtime::ThrowHelper::ThrowIOException("OpenEventLog failed.");
+                Runtime::ThrowHelpers::ThrowIOException("OpenEventLog failed.");
             }
 
             // 8KB 是微软文档里建议的初始缓冲；不够时按 ERROR_INSUFFICIENT_BUFFER 加倍
@@ -175,7 +175,7 @@ namespace ASL::Diagnostics
                         break;
                     }
                     ::CloseEventLog(handle);
-                    Runtime::ThrowHelper::ThrowIOException("ReadEventLog failed.");
+                    Runtime::ThrowHelpers::ThrowIOException("ReadEventLog failed.");
                 }
                 if (read == 0)
                 {

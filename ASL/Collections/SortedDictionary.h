@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../Runtime/ThrowHelper.h"
+
 // ============================================================================
 //  ASL/Collections/SortedDictionary.h
 //  SortedDictionary<Key, T, Compare, Allocator> —— 有序关联容器（键唯一）
@@ -352,7 +354,7 @@ namespace ASL::Collections
         {
             if (!tree.EmplaceUnique(key, value).Second)
             {
-                throw std::invalid_argument("SortedDictionary: an item with the same key has already been added");
+                Runtime::ThrowHelper::Throw<std::invalid_argument>("SortedDictionary: an item with the same key has already been added");
             }
         }
 
@@ -364,7 +366,7 @@ namespace ASL::Collections
         {
             if (!tree.EmplaceUnique(key, std::move(value)).Second)
             {
-                throw std::invalid_argument("SortedDictionary: an item with the same key has already been added");
+                Runtime::ThrowHelper::Throw<std::invalid_argument>("SortedDictionary: an item with the same key has already been added");
             }
         }
 

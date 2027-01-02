@@ -111,13 +111,13 @@ namespace ASL::Mathematics
         {
             if (vertexCount == 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("vertexCount");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("vertexCount");
             }
             for (SizeType i = 0; i < edges.Count(); ++i)
             {
                 if (edges[i].From >= vertexCount || edges[i].To >= vertexCount)
                 {
-                    Runtime::ThrowHelper::ThrowArgumentOutOfRange("edge indices");
+                    Runtime::ThrowHelpers::ThrowArgumentOutOfRange("edge indices");
                 }
             }
         }
@@ -138,7 +138,7 @@ namespace ASL::Mathematics
             Validate(vertexCount, edges);
             if (source >= vertexCount)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("source");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("source");
             }
             std::vector<T> distances(vertexCount, Infinity());
             std::vector<Int64> previous(vertexCount, -1);
@@ -247,7 +247,7 @@ namespace ASL::Mathematics
             const SizeType n = adjacency.Count();
             if (n == 0 || source >= n || target >= n)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("adjacency/source/target");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("adjacency/source/target");
             }
             for (SizeType i = 0; i < n; ++i)
             {
@@ -255,11 +255,11 @@ namespace ASL::Mathematics
                 {
                     if (adjacency[i][j].To >= n)
                     {
-                        Runtime::ThrowHelper::ThrowArgumentOutOfRange("arc indices");
+                        Runtime::ThrowHelpers::ThrowArgumentOutOfRange("arc indices");
                     }
                     if (adjacency[i][j].Weight < ScalarTraits<T>::Zero())
                     {
-                        Runtime::ThrowHelper::ThrowArgumentOutOfRange("negative arc weight");
+                        Runtime::ThrowHelpers::ThrowArgumentOutOfRange("negative arc weight");
                     }
                 }
             }

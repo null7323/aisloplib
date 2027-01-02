@@ -51,7 +51,7 @@ namespace ASL::IO
             buffer[count++] = static_cast<Byte>(value);
             if (stream.Write(buffer, count) != static_cast<Int64>(count))
             {
-                Runtime::ThrowHelper::ThrowIOException("Failed to write length prefix");
+                Runtime::ThrowHelpers::ThrowIOException("Failed to write length prefix");
             }
         }
 
@@ -72,7 +72,7 @@ namespace ASL::IO
                 Byte byte = 0;
                 if (stream.ReadExactly(&byte, 1) != 1)
                 {
-                    Runtime::ThrowHelper::ThrowEndOfStream();
+                    Runtime::ThrowHelpers::ThrowEndOfStream();
                 }
                 value |= static_cast<UInt64>(byte & 0x7F) << shift;
                 if ((byte & 0x80) == 0)
@@ -82,7 +82,7 @@ namespace ASL::IO
                 shift += 7;
                 if (shift > 63)
                 {
-                    Runtime::ThrowHelper::ThrowInvalidData("Malformed 7-bit encoded integer");
+                    Runtime::ThrowHelpers::ThrowInvalidData("Malformed 7-bit encoded integer");
                 }
             }
         }
@@ -100,7 +100,7 @@ namespace ASL::IO
             }
             if (stream.ReadExactly(destination, count) != static_cast<Int64>(count))
             {
-                Runtime::ThrowHelper::ThrowEndOfStream();
+                Runtime::ThrowHelpers::ThrowEndOfStream();
             }
         }
 
@@ -128,7 +128,7 @@ namespace ASL::IO
         {
             if (stream.Write(&value, sizeof(T)) != static_cast<Int64>(sizeof(T)))
             {
-                Runtime::ThrowHelper::ThrowIOException("Failed to write scalar");
+                Runtime::ThrowHelpers::ThrowIOException("Failed to write scalar");
             }
         }
     }  // namespace Implementation
@@ -326,7 +326,7 @@ namespace ASL::IO
                 Int64 read = stream->Read(scratch, step);
                 if (read <= 0)
                 {
-                    Runtime::ThrowHelper::ThrowEndOfStream();
+                    Runtime::ThrowHelpers::ThrowEndOfStream();
                 }
                 remaining -= static_cast<SizeType>(read);
             }
@@ -537,7 +537,7 @@ namespace ASL::IO
             }
             if (stream->Write(buffer, count) != static_cast<Int64>(count))
             {
-                Runtime::ThrowHelper::ThrowIOException("Failed to write bytes");
+                Runtime::ThrowHelpers::ThrowIOException("Failed to write bytes");
             }
         }
 

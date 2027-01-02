@@ -317,7 +317,7 @@ namespace ASL::Net
             Parse(text);
             if (!valid)
             {
-                throw Runtime::UriFormatException(String("Invalid URI: ") + text);
+                Runtime::ThrowHelper::Throw<Runtime::UriFormatException>(String("Invalid URI: ") + text);
             }
         }
 

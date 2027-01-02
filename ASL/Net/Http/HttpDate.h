@@ -317,7 +317,7 @@ namespace ASL::Net::Http
             Time::DateTime value;
             if (!TryParse(text, value))
             {
-                Runtime::ThrowHelper::ThrowArgument("invalid HTTP-date", "text");
+                Runtime::ThrowHelpers::ThrowArgument("invalid HTTP-date", "text");
             }
             return value;
         }

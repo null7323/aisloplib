@@ -1,5 +1,7 @@
 #pragma once
 
+#include "../../Runtime/ThrowHelper.h"
+
 // ============================================================================
 //  ASL/OSLibrary/Windows/SharedMemory.h
 //  命名 / 匿名共享内存（FileMapping + MapViewOfFile）薄封装
@@ -130,7 +132,7 @@ namespace ASL::OSLibrary::Windows
             SharedMemory result = TryCreate(name, bytes);
             if (!result.IsValid())
             {
-                throw Win32Exception("CreateFileMapping", static_cast<UInt32>(::GetLastError()));
+                Runtime::ThrowHelper::Throw<Win32Exception>("CreateFileMapping", static_cast<UInt32>(::GetLastError()));
             }
             return result;
         }

@@ -67,7 +67,7 @@ namespace ASL::Threading
         {
             if (!factory)
             {
-                throw Runtime::ArgumentNullException(String("valueFactory"));
+                Runtime::ThrowHelper::Throw<Runtime::ArgumentNullException>(String("valueFactory"));
             }
         }
 
@@ -233,7 +233,7 @@ namespace ASL::Threading
         {
             if (!callback)
             {
-                throw Runtime::ArgumentNullException(String("callback"));
+                Runtime::ThrowHelper::Throw<Runtime::ArgumentNullException>(String("callback"));
             }
             std::thread([callback = std::move(callback)]() {
                 callback();
@@ -245,7 +245,7 @@ namespace ASL::Threading
         {
             if (!callback)
             {
-                throw Runtime::ArgumentNullException(String("callback"));
+                Runtime::ThrowHelper::Throw<Runtime::ArgumentNullException>(String("callback"));
             }
             callback();
         }

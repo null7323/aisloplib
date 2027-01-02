@@ -286,7 +286,7 @@ namespace ASL::Linq
             Collections::List<Collections::List<Element>> chunks;
             if (size == 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("size");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("size");
             }
             Collections::List<Element> current;
             for (auto iterator = source.Begin(); iterator != source.End(); ++iterator)
@@ -382,13 +382,13 @@ namespace ASL::Linq
             auto iterator = source.Begin();
             if (iterator == source.End())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("Sequence contains no elements");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("Sequence contains no elements");
             }
             auto value = *iterator;
             ++iterator;
             if (iterator != source.End())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("Sequence contains more than one element");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("Sequence contains more than one element");
             }
             return value;
         }
@@ -408,7 +408,7 @@ namespace ASL::Linq
             ++iterator;
             if (iterator != source.End())
             {
-                Runtime::ThrowHelper::ThrowInvalidOperation("Sequence contains more than one element");
+                Runtime::ThrowHelpers::ThrowInvalidOperation("Sequence contains more than one element");
             }
             return value;
         }
@@ -428,7 +428,7 @@ namespace ASL::Linq
                     return *iterator;
                 }
             }
-            Runtime::ThrowHelper::ThrowArgumentOutOfRange("index");
+            Runtime::ThrowHelpers::ThrowArgumentOutOfRange("index");
         }
 
         template <typename TContainer>
@@ -584,12 +584,12 @@ namespace ASL::Linq
         {
             if (count < 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("count");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("count");
             }
             if (count > 0 && static_cast<Int64>(start) + static_cast<Int64>(count) - 1 >
                                  static_cast<Int64>((std::numeric_limits<Int32>::max)()))
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("start/count");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("start/count");
             }
             Collections::List<Int32> result;
             result.Reserve(static_cast<SizeType>(count));

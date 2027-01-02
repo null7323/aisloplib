@@ -50,7 +50,7 @@ namespace ASL::Mathematics
         {
             if (!(start < end))
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("start/end");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("start/end");
             }
         }
 

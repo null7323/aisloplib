@@ -270,7 +270,7 @@ namespace ASL::Collections
             V* found = TryGetValue(key);
             if (found == nullptr)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("key");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("key");
             }
             return *found;
         }
@@ -283,7 +283,7 @@ namespace ASL::Collections
             const V* found = TryGetValue(key);
             if (found == nullptr)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("key");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("key");
             }
             return *found;
         }

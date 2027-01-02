@@ -55,7 +55,7 @@ namespace ASL
         {
             if (indexValue < 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("value");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("value");
             }
             return Index(indexValue, true);
         }
@@ -67,7 +67,7 @@ namespace ASL
         {
             if (indexValue < 0)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("value");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("value");
             }
             return Index(indexValue, false);
         }
@@ -95,13 +95,13 @@ namespace ASL
             {
                 if (static_cast<SizeType>(value) > length)
                 {
-                    Runtime::ThrowHelper::ThrowArgumentOutOfRange("length");
+                    Runtime::ThrowHelpers::ThrowArgumentOutOfRange("length");
                 }
                 return length - static_cast<SizeType>(value);
             }
             if (static_cast<SizeType>(value) > length)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("length");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("length");
             }
             return static_cast<SizeType>(value);
         }
@@ -207,7 +207,7 @@ namespace ASL
             SizeType end = endIndex.GetOffset(length);
             if (start > end)
             {
-                Runtime::ThrowHelper::ThrowArgumentOutOfRange("length");
+                Runtime::ThrowHelpers::ThrowArgumentOutOfRange("length");
             }
             return OffsetAndLength{ start, end - start };
         }
