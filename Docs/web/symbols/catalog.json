@@ -1,6 +1,6 @@
 {
- "headers": 2501,
- "symbols": 110511,
+ "headers": 2502,
+ "symbols": 111241,
  "items": [
   {
    "t": "AgentClient",
@@ -563321,6 +563321,7306 @@
    "m": "Batches",
    "h": "Batches/method/SandboxBudgetMarshalBudget_Reset~81db21fa09.html",
    "d": "重置全部预算计数。"
+  },
+  {
+   "t": "CallTraceCallTracer",
+   "n": "CallTraceCallTracer",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/CallTraceCallTracer~f80a860548.html",
+   "d": "CallTrace 域的 CallTraceCallTracer：跨语言调用追踪与耗时统计。"
+  },
+  {
+   "t": "CallTraceCallTracer::Stats",
+   "n": "Stats",
+   "s": "CallTraceCallTracer",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/CallTraceCallTracer_Stats~8ff57cea86.html",
+   "d": "单个函数的调用统计。"
+  },
+  {
+   "t": "CallTraceCallTracer::Stats::calls",
+   "n": "calls",
+   "s": "CallTraceCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/CallTraceCallTracer-Stats_calls~b9364117cd.html",
+   "d": "累计调用次数。"
+  },
+  {
+   "t": "CallTraceCallTracer::Stats::failures",
+   "n": "failures",
+   "s": "CallTraceCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/CallTraceCallTracer-Stats_failures~5fd8c0f653.html",
+   "d": "累计失败次数。"
+  },
+  {
+   "t": "CallTraceCallTracer::Stats::totalNs",
+   "n": "totalNs",
+   "s": "CallTraceCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/CallTraceCallTracer-Stats_totalNs~56a66fd6f7.html",
+   "d": "累计耗时（纳秒）。"
+  },
+  {
+   "t": "CallTraceCallTracer::Stats::maxNs",
+   "n": "maxNs",
+   "s": "CallTraceCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/CallTraceCallTracer-Stats_maxNs~faf3566c7d.html",
+   "d": "单次最大耗时（纳秒）。"
+  },
+  {
+   "t": "CallTraceCallTracer::CallTraceCallTracer",
+   "n": "CallTraceCallTracer",
+   "s": "CallTraceCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceCallTracer_CallTraceCallTracer~c2b54d55e0.html",
+   "d": "构造空调用追踪器。"
+  },
+  {
+   "t": "CallTraceCallTracer::MaxFunctions",
+   "n": "MaxFunctions",
+   "s": "CallTraceCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceCallTracer_MaxFunctions~5493d97c32.html",
+   "d": "取得可追踪的函数数量上限。"
+  },
+  {
+   "t": "CallTraceCallTracer::Record",
+   "n": "Record",
+   "s": "CallTraceCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceCallTracer_Record~2f95d1fa5b.html",
+   "d": "记录一次调用耗时与结果。"
+  },
+  {
+   "t": "CallTraceCallTracer::Query",
+   "n": "Query",
+   "s": "CallTraceCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceCallTracer_Query~695025cb3a.html",
+   "d": "查询某函数的统计。"
+  },
+  {
+   "t": "CallTraceCallTracer::TotalCalls",
+   "n": "TotalCalls",
+   "s": "CallTraceCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceCallTracer_TotalCalls~b31710ee79.html",
+   "d": "取得累计调用总数。"
+  },
+  {
+   "t": "CallTraceCallTracer::Count",
+   "n": "Count",
+   "s": "CallTraceCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceCallTracer_Count~db4743a97a.html",
+   "d": "取得已追踪的函数数量。"
+  },
+  {
+   "t": "CallTraceCallTracer::Clear",
+   "n": "Clear",
+   "s": "CallTraceCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceCallTracer_Clear~98b512621e.html",
+   "d": "清空全部追踪记录。"
+  },
+  {
+   "t": "CallTraceHandleArena",
+   "n": "CallTraceHandleArena",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/CallTraceHandleArena~523845e94b.html",
+   "d": "CallTrace 域的 CallTraceHandleArena：批量不透明句柄竞技场。"
+  },
+  {
+   "t": "CallTraceHandleArena::CallTraceHandleArena",
+   "n": "CallTraceHandleArena",
+   "s": "CallTraceHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceHandleArena_CallTraceHandleArena~5046640a14.html",
+   "d": "构造空句柄竞技场。"
+  },
+  {
+   "t": "CallTraceHandleArena::MaxHandles",
+   "n": "MaxHandles",
+   "s": "CallTraceHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceHandleArena_MaxHandles~d8e3972744.html",
+   "d": "取得可管理的句柄总数上限。"
+  },
+  {
+   "t": "CallTraceHandleArena::Allocate",
+   "n": "Allocate",
+   "s": "CallTraceHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceHandleArena_Allocate~7253a0db0a.html",
+   "d": "一次分配一批不透明句柄（低 48 位槽号，高 16 位代际）。"
+  },
+  {
+   "t": "CallTraceHandleArena::IsAlive",
+   "n": "IsAlive",
+   "s": "CallTraceHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceHandleArena_IsAlive~f74023f21b.html",
+   "d": "判断令牌是否存活。"
+  },
+  {
+   "t": "CallTraceHandleArena::Release",
+   "n": "Release",
+   "s": "CallTraceHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceHandleArena_Release~e0410b0855.html",
+   "d": "释放令牌并递增该槽代际。"
+  },
+  {
+   "t": "CallTraceHandleArena::Active",
+   "n": "Active",
+   "s": "CallTraceHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceHandleArena_Active~b45bcdb1ea.html",
+   "d": "取得当前存活令牌数。"
+  },
+  {
+   "t": "CallTraceHandleArena::Issued",
+   "n": "Issued",
+   "s": "CallTraceHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceHandleArena_Issued~f4d157182d.html",
+   "d": "取得累计发放令牌数。"
+  },
+  {
+   "t": "CallTraceHandleArena::Clear",
+   "n": "Clear",
+   "s": "CallTraceHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceHandleArena_Clear~e112b64f1e.html",
+   "d": "清空全部令牌并使既有令牌失效。"
+  },
+  {
+   "t": "CallTraceJsonPathWriter",
+   "n": "CallTraceJsonPathWriter",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/CallTraceJsonPathWriter~e068228d4c.html",
+   "d": "CallTrace 域的 CallTraceJsonPathWriter：点分路径式 JSON 对象构建。"
+  },
+  {
+   "t": "CallTraceJsonPathWriter::CallTraceJsonPathWriter",
+   "n": "CallTraceJsonPathWriter",
+   "s": "CallTraceJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceJsonPathWriter_CallTraceJsonPathWriter~4c362b45e0.html",
+   "d": "构造空写入器。"
+  },
+  {
+   "t": "CallTraceJsonPathWriter::MaxDepth",
+   "n": "MaxDepth",
+   "s": "CallTraceJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceJsonPathWriter_MaxDepth~f5296a0179.html",
+   "d": "取得路径段数上限。"
+  },
+  {
+   "t": "CallTraceJsonPathWriter::Set",
+   "n": "Set",
+   "s": "CallTraceJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceJsonPathWriter_Set~562a8b4901.html",
+   "d": "按点分路径写入一个值（如 \"user.profile.name\"）。"
+  },
+  {
+   "t": "CallTraceJsonPathWriter::Value",
+   "n": "Value",
+   "s": "CallTraceJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceJsonPathWriter_Value~cdad86cdd3.html",
+   "d": "取得当前构建的中立值。"
+  },
+  {
+   "t": "CallTraceJsonPathWriter::ToJsonText",
+   "n": "ToJsonText",
+   "s": "CallTraceJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceJsonPathWriter_ToJsonText~b11438c647.html",
+   "d": "序列化为 JSON 文本。"
+  },
+  {
+   "t": "CallTraceJsonPathWriter::Clear",
+   "n": "Clear",
+   "s": "CallTraceJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceJsonPathWriter_Clear~d419f6aa5b.html",
+   "d": "清空写入器。"
+  },
+  {
+   "t": "CallTraceCapabilityToken",
+   "n": "CallTraceCapabilityToken",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/CallTraceCapabilityToken~c89e3b297c.html",
+   "d": "CallTrace 域的 CallTraceCapabilityToken：能力令牌签发与校验。"
+  },
+  {
+   "t": "CallTraceCapabilityToken::CallTraceCapabilityToken",
+   "n": "CallTraceCapabilityToken",
+   "s": "CallTraceCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceCapabilityToken_CallTraceCapabilityToken~a0e3af9ec3.html",
+   "d": "构造空能力令牌表。"
+  },
+  {
+   "t": "CallTraceCapabilityToken::MaxTokens",
+   "n": "MaxTokens",
+   "s": "CallTraceCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceCapabilityToken_MaxTokens~0ad0d0c9f6.html",
+   "d": "取得可签发的令牌数量上限。"
+  },
+  {
+   "t": "CallTraceCapabilityToken::Grant",
+   "n": "Grant",
+   "s": "CallTraceCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceCapabilityToken_Grant~64a5022b6a.html",
+   "d": "为主体签发一个带能力位与过期时刻的令牌。"
+  },
+  {
+   "t": "CallTraceCapabilityToken::Verify",
+   "n": "Verify",
+   "s": "CallTraceCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceCapabilityToken_Verify~35822e2087.html",
+   "d": "校验令牌是否具备全部所需能力位且未过期。"
+  },
+  {
+   "t": "CallTraceCapabilityToken::Revoke",
+   "n": "Revoke",
+   "s": "CallTraceCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceCapabilityToken_Revoke~7f95bbd303.html",
+   "d": "撤销一个令牌。"
+  },
+  {
+   "t": "CallTraceCapabilityToken::Active",
+   "n": "Active",
+   "s": "CallTraceCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceCapabilityToken_Active~5ded32e854.html",
+   "d": "取得当前有效令牌数（含过期未撤销者）。"
+  },
+  {
+   "t": "CallTraceCapabilityToken::Clear",
+   "n": "Clear",
+   "s": "CallTraceCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceCapabilityToken_Clear~2eeb145beb.html",
+   "d": "清空全部令牌并递增代际。"
+  },
+  {
+   "t": "CallTraceArgCoercer",
+   "n": "CallTraceArgCoercer",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/CallTraceArgCoercer~86f843cb3d.html",
+   "d": "CallTrace 域的 CallTraceArgCoercer：参数宽松强转与溢出防护。"
+  },
+  {
+   "t": "CallTraceArgCoercer::CallTraceArgCoercer",
+   "n": "CallTraceArgCoercer",
+   "s": "CallTraceArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceArgCoercer_CallTraceArgCoercer~48de578a34.html",
+   "d": "构造参数强转器。"
+  },
+  {
+   "t": "CallTraceArgCoercer::ToInteger",
+   "n": "ToInteger",
+   "s": "CallTraceArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceArgCoercer_ToInteger~093a75bf22.html",
+   "d": "把中立值转为整数（Integer 直取，Float/Boolean/String 安全转换）。"
+  },
+  {
+   "t": "CallTraceArgCoercer::ToFloat",
+   "n": "ToFloat",
+   "s": "CallTraceArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceArgCoercer_ToFloat~fa257de542.html",
+   "d": "把中立值转为双精度浮点。"
+  },
+  {
+   "t": "CallTraceArgCoercer::ToText",
+   "n": "ToText",
+   "s": "CallTraceArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceArgCoercer_ToText~a42313ea07.html",
+   "d": "把中立值转为文本（整数/浮点/布尔走紧凑格式，其余原样）。"
+  },
+  {
+   "t": "CallTraceArgCoercer::MaxTextLength",
+   "n": "MaxTextLength",
+   "s": "CallTraceArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceArgCoercer_MaxTextLength~7e70dce93b.html",
+   "d": "取得最大允许文本长度（数值转换的文本上限）。"
+  },
+  {
+   "t": "CallTraceResultEnvelope",
+   "n": "CallTraceResultEnvelope",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/CallTraceResultEnvelope~1ea106169f.html",
+   "d": "CallTrace 域的 CallTraceResultEnvelope：统一结果封套（ok / value / status / error）。"
+  },
+  {
+   "t": "CallTraceResultEnvelope::CallTraceResultEnvelope",
+   "n": "CallTraceResultEnvelope",
+   "s": "CallTraceResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceResultEnvelope_CallTraceResultEnvelope~ea83480392.html",
+   "d": "构造空成功封套。"
+  },
+  {
+   "t": "CallTraceResultEnvelope::Ok",
+   "n": "Ok",
+   "s": "CallTraceResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceResultEnvelope_Ok~14ae2276e8.html",
+   "d": "构造成功封套。"
+  },
+  {
+   "t": "CallTraceResultEnvelope::Fail",
+   "n": "Fail",
+   "s": "CallTraceResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceResultEnvelope_Fail~b13edf67b8.html",
+   "d": "构造失败封套。"
+  },
+  {
+   "t": "CallTraceResultEnvelope::FromError",
+   "n": "FromError",
+   "s": "CallTraceResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceResultEnvelope_FromError~3fbfd565f4.html",
+   "d": "由 BridgeError 构造失败封套。"
+  },
+  {
+   "t": "CallTraceResultEnvelope::IsOk",
+   "n": "IsOk",
+   "s": "CallTraceResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceResultEnvelope_IsOk~ee907b2c3e.html",
+   "d": "判断是否成功。"
+  },
+  {
+   "t": "CallTraceResultEnvelope::Status",
+   "n": "Status",
+   "s": "CallTraceResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceResultEnvelope_Status~d87bf3719a.html",
+   "d": "取得状态码。"
+  },
+  {
+   "t": "CallTraceResultEnvelope::ErrorMessage",
+   "n": "ErrorMessage",
+   "s": "CallTraceResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceResultEnvelope_ErrorMessage~fc4d9aee49.html",
+   "d": "取得错误消息。"
+  },
+  {
+   "t": "CallTraceResultEnvelope::Value",
+   "n": "Value",
+   "s": "CallTraceResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceResultEnvelope_Value~d753cb2692.html",
+   "d": "取得结果值（失败时为 Null）。"
+  },
+  {
+   "t": "CallTraceResultEnvelope::ToBridgeValue",
+   "n": "ToBridgeValue",
+   "s": "CallTraceResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceResultEnvelope_ToBridgeValue~ef6df8321d.html",
+   "d": "转换为统一的中立对象值（ok / value / status / error）。"
+  },
+  {
+   "t": "CallTraceResultEnvelope::ToJsonText",
+   "n": "ToJsonText",
+   "s": "CallTraceResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceResultEnvelope_ToJsonText~64304829e4.html",
+   "d": "序列化为 JSON 文本。"
+  },
+  {
+   "t": "CallTraceRuntimeMetrics",
+   "n": "CallTraceRuntimeMetrics",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/CallTraceRuntimeMetrics~d5f82e2755.html",
+   "d": "CallTrace 域的 CallTraceRuntimeMetrics：运行时零分配指标计数。"
+  },
+  {
+   "t": "CallTraceRuntimeMetrics::Snapshot",
+   "n": "Snapshot",
+   "s": "CallTraceRuntimeMetrics",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/CallTraceRuntimeMetrics_Snapshot~375943c814.html",
+   "d": "指标快照。"
+  },
+  {
+   "t": "CallTraceRuntimeMetrics::Snapshot::calls",
+   "n": "calls",
+   "s": "CallTraceRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/CallTraceRuntimeMetrics-Snapshot_calls~0b9adfc26a.html",
+   "d": "累计调用次数。"
+  },
+  {
+   "t": "CallTraceRuntimeMetrics::Snapshot::failures",
+   "n": "failures",
+   "s": "CallTraceRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/CallTraceRuntimeMetrics-Snapshot_failures~c2a18a59fc.html",
+   "d": "累计失败次数。"
+  },
+  {
+   "t": "CallTraceRuntimeMetrics::Snapshot::rejects",
+   "n": "rejects",
+   "s": "CallTraceRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/CallTraceRuntimeMetrics-Snapshot_rejects~18557b40f3.html",
+   "d": "累计拒绝次数。"
+  },
+  {
+   "t": "CallTraceRuntimeMetrics::Snapshot::bytes",
+   "n": "bytes",
+   "s": "CallTraceRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/CallTraceRuntimeMetrics-Snapshot_bytes~effa50370c.html",
+   "d": "累计传输字节数。"
+  },
+  {
+   "t": "CallTraceRuntimeMetrics::CallTraceRuntimeMetrics",
+   "n": "CallTraceRuntimeMetrics",
+   "s": "CallTraceRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceRuntimeMetrics_CallTraceRuntimeMetrics~480e14c02a.html",
+   "d": "构造空计数器。"
+  },
+  {
+   "t": "CallTraceRuntimeMetrics::OnCall",
+   "n": "OnCall",
+   "s": "CallTraceRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceRuntimeMetrics_OnCall~4ca6c1de35.html",
+   "d": "记录一次调用完成（不含被拒绝者）。"
+  },
+  {
+   "t": "CallTraceRuntimeMetrics::OnReject",
+   "n": "OnReject",
+   "s": "CallTraceRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceRuntimeMetrics_OnReject~7342e1e439.html",
+   "d": "记录一次入口拒绝。"
+  },
+  {
+   "t": "CallTraceRuntimeMetrics::Read",
+   "n": "Read",
+   "s": "CallTraceRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceRuntimeMetrics_Read~ae7290bbc6.html",
+   "d": "取得指标快照（零分配）。"
+  },
+  {
+   "t": "CallTraceRuntimeMetrics::Reset",
+   "n": "Reset",
+   "s": "CallTraceRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceRuntimeMetrics_Reset~49db1c44a4.html",
+   "d": "重置全部计数。"
+  },
+  {
+   "t": "CallTraceBindingManifest",
+   "n": "CallTraceBindingManifest",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/CallTraceBindingManifest~88a7aaa674.html",
+   "d": "CallTrace 域的 CallTraceBindingManifest：紧凑绑定清单与版本指纹。"
+  },
+  {
+   "t": "CallTraceBindingManifest::CallTraceBindingManifest",
+   "n": "CallTraceBindingManifest",
+   "s": "CallTraceBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceBindingManifest_CallTraceBindingManifest~141f18cb0b.html",
+   "d": "构造空清单。"
+  },
+  {
+   "t": "CallTraceBindingManifest::MaxFunctions",
+   "n": "MaxFunctions",
+   "s": "CallTraceBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceBindingManifest_MaxFunctions~df4688cb42.html",
+   "d": "取得清单可容纳的函数数量上限。"
+  },
+  {
+   "t": "CallTraceBindingManifest::Add",
+   "n": "Add",
+   "s": "CallTraceBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceBindingManifest_Add~02a37a91a5.html",
+   "d": "登记一个函数描述。"
+  },
+  {
+   "t": "CallTraceBindingManifest::ToText",
+   "n": "ToText",
+   "s": "CallTraceBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceBindingManifest_ToText~c08d39d47f.html",
+   "d": "生成稳定的清单文本（按名称排序）。"
+  },
+  {
+   "t": "CallTraceBindingManifest::Fingerprint",
+   "n": "Fingerprint",
+   "s": "CallTraceBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceBindingManifest_Fingerprint~0d0045ae95.html",
+   "d": "计算清单文本的 64 位 FNV-1a 指纹（用于版本协商）。"
+  },
+  {
+   "t": "CallTraceBindingManifest::Count",
+   "n": "Count",
+   "s": "CallTraceBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceBindingManifest_Count~9ee0e8b8a7.html",
+   "d": "取得清单函数数量。"
+  },
+  {
+   "t": "CallTraceBindingManifest::Clear",
+   "n": "Clear",
+   "s": "CallTraceBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CallTraceBindingManifest_Clear~c59dd1ed3b.html",
+   "d": "清空清单。"
+  },
+  {
+   "t": "HandlePoolCallTracer",
+   "n": "HandlePoolCallTracer",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/HandlePoolCallTracer~5e097177be.html",
+   "d": "HandlePool 域的 HandlePoolCallTracer：跨语言调用追踪与耗时统计。"
+  },
+  {
+   "t": "HandlePoolCallTracer::Stats",
+   "n": "Stats",
+   "s": "HandlePoolCallTracer",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/HandlePoolCallTracer_Stats~0c00a2e559.html",
+   "d": "单个函数的调用统计。"
+  },
+  {
+   "t": "HandlePoolCallTracer::Stats::calls",
+   "n": "calls",
+   "s": "HandlePoolCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/HandlePoolCallTracer-Stats_calls~404aa1ce88.html",
+   "d": "累计调用次数。"
+  },
+  {
+   "t": "HandlePoolCallTracer::Stats::failures",
+   "n": "failures",
+   "s": "HandlePoolCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/HandlePoolCallTracer-Stats_failures~6003797d26.html",
+   "d": "累计失败次数。"
+  },
+  {
+   "t": "HandlePoolCallTracer::Stats::totalNs",
+   "n": "totalNs",
+   "s": "HandlePoolCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/HandlePoolCallTracer-Stats_totalNs~7f602e2d55.html",
+   "d": "累计耗时（纳秒）。"
+  },
+  {
+   "t": "HandlePoolCallTracer::Stats::maxNs",
+   "n": "maxNs",
+   "s": "HandlePoolCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/HandlePoolCallTracer-Stats_maxNs~c47be406b3.html",
+   "d": "单次最大耗时（纳秒）。"
+  },
+  {
+   "t": "HandlePoolCallTracer::HandlePoolCallTracer",
+   "n": "HandlePoolCallTracer",
+   "s": "HandlePoolCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolCallTracer_HandlePoolCallTracer~4fb0512239.html",
+   "d": "构造空调用追踪器。"
+  },
+  {
+   "t": "HandlePoolCallTracer::MaxFunctions",
+   "n": "MaxFunctions",
+   "s": "HandlePoolCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolCallTracer_MaxFunctions~797db587b9.html",
+   "d": "取得可追踪的函数数量上限。"
+  },
+  {
+   "t": "HandlePoolCallTracer::Record",
+   "n": "Record",
+   "s": "HandlePoolCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolCallTracer_Record~fc8af34a07.html",
+   "d": "记录一次调用耗时与结果。"
+  },
+  {
+   "t": "HandlePoolCallTracer::Query",
+   "n": "Query",
+   "s": "HandlePoolCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolCallTracer_Query~6e381a029e.html",
+   "d": "查询某函数的统计。"
+  },
+  {
+   "t": "HandlePoolCallTracer::TotalCalls",
+   "n": "TotalCalls",
+   "s": "HandlePoolCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolCallTracer_TotalCalls~25863977a2.html",
+   "d": "取得累计调用总数。"
+  },
+  {
+   "t": "HandlePoolCallTracer::Count",
+   "n": "Count",
+   "s": "HandlePoolCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolCallTracer_Count~d7b31b9176.html",
+   "d": "取得已追踪的函数数量。"
+  },
+  {
+   "t": "HandlePoolCallTracer::Clear",
+   "n": "Clear",
+   "s": "HandlePoolCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolCallTracer_Clear~0372e08639.html",
+   "d": "清空全部追踪记录。"
+  },
+  {
+   "t": "HandlePoolHandleArena",
+   "n": "HandlePoolHandleArena",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/HandlePoolHandleArena~6397c0bfcf.html",
+   "d": "HandlePool 域的 HandlePoolHandleArena：批量不透明句柄竞技场。"
+  },
+  {
+   "t": "HandlePoolHandleArena::HandlePoolHandleArena",
+   "n": "HandlePoolHandleArena",
+   "s": "HandlePoolHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolHandleArena_HandlePoolHandleArena~37b3894d58.html",
+   "d": "构造空句柄竞技场。"
+  },
+  {
+   "t": "HandlePoolHandleArena::MaxHandles",
+   "n": "MaxHandles",
+   "s": "HandlePoolHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolHandleArena_MaxHandles~69e927385d.html",
+   "d": "取得可管理的句柄总数上限。"
+  },
+  {
+   "t": "HandlePoolHandleArena::Allocate",
+   "n": "Allocate",
+   "s": "HandlePoolHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolHandleArena_Allocate~4017e2c4c1.html",
+   "d": "一次分配一批不透明句柄（低 48 位槽号，高 16 位代际）。"
+  },
+  {
+   "t": "HandlePoolHandleArena::IsAlive",
+   "n": "IsAlive",
+   "s": "HandlePoolHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolHandleArena_IsAlive~588ee07f2d.html",
+   "d": "判断令牌是否存活。"
+  },
+  {
+   "t": "HandlePoolHandleArena::Release",
+   "n": "Release",
+   "s": "HandlePoolHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolHandleArena_Release~401e61f99e.html",
+   "d": "释放令牌并递增该槽代际。"
+  },
+  {
+   "t": "HandlePoolHandleArena::Active",
+   "n": "Active",
+   "s": "HandlePoolHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolHandleArena_Active~5831123333.html",
+   "d": "取得当前存活令牌数。"
+  },
+  {
+   "t": "HandlePoolHandleArena::Issued",
+   "n": "Issued",
+   "s": "HandlePoolHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolHandleArena_Issued~1b48bf0936.html",
+   "d": "取得累计发放令牌数。"
+  },
+  {
+   "t": "HandlePoolHandleArena::Clear",
+   "n": "Clear",
+   "s": "HandlePoolHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolHandleArena_Clear~59af2c496c.html",
+   "d": "清空全部令牌并使既有令牌失效。"
+  },
+  {
+   "t": "HandlePoolJsonPathWriter",
+   "n": "HandlePoolJsonPathWriter",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/HandlePoolJsonPathWriter~724966475a.html",
+   "d": "HandlePool 域的 HandlePoolJsonPathWriter：点分路径式 JSON 对象构建。"
+  },
+  {
+   "t": "HandlePoolJsonPathWriter::HandlePoolJsonPathWriter",
+   "n": "HandlePoolJsonPathWriter",
+   "s": "HandlePoolJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolJsonPathWriter_HandlePoolJsonPathWriter~8e43ca9f8b.html",
+   "d": "构造空写入器。"
+  },
+  {
+   "t": "HandlePoolJsonPathWriter::MaxDepth",
+   "n": "MaxDepth",
+   "s": "HandlePoolJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolJsonPathWriter_MaxDepth~1e4ca31d7d.html",
+   "d": "取得路径段数上限。"
+  },
+  {
+   "t": "HandlePoolJsonPathWriter::Set",
+   "n": "Set",
+   "s": "HandlePoolJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolJsonPathWriter_Set~b83f7fd927.html",
+   "d": "按点分路径写入一个值（如 \"user.profile.name\"）。"
+  },
+  {
+   "t": "HandlePoolJsonPathWriter::Value",
+   "n": "Value",
+   "s": "HandlePoolJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolJsonPathWriter_Value~6ed4d7e6a1.html",
+   "d": "取得当前构建的中立值。"
+  },
+  {
+   "t": "HandlePoolJsonPathWriter::ToJsonText",
+   "n": "ToJsonText",
+   "s": "HandlePoolJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolJsonPathWriter_ToJsonText~1474a923f3.html",
+   "d": "序列化为 JSON 文本。"
+  },
+  {
+   "t": "HandlePoolJsonPathWriter::Clear",
+   "n": "Clear",
+   "s": "HandlePoolJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolJsonPathWriter_Clear~846d68c633.html",
+   "d": "清空写入器。"
+  },
+  {
+   "t": "HandlePoolCapabilityToken",
+   "n": "HandlePoolCapabilityToken",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/HandlePoolCapabilityToken~60fe146ed8.html",
+   "d": "HandlePool 域的 HandlePoolCapabilityToken：能力令牌签发与校验。"
+  },
+  {
+   "t": "HandlePoolCapabilityToken::HandlePoolCapabilityToken",
+   "n": "HandlePoolCapabilityToken",
+   "s": "HandlePoolCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolCapabilityToken_HandlePoolCapabilityToken~556de1b153.html",
+   "d": "构造空能力令牌表。"
+  },
+  {
+   "t": "HandlePoolCapabilityToken::MaxTokens",
+   "n": "MaxTokens",
+   "s": "HandlePoolCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolCapabilityToken_MaxTokens~7adc802ab4.html",
+   "d": "取得可签发的令牌数量上限。"
+  },
+  {
+   "t": "HandlePoolCapabilityToken::Grant",
+   "n": "Grant",
+   "s": "HandlePoolCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolCapabilityToken_Grant~230a57f78e.html",
+   "d": "为主体签发一个带能力位与过期时刻的令牌。"
+  },
+  {
+   "t": "HandlePoolCapabilityToken::Verify",
+   "n": "Verify",
+   "s": "HandlePoolCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolCapabilityToken_Verify~4eeee7db4b.html",
+   "d": "校验令牌是否具备全部所需能力位且未过期。"
+  },
+  {
+   "t": "HandlePoolCapabilityToken::Revoke",
+   "n": "Revoke",
+   "s": "HandlePoolCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolCapabilityToken_Revoke~5158db1664.html",
+   "d": "撤销一个令牌。"
+  },
+  {
+   "t": "HandlePoolCapabilityToken::Active",
+   "n": "Active",
+   "s": "HandlePoolCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolCapabilityToken_Active~bfa2bba453.html",
+   "d": "取得当前有效令牌数（含过期未撤销者）。"
+  },
+  {
+   "t": "HandlePoolCapabilityToken::Clear",
+   "n": "Clear",
+   "s": "HandlePoolCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolCapabilityToken_Clear~f155a38710.html",
+   "d": "清空全部令牌并递增代际。"
+  },
+  {
+   "t": "HandlePoolArgCoercer",
+   "n": "HandlePoolArgCoercer",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/HandlePoolArgCoercer~e2d2458539.html",
+   "d": "HandlePool 域的 HandlePoolArgCoercer：参数宽松强转与溢出防护。"
+  },
+  {
+   "t": "HandlePoolArgCoercer::HandlePoolArgCoercer",
+   "n": "HandlePoolArgCoercer",
+   "s": "HandlePoolArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolArgCoercer_HandlePoolArgCoercer~0580307f66.html",
+   "d": "构造参数强转器。"
+  },
+  {
+   "t": "HandlePoolArgCoercer::ToInteger",
+   "n": "ToInteger",
+   "s": "HandlePoolArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolArgCoercer_ToInteger~1b637dca26.html",
+   "d": "把中立值转为整数（Integer 直取，Float/Boolean/String 安全转换）。"
+  },
+  {
+   "t": "HandlePoolArgCoercer::ToFloat",
+   "n": "ToFloat",
+   "s": "HandlePoolArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolArgCoercer_ToFloat~ce91d5f1f9.html",
+   "d": "把中立值转为双精度浮点。"
+  },
+  {
+   "t": "HandlePoolArgCoercer::ToText",
+   "n": "ToText",
+   "s": "HandlePoolArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolArgCoercer_ToText~94f87a9924.html",
+   "d": "把中立值转为文本（整数/浮点/布尔走紧凑格式，其余原样）。"
+  },
+  {
+   "t": "HandlePoolArgCoercer::MaxTextLength",
+   "n": "MaxTextLength",
+   "s": "HandlePoolArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolArgCoercer_MaxTextLength~6444cd1163.html",
+   "d": "取得最大允许文本长度（数值转换的文本上限）。"
+  },
+  {
+   "t": "HandlePoolResultEnvelope",
+   "n": "HandlePoolResultEnvelope",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/HandlePoolResultEnvelope~c4a6dd0586.html",
+   "d": "HandlePool 域的 HandlePoolResultEnvelope：统一结果封套（ok / value / status / error）。"
+  },
+  {
+   "t": "HandlePoolResultEnvelope::HandlePoolResultEnvelope",
+   "n": "HandlePoolResultEnvelope",
+   "s": "HandlePoolResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolResultEnvelope_HandlePoolResultEnvelope~44346b13f4.html",
+   "d": "构造空成功封套。"
+  },
+  {
+   "t": "HandlePoolResultEnvelope::Ok",
+   "n": "Ok",
+   "s": "HandlePoolResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolResultEnvelope_Ok~edb55d35c6.html",
+   "d": "构造成功封套。"
+  },
+  {
+   "t": "HandlePoolResultEnvelope::Fail",
+   "n": "Fail",
+   "s": "HandlePoolResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolResultEnvelope_Fail~7a1add2685.html",
+   "d": "构造失败封套。"
+  },
+  {
+   "t": "HandlePoolResultEnvelope::FromError",
+   "n": "FromError",
+   "s": "HandlePoolResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolResultEnvelope_FromError~26c48bc85c.html",
+   "d": "由 BridgeError 构造失败封套。"
+  },
+  {
+   "t": "HandlePoolResultEnvelope::IsOk",
+   "n": "IsOk",
+   "s": "HandlePoolResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolResultEnvelope_IsOk~970f3012cf.html",
+   "d": "判断是否成功。"
+  },
+  {
+   "t": "HandlePoolResultEnvelope::Status",
+   "n": "Status",
+   "s": "HandlePoolResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolResultEnvelope_Status~cbb02070e5.html",
+   "d": "取得状态码。"
+  },
+  {
+   "t": "HandlePoolResultEnvelope::ErrorMessage",
+   "n": "ErrorMessage",
+   "s": "HandlePoolResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolResultEnvelope_ErrorMessage~8173f4b066.html",
+   "d": "取得错误消息。"
+  },
+  {
+   "t": "HandlePoolResultEnvelope::Value",
+   "n": "Value",
+   "s": "HandlePoolResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolResultEnvelope_Value~82f8c8d8bf.html",
+   "d": "取得结果值（失败时为 Null）。"
+  },
+  {
+   "t": "HandlePoolResultEnvelope::ToBridgeValue",
+   "n": "ToBridgeValue",
+   "s": "HandlePoolResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolResultEnvelope_ToBridgeValue~74e82f01d5.html",
+   "d": "转换为统一的中立对象值（ok / value / status / error）。"
+  },
+  {
+   "t": "HandlePoolResultEnvelope::ToJsonText",
+   "n": "ToJsonText",
+   "s": "HandlePoolResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolResultEnvelope_ToJsonText~e4e059f0f0.html",
+   "d": "序列化为 JSON 文本。"
+  },
+  {
+   "t": "HandlePoolRuntimeMetrics",
+   "n": "HandlePoolRuntimeMetrics",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/HandlePoolRuntimeMetrics~b9d1e42844.html",
+   "d": "HandlePool 域的 HandlePoolRuntimeMetrics：运行时零分配指标计数。"
+  },
+  {
+   "t": "HandlePoolRuntimeMetrics::Snapshot",
+   "n": "Snapshot",
+   "s": "HandlePoolRuntimeMetrics",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/HandlePoolRuntimeMetrics_Snapshot~a941a1d2bb.html",
+   "d": "指标快照。"
+  },
+  {
+   "t": "HandlePoolRuntimeMetrics::Snapshot::calls",
+   "n": "calls",
+   "s": "HandlePoolRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/HandlePoolRuntimeMetrics-Snapshot_calls~71211c9b70.html",
+   "d": "累计调用次数。"
+  },
+  {
+   "t": "HandlePoolRuntimeMetrics::Snapshot::failures",
+   "n": "failures",
+   "s": "HandlePoolRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/HandlePoolRuntimeMetrics-Snapshot_failures~83f65fbf4f.html",
+   "d": "累计失败次数。"
+  },
+  {
+   "t": "HandlePoolRuntimeMetrics::Snapshot::rejects",
+   "n": "rejects",
+   "s": "HandlePoolRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/HandlePoolRuntimeMetrics-Snapshot_rejects~ec92c10933.html",
+   "d": "累计拒绝次数。"
+  },
+  {
+   "t": "HandlePoolRuntimeMetrics::Snapshot::bytes",
+   "n": "bytes",
+   "s": "HandlePoolRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/HandlePoolRuntimeMetrics-Snapshot_bytes~655e32d021.html",
+   "d": "累计传输字节数。"
+  },
+  {
+   "t": "HandlePoolRuntimeMetrics::HandlePoolRuntimeMetrics",
+   "n": "HandlePoolRuntimeMetrics",
+   "s": "HandlePoolRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolRuntimeMetrics_HandlePoolRuntimeMetrics~9c2c398f47.html",
+   "d": "构造空计数器。"
+  },
+  {
+   "t": "HandlePoolRuntimeMetrics::OnCall",
+   "n": "OnCall",
+   "s": "HandlePoolRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolRuntimeMetrics_OnCall~ef504b0b00.html",
+   "d": "记录一次调用完成（不含被拒绝者）。"
+  },
+  {
+   "t": "HandlePoolRuntimeMetrics::OnReject",
+   "n": "OnReject",
+   "s": "HandlePoolRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolRuntimeMetrics_OnReject~6f6328bae9.html",
+   "d": "记录一次入口拒绝。"
+  },
+  {
+   "t": "HandlePoolRuntimeMetrics::Read",
+   "n": "Read",
+   "s": "HandlePoolRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolRuntimeMetrics_Read~bc16b848d2.html",
+   "d": "取得指标快照（零分配）。"
+  },
+  {
+   "t": "HandlePoolRuntimeMetrics::Reset",
+   "n": "Reset",
+   "s": "HandlePoolRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolRuntimeMetrics_Reset~060fb5eba1.html",
+   "d": "重置全部计数。"
+  },
+  {
+   "t": "HandlePoolBindingManifest",
+   "n": "HandlePoolBindingManifest",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/HandlePoolBindingManifest~1b6858c1e0.html",
+   "d": "HandlePool 域的 HandlePoolBindingManifest：紧凑绑定清单与版本指纹。"
+  },
+  {
+   "t": "HandlePoolBindingManifest::HandlePoolBindingManifest",
+   "n": "HandlePoolBindingManifest",
+   "s": "HandlePoolBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolBindingManifest_HandlePoolBindingManifest~9cd19f747d.html",
+   "d": "构造空清单。"
+  },
+  {
+   "t": "HandlePoolBindingManifest::MaxFunctions",
+   "n": "MaxFunctions",
+   "s": "HandlePoolBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolBindingManifest_MaxFunctions~669c61e555.html",
+   "d": "取得清单可容纳的函数数量上限。"
+  },
+  {
+   "t": "HandlePoolBindingManifest::Add",
+   "n": "Add",
+   "s": "HandlePoolBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolBindingManifest_Add~be4c4a3a9d.html",
+   "d": "登记一个函数描述。"
+  },
+  {
+   "t": "HandlePoolBindingManifest::ToText",
+   "n": "ToText",
+   "s": "HandlePoolBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolBindingManifest_ToText~d90764d6da.html",
+   "d": "生成稳定的清单文本（按名称排序）。"
+  },
+  {
+   "t": "HandlePoolBindingManifest::Fingerprint",
+   "n": "Fingerprint",
+   "s": "HandlePoolBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolBindingManifest_Fingerprint~ee6343c355.html",
+   "d": "计算清单文本的 64 位 FNV-1a 指纹（用于版本协商）。"
+  },
+  {
+   "t": "HandlePoolBindingManifest::Count",
+   "n": "Count",
+   "s": "HandlePoolBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolBindingManifest_Count~f256d4af11.html",
+   "d": "取得清单函数数量。"
+  },
+  {
+   "t": "HandlePoolBindingManifest::Clear",
+   "n": "Clear",
+   "s": "HandlePoolBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HandlePoolBindingManifest_Clear~142cd29967.html",
+   "d": "清空清单。"
+  },
+  {
+   "t": "PathWriteCallTracer",
+   "n": "PathWriteCallTracer",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/PathWriteCallTracer~9f62a2d491.html",
+   "d": "PathWrite 域的 PathWriteCallTracer：跨语言调用追踪与耗时统计。"
+  },
+  {
+   "t": "PathWriteCallTracer::Stats",
+   "n": "Stats",
+   "s": "PathWriteCallTracer",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/PathWriteCallTracer_Stats~e5e99c4951.html",
+   "d": "单个函数的调用统计。"
+  },
+  {
+   "t": "PathWriteCallTracer::Stats::calls",
+   "n": "calls",
+   "s": "PathWriteCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/PathWriteCallTracer-Stats_calls~7f7bc08694.html",
+   "d": "累计调用次数。"
+  },
+  {
+   "t": "PathWriteCallTracer::Stats::failures",
+   "n": "failures",
+   "s": "PathWriteCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/PathWriteCallTracer-Stats_failures~d16719e768.html",
+   "d": "累计失败次数。"
+  },
+  {
+   "t": "PathWriteCallTracer::Stats::totalNs",
+   "n": "totalNs",
+   "s": "PathWriteCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/PathWriteCallTracer-Stats_totalNs~1bf1f095f7.html",
+   "d": "累计耗时（纳秒）。"
+  },
+  {
+   "t": "PathWriteCallTracer::Stats::maxNs",
+   "n": "maxNs",
+   "s": "PathWriteCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/PathWriteCallTracer-Stats_maxNs~9c41463c75.html",
+   "d": "单次最大耗时（纳秒）。"
+  },
+  {
+   "t": "PathWriteCallTracer::PathWriteCallTracer",
+   "n": "PathWriteCallTracer",
+   "s": "PathWriteCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteCallTracer_PathWriteCallTracer~2ba93806b5.html",
+   "d": "构造空调用追踪器。"
+  },
+  {
+   "t": "PathWriteCallTracer::MaxFunctions",
+   "n": "MaxFunctions",
+   "s": "PathWriteCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteCallTracer_MaxFunctions~b2eb99fe9e.html",
+   "d": "取得可追踪的函数数量上限。"
+  },
+  {
+   "t": "PathWriteCallTracer::Record",
+   "n": "Record",
+   "s": "PathWriteCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteCallTracer_Record~96d90456f3.html",
+   "d": "记录一次调用耗时与结果。"
+  },
+  {
+   "t": "PathWriteCallTracer::Query",
+   "n": "Query",
+   "s": "PathWriteCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteCallTracer_Query~ac9e9d8217.html",
+   "d": "查询某函数的统计。"
+  },
+  {
+   "t": "PathWriteCallTracer::TotalCalls",
+   "n": "TotalCalls",
+   "s": "PathWriteCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteCallTracer_TotalCalls~acc2690530.html",
+   "d": "取得累计调用总数。"
+  },
+  {
+   "t": "PathWriteCallTracer::Count",
+   "n": "Count",
+   "s": "PathWriteCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteCallTracer_Count~db658984f7.html",
+   "d": "取得已追踪的函数数量。"
+  },
+  {
+   "t": "PathWriteCallTracer::Clear",
+   "n": "Clear",
+   "s": "PathWriteCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteCallTracer_Clear~8f44a48e21.html",
+   "d": "清空全部追踪记录。"
+  },
+  {
+   "t": "PathWriteHandleArena",
+   "n": "PathWriteHandleArena",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/PathWriteHandleArena~efd3155d57.html",
+   "d": "PathWrite 域的 PathWriteHandleArena：批量不透明句柄竞技场。"
+  },
+  {
+   "t": "PathWriteHandleArena::PathWriteHandleArena",
+   "n": "PathWriteHandleArena",
+   "s": "PathWriteHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteHandleArena_PathWriteHandleArena~0966dffbe6.html",
+   "d": "构造空句柄竞技场。"
+  },
+  {
+   "t": "PathWriteHandleArena::MaxHandles",
+   "n": "MaxHandles",
+   "s": "PathWriteHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteHandleArena_MaxHandles~5f69e8219e.html",
+   "d": "取得可管理的句柄总数上限。"
+  },
+  {
+   "t": "PathWriteHandleArena::Allocate",
+   "n": "Allocate",
+   "s": "PathWriteHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteHandleArena_Allocate~9dbcbe2be6.html",
+   "d": "一次分配一批不透明句柄（低 48 位槽号，高 16 位代际）。"
+  },
+  {
+   "t": "PathWriteHandleArena::IsAlive",
+   "n": "IsAlive",
+   "s": "PathWriteHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteHandleArena_IsAlive~56b5ae35a3.html",
+   "d": "判断令牌是否存活。"
+  },
+  {
+   "t": "PathWriteHandleArena::Release",
+   "n": "Release",
+   "s": "PathWriteHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteHandleArena_Release~a42d8c0766.html",
+   "d": "释放令牌并递增该槽代际。"
+  },
+  {
+   "t": "PathWriteHandleArena::Active",
+   "n": "Active",
+   "s": "PathWriteHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteHandleArena_Active~63ac3027de.html",
+   "d": "取得当前存活令牌数。"
+  },
+  {
+   "t": "PathWriteHandleArena::Issued",
+   "n": "Issued",
+   "s": "PathWriteHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteHandleArena_Issued~59e459dd00.html",
+   "d": "取得累计发放令牌数。"
+  },
+  {
+   "t": "PathWriteHandleArena::Clear",
+   "n": "Clear",
+   "s": "PathWriteHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteHandleArena_Clear~b18e6bb914.html",
+   "d": "清空全部令牌并使既有令牌失效。"
+  },
+  {
+   "t": "PathWriteJsonPathWriter",
+   "n": "PathWriteJsonPathWriter",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/PathWriteJsonPathWriter~b808463f9e.html",
+   "d": "PathWrite 域的 PathWriteJsonPathWriter：点分路径式 JSON 对象构建。"
+  },
+  {
+   "t": "PathWriteJsonPathWriter::PathWriteJsonPathWriter",
+   "n": "PathWriteJsonPathWriter",
+   "s": "PathWriteJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteJsonPathWriter_PathWriteJsonPathWriter~16faeed0ac.html",
+   "d": "构造空写入器。"
+  },
+  {
+   "t": "PathWriteJsonPathWriter::MaxDepth",
+   "n": "MaxDepth",
+   "s": "PathWriteJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteJsonPathWriter_MaxDepth~24878c522b.html",
+   "d": "取得路径段数上限。"
+  },
+  {
+   "t": "PathWriteJsonPathWriter::Set",
+   "n": "Set",
+   "s": "PathWriteJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteJsonPathWriter_Set~a7d383dc42.html",
+   "d": "按点分路径写入一个值（如 \"user.profile.name\"）。"
+  },
+  {
+   "t": "PathWriteJsonPathWriter::Value",
+   "n": "Value",
+   "s": "PathWriteJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteJsonPathWriter_Value~6d8eeedf33.html",
+   "d": "取得当前构建的中立值。"
+  },
+  {
+   "t": "PathWriteJsonPathWriter::ToJsonText",
+   "n": "ToJsonText",
+   "s": "PathWriteJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteJsonPathWriter_ToJsonText~bbfa604991.html",
+   "d": "序列化为 JSON 文本。"
+  },
+  {
+   "t": "PathWriteJsonPathWriter::Clear",
+   "n": "Clear",
+   "s": "PathWriteJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteJsonPathWriter_Clear~3cee5b9a6a.html",
+   "d": "清空写入器。"
+  },
+  {
+   "t": "PathWriteCapabilityToken",
+   "n": "PathWriteCapabilityToken",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/PathWriteCapabilityToken~eeda1922a2.html",
+   "d": "PathWrite 域的 PathWriteCapabilityToken：能力令牌签发与校验。"
+  },
+  {
+   "t": "PathWriteCapabilityToken::PathWriteCapabilityToken",
+   "n": "PathWriteCapabilityToken",
+   "s": "PathWriteCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteCapabilityToken_PathWriteCapabilityToken~adb56ff1bb.html",
+   "d": "构造空能力令牌表。"
+  },
+  {
+   "t": "PathWriteCapabilityToken::MaxTokens",
+   "n": "MaxTokens",
+   "s": "PathWriteCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteCapabilityToken_MaxTokens~626d7abc68.html",
+   "d": "取得可签发的令牌数量上限。"
+  },
+  {
+   "t": "PathWriteCapabilityToken::Grant",
+   "n": "Grant",
+   "s": "PathWriteCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteCapabilityToken_Grant~e75625fee3.html",
+   "d": "为主体签发一个带能力位与过期时刻的令牌。"
+  },
+  {
+   "t": "PathWriteCapabilityToken::Verify",
+   "n": "Verify",
+   "s": "PathWriteCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteCapabilityToken_Verify~d933c710d7.html",
+   "d": "校验令牌是否具备全部所需能力位且未过期。"
+  },
+  {
+   "t": "PathWriteCapabilityToken::Revoke",
+   "n": "Revoke",
+   "s": "PathWriteCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteCapabilityToken_Revoke~1b7bb5d4db.html",
+   "d": "撤销一个令牌。"
+  },
+  {
+   "t": "PathWriteCapabilityToken::Active",
+   "n": "Active",
+   "s": "PathWriteCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteCapabilityToken_Active~24b4d30d38.html",
+   "d": "取得当前有效令牌数（含过期未撤销者）。"
+  },
+  {
+   "t": "PathWriteCapabilityToken::Clear",
+   "n": "Clear",
+   "s": "PathWriteCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteCapabilityToken_Clear~ee0afef0f2.html",
+   "d": "清空全部令牌并递增代际。"
+  },
+  {
+   "t": "PathWriteArgCoercer",
+   "n": "PathWriteArgCoercer",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/PathWriteArgCoercer~5cb0960da3.html",
+   "d": "PathWrite 域的 PathWriteArgCoercer：参数宽松强转与溢出防护。"
+  },
+  {
+   "t": "PathWriteArgCoercer::PathWriteArgCoercer",
+   "n": "PathWriteArgCoercer",
+   "s": "PathWriteArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteArgCoercer_PathWriteArgCoercer~4f59d40293.html",
+   "d": "构造参数强转器。"
+  },
+  {
+   "t": "PathWriteArgCoercer::ToInteger",
+   "n": "ToInteger",
+   "s": "PathWriteArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteArgCoercer_ToInteger~85b2086b08.html",
+   "d": "把中立值转为整数（Integer 直取，Float/Boolean/String 安全转换）。"
+  },
+  {
+   "t": "PathWriteArgCoercer::ToFloat",
+   "n": "ToFloat",
+   "s": "PathWriteArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteArgCoercer_ToFloat~4c56dfc9dc.html",
+   "d": "把中立值转为双精度浮点。"
+  },
+  {
+   "t": "PathWriteArgCoercer::ToText",
+   "n": "ToText",
+   "s": "PathWriteArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteArgCoercer_ToText~d8e72bc6e1.html",
+   "d": "把中立值转为文本（整数/浮点/布尔走紧凑格式，其余原样）。"
+  },
+  {
+   "t": "PathWriteArgCoercer::MaxTextLength",
+   "n": "MaxTextLength",
+   "s": "PathWriteArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteArgCoercer_MaxTextLength~5dca72ee2e.html",
+   "d": "取得最大允许文本长度（数值转换的文本上限）。"
+  },
+  {
+   "t": "PathWriteResultEnvelope",
+   "n": "PathWriteResultEnvelope",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/PathWriteResultEnvelope~c5dfb02954.html",
+   "d": "PathWrite 域的 PathWriteResultEnvelope：统一结果封套（ok / value / status / error）。"
+  },
+  {
+   "t": "PathWriteResultEnvelope::PathWriteResultEnvelope",
+   "n": "PathWriteResultEnvelope",
+   "s": "PathWriteResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteResultEnvelope_PathWriteResultEnvelope~8baad020e9.html",
+   "d": "构造空成功封套。"
+  },
+  {
+   "t": "PathWriteResultEnvelope::Ok",
+   "n": "Ok",
+   "s": "PathWriteResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteResultEnvelope_Ok~a35b45ceca.html",
+   "d": "构造成功封套。"
+  },
+  {
+   "t": "PathWriteResultEnvelope::Fail",
+   "n": "Fail",
+   "s": "PathWriteResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteResultEnvelope_Fail~7bf48f931c.html",
+   "d": "构造失败封套。"
+  },
+  {
+   "t": "PathWriteResultEnvelope::FromError",
+   "n": "FromError",
+   "s": "PathWriteResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteResultEnvelope_FromError~0ccdd049c0.html",
+   "d": "由 BridgeError 构造失败封套。"
+  },
+  {
+   "t": "PathWriteResultEnvelope::IsOk",
+   "n": "IsOk",
+   "s": "PathWriteResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteResultEnvelope_IsOk~5cf4a62a2c.html",
+   "d": "判断是否成功。"
+  },
+  {
+   "t": "PathWriteResultEnvelope::Status",
+   "n": "Status",
+   "s": "PathWriteResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteResultEnvelope_Status~ae06ab0473.html",
+   "d": "取得状态码。"
+  },
+  {
+   "t": "PathWriteResultEnvelope::ErrorMessage",
+   "n": "ErrorMessage",
+   "s": "PathWriteResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteResultEnvelope_ErrorMessage~eedcc2f755.html",
+   "d": "取得错误消息。"
+  },
+  {
+   "t": "PathWriteResultEnvelope::Value",
+   "n": "Value",
+   "s": "PathWriteResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteResultEnvelope_Value~429425adcb.html",
+   "d": "取得结果值（失败时为 Null）。"
+  },
+  {
+   "t": "PathWriteResultEnvelope::ToBridgeValue",
+   "n": "ToBridgeValue",
+   "s": "PathWriteResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteResultEnvelope_ToBridgeValue~199bb8dbf7.html",
+   "d": "转换为统一的中立对象值（ok / value / status / error）。"
+  },
+  {
+   "t": "PathWriteResultEnvelope::ToJsonText",
+   "n": "ToJsonText",
+   "s": "PathWriteResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteResultEnvelope_ToJsonText~e726723439.html",
+   "d": "序列化为 JSON 文本。"
+  },
+  {
+   "t": "PathWriteRuntimeMetrics",
+   "n": "PathWriteRuntimeMetrics",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/PathWriteRuntimeMetrics~cf3db8b035.html",
+   "d": "PathWrite 域的 PathWriteRuntimeMetrics：运行时零分配指标计数。"
+  },
+  {
+   "t": "PathWriteRuntimeMetrics::Snapshot",
+   "n": "Snapshot",
+   "s": "PathWriteRuntimeMetrics",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/PathWriteRuntimeMetrics_Snapshot~efabec11cd.html",
+   "d": "指标快照。"
+  },
+  {
+   "t": "PathWriteRuntimeMetrics::Snapshot::calls",
+   "n": "calls",
+   "s": "PathWriteRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/PathWriteRuntimeMetrics-Snapshot_calls~3d378e2c12.html",
+   "d": "累计调用次数。"
+  },
+  {
+   "t": "PathWriteRuntimeMetrics::Snapshot::failures",
+   "n": "failures",
+   "s": "PathWriteRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/PathWriteRuntimeMetrics-Snapshot_failures~2c849fbdae.html",
+   "d": "累计失败次数。"
+  },
+  {
+   "t": "PathWriteRuntimeMetrics::Snapshot::rejects",
+   "n": "rejects",
+   "s": "PathWriteRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/PathWriteRuntimeMetrics-Snapshot_rejects~dafbc329a5.html",
+   "d": "累计拒绝次数。"
+  },
+  {
+   "t": "PathWriteRuntimeMetrics::Snapshot::bytes",
+   "n": "bytes",
+   "s": "PathWriteRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/PathWriteRuntimeMetrics-Snapshot_bytes~61a4b3cac9.html",
+   "d": "累计传输字节数。"
+  },
+  {
+   "t": "PathWriteRuntimeMetrics::PathWriteRuntimeMetrics",
+   "n": "PathWriteRuntimeMetrics",
+   "s": "PathWriteRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteRuntimeMetrics_PathWriteRuntimeMetrics~6d0f64f016.html",
+   "d": "构造空计数器。"
+  },
+  {
+   "t": "PathWriteRuntimeMetrics::OnCall",
+   "n": "OnCall",
+   "s": "PathWriteRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteRuntimeMetrics_OnCall~2d8f72b988.html",
+   "d": "记录一次调用完成（不含被拒绝者）。"
+  },
+  {
+   "t": "PathWriteRuntimeMetrics::OnReject",
+   "n": "OnReject",
+   "s": "PathWriteRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteRuntimeMetrics_OnReject~a49993038e.html",
+   "d": "记录一次入口拒绝。"
+  },
+  {
+   "t": "PathWriteRuntimeMetrics::Read",
+   "n": "Read",
+   "s": "PathWriteRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteRuntimeMetrics_Read~9b73299a26.html",
+   "d": "取得指标快照（零分配）。"
+  },
+  {
+   "t": "PathWriteRuntimeMetrics::Reset",
+   "n": "Reset",
+   "s": "PathWriteRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteRuntimeMetrics_Reset~2c0ccfae18.html",
+   "d": "重置全部计数。"
+  },
+  {
+   "t": "PathWriteBindingManifest",
+   "n": "PathWriteBindingManifest",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/PathWriteBindingManifest~aadf20cffe.html",
+   "d": "PathWrite 域的 PathWriteBindingManifest：紧凑绑定清单与版本指纹。"
+  },
+  {
+   "t": "PathWriteBindingManifest::PathWriteBindingManifest",
+   "n": "PathWriteBindingManifest",
+   "s": "PathWriteBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteBindingManifest_PathWriteBindingManifest~aada2e1cf2.html",
+   "d": "构造空清单。"
+  },
+  {
+   "t": "PathWriteBindingManifest::MaxFunctions",
+   "n": "MaxFunctions",
+   "s": "PathWriteBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteBindingManifest_MaxFunctions~eda205a9df.html",
+   "d": "取得清单可容纳的函数数量上限。"
+  },
+  {
+   "t": "PathWriteBindingManifest::Add",
+   "n": "Add",
+   "s": "PathWriteBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteBindingManifest_Add~8cbc2e8e40.html",
+   "d": "登记一个函数描述。"
+  },
+  {
+   "t": "PathWriteBindingManifest::ToText",
+   "n": "ToText",
+   "s": "PathWriteBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteBindingManifest_ToText~8b75860f08.html",
+   "d": "生成稳定的清单文本（按名称排序）。"
+  },
+  {
+   "t": "PathWriteBindingManifest::Fingerprint",
+   "n": "Fingerprint",
+   "s": "PathWriteBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteBindingManifest_Fingerprint~386896a9b9.html",
+   "d": "计算清单文本的 64 位 FNV-1a 指纹（用于版本协商）。"
+  },
+  {
+   "t": "PathWriteBindingManifest::Count",
+   "n": "Count",
+   "s": "PathWriteBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteBindingManifest_Count~6ba5481e6f.html",
+   "d": "取得清单函数数量。"
+  },
+  {
+   "t": "PathWriteBindingManifest::Clear",
+   "n": "Clear",
+   "s": "PathWriteBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/PathWriteBindingManifest_Clear~8558ccb66e.html",
+   "d": "清空清单。"
+  },
+  {
+   "t": "CapGrantCallTracer",
+   "n": "CapGrantCallTracer",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/CapGrantCallTracer~f878204eb3.html",
+   "d": "CapGrant 域的 CapGrantCallTracer：跨语言调用追踪与耗时统计。"
+  },
+  {
+   "t": "CapGrantCallTracer::Stats",
+   "n": "Stats",
+   "s": "CapGrantCallTracer",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/CapGrantCallTracer_Stats~865f08c8ae.html",
+   "d": "单个函数的调用统计。"
+  },
+  {
+   "t": "CapGrantCallTracer::Stats::calls",
+   "n": "calls",
+   "s": "CapGrantCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/CapGrantCallTracer-Stats_calls~0d8014e7cb.html",
+   "d": "累计调用次数。"
+  },
+  {
+   "t": "CapGrantCallTracer::Stats::failures",
+   "n": "failures",
+   "s": "CapGrantCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/CapGrantCallTracer-Stats_failures~64dbee3324.html",
+   "d": "累计失败次数。"
+  },
+  {
+   "t": "CapGrantCallTracer::Stats::totalNs",
+   "n": "totalNs",
+   "s": "CapGrantCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/CapGrantCallTracer-Stats_totalNs~3ccd7a9757.html",
+   "d": "累计耗时（纳秒）。"
+  },
+  {
+   "t": "CapGrantCallTracer::Stats::maxNs",
+   "n": "maxNs",
+   "s": "CapGrantCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/CapGrantCallTracer-Stats_maxNs~4658d51cbc.html",
+   "d": "单次最大耗时（纳秒）。"
+  },
+  {
+   "t": "CapGrantCallTracer::CapGrantCallTracer",
+   "n": "CapGrantCallTracer",
+   "s": "CapGrantCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantCallTracer_CapGrantCallTracer~590c6e965f.html",
+   "d": "构造空调用追踪器。"
+  },
+  {
+   "t": "CapGrantCallTracer::MaxFunctions",
+   "n": "MaxFunctions",
+   "s": "CapGrantCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantCallTracer_MaxFunctions~498b0564bb.html",
+   "d": "取得可追踪的函数数量上限。"
+  },
+  {
+   "t": "CapGrantCallTracer::Record",
+   "n": "Record",
+   "s": "CapGrantCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantCallTracer_Record~00733e0dbc.html",
+   "d": "记录一次调用耗时与结果。"
+  },
+  {
+   "t": "CapGrantCallTracer::Query",
+   "n": "Query",
+   "s": "CapGrantCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantCallTracer_Query~7887745bbd.html",
+   "d": "查询某函数的统计。"
+  },
+  {
+   "t": "CapGrantCallTracer::TotalCalls",
+   "n": "TotalCalls",
+   "s": "CapGrantCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantCallTracer_TotalCalls~c19cb71c37.html",
+   "d": "取得累计调用总数。"
+  },
+  {
+   "t": "CapGrantCallTracer::Count",
+   "n": "Count",
+   "s": "CapGrantCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantCallTracer_Count~9c85905b0a.html",
+   "d": "取得已追踪的函数数量。"
+  },
+  {
+   "t": "CapGrantCallTracer::Clear",
+   "n": "Clear",
+   "s": "CapGrantCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantCallTracer_Clear~c3402e28b7.html",
+   "d": "清空全部追踪记录。"
+  },
+  {
+   "t": "CapGrantHandleArena",
+   "n": "CapGrantHandleArena",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/CapGrantHandleArena~576dcc868d.html",
+   "d": "CapGrant 域的 CapGrantHandleArena：批量不透明句柄竞技场。"
+  },
+  {
+   "t": "CapGrantHandleArena::CapGrantHandleArena",
+   "n": "CapGrantHandleArena",
+   "s": "CapGrantHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantHandleArena_CapGrantHandleArena~731c59a9ca.html",
+   "d": "构造空句柄竞技场。"
+  },
+  {
+   "t": "CapGrantHandleArena::MaxHandles",
+   "n": "MaxHandles",
+   "s": "CapGrantHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantHandleArena_MaxHandles~996b085e3c.html",
+   "d": "取得可管理的句柄总数上限。"
+  },
+  {
+   "t": "CapGrantHandleArena::Allocate",
+   "n": "Allocate",
+   "s": "CapGrantHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantHandleArena_Allocate~a3dede293d.html",
+   "d": "一次分配一批不透明句柄（低 48 位槽号，高 16 位代际）。"
+  },
+  {
+   "t": "CapGrantHandleArena::IsAlive",
+   "n": "IsAlive",
+   "s": "CapGrantHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantHandleArena_IsAlive~5aff5f5520.html",
+   "d": "判断令牌是否存活。"
+  },
+  {
+   "t": "CapGrantHandleArena::Release",
+   "n": "Release",
+   "s": "CapGrantHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantHandleArena_Release~cff7409917.html",
+   "d": "释放令牌并递增该槽代际。"
+  },
+  {
+   "t": "CapGrantHandleArena::Active",
+   "n": "Active",
+   "s": "CapGrantHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantHandleArena_Active~64c353f834.html",
+   "d": "取得当前存活令牌数。"
+  },
+  {
+   "t": "CapGrantHandleArena::Issued",
+   "n": "Issued",
+   "s": "CapGrantHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantHandleArena_Issued~2f2c515afa.html",
+   "d": "取得累计发放令牌数。"
+  },
+  {
+   "t": "CapGrantHandleArena::Clear",
+   "n": "Clear",
+   "s": "CapGrantHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantHandleArena_Clear~00ca1d2714.html",
+   "d": "清空全部令牌并使既有令牌失效。"
+  },
+  {
+   "t": "CapGrantJsonPathWriter",
+   "n": "CapGrantJsonPathWriter",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/CapGrantJsonPathWriter~9942a1baf9.html",
+   "d": "CapGrant 域的 CapGrantJsonPathWriter：点分路径式 JSON 对象构建。"
+  },
+  {
+   "t": "CapGrantJsonPathWriter::CapGrantJsonPathWriter",
+   "n": "CapGrantJsonPathWriter",
+   "s": "CapGrantJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantJsonPathWriter_CapGrantJsonPathWriter~1848c7b5e1.html",
+   "d": "构造空写入器。"
+  },
+  {
+   "t": "CapGrantJsonPathWriter::MaxDepth",
+   "n": "MaxDepth",
+   "s": "CapGrantJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantJsonPathWriter_MaxDepth~0b4af6f3e1.html",
+   "d": "取得路径段数上限。"
+  },
+  {
+   "t": "CapGrantJsonPathWriter::Set",
+   "n": "Set",
+   "s": "CapGrantJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantJsonPathWriter_Set~c7659f207a.html",
+   "d": "按点分路径写入一个值（如 \"user.profile.name\"）。"
+  },
+  {
+   "t": "CapGrantJsonPathWriter::Value",
+   "n": "Value",
+   "s": "CapGrantJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantJsonPathWriter_Value~7a9c78b500.html",
+   "d": "取得当前构建的中立值。"
+  },
+  {
+   "t": "CapGrantJsonPathWriter::ToJsonText",
+   "n": "ToJsonText",
+   "s": "CapGrantJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantJsonPathWriter_ToJsonText~e1f5bc853c.html",
+   "d": "序列化为 JSON 文本。"
+  },
+  {
+   "t": "CapGrantJsonPathWriter::Clear",
+   "n": "Clear",
+   "s": "CapGrantJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantJsonPathWriter_Clear~481bc1e3a3.html",
+   "d": "清空写入器。"
+  },
+  {
+   "t": "CapGrantCapabilityToken",
+   "n": "CapGrantCapabilityToken",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/CapGrantCapabilityToken~ae4424aac5.html",
+   "d": "CapGrant 域的 CapGrantCapabilityToken：能力令牌签发与校验。"
+  },
+  {
+   "t": "CapGrantCapabilityToken::CapGrantCapabilityToken",
+   "n": "CapGrantCapabilityToken",
+   "s": "CapGrantCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantCapabilityToken_CapGrantCapabilityToken~02339f5ce7.html",
+   "d": "构造空能力令牌表。"
+  },
+  {
+   "t": "CapGrantCapabilityToken::MaxTokens",
+   "n": "MaxTokens",
+   "s": "CapGrantCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantCapabilityToken_MaxTokens~905551c7a9.html",
+   "d": "取得可签发的令牌数量上限。"
+  },
+  {
+   "t": "CapGrantCapabilityToken::Grant",
+   "n": "Grant",
+   "s": "CapGrantCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantCapabilityToken_Grant~a9e586cc80.html",
+   "d": "为主体签发一个带能力位与过期时刻的令牌。"
+  },
+  {
+   "t": "CapGrantCapabilityToken::Verify",
+   "n": "Verify",
+   "s": "CapGrantCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantCapabilityToken_Verify~857fb0bb7c.html",
+   "d": "校验令牌是否具备全部所需能力位且未过期。"
+  },
+  {
+   "t": "CapGrantCapabilityToken::Revoke",
+   "n": "Revoke",
+   "s": "CapGrantCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantCapabilityToken_Revoke~1e8644310e.html",
+   "d": "撤销一个令牌。"
+  },
+  {
+   "t": "CapGrantCapabilityToken::Active",
+   "n": "Active",
+   "s": "CapGrantCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantCapabilityToken_Active~cadd93b8d4.html",
+   "d": "取得当前有效令牌数（含过期未撤销者）。"
+  },
+  {
+   "t": "CapGrantCapabilityToken::Clear",
+   "n": "Clear",
+   "s": "CapGrantCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantCapabilityToken_Clear~18f59fcac3.html",
+   "d": "清空全部令牌并递增代际。"
+  },
+  {
+   "t": "CapGrantArgCoercer",
+   "n": "CapGrantArgCoercer",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/CapGrantArgCoercer~821f9f8c6b.html",
+   "d": "CapGrant 域的 CapGrantArgCoercer：参数宽松强转与溢出防护。"
+  },
+  {
+   "t": "CapGrantArgCoercer::CapGrantArgCoercer",
+   "n": "CapGrantArgCoercer",
+   "s": "CapGrantArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantArgCoercer_CapGrantArgCoercer~5557ece338.html",
+   "d": "构造参数强转器。"
+  },
+  {
+   "t": "CapGrantArgCoercer::ToInteger",
+   "n": "ToInteger",
+   "s": "CapGrantArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantArgCoercer_ToInteger~a5570acb96.html",
+   "d": "把中立值转为整数（Integer 直取，Float/Boolean/String 安全转换）。"
+  },
+  {
+   "t": "CapGrantArgCoercer::ToFloat",
+   "n": "ToFloat",
+   "s": "CapGrantArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantArgCoercer_ToFloat~6189e05035.html",
+   "d": "把中立值转为双精度浮点。"
+  },
+  {
+   "t": "CapGrantArgCoercer::ToText",
+   "n": "ToText",
+   "s": "CapGrantArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantArgCoercer_ToText~02ee52476d.html",
+   "d": "把中立值转为文本（整数/浮点/布尔走紧凑格式，其余原样）。"
+  },
+  {
+   "t": "CapGrantArgCoercer::MaxTextLength",
+   "n": "MaxTextLength",
+   "s": "CapGrantArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantArgCoercer_MaxTextLength~ef63c89173.html",
+   "d": "取得最大允许文本长度（数值转换的文本上限）。"
+  },
+  {
+   "t": "CapGrantResultEnvelope",
+   "n": "CapGrantResultEnvelope",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/CapGrantResultEnvelope~e3547483c3.html",
+   "d": "CapGrant 域的 CapGrantResultEnvelope：统一结果封套（ok / value / status / error）。"
+  },
+  {
+   "t": "CapGrantResultEnvelope::CapGrantResultEnvelope",
+   "n": "CapGrantResultEnvelope",
+   "s": "CapGrantResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantResultEnvelope_CapGrantResultEnvelope~205f098082.html",
+   "d": "构造空成功封套。"
+  },
+  {
+   "t": "CapGrantResultEnvelope::Ok",
+   "n": "Ok",
+   "s": "CapGrantResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantResultEnvelope_Ok~bfc35629f3.html",
+   "d": "构造成功封套。"
+  },
+  {
+   "t": "CapGrantResultEnvelope::Fail",
+   "n": "Fail",
+   "s": "CapGrantResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantResultEnvelope_Fail~1ad7b77eae.html",
+   "d": "构造失败封套。"
+  },
+  {
+   "t": "CapGrantResultEnvelope::FromError",
+   "n": "FromError",
+   "s": "CapGrantResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantResultEnvelope_FromError~ce2ac754b5.html",
+   "d": "由 BridgeError 构造失败封套。"
+  },
+  {
+   "t": "CapGrantResultEnvelope::IsOk",
+   "n": "IsOk",
+   "s": "CapGrantResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantResultEnvelope_IsOk~62090e1bd5.html",
+   "d": "判断是否成功。"
+  },
+  {
+   "t": "CapGrantResultEnvelope::Status",
+   "n": "Status",
+   "s": "CapGrantResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantResultEnvelope_Status~8b640f78a8.html",
+   "d": "取得状态码。"
+  },
+  {
+   "t": "CapGrantResultEnvelope::ErrorMessage",
+   "n": "ErrorMessage",
+   "s": "CapGrantResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantResultEnvelope_ErrorMessage~b87b548af1.html",
+   "d": "取得错误消息。"
+  },
+  {
+   "t": "CapGrantResultEnvelope::Value",
+   "n": "Value",
+   "s": "CapGrantResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantResultEnvelope_Value~0ad64320e2.html",
+   "d": "取得结果值（失败时为 Null）。"
+  },
+  {
+   "t": "CapGrantResultEnvelope::ToBridgeValue",
+   "n": "ToBridgeValue",
+   "s": "CapGrantResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantResultEnvelope_ToBridgeValue~cced8d5f20.html",
+   "d": "转换为统一的中立对象值（ok / value / status / error）。"
+  },
+  {
+   "t": "CapGrantResultEnvelope::ToJsonText",
+   "n": "ToJsonText",
+   "s": "CapGrantResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantResultEnvelope_ToJsonText~f48bce5b06.html",
+   "d": "序列化为 JSON 文本。"
+  },
+  {
+   "t": "CapGrantRuntimeMetrics",
+   "n": "CapGrantRuntimeMetrics",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/CapGrantRuntimeMetrics~5a471dbf9b.html",
+   "d": "CapGrant 域的 CapGrantRuntimeMetrics：运行时零分配指标计数。"
+  },
+  {
+   "t": "CapGrantRuntimeMetrics::Snapshot",
+   "n": "Snapshot",
+   "s": "CapGrantRuntimeMetrics",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/CapGrantRuntimeMetrics_Snapshot~01cee5a094.html",
+   "d": "指标快照。"
+  },
+  {
+   "t": "CapGrantRuntimeMetrics::Snapshot::calls",
+   "n": "calls",
+   "s": "CapGrantRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/CapGrantRuntimeMetrics-Snapshot_calls~859ff7414d.html",
+   "d": "累计调用次数。"
+  },
+  {
+   "t": "CapGrantRuntimeMetrics::Snapshot::failures",
+   "n": "failures",
+   "s": "CapGrantRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/CapGrantRuntimeMetrics-Snapshot_failures~2a22136e09.html",
+   "d": "累计失败次数。"
+  },
+  {
+   "t": "CapGrantRuntimeMetrics::Snapshot::rejects",
+   "n": "rejects",
+   "s": "CapGrantRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/CapGrantRuntimeMetrics-Snapshot_rejects~575ae3a0bb.html",
+   "d": "累计拒绝次数。"
+  },
+  {
+   "t": "CapGrantRuntimeMetrics::Snapshot::bytes",
+   "n": "bytes",
+   "s": "CapGrantRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/CapGrantRuntimeMetrics-Snapshot_bytes~b87c693d15.html",
+   "d": "累计传输字节数。"
+  },
+  {
+   "t": "CapGrantRuntimeMetrics::CapGrantRuntimeMetrics",
+   "n": "CapGrantRuntimeMetrics",
+   "s": "CapGrantRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantRuntimeMetrics_CapGrantRuntimeMetrics~4a04b158a4.html",
+   "d": "构造空计数器。"
+  },
+  {
+   "t": "CapGrantRuntimeMetrics::OnCall",
+   "n": "OnCall",
+   "s": "CapGrantRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantRuntimeMetrics_OnCall~716f04f7cf.html",
+   "d": "记录一次调用完成（不含被拒绝者）。"
+  },
+  {
+   "t": "CapGrantRuntimeMetrics::OnReject",
+   "n": "OnReject",
+   "s": "CapGrantRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantRuntimeMetrics_OnReject~a37dbbb8c4.html",
+   "d": "记录一次入口拒绝。"
+  },
+  {
+   "t": "CapGrantRuntimeMetrics::Read",
+   "n": "Read",
+   "s": "CapGrantRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantRuntimeMetrics_Read~860dfbaa08.html",
+   "d": "取得指标快照（零分配）。"
+  },
+  {
+   "t": "CapGrantRuntimeMetrics::Reset",
+   "n": "Reset",
+   "s": "CapGrantRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantRuntimeMetrics_Reset~faa49a46a5.html",
+   "d": "重置全部计数。"
+  },
+  {
+   "t": "CapGrantBindingManifest",
+   "n": "CapGrantBindingManifest",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/CapGrantBindingManifest~c6e845b54d.html",
+   "d": "CapGrant 域的 CapGrantBindingManifest：紧凑绑定清单与版本指纹。"
+  },
+  {
+   "t": "CapGrantBindingManifest::CapGrantBindingManifest",
+   "n": "CapGrantBindingManifest",
+   "s": "CapGrantBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantBindingManifest_CapGrantBindingManifest~2ba8e60c19.html",
+   "d": "构造空清单。"
+  },
+  {
+   "t": "CapGrantBindingManifest::MaxFunctions",
+   "n": "MaxFunctions",
+   "s": "CapGrantBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantBindingManifest_MaxFunctions~492e45e350.html",
+   "d": "取得清单可容纳的函数数量上限。"
+  },
+  {
+   "t": "CapGrantBindingManifest::Add",
+   "n": "Add",
+   "s": "CapGrantBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantBindingManifest_Add~b0310692c2.html",
+   "d": "登记一个函数描述。"
+  },
+  {
+   "t": "CapGrantBindingManifest::ToText",
+   "n": "ToText",
+   "s": "CapGrantBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantBindingManifest_ToText~ec3ce5b291.html",
+   "d": "生成稳定的清单文本（按名称排序）。"
+  },
+  {
+   "t": "CapGrantBindingManifest::Fingerprint",
+   "n": "Fingerprint",
+   "s": "CapGrantBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantBindingManifest_Fingerprint~3545450f4e.html",
+   "d": "计算清单文本的 64 位 FNV-1a 指纹（用于版本协商）。"
+  },
+  {
+   "t": "CapGrantBindingManifest::Count",
+   "n": "Count",
+   "s": "CapGrantBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantBindingManifest_Count~b95b03482a.html",
+   "d": "取得清单函数数量。"
+  },
+  {
+   "t": "CapGrantBindingManifest::Clear",
+   "n": "Clear",
+   "s": "CapGrantBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/CapGrantBindingManifest_Clear~06220abb81.html",
+   "d": "清空清单。"
+  },
+  {
+   "t": "ArgCastCallTracer",
+   "n": "ArgCastCallTracer",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ArgCastCallTracer~790179b1e9.html",
+   "d": "ArgCast 域的 ArgCastCallTracer：跨语言调用追踪与耗时统计。"
+  },
+  {
+   "t": "ArgCastCallTracer::Stats",
+   "n": "Stats",
+   "s": "ArgCastCallTracer",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ArgCastCallTracer_Stats~2d21f6ec68.html",
+   "d": "单个函数的调用统计。"
+  },
+  {
+   "t": "ArgCastCallTracer::Stats::calls",
+   "n": "calls",
+   "s": "ArgCastCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ArgCastCallTracer-Stats_calls~322e8a3c35.html",
+   "d": "累计调用次数。"
+  },
+  {
+   "t": "ArgCastCallTracer::Stats::failures",
+   "n": "failures",
+   "s": "ArgCastCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ArgCastCallTracer-Stats_failures~cafeca32d1.html",
+   "d": "累计失败次数。"
+  },
+  {
+   "t": "ArgCastCallTracer::Stats::totalNs",
+   "n": "totalNs",
+   "s": "ArgCastCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ArgCastCallTracer-Stats_totalNs~7bb4357136.html",
+   "d": "累计耗时（纳秒）。"
+  },
+  {
+   "t": "ArgCastCallTracer::Stats::maxNs",
+   "n": "maxNs",
+   "s": "ArgCastCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ArgCastCallTracer-Stats_maxNs~77a9c89aec.html",
+   "d": "单次最大耗时（纳秒）。"
+  },
+  {
+   "t": "ArgCastCallTracer::ArgCastCallTracer",
+   "n": "ArgCastCallTracer",
+   "s": "ArgCastCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastCallTracer_ArgCastCallTracer~a2ef130186.html",
+   "d": "构造空调用追踪器。"
+  },
+  {
+   "t": "ArgCastCallTracer::MaxFunctions",
+   "n": "MaxFunctions",
+   "s": "ArgCastCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastCallTracer_MaxFunctions~bed088bfdd.html",
+   "d": "取得可追踪的函数数量上限。"
+  },
+  {
+   "t": "ArgCastCallTracer::Record",
+   "n": "Record",
+   "s": "ArgCastCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastCallTracer_Record~759319143e.html",
+   "d": "记录一次调用耗时与结果。"
+  },
+  {
+   "t": "ArgCastCallTracer::Query",
+   "n": "Query",
+   "s": "ArgCastCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastCallTracer_Query~4d1962d13e.html",
+   "d": "查询某函数的统计。"
+  },
+  {
+   "t": "ArgCastCallTracer::TotalCalls",
+   "n": "TotalCalls",
+   "s": "ArgCastCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastCallTracer_TotalCalls~b3fe52de10.html",
+   "d": "取得累计调用总数。"
+  },
+  {
+   "t": "ArgCastCallTracer::Count",
+   "n": "Count",
+   "s": "ArgCastCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastCallTracer_Count~0257d4d9d9.html",
+   "d": "取得已追踪的函数数量。"
+  },
+  {
+   "t": "ArgCastCallTracer::Clear",
+   "n": "Clear",
+   "s": "ArgCastCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastCallTracer_Clear~e9295ea53e.html",
+   "d": "清空全部追踪记录。"
+  },
+  {
+   "t": "ArgCastHandleArena",
+   "n": "ArgCastHandleArena",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ArgCastHandleArena~4cd984a71e.html",
+   "d": "ArgCast 域的 ArgCastHandleArena：批量不透明句柄竞技场。"
+  },
+  {
+   "t": "ArgCastHandleArena::ArgCastHandleArena",
+   "n": "ArgCastHandleArena",
+   "s": "ArgCastHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastHandleArena_ArgCastHandleArena~cf4f0a5914.html",
+   "d": "构造空句柄竞技场。"
+  },
+  {
+   "t": "ArgCastHandleArena::MaxHandles",
+   "n": "MaxHandles",
+   "s": "ArgCastHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastHandleArena_MaxHandles~5d23437746.html",
+   "d": "取得可管理的句柄总数上限。"
+  },
+  {
+   "t": "ArgCastHandleArena::Allocate",
+   "n": "Allocate",
+   "s": "ArgCastHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastHandleArena_Allocate~13b52fce23.html",
+   "d": "一次分配一批不透明句柄（低 48 位槽号，高 16 位代际）。"
+  },
+  {
+   "t": "ArgCastHandleArena::IsAlive",
+   "n": "IsAlive",
+   "s": "ArgCastHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastHandleArena_IsAlive~a3943dedbc.html",
+   "d": "判断令牌是否存活。"
+  },
+  {
+   "t": "ArgCastHandleArena::Release",
+   "n": "Release",
+   "s": "ArgCastHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastHandleArena_Release~916680d023.html",
+   "d": "释放令牌并递增该槽代际。"
+  },
+  {
+   "t": "ArgCastHandleArena::Active",
+   "n": "Active",
+   "s": "ArgCastHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastHandleArena_Active~c31ae78082.html",
+   "d": "取得当前存活令牌数。"
+  },
+  {
+   "t": "ArgCastHandleArena::Issued",
+   "n": "Issued",
+   "s": "ArgCastHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastHandleArena_Issued~26d6cb1e07.html",
+   "d": "取得累计发放令牌数。"
+  },
+  {
+   "t": "ArgCastHandleArena::Clear",
+   "n": "Clear",
+   "s": "ArgCastHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastHandleArena_Clear~f7cacb3afc.html",
+   "d": "清空全部令牌并使既有令牌失效。"
+  },
+  {
+   "t": "ArgCastJsonPathWriter",
+   "n": "ArgCastJsonPathWriter",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ArgCastJsonPathWriter~7cd4824ac6.html",
+   "d": "ArgCast 域的 ArgCastJsonPathWriter：点分路径式 JSON 对象构建。"
+  },
+  {
+   "t": "ArgCastJsonPathWriter::ArgCastJsonPathWriter",
+   "n": "ArgCastJsonPathWriter",
+   "s": "ArgCastJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastJsonPathWriter_ArgCastJsonPathWriter~9b5e4e83e0.html",
+   "d": "构造空写入器。"
+  },
+  {
+   "t": "ArgCastJsonPathWriter::MaxDepth",
+   "n": "MaxDepth",
+   "s": "ArgCastJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastJsonPathWriter_MaxDepth~7b5d8d22e1.html",
+   "d": "取得路径段数上限。"
+  },
+  {
+   "t": "ArgCastJsonPathWriter::Set",
+   "n": "Set",
+   "s": "ArgCastJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastJsonPathWriter_Set~e75c530a11.html",
+   "d": "按点分路径写入一个值（如 \"user.profile.name\"）。"
+  },
+  {
+   "t": "ArgCastJsonPathWriter::Value",
+   "n": "Value",
+   "s": "ArgCastJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastJsonPathWriter_Value~e85e2e825f.html",
+   "d": "取得当前构建的中立值。"
+  },
+  {
+   "t": "ArgCastJsonPathWriter::ToJsonText",
+   "n": "ToJsonText",
+   "s": "ArgCastJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastJsonPathWriter_ToJsonText~9aa0c1ffac.html",
+   "d": "序列化为 JSON 文本。"
+  },
+  {
+   "t": "ArgCastJsonPathWriter::Clear",
+   "n": "Clear",
+   "s": "ArgCastJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastJsonPathWriter_Clear~ab951af36e.html",
+   "d": "清空写入器。"
+  },
+  {
+   "t": "ArgCastCapabilityToken",
+   "n": "ArgCastCapabilityToken",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ArgCastCapabilityToken~a0b71ed5cb.html",
+   "d": "ArgCast 域的 ArgCastCapabilityToken：能力令牌签发与校验。"
+  },
+  {
+   "t": "ArgCastCapabilityToken::ArgCastCapabilityToken",
+   "n": "ArgCastCapabilityToken",
+   "s": "ArgCastCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastCapabilityToken_ArgCastCapabilityToken~c11c0d4bfe.html",
+   "d": "构造空能力令牌表。"
+  },
+  {
+   "t": "ArgCastCapabilityToken::MaxTokens",
+   "n": "MaxTokens",
+   "s": "ArgCastCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastCapabilityToken_MaxTokens~8ffecf1ea5.html",
+   "d": "取得可签发的令牌数量上限。"
+  },
+  {
+   "t": "ArgCastCapabilityToken::Grant",
+   "n": "Grant",
+   "s": "ArgCastCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastCapabilityToken_Grant~379219d05d.html",
+   "d": "为主体签发一个带能力位与过期时刻的令牌。"
+  },
+  {
+   "t": "ArgCastCapabilityToken::Verify",
+   "n": "Verify",
+   "s": "ArgCastCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastCapabilityToken_Verify~c12358620e.html",
+   "d": "校验令牌是否具备全部所需能力位且未过期。"
+  },
+  {
+   "t": "ArgCastCapabilityToken::Revoke",
+   "n": "Revoke",
+   "s": "ArgCastCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastCapabilityToken_Revoke~f83839297c.html",
+   "d": "撤销一个令牌。"
+  },
+  {
+   "t": "ArgCastCapabilityToken::Active",
+   "n": "Active",
+   "s": "ArgCastCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastCapabilityToken_Active~3ef7170912.html",
+   "d": "取得当前有效令牌数（含过期未撤销者）。"
+  },
+  {
+   "t": "ArgCastCapabilityToken::Clear",
+   "n": "Clear",
+   "s": "ArgCastCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastCapabilityToken_Clear~0c42dab2fb.html",
+   "d": "清空全部令牌并递增代际。"
+  },
+  {
+   "t": "ArgCastArgCoercer",
+   "n": "ArgCastArgCoercer",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ArgCastArgCoercer~3d78e603ee.html",
+   "d": "ArgCast 域的 ArgCastArgCoercer：参数宽松强转与溢出防护。"
+  },
+  {
+   "t": "ArgCastArgCoercer::ArgCastArgCoercer",
+   "n": "ArgCastArgCoercer",
+   "s": "ArgCastArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastArgCoercer_ArgCastArgCoercer~8cd52c58ca.html",
+   "d": "构造参数强转器。"
+  },
+  {
+   "t": "ArgCastArgCoercer::ToInteger",
+   "n": "ToInteger",
+   "s": "ArgCastArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastArgCoercer_ToInteger~beeb86bba9.html",
+   "d": "把中立值转为整数（Integer 直取，Float/Boolean/String 安全转换）。"
+  },
+  {
+   "t": "ArgCastArgCoercer::ToFloat",
+   "n": "ToFloat",
+   "s": "ArgCastArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastArgCoercer_ToFloat~2b4d367054.html",
+   "d": "把中立值转为双精度浮点。"
+  },
+  {
+   "t": "ArgCastArgCoercer::ToText",
+   "n": "ToText",
+   "s": "ArgCastArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastArgCoercer_ToText~dab1740e22.html",
+   "d": "把中立值转为文本（整数/浮点/布尔走紧凑格式，其余原样）。"
+  },
+  {
+   "t": "ArgCastArgCoercer::MaxTextLength",
+   "n": "MaxTextLength",
+   "s": "ArgCastArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastArgCoercer_MaxTextLength~369e42e289.html",
+   "d": "取得最大允许文本长度（数值转换的文本上限）。"
+  },
+  {
+   "t": "ArgCastResultEnvelope",
+   "n": "ArgCastResultEnvelope",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ArgCastResultEnvelope~6bdc37de2e.html",
+   "d": "ArgCast 域的 ArgCastResultEnvelope：统一结果封套（ok / value / status / error）。"
+  },
+  {
+   "t": "ArgCastResultEnvelope::ArgCastResultEnvelope",
+   "n": "ArgCastResultEnvelope",
+   "s": "ArgCastResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastResultEnvelope_ArgCastResultEnvelope~94ba4ec0b0.html",
+   "d": "构造空成功封套。"
+  },
+  {
+   "t": "ArgCastResultEnvelope::Ok",
+   "n": "Ok",
+   "s": "ArgCastResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastResultEnvelope_Ok~1e9fe53876.html",
+   "d": "构造成功封套。"
+  },
+  {
+   "t": "ArgCastResultEnvelope::Fail",
+   "n": "Fail",
+   "s": "ArgCastResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastResultEnvelope_Fail~d6e8be79bb.html",
+   "d": "构造失败封套。"
+  },
+  {
+   "t": "ArgCastResultEnvelope::FromError",
+   "n": "FromError",
+   "s": "ArgCastResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastResultEnvelope_FromError~d03d8fcca9.html",
+   "d": "由 BridgeError 构造失败封套。"
+  },
+  {
+   "t": "ArgCastResultEnvelope::IsOk",
+   "n": "IsOk",
+   "s": "ArgCastResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastResultEnvelope_IsOk~9e91e2d4a5.html",
+   "d": "判断是否成功。"
+  },
+  {
+   "t": "ArgCastResultEnvelope::Status",
+   "n": "Status",
+   "s": "ArgCastResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastResultEnvelope_Status~11dac299d0.html",
+   "d": "取得状态码。"
+  },
+  {
+   "t": "ArgCastResultEnvelope::ErrorMessage",
+   "n": "ErrorMessage",
+   "s": "ArgCastResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastResultEnvelope_ErrorMessage~9106dbb68d.html",
+   "d": "取得错误消息。"
+  },
+  {
+   "t": "ArgCastResultEnvelope::Value",
+   "n": "Value",
+   "s": "ArgCastResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastResultEnvelope_Value~9db5fe34fd.html",
+   "d": "取得结果值（失败时为 Null）。"
+  },
+  {
+   "t": "ArgCastResultEnvelope::ToBridgeValue",
+   "n": "ToBridgeValue",
+   "s": "ArgCastResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastResultEnvelope_ToBridgeValue~a4ea7f4596.html",
+   "d": "转换为统一的中立对象值（ok / value / status / error）。"
+  },
+  {
+   "t": "ArgCastResultEnvelope::ToJsonText",
+   "n": "ToJsonText",
+   "s": "ArgCastResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastResultEnvelope_ToJsonText~17b12d255c.html",
+   "d": "序列化为 JSON 文本。"
+  },
+  {
+   "t": "ArgCastRuntimeMetrics",
+   "n": "ArgCastRuntimeMetrics",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ArgCastRuntimeMetrics~cc867d71f2.html",
+   "d": "ArgCast 域的 ArgCastRuntimeMetrics：运行时零分配指标计数。"
+  },
+  {
+   "t": "ArgCastRuntimeMetrics::Snapshot",
+   "n": "Snapshot",
+   "s": "ArgCastRuntimeMetrics",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ArgCastRuntimeMetrics_Snapshot~610c9565a2.html",
+   "d": "指标快照。"
+  },
+  {
+   "t": "ArgCastRuntimeMetrics::Snapshot::calls",
+   "n": "calls",
+   "s": "ArgCastRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ArgCastRuntimeMetrics-Snapshot_calls~3322d9cc31.html",
+   "d": "累计调用次数。"
+  },
+  {
+   "t": "ArgCastRuntimeMetrics::Snapshot::failures",
+   "n": "failures",
+   "s": "ArgCastRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ArgCastRuntimeMetrics-Snapshot_failures~49d0379104.html",
+   "d": "累计失败次数。"
+  },
+  {
+   "t": "ArgCastRuntimeMetrics::Snapshot::rejects",
+   "n": "rejects",
+   "s": "ArgCastRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ArgCastRuntimeMetrics-Snapshot_rejects~90d56f1357.html",
+   "d": "累计拒绝次数。"
+  },
+  {
+   "t": "ArgCastRuntimeMetrics::Snapshot::bytes",
+   "n": "bytes",
+   "s": "ArgCastRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ArgCastRuntimeMetrics-Snapshot_bytes~6221abe0da.html",
+   "d": "累计传输字节数。"
+  },
+  {
+   "t": "ArgCastRuntimeMetrics::ArgCastRuntimeMetrics",
+   "n": "ArgCastRuntimeMetrics",
+   "s": "ArgCastRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastRuntimeMetrics_ArgCastRuntimeMetrics~db0391ab45.html",
+   "d": "构造空计数器。"
+  },
+  {
+   "t": "ArgCastRuntimeMetrics::OnCall",
+   "n": "OnCall",
+   "s": "ArgCastRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastRuntimeMetrics_OnCall~870875304c.html",
+   "d": "记录一次调用完成（不含被拒绝者）。"
+  },
+  {
+   "t": "ArgCastRuntimeMetrics::OnReject",
+   "n": "OnReject",
+   "s": "ArgCastRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastRuntimeMetrics_OnReject~2deabe7c10.html",
+   "d": "记录一次入口拒绝。"
+  },
+  {
+   "t": "ArgCastRuntimeMetrics::Read",
+   "n": "Read",
+   "s": "ArgCastRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastRuntimeMetrics_Read~bd24465900.html",
+   "d": "取得指标快照（零分配）。"
+  },
+  {
+   "t": "ArgCastRuntimeMetrics::Reset",
+   "n": "Reset",
+   "s": "ArgCastRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastRuntimeMetrics_Reset~cdb08f0881.html",
+   "d": "重置全部计数。"
+  },
+  {
+   "t": "ArgCastBindingManifest",
+   "n": "ArgCastBindingManifest",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ArgCastBindingManifest~9ceb5f337b.html",
+   "d": "ArgCast 域的 ArgCastBindingManifest：紧凑绑定清单与版本指纹。"
+  },
+  {
+   "t": "ArgCastBindingManifest::ArgCastBindingManifest",
+   "n": "ArgCastBindingManifest",
+   "s": "ArgCastBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastBindingManifest_ArgCastBindingManifest~144df73a73.html",
+   "d": "构造空清单。"
+  },
+  {
+   "t": "ArgCastBindingManifest::MaxFunctions",
+   "n": "MaxFunctions",
+   "s": "ArgCastBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastBindingManifest_MaxFunctions~4364c2e017.html",
+   "d": "取得清单可容纳的函数数量上限。"
+  },
+  {
+   "t": "ArgCastBindingManifest::Add",
+   "n": "Add",
+   "s": "ArgCastBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastBindingManifest_Add~43a7001443.html",
+   "d": "登记一个函数描述。"
+  },
+  {
+   "t": "ArgCastBindingManifest::ToText",
+   "n": "ToText",
+   "s": "ArgCastBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastBindingManifest_ToText~eda918cc54.html",
+   "d": "生成稳定的清单文本（按名称排序）。"
+  },
+  {
+   "t": "ArgCastBindingManifest::Fingerprint",
+   "n": "Fingerprint",
+   "s": "ArgCastBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastBindingManifest_Fingerprint~c42f597dfc.html",
+   "d": "计算清单文本的 64 位 FNV-1a 指纹（用于版本协商）。"
+  },
+  {
+   "t": "ArgCastBindingManifest::Count",
+   "n": "Count",
+   "s": "ArgCastBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastBindingManifest_Count~1c9bfa3f2e.html",
+   "d": "取得清单函数数量。"
+  },
+  {
+   "t": "ArgCastBindingManifest::Clear",
+   "n": "Clear",
+   "s": "ArgCastBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ArgCastBindingManifest_Clear~849656c158.html",
+   "d": "清空清单。"
+  },
+  {
+   "t": "ResultBoxCallTracer",
+   "n": "ResultBoxCallTracer",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ResultBoxCallTracer~712f44ff8d.html",
+   "d": "ResultBox 域的 ResultBoxCallTracer：跨语言调用追踪与耗时统计。"
+  },
+  {
+   "t": "ResultBoxCallTracer::Stats",
+   "n": "Stats",
+   "s": "ResultBoxCallTracer",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ResultBoxCallTracer_Stats~d6f3e8547e.html",
+   "d": "单个函数的调用统计。"
+  },
+  {
+   "t": "ResultBoxCallTracer::Stats::calls",
+   "n": "calls",
+   "s": "ResultBoxCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ResultBoxCallTracer-Stats_calls~1cc9f967db.html",
+   "d": "累计调用次数。"
+  },
+  {
+   "t": "ResultBoxCallTracer::Stats::failures",
+   "n": "failures",
+   "s": "ResultBoxCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ResultBoxCallTracer-Stats_failures~e352b18040.html",
+   "d": "累计失败次数。"
+  },
+  {
+   "t": "ResultBoxCallTracer::Stats::totalNs",
+   "n": "totalNs",
+   "s": "ResultBoxCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ResultBoxCallTracer-Stats_totalNs~a9fc0824ef.html",
+   "d": "累计耗时（纳秒）。"
+  },
+  {
+   "t": "ResultBoxCallTracer::Stats::maxNs",
+   "n": "maxNs",
+   "s": "ResultBoxCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ResultBoxCallTracer-Stats_maxNs~25f6eea900.html",
+   "d": "单次最大耗时（纳秒）。"
+  },
+  {
+   "t": "ResultBoxCallTracer::ResultBoxCallTracer",
+   "n": "ResultBoxCallTracer",
+   "s": "ResultBoxCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxCallTracer_ResultBoxCallTracer~68c6ad1205.html",
+   "d": "构造空调用追踪器。"
+  },
+  {
+   "t": "ResultBoxCallTracer::MaxFunctions",
+   "n": "MaxFunctions",
+   "s": "ResultBoxCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxCallTracer_MaxFunctions~4a978c050a.html",
+   "d": "取得可追踪的函数数量上限。"
+  },
+  {
+   "t": "ResultBoxCallTracer::Record",
+   "n": "Record",
+   "s": "ResultBoxCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxCallTracer_Record~8e2620c207.html",
+   "d": "记录一次调用耗时与结果。"
+  },
+  {
+   "t": "ResultBoxCallTracer::Query",
+   "n": "Query",
+   "s": "ResultBoxCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxCallTracer_Query~5fe407e96e.html",
+   "d": "查询某函数的统计。"
+  },
+  {
+   "t": "ResultBoxCallTracer::TotalCalls",
+   "n": "TotalCalls",
+   "s": "ResultBoxCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxCallTracer_TotalCalls~872f378de3.html",
+   "d": "取得累计调用总数。"
+  },
+  {
+   "t": "ResultBoxCallTracer::Count",
+   "n": "Count",
+   "s": "ResultBoxCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxCallTracer_Count~c4423ce7da.html",
+   "d": "取得已追踪的函数数量。"
+  },
+  {
+   "t": "ResultBoxCallTracer::Clear",
+   "n": "Clear",
+   "s": "ResultBoxCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxCallTracer_Clear~a5fe7e7faa.html",
+   "d": "清空全部追踪记录。"
+  },
+  {
+   "t": "ResultBoxHandleArena",
+   "n": "ResultBoxHandleArena",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ResultBoxHandleArena~03957fc9d3.html",
+   "d": "ResultBox 域的 ResultBoxHandleArena：批量不透明句柄竞技场。"
+  },
+  {
+   "t": "ResultBoxHandleArena::ResultBoxHandleArena",
+   "n": "ResultBoxHandleArena",
+   "s": "ResultBoxHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxHandleArena_ResultBoxHandleArena~f49dc80452.html",
+   "d": "构造空句柄竞技场。"
+  },
+  {
+   "t": "ResultBoxHandleArena::MaxHandles",
+   "n": "MaxHandles",
+   "s": "ResultBoxHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxHandleArena_MaxHandles~970e9e0e38.html",
+   "d": "取得可管理的句柄总数上限。"
+  },
+  {
+   "t": "ResultBoxHandleArena::Allocate",
+   "n": "Allocate",
+   "s": "ResultBoxHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxHandleArena_Allocate~0f44489768.html",
+   "d": "一次分配一批不透明句柄（低 48 位槽号，高 16 位代际）。"
+  },
+  {
+   "t": "ResultBoxHandleArena::IsAlive",
+   "n": "IsAlive",
+   "s": "ResultBoxHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxHandleArena_IsAlive~9c506dcf97.html",
+   "d": "判断令牌是否存活。"
+  },
+  {
+   "t": "ResultBoxHandleArena::Release",
+   "n": "Release",
+   "s": "ResultBoxHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxHandleArena_Release~9469673892.html",
+   "d": "释放令牌并递增该槽代际。"
+  },
+  {
+   "t": "ResultBoxHandleArena::Active",
+   "n": "Active",
+   "s": "ResultBoxHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxHandleArena_Active~b2179b0394.html",
+   "d": "取得当前存活令牌数。"
+  },
+  {
+   "t": "ResultBoxHandleArena::Issued",
+   "n": "Issued",
+   "s": "ResultBoxHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxHandleArena_Issued~f95284436e.html",
+   "d": "取得累计发放令牌数。"
+  },
+  {
+   "t": "ResultBoxHandleArena::Clear",
+   "n": "Clear",
+   "s": "ResultBoxHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxHandleArena_Clear~8dc243c60c.html",
+   "d": "清空全部令牌并使既有令牌失效。"
+  },
+  {
+   "t": "ResultBoxJsonPathWriter",
+   "n": "ResultBoxJsonPathWriter",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ResultBoxJsonPathWriter~0f43be3371.html",
+   "d": "ResultBox 域的 ResultBoxJsonPathWriter：点分路径式 JSON 对象构建。"
+  },
+  {
+   "t": "ResultBoxJsonPathWriter::ResultBoxJsonPathWriter",
+   "n": "ResultBoxJsonPathWriter",
+   "s": "ResultBoxJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxJsonPathWriter_ResultBoxJsonPathWriter~37b90cd3e2.html",
+   "d": "构造空写入器。"
+  },
+  {
+   "t": "ResultBoxJsonPathWriter::MaxDepth",
+   "n": "MaxDepth",
+   "s": "ResultBoxJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxJsonPathWriter_MaxDepth~8e478d6e61.html",
+   "d": "取得路径段数上限。"
+  },
+  {
+   "t": "ResultBoxJsonPathWriter::Set",
+   "n": "Set",
+   "s": "ResultBoxJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxJsonPathWriter_Set~c4d3f307ad.html",
+   "d": "按点分路径写入一个值（如 \"user.profile.name\"）。"
+  },
+  {
+   "t": "ResultBoxJsonPathWriter::Value",
+   "n": "Value",
+   "s": "ResultBoxJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxJsonPathWriter_Value~1b564069ae.html",
+   "d": "取得当前构建的中立值。"
+  },
+  {
+   "t": "ResultBoxJsonPathWriter::ToJsonText",
+   "n": "ToJsonText",
+   "s": "ResultBoxJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxJsonPathWriter_ToJsonText~13928acdad.html",
+   "d": "序列化为 JSON 文本。"
+  },
+  {
+   "t": "ResultBoxJsonPathWriter::Clear",
+   "n": "Clear",
+   "s": "ResultBoxJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxJsonPathWriter_Clear~96fdc2d9c2.html",
+   "d": "清空写入器。"
+  },
+  {
+   "t": "ResultBoxCapabilityToken",
+   "n": "ResultBoxCapabilityToken",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ResultBoxCapabilityToken~b947efd734.html",
+   "d": "ResultBox 域的 ResultBoxCapabilityToken：能力令牌签发与校验。"
+  },
+  {
+   "t": "ResultBoxCapabilityToken::ResultBoxCapabilityToken",
+   "n": "ResultBoxCapabilityToken",
+   "s": "ResultBoxCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxCapabilityToken_ResultBoxCapabilityToken~ac3ef5ec2a.html",
+   "d": "构造空能力令牌表。"
+  },
+  {
+   "t": "ResultBoxCapabilityToken::MaxTokens",
+   "n": "MaxTokens",
+   "s": "ResultBoxCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxCapabilityToken_MaxTokens~54264c6287.html",
+   "d": "取得可签发的令牌数量上限。"
+  },
+  {
+   "t": "ResultBoxCapabilityToken::Grant",
+   "n": "Grant",
+   "s": "ResultBoxCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxCapabilityToken_Grant~5a4da43b8d.html",
+   "d": "为主体签发一个带能力位与过期时刻的令牌。"
+  },
+  {
+   "t": "ResultBoxCapabilityToken::Verify",
+   "n": "Verify",
+   "s": "ResultBoxCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxCapabilityToken_Verify~9fd3ee0c64.html",
+   "d": "校验令牌是否具备全部所需能力位且未过期。"
+  },
+  {
+   "t": "ResultBoxCapabilityToken::Revoke",
+   "n": "Revoke",
+   "s": "ResultBoxCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxCapabilityToken_Revoke~7abc5fec36.html",
+   "d": "撤销一个令牌。"
+  },
+  {
+   "t": "ResultBoxCapabilityToken::Active",
+   "n": "Active",
+   "s": "ResultBoxCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxCapabilityToken_Active~b3203b0d05.html",
+   "d": "取得当前有效令牌数（含过期未撤销者）。"
+  },
+  {
+   "t": "ResultBoxCapabilityToken::Clear",
+   "n": "Clear",
+   "s": "ResultBoxCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxCapabilityToken_Clear~2e349388cf.html",
+   "d": "清空全部令牌并递增代际。"
+  },
+  {
+   "t": "ResultBoxArgCoercer",
+   "n": "ResultBoxArgCoercer",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ResultBoxArgCoercer~657803660c.html",
+   "d": "ResultBox 域的 ResultBoxArgCoercer：参数宽松强转与溢出防护。"
+  },
+  {
+   "t": "ResultBoxArgCoercer::ResultBoxArgCoercer",
+   "n": "ResultBoxArgCoercer",
+   "s": "ResultBoxArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxArgCoercer_ResultBoxArgCoercer~3883f424ca.html",
+   "d": "构造参数强转器。"
+  },
+  {
+   "t": "ResultBoxArgCoercer::ToInteger",
+   "n": "ToInteger",
+   "s": "ResultBoxArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxArgCoercer_ToInteger~1f87481fb0.html",
+   "d": "把中立值转为整数（Integer 直取，Float/Boolean/String 安全转换）。"
+  },
+  {
+   "t": "ResultBoxArgCoercer::ToFloat",
+   "n": "ToFloat",
+   "s": "ResultBoxArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxArgCoercer_ToFloat~8290f746f8.html",
+   "d": "把中立值转为双精度浮点。"
+  },
+  {
+   "t": "ResultBoxArgCoercer::ToText",
+   "n": "ToText",
+   "s": "ResultBoxArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxArgCoercer_ToText~25b909e194.html",
+   "d": "把中立值转为文本（整数/浮点/布尔走紧凑格式，其余原样）。"
+  },
+  {
+   "t": "ResultBoxArgCoercer::MaxTextLength",
+   "n": "MaxTextLength",
+   "s": "ResultBoxArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxArgCoercer_MaxTextLength~b8b5e05608.html",
+   "d": "取得最大允许文本长度（数值转换的文本上限）。"
+  },
+  {
+   "t": "ResultBoxResultEnvelope",
+   "n": "ResultBoxResultEnvelope",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ResultBoxResultEnvelope~60b4553916.html",
+   "d": "ResultBox 域的 ResultBoxResultEnvelope：统一结果封套（ok / value / status / error）。"
+  },
+  {
+   "t": "ResultBoxResultEnvelope::ResultBoxResultEnvelope",
+   "n": "ResultBoxResultEnvelope",
+   "s": "ResultBoxResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxResultEnvelope_ResultBoxResultEnvelope~709147b39b.html",
+   "d": "构造空成功封套。"
+  },
+  {
+   "t": "ResultBoxResultEnvelope::Ok",
+   "n": "Ok",
+   "s": "ResultBoxResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxResultEnvelope_Ok~0a152d91d0.html",
+   "d": "构造成功封套。"
+  },
+  {
+   "t": "ResultBoxResultEnvelope::Fail",
+   "n": "Fail",
+   "s": "ResultBoxResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxResultEnvelope_Fail~7cc06707bc.html",
+   "d": "构造失败封套。"
+  },
+  {
+   "t": "ResultBoxResultEnvelope::FromError",
+   "n": "FromError",
+   "s": "ResultBoxResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxResultEnvelope_FromError~532cdaa3e7.html",
+   "d": "由 BridgeError 构造失败封套。"
+  },
+  {
+   "t": "ResultBoxResultEnvelope::IsOk",
+   "n": "IsOk",
+   "s": "ResultBoxResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxResultEnvelope_IsOk~b72e6ca6fa.html",
+   "d": "判断是否成功。"
+  },
+  {
+   "t": "ResultBoxResultEnvelope::Status",
+   "n": "Status",
+   "s": "ResultBoxResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxResultEnvelope_Status~013ee50c9b.html",
+   "d": "取得状态码。"
+  },
+  {
+   "t": "ResultBoxResultEnvelope::ErrorMessage",
+   "n": "ErrorMessage",
+   "s": "ResultBoxResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxResultEnvelope_ErrorMessage~56577d265e.html",
+   "d": "取得错误消息。"
+  },
+  {
+   "t": "ResultBoxResultEnvelope::Value",
+   "n": "Value",
+   "s": "ResultBoxResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxResultEnvelope_Value~c57fd98aa7.html",
+   "d": "取得结果值（失败时为 Null）。"
+  },
+  {
+   "t": "ResultBoxResultEnvelope::ToBridgeValue",
+   "n": "ToBridgeValue",
+   "s": "ResultBoxResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxResultEnvelope_ToBridgeValue~b4d7d9ed1b.html",
+   "d": "转换为统一的中立对象值（ok / value / status / error）。"
+  },
+  {
+   "t": "ResultBoxResultEnvelope::ToJsonText",
+   "n": "ToJsonText",
+   "s": "ResultBoxResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxResultEnvelope_ToJsonText~39a23bfc24.html",
+   "d": "序列化为 JSON 文本。"
+  },
+  {
+   "t": "ResultBoxRuntimeMetrics",
+   "n": "ResultBoxRuntimeMetrics",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ResultBoxRuntimeMetrics~c3ca3c5915.html",
+   "d": "ResultBox 域的 ResultBoxRuntimeMetrics：运行时零分配指标计数。"
+  },
+  {
+   "t": "ResultBoxRuntimeMetrics::Snapshot",
+   "n": "Snapshot",
+   "s": "ResultBoxRuntimeMetrics",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ResultBoxRuntimeMetrics_Snapshot~8a7cd6ebd5.html",
+   "d": "指标快照。"
+  },
+  {
+   "t": "ResultBoxRuntimeMetrics::Snapshot::calls",
+   "n": "calls",
+   "s": "ResultBoxRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ResultBoxRuntimeMetrics-Snapshot_calls~8c9b39d2cf.html",
+   "d": "累计调用次数。"
+  },
+  {
+   "t": "ResultBoxRuntimeMetrics::Snapshot::failures",
+   "n": "failures",
+   "s": "ResultBoxRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ResultBoxRuntimeMetrics-Snapshot_failures~8c73e352c9.html",
+   "d": "累计失败次数。"
+  },
+  {
+   "t": "ResultBoxRuntimeMetrics::Snapshot::rejects",
+   "n": "rejects",
+   "s": "ResultBoxRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ResultBoxRuntimeMetrics-Snapshot_rejects~6c199bc8f6.html",
+   "d": "累计拒绝次数。"
+  },
+  {
+   "t": "ResultBoxRuntimeMetrics::Snapshot::bytes",
+   "n": "bytes",
+   "s": "ResultBoxRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ResultBoxRuntimeMetrics-Snapshot_bytes~c191493b30.html",
+   "d": "累计传输字节数。"
+  },
+  {
+   "t": "ResultBoxRuntimeMetrics::ResultBoxRuntimeMetrics",
+   "n": "ResultBoxRuntimeMetrics",
+   "s": "ResultBoxRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxRuntimeMetrics_ResultBoxRuntimeMetrics~2de1c53546.html",
+   "d": "构造空计数器。"
+  },
+  {
+   "t": "ResultBoxRuntimeMetrics::OnCall",
+   "n": "OnCall",
+   "s": "ResultBoxRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxRuntimeMetrics_OnCall~35cb7e628a.html",
+   "d": "记录一次调用完成（不含被拒绝者）。"
+  },
+  {
+   "t": "ResultBoxRuntimeMetrics::OnReject",
+   "n": "OnReject",
+   "s": "ResultBoxRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxRuntimeMetrics_OnReject~c4726a8e36.html",
+   "d": "记录一次入口拒绝。"
+  },
+  {
+   "t": "ResultBoxRuntimeMetrics::Read",
+   "n": "Read",
+   "s": "ResultBoxRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxRuntimeMetrics_Read~9cf8c97426.html",
+   "d": "取得指标快照（零分配）。"
+  },
+  {
+   "t": "ResultBoxRuntimeMetrics::Reset",
+   "n": "Reset",
+   "s": "ResultBoxRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxRuntimeMetrics_Reset~4d83fcd213.html",
+   "d": "重置全部计数。"
+  },
+  {
+   "t": "ResultBoxBindingManifest",
+   "n": "ResultBoxBindingManifest",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ResultBoxBindingManifest~21d8b43a2e.html",
+   "d": "ResultBox 域的 ResultBoxBindingManifest：紧凑绑定清单与版本指纹。"
+  },
+  {
+   "t": "ResultBoxBindingManifest::ResultBoxBindingManifest",
+   "n": "ResultBoxBindingManifest",
+   "s": "ResultBoxBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxBindingManifest_ResultBoxBindingManifest~89295d37ea.html",
+   "d": "构造空清单。"
+  },
+  {
+   "t": "ResultBoxBindingManifest::MaxFunctions",
+   "n": "MaxFunctions",
+   "s": "ResultBoxBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxBindingManifest_MaxFunctions~d3f8e6b32c.html",
+   "d": "取得清单可容纳的函数数量上限。"
+  },
+  {
+   "t": "ResultBoxBindingManifest::Add",
+   "n": "Add",
+   "s": "ResultBoxBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxBindingManifest_Add~099f295452.html",
+   "d": "登记一个函数描述。"
+  },
+  {
+   "t": "ResultBoxBindingManifest::ToText",
+   "n": "ToText",
+   "s": "ResultBoxBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxBindingManifest_ToText~9912f0652f.html",
+   "d": "生成稳定的清单文本（按名称排序）。"
+  },
+  {
+   "t": "ResultBoxBindingManifest::Fingerprint",
+   "n": "Fingerprint",
+   "s": "ResultBoxBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxBindingManifest_Fingerprint~959a9f31e6.html",
+   "d": "计算清单文本的 64 位 FNV-1a 指纹（用于版本协商）。"
+  },
+  {
+   "t": "ResultBoxBindingManifest::Count",
+   "n": "Count",
+   "s": "ResultBoxBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxBindingManifest_Count~0aee0552d0.html",
+   "d": "取得清单函数数量。"
+  },
+  {
+   "t": "ResultBoxBindingManifest::Clear",
+   "n": "Clear",
+   "s": "ResultBoxBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ResultBoxBindingManifest_Clear~9aa936deb7.html",
+   "d": "清空清单。"
+  },
+  {
+   "t": "RuntimeStatCallTracer",
+   "n": "RuntimeStatCallTracer",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/RuntimeStatCallTracer~e306924ae1.html",
+   "d": "RuntimeStat 域的 RuntimeStatCallTracer：跨语言调用追踪与耗时统计。"
+  },
+  {
+   "t": "RuntimeStatCallTracer::Stats",
+   "n": "Stats",
+   "s": "RuntimeStatCallTracer",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/RuntimeStatCallTracer_Stats~5783add00d.html",
+   "d": "单个函数的调用统计。"
+  },
+  {
+   "t": "RuntimeStatCallTracer::Stats::calls",
+   "n": "calls",
+   "s": "RuntimeStatCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/RuntimeStatCallTracer-Stats_calls~8aa958e27f.html",
+   "d": "累计调用次数。"
+  },
+  {
+   "t": "RuntimeStatCallTracer::Stats::failures",
+   "n": "failures",
+   "s": "RuntimeStatCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/RuntimeStatCallTracer-Stats_failures~ce3bceae77.html",
+   "d": "累计失败次数。"
+  },
+  {
+   "t": "RuntimeStatCallTracer::Stats::totalNs",
+   "n": "totalNs",
+   "s": "RuntimeStatCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/RuntimeStatCallTracer-Stats_totalNs~3103c791cd.html",
+   "d": "累计耗时（纳秒）。"
+  },
+  {
+   "t": "RuntimeStatCallTracer::Stats::maxNs",
+   "n": "maxNs",
+   "s": "RuntimeStatCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/RuntimeStatCallTracer-Stats_maxNs~9fc34a8ef6.html",
+   "d": "单次最大耗时（纳秒）。"
+  },
+  {
+   "t": "RuntimeStatCallTracer::RuntimeStatCallTracer",
+   "n": "RuntimeStatCallTracer",
+   "s": "RuntimeStatCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatCallTracer_RuntimeStatCallTracer~7a5a057991.html",
+   "d": "构造空调用追踪器。"
+  },
+  {
+   "t": "RuntimeStatCallTracer::MaxFunctions",
+   "n": "MaxFunctions",
+   "s": "RuntimeStatCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatCallTracer_MaxFunctions~1a0e659b9e.html",
+   "d": "取得可追踪的函数数量上限。"
+  },
+  {
+   "t": "RuntimeStatCallTracer::Record",
+   "n": "Record",
+   "s": "RuntimeStatCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatCallTracer_Record~e3e67ced8b.html",
+   "d": "记录一次调用耗时与结果。"
+  },
+  {
+   "t": "RuntimeStatCallTracer::Query",
+   "n": "Query",
+   "s": "RuntimeStatCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatCallTracer_Query~59af71a03c.html",
+   "d": "查询某函数的统计。"
+  },
+  {
+   "t": "RuntimeStatCallTracer::TotalCalls",
+   "n": "TotalCalls",
+   "s": "RuntimeStatCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatCallTracer_TotalCalls~348c5e401a.html",
+   "d": "取得累计调用总数。"
+  },
+  {
+   "t": "RuntimeStatCallTracer::Count",
+   "n": "Count",
+   "s": "RuntimeStatCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatCallTracer_Count~85d69852fb.html",
+   "d": "取得已追踪的函数数量。"
+  },
+  {
+   "t": "RuntimeStatCallTracer::Clear",
+   "n": "Clear",
+   "s": "RuntimeStatCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatCallTracer_Clear~dfbdf07b2a.html",
+   "d": "清空全部追踪记录。"
+  },
+  {
+   "t": "RuntimeStatHandleArena",
+   "n": "RuntimeStatHandleArena",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/RuntimeStatHandleArena~301c8bef62.html",
+   "d": "RuntimeStat 域的 RuntimeStatHandleArena：批量不透明句柄竞技场。"
+  },
+  {
+   "t": "RuntimeStatHandleArena::RuntimeStatHandleArena",
+   "n": "RuntimeStatHandleArena",
+   "s": "RuntimeStatHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatHandleArena_RuntimeStatHandleArena~a4f5d1b1bc.html",
+   "d": "构造空句柄竞技场。"
+  },
+  {
+   "t": "RuntimeStatHandleArena::MaxHandles",
+   "n": "MaxHandles",
+   "s": "RuntimeStatHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatHandleArena_MaxHandles~f47e7a5610.html",
+   "d": "取得可管理的句柄总数上限。"
+  },
+  {
+   "t": "RuntimeStatHandleArena::Allocate",
+   "n": "Allocate",
+   "s": "RuntimeStatHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatHandleArena_Allocate~86047f9e5b.html",
+   "d": "一次分配一批不透明句柄（低 48 位槽号，高 16 位代际）。"
+  },
+  {
+   "t": "RuntimeStatHandleArena::IsAlive",
+   "n": "IsAlive",
+   "s": "RuntimeStatHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatHandleArena_IsAlive~5ff073ddf7.html",
+   "d": "判断令牌是否存活。"
+  },
+  {
+   "t": "RuntimeStatHandleArena::Release",
+   "n": "Release",
+   "s": "RuntimeStatHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatHandleArena_Release~4670aaf1e5.html",
+   "d": "释放令牌并递增该槽代际。"
+  },
+  {
+   "t": "RuntimeStatHandleArena::Active",
+   "n": "Active",
+   "s": "RuntimeStatHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatHandleArena_Active~7112cd7cee.html",
+   "d": "取得当前存活令牌数。"
+  },
+  {
+   "t": "RuntimeStatHandleArena::Issued",
+   "n": "Issued",
+   "s": "RuntimeStatHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatHandleArena_Issued~23f018a4b0.html",
+   "d": "取得累计发放令牌数。"
+  },
+  {
+   "t": "RuntimeStatHandleArena::Clear",
+   "n": "Clear",
+   "s": "RuntimeStatHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatHandleArena_Clear~ef4576437b.html",
+   "d": "清空全部令牌并使既有令牌失效。"
+  },
+  {
+   "t": "RuntimeStatJsonPathWriter",
+   "n": "RuntimeStatJsonPathWriter",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/RuntimeStatJsonPathWriter~75061bbf13.html",
+   "d": "RuntimeStat 域的 RuntimeStatJsonPathWriter：点分路径式 JSON 对象构建。"
+  },
+  {
+   "t": "RuntimeStatJsonPathWriter::RuntimeStatJsonPathWriter",
+   "n": "RuntimeStatJsonPathWriter",
+   "s": "RuntimeStatJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatJsonPathWriter_RuntimeStatJsonPathWriter~9146379d61.html",
+   "d": "构造空写入器。"
+  },
+  {
+   "t": "RuntimeStatJsonPathWriter::MaxDepth",
+   "n": "MaxDepth",
+   "s": "RuntimeStatJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatJsonPathWriter_MaxDepth~276da7510b.html",
+   "d": "取得路径段数上限。"
+  },
+  {
+   "t": "RuntimeStatJsonPathWriter::Set",
+   "n": "Set",
+   "s": "RuntimeStatJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatJsonPathWriter_Set~add23c196d.html",
+   "d": "按点分路径写入一个值（如 \"user.profile.name\"）。"
+  },
+  {
+   "t": "RuntimeStatJsonPathWriter::Value",
+   "n": "Value",
+   "s": "RuntimeStatJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatJsonPathWriter_Value~7b599c641b.html",
+   "d": "取得当前构建的中立值。"
+  },
+  {
+   "t": "RuntimeStatJsonPathWriter::ToJsonText",
+   "n": "ToJsonText",
+   "s": "RuntimeStatJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatJsonPathWriter_ToJsonText~5964911826.html",
+   "d": "序列化为 JSON 文本。"
+  },
+  {
+   "t": "RuntimeStatJsonPathWriter::Clear",
+   "n": "Clear",
+   "s": "RuntimeStatJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatJsonPathWriter_Clear~16748711f9.html",
+   "d": "清空写入器。"
+  },
+  {
+   "t": "RuntimeStatCapabilityToken",
+   "n": "RuntimeStatCapabilityToken",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/RuntimeStatCapabilityToken~ef447a6f33.html",
+   "d": "RuntimeStat 域的 RuntimeStatCapabilityToken：能力令牌签发与校验。"
+  },
+  {
+   "t": "RuntimeStatCapabilityToken::RuntimeStatCapabilityToken",
+   "n": "RuntimeStatCapabilityToken",
+   "s": "RuntimeStatCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatCapabilityToken_RuntimeStatCapabilityToken~84717e76b7.html",
+   "d": "构造空能力令牌表。"
+  },
+  {
+   "t": "RuntimeStatCapabilityToken::MaxTokens",
+   "n": "MaxTokens",
+   "s": "RuntimeStatCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatCapabilityToken_MaxTokens~3ce36916e3.html",
+   "d": "取得可签发的令牌数量上限。"
+  },
+  {
+   "t": "RuntimeStatCapabilityToken::Grant",
+   "n": "Grant",
+   "s": "RuntimeStatCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatCapabilityToken_Grant~f994f6ad78.html",
+   "d": "为主体签发一个带能力位与过期时刻的令牌。"
+  },
+  {
+   "t": "RuntimeStatCapabilityToken::Verify",
+   "n": "Verify",
+   "s": "RuntimeStatCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatCapabilityToken_Verify~a1cf5db5da.html",
+   "d": "校验令牌是否具备全部所需能力位且未过期。"
+  },
+  {
+   "t": "RuntimeStatCapabilityToken::Revoke",
+   "n": "Revoke",
+   "s": "RuntimeStatCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatCapabilityToken_Revoke~30a2b02816.html",
+   "d": "撤销一个令牌。"
+  },
+  {
+   "t": "RuntimeStatCapabilityToken::Active",
+   "n": "Active",
+   "s": "RuntimeStatCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatCapabilityToken_Active~156017cf25.html",
+   "d": "取得当前有效令牌数（含过期未撤销者）。"
+  },
+  {
+   "t": "RuntimeStatCapabilityToken::Clear",
+   "n": "Clear",
+   "s": "RuntimeStatCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatCapabilityToken_Clear~82c0a2d6af.html",
+   "d": "清空全部令牌并递增代际。"
+  },
+  {
+   "t": "RuntimeStatArgCoercer",
+   "n": "RuntimeStatArgCoercer",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/RuntimeStatArgCoercer~a3717d57a5.html",
+   "d": "RuntimeStat 域的 RuntimeStatArgCoercer：参数宽松强转与溢出防护。"
+  },
+  {
+   "t": "RuntimeStatArgCoercer::RuntimeStatArgCoercer",
+   "n": "RuntimeStatArgCoercer",
+   "s": "RuntimeStatArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatArgCoercer_RuntimeStatArgCoercer~6350f2303c.html",
+   "d": "构造参数强转器。"
+  },
+  {
+   "t": "RuntimeStatArgCoercer::ToInteger",
+   "n": "ToInteger",
+   "s": "RuntimeStatArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatArgCoercer_ToInteger~eaf8d02d3c.html",
+   "d": "把中立值转为整数（Integer 直取，Float/Boolean/String 安全转换）。"
+  },
+  {
+   "t": "RuntimeStatArgCoercer::ToFloat",
+   "n": "ToFloat",
+   "s": "RuntimeStatArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatArgCoercer_ToFloat~106c668930.html",
+   "d": "把中立值转为双精度浮点。"
+  },
+  {
+   "t": "RuntimeStatArgCoercer::ToText",
+   "n": "ToText",
+   "s": "RuntimeStatArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatArgCoercer_ToText~74509b7b23.html",
+   "d": "把中立值转为文本（整数/浮点/布尔走紧凑格式，其余原样）。"
+  },
+  {
+   "t": "RuntimeStatArgCoercer::MaxTextLength",
+   "n": "MaxTextLength",
+   "s": "RuntimeStatArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatArgCoercer_MaxTextLength~710e349f11.html",
+   "d": "取得最大允许文本长度（数值转换的文本上限）。"
+  },
+  {
+   "t": "RuntimeStatResultEnvelope",
+   "n": "RuntimeStatResultEnvelope",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/RuntimeStatResultEnvelope~c8db529f04.html",
+   "d": "RuntimeStat 域的 RuntimeStatResultEnvelope：统一结果封套（ok / value / status / error）。"
+  },
+  {
+   "t": "RuntimeStatResultEnvelope::RuntimeStatResultEnvelope",
+   "n": "RuntimeStatResultEnvelope",
+   "s": "RuntimeStatResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatResultEnvelope_RuntimeStatResultEnvelope~f5a69cae18.html",
+   "d": "构造空成功封套。"
+  },
+  {
+   "t": "RuntimeStatResultEnvelope::Ok",
+   "n": "Ok",
+   "s": "RuntimeStatResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatResultEnvelope_Ok~af822ba767.html",
+   "d": "构造成功封套。"
+  },
+  {
+   "t": "RuntimeStatResultEnvelope::Fail",
+   "n": "Fail",
+   "s": "RuntimeStatResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatResultEnvelope_Fail~a301109853.html",
+   "d": "构造失败封套。"
+  },
+  {
+   "t": "RuntimeStatResultEnvelope::FromError",
+   "n": "FromError",
+   "s": "RuntimeStatResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatResultEnvelope_FromError~34e6ff6798.html",
+   "d": "由 BridgeError 构造失败封套。"
+  },
+  {
+   "t": "RuntimeStatResultEnvelope::IsOk",
+   "n": "IsOk",
+   "s": "RuntimeStatResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatResultEnvelope_IsOk~507df6dea9.html",
+   "d": "判断是否成功。"
+  },
+  {
+   "t": "RuntimeStatResultEnvelope::Status",
+   "n": "Status",
+   "s": "RuntimeStatResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatResultEnvelope_Status~168b8e6130.html",
+   "d": "取得状态码。"
+  },
+  {
+   "t": "RuntimeStatResultEnvelope::ErrorMessage",
+   "n": "ErrorMessage",
+   "s": "RuntimeStatResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatResultEnvelope_ErrorMessage~7ef55cd57c.html",
+   "d": "取得错误消息。"
+  },
+  {
+   "t": "RuntimeStatResultEnvelope::Value",
+   "n": "Value",
+   "s": "RuntimeStatResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatResultEnvelope_Value~55a15e5ee7.html",
+   "d": "取得结果值（失败时为 Null）。"
+  },
+  {
+   "t": "RuntimeStatResultEnvelope::ToBridgeValue",
+   "n": "ToBridgeValue",
+   "s": "RuntimeStatResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatResultEnvelope_ToBridgeValue~6d5cf833fc.html",
+   "d": "转换为统一的中立对象值（ok / value / status / error）。"
+  },
+  {
+   "t": "RuntimeStatResultEnvelope::ToJsonText",
+   "n": "ToJsonText",
+   "s": "RuntimeStatResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatResultEnvelope_ToJsonText~5d9bdb3383.html",
+   "d": "序列化为 JSON 文本。"
+  },
+  {
+   "t": "RuntimeStatRuntimeMetrics",
+   "n": "RuntimeStatRuntimeMetrics",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/RuntimeStatRuntimeMetrics~5cc69daf03.html",
+   "d": "RuntimeStat 域的 RuntimeStatRuntimeMetrics：运行时零分配指标计数。"
+  },
+  {
+   "t": "RuntimeStatRuntimeMetrics::Snapshot",
+   "n": "Snapshot",
+   "s": "RuntimeStatRuntimeMetrics",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/RuntimeStatRuntimeMetrics_Snapshot~ee036d0039.html",
+   "d": "指标快照。"
+  },
+  {
+   "t": "RuntimeStatRuntimeMetrics::Snapshot::calls",
+   "n": "calls",
+   "s": "RuntimeStatRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/RuntimeStatRuntimeMetrics-Snapshot_calls~1463ddc265.html",
+   "d": "累计调用次数。"
+  },
+  {
+   "t": "RuntimeStatRuntimeMetrics::Snapshot::failures",
+   "n": "failures",
+   "s": "RuntimeStatRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/RuntimeStatRuntimeMetrics-Snapshot_failures~eaaeb36c52.html",
+   "d": "累计失败次数。"
+  },
+  {
+   "t": "RuntimeStatRuntimeMetrics::Snapshot::rejects",
+   "n": "rejects",
+   "s": "RuntimeStatRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/RuntimeStatRuntimeMetrics-Snapshot_rejects~9bde014899.html",
+   "d": "累计拒绝次数。"
+  },
+  {
+   "t": "RuntimeStatRuntimeMetrics::Snapshot::bytes",
+   "n": "bytes",
+   "s": "RuntimeStatRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/RuntimeStatRuntimeMetrics-Snapshot_bytes~2c3d7fe79d.html",
+   "d": "累计传输字节数。"
+  },
+  {
+   "t": "RuntimeStatRuntimeMetrics::RuntimeStatRuntimeMetrics",
+   "n": "RuntimeStatRuntimeMetrics",
+   "s": "RuntimeStatRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatRuntimeMetrics_RuntimeStatRuntimeMetrics~33124165e2.html",
+   "d": "构造空计数器。"
+  },
+  {
+   "t": "RuntimeStatRuntimeMetrics::OnCall",
+   "n": "OnCall",
+   "s": "RuntimeStatRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatRuntimeMetrics_OnCall~c07f25b5e3.html",
+   "d": "记录一次调用完成（不含被拒绝者）。"
+  },
+  {
+   "t": "RuntimeStatRuntimeMetrics::OnReject",
+   "n": "OnReject",
+   "s": "RuntimeStatRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatRuntimeMetrics_OnReject~b631474521.html",
+   "d": "记录一次入口拒绝。"
+  },
+  {
+   "t": "RuntimeStatRuntimeMetrics::Read",
+   "n": "Read",
+   "s": "RuntimeStatRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatRuntimeMetrics_Read~1f36abad91.html",
+   "d": "取得指标快照（零分配）。"
+  },
+  {
+   "t": "RuntimeStatRuntimeMetrics::Reset",
+   "n": "Reset",
+   "s": "RuntimeStatRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatRuntimeMetrics_Reset~a870cb6209.html",
+   "d": "重置全部计数。"
+  },
+  {
+   "t": "RuntimeStatBindingManifest",
+   "n": "RuntimeStatBindingManifest",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/RuntimeStatBindingManifest~c45a4d5ceb.html",
+   "d": "RuntimeStat 域的 RuntimeStatBindingManifest：紧凑绑定清单与版本指纹。"
+  },
+  {
+   "t": "RuntimeStatBindingManifest::RuntimeStatBindingManifest",
+   "n": "RuntimeStatBindingManifest",
+   "s": "RuntimeStatBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatBindingManifest_RuntimeStatBindingManifest~5517cdf058.html",
+   "d": "构造空清单。"
+  },
+  {
+   "t": "RuntimeStatBindingManifest::MaxFunctions",
+   "n": "MaxFunctions",
+   "s": "RuntimeStatBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatBindingManifest_MaxFunctions~bdbba0c429.html",
+   "d": "取得清单可容纳的函数数量上限。"
+  },
+  {
+   "t": "RuntimeStatBindingManifest::Add",
+   "n": "Add",
+   "s": "RuntimeStatBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatBindingManifest_Add~7660ea4230.html",
+   "d": "登记一个函数描述。"
+  },
+  {
+   "t": "RuntimeStatBindingManifest::ToText",
+   "n": "ToText",
+   "s": "RuntimeStatBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatBindingManifest_ToText~518679b920.html",
+   "d": "生成稳定的清单文本（按名称排序）。"
+  },
+  {
+   "t": "RuntimeStatBindingManifest::Fingerprint",
+   "n": "Fingerprint",
+   "s": "RuntimeStatBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatBindingManifest_Fingerprint~b1ad0978c1.html",
+   "d": "计算清单文本的 64 位 FNV-1a 指纹（用于版本协商）。"
+  },
+  {
+   "t": "RuntimeStatBindingManifest::Count",
+   "n": "Count",
+   "s": "RuntimeStatBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatBindingManifest_Count~fe7e9d7355.html",
+   "d": "取得清单函数数量。"
+  },
+  {
+   "t": "RuntimeStatBindingManifest::Clear",
+   "n": "Clear",
+   "s": "RuntimeStatBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/RuntimeStatBindingManifest_Clear~a6a5c1ffa3.html",
+   "d": "清空清单。"
+  },
+  {
+   "t": "ManifestSigCallTracer",
+   "n": "ManifestSigCallTracer",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ManifestSigCallTracer~abc29b0608.html",
+   "d": "ManifestSig 域的 ManifestSigCallTracer：跨语言调用追踪与耗时统计。"
+  },
+  {
+   "t": "ManifestSigCallTracer::Stats",
+   "n": "Stats",
+   "s": "ManifestSigCallTracer",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ManifestSigCallTracer_Stats~85191b36c6.html",
+   "d": "单个函数的调用统计。"
+  },
+  {
+   "t": "ManifestSigCallTracer::Stats::calls",
+   "n": "calls",
+   "s": "ManifestSigCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ManifestSigCallTracer-Stats_calls~d26b07a8d4.html",
+   "d": "累计调用次数。"
+  },
+  {
+   "t": "ManifestSigCallTracer::Stats::failures",
+   "n": "failures",
+   "s": "ManifestSigCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ManifestSigCallTracer-Stats_failures~35ba2b4f6d.html",
+   "d": "累计失败次数。"
+  },
+  {
+   "t": "ManifestSigCallTracer::Stats::totalNs",
+   "n": "totalNs",
+   "s": "ManifestSigCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ManifestSigCallTracer-Stats_totalNs~cf9e65618c.html",
+   "d": "累计耗时（纳秒）。"
+  },
+  {
+   "t": "ManifestSigCallTracer::Stats::maxNs",
+   "n": "maxNs",
+   "s": "ManifestSigCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ManifestSigCallTracer-Stats_maxNs~222696df6f.html",
+   "d": "单次最大耗时（纳秒）。"
+  },
+  {
+   "t": "ManifestSigCallTracer::ManifestSigCallTracer",
+   "n": "ManifestSigCallTracer",
+   "s": "ManifestSigCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigCallTracer_ManifestSigCallTracer~5b91ea953b.html",
+   "d": "构造空调用追踪器。"
+  },
+  {
+   "t": "ManifestSigCallTracer::MaxFunctions",
+   "n": "MaxFunctions",
+   "s": "ManifestSigCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigCallTracer_MaxFunctions~aedacf33d7.html",
+   "d": "取得可追踪的函数数量上限。"
+  },
+  {
+   "t": "ManifestSigCallTracer::Record",
+   "n": "Record",
+   "s": "ManifestSigCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigCallTracer_Record~209da5e6e1.html",
+   "d": "记录一次调用耗时与结果。"
+  },
+  {
+   "t": "ManifestSigCallTracer::Query",
+   "n": "Query",
+   "s": "ManifestSigCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigCallTracer_Query~fd4783c0c1.html",
+   "d": "查询某函数的统计。"
+  },
+  {
+   "t": "ManifestSigCallTracer::TotalCalls",
+   "n": "TotalCalls",
+   "s": "ManifestSigCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigCallTracer_TotalCalls~0155b7d00c.html",
+   "d": "取得累计调用总数。"
+  },
+  {
+   "t": "ManifestSigCallTracer::Count",
+   "n": "Count",
+   "s": "ManifestSigCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigCallTracer_Count~512c48c4ee.html",
+   "d": "取得已追踪的函数数量。"
+  },
+  {
+   "t": "ManifestSigCallTracer::Clear",
+   "n": "Clear",
+   "s": "ManifestSigCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigCallTracer_Clear~8f8eb567f8.html",
+   "d": "清空全部追踪记录。"
+  },
+  {
+   "t": "ManifestSigHandleArena",
+   "n": "ManifestSigHandleArena",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ManifestSigHandleArena~58a49ffbac.html",
+   "d": "ManifestSig 域的 ManifestSigHandleArena：批量不透明句柄竞技场。"
+  },
+  {
+   "t": "ManifestSigHandleArena::ManifestSigHandleArena",
+   "n": "ManifestSigHandleArena",
+   "s": "ManifestSigHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigHandleArena_ManifestSigHandleArena~7588ef8924.html",
+   "d": "构造空句柄竞技场。"
+  },
+  {
+   "t": "ManifestSigHandleArena::MaxHandles",
+   "n": "MaxHandles",
+   "s": "ManifestSigHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigHandleArena_MaxHandles~c499a0a8c4.html",
+   "d": "取得可管理的句柄总数上限。"
+  },
+  {
+   "t": "ManifestSigHandleArena::Allocate",
+   "n": "Allocate",
+   "s": "ManifestSigHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigHandleArena_Allocate~1640be16d8.html",
+   "d": "一次分配一批不透明句柄（低 48 位槽号，高 16 位代际）。"
+  },
+  {
+   "t": "ManifestSigHandleArena::IsAlive",
+   "n": "IsAlive",
+   "s": "ManifestSigHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigHandleArena_IsAlive~13c2156c87.html",
+   "d": "判断令牌是否存活。"
+  },
+  {
+   "t": "ManifestSigHandleArena::Release",
+   "n": "Release",
+   "s": "ManifestSigHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigHandleArena_Release~e450d5e440.html",
+   "d": "释放令牌并递增该槽代际。"
+  },
+  {
+   "t": "ManifestSigHandleArena::Active",
+   "n": "Active",
+   "s": "ManifestSigHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigHandleArena_Active~68bc734e0d.html",
+   "d": "取得当前存活令牌数。"
+  },
+  {
+   "t": "ManifestSigHandleArena::Issued",
+   "n": "Issued",
+   "s": "ManifestSigHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigHandleArena_Issued~7e2850e1aa.html",
+   "d": "取得累计发放令牌数。"
+  },
+  {
+   "t": "ManifestSigHandleArena::Clear",
+   "n": "Clear",
+   "s": "ManifestSigHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigHandleArena_Clear~b168ecb196.html",
+   "d": "清空全部令牌并使既有令牌失效。"
+  },
+  {
+   "t": "ManifestSigJsonPathWriter",
+   "n": "ManifestSigJsonPathWriter",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ManifestSigJsonPathWriter~eb2c26faa0.html",
+   "d": "ManifestSig 域的 ManifestSigJsonPathWriter：点分路径式 JSON 对象构建。"
+  },
+  {
+   "t": "ManifestSigJsonPathWriter::ManifestSigJsonPathWriter",
+   "n": "ManifestSigJsonPathWriter",
+   "s": "ManifestSigJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigJsonPathWriter_ManifestSigJsonPathWriter~73cce4c930.html",
+   "d": "构造空写入器。"
+  },
+  {
+   "t": "ManifestSigJsonPathWriter::MaxDepth",
+   "n": "MaxDepth",
+   "s": "ManifestSigJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigJsonPathWriter_MaxDepth~9c006cf4e9.html",
+   "d": "取得路径段数上限。"
+  },
+  {
+   "t": "ManifestSigJsonPathWriter::Set",
+   "n": "Set",
+   "s": "ManifestSigJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigJsonPathWriter_Set~39a80cdbea.html",
+   "d": "按点分路径写入一个值（如 \"user.profile.name\"）。"
+  },
+  {
+   "t": "ManifestSigJsonPathWriter::Value",
+   "n": "Value",
+   "s": "ManifestSigJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigJsonPathWriter_Value~3ee2bb97ea.html",
+   "d": "取得当前构建的中立值。"
+  },
+  {
+   "t": "ManifestSigJsonPathWriter::ToJsonText",
+   "n": "ToJsonText",
+   "s": "ManifestSigJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigJsonPathWriter_ToJsonText~b392433185.html",
+   "d": "序列化为 JSON 文本。"
+  },
+  {
+   "t": "ManifestSigJsonPathWriter::Clear",
+   "n": "Clear",
+   "s": "ManifestSigJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigJsonPathWriter_Clear~6e8bcfe9b5.html",
+   "d": "清空写入器。"
+  },
+  {
+   "t": "ManifestSigCapabilityToken",
+   "n": "ManifestSigCapabilityToken",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ManifestSigCapabilityToken~7dd36cf7c4.html",
+   "d": "ManifestSig 域的 ManifestSigCapabilityToken：能力令牌签发与校验。"
+  },
+  {
+   "t": "ManifestSigCapabilityToken::ManifestSigCapabilityToken",
+   "n": "ManifestSigCapabilityToken",
+   "s": "ManifestSigCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigCapabilityToken_ManifestSigCapabilityToken~06917a53b1.html",
+   "d": "构造空能力令牌表。"
+  },
+  {
+   "t": "ManifestSigCapabilityToken::MaxTokens",
+   "n": "MaxTokens",
+   "s": "ManifestSigCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigCapabilityToken_MaxTokens~d771ce1302.html",
+   "d": "取得可签发的令牌数量上限。"
+  },
+  {
+   "t": "ManifestSigCapabilityToken::Grant",
+   "n": "Grant",
+   "s": "ManifestSigCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigCapabilityToken_Grant~30c1adbf72.html",
+   "d": "为主体签发一个带能力位与过期时刻的令牌。"
+  },
+  {
+   "t": "ManifestSigCapabilityToken::Verify",
+   "n": "Verify",
+   "s": "ManifestSigCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigCapabilityToken_Verify~073058161b.html",
+   "d": "校验令牌是否具备全部所需能力位且未过期。"
+  },
+  {
+   "t": "ManifestSigCapabilityToken::Revoke",
+   "n": "Revoke",
+   "s": "ManifestSigCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigCapabilityToken_Revoke~e831fe01a7.html",
+   "d": "撤销一个令牌。"
+  },
+  {
+   "t": "ManifestSigCapabilityToken::Active",
+   "n": "Active",
+   "s": "ManifestSigCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigCapabilityToken_Active~de89965a61.html",
+   "d": "取得当前有效令牌数（含过期未撤销者）。"
+  },
+  {
+   "t": "ManifestSigCapabilityToken::Clear",
+   "n": "Clear",
+   "s": "ManifestSigCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigCapabilityToken_Clear~2bf059790f.html",
+   "d": "清空全部令牌并递增代际。"
+  },
+  {
+   "t": "ManifestSigArgCoercer",
+   "n": "ManifestSigArgCoercer",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ManifestSigArgCoercer~2223df2422.html",
+   "d": "ManifestSig 域的 ManifestSigArgCoercer：参数宽松强转与溢出防护。"
+  },
+  {
+   "t": "ManifestSigArgCoercer::ManifestSigArgCoercer",
+   "n": "ManifestSigArgCoercer",
+   "s": "ManifestSigArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigArgCoercer_ManifestSigArgCoercer~0a1a1e2305.html",
+   "d": "构造参数强转器。"
+  },
+  {
+   "t": "ManifestSigArgCoercer::ToInteger",
+   "n": "ToInteger",
+   "s": "ManifestSigArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigArgCoercer_ToInteger~e05d7ee98e.html",
+   "d": "把中立值转为整数（Integer 直取，Float/Boolean/String 安全转换）。"
+  },
+  {
+   "t": "ManifestSigArgCoercer::ToFloat",
+   "n": "ToFloat",
+   "s": "ManifestSigArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigArgCoercer_ToFloat~ae997f8396.html",
+   "d": "把中立值转为双精度浮点。"
+  },
+  {
+   "t": "ManifestSigArgCoercer::ToText",
+   "n": "ToText",
+   "s": "ManifestSigArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigArgCoercer_ToText~a9ac20f12f.html",
+   "d": "把中立值转为文本（整数/浮点/布尔走紧凑格式，其余原样）。"
+  },
+  {
+   "t": "ManifestSigArgCoercer::MaxTextLength",
+   "n": "MaxTextLength",
+   "s": "ManifestSigArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigArgCoercer_MaxTextLength~5bfade1718.html",
+   "d": "取得最大允许文本长度（数值转换的文本上限）。"
+  },
+  {
+   "t": "ManifestSigResultEnvelope",
+   "n": "ManifestSigResultEnvelope",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ManifestSigResultEnvelope~a9c7d8d70b.html",
+   "d": "ManifestSig 域的 ManifestSigResultEnvelope：统一结果封套（ok / value / status / error）。"
+  },
+  {
+   "t": "ManifestSigResultEnvelope::ManifestSigResultEnvelope",
+   "n": "ManifestSigResultEnvelope",
+   "s": "ManifestSigResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigResultEnvelope_ManifestSigResultEnvelope~4a3ede833e.html",
+   "d": "构造空成功封套。"
+  },
+  {
+   "t": "ManifestSigResultEnvelope::Ok",
+   "n": "Ok",
+   "s": "ManifestSigResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigResultEnvelope_Ok~36c3576563.html",
+   "d": "构造成功封套。"
+  },
+  {
+   "t": "ManifestSigResultEnvelope::Fail",
+   "n": "Fail",
+   "s": "ManifestSigResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigResultEnvelope_Fail~2cd5a59b1a.html",
+   "d": "构造失败封套。"
+  },
+  {
+   "t": "ManifestSigResultEnvelope::FromError",
+   "n": "FromError",
+   "s": "ManifestSigResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigResultEnvelope_FromError~f6ae50b966.html",
+   "d": "由 BridgeError 构造失败封套。"
+  },
+  {
+   "t": "ManifestSigResultEnvelope::IsOk",
+   "n": "IsOk",
+   "s": "ManifestSigResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigResultEnvelope_IsOk~ecd8604378.html",
+   "d": "判断是否成功。"
+  },
+  {
+   "t": "ManifestSigResultEnvelope::Status",
+   "n": "Status",
+   "s": "ManifestSigResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigResultEnvelope_Status~aa6511dbc6.html",
+   "d": "取得状态码。"
+  },
+  {
+   "t": "ManifestSigResultEnvelope::ErrorMessage",
+   "n": "ErrorMessage",
+   "s": "ManifestSigResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigResultEnvelope_ErrorMessage~072c76ab1a.html",
+   "d": "取得错误消息。"
+  },
+  {
+   "t": "ManifestSigResultEnvelope::Value",
+   "n": "Value",
+   "s": "ManifestSigResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigResultEnvelope_Value~34b6a7771a.html",
+   "d": "取得结果值（失败时为 Null）。"
+  },
+  {
+   "t": "ManifestSigResultEnvelope::ToBridgeValue",
+   "n": "ToBridgeValue",
+   "s": "ManifestSigResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigResultEnvelope_ToBridgeValue~9d28a86fac.html",
+   "d": "转换为统一的中立对象值（ok / value / status / error）。"
+  },
+  {
+   "t": "ManifestSigResultEnvelope::ToJsonText",
+   "n": "ToJsonText",
+   "s": "ManifestSigResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigResultEnvelope_ToJsonText~6b32aa1267.html",
+   "d": "序列化为 JSON 文本。"
+  },
+  {
+   "t": "ManifestSigRuntimeMetrics",
+   "n": "ManifestSigRuntimeMetrics",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ManifestSigRuntimeMetrics~5ceac28158.html",
+   "d": "ManifestSig 域的 ManifestSigRuntimeMetrics：运行时零分配指标计数。"
+  },
+  {
+   "t": "ManifestSigRuntimeMetrics::Snapshot",
+   "n": "Snapshot",
+   "s": "ManifestSigRuntimeMetrics",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ManifestSigRuntimeMetrics_Snapshot~f0b761e5b8.html",
+   "d": "指标快照。"
+  },
+  {
+   "t": "ManifestSigRuntimeMetrics::Snapshot::calls",
+   "n": "calls",
+   "s": "ManifestSigRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ManifestSigRuntimeMetrics-Snapshot_calls~40e104d24f.html",
+   "d": "累计调用次数。"
+  },
+  {
+   "t": "ManifestSigRuntimeMetrics::Snapshot::failures",
+   "n": "failures",
+   "s": "ManifestSigRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ManifestSigRuntimeMetrics-Snapshot_failures~9561eb33aa.html",
+   "d": "累计失败次数。"
+  },
+  {
+   "t": "ManifestSigRuntimeMetrics::Snapshot::rejects",
+   "n": "rejects",
+   "s": "ManifestSigRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ManifestSigRuntimeMetrics-Snapshot_rejects~4542d50f05.html",
+   "d": "累计拒绝次数。"
+  },
+  {
+   "t": "ManifestSigRuntimeMetrics::Snapshot::bytes",
+   "n": "bytes",
+   "s": "ManifestSigRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ManifestSigRuntimeMetrics-Snapshot_bytes~26ebb4690b.html",
+   "d": "累计传输字节数。"
+  },
+  {
+   "t": "ManifestSigRuntimeMetrics::ManifestSigRuntimeMetrics",
+   "n": "ManifestSigRuntimeMetrics",
+   "s": "ManifestSigRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigRuntimeMetrics_ManifestSigRuntimeMetrics~e246f23f69.html",
+   "d": "构造空计数器。"
+  },
+  {
+   "t": "ManifestSigRuntimeMetrics::OnCall",
+   "n": "OnCall",
+   "s": "ManifestSigRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigRuntimeMetrics_OnCall~a0a04710b9.html",
+   "d": "记录一次调用完成（不含被拒绝者）。"
+  },
+  {
+   "t": "ManifestSigRuntimeMetrics::OnReject",
+   "n": "OnReject",
+   "s": "ManifestSigRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigRuntimeMetrics_OnReject~2e13eb472e.html",
+   "d": "记录一次入口拒绝。"
+  },
+  {
+   "t": "ManifestSigRuntimeMetrics::Read",
+   "n": "Read",
+   "s": "ManifestSigRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigRuntimeMetrics_Read~d62050b5e3.html",
+   "d": "取得指标快照（零分配）。"
+  },
+  {
+   "t": "ManifestSigRuntimeMetrics::Reset",
+   "n": "Reset",
+   "s": "ManifestSigRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigRuntimeMetrics_Reset~faba562335.html",
+   "d": "重置全部计数。"
+  },
+  {
+   "t": "ManifestSigBindingManifest",
+   "n": "ManifestSigBindingManifest",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ManifestSigBindingManifest~c9297e18da.html",
+   "d": "ManifestSig 域的 ManifestSigBindingManifest：紧凑绑定清单与版本指纹。"
+  },
+  {
+   "t": "ManifestSigBindingManifest::ManifestSigBindingManifest",
+   "n": "ManifestSigBindingManifest",
+   "s": "ManifestSigBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigBindingManifest_ManifestSigBindingManifest~0c452fa7fd.html",
+   "d": "构造空清单。"
+  },
+  {
+   "t": "ManifestSigBindingManifest::MaxFunctions",
+   "n": "MaxFunctions",
+   "s": "ManifestSigBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigBindingManifest_MaxFunctions~d0ae100c07.html",
+   "d": "取得清单可容纳的函数数量上限。"
+  },
+  {
+   "t": "ManifestSigBindingManifest::Add",
+   "n": "Add",
+   "s": "ManifestSigBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigBindingManifest_Add~3d7faf4d14.html",
+   "d": "登记一个函数描述。"
+  },
+  {
+   "t": "ManifestSigBindingManifest::ToText",
+   "n": "ToText",
+   "s": "ManifestSigBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigBindingManifest_ToText~0825849516.html",
+   "d": "生成稳定的清单文本（按名称排序）。"
+  },
+  {
+   "t": "ManifestSigBindingManifest::Fingerprint",
+   "n": "Fingerprint",
+   "s": "ManifestSigBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigBindingManifest_Fingerprint~0dce4b59e7.html",
+   "d": "计算清单文本的 64 位 FNV-1a 指纹（用于版本协商）。"
+  },
+  {
+   "t": "ManifestSigBindingManifest::Count",
+   "n": "Count",
+   "s": "ManifestSigBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigBindingManifest_Count~7aebd5884e.html",
+   "d": "取得清单函数数量。"
+  },
+  {
+   "t": "ManifestSigBindingManifest::Clear",
+   "n": "Clear",
+   "s": "ManifestSigBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ManifestSigBindingManifest_Clear~176f2e5540.html",
+   "d": "清空清单。"
+  },
+  {
+   "t": "HostProbeCallTracer",
+   "n": "HostProbeCallTracer",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/HostProbeCallTracer~b384431e5e.html",
+   "d": "HostProbe 域的 HostProbeCallTracer：跨语言调用追踪与耗时统计。"
+  },
+  {
+   "t": "HostProbeCallTracer::Stats",
+   "n": "Stats",
+   "s": "HostProbeCallTracer",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/HostProbeCallTracer_Stats~b9b8610df8.html",
+   "d": "单个函数的调用统计。"
+  },
+  {
+   "t": "HostProbeCallTracer::Stats::calls",
+   "n": "calls",
+   "s": "HostProbeCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/HostProbeCallTracer-Stats_calls~e93f56a74e.html",
+   "d": "累计调用次数。"
+  },
+  {
+   "t": "HostProbeCallTracer::Stats::failures",
+   "n": "failures",
+   "s": "HostProbeCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/HostProbeCallTracer-Stats_failures~01f777848c.html",
+   "d": "累计失败次数。"
+  },
+  {
+   "t": "HostProbeCallTracer::Stats::totalNs",
+   "n": "totalNs",
+   "s": "HostProbeCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/HostProbeCallTracer-Stats_totalNs~e4628028ea.html",
+   "d": "累计耗时（纳秒）。"
+  },
+  {
+   "t": "HostProbeCallTracer::Stats::maxNs",
+   "n": "maxNs",
+   "s": "HostProbeCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/HostProbeCallTracer-Stats_maxNs~d4341485c7.html",
+   "d": "单次最大耗时（纳秒）。"
+  },
+  {
+   "t": "HostProbeCallTracer::HostProbeCallTracer",
+   "n": "HostProbeCallTracer",
+   "s": "HostProbeCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeCallTracer_HostProbeCallTracer~1ca438aa18.html",
+   "d": "构造空调用追踪器。"
+  },
+  {
+   "t": "HostProbeCallTracer::MaxFunctions",
+   "n": "MaxFunctions",
+   "s": "HostProbeCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeCallTracer_MaxFunctions~cc3cd3b7d7.html",
+   "d": "取得可追踪的函数数量上限。"
+  },
+  {
+   "t": "HostProbeCallTracer::Record",
+   "n": "Record",
+   "s": "HostProbeCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeCallTracer_Record~53b381f1f8.html",
+   "d": "记录一次调用耗时与结果。"
+  },
+  {
+   "t": "HostProbeCallTracer::Query",
+   "n": "Query",
+   "s": "HostProbeCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeCallTracer_Query~5441dc84a3.html",
+   "d": "查询某函数的统计。"
+  },
+  {
+   "t": "HostProbeCallTracer::TotalCalls",
+   "n": "TotalCalls",
+   "s": "HostProbeCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeCallTracer_TotalCalls~7dcc5593f4.html",
+   "d": "取得累计调用总数。"
+  },
+  {
+   "t": "HostProbeCallTracer::Count",
+   "n": "Count",
+   "s": "HostProbeCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeCallTracer_Count~1d4de249c7.html",
+   "d": "取得已追踪的函数数量。"
+  },
+  {
+   "t": "HostProbeCallTracer::Clear",
+   "n": "Clear",
+   "s": "HostProbeCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeCallTracer_Clear~b7d9d1a7f1.html",
+   "d": "清空全部追踪记录。"
+  },
+  {
+   "t": "HostProbeHandleArena",
+   "n": "HostProbeHandleArena",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/HostProbeHandleArena~3d29ae5659.html",
+   "d": "HostProbe 域的 HostProbeHandleArena：批量不透明句柄竞技场。"
+  },
+  {
+   "t": "HostProbeHandleArena::HostProbeHandleArena",
+   "n": "HostProbeHandleArena",
+   "s": "HostProbeHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeHandleArena_HostProbeHandleArena~d39d72374e.html",
+   "d": "构造空句柄竞技场。"
+  },
+  {
+   "t": "HostProbeHandleArena::MaxHandles",
+   "n": "MaxHandles",
+   "s": "HostProbeHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeHandleArena_MaxHandles~db938cf921.html",
+   "d": "取得可管理的句柄总数上限。"
+  },
+  {
+   "t": "HostProbeHandleArena::Allocate",
+   "n": "Allocate",
+   "s": "HostProbeHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeHandleArena_Allocate~c7d7d33e0d.html",
+   "d": "一次分配一批不透明句柄（低 48 位槽号，高 16 位代际）。"
+  },
+  {
+   "t": "HostProbeHandleArena::IsAlive",
+   "n": "IsAlive",
+   "s": "HostProbeHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeHandleArena_IsAlive~6eae26cc60.html",
+   "d": "判断令牌是否存活。"
+  },
+  {
+   "t": "HostProbeHandleArena::Release",
+   "n": "Release",
+   "s": "HostProbeHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeHandleArena_Release~439ea676b7.html",
+   "d": "释放令牌并递增该槽代际。"
+  },
+  {
+   "t": "HostProbeHandleArena::Active",
+   "n": "Active",
+   "s": "HostProbeHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeHandleArena_Active~a3e485384b.html",
+   "d": "取得当前存活令牌数。"
+  },
+  {
+   "t": "HostProbeHandleArena::Issued",
+   "n": "Issued",
+   "s": "HostProbeHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeHandleArena_Issued~7d83d07097.html",
+   "d": "取得累计发放令牌数。"
+  },
+  {
+   "t": "HostProbeHandleArena::Clear",
+   "n": "Clear",
+   "s": "HostProbeHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeHandleArena_Clear~6152e0923a.html",
+   "d": "清空全部令牌并使既有令牌失效。"
+  },
+  {
+   "t": "HostProbeJsonPathWriter",
+   "n": "HostProbeJsonPathWriter",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/HostProbeJsonPathWriter~0ac8889c8b.html",
+   "d": "HostProbe 域的 HostProbeJsonPathWriter：点分路径式 JSON 对象构建。"
+  },
+  {
+   "t": "HostProbeJsonPathWriter::HostProbeJsonPathWriter",
+   "n": "HostProbeJsonPathWriter",
+   "s": "HostProbeJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeJsonPathWriter_HostProbeJsonPathWriter~681ff8bde7.html",
+   "d": "构造空写入器。"
+  },
+  {
+   "t": "HostProbeJsonPathWriter::MaxDepth",
+   "n": "MaxDepth",
+   "s": "HostProbeJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeJsonPathWriter_MaxDepth~27d31c02d7.html",
+   "d": "取得路径段数上限。"
+  },
+  {
+   "t": "HostProbeJsonPathWriter::Set",
+   "n": "Set",
+   "s": "HostProbeJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeJsonPathWriter_Set~0ce60b5f6d.html",
+   "d": "按点分路径写入一个值（如 \"user.profile.name\"）。"
+  },
+  {
+   "t": "HostProbeJsonPathWriter::Value",
+   "n": "Value",
+   "s": "HostProbeJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeJsonPathWriter_Value~f08094ff9c.html",
+   "d": "取得当前构建的中立值。"
+  },
+  {
+   "t": "HostProbeJsonPathWriter::ToJsonText",
+   "n": "ToJsonText",
+   "s": "HostProbeJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeJsonPathWriter_ToJsonText~7dd626711b.html",
+   "d": "序列化为 JSON 文本。"
+  },
+  {
+   "t": "HostProbeJsonPathWriter::Clear",
+   "n": "Clear",
+   "s": "HostProbeJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeJsonPathWriter_Clear~daa38fd483.html",
+   "d": "清空写入器。"
+  },
+  {
+   "t": "HostProbeCapabilityToken",
+   "n": "HostProbeCapabilityToken",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/HostProbeCapabilityToken~28ae17daa9.html",
+   "d": "HostProbe 域的 HostProbeCapabilityToken：能力令牌签发与校验。"
+  },
+  {
+   "t": "HostProbeCapabilityToken::HostProbeCapabilityToken",
+   "n": "HostProbeCapabilityToken",
+   "s": "HostProbeCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeCapabilityToken_HostProbeCapabilityToken~97ede8344c.html",
+   "d": "构造空能力令牌表。"
+  },
+  {
+   "t": "HostProbeCapabilityToken::MaxTokens",
+   "n": "MaxTokens",
+   "s": "HostProbeCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeCapabilityToken_MaxTokens~6654602d60.html",
+   "d": "取得可签发的令牌数量上限。"
+  },
+  {
+   "t": "HostProbeCapabilityToken::Grant",
+   "n": "Grant",
+   "s": "HostProbeCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeCapabilityToken_Grant~27bbeff495.html",
+   "d": "为主体签发一个带能力位与过期时刻的令牌。"
+  },
+  {
+   "t": "HostProbeCapabilityToken::Verify",
+   "n": "Verify",
+   "s": "HostProbeCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeCapabilityToken_Verify~7e5711f7c0.html",
+   "d": "校验令牌是否具备全部所需能力位且未过期。"
+  },
+  {
+   "t": "HostProbeCapabilityToken::Revoke",
+   "n": "Revoke",
+   "s": "HostProbeCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeCapabilityToken_Revoke~c5e281d7ec.html",
+   "d": "撤销一个令牌。"
+  },
+  {
+   "t": "HostProbeCapabilityToken::Active",
+   "n": "Active",
+   "s": "HostProbeCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeCapabilityToken_Active~78862d7e63.html",
+   "d": "取得当前有效令牌数（含过期未撤销者）。"
+  },
+  {
+   "t": "HostProbeCapabilityToken::Clear",
+   "n": "Clear",
+   "s": "HostProbeCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeCapabilityToken_Clear~dd0524fca2.html",
+   "d": "清空全部令牌并递增代际。"
+  },
+  {
+   "t": "HostProbeArgCoercer",
+   "n": "HostProbeArgCoercer",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/HostProbeArgCoercer~63e0b9f03f.html",
+   "d": "HostProbe 域的 HostProbeArgCoercer：参数宽松强转与溢出防护。"
+  },
+  {
+   "t": "HostProbeArgCoercer::HostProbeArgCoercer",
+   "n": "HostProbeArgCoercer",
+   "s": "HostProbeArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeArgCoercer_HostProbeArgCoercer~22de080511.html",
+   "d": "构造参数强转器。"
+  },
+  {
+   "t": "HostProbeArgCoercer::ToInteger",
+   "n": "ToInteger",
+   "s": "HostProbeArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeArgCoercer_ToInteger~e3a2622d71.html",
+   "d": "把中立值转为整数（Integer 直取，Float/Boolean/String 安全转换）。"
+  },
+  {
+   "t": "HostProbeArgCoercer::ToFloat",
+   "n": "ToFloat",
+   "s": "HostProbeArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeArgCoercer_ToFloat~16c6a0d3fa.html",
+   "d": "把中立值转为双精度浮点。"
+  },
+  {
+   "t": "HostProbeArgCoercer::ToText",
+   "n": "ToText",
+   "s": "HostProbeArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeArgCoercer_ToText~5ef1dd549c.html",
+   "d": "把中立值转为文本（整数/浮点/布尔走紧凑格式，其余原样）。"
+  },
+  {
+   "t": "HostProbeArgCoercer::MaxTextLength",
+   "n": "MaxTextLength",
+   "s": "HostProbeArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeArgCoercer_MaxTextLength~15e5ffca3a.html",
+   "d": "取得最大允许文本长度（数值转换的文本上限）。"
+  },
+  {
+   "t": "HostProbeResultEnvelope",
+   "n": "HostProbeResultEnvelope",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/HostProbeResultEnvelope~dc1e223baa.html",
+   "d": "HostProbe 域的 HostProbeResultEnvelope：统一结果封套（ok / value / status / error）。"
+  },
+  {
+   "t": "HostProbeResultEnvelope::HostProbeResultEnvelope",
+   "n": "HostProbeResultEnvelope",
+   "s": "HostProbeResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeResultEnvelope_HostProbeResultEnvelope~f675dea286.html",
+   "d": "构造空成功封套。"
+  },
+  {
+   "t": "HostProbeResultEnvelope::Ok",
+   "n": "Ok",
+   "s": "HostProbeResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeResultEnvelope_Ok~3a051a193c.html",
+   "d": "构造成功封套。"
+  },
+  {
+   "t": "HostProbeResultEnvelope::Fail",
+   "n": "Fail",
+   "s": "HostProbeResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeResultEnvelope_Fail~49cb6191f3.html",
+   "d": "构造失败封套。"
+  },
+  {
+   "t": "HostProbeResultEnvelope::FromError",
+   "n": "FromError",
+   "s": "HostProbeResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeResultEnvelope_FromError~7f83c2ae81.html",
+   "d": "由 BridgeError 构造失败封套。"
+  },
+  {
+   "t": "HostProbeResultEnvelope::IsOk",
+   "n": "IsOk",
+   "s": "HostProbeResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeResultEnvelope_IsOk~fb473a19e5.html",
+   "d": "判断是否成功。"
+  },
+  {
+   "t": "HostProbeResultEnvelope::Status",
+   "n": "Status",
+   "s": "HostProbeResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeResultEnvelope_Status~b1b9a92080.html",
+   "d": "取得状态码。"
+  },
+  {
+   "t": "HostProbeResultEnvelope::ErrorMessage",
+   "n": "ErrorMessage",
+   "s": "HostProbeResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeResultEnvelope_ErrorMessage~496a6f8a00.html",
+   "d": "取得错误消息。"
+  },
+  {
+   "t": "HostProbeResultEnvelope::Value",
+   "n": "Value",
+   "s": "HostProbeResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeResultEnvelope_Value~adf55193c8.html",
+   "d": "取得结果值（失败时为 Null）。"
+  },
+  {
+   "t": "HostProbeResultEnvelope::ToBridgeValue",
+   "n": "ToBridgeValue",
+   "s": "HostProbeResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeResultEnvelope_ToBridgeValue~f87817a7d1.html",
+   "d": "转换为统一的中立对象值（ok / value / status / error）。"
+  },
+  {
+   "t": "HostProbeResultEnvelope::ToJsonText",
+   "n": "ToJsonText",
+   "s": "HostProbeResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeResultEnvelope_ToJsonText~f9fcb2b0b1.html",
+   "d": "序列化为 JSON 文本。"
+  },
+  {
+   "t": "HostProbeRuntimeMetrics",
+   "n": "HostProbeRuntimeMetrics",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/HostProbeRuntimeMetrics~524e142764.html",
+   "d": "HostProbe 域的 HostProbeRuntimeMetrics：运行时零分配指标计数。"
+  },
+  {
+   "t": "HostProbeRuntimeMetrics::Snapshot",
+   "n": "Snapshot",
+   "s": "HostProbeRuntimeMetrics",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/HostProbeRuntimeMetrics_Snapshot~3e648b33e9.html",
+   "d": "指标快照。"
+  },
+  {
+   "t": "HostProbeRuntimeMetrics::Snapshot::calls",
+   "n": "calls",
+   "s": "HostProbeRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/HostProbeRuntimeMetrics-Snapshot_calls~b4cdd76f76.html",
+   "d": "累计调用次数。"
+  },
+  {
+   "t": "HostProbeRuntimeMetrics::Snapshot::failures",
+   "n": "failures",
+   "s": "HostProbeRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/HostProbeRuntimeMetrics-Snapshot_failures~016404ca85.html",
+   "d": "累计失败次数。"
+  },
+  {
+   "t": "HostProbeRuntimeMetrics::Snapshot::rejects",
+   "n": "rejects",
+   "s": "HostProbeRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/HostProbeRuntimeMetrics-Snapshot_rejects~cea3e6f756.html",
+   "d": "累计拒绝次数。"
+  },
+  {
+   "t": "HostProbeRuntimeMetrics::Snapshot::bytes",
+   "n": "bytes",
+   "s": "HostProbeRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/HostProbeRuntimeMetrics-Snapshot_bytes~220daecdf8.html",
+   "d": "累计传输字节数。"
+  },
+  {
+   "t": "HostProbeRuntimeMetrics::HostProbeRuntimeMetrics",
+   "n": "HostProbeRuntimeMetrics",
+   "s": "HostProbeRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeRuntimeMetrics_HostProbeRuntimeMetrics~2efd7980e5.html",
+   "d": "构造空计数器。"
+  },
+  {
+   "t": "HostProbeRuntimeMetrics::OnCall",
+   "n": "OnCall",
+   "s": "HostProbeRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeRuntimeMetrics_OnCall~6da179a1c1.html",
+   "d": "记录一次调用完成（不含被拒绝者）。"
+  },
+  {
+   "t": "HostProbeRuntimeMetrics::OnReject",
+   "n": "OnReject",
+   "s": "HostProbeRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeRuntimeMetrics_OnReject~d74685f1b4.html",
+   "d": "记录一次入口拒绝。"
+  },
+  {
+   "t": "HostProbeRuntimeMetrics::Read",
+   "n": "Read",
+   "s": "HostProbeRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeRuntimeMetrics_Read~9911638544.html",
+   "d": "取得指标快照（零分配）。"
+  },
+  {
+   "t": "HostProbeRuntimeMetrics::Reset",
+   "n": "Reset",
+   "s": "HostProbeRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeRuntimeMetrics_Reset~7432dde7d6.html",
+   "d": "重置全部计数。"
+  },
+  {
+   "t": "HostProbeBindingManifest",
+   "n": "HostProbeBindingManifest",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/HostProbeBindingManifest~04c15f3fa8.html",
+   "d": "HostProbe 域的 HostProbeBindingManifest：紧凑绑定清单与版本指纹。"
+  },
+  {
+   "t": "HostProbeBindingManifest::HostProbeBindingManifest",
+   "n": "HostProbeBindingManifest",
+   "s": "HostProbeBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeBindingManifest_HostProbeBindingManifest~e22aee3189.html",
+   "d": "构造空清单。"
+  },
+  {
+   "t": "HostProbeBindingManifest::MaxFunctions",
+   "n": "MaxFunctions",
+   "s": "HostProbeBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeBindingManifest_MaxFunctions~567f7b1f40.html",
+   "d": "取得清单可容纳的函数数量上限。"
+  },
+  {
+   "t": "HostProbeBindingManifest::Add",
+   "n": "Add",
+   "s": "HostProbeBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeBindingManifest_Add~80415f87f9.html",
+   "d": "登记一个函数描述。"
+  },
+  {
+   "t": "HostProbeBindingManifest::ToText",
+   "n": "ToText",
+   "s": "HostProbeBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeBindingManifest_ToText~4905377ada.html",
+   "d": "生成稳定的清单文本（按名称排序）。"
+  },
+  {
+   "t": "HostProbeBindingManifest::Fingerprint",
+   "n": "Fingerprint",
+   "s": "HostProbeBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeBindingManifest_Fingerprint~e97775ffc7.html",
+   "d": "计算清单文本的 64 位 FNV-1a 指纹（用于版本协商）。"
+  },
+  {
+   "t": "HostProbeBindingManifest::Count",
+   "n": "Count",
+   "s": "HostProbeBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeBindingManifest_Count~602eb6a534.html",
+   "d": "取得清单函数数量。"
+  },
+  {
+   "t": "HostProbeBindingManifest::Clear",
+   "n": "Clear",
+   "s": "HostProbeBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/HostProbeBindingManifest_Clear~9e8e0816c2.html",
+   "d": "清空清单。"
+  },
+  {
+   "t": "ContractCheckCallTracer",
+   "n": "ContractCheckCallTracer",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ContractCheckCallTracer~0fc60b959d.html",
+   "d": "ContractCheck 域的 ContractCheckCallTracer：跨语言调用追踪与耗时统计。"
+  },
+  {
+   "t": "ContractCheckCallTracer::Stats",
+   "n": "Stats",
+   "s": "ContractCheckCallTracer",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ContractCheckCallTracer_Stats~aa6e8565eb.html",
+   "d": "单个函数的调用统计。"
+  },
+  {
+   "t": "ContractCheckCallTracer::Stats::calls",
+   "n": "calls",
+   "s": "ContractCheckCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ContractCheckCallTracer-Stats_calls~613596d1c9.html",
+   "d": "累计调用次数。"
+  },
+  {
+   "t": "ContractCheckCallTracer::Stats::failures",
+   "n": "failures",
+   "s": "ContractCheckCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ContractCheckCallTracer-Stats_failures~0f2da4524b.html",
+   "d": "累计失败次数。"
+  },
+  {
+   "t": "ContractCheckCallTracer::Stats::totalNs",
+   "n": "totalNs",
+   "s": "ContractCheckCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ContractCheckCallTracer-Stats_totalNs~57d8a59cbe.html",
+   "d": "累计耗时（纳秒）。"
+  },
+  {
+   "t": "ContractCheckCallTracer::Stats::maxNs",
+   "n": "maxNs",
+   "s": "ContractCheckCallTracer::Stats",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ContractCheckCallTracer-Stats_maxNs~177e9d1726.html",
+   "d": "单次最大耗时（纳秒）。"
+  },
+  {
+   "t": "ContractCheckCallTracer::ContractCheckCallTracer",
+   "n": "ContractCheckCallTracer",
+   "s": "ContractCheckCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckCallTracer_ContractCheckCallTracer~d818ff0c4c.html",
+   "d": "构造空调用追踪器。"
+  },
+  {
+   "t": "ContractCheckCallTracer::MaxFunctions",
+   "n": "MaxFunctions",
+   "s": "ContractCheckCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckCallTracer_MaxFunctions~e560f1de38.html",
+   "d": "取得可追踪的函数数量上限。"
+  },
+  {
+   "t": "ContractCheckCallTracer::Record",
+   "n": "Record",
+   "s": "ContractCheckCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckCallTracer_Record~73c2a1c88f.html",
+   "d": "记录一次调用耗时与结果。"
+  },
+  {
+   "t": "ContractCheckCallTracer::Query",
+   "n": "Query",
+   "s": "ContractCheckCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckCallTracer_Query~fbd1640873.html",
+   "d": "查询某函数的统计。"
+  },
+  {
+   "t": "ContractCheckCallTracer::TotalCalls",
+   "n": "TotalCalls",
+   "s": "ContractCheckCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckCallTracer_TotalCalls~418c846eb6.html",
+   "d": "取得累计调用总数。"
+  },
+  {
+   "t": "ContractCheckCallTracer::Count",
+   "n": "Count",
+   "s": "ContractCheckCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckCallTracer_Count~98718d207f.html",
+   "d": "取得已追踪的函数数量。"
+  },
+  {
+   "t": "ContractCheckCallTracer::Clear",
+   "n": "Clear",
+   "s": "ContractCheckCallTracer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckCallTracer_Clear~a11a5fd87d.html",
+   "d": "清空全部追踪记录。"
+  },
+  {
+   "t": "ContractCheckHandleArena",
+   "n": "ContractCheckHandleArena",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ContractCheckHandleArena~1b37a7179d.html",
+   "d": "ContractCheck 域的 ContractCheckHandleArena：批量不透明句柄竞技场。"
+  },
+  {
+   "t": "ContractCheckHandleArena::ContractCheckHandleArena",
+   "n": "ContractCheckHandleArena",
+   "s": "ContractCheckHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckHandleArena_ContractCheckHandleArena~1e203e51c3.html",
+   "d": "构造空句柄竞技场。"
+  },
+  {
+   "t": "ContractCheckHandleArena::MaxHandles",
+   "n": "MaxHandles",
+   "s": "ContractCheckHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckHandleArena_MaxHandles~95d62dd886.html",
+   "d": "取得可管理的句柄总数上限。"
+  },
+  {
+   "t": "ContractCheckHandleArena::Allocate",
+   "n": "Allocate",
+   "s": "ContractCheckHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckHandleArena_Allocate~033512cd44.html",
+   "d": "一次分配一批不透明句柄（低 48 位槽号，高 16 位代际）。"
+  },
+  {
+   "t": "ContractCheckHandleArena::IsAlive",
+   "n": "IsAlive",
+   "s": "ContractCheckHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckHandleArena_IsAlive~9b9d48e55a.html",
+   "d": "判断令牌是否存活。"
+  },
+  {
+   "t": "ContractCheckHandleArena::Release",
+   "n": "Release",
+   "s": "ContractCheckHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckHandleArena_Release~7a79a1ddf6.html",
+   "d": "释放令牌并递增该槽代际。"
+  },
+  {
+   "t": "ContractCheckHandleArena::Active",
+   "n": "Active",
+   "s": "ContractCheckHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckHandleArena_Active~a68163506a.html",
+   "d": "取得当前存活令牌数。"
+  },
+  {
+   "t": "ContractCheckHandleArena::Issued",
+   "n": "Issued",
+   "s": "ContractCheckHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckHandleArena_Issued~155e8fd036.html",
+   "d": "取得累计发放令牌数。"
+  },
+  {
+   "t": "ContractCheckHandleArena::Clear",
+   "n": "Clear",
+   "s": "ContractCheckHandleArena",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckHandleArena_Clear~56bf26ae46.html",
+   "d": "清空全部令牌并使既有令牌失效。"
+  },
+  {
+   "t": "ContractCheckJsonPathWriter",
+   "n": "ContractCheckJsonPathWriter",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ContractCheckJsonPathWriter~551febc529.html",
+   "d": "ContractCheck 域的 ContractCheckJsonPathWriter：点分路径式 JSON 对象构建。"
+  },
+  {
+   "t": "ContractCheckJsonPathWriter::ContractCheckJsonPathWriter",
+   "n": "ContractCheckJsonPathWriter",
+   "s": "ContractCheckJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckJsonPathWriter_ContractCheckJsonPathWriter~d281c24611.html",
+   "d": "构造空写入器。"
+  },
+  {
+   "t": "ContractCheckJsonPathWriter::MaxDepth",
+   "n": "MaxDepth",
+   "s": "ContractCheckJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckJsonPathWriter_MaxDepth~0b7453436d.html",
+   "d": "取得路径段数上限。"
+  },
+  {
+   "t": "ContractCheckJsonPathWriter::Set",
+   "n": "Set",
+   "s": "ContractCheckJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckJsonPathWriter_Set~de17928843.html",
+   "d": "按点分路径写入一个值（如 \"user.profile.name\"）。"
+  },
+  {
+   "t": "ContractCheckJsonPathWriter::Value",
+   "n": "Value",
+   "s": "ContractCheckJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckJsonPathWriter_Value~6d2fc8212f.html",
+   "d": "取得当前构建的中立值。"
+  },
+  {
+   "t": "ContractCheckJsonPathWriter::ToJsonText",
+   "n": "ToJsonText",
+   "s": "ContractCheckJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckJsonPathWriter_ToJsonText~fdcf6ad85c.html",
+   "d": "序列化为 JSON 文本。"
+  },
+  {
+   "t": "ContractCheckJsonPathWriter::Clear",
+   "n": "Clear",
+   "s": "ContractCheckJsonPathWriter",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckJsonPathWriter_Clear~bb66ecb5d0.html",
+   "d": "清空写入器。"
+  },
+  {
+   "t": "ContractCheckCapabilityToken",
+   "n": "ContractCheckCapabilityToken",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ContractCheckCapabilityToken~1da174f4a3.html",
+   "d": "ContractCheck 域的 ContractCheckCapabilityToken：能力令牌签发与校验。"
+  },
+  {
+   "t": "ContractCheckCapabilityToken::ContractCheckCapabilityToken",
+   "n": "ContractCheckCapabilityToken",
+   "s": "ContractCheckCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckCapabilityToken_ContractCheckCapabilityToken~1fa629675b.html",
+   "d": "构造空能力令牌表。"
+  },
+  {
+   "t": "ContractCheckCapabilityToken::MaxTokens",
+   "n": "MaxTokens",
+   "s": "ContractCheckCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckCapabilityToken_MaxTokens~acfc86c286.html",
+   "d": "取得可签发的令牌数量上限。"
+  },
+  {
+   "t": "ContractCheckCapabilityToken::Grant",
+   "n": "Grant",
+   "s": "ContractCheckCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckCapabilityToken_Grant~fc122685ff.html",
+   "d": "为主体签发一个带能力位与过期时刻的令牌。"
+  },
+  {
+   "t": "ContractCheckCapabilityToken::Verify",
+   "n": "Verify",
+   "s": "ContractCheckCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckCapabilityToken_Verify~f5bbf363f3.html",
+   "d": "校验令牌是否具备全部所需能力位且未过期。"
+  },
+  {
+   "t": "ContractCheckCapabilityToken::Revoke",
+   "n": "Revoke",
+   "s": "ContractCheckCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckCapabilityToken_Revoke~234931a2df.html",
+   "d": "撤销一个令牌。"
+  },
+  {
+   "t": "ContractCheckCapabilityToken::Active",
+   "n": "Active",
+   "s": "ContractCheckCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckCapabilityToken_Active~4cd4393a77.html",
+   "d": "取得当前有效令牌数（含过期未撤销者）。"
+  },
+  {
+   "t": "ContractCheckCapabilityToken::Clear",
+   "n": "Clear",
+   "s": "ContractCheckCapabilityToken",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckCapabilityToken_Clear~e409fe7a00.html",
+   "d": "清空全部令牌并递增代际。"
+  },
+  {
+   "t": "ContractCheckArgCoercer",
+   "n": "ContractCheckArgCoercer",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ContractCheckArgCoercer~8e8f92c7c3.html",
+   "d": "ContractCheck 域的 ContractCheckArgCoercer：参数宽松强转与溢出防护。"
+  },
+  {
+   "t": "ContractCheckArgCoercer::ContractCheckArgCoercer",
+   "n": "ContractCheckArgCoercer",
+   "s": "ContractCheckArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckArgCoercer_ContractCheckArgCoercer~cd4f2b04b6.html",
+   "d": "构造参数强转器。"
+  },
+  {
+   "t": "ContractCheckArgCoercer::ToInteger",
+   "n": "ToInteger",
+   "s": "ContractCheckArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckArgCoercer_ToInteger~7f68c590ce.html",
+   "d": "把中立值转为整数（Integer 直取，Float/Boolean/String 安全转换）。"
+  },
+  {
+   "t": "ContractCheckArgCoercer::ToFloat",
+   "n": "ToFloat",
+   "s": "ContractCheckArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckArgCoercer_ToFloat~0fe7ec28a9.html",
+   "d": "把中立值转为双精度浮点。"
+  },
+  {
+   "t": "ContractCheckArgCoercer::ToText",
+   "n": "ToText",
+   "s": "ContractCheckArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckArgCoercer_ToText~a3473ffa4a.html",
+   "d": "把中立值转为文本（整数/浮点/布尔走紧凑格式，其余原样）。"
+  },
+  {
+   "t": "ContractCheckArgCoercer::MaxTextLength",
+   "n": "MaxTextLength",
+   "s": "ContractCheckArgCoercer",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckArgCoercer_MaxTextLength~7ca1873321.html",
+   "d": "取得最大允许文本长度（数值转换的文本上限）。"
+  },
+  {
+   "t": "ContractCheckResultEnvelope",
+   "n": "ContractCheckResultEnvelope",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ContractCheckResultEnvelope~33e2cfd133.html",
+   "d": "ContractCheck 域的 ContractCheckResultEnvelope：统一结果封套（ok / value / status / error）。"
+  },
+  {
+   "t": "ContractCheckResultEnvelope::ContractCheckResultEnvelope",
+   "n": "ContractCheckResultEnvelope",
+   "s": "ContractCheckResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckResultEnvelope_ContractCheckResultEnvelope~26322d752a.html",
+   "d": "构造空成功封套。"
+  },
+  {
+   "t": "ContractCheckResultEnvelope::Ok",
+   "n": "Ok",
+   "s": "ContractCheckResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckResultEnvelope_Ok~b113dcf220.html",
+   "d": "构造成功封套。"
+  },
+  {
+   "t": "ContractCheckResultEnvelope::Fail",
+   "n": "Fail",
+   "s": "ContractCheckResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckResultEnvelope_Fail~e595c145bb.html",
+   "d": "构造失败封套。"
+  },
+  {
+   "t": "ContractCheckResultEnvelope::FromError",
+   "n": "FromError",
+   "s": "ContractCheckResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckResultEnvelope_FromError~975b407b9c.html",
+   "d": "由 BridgeError 构造失败封套。"
+  },
+  {
+   "t": "ContractCheckResultEnvelope::IsOk",
+   "n": "IsOk",
+   "s": "ContractCheckResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckResultEnvelope_IsOk~ddba0962c6.html",
+   "d": "判断是否成功。"
+  },
+  {
+   "t": "ContractCheckResultEnvelope::Status",
+   "n": "Status",
+   "s": "ContractCheckResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckResultEnvelope_Status~ef492f0538.html",
+   "d": "取得状态码。"
+  },
+  {
+   "t": "ContractCheckResultEnvelope::ErrorMessage",
+   "n": "ErrorMessage",
+   "s": "ContractCheckResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckResultEnvelope_ErrorMessage~efae4e3396.html",
+   "d": "取得错误消息。"
+  },
+  {
+   "t": "ContractCheckResultEnvelope::Value",
+   "n": "Value",
+   "s": "ContractCheckResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckResultEnvelope_Value~dd76a523d2.html",
+   "d": "取得结果值（失败时为 Null）。"
+  },
+  {
+   "t": "ContractCheckResultEnvelope::ToBridgeValue",
+   "n": "ToBridgeValue",
+   "s": "ContractCheckResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckResultEnvelope_ToBridgeValue~1bde051668.html",
+   "d": "转换为统一的中立对象值（ok / value / status / error）。"
+  },
+  {
+   "t": "ContractCheckResultEnvelope::ToJsonText",
+   "n": "ToJsonText",
+   "s": "ContractCheckResultEnvelope",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckResultEnvelope_ToJsonText~9526230c4c.html",
+   "d": "序列化为 JSON 文本。"
+  },
+  {
+   "t": "ContractCheckRuntimeMetrics",
+   "n": "ContractCheckRuntimeMetrics",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ContractCheckRuntimeMetrics~d9570c886e.html",
+   "d": "ContractCheck 域的 ContractCheckRuntimeMetrics：运行时零分配指标计数。"
+  },
+  {
+   "t": "ContractCheckRuntimeMetrics::Snapshot",
+   "n": "Snapshot",
+   "s": "ContractCheckRuntimeMetrics",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ContractCheckRuntimeMetrics_Snapshot~abc38ef9d6.html",
+   "d": "指标快照。"
+  },
+  {
+   "t": "ContractCheckRuntimeMetrics::Snapshot::calls",
+   "n": "calls",
+   "s": "ContractCheckRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ContractCheckRuntimeMetrics-Snapshot_calls~e8bbbeb2ce.html",
+   "d": "累计调用次数。"
+  },
+  {
+   "t": "ContractCheckRuntimeMetrics::Snapshot::failures",
+   "n": "failures",
+   "s": "ContractCheckRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ContractCheckRuntimeMetrics-Snapshot_failures~c78fd56d24.html",
+   "d": "累计失败次数。"
+  },
+  {
+   "t": "ContractCheckRuntimeMetrics::Snapshot::rejects",
+   "n": "rejects",
+   "s": "ContractCheckRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ContractCheckRuntimeMetrics-Snapshot_rejects~1835d7d296.html",
+   "d": "累计拒绝次数。"
+  },
+  {
+   "t": "ContractCheckRuntimeMetrics::Snapshot::bytes",
+   "n": "bytes",
+   "s": "ContractCheckRuntimeMetrics::Snapshot",
+   "k": "field",
+   "kl": "字段",
+   "m": "Batches",
+   "h": "Batches/field/ContractCheckRuntimeMetrics-Snapshot_bytes~271cafbd5f.html",
+   "d": "累计传输字节数。"
+  },
+  {
+   "t": "ContractCheckRuntimeMetrics::ContractCheckRuntimeMetrics",
+   "n": "ContractCheckRuntimeMetrics",
+   "s": "ContractCheckRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckRuntimeMetrics_ContractCheckRuntimeMetrics~57e1fa3eb6.html",
+   "d": "构造空计数器。"
+  },
+  {
+   "t": "ContractCheckRuntimeMetrics::OnCall",
+   "n": "OnCall",
+   "s": "ContractCheckRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckRuntimeMetrics_OnCall~34e5d0c997.html",
+   "d": "记录一次调用完成（不含被拒绝者）。"
+  },
+  {
+   "t": "ContractCheckRuntimeMetrics::OnReject",
+   "n": "OnReject",
+   "s": "ContractCheckRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckRuntimeMetrics_OnReject~2d2a7ee9af.html",
+   "d": "记录一次入口拒绝。"
+  },
+  {
+   "t": "ContractCheckRuntimeMetrics::Read",
+   "n": "Read",
+   "s": "ContractCheckRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckRuntimeMetrics_Read~cd6dfd1596.html",
+   "d": "取得指标快照（零分配）。"
+  },
+  {
+   "t": "ContractCheckRuntimeMetrics::Reset",
+   "n": "Reset",
+   "s": "ContractCheckRuntimeMetrics",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckRuntimeMetrics_Reset~c0e7d2ce7a.html",
+   "d": "重置全部计数。"
+  },
+  {
+   "t": "ContractCheckBindingManifest",
+   "n": "ContractCheckBindingManifest",
+   "s": "",
+   "k": "type",
+   "kl": "类型",
+   "m": "Batches",
+   "h": "Batches/type/ContractCheckBindingManifest~35047d4c97.html",
+   "d": "ContractCheck 域的 ContractCheckBindingManifest：紧凑绑定清单与版本指纹。"
+  },
+  {
+   "t": "ContractCheckBindingManifest::ContractCheckBindingManifest",
+   "n": "ContractCheckBindingManifest",
+   "s": "ContractCheckBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckBindingManifest_ContractCheckBindingManifest~636c9e8138.html",
+   "d": "构造空清单。"
+  },
+  {
+   "t": "ContractCheckBindingManifest::MaxFunctions",
+   "n": "MaxFunctions",
+   "s": "ContractCheckBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckBindingManifest_MaxFunctions~fc3e6fc1fe.html",
+   "d": "取得清单可容纳的函数数量上限。"
+  },
+  {
+   "t": "ContractCheckBindingManifest::Add",
+   "n": "Add",
+   "s": "ContractCheckBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckBindingManifest_Add~253e41b0f8.html",
+   "d": "登记一个函数描述。"
+  },
+  {
+   "t": "ContractCheckBindingManifest::ToText",
+   "n": "ToText",
+   "s": "ContractCheckBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckBindingManifest_ToText~44a1ac538b.html",
+   "d": "生成稳定的清单文本（按名称排序）。"
+  },
+  {
+   "t": "ContractCheckBindingManifest::Fingerprint",
+   "n": "Fingerprint",
+   "s": "ContractCheckBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckBindingManifest_Fingerprint~0a89e2a561.html",
+   "d": "计算清单文本的 64 位 FNV-1a 指纹（用于版本协商）。"
+  },
+  {
+   "t": "ContractCheckBindingManifest::Count",
+   "n": "Count",
+   "s": "ContractCheckBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckBindingManifest_Count~0262ce0ffe.html",
+   "d": "取得清单函数数量。"
+  },
+  {
+   "t": "ContractCheckBindingManifest::Clear",
+   "n": "Clear",
+   "s": "ContractCheckBindingManifest",
+   "k": "method",
+   "kl": "方法",
+   "m": "Batches",
+   "h": "Batches/method/ContractCheckBindingManifest_Clear~bd847d0dc6.html",
+   "d": "清空清单。"
   },
   {
    "t": "AlignmentResult",

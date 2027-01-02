@@ -2,6 +2,17 @@
 
 本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。
 
+## 2027-01-02（Bridge 第四轮小范围扩充：10 批 80 类型）
+
+* 新增 `Bridge/Batches/B0241_B0250.h`（B0241..B0250，每批 8 类型，合计 80 类型），
+  8 个全新运行时治理原型：`CallTracer`（调用耗时统计）、`HandleArena`（批量不透明句柄）、
+  `JsonPathWriter`（点分路径 JSON 构建）、`CapabilityToken`（能力令牌签发/校验/撤销）、
+  `ArgCoercer`（宽松强转与溢出防护）、`ResultEnvelope`（统一结果封套）、
+  `RuntimeMetrics`（零分配计数）、`BindingManifest`（稳定清单与 FNV-1a 指纹）。
+* 与前 16 个原型完全独立，零 `ASL/Scripting` 依赖、不直接抛异常；
+  生成器 `Bridge/Tools/gen_round4.py` 与原型库 `expansion_archetypes_bridge4.py`。
+* 独立测试 `Bridge/Tests` 250 批、5554 checks、0 失败；四项文档门禁全过。
+
 ## 2027-01-02（网络库性能与内存优化 + 全库 ThrowHelper 收敛 + 内容扩充）
 
 ### 一、全库裸 throw 收敛到 ThrowHelper（noinline 冷路径）

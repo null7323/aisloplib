@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArgCastResultEnvelope::ToJsonText（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ArgCastResultEnvelope::ToJsonText</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0241_B0250.h</code> · 第 3917 行 · 命名空间 <code>ASL::Bridge::B0241</code></p>
+<h2>签名</h2>
+<pre><code>String ToJsonText() const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>序列化为 JSON 文本。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ArgCastResultEnvelope</code> 实例。 返回类型：<code>String</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：UTF-8 JSON 文本。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0241_B0250.h&quot;
+
+using ExampleType = ASL::Bridge::B0241::ArgCastResultEnvelope;
+ExampleType instance{};
+instance.ToJsonText();</code></pre>
+<h2>预期结果</h2>
+<p>UTF-8 JSON 文本。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/ArgCastResultEnvelope_ArgCastResultEnvelope~94ba4ec0b0.html">ArgCastResultEnvelope::ArgCastResultEnvelope</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ArgCastResultEnvelope_Ok~1e9fe53876.html">ArgCastResultEnvelope::Ok</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ArgCastResultEnvelope_Fail~d6e8be79bb.html">ArgCastResultEnvelope::Fail</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ArgCastResultEnvelope_FromError~d03d8fcca9.html">ArgCastResultEnvelope::FromError</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ArgCastResultEnvelope_IsOk~9e91e2d4a5.html">ArgCastResultEnvelope::IsOk</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ArgCastResultEnvelope_Status~11dac299d0.html">ArgCastResultEnvelope::Status</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ArgCastResultEnvelope_ErrorMessage~9106dbb68d.html">ArgCastResultEnvelope::ErrorMessage</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ArgCastResultEnvelope_Value~9db5fe34fd.html">ArgCastResultEnvelope::Value</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ArgCastResultEnvelope_ToBridgeValue~a4ea7f4596.html">ArgCastResultEnvelope::ToBridgeValue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ArgCastResultEnvelope_ToJsonText~17b12d255c.html">ArgCastResultEnvelope::ToJsonText</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

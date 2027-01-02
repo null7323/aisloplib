@@ -67,3 +67,6 @@
 #include "Batches/B0211_B0220.h"
 #include "Batches/B0221_B0230.h"
 #include "Batches/B0231_B0240.h"
+
+// ---- 第四轮 10 批次 Bridge 分组头（每批 8 个类型）----
+#include "Batches/B0241_B0250.h"

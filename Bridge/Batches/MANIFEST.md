@@ -249,3 +249,18 @@
 | 238 | `ASL::Bridge::B0238` | TransportPipe | TransportPipeAbiTypeMap, TransportPipeJsonFrameCodec, TransportPipeCallbackProxy, TransportPipeLifetimeGuard, TransportPipeVersionNegotiator, TransportPipeStructLayout, TransportPipeErrorCatalog, TransportPipeMarshalBudget |
 | 239 | `ASL::Bridge::B0239` | CapabilityProbe | CapabilityProbeAbiTypeMap, CapabilityProbeJsonFrameCodec, CapabilityProbeCallbackProxy, CapabilityProbeLifetimeGuard, CapabilityProbeVersionNegotiator, CapabilityProbeStructLayout, CapabilityProbeErrorCatalog, CapabilityProbeMarshalBudget |
 | 240 | `ASL::Bridge::B0240` | SandboxBudget | SandboxBudgetAbiTypeMap, SandboxBudgetJsonFrameCodec, SandboxBudgetCallbackProxy, SandboxBudgetLifetimeGuard, SandboxBudgetVersionNegotiator, SandboxBudgetStructLayout, SandboxBudgetErrorCatalog, SandboxBudgetMarshalBudget |
+
+## 第四轮 B0241..B0250（小范围扩充，8 类型/批）
+
+| 批次 | 命名空间 | 域 | 类型 |
+| --- | --- | --- | --- |
+| 241 | `ASL::Bridge::B0241` | CallTrace | CallTraceCallTracer, CallTraceHandleArena, CallTraceJsonPathWriter, CallTraceCapabilityToken, CallTraceArgCoercer, CallTraceResultEnvelope, CallTraceRuntimeMetrics, CallTraceBindingManifest |
+| 242 | `ASL::Bridge::B0242` | HandlePool | HandlePoolCallTracer, HandlePoolHandleArena, HandlePoolJsonPathWriter, HandlePoolCapabilityToken, HandlePoolArgCoercer, HandlePoolResultEnvelope, HandlePoolRuntimeMetrics, HandlePoolBindingManifest |
+| 243 | `ASL::Bridge::B0243` | PathWrite | PathWriteCallTracer, PathWriteHandleArena, PathWriteJsonPathWriter, PathWriteCapabilityToken, PathWriteArgCoercer, PathWriteResultEnvelope, PathWriteRuntimeMetrics, PathWriteBindingManifest |
+| 244 | `ASL::Bridge::B0244` | CapGrant | CapGrantCallTracer, CapGrantHandleArena, CapGrantJsonPathWriter, CapGrantCapabilityToken, CapGrantArgCoercer, CapGrantResultEnvelope, CapGrantRuntimeMetrics, CapGrantBindingManifest |
+| 245 | `ASL::Bridge::B0245` | ArgCast | ArgCastCallTracer, ArgCastHandleArena, ArgCastJsonPathWriter, ArgCastCapabilityToken, ArgCastArgCoercer, ArgCastResultEnvelope, ArgCastRuntimeMetrics, ArgCastBindingManifest |
+| 246 | `ASL::Bridge::B0246` | ResultBox | ResultBoxCallTracer, ResultBoxHandleArena, ResultBoxJsonPathWriter, ResultBoxCapabilityToken, ResultBoxArgCoercer, ResultBoxResultEnvelope, ResultBoxRuntimeMetrics, ResultBoxBindingManifest |
+| 247 | `ASL::Bridge::B0247` | RuntimeStat | RuntimeStatCallTracer, RuntimeStatHandleArena, RuntimeStatJsonPathWriter, RuntimeStatCapabilityToken, RuntimeStatArgCoercer, RuntimeStatResultEnvelope, RuntimeStatRuntimeMetrics, RuntimeStatBindingManifest |
+| 248 | `ASL::Bridge::B0248` | ManifestSig | ManifestSigCallTracer, ManifestSigHandleArena, ManifestSigJsonPathWriter, ManifestSigCapabilityToken, ManifestSigArgCoercer, ManifestSigResultEnvelope, ManifestSigRuntimeMetrics, ManifestSigBindingManifest |
+| 249 | `ASL::Bridge::B0249` | HostProbe | HostProbeCallTracer, HostProbeHandleArena, HostProbeJsonPathWriter, HostProbeCapabilityToken, HostProbeArgCoercer, HostProbeResultEnvelope, HostProbeRuntimeMetrics, HostProbeBindingManifest |
+| 250 | `ASL::Bridge::B0250` | ContractCheck | ContractCheckCallTracer, ContractCheckHandleArena, ContractCheckJsonPathWriter, ContractCheckCapabilityToken, ContractCheckArgCoercer, ContractCheckResultEnvelope, ContractCheckRuntimeMetrics, ContractCheckBindingManifest |

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RuntimeStatBindingManifest::Fingerprint（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>RuntimeStatBindingManifest::Fingerprint</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0241_B0250.h</code> · 第 5683 行 · 命名空间 <code>ASL::Bridge::B0241</code></p>
+<h2>签名</h2>
+<pre><code>UInt64 Fingerprint() const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>计算清单文本的 64 位 FNV-1a 指纹（用于版本协商）。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>RuntimeStatBindingManifest</code> 实例。 返回类型：<code>UInt64</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>UInt64</code></li>
+<li><strong>返回说明</strong>：64 位指纹；空清单返回 0。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0241_B0250.h&quot;
+
+using ExampleType = ASL::Bridge::B0241::RuntimeStatBindingManifest;
+ExampleType instance{};
+instance.Fingerprint();</code></pre>
+<h2>预期结果</h2>
+<p>64 位指纹；空清单返回 0。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/RuntimeStatBindingManifest_RuntimeStatBindingManifest~5517cdf058.html">RuntimeStatBindingManifest::RuntimeStatBindingManifest</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RuntimeStatBindingManifest_MaxFunctions~bdbba0c429.html">RuntimeStatBindingManifest::MaxFunctions</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RuntimeStatBindingManifest_Add~7660ea4230.html">RuntimeStatBindingManifest::Add</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RuntimeStatBindingManifest_ToText~518679b920.html">RuntimeStatBindingManifest::ToText</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RuntimeStatBindingManifest_Fingerprint~b1ad0978c1.html">RuntimeStatBindingManifest::Fingerprint</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RuntimeStatBindingManifest_Count~fe7e9d7355.html">RuntimeStatBindingManifest::Count</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/RuntimeStatBindingManifest_Clear~a6a5c1ffa3.html">RuntimeStatBindingManifest::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

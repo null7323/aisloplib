@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CapGrantResultEnvelope::ErrorMessage（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>CapGrantResultEnvelope::ErrorMessage</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0241_B0250.h</code> · 第 3078 行 · 命名空间 <code>ASL::Bridge::B0241</code></p>
+<h2>签名</h2>
+<pre><code>const String&amp; ErrorMessage() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>取得错误消息。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>CapGrantResultEnvelope</code> 实例。 返回类型：<code>const String&amp;</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>const String&amp;</code></li>
+<li><strong>返回说明</strong>：错误消息（成功时为空）。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0241_B0250.h&quot;
+
+using ExampleType = ASL::Bridge::B0241::CapGrantResultEnvelope;
+ExampleType instance{};
+instance.ErrorMessage();</code></pre>
+<h2>预期结果</h2>
+<p>错误消息（成功时为空）。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/CapGrantResultEnvelope_CapGrantResultEnvelope~205f098082.html">CapGrantResultEnvelope::CapGrantResultEnvelope</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapGrantResultEnvelope_Ok~bfc35629f3.html">CapGrantResultEnvelope::Ok</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapGrantResultEnvelope_Fail~1ad7b77eae.html">CapGrantResultEnvelope::Fail</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapGrantResultEnvelope_FromError~ce2ac754b5.html">CapGrantResultEnvelope::FromError</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapGrantResultEnvelope_IsOk~62090e1bd5.html">CapGrantResultEnvelope::IsOk</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapGrantResultEnvelope_Status~8b640f78a8.html">CapGrantResultEnvelope::Status</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapGrantResultEnvelope_ErrorMessage~b87b548af1.html">CapGrantResultEnvelope::ErrorMessage</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapGrantResultEnvelope_Value~0ad64320e2.html">CapGrantResultEnvelope::Value</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapGrantResultEnvelope_ToBridgeValue~cced8d5f20.html">CapGrantResultEnvelope::ToBridgeValue</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/CapGrantResultEnvelope_ToJsonText~f48bce5b06.html">CapGrantResultEnvelope::ToJsonText</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

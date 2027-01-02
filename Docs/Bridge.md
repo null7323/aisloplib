@@ -86,7 +86,7 @@ Python 脚本无需加载任何扩展 DLL 即可调用已登记的 ASL 函数；
 | Rust | cdylib 导出 + C ABI | `Rust::RustBindingEmitter` |
 | Go | cgo + C ABI | `Go::GoBindingEmitter` |
 
-## 批次扩充（三轮，共 240 批 Bridge / 340 批 Extension）
+## 批次扩充（四轮，共 250 批 Bridge / 340 批 Extension）
 
 * 第一轮 `Bridge/Batches/B0001_B0010.h` ... `B0191_B0200.h`：200 批 × 8 类型 = 1600 个桥接类型；
   `Extension/Batches/` 对应 200 批 × 7 类型 = 1400 个扩展类型。
@@ -98,6 +98,9 @@ Python 脚本无需加载任何扩展 DLL 即可调用已登记的 ASL 函数；
   （布隆/计数草图/布谷鸟过滤、一致性哈希、树状数组/线段树/稀疏表、前缀树、
   基数排序、有界堆、区间合并、位矩阵、环形缓冲、水位线、频繁项、HLL、
   LRU、批次提交、跳表、时间轮）。
+* 第四轮 `Bridge/Batches/B0241_B0250.h`（小范围）：10 批 × 8 类型 = 80 个桥接运行时治理类型
+  （`CallTracer`、`HandleArena`、`JsonPathWriter`、`CapabilityToken`、`ArgCoercer`、
+  `ResultEnvelope`、`RuntimeMetrics`、`BindingManifest`），与前三轮 16 个原型完全独立。
 * 每个批次使用独立命名空间 `ASL::Bridge::B<nnnn>` / `ASL::Extension::B<nnnn>`，
   避免与主库及并行开发冲突；由 `Bridge/Tools/gen_round3.py` 等生成器维护，
   具体类型清单见 `Bridge/Batches/MANIFEST.md` 与 `Extension/Batches/MANIFEST.md`。
@@ -113,7 +116,7 @@ Python 脚本无需加载任何扩展 DLL 即可调用已登记的 ASL 函数；
 ## 独立测试
 
 ```bash
-cd Bridge/Tests && ./build.sh release    # 5204 项检查（含真实 CPython / Lua 5.4 双向互操作）
+cd Bridge/Tests && ./build.sh release    # 5554 项检查（含真实 CPython / Lua 5.4 双向互操作）
 cd Extension/Tests && ./build.sh release # 12940 项检查（340 批次类型）
 ```
 
