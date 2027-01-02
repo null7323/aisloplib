@@ -131,16 +131,18 @@
 <p>UCRT 的 x64 实现就在本机源码里（<code>Windows Kits\10\Source\…\ucrt\string\amd64\strlen.asm</code>）： <strong>先按 8 字节对齐，然后用 <code>0x7efefefe…</code> 的「has zero byte」技巧一次看 8 字节，尾部逐字节</strong>； <code>strcmp.asm</code> 同理，还多一个跨页保护判断。也就是说它从来没有用过 SSE/AVX。</p>
 <ul><li><strong>新增 <code>Memory::Detail::StringLength&lt;CharT&gt;</code></strong>：AVX2 32 字节步进（<code>vpcmpeqb/w/d</code> +</li></ul>
 <p><code>vpmovmskb</code> + <code>tzcnt</code>），1/2/4 字节字符（<code>char</code> / <code>char16_t</code> / <code>wchar_t</code> / <code>char32_t</code>） 共用同一内核；越界安全用 glibc 手法——先把指针向下对齐到 32 字节，用对齐加载把首块 多出来的字节按掩码丢掉，因此永远不会跨页读到未映射内存。</p>
-<ul><li><strong>新增 <code>StringCompare&lt;CharT&gt;</code>（等价 strcmp/wcscmp）</strong> 与 <code>CompareCharacters&lt;CharT&gt;</code></li></ul>
-<p>（等价 strncmp/wcsncmp/memcmp 的有界版本，≥16 字符才进向量路径）。</p>
+<ul><li><strong>新增 <code>StringCompare&lt;CharT&gt;</code>（等价 strcmp/wcscmp）</strong> 与 <code>FirstDifferentByte</code> +</li></ul>
+<p><code>CompareCharacters&lt;CharT&gt;</code>（等价 strncmp/wcsncmp/memcmp 的有界版本）。后者按「字节」定位 第一个差异（首字节差异必然落在首个不同字符内部，与字节序无关），再换算成字符下标比较 字符值，因此三种字符宽度共用同一套块内核；阶梯与 CRT 同构，只是块宽从 8 字节放大到 32 字节：≥32 走 32 字节块循环 + 一块尾部重叠，16~31 / 8~15 / 4~7 / 2~3 各用头尾两块覆盖， 所有读取都落在 [0, bytes) 内。</p>
 <ul><li><strong>接入点</strong>：<code>CharTraits&lt;CharT&gt;::Length</code>（含 <code>CharTraits&lt;char&gt;</code> 特化）、</li></ul>
-<p><code>CharTraits&lt;CharT&gt;::Compare</code> 的 2/4 字节分支（原来是自己写的标量循环）、 <code>Convert</code> 的 15 处 <code>strlen</code>、<code>Path</code> 的 5 处、<code>IPAddress</code> 的 2 处。</p>
+<p><code>CharTraits&lt;CharT&gt;::Compare</code> 的 1/2/4 字节全部三条分支（原来 1 字节走 CRT <code>memcmp</code>、 2/4 字节是自己写的标量循环）、<code>Convert</code> 的 15 处 <code>strlen</code>、<code>Path</code> 的 5 处、 <code>IPAddress</code> 的 2 处。</p>
 <ul><li><strong>实测（64 个不同起点轮转，避免常量折叠与完美预测，9 轮取最小值）</strong>：</li><li><code>StringLength(char)</code> 对比 <code>strlen</code>：2 字节 1.31x、8 字节 1.84x、32 字节 2.09x、</li></ul>
 <p>128 字节 <strong>3.28x</strong>、256 字节 <strong>4.25x</strong>、1KB 4.05x、16KB 2.21x、256KB 2.26x；</p>
 <ul><li><code>StringLength(wchar_t)</code> 对比 <code>wcslen</code>：8 字符 2.50x、16 字符 3.30x、128 字符 1.90x、</li></ul>
 <p>1K 字符 1.09x；</p>
-<ul><li><code>StringCompare(char)</code> 对比 <code>strcmp</code>：8 字节 1.81x、64 字节 2.20x、1KB 2.11x、256KB 1.48x；</li><li><code>CompareCharacters</code> 对比 <code>wmemcmp</code>：16~32 字符 1.5x、128 字符 <strong>2.5x</strong>、1K 字符 2.17x。</li><li><strong>正确性</strong>：长度 0~400 × 16 种错位起点、<code>char</code>/<code>char16</code>/<code>char32</code>/<code>wchar_t</code> 四种字符宽度、</li></ul>
-<p>有界比较的前缀/大于/相等三类关系，全部与 CRT 逐项一致（<code>bad=0</code>）。</p>
+<ul><li><code>StringCompare(char)</code> 对比 <code>strcmp</code>：8 字节 1.81x、64 字节 2.20x、1KB 2.11x、256KB 1.48x；</li><li><code>CompareCharacters(char)</code> 对比 <code>memcmp</code>：16 字节 2.36x、24 字节 1.96x、48 字节 1.69x、</li></ul>
+<p>64 字节 1.85x、128 字节 1.64x、256 字节 1.52x、1KB 1.05x、4KB 1.32x（全区间不再落后）；</p>
+<ul><li><code>CompareCharacters(wchar_t)</code> 对比 <code>wmemcmp</code>：16~32 字符 1.5x、128 字符 <strong>2.5x</strong>、1K 字符 2.17x。</li><li><strong>正确性</strong>：长度 0~400 × 16 种错位起点、<code>char</code>/<code>char16</code>/<code>char32</code>/<code>wchar_t</code> 四种字符宽度、</li></ul>
+<p>有界比较按「差异位置 × 方向」全矩阵（0~64 字节 × 每个位置 × 两侧）逐项核对，全部一致 （<code>bad=0</code>）。过程中修掉一个真实 bug：标量阶梯用位下标当字节下标，导致 2~15 字节且差异 出现在第 2 个字节之后时定位错误（已被上面的矩阵用例守住）。</p>
 <ul><li><strong>一个测量陷阱（已写进注释）</strong>：用「常量 1 字节追加」做 A/B 会得到 4 倍差异的假结论——</li></ul>
 <p>clang 会把该循环识别成 memset 惯用法，头文件体积变化会让它时灵时不灵。 换成「内容随迭代变化」后再测，追加/增长/C 串构造三项与改动前完全持平或更快 （预留容量 1.00x、几何增长 1.28x、C 串构造 1.02x）。</p>
 <p><strong>验证</strong>：定向「String/Memory/Convert/Path/Globalization/Xml/Net/Dictionary」10,223 checks 全过； 全量 <code>build.sh test</code> 与门禁见下一条提交记录。</p>

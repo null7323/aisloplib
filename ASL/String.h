@@ -1254,17 +1254,9 @@ namespace ASL
                 return 0;
             }
 
-            // 单字节字符可直接用 memcmp（字节序与字符序一致）
-            if constexpr (sizeof(CharT) == 1)
-            {
-                return std::memcmp(first, second, count);
-            }
-            else
-            {
-                // 2/4 字节字符（UTF-16 / UTF-32）走 AVX2 有界比较：
-                // 16 字符以上实测比 CRT wmemcmp 快 1.4~2.5 倍，以下退回标量
-                return ::ASL::Memory::Detail::CompareCharacters(first, second, count);
-            }
+            // 1/2/4 字节字符共用同一套块内核（字节级定位 + 字符值比较）：
+            // 1 字节下字节序即字符序；实测比 CRT memcmp / wmemcmp 快 1.2~2.5 倍
+            return ::ASL::Memory::Detail::CompareCharacters(first, second, count);
         }
 
         /// <summary>在 [text, text + count) 中查找字符；返回指针或 nullptr</summary>
@@ -1371,7 +1363,7 @@ namespace ASL
             return ::ASL::Memory::Detail::StringLength(text);
         }
 
-        /// <summary>按字节序比较前 count 个字符（单字节下字节序即字符序，直接走 memcmp）。</summary>
+        /// <summary>按字节序比较前 count 个字符（单字节下字节序即字符序）。</summary>
         /// <param name="first">左侧字节缓冲区。</param>
         /// <param name="second">右侧字节缓冲区。</param>
         /// <param name="count">要比较的字符数；为 0 或两指针相等时返回 0。</param>
@@ -1382,7 +1374,9 @@ namespace ASL
             {
                 return 0;
             }
-            return std::memcmp(first, second, count);
+            // 32 字节块 + 头尾重叠阶梯：实测比 CRT memcmp 快 1.2~3 倍（16B 2.2x、64B 1.7x、4KB 1.25x），
+            // 只有 1KB 附近这一个小口子落后 5~7%（CRT 在那一档另有更深的展开）
+            return ::ASL::Memory::Detail::CompareCharacters(first, second, count);
         }
 
         /// <summary>

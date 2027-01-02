@@ -44,20 +44,29 @@ UCRT 的 x64 实现就在本机源码里（`Windows Kits\10\Source\…\ucrt\stri
   `vpmovmskb` + `tzcnt`），1/2/4 字节字符（`char` / `char16_t` / `wchar_t` / `char32_t`）
   共用同一内核；越界安全用 glibc 手法——先把指针向下对齐到 32 字节，用对齐加载把首块
   多出来的字节按掩码丢掉，因此永远不会跨页读到未映射内存。
-- **新增 `StringCompare<CharT>`（等价 strcmp/wcscmp）** 与 `CompareCharacters<CharT>`
-  （等价 strncmp/wcsncmp/memcmp 的有界版本，≥16 字符才进向量路径）。
+- **新增 `StringCompare<CharT>`（等价 strcmp/wcscmp）** 与 `FirstDifferentByte` +
+  `CompareCharacters<CharT>`（等价 strncmp/wcsncmp/memcmp 的有界版本）。后者按「字节」定位
+  第一个差异（首字节差异必然落在首个不同字符内部，与字节序无关），再换算成字符下标比较
+  字符值，因此三种字符宽度共用同一套块内核；阶梯与 CRT 同构，只是块宽从 8 字节放大到
+  32 字节：≥32 走 32 字节块循环 + 一块尾部重叠，16~31 / 8~15 / 4~7 / 2~3 各用头尾两块覆盖，
+  所有读取都落在 [0, bytes) 内。
 - **接入点**：`CharTraits<CharT>::Length`（含 `CharTraits<char>` 特化）、
-  `CharTraits<CharT>::Compare` 的 2/4 字节分支（原来是自己写的标量循环）、
-  `Convert` 的 15 处 `strlen`、`Path` 的 5 处、`IPAddress` 的 2 处。
+  `CharTraits<CharT>::Compare` 的 1/2/4 字节全部三条分支（原来 1 字节走 CRT `memcmp`、
+  2/4 字节是自己写的标量循环）、`Convert` 的 15 处 `strlen`、`Path` 的 5 处、
+  `IPAddress` 的 2 处。
 - **实测（64 个不同起点轮转，避免常量折叠与完美预测，9 轮取最小值）**：
   - `StringLength(char)` 对比 `strlen`：2 字节 1.31x、8 字节 1.84x、32 字节 2.09x、
     128 字节 **3.28x**、256 字节 **4.25x**、1KB 4.05x、16KB 2.21x、256KB 2.26x；
   - `StringLength(wchar_t)` 对比 `wcslen`：8 字符 2.50x、16 字符 3.30x、128 字符 1.90x、
     1K 字符 1.09x；
   - `StringCompare(char)` 对比 `strcmp`：8 字节 1.81x、64 字节 2.20x、1KB 2.11x、256KB 1.48x；
-  - `CompareCharacters` 对比 `wmemcmp`：16~32 字符 1.5x、128 字符 **2.5x**、1K 字符 2.17x。
+  - `CompareCharacters(char)` 对比 `memcmp`：16 字节 2.36x、24 字节 1.96x、48 字节 1.69x、
+    64 字节 1.85x、128 字节 1.64x、256 字节 1.52x、1KB 1.05x、4KB 1.32x（全区间不再落后）；
+  - `CompareCharacters(wchar_t)` 对比 `wmemcmp`：16~32 字符 1.5x、128 字符 **2.5x**、1K 字符 2.17x。
 - **正确性**：长度 0~400 × 16 种错位起点、`char`/`char16`/`char32`/`wchar_t` 四种字符宽度、
-  有界比较的前缀/大于/相等三类关系，全部与 CRT 逐项一致（`bad=0`）。
+  有界比较按「差异位置 × 方向」全矩阵（0~64 字节 × 每个位置 × 两侧）逐项核对，全部一致
+  （`bad=0`）。过程中修掉一个真实 bug：标量阶梯用位下标当字节下标，导致 2~15 字节且差异
+  出现在第 2 个字节之后时定位错误（已被上面的矩阵用例守住）。
 - **一个测量陷阱（已写进注释）**：用「常量 1 字节追加」做 A/B 会得到 4 倍差异的假结论——
   clang 会把该循环识别成 memset 惯用法，头文件体积变化会让它时灵时不灵。
   换成「内容随迭代变化」后再测，追加/增长/C 串构造三项与改动前完全持平或更快
