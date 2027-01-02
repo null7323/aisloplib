@@ -62,7 +62,7 @@ namespace ASL::Text
                 }
             }
             String result;
-            result.Resize(length);
+            result.ResizeUninitialized(length);
             for (SizeType i = 0; i < length; ++i)
             {
                 result[i] = buffer[length - 1 - i];

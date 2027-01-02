@@ -287,7 +287,7 @@ namespace ASL::IO
         [[nodiscard]] Collections::List<Byte> ReadBytes(SizeType count)
         {
             Collections::List<Byte> bytes;
-            bytes.Resize(count);
+            bytes.ResizeUninitialized(count);
             if (count == 0)
             {
                 return bytes;
@@ -350,7 +350,7 @@ namespace ASL::IO
                 return String();
             }
             Collections::List<char> buffer;
-            buffer.Resize(static_cast<SizeType>(length));
+            buffer.ResizeUninitialized(static_cast<SizeType>(length));
             Implementation::ReadExactOrThrow(*stream, buffer.Data(), buffer.Count());
             return String(buffer.Data(), buffer.Count());
         }
@@ -366,7 +366,7 @@ namespace ASL::IO
                 return String();
             }
             Collections::List<char> buffer;
-            buffer.Resize(length);
+            buffer.ResizeUninitialized(length);
             Implementation::ReadExactOrThrow(*stream, buffer.Data(), length);
             return String(buffer.Data(), length);
         }
@@ -760,7 +760,7 @@ namespace ASL::IO
         /// <returns>读到 0 字节（流结束）也为 true；底层返回负值（错误）时为 false 并清空缓冲。</returns>
         bool FillReadBuffer()
         {
-            readBuffer.Resize(bufferSize);
+            readBuffer.ResizeUninitialized(bufferSize);
             Int64 read = inner->Read(readBuffer.Data(), bufferSize);
             if (read < 0)
             {

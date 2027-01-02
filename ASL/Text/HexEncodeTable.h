@@ -25,7 +25,7 @@ namespace ASL::Text
         {
             String result;
             if (data == nullptr || count == 0) { return result; }
-            result.Resize(count * 2);
+            result.ResizeUninitialized(count * 2);
             EncodeInto(data, count, result.Begin(), count * 2, uppercase);
             return result;
         }

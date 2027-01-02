@@ -104,7 +104,7 @@ namespace ASL::Network
         [[nodiscard]] IoStatus ReceiveFrom(Collections::List<Byte>& output, SizeType capacity,
                                            IPEndPoint& sender) const
         {
-            output.Resize(capacity);
+            output.ResizeUninitialized(capacity);
             IoStatus status = socket.ReceiveFrom(output.Data(), capacity, sender);
             output.Resize(status.IsSuccess() ? status.Transferred : 0);
             return status;

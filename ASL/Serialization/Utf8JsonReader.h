@@ -416,7 +416,7 @@ namespace ASL::Serialization
             if (valueLength < 64 || escapeCount * 16 >= valueLength)
             {
                 String dense;
-                dense.Resize(valueLength);
+                dense.ResizeUninitialized(valueLength);
                 char* output = dense.MutableData();
                 SizeType written = 0;
                 SizeType index = valueStart;

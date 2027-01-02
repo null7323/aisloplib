@@ -1536,7 +1536,7 @@ namespace ASL::Serialization
     {
         // String 不保证以 '\0' 结尾（切片），这里先复制到连续缓冲
         Collections::List<char> buffer;
-        buffer.Resize(text.Length() + 1);
+        buffer.ResizeUninitialized(text.Length() + 1);
         for (SizeType i = 0; i < text.Length(); ++i)
         {
             buffer[i] = text[i];

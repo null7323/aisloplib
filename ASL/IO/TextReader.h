@@ -493,7 +493,7 @@ namespace ASL::IO
                 return false;
             }
             buffer.Clear();
-            buffer.Resize(ChunkSize);
+            buffer.ResizeUninitialized(ChunkSize);
             const Int64 read = stream->Read(buffer.Data(), ChunkSize);
             position = 0;
             if (read <= 0)

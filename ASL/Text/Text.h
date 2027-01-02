@@ -414,7 +414,7 @@ namespace ASL::Text
         [[nodiscard]] static SizeType ToUpper(StringView text, String& output)
         {
             output.Clear();
-            output.Resize(text.Length());
+            output.ResizeUninitialized(text.Length());
             char* target = output.MutableData();
             const SizeType textLength = text.Length();
             for (SizeType i = 0; i < textLength; ++i)
@@ -432,7 +432,7 @@ namespace ASL::Text
         [[nodiscard]] static SizeType ToLower(StringView text, String& output)
         {
             output.Clear();
-            output.Resize(text.Length());
+            output.ResizeUninitialized(text.Length());
             char* target = output.MutableData();
             const SizeType textLength = text.Length();
             for (SizeType i = 0; i < textLength; ++i)

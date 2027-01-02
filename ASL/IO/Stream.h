@@ -265,7 +265,7 @@ namespace ASL::IO
         Int64 CopyTo(Stream& destination, SizeType bufferSize = 64 * 1024)
         {
             Collections::List<Byte> buffer;
-            buffer.Resize(bufferSize);
+            buffer.ResizeUninitialized(bufferSize);
             Int64 total = 0;
             while (true)
             {
@@ -515,7 +515,7 @@ namespace ASL::IO
         MemoryStream(const void* data, SizeType length)
             : position(0)
         {
-            buffer.Resize(length);
+            buffer.ResizeUninitialized(length);
             if (length > 0)
             {
                 std::memcpy(buffer.Data(), data, length);
@@ -536,7 +536,7 @@ namespace ASL::IO
             , writable(allowWrite)
             , publiclyVisible(exposeBuffer)
         {
-            buffer.Resize(initial.Count());
+            buffer.ResizeUninitialized(initial.Count());
             if (initial.Count() > 0)
             {
                 std::memcpy(buffer.Data(), initial.Data(), initial.Count());
@@ -656,7 +656,15 @@ namespace ASL::IO
             SizeType required = position + length;
             if (required > buffer.Count())
             {
-                buffer.Resize(required);
+                if (position == buffer.Count())
+                {
+                    // 末尾追加：新尾巴会被下面的 memcpy 整段覆盖，不必先清零
+                    buffer.ResizeUninitialized(required);
+                }
+                else
+                {
+                    buffer.Resize(required);   // 定位到末尾之后写：中间的空洞必须是 0
+                }
             }
             if (length > 0)
             {

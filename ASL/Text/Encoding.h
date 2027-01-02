@@ -689,7 +689,7 @@ namespace ASL::Text
         const char* data = source.Data();
         const SizeType length = source.Count();
         const SizeType base = destination.Count();
-        destination.Resize(base + length);
+        destination.ResizeUninitialized(base + length);
         char16_t* out = destination.Data() + base;
 
         SizeType index = 0;
@@ -730,7 +730,7 @@ namespace ASL::Text
         const SizeType length = source.Count();
         const SizeType base = destination.Count();
         // 上界：一个 UTF-16 单元最多产出 3 字节（代理项对合计 4 字节 / 2 单元）。
-        destination.Resize(base + length * 3);
+        destination.ResizeUninitialized(base + length * 3);
         char* out = destination.Data() + base;
 
         SizeType index = 0;
@@ -770,7 +770,7 @@ namespace ASL::Text
         const char* data = source.Data();
         const SizeType length = source.Count();
         const SizeType base = destination.Count();
-        destination.Resize(base + length);
+        destination.ResizeUninitialized(base + length);
         char32_t* out = destination.Data() + base;
 
         SizeType index = 0;
@@ -831,7 +831,7 @@ namespace ASL::Text
         const char16_t* data = source.Data();
         const SizeType length = source.Count();
         const SizeType base = destination.Count();
-        destination.Resize(base + length);
+        destination.ResizeUninitialized(base + length);
         char32_t* out = destination.Data() + base;
 
         SizeType index = 0;

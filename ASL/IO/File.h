@@ -179,7 +179,7 @@ namespace ASL::IO
             Int64 length = GetLength(path);
             if (length > 0)
             {
-                output.Resize(static_cast<SizeType>(length));
+                output.ResizeUninitialized(static_cast<SizeType>(length));
                 SizeType read = std::fread(output.Data(), 1, output.Count(), stream);
                 output.Resize(read);
             }

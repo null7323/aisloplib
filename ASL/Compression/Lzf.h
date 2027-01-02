@@ -165,7 +165,7 @@ namespace ASL::Compression
             if (expectedLength != 0)
             {
                 Collections::List<Byte> buffer;
-                buffer.Resize(expectedLength);
+                buffer.ResizeUninitialized(expectedLength);
                 SizeType written = 0;
                 const LzfDecodeStatus status =
                     Decode(source, length, buffer.Data(), expectedLength, written);
@@ -181,7 +181,7 @@ namespace ASL::Compression
             for (int attempt = 0; attempt < 24; ++attempt)
             {
                 Collections::List<Byte> buffer;
-                buffer.Resize(capacity);
+                buffer.ResizeUninitialized(capacity);
                 SizeType written = 0;
                 const LzfDecodeStatus status =
                     Decode(source, length, buffer.Data(), capacity, written);

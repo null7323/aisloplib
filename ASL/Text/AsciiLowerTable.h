@@ -29,7 +29,7 @@ namespace ASL::Text
         [[nodiscard]] static String Lower(StringView text)
         {
             String result;
-            result.Resize(text.Length());
+            result.ResizeUninitialized(text.Length());
             const char* source = text.Data();
             const SizeType textLength = text.Length();
             for (SizeType i = 0; i < textLength; ++i)

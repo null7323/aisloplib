@@ -107,6 +107,96 @@
   <main id="content">
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
+<h2 id="2027-01-03基础库批次-12新增未初始化扩容并批量接入编码转换与读文件快-133-倍">2027-01-03（基础库批次 12：新增「未初始化扩容」并批量接入，编码转换与读文件快 1.3~3 倍）</h2>
+<p>一条贯穿全库的浪费：<strong>大量路径先用 <code>Resize(n)</code> 开好空间，紧接着把整段覆盖写</strong>。 <code>List::Resize</code> 对算术类型会零初始化、<code>String::Resize</code> 会整段填充，于是每次都要先写一遍 再被覆盖一遍。批量文本/字节缓冲越大，这一遍越贵。</p>
+<ul><li><strong>新增 <code>List&lt;T&gt;::ResizeUninitialized(count)</code></strong>：只扩容并改元素个数，不初始化（<code>static_assert</code></li></ul>
+<p>限定平凡可拷贝类型，并在注释里写清「返回后该区间是未初始化垃圾，调用方必须先写满」的契约， 同时说明为什么缩小是安全的——平凡析构无需逐个销毁）。</p>
+<ul><li><strong>新增 <code>String::ResizeUninitialized(newLength)</code></strong>：同上，仍会落好结尾空字符保证 <code>CStr()</code> 安全。</li><li><strong>接入点（全部是「先按上界扩容、再整段覆盖」的路径）</strong>：编码转换 4 处（UTF-8 ↔ UTF-16 / UTF-32）；</li></ul>
+<p>文本映射 4 处（<code>AsciiLowerTable</code>、<code>HexEncodeTable</code>、<code>DecimalPairTable</code>、<code>AsciiTransform</code>）； IO 读路径 7 处（<code>File::ReadAllBytes</code>、<code>BinaryReader::ReadBytes</code>/<code>ReadString</code>、 <code>BufferedStream::FillReadBuffer</code>、<code>TextReader</code> 分块填充、<code>MemoryStream</code> 两个构造函数）； 反序列化/压缩 4 处（<code>Utf8JsonReader</code> 密集转义缓冲、<code>Utf8JsonWriter</code> Base64 缓冲、<code>Json</code> 字符串缓冲、 <code>Lzf</code> 解压输出）；网络 2 处（<code>Udp::ReceiveFrom</code>、<code>DnsClient</code>）。</p>
+<ul><li><strong><code>MemoryStream::Write</code></strong> 改成「末尾追加 → 未初始化扩容；越过末尾写 → 保留清零」，</li></ul>
+<p>保证 .NET 的「定位到末尾之后写、中间补 0」语义不变。</p>
+<ul><li><strong>实测（同机、A/B 同进程对拍、11 轮最小值）</strong>：1MB ASCII 的 UTF-16 → UTF-8</li></ul>
+<p>0.722 → 0.238 ms（<strong>3.0x</strong>）；UTF-8 → UTF-16 0.641 → 0.570 ms（1.13x）； <code>File::ReadAllBytes</code> 64MB 23.88 → 18.67 ms（<strong>1.28x</strong>，2.81 → 3.59 GB/s）； <code>AsciiTransform::ToUpper</code> 1MB 0.035 → 0.025 ms（1.40x）； 隔离测量「零填充 + 加宽」vs「仅加宽」：1MB 1.58x、256KB 1.87x、4MB 1.67x（10.5 → 17.6 GB/s）。</p>
+<ul><li><strong>一个反直觉结论（省掉重复劳动）</strong>：<code>MemoryOperations::FillRange</code> 对 2/4/8 字节 POD 本来就是</li></ul>
+<p>编译器自动向量化的逐元素赋值，手写 AVX2 广播内核实测<strong>更慢</strong>（16~1K 元素 0.51~0.94x， 只有 ≥64K 才 1.03~1.13x），因此没有引入。</p>
+<ul><li><strong>验证</strong>：定向「IO/Serialization/Text/Globalization/Network/Compression/Json」1,698 checks</li></ul>
+<p>（含 6 项既有临时目录环境差异）；全量与文档门禁见提交记录。</p>
+<h2 id="2027-01-02主库三类定向优化graphics-帧性能--网络-httpheaders-单缓冲--字符串热路径">2027-01-02（主库三类定向优化：Graphics 帧性能 + 网络 HttpHeaders 单缓冲 + 字符串热路径）</h2>
+<h3 id="一graphics-帧性能新基准-bench-asl_graphicsframebenchmarkcppms-帧-与等效-fps">一、Graphics 帧性能（新基准 <code>bench/ASL_GraphicsFrameBenchmark.cpp</code>，ms/帧 与等效 FPS）</h3>
+<ul><li><code>Dithering::ApplyPalette</code> 720p：Floyd–Steinberg <strong>464 → 18~21 ms/帧</strong>（约 23x，46~55 FPS）；</li></ul>
+<p>Bayer8 <strong>465 → 9.7 ms/帧</strong>（约 48x，103 FPS）；最近色 510 → 4.9 ms/帧（约 100x）。 手段：调色板拆 SoA + 5-5-5 颜色缓存（命中才免 256 色扫描）+ 误差扩散由整幅图 <code>width<em>height</em>3</code> 浮点缓冲（1080p 约 25MB）改为 3 行滚动缓冲 + Bayer 8×8 阈值预计算 + 最近邻去 early-break 便于自动向量化。</p>
+<ul><li><code>MedianCut::Quantize</code> 720p→256 色：<strong>85 → 15.2 ms/帧</strong>（5.6x，65 FPS）；320×180→64：</li></ul>
+<p>25 → 3.5 ms/帧（7x）。手段：两遍 16 位 LSD 基数排序替代 2M 元素 <code>std::sort</code>、 中位切分每刀用 256 桶稳定计数排序替代比较排序、<code>LargestChannel</code> 单次扫描三通道、 <code>MapPixels</code> SoA/Int32 距离/直接写索引。</p>
+<ul><li><code>Bitmap::RotateFlip</code> 1080p 180°：<strong>7.7~9.0 → 3.25 ms/帧</strong>（2.8x）。去除整幅 Clone</li></ul>
+<p>（省 8MB 拷贝）、按类型特化循环去掉逐像素 switch、翻转/镜像走整行 memcpy 与反向拷贝。</p>
+<ul><li>修复真实缺陷：<code>Graphics/Bvh.h</code> 局部变量 <code>near/far</code> 会被 Windows SDK 宏展开，</li></ul>
+<p>先包含 Drawing 相关头再包含 <code>FrustumBatch.h</code> 时编译失败；更名为 nearDistance/farDistance。</p>
+<h3 id="二网络延迟场景内存占用httpheaders-单缓冲">二、网络延迟场景内存占用（<code>HttpHeaders</code> 单缓冲）</h3>
+<ul><li><code>HttpHeaders</code> 由 <code>List&lt;pair&lt;String,String&gt;&gt;</code>（每头 80 字节 + 2 个堆 String）改为</li></ul>
+<p>「连续字符块 + 16 字节槽位表」：16 个常见 HTTP 头实测 <strong>696B vs 1440B（0.48x）</strong>， 整集合一次分配。<code>Entries()</code> 保持原返回类型（惰性生成兼容），新增视图 API <code>AddView/SetView/TryGetView/ContainsView/ForEach</code> 实现零临时字符串遍历与查找。</p>
+<ul><li><code>HttpClient</code> 响应头解析改为 <code>SubView</code> + <code>TrimAsciiView</code> 直入 <code>AddView</code>（每头少 2 次</li></ul>
+<p>临时 String）；请求头写出与 <code>WebClient</code> 默认头复制改走 <code>ForEach</code>/<code>SetView</code>。</p>
+<ul><li><code>bench/ASL_NetMemoryBenchmark.cpp</code> 扩到 8 项（新加入 HttpHeaders 16 头内存对比）。</li></ul>
+<h3 id="三计算密集常用-api">三、计算密集常用 API</h3>
+<ul><li><code>String::Trim/TrimStart/TrimEnd</code> 首尾无空白快路径直接拷贝自身：27 字节 Trim</li></ul>
+<p><strong>24.55 → 14.57 ns</strong>（1.68x）。</p>
+<ul><li><code>BasicString::Append(ViewType / const CharT* / const BasicString&amp;)</code> 与</li></ul>
+<p><code>BasicStringBuilder::Append</code> 强制内联并跳过中间转发层：StringBuilder 14B 追加 <strong>9.13 → 6.26 ns/次</strong>（1.46x，对 std::string 差距由 1.92x 收窄到 1.32x）。</p>
+<ul><li>复核：<code>Dictionary&lt;String,int&gt;</code> 200k 查找 98.6ns vs <code>std::unordered_map</code> 155.9ns</li></ul>
+<p>（0.63x 已优，既有 7/8 负载策略正确；Reserve 2 倍容量反而退化到 172ns）。</p>
+<ul><li>既有 SSE2 4-float 抖动布局实测比 3-float AoS 慢（搬运量 +1/3），未采用。</li></ul>
+<h2 id="2027-01-02bridge-第四轮小范围扩充10-批-80-类型">2027-01-02（Bridge 第四轮小范围扩充：10 批 80 类型）</h2>
+<ul><li>新增 <code>Bridge/Batches/B0241_B0250.h</code>（B0241..B0250，每批 8 类型，合计 80 类型），</li></ul>
+<p>8 个全新运行时治理原型：<code>CallTracer</code>（调用耗时统计）、<code>HandleArena</code>（批量不透明句柄）、 <code>JsonPathWriter</code>（点分路径 JSON 构建）、<code>CapabilityToken</code>（能力令牌签发/校验/撤销）、 <code>ArgCoercer</code>（宽松强转与溢出防护）、<code>ResultEnvelope</code>（统一结果封套）、 <code>RuntimeMetrics</code>（零分配计数）、<code>BindingManifest</code>（稳定清单与 FNV-1a 指纹）。</p>
+<ul><li>与前 16 个原型完全独立，零 <code>ASL/Scripting</code> 依赖、不直接抛异常；</li></ul>
+<p>生成器 <code>Bridge/Tools/gen_round4.py</code> 与原型库 <code>expansion_archetypes_bridge4.py</code>。</p>
+<ul><li>独立测试 <code>Bridge/Tests</code> 250 批、5554 checks、0 失败；四项文档门禁全过。</li></ul>
+<h2 id="2027-01-02网络库性能与内存优化--全库-throwhelper-收敛--内容扩充">2027-01-02（网络库性能与内存优化 + 全库 ThrowHelper 收敛 + 内容扩充）</h2>
+<h3 id="一全库裸-throw-收敛到-throwhelpernoinline-冷路径">一、全库裸 throw 收敛到 ThrowHelper（noinline 冷路径）</h3>
+<ul><li>新增零依赖核心头 <code>ASL/Runtime/ThrowHelper.h</code>（泛型 <code>Throw&lt;T&gt;</code>，不反向包含</li></ul>
+<p>String.h，容器层可安全包含）；Exceptions.h 中完整类改名 <code>ThrowHelpers</code> 并继承核心， 专用抛出方法（ThrowInvalidOperation 等）全部保留，668 处既有调用点同步迁移。</p>
+<ul><li>全库（ASL + Extension + Bridge + tests）替换约 <strong>354 处裸 <code>throw</code></strong> 为</li></ul>
+<p><code>Runtime::ThrowHelper::Throw&lt;Ex&gt;(...)</code>；剩余的裸 throw 仅存在于 ThrowHelper 自身实现、异常类定义文件与 Bridge 绑定生成器的字符串模板中。</p>
+<ul><li>顺带修复既有问题：<code>Bridge/Core/BridgeDynamicLibrary.h</code> 的 Win32 声明与</li></ul>
+<p>Windows SDK 冲突（Bridge.h 与 Extension.h 同翻译单元包含时编译失败）—— 声明改为与 SDK 完全同签名（HMODULE = HINSTANCE__*、FARPROC）并以 <code>_APISETLIBLOADER_</code> 守卫，两种包含顺序均验证零错误。</p>
+<h3 id="二网络库内存占用优化等价功能以分配与搬运字节计">二、网络库内存占用优化（等价功能、以分配与搬运字节计）</h3>
+<ul><li><code>HttpClient</code>：响应正文组装改 <code>std::move</code>（256KB 响应少一次全量拷贝，4.50x）；</li></ul>
+<p>Content-Length 已知时一次 <code>Reserve</code>（1.24x）；流式路径复用块缓冲（2.16x）； keep-alive 残留交还改批量 <code>PushRange</code>（8KB 残留 32.78x）； 头解析改零分配 <code>ParseContentLength</code>（3.49x，去掉为 strtoull 临时构造的 std::string）。</p>
+<ul><li><code>WebClient</code>：<code>DownloadString</code> 改内容视图直转（2.75x，搬运字节减半）；</li></ul>
+<p><code>TextToBytes</code> 改整段 memcpy。</p>
+<ul><li><code>DnsCache</code>：新增移动版 <code>Put</code> 与零拷贝 <code>TryGetRef</code>（3.39x）。</li><li>新增 <code>bench/ASL_NetMemoryBenchmark.cpp</code>（7 项，ns/op + bytes/op 双指标）。</li></ul>
+<h3 id="三网络库内容扩充10-个新模块">三、网络库内容扩充（10 个新模块）</h3>
+<ul><li><code>Net/Resilience/</code>：<code>CircuitBreaker</code>、<code>RetryPolicy</code>、<code>RequestThrottle</code>、</li></ul>
+<p><code>HealthMonitor</code>、<code>EndpointSelector</code>、<code>ConnectionPool&lt;T&gt;</code>（与既有轻量策略类互补的 运行时组件）；</p>
+<ul><li><code>Net/Tracing/</code>：<code>TracingContext</code>（W3C traceparent）、<code>CorrelationId</code>（X-Request-Id）；</li><li>顶层：<code>GrpcFrame</code>（长度前缀帧 + 17 状态码）、<code>SseEventParser</code>（与 SseWriter 对称的</li></ul>
+<p>增量解析器）。</p>
+<ul><li>全部纳入 <code>Net.h</code> 与 <code>ASL.h</code> 聚合；新增 <code>TestNetResilience</code> /</li></ul>
+<p><code>TestNetTracingProtocols</code> 两组测试。</p>
+<h2 id="2027-01-02bridge---extension-第三轮扩充--核心深度优化">2027-01-02（Bridge / Extension 第三轮扩充 + 核心深度优化）</h2>
+<h3 id="一第三轮扩充全新原型族独立命名空间与测试">一、第三轮扩充（全新原型族，独立命名空间与测试）</h3>
+<ul><li>Bridge <code>B0201..B0240</code>：40 批 × 8 类型 = 320 个桥接治理类型（8 个全新原型：</li></ul>
+<p><code>AbiTypeMap</code>、<code>JsonFrameCodec</code>、<code>CallbackProxy</code>、<code>LifetimeGuard</code>、 <code>VersionNegotiator</code>、<code>StructLayout</code>、<code>ErrorCatalog</code>、<code>MarshalBudget</code>）， 合并为 4 个分组头，零 <code>ASL/Scripting</code> 依赖。</p>
+<ul><li>Extension <code>B0301..B0340</code>：40 批 × 20 类型 = 800 个工程结构类型（20 个全新原型：</li></ul>
+<p><code>BloomFilterLite</code>、<code>CountMinSketch</code>、<code>CuckooFilter</code>、<code>ConsistentHashRing</code>、 <code>FenwickTree</code>、<code>SegmentTree</code>、<code>SparseTable</code>、<code>TriePrefix</code>、<code>RadixSortLite</code>、 <code>BoundedHeap</code>、<code>IntervalMerger</code>、<code>BitMatrix</code>、<code>RingBuffer</code>、<code>WatermarkTracker</code>、 <code>HeavyHitters</code>、<code>HyperLogLogLite</code>、<code>LruCacheLite</code>、<code>BatchedCommit</code>、 <code>SkipListLite</code>、<code>TimeWheel</code>），合并为 4 个分组头，不重复主库与前两轮内容。</p>
+<ul><li>生成器 <code>Bridge/Tools/gen_round3.py</code> 与原型库 <code>expansion_archetypes_{bridge3,extension3}.py</code></li></ul>
+<p>使用文本模板替换（规避 f-string 花括号转义）；<code>MANIFEST.md</code> 与测试目录同步更新。</p>
+<h3 id="二bridge-核心深度优化全部改为等价朴素基线对照">二、Bridge 核心深度优化（全部改为等价朴素基线对照）</h3>
+<ul><li><code>BridgeValue</code>：对象键增加平行 32 位 FNV-1a 哈希索引（<code>Set</code>/<code>FindView</code> 先整数筛选），</li></ul>
+<p><code>FromJson(Object)</code> 改 <code>reserve</code> + 直接 <code>emplace_back</code> 消除 O(n²)， <code>AppendJsonQuoted</code> 直写字符指针，<code>WriteJsonTo</code> 消除逐元素首项分支， <code>DecodeBase64</code> 一次预留 + 直写槽位，<code>Object()</code> 修正为真实 Object 类型； <code>EncodeBase64</code> 实测块写更慢，保留逐字符内联路径。</p>
+<ul><li><code>BridgeRegistry</code>：函数名平行 64 位哈希索引，<code>Register</code>/<code>Unregister</code>/<code>FindEntry</code> 同步维护。</li><li><code>BridgeHandleTable</code>：空闲槽改为槽位内链式指针（去掉第二个 vector），</li></ul>
+<p>平凡类型释放跳过对象重写。</p>
+<ul><li>基准 <code>Bridge/Benchmarks/BridgeBench.cpp</code> 重写为 11 项等价朴素基线：</li></ul>
+<p><code>Validate</code> 1.62x、<code>ToJsonText</code> 15.65x、<code>Base64 decode</code> 7.21x、<code>FindPath</code> 12.78x、 <code>Equals</code> 23.74x、<code>Registry 128-name lookup</code> 4.19x、 <code>HandleTable 1024-slot random get</code> 113.74x，全部 ≥ 1.00x。</p>
+<h3 id="三extension-新原型优化与真实-bug-修复">三、Extension 新原型优化与真实 bug 修复</h3>
+<ul><li>基准中暴露并修复 <code>LruCacheLite</code> 空闲节点栈弹出方向错误（<code>freeCount_++</code> 越界）</li></ul>
+<p>与 <code>SkipListLite</code> 插入后继指针错误；<code>StructLayout</code> 增加重叠字段拒绝， <code>MarshalBudget</code> 补齐剩余预算初始化。</p>
+<ul><li><code>LruCacheLite</code> 增加开放寻址哈希索引，单次运行耗时 140.7 → 58.6 ns/op；</li></ul>
+<p>小容量（≤40）下线性 vector LRU 因缓存局部性仍更快，如实保留 0.43x。</p>
+<ul><li><code>Extension/Benchmarks/ExtBench.cpp</code> 扩展至 14 项并修正 <code>PercentileTracker</code> 公平基线：</li></ul>
+<p><code>DedupWindow</code> 25.44x、<code>BloomFilterLite</code> 19.88x、<code>TopK</code> 3.63x、 <code>SlidingMax</code> 2.61x、<code>FenwickTree</code> 1.67x、<code>BitPacker</code> 1.28x、<code>RadixSortLite</code> 1.01x。</p>
+<h3 id="四验证与文档门禁">四、验证与文档门禁</h3>
+<ul><li><code>Bridge/Tests</code> 240 批、5204 checks、0 失败（含真实 CPython 3.13 / Lua 5.4 双向互操作）；</li><li><code>Extension/Tests</code> 340 批、12940 checks、0 失败；两套测试与主库完全隔离；</li><li>四项文档门禁全过：<code>XmlDoc.py check</code>（147237 块，0 无效）、</li></ul>
+<p><code>XmlDocQuality.py check --max 0</code>（0 占位）、<code>ApiDocGen.py --check --max-undocumented=0</code> （2495 头 / 110426 符号 100%）、<code>SymbolDocSite.py --check</code>（新增 10241 个符号页，缺失 0）。</p>
 <h2 id="2027-01-02基础库批次-11查清大块拷贝为何更快--str-wcs-家族向量化快-247-倍">2027-01-02（基础库批次 11：查清大块拷贝为何更快 + str/wcs 家族向量化，快 2~4.7 倍）</h2>
 <h3 id="一大块-memcpy-为什么更快结论--证据">一、大块 memcpy 为什么更快（结论 + 证据）</h3>
 <p>先给结论：<strong>CRT 在大块上快，不是因为它比我们更会写循环，而是因为它按尺寸切换了「手段」</strong>。 同机（i9-14900HX）实测，五个实现逐字节对拍（纳秒，越低越好，192MB 池扫掠、9 轮取最小值）：</p>

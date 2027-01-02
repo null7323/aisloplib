@@ -472,7 +472,7 @@ namespace ASL::Serialization
                 {
                     // 先按上限开好空间，再用 bytesWritten 收窄到实际长度
                     const SizeType offset = buffer.Count();
-                    buffer.Resize(offset + static_cast<SizeType>(capacity));
+                    buffer.ResizeUninitialized(offset + static_cast<SizeType>(capacity));
 
                     SizeType consumed = 0;
                     SizeType encoded = 0;

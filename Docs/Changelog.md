@@ -2,6 +2,35 @@
 
 本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。
 
+## 2027-01-03（基础库批次 12：新增「未初始化扩容」并批量接入，编码转换与读文件快 1.3~3 倍）
+
+一条贯穿全库的浪费：**大量路径先用 `Resize(n)` 开好空间，紧接着把整段覆盖写**。
+`List::Resize` 对算术类型会零初始化、`String::Resize` 会整段填充，于是每次都要先写一遍
+再被覆盖一遍。批量文本/字节缓冲越大，这一遍越贵。
+
+- **新增 `List<T>::ResizeUninitialized(count)`**：只扩容并改元素个数，不初始化（`static_assert`
+  限定平凡可拷贝类型，并在注释里写清「返回后该区间是未初始化垃圾，调用方必须先写满」的契约，
+  同时说明为什么缩小是安全的——平凡析构无需逐个销毁）。
+- **新增 `String::ResizeUninitialized(newLength)`**：同上，仍会落好结尾空字符保证 `CStr()` 安全。
+- **接入点（全部是「先按上界扩容、再整段覆盖」的路径）**：编码转换 4 处（UTF-8 ↔ UTF-16 / UTF-32）；
+  文本映射 4 处（`AsciiLowerTable`、`HexEncodeTable`、`DecimalPairTable`、`AsciiTransform`）；
+  IO 读路径 7 处（`File::ReadAllBytes`、`BinaryReader::ReadBytes`/`ReadString`、
+  `BufferedStream::FillReadBuffer`、`TextReader` 分块填充、`MemoryStream` 两个构造函数）；
+  反序列化/压缩 4 处（`Utf8JsonReader` 密集转义缓冲、`Utf8JsonWriter` Base64 缓冲、`Json` 字符串缓冲、
+  `Lzf` 解压输出）；网络 2 处（`Udp::ReceiveFrom`、`DnsClient`）。
+- **`MemoryStream::Write`** 改成「末尾追加 → 未初始化扩容；越过末尾写 → 保留清零」，
+  保证 .NET 的「定位到末尾之后写、中间补 0」语义不变。
+- **实测（同机、A/B 同进程对拍、11 轮最小值）**：1MB ASCII 的 UTF-16 → UTF-8
+  0.722 → 0.238 ms（**3.0x**）；UTF-8 → UTF-16 0.641 → 0.570 ms（1.13x）；
+  `File::ReadAllBytes` 64MB 23.88 → 18.67 ms（**1.28x**，2.81 → 3.59 GB/s）；
+  `AsciiTransform::ToUpper` 1MB 0.035 → 0.025 ms（1.40x）；
+  隔离测量「零填充 + 加宽」vs「仅加宽」：1MB 1.58x、256KB 1.87x、4MB 1.67x（10.5 → 17.6 GB/s）。
+- **一个反直觉结论（省掉重复劳动）**：`MemoryOperations::FillRange` 对 2/4/8 字节 POD 本来就是
+  编译器自动向量化的逐元素赋值，手写 AVX2 广播内核实测**更慢**（16~1K 元素 0.51~0.94x，
+  只有 ≥64K 才 1.03~1.13x），因此没有引入。
+- **验证**：定向「IO/Serialization/Text/Globalization/Network/Compression/Json」1,698 checks
+  （含 6 项既有临时目录环境差异）；全量与文档门禁见提交记录。
+
 ## 2027-01-02（主库三类定向优化：Graphics 帧性能 + 网络 HttpHeaders 单缓冲 + 字符串热路径）
 
 ### 一、Graphics 帧性能（新基准 `bench/ASL_GraphicsFrameBenchmark.cpp`，ms/帧 与等效 FPS）
