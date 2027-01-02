@@ -260,7 +260,7 @@ namespace ASL::IO
         /// <returns>文件名。</returns>
         [[nodiscard]] static String GetFileName(const char* path)
         {
-            return path == nullptr ? String() : GetFileName(path, std::strlen(path));
+            return path == nullptr ? String() : GetFileName(path, ::ASL::Memory::Detail::StringLength(path));
         }
 
         /// <summary>GetFileName（视图版，零拷贝）。</summary>
@@ -302,7 +302,7 @@ namespace ASL::IO
         /// <returns>目录。</returns>
         [[nodiscard]] static String GetDirectoryName(const char* path)
         {
-            return path == nullptr ? String() : GetDirectoryName(path, std::strlen(path));
+            return path == nullptr ? String() : GetDirectoryName(path, ::ASL::Memory::Detail::StringLength(path));
         }
 
         /// <summary>GetDirectoryName（视图版，零拷贝）。</summary>
@@ -344,7 +344,7 @@ namespace ASL::IO
         /// <returns>扩展名。</returns>
         [[nodiscard]] static String GetExtension(const char* path)
         {
-            return path == nullptr ? String() : GetExtension(path, std::strlen(path));
+            return path == nullptr ? String() : GetExtension(path, ::ASL::Memory::Detail::StringLength(path));
         }
 
         /// <summary>GetExtension（视图版，零拷贝）。</summary>
@@ -386,7 +386,7 @@ namespace ASL::IO
         /// <returns>带扩展名时为 true。</returns>
         [[nodiscard]] static bool HasExtension(const char* path) noexcept
         {
-            return path != nullptr && HasExtension(path, std::strlen(path));
+            return path != nullptr && HasExtension(path, ::ASL::Memory::Detail::StringLength(path));
         }
 
         /// <summary>是否带扩展名（视图版，零分配）。</summary>
@@ -428,7 +428,7 @@ namespace ASL::IO
         /// <returns>文件名（无扩展名）。</returns>
         [[nodiscard]] static String GetFileNameWithoutExtension(const char* path)
         {
-            return path == nullptr ? String() : GetFileNameWithoutExtension(path, std::strlen(path));
+            return path == nullptr ? String() : GetFileNameWithoutExtension(path, ::ASL::Memory::Detail::StringLength(path));
         }
 
         /// <summary>取不含扩展名的文件名（视图版，零拷贝）。</summary>

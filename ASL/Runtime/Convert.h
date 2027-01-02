@@ -1175,7 +1175,7 @@ namespace ASL::Runtime
         [[nodiscard]] static Int64 ToInt64(const char* text)
         {
             return text == nullptr ? ToInt64Core("", 0)
-                                   : ToInt64Core(text, std::strlen(text));
+                                   : ToInt64Core(text, ::ASL::Memory::Detail::StringLength(text));
         }
 
         /// <summary>解析视图为 <see cref="Int64"/>（零拷贝，适合子串视图）。</summary>
@@ -1200,7 +1200,7 @@ namespace ASL::Runtime
         [[nodiscard]] static Int32 ToInt32(const char* text)
         {
             return text == nullptr ? ToInt32Core("", 0)
-                                   : ToInt32Core(text, std::strlen(text));
+                                   : ToInt32Core(text, ::ASL::Memory::Detail::StringLength(text));
         }
 
         /// <summary>解析视图为 <see cref="Int32"/>（零拷贝）。</summary>
@@ -1225,7 +1225,7 @@ namespace ASL::Runtime
         [[nodiscard]] static double ToDouble(const char* text)
         {
             return text == nullptr ? ToDoubleCore("", 0)
-                                   : ToDoubleCore(text, std::strlen(text));
+                                   : ToDoubleCore(text, ::ASL::Memory::Detail::StringLength(text));
         }
 
         /// <summary>解析视图为 <see cref="double"/>（零拷贝）。</summary>
@@ -1250,7 +1250,7 @@ namespace ASL::Runtime
         [[nodiscard]] static bool ToBoolean(const char* text)
         {
             return text == nullptr ? ToBooleanCore("", 0)
-                                   : ToBooleanCore(text, std::strlen(text));
+                                   : ToBooleanCore(text, ::ASL::Memory::Detail::StringLength(text));
         }
 
         /// <summary>解析视图为布尔值（零拷贝）。</summary>
@@ -1279,7 +1279,7 @@ namespace ASL::Runtime
         [[nodiscard]] static T ToIntegral(const char* text)
         {
             return text == nullptr ? ToIntegralCore<T>("", 0)
-                                   : ToIntegralCore<T>(text, std::strlen(text));
+                                   : ToIntegralCore<T>(text, ::ASL::Memory::Detail::StringLength(text));
         }
 
         template <typename T>
@@ -1314,7 +1314,7 @@ namespace ASL::Runtime
         [[nodiscard]] static bool TryToInt16(const char* text, Int16& result) noexcept
         {
             return text == nullptr ? false
-                                   : TryToIntegralCore<Int16>(text, std::strlen(text), result);
+                                   : TryToIntegralCore<Int16>(text, ::ASL::Memory::Detail::StringLength(text), result);
         }
 
         /// <summary>同上，零拷贝视图版。</summary>
@@ -1342,7 +1342,7 @@ namespace ASL::Runtime
         [[nodiscard]] static bool TryToInt32(const char* text, Int32& result) noexcept
         {
             return text == nullptr ? false
-                                   : TryToIntegralCore<Int32>(text, std::strlen(text), result);
+                                   : TryToIntegralCore<Int32>(text, ::ASL::Memory::Detail::StringLength(text), result);
         }
 
         /// <summary>同上，零拷贝视图版。</summary>
@@ -1370,7 +1370,7 @@ namespace ASL::Runtime
         [[nodiscard]] static bool TryToInt64(const char* text, Int64& result) noexcept
         {
             return text == nullptr ? false
-                                   : TryToIntegralCore<Int64>(text, std::strlen(text), result);
+                                   : TryToIntegralCore<Int64>(text, ::ASL::Memory::Detail::StringLength(text), result);
         }
 
         /// <summary>同上，零拷贝视图版。</summary>
@@ -1398,7 +1398,7 @@ namespace ASL::Runtime
         [[nodiscard]] static bool TryToUInt32(const char* text, UInt32& result) noexcept
         {
             return text == nullptr ? false
-                                   : TryToIntegralCore<UInt32>(text, std::strlen(text), result);
+                                   : TryToIntegralCore<UInt32>(text, ::ASL::Memory::Detail::StringLength(text), result);
         }
 
         /// <summary>同上，零拷贝视图版。</summary>
@@ -1426,7 +1426,7 @@ namespace ASL::Runtime
         [[nodiscard]] static bool TryToUInt64(const char* text, UInt64& result) noexcept
         {
             return text == nullptr ? false
-                                   : TryToIntegralCore<UInt64>(text, std::strlen(text), result);
+                                   : TryToIntegralCore<UInt64>(text, ::ASL::Memory::Detail::StringLength(text), result);
         }
 
         /// <summary>同上，零拷贝视图版。</summary>
@@ -1457,7 +1457,7 @@ namespace ASL::Runtime
         /// <returns>成功时为 true。</returns>
         [[nodiscard]] static bool TryToIntegral(const char* text, T& result) noexcept
         {
-            return text == nullptr ? false : TryToIntegralCore<T>(text, std::strlen(text), result);
+            return text == nullptr ? false : TryToIntegralCore<T>(text, ::ASL::Memory::Detail::StringLength(text), result);
         }
 
         template <typename T>
@@ -1486,7 +1486,7 @@ namespace ASL::Runtime
         /// <returns>成功时为 true。</returns>
         [[nodiscard]] static bool TryToDouble(const char* text, double& result)
         {
-            return text == nullptr ? false : TryToDoubleCore(text, std::strlen(text), result);
+            return text == nullptr ? false : TryToDoubleCore(text, ::ASL::Memory::Detail::StringLength(text), result);
         }
 
         /// <summary>同上，零拷贝视图版。</summary>
@@ -1513,7 +1513,7 @@ namespace ASL::Runtime
         /// <returns>成功时为 true。</returns>
         [[nodiscard]] static bool TryToBoolean(const char* text, bool& result) noexcept
         {
-            return text == nullptr ? false : TryToBooleanCore(text, std::strlen(text), result);
+            return text == nullptr ? false : TryToBooleanCore(text, ::ASL::Memory::Detail::StringLength(text), result);
         }
 
         /// <summary>同上，零拷贝视图版。</summary>
@@ -1654,7 +1654,7 @@ namespace ASL::Runtime
         /// <returns>解码后的字节列表。</returns>
         [[nodiscard]] static Collections::List<Byte> FromBase64String(const char* text)
         {
-            return FromBase64String(text, text == nullptr ? 0 : std::strlen(text));
+            return FromBase64String(text, text == nullptr ? 0 : ::ASL::Memory::Detail::StringLength(text));
         }
 
         /// <summary>解码 Base64（指针 + 长度），失败抛 FormatException。</summary>
@@ -1762,7 +1762,7 @@ namespace ASL::Runtime
         /// <returns>解码后的字节列表。</returns>
         [[nodiscard]] static Collections::List<Byte> FromHexString(const char* text)
         {
-            return FromHexString(text, text == nullptr ? 0 : std::strlen(text));
+            return FromHexString(text, text == nullptr ? 0 : ::ASL::Memory::Detail::StringLength(text));
         }
 
         /// <summary>解码十六进制（指针 + 长度），失败抛 FormatException。</summary>

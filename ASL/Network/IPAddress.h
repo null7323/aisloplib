@@ -407,7 +407,7 @@ namespace ASL::Network
             const char* percent = std::strchr(text, '%');
             SizeType textLength = (percent != nullptr)
                 ? static_cast<SizeType>(percent - text)
-                : static_cast<SizeType>(std::strlen(text));
+                : static_cast<SizeType>(::ASL::Memory::Detail::StringLength(text));
 
             char head[64];
             if (textLength >= sizeof(head))
@@ -462,7 +462,7 @@ namespace ASL::Network
                     }
                     groups[groupCount++] = static_cast<UInt16>((embedded.bytes[0] << 8) | embedded.bytes[1]);
                     groups[groupCount++] = static_cast<UInt16>((embedded.bytes[2] << 8) | embedded.bytes[3]);
-                    cursor += std::strlen(cursor);
+                    cursor += ::ASL::Memory::Detail::StringLength(cursor);
                     break;
                 }
 
