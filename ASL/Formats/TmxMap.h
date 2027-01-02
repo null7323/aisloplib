@@ -294,7 +294,7 @@ namespace ASL::Formats
                 return String();
             }
             String output;
-            output.Append(String("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"));
+            output.Append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
             output.Append(String("<map version=\"") + Escape(document.Version) +
                           String("\" orientation=\"") + Escape(document.Orientation) +
                           String("\" width=\"") + U(document.Width) +
@@ -322,7 +322,7 @@ namespace ASL::Formats
                     output.Append(String("  <image source=\"") + Escape(tileset.ImageSource) +
                                   String("\" />\n"));
                 }
-                output.Append(String(" </tileset>\n"));
+                output.Append(" </tileset>\n");
             }
             for (SizeType i = 0; i < document.Layers.Count(); ++i)
             {
@@ -332,19 +332,19 @@ namespace ASL::Formats
                               String("\" name=\"") + Escape(layer.Name) +
                               String("\" width=\"") + U(layer.Width) +
                               String("\" height=\"") + U(layer.Height) + String("\">\n"));
-                output.Append(String("  <data encoding=\"csv\">\n"));
+                output.Append("  <data encoding=\"csv\">\n");
                 for (SizeType k = 0; k < layer.Data.Count(); ++k)
                 {
-                    if (k % layer.Width == 0) { output.Append(String("   ")); }
+                    if (k % layer.Width == 0) { output.Append("   "); }
                     output.Append(U(layer.Data[k]));
                     if (k + 1 < layer.Data.Count()) { output.PushBack(','); }
                     if (k % layer.Width == layer.Width - 1)
                     {
-                        output.Append(String("\n"));
+                        output.Append("\n");
                     }
                 }
-                output.Append(String("  </data>\n"));
-                output.Append(String(" </layer>\n"));
+                output.Append("  </data>\n");
+                output.Append(" </layer>\n");
             }
             for (SizeType i = 0; i < document.ObjectGroups.Count(); ++i)
             {
@@ -364,9 +364,9 @@ namespace ASL::Formats
                                   String("\" height=\"") + Real(object.Height) +
                                   String("\" />\n"));
                 }
-                output.Append(String(" </objectgroup>\n"));
+                output.Append(" </objectgroup>\n");
             }
-            output.Append(String("</map>\n"));
+            output.Append("</map>\n");
             return output;
         }
 
@@ -389,10 +389,10 @@ namespace ASL::Formats
             for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
-                if (ch == '&') { result.Append(String("&amp;")); }
-                else if (ch == '<') { result.Append(String("&lt;")); }
-                else if (ch == '>') { result.Append(String("&gt;")); }
-                else if (ch == '"') { result.Append(String("&quot;")); }
+                if (ch == '&') { result.Append("&amp;"); }
+                else if (ch == '<') { result.Append("&lt;"); }
+                else if (ch == '>') { result.Append("&gt;"); }
+                else if (ch == '"') { result.Append("&quot;"); }
                 else { result.PushBack(ch); }
             }
             return result;

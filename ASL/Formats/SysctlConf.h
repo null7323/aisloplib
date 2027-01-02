@@ -106,7 +106,7 @@ namespace ASL::Formats
             {
                 if (entry.Key.IsEmpty() || entry.Value.IsEmpty()) { return String(); }
                 output.Append(entry.Key);
-                output.Append(String(" = "));
+                output.Append(" = ");
                 output.Append(entry.Value);
                 output.PushBack('\n');
             }
@@ -123,7 +123,7 @@ namespace ASL::Formats
             Int32 value = line;
             do { buffer[n++] = static_cast<char>('0' + value % 10); value /= 10; } while (value > 0);
             while (n > 0) { text.PushBack(buffer[--n]); }
-            text.Append(String(": "));
+            text.Append(": ");
             text.Append(String(message));
             *error = std::move(text);
             return false;

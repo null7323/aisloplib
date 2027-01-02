@@ -1362,7 +1362,7 @@ namespace ASL::CodeDom
         {
             if (buffer_ == nullptr) { return String(); }
             String result;
-            result.Resize(length_);
+            result.ResizeUninitialized(length_);
             char* target = result.MutableData();
             for (SizeType i = 0; i < length_; ++i) { target[i] = buffer_[i]; }
             return result;

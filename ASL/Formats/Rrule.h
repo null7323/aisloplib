@@ -168,10 +168,10 @@ namespace ASL::Formats
             String output;
             switch (rule.Frequency)
             {
-            case RruleFrequency::Daily: output.Append(String("FREQ=DAILY")); break;
-            case RruleFrequency::Weekly: output.Append(String("FREQ=WEEKLY")); break;
-            case RruleFrequency::Monthly: output.Append(String("FREQ=MONTHLY")); break;
-            case RruleFrequency::Yearly: output.Append(String("FREQ=YEARLY")); break;
+            case RruleFrequency::Daily: output.Append("FREQ=DAILY"); break;
+            case RruleFrequency::Weekly: output.Append("FREQ=WEEKLY"); break;
+            case RruleFrequency::Monthly: output.Append("FREQ=MONTHLY"); break;
+            case RruleFrequency::Yearly: output.Append("FREQ=YEARLY"); break;
             default: return String();
             }
             if (rule.Interval != 1) { output.Append(String(";INTERVAL=") + String(std::to_string(rule.Interval).c_str())); }

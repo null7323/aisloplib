@@ -125,22 +125,22 @@ namespace ASL::Formats
                 return String();
             }
             String output;
-            output.Append(String("["));
+            output.Append("[");
             output.Append(document.Group);
-            output.Append(String("]\n"));
+            output.Append("]\n");
             for (const DesktopEntryField& field : document.Fields)
             {
                 if (field.Key.IsEmpty()) { return String(); }
                 output.Append(field.Key);
                 if (!field.Locale.IsEmpty())
                 {
-                    output.Append(String("["));
+                    output.Append("[");
                     output.Append(field.Locale);
-                    output.Append(String("]"));
+                    output.Append("]");
                 }
-                output.Append(String("="));
+                output.Append("=");
                 AppendEscaped(output, field.Value);
-                output.Append(String("\n"));
+                output.Append("\n");
             }
             return output;
         }
@@ -202,10 +202,10 @@ namespace ASL::Formats
             for (SizeType i = 0; i < valueLength; ++i)
             {
                 const char ch = value[i];
-                if (ch == '\n') { output.Append(String("\\n")); }
-                else if (ch == '\t') { output.Append(String("\\t")); }
-                else if (ch == '\r') { output.Append(String("\\r")); }
-                else if (ch == '\\') { output.Append(String("\\\\")); }
+                if (ch == '\n') { output.Append("\\n"); }
+                else if (ch == '\t') { output.Append("\\t"); }
+                else if (ch == '\r') { output.Append("\\r"); }
+                else if (ch == '\\') { output.Append("\\\\"); }
                 else { output.PushBack(ch); }
             }
         }

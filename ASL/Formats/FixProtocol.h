@@ -122,7 +122,7 @@ namespace ASL::Formats
             {
                 sum += static_cast<unsigned char>(output[i]);
             }
-            output.Append(String("10="));
+            output.Append("10=");
             AppendInt(output, static_cast<Int32>(sum % 256u));
             output.PushBack(separator);
             return output;

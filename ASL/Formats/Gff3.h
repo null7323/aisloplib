@@ -141,7 +141,7 @@ namespace ASL::Formats
                 output.Append(meta);
                 output.PushBack('\n');
             }
-            if (!hasVersion) { output.Append(String("##gff-version 3\n")); }
+            if (!hasVersion) { output.Append("##gff-version 3\n"); }
             for (const Gff3Feature& f : document.Features)
             {
                 if (f.SeqId.IsEmpty() || f.Type.IsEmpty() || f.Start == 0 ||

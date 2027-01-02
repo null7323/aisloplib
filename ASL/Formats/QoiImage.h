@@ -157,7 +157,7 @@ namespace ASL::Formats
             const SizeType pixelCount = static_cast<SizeType>(header.Width) * header.Height;
             if (image.Pixels.Length() != pixelCount * 4) { return String(); }
             String output;
-            output.Append(String("qoif"));
+            output.Append("qoif");
             AppendBE32(header.Width, output);
             AppendBE32(header.Height, output);
             output.PushBack(static_cast<char>(header.Channels));

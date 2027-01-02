@@ -184,7 +184,7 @@ namespace ASL::Formats
             {
                 output.Append(String("/") + document.SequenceNumber);
             }
-            output.Append(String("\n:60F:"));
+            output.Append("\n:60F:");
             AppendBalance(document.Opening, output);
             output.PushBack('\n');
             for (SizeType i = 0; i < document.Transactions.Count(); ++i)
@@ -202,9 +202,9 @@ namespace ASL::Formats
                     output.Append(String(":86:") + t.Details + String("\n"));
                 }
             }
-            output.Append(String(":62F:"));
+            output.Append(":62F:");
             AppendBalance(document.Closing, output);
-            output.Append(String("\n-\n"));
+            output.Append("\n-\n");
             return output;
         }
 

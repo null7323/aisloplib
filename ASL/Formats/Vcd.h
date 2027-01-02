@@ -240,13 +240,13 @@ namespace ASL::Formats
         {
             if (document.Signals.Count() == 0) { return String(); }
             String output;
-            output.Append(String("$date\n   "));
+            output.Append("$date\n   ");
             output.Append(document.Date.IsEmpty() ? String("today") : document.Date);
-            output.Append(String("\n   $end\n$version\n   "));
+            output.Append("\n   $end\n$version\n   ");
             output.Append(document.Version.IsEmpty() ? String("ASL VCD writer") : document.Version);
-            output.Append(String("\n   $end\n$timescale "));
+            output.Append("\n   $end\n$timescale ");
             output.Append(document.Timescale.IsEmpty() ? String("1ns") : document.Timescale);
-            output.Append(String(" $end\n"));
+            output.Append(" $end\n");
             String currentScope;
             for (const VcdSignal& signal : document.Signals)
             {
@@ -256,51 +256,51 @@ namespace ASL::Formats
                 }
                 if (signal.Scope != currentScope)
                 {
-                    if (!currentScope.IsEmpty()) { output.Append(String("$upscope $end\n")); }
+                    if (!currentScope.IsEmpty()) { output.Append("$upscope $end\n"); }
                     if (!signal.Scope.IsEmpty())
                     {
-                        output.Append(String("$scope module "));
+                        output.Append("$scope module ");
                         output.Append(signal.Scope.SubString(signal.Scope.LastIndexOf('.') == InvalidIndex
                                                                  ? 0
                                                                  : signal.Scope.LastIndexOf('.') + 1));
-                        output.Append(String(" $end\n"));
+                        output.Append(" $end\n");
                     }
                     currentScope = signal.Scope;
                 }
-                output.Append(String("$var "));
+                output.Append("$var ");
                 output.Append(signal.Type.IsEmpty() ? String("wire") : signal.Type);
-                output.Append(String(" "));
+                output.Append(" ");
                 AppendUInt64(output, signal.Width);
-                output.Append(String(" "));
+                output.Append(" ");
                 output.Append(signal.Code);
-                output.Append(String(" "));
+                output.Append(" ");
                 output.Append(signal.Name);
                 if (!signal.Range.IsEmpty())
                 {
-                    output.Append(String(" "));
+                    output.Append(" ");
                     output.Append(signal.Range);
                 }
-                output.Append(String(" $end\n"));
+                output.Append(" $end\n");
             }
-            if (!currentScope.IsEmpty()) { output.Append(String("$upscope $end\n")); }
-            output.Append(String("$enddefinitions $end\n"));
+            if (!currentScope.IsEmpty()) { output.Append("$upscope $end\n"); }
+            output.Append("$enddefinitions $end\n");
             for (const VcdChange& change : document.Changes)
             {
-                output.Append(String("#"));
+                output.Append("#");
                 AppendUInt64(output, change.Time);
-                output.Append(String("\n"));
+                output.Append("\n");
                 if (change.Vector)
                 {
-                    output.Append(String("b"));
+                    output.Append("b");
                     output.Append(change.Value);
-                    output.Append(String(" "));
+                    output.Append(" ");
                 }
                 else
                 {
                     output.Append(change.Value.IsEmpty() ? String("x") : change.Value);
                 }
                 output.Append(change.Code);
-                output.Append(String("\n"));
+                output.Append("\n");
             }
             return output;
         }
@@ -338,7 +338,7 @@ namespace ASL::Formats
             String output;
             for (SizeType i = start; i < end; ++i)
             {
-                if (i != start) { output.Append(String(" ")); }
+                if (i != start) { output.Append(" "); }
                 output.Append(String(tokens[i]));
             }
             return output;

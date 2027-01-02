@@ -224,10 +224,10 @@ namespace ASL::Formats
                               Int(c.BBox[0]) + String(" ") + Int(c.BBox[1]) + String(" ") +
                               Int(c.BBox[2]) + String(" ") + Int(c.BBox[3]) + String(" ;\n"));
             }
-            output.Append(String("EndCharMetrics\n"));
+            output.Append("EndCharMetrics\n");
             if (!document.KernPairs.IsEmpty())
             {
-                output.Append(String("StartKernData\n"));
+                output.Append("StartKernData\n");
                 output.Append(String("StartKernPairs ") +
                               Int(static_cast<Int32>(document.KernPairs.Count())) + String("\n"));
                 for (SizeType i = 0; i < document.KernPairs.Count(); ++i)
@@ -237,10 +237,10 @@ namespace ASL::Formats
                     output.Append(String("KPX ") + pair.Left + String(" ") + pair.Right +
                                   String(" ") + Real(pair.Adjustment) + String("\n"));
                 }
-                output.Append(String("EndKernPairs\n"));
-                output.Append(String("EndKernData\n"));
+                output.Append("EndKernPairs\n");
+                output.Append("EndKernData\n");
             }
-            output.Append(String("EndFontMetrics\n"));
+            output.Append("EndFontMetrics\n");
             return output;
         }
 

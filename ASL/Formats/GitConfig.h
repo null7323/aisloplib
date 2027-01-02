@@ -140,22 +140,22 @@ namespace ASL::Formats
                     output.Append(section);
                     if (!subsection.IsEmpty())
                     {
-                        output.Append(String(" \""));
+                        output.Append(" \"");
                         output.Append(subsection);
                         output.PushBack('"');
                     }
-                    output.Append(String("]\n"));
+                    output.Append("]\n");
                 }
-                output.Append(String("\t"));
+                output.Append("\t");
                 output.Append(entry.Key);
-                output.Append(String(" = "));
+                output.Append(" = ");
                 if (!entry.Value.IsEmpty() && NeedsQuote(entry.Value)) { output.PushBack('"'); }
                 for (SizeType i = 0; i < entry.Value.Length(); ++i)
                 {
                     const char ch = entry.Value[i];
                     if (ch == '\\' || ch == '"') { output.PushBack('\\'); output.PushBack(ch); }
-                    else if (ch == '\n') { output.Append(String("\\n")); }
-                    else if (ch == '\t') { output.Append(String("\\t")); }
+                    else if (ch == '\n') { output.Append("\\n"); }
+                    else if (ch == '\t') { output.Append("\\t"); }
                     else { output.PushBack(ch); }
                 }
                 if (!entry.Value.IsEmpty() && NeedsQuote(entry.Value)) { output.PushBack('"'); }
@@ -174,7 +174,7 @@ namespace ASL::Formats
             Int32 value = line;
             do { buffer[n++] = static_cast<char>('0' + value % 10); value /= 10; } while (value > 0);
             while (n > 0) { text.PushBack(buffer[--n]); }
-            text.Append(String(": "));
+            text.Append(": ");
             text.Append(String(message));
             *error = std::move(text);
             return false;

@@ -205,7 +205,7 @@ namespace ASL::Formats
             out.Append(String("\nproperty float x\nproperty float y\nproperty float z\n"
                               "element face "));
             AppendInt(out, static_cast<Int32>(mesh.Faces.Count()));
-            out.Append(String("\nproperty list uchar int vertex_indices\nend_header\n"));
+            out.Append("\nproperty list uchar int vertex_indices\nend_header\n");
             for (const PlyVertex& vertex : mesh.Vertices)
             {
                 AppendDouble(out, vertex.X); out.PushBack(' ');

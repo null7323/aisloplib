@@ -143,11 +143,11 @@ namespace ASL::Formats
                 {
                     return String();
                 }
-                output.Append(String("@prefix "));
+                output.Append("@prefix ");
                 output.Append(prefix.Name);
                 output.PushBack(' ');
                 output.Append(prefix.Iri);
-                output.Append(String(" .\n"));
+                output.Append(" .\n");
             }
             for (const TurtleTriple& triple : document.Triples)
             {
@@ -161,7 +161,7 @@ namespace ASL::Formats
                 output.Append(triple.Predicate);
                 output.PushBack(' ');
                 output.Append(triple.Object);
-                output.Append(String(" .\n"));
+                output.Append(" .\n");
             }
             return output;
         }

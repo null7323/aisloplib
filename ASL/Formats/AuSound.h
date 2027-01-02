@@ -134,7 +134,7 @@ namespace ASL::Formats
             }
             String output;
             output.Reserve(offset + document.Data.Length());
-            output.Append(String(".snd"));
+            output.Append(".snd");
             AppendBE32(static_cast<UInt32>(offset), output);
             AppendBE32(static_cast<UInt32>(document.Data.Length()), output);
             AppendBE32(static_cast<UInt32>(header.Encoding), output);

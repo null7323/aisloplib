@@ -2,6 +2,41 @@
 
 本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。
 
+## 2027-01-03（基础库批次 13：String 侧 Resize 收尾 + Formats 写入器去临时串，plist 快 1.24 倍）
+
+### 一、String 侧「先扩容再整段覆盖」收尾（批次 12 的延续）
+
+- `StringBuilder::Insert` 的慢路径改成 `ResizeUninitialized`：新增区间紧接着会被 memmove（尾段
+  右移）+ memcpy（插入段）完整覆盖，先填零纯属浪费（模板拼接/日志装配是热路径）。
+- `Encoding` 再收 6 处：UTF-16BE / UTF-32BE / ASCII 编码缓冲、`GetBytes` 的两条定宽分支、
+  以及 UTF-8 数组反向编码缓冲。
+- 正则 `TryMatchAt`（**每次尝试匹配都会执行**）的 `captures` 与 `loopPositions` 改成
+  `ResizeUninitialized`（随后立刻用 `InvalidIndex` 全量写值）。
+- `Protobuf` 的负载缓冲 2 处、`CodeDom` 的文本缓冲 1 处、正则编译期缓冲 1 处。
+
+实测：`GetString(Utf16Be)` 1MB 1.752 → 1.430 ms（**1.23x**）、`Utf32Be` 0.431 → 0.376 ms（1.15x）、
+ASCII 1.03x；正则匹配路径与改动前持平（差异在噪声内，属于「只省一次填充」的量级）。
+
+### 二、Formats 写入器：干掉「为一个常量造一个临时 String」
+
+Formats 是全库审计命中最多（4,837 条）的模块，最大的浪费形态是
+**`output.Append(String("<key>"))`**——为追加一个常量而构造临时 `String`（strlen、可能的堆分配、
+引用计数与析构），而 `Append(const CharT*)` 对字面量的 `strlen` 能被编译器直接折叠掉。
+
+- **脚本化精确替换 343 处**（正则只匹配「参数就是纯字符串字面量」的形态，转义序列原样保留；
+  `Append(String(buffer))` 这类运行期字符串不动），覆盖 50 个格式头：
+  Vcd 21、SitemapXml 15、Pls 13、TmxMap 13、Xspf 12、SystemdUnit 10、PropertyList 23 …
+- **`PropertyList::WriteXmlValue` 手工重写**：
+  - 缩进不再每次造临时 `String indent`（深度超过 SSO 容量时还要分配），改为
+    `AppendIndent` 直接往目标缓冲推 `'\t'`；
+  - 整数/浮点从 `std::snprintf` + `String(buffer)` 改成 `std::to_chars`（省掉格式串解析与通用
+    printf 内核），浮点仍是 17 位一般格式保证往返无损，`nan/inf/指数` 判定合并成一次扫描。
+- **实测（3 万节点、数组+字典混排的 plist，A/B 同进程对拍）**：`WriteXml`
+  1.197 ms → 0.964 ms（**1.24x**）；`WriteBinary` 持平（1.63/1.67 ms，噪声内）。
+
+**验证**：`ASL/Formats/Formats.h` 全头语法检查通过；定向「Text/Serialization/CodeDom/IO/
+Globalization」与全量测试见提交记录（Formats 各格式都有往返测试，Output 逐字节不变的回归由它们守住）。
+
 ## 2027-01-03（基础库批次 12：新增「未初始化扩容」并批量接入，编码转换与读文件快 1.3~3 倍）
 
 一条贯穿全库的浪费：**大量路径先用 `Resize(n)` 开好空间，紧接着把整段覆盖写**。

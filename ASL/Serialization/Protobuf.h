@@ -570,7 +570,7 @@ namespace ASL::Serialization::Protobuf
         {
             ProtoValue item;
             item.Type = WireType::LengthDelimited;
-            item.Bytes.Resize(length);
+            item.Bytes.ResizeUninitialized(length);
             if (data != nullptr && length != 0)
             {
                 std::memcpy(item.Bytes.Data(), data, length);
@@ -898,7 +898,7 @@ namespace ASL::Serialization::Protobuf
                     }
                     else
                     {
-                        item.Bytes.Resize(payloadLength);
+                        item.Bytes.ResizeUninitialized(payloadLength);
                         if (payloadLength != 0)
                         {
                             std::memcpy(item.Bytes.Data(), payload, payloadLength);

@@ -161,14 +161,14 @@ namespace ASL::Formats
                                       ? String("\"") + block.Argument + String("\"")
                                       : block.Argument);
                 }
-                output.Append(String(">\n"));
+                output.Append(">\n");
                 for (const ApacheDirective& directive : block.Directives)
                 {
                     if (!AppendDirective(output, directive, 1)) { return String(); }
                 }
-                output.Append(String("</"));
+                output.Append("</");
                 output.Append(block.Tag);
-                output.Append(String(">\n"));
+                output.Append(">\n");
             }
             return output;
         }
@@ -183,7 +183,7 @@ namespace ASL::Formats
             Int32 value = line;
             do { buffer[n++] = static_cast<char>('0' + value % 10); value /= 10; } while (value > 0);
             while (n > 0) { text.PushBack(buffer[--n]); }
-            text.Append(String(": "));
+            text.Append(": ");
             text.Append(String(message));
             *error = std::move(text);
             return false;
@@ -194,7 +194,7 @@ namespace ASL::Formats
                                                   SizeType indent)
         {
             if (directive.Key.IsEmpty()) { return false; }
-            for (SizeType i = 0; i < indent; ++i) { output.Append(String("    ")); }
+            for (SizeType i = 0; i < indent; ++i) { output.Append("    "); }
             output.Append(directive.Key);
             if (!directive.Value.IsEmpty())
             {

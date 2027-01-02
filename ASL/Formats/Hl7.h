@@ -171,11 +171,11 @@ namespace ASL::Formats
             {
                 switch (text[i])
                 {
-                case '|': out.Append(String("\\F\\")); break;
-                case '^': out.Append(String("\\S\\")); break;
-                case '&': out.Append(String("\\T\\")); break;
-                case '~': out.Append(String("\\R\\")); break;
-                case '\\': out.Append(String("\\E\\")); break;
+                case '|': out.Append("\\F\\"); break;
+                case '^': out.Append("\\S\\"); break;
+                case '&': out.Append("\\T\\"); break;
+                case '~': out.Append("\\R\\"); break;
+                case '\\': out.Append("\\E\\"); break;
                 default: out.PushBack(text[i]); break;
                 }
             }

@@ -121,11 +121,11 @@ namespace ASL::Formats
                     return String();
                 }
                 output.Append(header.Name);
-                output.Append(String(": "));
+                output.Append(": ");
                 output.Append(header.Value);
-                output.Append(String("\r\n"));
+                output.Append("\r\n");
             }
-            output.Append(String("\r\n"));
+            output.Append("\r\n");
             if (!document.Body.IsEmpty())
             {
                 SizeType start = 0;
@@ -140,7 +140,7 @@ namespace ASL::Formats
                         line = line.SubView(0, line.Length() - 1);
                     }
                     output.Append(String(line));
-                    output.Append(String("\r\n"));
+                    output.Append("\r\n");
                     if (end == InvalidIndex) { break; }
                     start = end + 1;
                 }

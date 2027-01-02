@@ -168,7 +168,7 @@ namespace ASL::Formats
                 output.Append(heading.Title);
                 if (heading.Tags.Count() > 0)
                 {
-                    output.Append(String(" :"));
+                    output.Append(" :");
                     for (const String& tag : heading.Tags)
                     {
                         if (tag.IsEmpty() || tag.Contains(StringView(":"))) { return String(); }
@@ -196,7 +196,7 @@ namespace ASL::Formats
             Int32 value = line;
             do { buffer[n++] = static_cast<char>('0' + value % 10); value /= 10; } while (value > 0);
             while (n > 0) { text.PushBack(buffer[--n]); }
-            text.Append(String(": "));
+            text.Append(": ");
             text.Append(String(message));
             *error = std::move(text);
             return false;

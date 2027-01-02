@@ -172,11 +172,11 @@ namespace ASL::Formats
                 for (SizeType i = 0; i < node.Text.Length(); ++i)
                 {
                     const char c = node.Text[i];
-                    if (c == '\n') { out.Append(String("\\n")); }
-                    else if (c == '\t') { out.Append(String("\\t")); }
-                    else if (c == '\r') { out.Append(String("\\r")); }
-                    else if (c == '\\') { out.Append(String("\\\\")); }
-                    else if (c == '"') { out.Append(String("\\\"")); }
+                    if (c == '\n') { out.Append("\\n"); }
+                    else if (c == '\t') { out.Append("\\t"); }
+                    else if (c == '\r') { out.Append("\\r"); }
+                    else if (c == '\\') { out.Append("\\\\"); }
+                    else if (c == '"') { out.Append("\\\""); }
                     else { out.PushBack(c); }
                 }
                 out.PushBack('"');

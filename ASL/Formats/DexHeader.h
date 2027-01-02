@@ -179,7 +179,7 @@ namespace ASL::Formats
             }
             const UInt32 fileSize = stringDataOffset + static_cast<UInt32>(data.Length());
             String output;
-            output.Append(String("dex\n"));
+            output.Append("dex\n");
             output.Append(header.Version);
             output.PushBack('\0');
             AppendLE32(header.Checksum, output);

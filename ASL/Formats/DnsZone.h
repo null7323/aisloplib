@@ -128,15 +128,15 @@ namespace ASL::Formats
             String output;
             if (!zone.Origin.IsEmpty())
             {
-                output.Append(String("$ORIGIN "));
+                output.Append("$ORIGIN ");
                 output.Append(zone.Origin);
-                output.Append(String("\n"));
+                output.Append("\n");
             }
             if (zone.DefaultTtl > 0)
             {
-                output.Append(String("$TTL "));
+                output.Append("$TTL ");
                 AppendUInt32(output, zone.DefaultTtl);
-                output.Append(String("\n"));
+                output.Append("\n");
             }
             for (const DnsRecord& record : zone.Records)
             {
@@ -147,17 +147,17 @@ namespace ASL::Formats
                 output.Append(record.Name);
                 if (record.Ttl > 0)
                 {
-                    output.Append(String(" "));
+                    output.Append(" ");
                     AppendUInt32(output, record.Ttl);
                 }
-                output.Append(String(" IN "));
+                output.Append(" IN ");
                 output.Append(record.Type);
                 for (const String& value : record.Values)
                 {
-                    output.Append(String(" "));
+                    output.Append(" ");
                     output.Append(value);
                 }
-                output.Append(String("\n"));
+                output.Append("\n");
             }
             return output;
         }

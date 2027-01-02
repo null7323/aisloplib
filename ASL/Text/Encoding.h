@@ -1130,7 +1130,7 @@ namespace ASL::Text
             case Kind::Utf8Bom:
             {
                 // UTF-8 到 UTF-8 是纯字节复制：整段 memcpy 代替逐字节赋值
-                bytes.Resize(length);
+                bytes.ResizeUninitialized(length);
                 if (length != 0)
                 {
                     std::memcpy(bytes.Data(), data, length);
@@ -1181,7 +1181,7 @@ namespace ASL::Text
                 {
                     return bytes;
                 }
-                bytes.Resize(units.Count() * 2);
+                bytes.ResizeUninitialized(units.Count() * 2);
                 const bool bigEndian = (kind == Kind::Utf16Be);
                 for (SizeType i = 0; i < units.Count(); ++i)
                 {
@@ -1201,7 +1201,7 @@ namespace ASL::Text
                 {
                     return bytes;
                 }
-                bytes.Resize(codePoints.Count() * 4);
+                bytes.ResizeUninitialized(codePoints.Count() * 4);
                 const bool bigEndian = (kind == Kind::Utf32Be);
                 for (SizeType i = 0; i < codePoints.Count(); ++i)
                 {
@@ -1251,7 +1251,7 @@ namespace ASL::Text
                     count += (!ascii && data[i] >= 0x80) ? 2 : 1;
                 }
                 Collections::List<char> buffer;
-                buffer.Resize(count);
+                buffer.ResizeUninitialized(count);
                 char* out = buffer.Data();
                 SizeType written = 0;
                 for (SizeType i = 0; i < length; ++i)
@@ -1280,7 +1280,7 @@ namespace ASL::Text
                 const SizeType unitCount = length / 2;
                 const bool bigEndian = (kind == Kind::Utf16Be);
                 Collections::List<char16_t> units;
-                units.Resize(unitCount);
+                units.ResizeUninitialized(unitCount);
                 for (SizeType i = 0; i < unitCount; ++i)
                 {
                     const Byte first = data[i * 2];
@@ -1304,7 +1304,7 @@ namespace ASL::Text
                 const SizeType unitCount = length / 4;
                 const bool bigEndian = (kind == Kind::Utf32Be);
                 Collections::List<char32_t> codePoints;
-                codePoints.Resize(unitCount);
+                codePoints.ResizeUninitialized(unitCount);
                 for (SizeType i = 0; i < unitCount; ++i)
                 {
                     UInt32 value = 0;

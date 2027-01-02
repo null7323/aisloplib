@@ -157,7 +157,7 @@ namespace ASL::Formats
             if (!Valid(image)) { return String(); }
             const Int32 asciiFormat = image.Format <= 3 ? image.Format : image.Format - 3;
             String out;
-            out.Append(String("P")); out.PushBack(static_cast<char>('0' + asciiFormat)); out.PushBack('\n');
+            out.Append("P"); out.PushBack(static_cast<char>('0' + asciiFormat)); out.PushBack('\n');
             AppendInt(out, image.Width); out.PushBack(' ');
             AppendInt(out, image.Height); out.PushBack('\n');
             if (asciiFormat != 1)
@@ -191,7 +191,7 @@ namespace ASL::Formats
             if (!Valid(image)) { return String(); }
             const Int32 binaryFormat = image.Format >= 4 ? image.Format : image.Format + 3;
             String out;
-            out.Append(String("P")); out.PushBack(static_cast<char>('0' + binaryFormat)); out.PushBack('\n');
+            out.Append("P"); out.PushBack(static_cast<char>('0' + binaryFormat)); out.PushBack('\n');
             AppendInt(out, image.Width); out.PushBack(' ');
             AppendInt(out, image.Height); out.PushBack('\n');
             if (binaryFormat != 4)

@@ -310,7 +310,7 @@ namespace ASL::Formats
                 output.Append(node.Attribute);
                 output.PushBack(':');
                 output.Append(node.DnAttributes);
-                output.Append(String(":="));
+                output.Append(":=");
                 output.Append(node.Value);
                 break;
             default:

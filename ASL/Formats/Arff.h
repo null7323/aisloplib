@@ -165,46 +165,46 @@ namespace ASL::Formats
                 if (attribute.Name.IsEmpty() || attribute.Type.IsEmpty()) { return String(); }
             }
             String output;
-            output.Append(String("@RELATION "));
+            output.Append("@RELATION ");
             output.Append(Quote(document.Relation));
-            output.Append(String("\n"));
+            output.Append("\n");
             for (const ArffAttribute& attribute : document.Attributes)
             {
-                output.Append(String("@ATTRIBUTE "));
+                output.Append("@ATTRIBUTE ");
                 output.Append(Quote(attribute.Name));
-                output.Append(String(" "));
+                output.Append(" ");
                 if (attribute.Type == String("nominal"))
                 {
-                    output.Append(String("{"));
+                    output.Append("{");
                     for (SizeType i = 0; i < attribute.Categories.Count(); ++i)
                     {
-                        if (i != 0) { output.Append(String(",")); }
+                        if (i != 0) { output.Append(","); }
                         output.Append(Quote(attribute.Categories[i]));
                     }
-                    output.Append(String("}"));
+                    output.Append("}");
                 }
                 else
                 {
                     output.Append(attribute.Type);
                 }
-                output.Append(String("\n"));
+                output.Append("\n");
             }
-            output.Append(String("@DATA\n"));
+            output.Append("@DATA\n");
             for (const auto& row : document.Rows)
             {
                 if (row.Count() != document.Attributes.Count()) { return String(); }
                 for (SizeType i = 0; i < row.Count(); ++i)
                 {
-                    if (i != 0) { output.Append(String(",")); }
+                    if (i != 0) { output.Append(","); }
                     if (row[i].Missing)
                     {
-                        output.Append(String("?"));
+                        output.Append("?");
                         continue;
                     }
                     if (!ValidateCell(document.Attributes[i], row[i])) { return String(); }
                     output.Append(Quote(row[i].Value));
                 }
-                output.Append(String("\n"));
+                output.Append("\n");
             }
             return output;
         }
@@ -622,7 +622,7 @@ namespace ASL::Formats
             {
                 String text("line ");
                 AppendInt(text, line);
-                text.Append(String(": "));
+                text.Append(": ");
                 text.Append(String(message));
                 *error = std::move(text);
             }

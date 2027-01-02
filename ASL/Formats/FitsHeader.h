@@ -132,11 +132,11 @@ namespace ASL::Formats
                 while (line.Length() < 8) { line.PushBack(' '); }
                 if (card.HasValue)
                 {
-                    line.Append(String("= "));
+                    line.Append("= ");
                     line.Append(card.Value);
                     if (!card.Comment.IsEmpty())
                     {
-                        line.Append(String(" / "));
+                        line.Append(" / ");
                         line.Append(card.Comment);
                     }
                 }

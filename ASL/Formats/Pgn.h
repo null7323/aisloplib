@@ -160,18 +160,18 @@ namespace ASL::Formats
             for (const PgnTag& tag : game.Tags)
             {
                 if (tag.Name.IsEmpty()) { return String(); }
-                output.Append(String("["));
+                output.Append("[");
                 output.Append(tag.Name);
-                output.Append(String(" \""));
+                output.Append(" \"");
                 for (SizeType i = 0; i < tag.Value.Length(); ++i)
                 {
                     const char ch = tag.Value[i];
                     if (ch == '"' || ch == '\\') { output.PushBack('\\'); output.PushBack(ch); }
-                    else if (ch == '\n') { output.Append(String("\\n")); }
-                    else if (ch == '\t') { output.Append(String("\\t")); }
+                    else if (ch == '\n') { output.Append("\\n"); }
+                    else if (ch == '\t') { output.Append("\\t"); }
                     else { output.PushBack(ch); }
                 }
-                output.Append(String("\"]\n"));
+                output.Append("\"]\n");
             }
             if (game.Tags.Count() > 0 && game.Moves.Count() > 0) { output.PushBack('\n'); }
             for (SizeType i = 0; i < game.Moves.Count(); ++i)

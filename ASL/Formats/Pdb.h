@@ -140,9 +140,9 @@ namespace ASL::Formats
             String output;
             if (!document.Title.IsEmpty())
             {
-                output.Append(String("TITLE     "));
+                output.Append("TITLE     ");
                 output.Append(document.Title);
-                output.Append(String("\n"));
+                output.Append("\n");
             }
             char buffer[128];
             for (const PdbAtom& atom : document.Atoms)
@@ -176,7 +176,7 @@ namespace ASL::Formats
                 output.Append(StringView(buffer, static_cast<SizeType>(written)));
                 output.PushBack('\n');
             }
-            output.Append(String("END\n"));
+            output.Append("END\n");
             return output;
         }
 

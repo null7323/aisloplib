@@ -218,23 +218,23 @@ namespace ASL::Formats
             for (const NginxConfigNode& node : nodes)
             {
                 if (node.Name.IsEmpty()) { return false; }
-                for (SizeType i = 0; i < depth; ++i) { output.Append(String("    ")); }
+                for (SizeType i = 0; i < depth; ++i) { output.Append("    "); }
                 output.Append(node.Name);
                 for (const String& arg : node.Args)
                 {
-                    output.Append(String(" "));
+                    output.Append(" ");
                     output.Append(arg);
                 }
                 if (node.Block)
                 {
-                    output.Append(String(" {\n"));
+                    output.Append(" {\n");
                     if (!WriteNodes(node.Children, depth + 1, output)) { return false; }
-                    for (SizeType i = 0; i < depth; ++i) { output.Append(String("    ")); }
-                    output.Append(String("}\n"));
+                    for (SizeType i = 0; i < depth; ++i) { output.Append("    "); }
+                    output.Append("}\n");
                 }
                 else
                 {
-                    output.Append(String(";\n"));
+                    output.Append(";\n");
                 }
             }
             return true;

@@ -203,9 +203,9 @@ namespace ASL::Formats
             AppendList(content, "sdta", sdta);
             AppendList(content, "pdta", pdta);
             String output;
-            output.Append(String("RIFF"));
+            output.Append("RIFF");
             AppendLE32(output, static_cast<UInt32>(4 + content.Length()));
-            output.Append(String("sfbk"));
+            output.Append("sfbk");
             output.Append(content);
             return output;
         }
@@ -274,7 +274,7 @@ namespace ASL::Formats
 
         static void AppendList(String& output, const char* type, StringView data)
         {
-            output.Append(String("LIST"));
+            output.Append("LIST");
             AppendLE32(output, static_cast<UInt32>(4 + data.Length()));
             output.Append(String(type));
             output.Append(String(data));

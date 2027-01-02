@@ -247,7 +247,7 @@ namespace ASL::Formats
         {
             switch (value.Type)
             {
-            case EdnType::Nil: output.Append(String("nil")); return true;
+            case EdnType::Nil: output.Append("nil"); return true;
             case EdnType::Boolean:
                 if (value.Text != String("true") && value.Text != String("false")) { return false; }
                 output.Append(value.Text);
@@ -271,9 +271,9 @@ namespace ASL::Formats
                 {
                     const char ch = value.Text[i];
                     if (ch == '"' || ch == '\\') { output.PushBack('\\'); output.PushBack(ch); }
-                    else if (ch == '\n') { output.Append(String("\\n")); }
-                    else if (ch == '\t') { output.Append(String("\\t")); }
-                    else if (ch == '\r') { output.Append(String("\\r")); }
+                    else if (ch == '\n') { output.Append("\\n"); }
+                    else if (ch == '\t') { output.Append("\\t"); }
+                    else if (ch == '\r') { output.Append("\\r"); }
                     else { output.PushBack(ch); }
                 }
                 output.PushBack('"');
@@ -289,7 +289,7 @@ namespace ASL::Formats
                 const char close = value.Type == EdnType::Vector ? ']'
                                    : (value.Type == EdnType::List ? ')'
                                       : '}');
-                if (value.Type == EdnType::Set) { output.Append(String("#{")); }
+                if (value.Type == EdnType::Set) { output.Append("#{"); }
                 else { output.PushBack(open); }
                 if (value.Type == EdnType::Map && (value.Items.Count() & 1u) != 0u)
                 {

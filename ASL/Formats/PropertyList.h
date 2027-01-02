@@ -38,6 +38,7 @@
 #include "../Cryptography/Encoding.h"
 #include "../String.h"
 
+#include <charconv>
 #include <cmath>
 #include <cstdlib>
 #include <cstring>
@@ -819,9 +820,9 @@ namespace ASL::Formats::PropertyList
             {
                 switch (text[index])
                 {
-                    case '&': output.Append(String("&amp;")); break;
-                    case '<': output.Append(String("&lt;")); break;
-                    case '>': output.Append(String("&gt;")); break;
+                    case '&': output.Append("&amp;"); break;
+                    case '<': output.Append("&lt;"); break;
+                    case '>': output.Append("&gt;"); break;
                     default: output.PushBack(text[index]); break;
                 }
             }
@@ -947,92 +948,118 @@ namespace ASL::Formats::PropertyList
         // ====================================================================
         //  XML 写入
         // ====================================================================
+        /// <summary>向输出追加 depth 层缩进（直接写目标缓冲，不构造临时字符串）。</summary>
+        /// <param name="output">输出文本。</param>
+        /// <param name="depth">缩进层数。</param>
+        static void AppendIndent(String& output, SizeType depth)
+        {
+            for (SizeType index = 0; index < depth; ++index)
+            {
+                output.PushBack('\t');
+            }
+        }
+
         /// <summary>按缩进写一个值。</summary>
         /// <param name="output">输出文本。</param>
         /// <param name="value">值。</param>
         /// <param name="depth">当前缩进层数。</param>
         static void WriteXmlValue(String& output, const PlistValue& value, SizeType depth)
         {
-            String indent;
-            for (SizeType index = 0; index < depth; ++index)
-            {
-                indent.PushBack('\t');
-            }
-            output.Append(indent);
+            // 缩进直接推进输出缓冲：原实现每次都造一个临时 String（深度大于 SSO 容量时还要分配）
+            AppendIndent(output, depth);
             switch (value.Type())
             {
                 case PlistType::Boolean:
-                    output.Append(value.AsBoolean() ? String("<true/>\n") : String("<false/>\n"));
+                    output.Append(value.AsBoolean() ? "<true/>\n" : "<false/>\n");
                     break;
                 case PlistType::Integer:
                 {
-                    char buffer[32] = {};
-                    std::snprintf(buffer, sizeof(buffer), "%lld",
-                                  static_cast<long long>(value.AsInteger()));
-                    output.Append(String("<integer>"));
-                    output.Append(String(buffer));
-                    output.Append(String("</integer>\n"));
+                    // to_chars 比 snprintf 快数倍（后者要解析格式串并走通用 printf 内核）
+                    char buffer[24];
+                    const std::to_chars_result converted =
+                        std::to_chars(buffer, buffer + sizeof(buffer), value.AsInteger());
+                    output.Append("<integer>");
+                    if (converted.ec == std::errc())
+                    {
+                        output.Append(buffer, static_cast<SizeType>(converted.ptr - buffer));
+                    }
+                    output.Append("</integer>\n");
                     break;
                 }
                 case PlistType::Real:
                 {
-                    // 用 %.17g 保证 double 往返无损，再补成带小数点的形式
-                    char buffer[48] = {};
-                    std::snprintf(buffer, sizeof(buffer), "%.17g", value.AsReal());
-                    String text(buffer);
-                    if (text.IndexOf('.') == ASL::InvalidIndex &&
-                        text.IndexOf('e') == ASL::InvalidIndex &&
-                        text.IndexOf('n') == ASL::InvalidIndex)
+                    // 用 17 位一般格式保证 double 往返无损，再补成带小数点的形式
+                    char buffer[40];
+                    const std::to_chars_result converted = std::to_chars(
+                        buffer, buffer + sizeof(buffer), value.AsReal(), std::chars_format::general, 17);
+                    const SizeType written = converted.ec == std::errc()
+                                                 ? static_cast<SizeType>(converted.ptr - buffer)
+                                                 : 0;
+                    bool needsFraction = true;
+                    for (SizeType index = 0; index < written; ++index)
                     {
-                        text.Append(String(".0"));
+                        const char character = buffer[index];
+                        if (character == '.' || character == 'e' || character == 'E' ||
+                            character == 'n' || character == 'i')
+                        {
+                            needsFraction = false;
+                            break;
+                        }
                     }
-                    output.Append(String("<real>"));
-                    output.Append(text);
-                    output.Append(String("</real>\n"));
+                    output.Append("<real>");
+                    if (written != 0)
+                    {
+                        output.Append(buffer, written);
+                    }
+                    if (needsFraction)
+                    {
+                        output.Append(".0");
+                    }
+                    output.Append("</real>\n");
                     break;
                 }
                 case PlistType::String:
-                    output.Append(String("<string>"));
+                    output.Append("<string>");
                     PlistDetail::AppendXmlEscaped(output, value.AsString());
-                    output.Append(String("</string>\n"));
+                    output.Append("</string>\n");
                     break;
                 case PlistType::Data:
                 {
                     const String encoded = Cryptography::Base64::Encode(value.AsData());
-                    output.Append(String("<data>"));
+                    output.Append("<data>");
                     output.Append(encoded);
-                    output.Append(String("</data>\n"));
+                    output.Append("</data>\n");
                     break;
                 }
                 case PlistType::Date:
-                    output.Append(String("<date>"));
+                    output.Append("<date>");
                     output.Append(PlistDetail::ToIso8601(value.AsDate()));
-                    output.Append(String("</date>\n"));
+                    output.Append("</date>\n");
                     break;
                 case PlistType::Array:
                 {
-                    output.Append(String("<array>\n"));
+                    output.Append("<array>\n");
                     for (SizeType index = 0; index < value.Count(); ++index)
                     {
                         WriteXmlValue(output, value[index], depth + 1);
                     }
-                    output.Append(indent);
-                    output.Append(String("</array>\n"));
+                    AppendIndent(output, depth);
+                    output.Append("</array>\n");
                     break;
                 }
                 default:
                 {
-                    output.Append(String("<dict>\n"));
+                    output.Append("<dict>\n");
                     for (SizeType index = 0; index < value.Count(); ++index)
                     {
-                        output.Append(indent);
-                        output.Append(String("\t<key>"));
+                        AppendIndent(output, depth);
+                        output.Append("\t<key>");
                         PlistDetail::AppendXmlEscaped(output, value.KeyAt(index));
-                        output.Append(String("</key>\n"));
+                        output.Append("</key>\n");
                         WriteXmlValue(output, value.ValueAt(index), depth + 1);
                     }
-                    output.Append(indent);
-                    output.Append(String("</dict>\n"));
+                    AppendIndent(output, depth);
+                    output.Append("</dict>\n");
                     break;
                 }
             }
@@ -1863,12 +1890,12 @@ namespace ASL::Formats::PropertyList
         [[nodiscard]] static String WriteXml(const PlistValue& value)
         {
             String output;
-            output.Append(String("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"));
+            output.Append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
             output.Append(String("<!DOCTYPE plist PUBLIC \"-//Apple//DTD PLIST 1.0//EN\" "
                                  "\"http://www.apple.com/DTDs/PropertyList-1.0.dtd\">\n"));
-            output.Append(String("<plist version=\"1.0\">\n"));
+            output.Append("<plist version=\"1.0\">\n");
             WriteXmlValue(output, value, 0);
-            output.Append(String("</plist>\n"));
+            output.Append("</plist>\n");
             return output;
         }
 

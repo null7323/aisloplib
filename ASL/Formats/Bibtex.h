@@ -123,29 +123,29 @@ namespace ASL::Formats
             for (const BibtexField& macro : document.Strings)
             {
                 if (macro.Name.IsEmpty() || macro.Value.IsEmpty()) { return String(); }
-                output.Append(String("@string{"));
+                output.Append("@string{");
                 output.Append(macro.Name);
-                output.Append(String(" = {"));
+                output.Append(" = {");
                 output.Append(macro.Value);
-                output.Append(String("}}\n"));
+                output.Append("}}\n");
             }
             for (const BibtexEntry& entry : document.Entries)
             {
                 if (entry.Type.IsEmpty() || entry.Key.IsEmpty()) { return String(); }
-                output.Append(String("@"));
+                output.Append("@");
                 output.Append(entry.Type);
-                output.Append(String("{"));
+                output.Append("{");
                 output.Append(entry.Key);
                 for (const BibtexField& field : entry.Fields)
                 {
                     if (field.Name.IsEmpty() || field.Value.IsEmpty()) { return String(); }
-                    output.Append(String(",\n  "));
+                    output.Append(",\n  ");
                     output.Append(field.Name);
-                    output.Append(String(" = {"));
+                    output.Append(" = {");
                     output.Append(field.Value);
-                    output.Append(String("}"));
+                    output.Append("}");
                 }
-                output.Append(String("\n}\n"));
+                output.Append("\n}\n");
             }
             return output;
         }

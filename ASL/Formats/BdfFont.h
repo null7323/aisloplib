@@ -275,7 +275,7 @@ namespace ASL::Formats
                     output.Append(String(document.Properties[i].Name) + String(" ") +
                                   document.Properties[i].Value + String("\n"));
                 }
-                output.Append(String("ENDPROPERTIES\n"));
+                output.Append("ENDPROPERTIES\n");
             }
             output.Append(String("CHARS ") +
                           Int(static_cast<Int32>(document.Glyphs.Count())) + String("\n"));
@@ -297,14 +297,14 @@ namespace ASL::Formats
                 output.Append(String("BBX ") + Int(glyph.Width) + String(" ") +
                               Int(glyph.Height) + String(" ") + Int(glyph.XOffset) +
                               String(" ") + Int(glyph.YOffset) + String("\n"));
-                output.Append(String("BITMAP\n"));
+                output.Append("BITMAP\n");
                 for (SizeType r = 0; r < glyph.Rows.Count(); ++r)
                 {
                     output.Append(glyph.Rows[r] + String("\n"));
                 }
-                output.Append(String("ENDCHAR\n"));
+                output.Append("ENDCHAR\n");
             }
-            output.Append(String("ENDFONT\n"));
+            output.Append("ENDFONT\n");
             return output;
         }
 

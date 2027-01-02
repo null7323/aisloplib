@@ -196,51 +196,51 @@ namespace ASL::Formats
         {
             if (playlist.Master && playlist.Segments.Count() != 0) { return String(); }
             String output;
-            output.Append(String("#EXTM3U\n"));
+            output.Append("#EXTM3U\n");
             if (playlist.Version > 0)
             {
-                output.Append(String("#EXT-X-VERSION:"));
+                output.Append("#EXT-X-VERSION:");
                 AppendInt32(output, playlist.Version);
-                output.Append(String("\n"));
+                output.Append("\n");
             }
             if (playlist.TargetDuration > 0)
             {
-                output.Append(String("#EXT-X-TARGETDURATION:"));
+                output.Append("#EXT-X-TARGETDURATION:");
                 AppendInt32(output, playlist.TargetDuration);
-                output.Append(String("\n"));
+                output.Append("\n");
             }
             for (const M3u8Variant& variant : playlist.Variants)
             {
                 if (variant.Uri.IsEmpty() || variant.Bandwidth == 0) { return String(); }
-                output.Append(String("#EXT-X-STREAM-INF:BANDWIDTH="));
+                output.Append("#EXT-X-STREAM-INF:BANDWIDTH=");
                 AppendInt32(output, static_cast<Int32>(variant.Bandwidth));
                 if (!variant.Resolution.IsEmpty())
                 {
-                    output.Append(String(",RESOLUTION="));
+                    output.Append(",RESOLUTION=");
                     output.Append(variant.Resolution);
                 }
                 if (!variant.Codecs.IsEmpty())
                 {
-                    output.Append(String(",CODECS=\""));
+                    output.Append(",CODECS=\"");
                     output.Append(variant.Codecs);
-                    output.Append(String("\""));
+                    output.Append("\"");
                 }
-                output.Append(String("\n"));
+                output.Append("\n");
                 output.Append(variant.Uri);
-                output.Append(String("\n"));
+                output.Append("\n");
             }
             for (const M3u8Segment& segment : playlist.Segments)
             {
                 if (segment.Uri.IsEmpty()) { return String(); }
-                output.Append(String("#EXTINF:"));
+                output.Append("#EXTINF:");
                 Appenddouble(output, segment.Duration);
-                output.Append(String(","));
+                output.Append(",");
                 output.Append(segment.Title);
-                output.Append(String("\n"));
+                output.Append("\n");
                 output.Append(segment.Uri);
-                output.Append(String("\n"));
+                output.Append("\n");
             }
-            if (playlist.EndList) { output.Append(String("#EXT-X-ENDLIST\n")); }
+            if (playlist.EndList) { output.Append("#EXT-X-ENDLIST\n"); }
             return output;
         }
 
@@ -252,7 +252,7 @@ namespace ASL::Formats
             {
                 String text("line ");
                 AppendInt32(text, line);
-                text.Append(String(": "));
+                text.Append(": ");
                 text.Append(String(message));
                 *error = std::move(text);
             }

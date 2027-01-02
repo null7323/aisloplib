@@ -212,14 +212,14 @@ namespace ASL::Formats
                 {
                     output.Append(String(" ") + subckt.Ports[k]);
                 }
-                output.Append(String("\n"));
+                output.Append("\n");
                 for (SizeType k = 0; k < subckt.Elements.Count(); ++k)
                 {
                     if (!WriteElement(subckt.Elements[k], output)) { return String(); }
                 }
                 output.Append(String(".ends ") + subckt.Name + String("\n"));
             }
-            output.Append(String(".end\n"));
+            output.Append(".end\n");
             return output;
         }
 

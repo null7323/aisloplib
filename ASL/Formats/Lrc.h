@@ -164,10 +164,10 @@ namespace ASL::Formats
             if (!doc.By.IsEmpty()) { out.Append(String("[by:") + doc.By + String("]\n")); }
             if (doc.OffsetMs != 0)
             {
-                out.Append(String("[offset:"));
+                out.Append("[offset:");
                 if (doc.OffsetMs > 0) { out.PushBack('+'); }
                 AppendInt(out, doc.OffsetMs);
-                out.Append(String("]\n"));
+                out.Append("]\n");
             }
             for (const LrcLine& line : doc.Lines)
             {
@@ -180,7 +180,7 @@ namespace ASL::Formats
                 AppendPadded(out, seconds, 2);
                 out.PushBack('.');
                 AppendPadded(out, hundredths, 2);
-                out.Append(String("]"));
+                out.Append("]");
                 out.Append(line.Text);
                 out.PushBack('\n');
             }

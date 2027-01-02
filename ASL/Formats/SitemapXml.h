@@ -104,38 +104,38 @@ namespace ASL::Formats
             String output("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<urlset");
             if (!document.Xmlns.IsEmpty())
             {
-                output.Append(String(" xmlns=\""));
+                output.Append(" xmlns=\"");
                 output.Append(document.Xmlns);
                 output.PushBack('"');
             }
-            output.Append(String(">\n"));
+            output.Append(">\n");
             for (const SitemapUrl& url : document.Urls)
             {
                 if (url.Location.IsEmpty()) { return String(); }
-                output.Append(String("  <url>\n    <loc>"));
+                output.Append("  <url>\n    <loc>");
                 output.Append(Escape(url.Location));
-                output.Append(String("</loc>\n"));
+                output.Append("</loc>\n");
                 if (!url.LastMod.IsEmpty())
                 {
-                    output.Append(String("    <lastmod>"));
+                    output.Append("    <lastmod>");
                     output.Append(Escape(url.LastMod));
-                    output.Append(String("</lastmod>\n"));
+                    output.Append("</lastmod>\n");
                 }
                 if (!url.ChangeFreq.IsEmpty())
                 {
-                    output.Append(String("    <changefreq>"));
+                    output.Append("    <changefreq>");
                     output.Append(Escape(url.ChangeFreq));
-                    output.Append(String("</changefreq>\n"));
+                    output.Append("</changefreq>\n");
                 }
                 if (!url.Priority.IsEmpty())
                 {
-                    output.Append(String("    <priority>"));
+                    output.Append("    <priority>");
                     output.Append(Escape(url.Priority));
-                    output.Append(String("</priority>\n"));
+                    output.Append("</priority>\n");
                 }
-                output.Append(String("  </url>\n"));
+                output.Append("  </url>\n");
             }
-            output.Append(String("</urlset>\n"));
+            output.Append("</urlset>\n");
             return output;
         }
 
@@ -197,9 +197,9 @@ namespace ASL::Formats
             for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
-                if (ch == '&') { output.Append(String("&amp;")); }
-                else if (ch == '<') { output.Append(String("&lt;")); }
-                else if (ch == '>') { output.Append(String("&gt;")); }
+                if (ch == '&') { output.Append("&amp;"); }
+                else if (ch == '<') { output.Append("&lt;"); }
+                else if (ch == '>') { output.Append("&gt;"); }
                 else { output.PushBack(ch); }
             }
             return output;

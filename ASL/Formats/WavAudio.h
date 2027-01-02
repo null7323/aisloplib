@@ -109,11 +109,11 @@ namespace ASL::Formats
                 return String();
             }
             String output;
-            output.Append(String("RIFF"));
+            output.Append("RIFF");
             AppendLE32(static_cast<UInt32>(4 + 24 + 8 + document.Data.Length() +
                                            (document.Data.Length() % 2)), output);
-            output.Append(String("WAVE"));
-            output.Append(String("fmt "));
+            output.Append("WAVE");
+            output.Append("fmt ");
             AppendLE32(16, output);
             AppendLE16(document.Format.FormatTag, output);
             AppendLE16(document.Format.Channels, output);
@@ -121,7 +121,7 @@ namespace ASL::Formats
             AppendLE32(document.Format.ByteRate, output);
             AppendLE16(document.Format.BlockAlign, output);
             AppendLE16(document.Format.BitsPerSample, output);
-            output.Append(String("data"));
+            output.Append("data");
             AppendLE32(static_cast<UInt32>(document.Data.Length()), output);
             output.Append(document.Data);
             if (document.Data.Length() % 2 != 0) { output.PushBack('\0'); }

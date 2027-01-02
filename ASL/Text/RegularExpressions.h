@@ -1263,7 +1263,7 @@ namespace ASL::Text
 
             // 先把原子段拷贝出来，后面可能要多份发射
             Collections::List<Instruction> body;
-            body.Resize(bodyEnd - atomStart);
+            body.ResizeUninitialized(bodyEnd - atomStart);
             for (SizeType i = 0; i < body.Count(); ++i)
             {
                 body[i] = program[atomStart + i];
@@ -1688,7 +1688,7 @@ namespace ASL::Text
             // List::Resize 缩小时保留容量，所以「缩到 0 再长回去」不会重新分配；
             // 直接 Resize 到目标尺寸再整体写值，省掉一次 DestroyRange。
             const SizeType captureSlots = static_cast<SizeType>(groupCount) * 2;
-            captures.Resize(captureSlots);
+            captures.ResizeUninitialized(captureSlots);
             for (SizeType i = 0; i < captureSlots; ++i)
             {
                 captures[i] = InvalidIndex;
@@ -1698,7 +1698,7 @@ namespace ASL::Text
             // List 的容量复用，但尺寸很小（正则里环的数量通常个位数），
             // 这里不引入成员状态：保持函数可重入比省一次小分配更重要。
             Collections::List<SizeType> loopPositions;
-            loopPositions.Resize(loopSlotCount);
+            loopPositions.ResizeUninitialized(loopSlotCount);
             for (SizeType i = 0; i < loopSlotCount; ++i)
             {
                 loopPositions[i] = InvalidIndex;

@@ -138,7 +138,7 @@ namespace ASL::Formats
             const UInt32 offset = static_cast<UInt32>(14 + 40 + paletteSize);
             const UInt32 fileSize = static_cast<UInt32>(offset + stride * rows);
             String output;
-            output.Append(String("BM"));
+            output.Append("BM");
             AppendLE32(fileSize, output);
             AppendLE32(0, output);
             AppendLE32(offset, output);

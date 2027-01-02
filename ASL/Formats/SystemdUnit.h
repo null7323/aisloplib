@@ -149,9 +149,9 @@ namespace ASL::Formats
             for (const SystemdUnitSection& section : document.Sections)
             {
                 if (section.Name.IsEmpty()) { return String(); }
-                output.Append(String("["));
+                output.Append("[");
                 output.Append(section.Name);
-                output.Append(String("]\n"));
+                output.Append("]\n");
                 for (const SystemdUnitField& field : section.Fields)
                 {
                     if (field.Key.IsEmpty() || field.Key.Contains(StringView("=")))
@@ -159,11 +159,11 @@ namespace ASL::Formats
                         return String();
                     }
                     output.Append(field.Key);
-                    output.Append(String("="));
+                    output.Append("=");
                     AppendEscaped(output, field.Value);
-                    output.Append(String("\n"));
+                    output.Append("\n");
                 }
-                output.Append(String("\n"));
+                output.Append("\n");
             }
             return output;
         }
@@ -174,7 +174,7 @@ namespace ASL::Formats
             if (error == nullptr) { return false; }
             String text("line ");
             AppendUInt(text, static_cast<UInt32>(line));
-            text.Append(String(": "));
+            text.Append(": ");
             text.Append(String(message));
             *error = std::move(text);
             return false;
@@ -256,10 +256,10 @@ namespace ASL::Formats
             for (SizeType i = 0; i < valueLength; ++i)
             {
                 const char ch = value[i];
-                if (ch == '\\') { output.Append(String("\\\\")); }
-                else if (ch == '\n') { output.Append(String("\\n")); }
-                else if (ch == '\t') { output.Append(String("\\t")); }
-                else if (ch == '\r') { output.Append(String("\\r")); }
+                if (ch == '\\') { output.Append("\\\\"); }
+                else if (ch == '\n') { output.Append("\\n"); }
+                else if (ch == '\t') { output.Append("\\t"); }
+                else if (ch == '\r') { output.Append("\\r"); }
                 else { output.PushBack(ch); }
             }
         }

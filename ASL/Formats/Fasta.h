@@ -91,16 +91,16 @@ namespace ASL::Formats
                 {
                     return String();
                 }
-                output.Append(String(">"));
+                output.Append(">");
                 output.Append(record.Header);
-                output.Append(String("\n"));
+                output.Append("\n");
                 for (SizeType i = 0; i < record.Sequence.Length(); i += 60)
                 {
                     const SizeType count = record.Sequence.Length() - i < 60
                                                ? record.Sequence.Length() - i
                                                : 60;
                     output.Append(StringView(record.Sequence.Data() + i, count));
-                    output.Append(String("\n"));
+                    output.Append("\n");
                 }
             }
             return output;

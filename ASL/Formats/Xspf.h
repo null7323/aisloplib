@@ -198,22 +198,22 @@ namespace ASL::Formats
                        "<playlist version=\"1\" xmlns=\"http://xspf.org/ns/0/\">\n");
             AppendTag(out, 1, String("title"), playlist.Title);
             AppendTag(out, 1, String("creator"), playlist.Creator);
-            out.Append(String("  <trackList>\n"));
+            out.Append("  <trackList>\n");
             for (const XspfTrack& track : playlist.Tracks)
             {
-                out.Append(String("    <track>\n"));
+                out.Append("    <track>\n");
                 AppendTag(out, 3, String("location"), track.Location);
                 AppendTag(out, 3, String("title"), track.Title);
                 AppendTag(out, 3, String("creator"), track.Creator);
                 if (track.DurationMs >= 0)
                 {
-                    out.Append(String("      <duration>"));
+                    out.Append("      <duration>");
                     out.Append(ToString(track.DurationMs));
-                    out.Append(String("</duration>\n"));
+                    out.Append("</duration>\n");
                 }
-                out.Append(String("    </track>\n"));
+                out.Append("    </track>\n");
             }
-            out.Append(String("  </trackList>\n</playlist>\n"));
+            out.Append("  </trackList>\n</playlist>\n");
             return out;
         }
 
@@ -371,11 +371,11 @@ namespace ASL::Formats
             {
                 switch (text[index])
                 {
-                case '&': out.Append(String("&amp;")); break;
-                case '<': out.Append(String("&lt;")); break;
-                case '>': out.Append(String("&gt;")); break;
-                case '"': out.Append(String("&quot;")); break;
-                case '\'': out.Append(String("&apos;")); break;
+                case '&': out.Append("&amp;"); break;
+                case '<': out.Append("&lt;"); break;
+                case '>': out.Append("&gt;"); break;
+                case '"': out.Append("&quot;"); break;
+                case '\'': out.Append("&apos;"); break;
                 default: out.PushBack(text[index]); break;
                 }
             }
@@ -418,7 +418,7 @@ namespace ASL::Formats
                               const String& value)
         {
             if (value.IsEmpty()) { return; }
-            for (int i = 0; i < indent; ++i) { out.Append(String("  ")); }
+            for (int i = 0; i < indent; ++i) { out.Append("  "); }
             out.Append(String("<") + name + String(">"));
             out.Append(EscapeXml(StringView(value)));
             out.Append(String("</") + name + String(">\n"));

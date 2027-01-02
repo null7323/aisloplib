@@ -236,42 +236,42 @@ namespace ASL::Formats
                        "<kml xmlns=\"http://www.opengis.net/kml/2.2\"><Document>\n");
             if (!document.Name.IsEmpty())
             {
-                out.Append(String("<name>")); out.Append(Escape(document.Name));
-                out.Append(String("</name>\n"));
+                out.Append("<name>"); out.Append(Escape(document.Name));
+                out.Append("</name>\n");
             }
             for (const KmlPlacemark& mark : document.Placemarks)
             {
                 if (!Validate(mark)) { return String(); }
-                out.Append(String("<Placemark>\n"));
+                out.Append("<Placemark>\n");
                 if (!mark.Name.IsEmpty())
                 {
-                    out.Append(String("<name>")); out.Append(Escape(mark.Name));
-                    out.Append(String("</name>\n"));
+                    out.Append("<name>"); out.Append(Escape(mark.Name));
+                    out.Append("</name>\n");
                 }
                 if (!mark.Description.IsEmpty())
                 {
-                    out.Append(String("<description>")); out.Append(Escape(mark.Description));
-                    out.Append(String("</description>\n"));
+                    out.Append("<description>"); out.Append(Escape(mark.Description));
+                    out.Append("</description>\n");
                 }
-                out.Append(String("<")); out.Append(mark.GeometryType);
-                out.Append(String("><coordinates>"));
+                out.Append("<"); out.Append(mark.GeometryType);
+                out.Append("><coordinates>");
                 for (SizeType index = 0; index < mark.Coordinates.Count(); ++index)
                 {
-                    if (index != 0) { out.Append(String(" ")); }
+                    if (index != 0) { out.Append(" "); }
                     const KmlPoint& point = mark.Coordinates[index];
                     AppendNumber(out, point.Longitude);
-                    out.Append(String(","));
+                    out.Append(",");
                     AppendNumber(out, point.Latitude);
                     if (point.HasAltitude)
                     {
-                        out.Append(String(","));
+                        out.Append(",");
                         AppendNumber(out, point.Altitude);
                     }
                 }
-                out.Append(String("</coordinates></")); out.Append(mark.GeometryType);
-                out.Append(String(">\n</Placemark>\n"));
+                out.Append("</coordinates></"); out.Append(mark.GeometryType);
+                out.Append(">\n</Placemark>\n");
             }
-            out.Append(String("</Document></kml>\n"));
+            out.Append("</Document></kml>\n");
             return out;
         }
 
@@ -393,11 +393,11 @@ namespace ASL::Formats
             {
                 switch (text[index])
                 {
-                case '&': out.Append(String("&amp;")); break;
-                case '<': out.Append(String("&lt;")); break;
-                case '>': out.Append(String("&gt;")); break;
-                case '"': out.Append(String("&quot;")); break;
-                case '\'': out.Append(String("&apos;")); break;
+                case '&': out.Append("&amp;"); break;
+                case '<': out.Append("&lt;"); break;
+                case '>': out.Append("&gt;"); break;
+                case '"': out.Append("&quot;"); break;
+                case '\'': out.Append("&apos;"); break;
                 default: out.PushBack(text[index]); break;
                 }
             }

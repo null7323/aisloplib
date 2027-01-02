@@ -148,11 +148,11 @@ namespace ASL::Formats
                 }
                 if (!hasLength) { return String(); }
                 output.Append(record.Version);
-                output.Append(String("\r\n"));
+                output.Append("\r\n");
                 for (const WarcHeader& header : record.Headers)
                 {
                     output.Append(header.Name);
-                    output.Append(String(": "));
+                    output.Append(": ");
                     if (header.Name.Equals(StringView("Content-Length")))
                     {
                         AppendInt64(output, static_cast<Int64>(record.Content.Length()));
@@ -161,11 +161,11 @@ namespace ASL::Formats
                     {
                         output.Append(header.Value);
                     }
-                    output.Append(String("\r\n"));
+                    output.Append("\r\n");
                 }
-                output.Append(String("\r\n"));
+                output.Append("\r\n");
                 output.Append(record.Content);
-                output.Append(String("\r\n\r\n"));
+                output.Append("\r\n\r\n");
             }
             return output;
         }

@@ -187,7 +187,7 @@ namespace ASL::Formats
                     {
                         return String();
                     }
-                    if (value.Name.IsEmpty()) { output.Append(String("@=")); }
+                    if (value.Name.IsEmpty()) { output.Append("@="); }
                     else { output.Append(String("\"") + value.Name + String("\"=")); }
                     switch (value.Type)
                     {
@@ -216,7 +216,7 @@ namespace ASL::Formats
                         return String();
                     }
                 }
-                output.Append(String("\r\n"));
+                output.Append("\r\n");
             }
             return output;
         }

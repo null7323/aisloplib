@@ -254,13 +254,13 @@ namespace ASL::Formats
         {
             if (document.Version.IsEmpty()) { return String(); }
             String output;
-            output.Append(String("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"));
+            output.Append("<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n");
             output.Append(String("<osm version=\"") + Escape(document.Version));
             if (!document.Generator.IsEmpty())
             {
                 output.Append(String("\" generator=\"") + Escape(document.Generator));
             }
-            output.Append(String("\">\n"));
+            output.Append("\">\n");
             for (SizeType i = 0; i < document.Nodes.Count(); ++i)
             {
                 const OsmNode& node = document.Nodes[i];
@@ -270,18 +270,18 @@ namespace ASL::Formats
                               String("\" lon=\"") + Real(node.Longitude) + String("\""));
                 if (node.Tags.IsEmpty())
                 {
-                    output.Append(String(" />\n"));
+                    output.Append(" />\n");
                 }
                 else
                 {
-                    output.Append(String(">\n"));
+                    output.Append(">\n");
                     for (SizeType k = 0; k < node.Tags.Count(); ++k)
                     {
                         output.Append(String("    <tag k=\"") + Escape(node.Tags[k].Key) +
                                       String("\" v=\"") + Escape(node.Tags[k].Value) +
                                       String("\" />\n"));
                     }
-                    output.Append(String("  </node>\n"));
+                    output.Append("  </node>\n");
                 }
             }
             for (SizeType i = 0; i < document.Ways.Count(); ++i)
@@ -301,7 +301,7 @@ namespace ASL::Formats
                                   String("\" v=\"") + Escape(way.Tags[k].Value) +
                                   String("\" />\n"));
                 }
-                output.Append(String("  </way>\n"));
+                output.Append("  </way>\n");
             }
             for (SizeType i = 0; i < document.Relations.Count(); ++i)
             {
@@ -322,9 +322,9 @@ namespace ASL::Formats
                                   String("\" v=\"") + Escape(relation.Tags[k].Value) +
                                   String("\" />\n"));
                 }
-                output.Append(String("  </relation>\n"));
+                output.Append("  </relation>\n");
             }
-            output.Append(String("</osm>\n"));
+            output.Append("</osm>\n");
             return output;
         }
 
@@ -342,10 +342,10 @@ namespace ASL::Formats
             for (SizeType i = 0; i < textLength; ++i)
             {
                 const char ch = text[i];
-                if (ch == '&') { result.Append(String("&amp;")); }
-                else if (ch == '<') { result.Append(String("&lt;")); }
-                else if (ch == '>') { result.Append(String("&gt;")); }
-                else if (ch == '"') { result.Append(String("&quot;")); }
+                if (ch == '&') { result.Append("&amp;"); }
+                else if (ch == '<') { result.Append("&lt;"); }
+                else if (ch == '>') { result.Append("&gt;"); }
+                else if (ch == '"') { result.Append("&quot;"); }
                 else { result.PushBack(ch); }
             }
             return result;

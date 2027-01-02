@@ -145,7 +145,7 @@ namespace ASL::Formats
             }
             else
             {
-                output.Append(String("#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\n"));
+                output.Append("#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\n");
             }
             for (const VcfRecord& record : document.Records)
             {

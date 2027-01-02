@@ -101,16 +101,16 @@ namespace ASL::Formats
             {
                 if (entry.Key.IsEmpty()) { return String(); }
                 output.Append(entry.Key);
-                output.Append(String(" = \""));
+                output.Append(" = \"");
                 for (SizeType i = 0; i < entry.Value.Length(); ++i)
                 {
                     const char ch = entry.Value[i];
                     if (ch == '\\' || ch == '"') { output.PushBack('\\'); output.PushBack(ch); }
-                    else if (ch == '\n') { output.Append(String("\\n")); }
-                    else if (ch == '\t') { output.Append(String("\\t")); }
+                    else if (ch == '\n') { output.Append("\\n"); }
+                    else if (ch == '\t') { output.Append("\\t"); }
                     else { output.PushBack(ch); }
                 }
-                output.Append(String("\"\n"));
+                output.Append("\"\n");
             }
             return output;
         }
@@ -125,7 +125,7 @@ namespace ASL::Formats
             Int32 value = line;
             do { buffer[n++] = static_cast<char>('0' + value % 10); value /= 10; } while (value > 0);
             while (n > 0) { text.PushBack(buffer[--n]); }
-            text.Append(String(": "));
+            text.Append(": ");
             text.Append(String(message));
             *error = std::move(text);
             return false;

@@ -111,15 +111,15 @@ namespace ASL::Formats
                 {
                     return String();
                 }
-                output.Append(String("@"));
+                output.Append("@");
                 output.Append(record.Header);
-                output.Append(String("\n"));
+                output.Append("\n");
                 output.Append(record.Sequence);
-                output.Append(String("\n+"));
+                output.Append("\n+");
                 output.Append(record.PlusExtra);
-                output.Append(String("\n"));
+                output.Append("\n");
                 output.Append(record.Quality);
-                output.Append(String("\n"));
+                output.Append("\n");
             }
             return output;
         }

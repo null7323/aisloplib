@@ -253,33 +253,33 @@ namespace ASL::Formats
         [[nodiscard]] static String Write(const PlsPlaylist& playlist)
         {
             String output;
-            output.Append(String("[playlist]\n"));
-            output.Append(String("Version="));
+            output.Append("[playlist]\n");
+            output.Append("Version=");
             AppendInt(output, playlist.Version < 1 ? 2 : playlist.Version);
-            output.Append(String("\nNumberOfEntries="));
+            output.Append("\nNumberOfEntries=");
             AppendInt(output, static_cast<Int32>(playlist.Entries.Count()));
-            output.Append(String("\n"));
+            output.Append("\n");
             for (const PlsEntry& entry : playlist.Entries)
             {
                 if (entry.Index < 1 || entry.File.IsEmpty()) { return String(); }
-                output.Append(String("File"));
+                output.Append("File");
                 AppendInt(output, entry.Index);
-                output.Append(String("="));
+                output.Append("=");
                 output.Append(entry.File);
-                output.Append(String("\n"));
+                output.Append("\n");
                 if (!entry.Title.IsEmpty())
                 {
-                    output.Append(String("Title"));
+                    output.Append("Title");
                     AppendInt(output, entry.Index);
-                    output.Append(String("="));
+                    output.Append("=");
                     output.Append(entry.Title);
-                    output.Append(String("\n"));
+                    output.Append("\n");
                 }
-                output.Append(String("Length"));
+                output.Append("Length");
                 AppendInt(output, entry.Index);
-                output.Append(String("="));
+                output.Append("=");
                 AppendInt(output, entry.LengthSeconds);
-                output.Append(String("\n"));
+                output.Append("\n");
             }
             return output;
         }

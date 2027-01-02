@@ -107,6 +107,27 @@
   <main id="content">
     <article><h1 id="变更摘要">变更摘要</h1>
 <p>本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。</p>
+<h2 id="2027-01-03基础库批次-13string-侧-resize-收尾--formats-写入器去临时串plist-快-124-倍">2027-01-03（基础库批次 13：String 侧 Resize 收尾 + Formats 写入器去临时串，plist 快 1.24 倍）</h2>
+<h3 id="一string-侧先扩容再整段覆盖收尾批次-12-的延续">一、String 侧「先扩容再整段覆盖」收尾（批次 12 的延续）</h3>
+<ul><li><code>StringBuilder::Insert</code> 的慢路径改成 <code>ResizeUninitialized</code>：新增区间紧接着会被 memmove（尾段</li></ul>
+<p>右移）+ memcpy（插入段）完整覆盖，先填零纯属浪费（模板拼接/日志装配是热路径）。</p>
+<ul><li><code>Encoding</code> 再收 6 处：UTF-16BE / UTF-32BE / ASCII 编码缓冲、<code>GetBytes</code> 的两条定宽分支、</li></ul>
+<p>以及 UTF-8 数组反向编码缓冲。</p>
+<ul><li>正则 <code>TryMatchAt</code>（<strong>每次尝试匹配都会执行</strong>）的 <code>captures</code> 与 <code>loopPositions</code> 改成</li></ul>
+<p><code>ResizeUninitialized</code>（随后立刻用 <code>InvalidIndex</code> 全量写值）。</p>
+<ul><li><code>Protobuf</code> 的负载缓冲 2 处、<code>CodeDom</code> 的文本缓冲 1 处、正则编译期缓冲 1 处。</li></ul>
+<p>实测：<code>GetString(Utf16Be)</code> 1MB 1.752 → 1.430 ms（<strong>1.23x</strong>）、<code>Utf32Be</code> 0.431 → 0.376 ms（1.15x）、 ASCII 1.03x；正则匹配路径与改动前持平（差异在噪声内，属于「只省一次填充」的量级）。</p>
+<h3 id="二formats-写入器干掉为一个常量造一个临时-string">二、Formats 写入器：干掉「为一个常量造一个临时 String」</h3>
+<p>Formats 是全库审计命中最多（4,837 条）的模块，最大的浪费形态是 <strong><code>output.Append(String("&lt;key&gt;"))</code></strong>——为追加一个常量而构造临时 <code>String</code>（strlen、可能的堆分配、 引用计数与析构），而 <code>Append(const CharT*)</code> 对字面量的 <code>strlen</code> 能被编译器直接折叠掉。</p>
+<ul><li><strong>脚本化精确替换 343 处</strong>（正则只匹配「参数就是纯字符串字面量」的形态，转义序列原样保留；</li></ul>
+<p><code>Append(String(buffer))</code> 这类运行期字符串不动），覆盖 50 个格式头： Vcd 21、SitemapXml 15、Pls 13、TmxMap 13、Xspf 12、SystemdUnit 10、PropertyList 23 …</p>
+<ul><li><strong><code>PropertyList::WriteXmlValue</code> 手工重写</strong>：</li><li>缩进不再每次造临时 <code>String indent</code>（深度超过 SSO 容量时还要分配），改为</li></ul>
+<p><code>AppendIndent</code> 直接往目标缓冲推 <code>'\t'</code>；</p>
+<ul><li>整数/浮点从 <code>std::snprintf</code> + <code>String(buffer)</code> 改成 <code>std::to_chars</code>（省掉格式串解析与通用</li></ul>
+<p>printf 内核），浮点仍是 17 位一般格式保证往返无损，<code>nan/inf/指数</code> 判定合并成一次扫描。</p>
+<ul><li><strong>实测（3 万节点、数组+字典混排的 plist，A/B 同进程对拍）</strong>：<code>WriteXml</code></li></ul>
+<p>1.197 ms → 0.964 ms（<strong>1.24x</strong>）；<code>WriteBinary</code> 持平（1.63/1.67 ms，噪声内）。</p>
+<p><strong>验证</strong>：<code>ASL/Formats/Formats.h</code> 全头语法检查通过；定向「Text/Serialization/CodeDom/IO/ Globalization」与全量测试见提交记录（Formats 各格式都有往返测试，Output 逐字节不变的回归由它们守住）。</p>
 <h2 id="2027-01-03基础库批次-12新增未初始化扩容并批量接入编码转换与读文件快-133-倍">2027-01-03（基础库批次 12：新增「未初始化扩容」并批量接入，编码转换与读文件快 1.3~3 倍）</h2>
 <p>一条贯穿全库的浪费：<strong>大量路径先用 <code>Resize(n)</code> 开好空间，紧接着把整段覆盖写</strong>。 <code>List::Resize</code> 对算术类型会零初始化、<code>String::Resize</code> 会整段填充，于是每次都要先写一遍 再被覆盖一遍。批量文本/字节缓冲越大，这一遍越贵。</p>
 <ul><li><strong>新增 <code>List&lt;T&gt;::ResizeUninitialized(count)</code></strong>：只扩容并改元素个数，不初始化（<code>static_assert</code></li></ul>

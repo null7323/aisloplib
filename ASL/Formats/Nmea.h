@@ -183,7 +183,7 @@ namespace ASL::Formats
                 const String line = Write(sentence);
                 if (line.IsEmpty()) { return String(); }
                 output.Append(line);
-                output.Append(String("\r\n"));
+                output.Append("\r\n");
             }
             return output;
         }

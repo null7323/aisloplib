@@ -111,9 +111,9 @@ namespace ASL::Formats
                 output.PushBack(' ');
                 output.Append(graph.Name);
             }
-            output.Append(String(" {\n"));
+            output.Append(" {\n");
             if (!WriteStatements(graph.Statements, 1, output)) { return String(); }
-            output.Append(String("}\n"));
+            output.Append("}\n");
             return output;
         }
 
@@ -310,12 +310,12 @@ namespace ASL::Formats
                 Indent(output, depth);
                 if (stmt.Kind == String("subgraph"))
                 {
-                    output.Append(String("subgraph "));
+                    output.Append("subgraph ");
                     if (!stmt.From.IsEmpty()) { output.Append(stmt.From); output.PushBack(' '); }
-                    output.Append(String("{\n"));
+                    output.Append("{\n");
                     if (!WriteStatements(stmt.Children, depth + 1, output)) { return false; }
                     Indent(output, depth);
-                    output.Append(String("}\n"));
+                    output.Append("}\n");
                     continue;
                 }
                 if (stmt.Kind == String("node_default") || stmt.Kind == String("edge_default") ||
@@ -367,10 +367,10 @@ namespace ASL::Formats
             output.PushBack('[');
             for (SizeType i = 0; i < attrs.Count(); ++i)
             {
-                if (i > 0) { output.Append(String(", ")); }
+                if (i > 0) { output.Append(", "); }
                 if (attrs[i].Name.IsEmpty() || attrs[i].Value.IsEmpty()) { return false; }
                 output.Append(attrs[i].Name);
-                output.Append(String("="));
+                output.Append("=");
                 output.Append(attrs[i].Value);
             }
             output.PushBack(']');
@@ -379,7 +379,7 @@ namespace ASL::Formats
 
         static void Indent(String& output, SizeType depth)
         {
-            for (SizeType i = 0; i < depth; ++i) { output.Append(String("    ")); }
+            for (SizeType i = 0; i < depth; ++i) { output.Append("    "); }
         }
     };
 }  // namespace ASL::Formats

@@ -222,7 +222,7 @@ namespace ASL::Formats
                 }
                 output.Append(String("D0") + Int(op.DCode) + String("*\n"));
             }
-            output.Append(String("M02*\n"));
+            output.Append("M02*\n");
             return output;
         }
 

@@ -5977,7 +5977,9 @@ namespace ASL
                 source = temporary;
             }
 
-            storage.Resize(oldLength + length);
+            // 新增区间紧接着会被 memmove（尾段右移）与 memcpy（插入段）完整覆盖，
+            // 因此不需要先填零：Insert 在 StringBuilder 里是热路径（模板拼接/日志装配）
+            storage.ResizeUninitialized(oldLength + length);
             CharT* writable = storage.MutableData();
             std::memmove(static_cast<void*>(writable + index + length),
                          static_cast<const void*>(writable + index),
