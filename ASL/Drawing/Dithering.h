@@ -41,7 +41,9 @@
 #include "../Core/Types.h"
 
 #include <cmath>
+#include <cstring>
 #include <vector>
+
 
 #if ASL_ENABLE_DRAWING
 
@@ -141,6 +143,36 @@ namespace ASL::Drawing
             return best;
         }
 
+        /// <summary>SoA 调色板上的最近色查找（无提前退出，便于编译器向量化）。</summary>
+        /// <param name="reds">调色板红分量数组。</param>
+        /// <param name="greens">调色板绿分量数组。</param>
+        /// <param name="blues">调色板蓝分量数组。</param>
+        /// <param name="count">调色板项数。</param>
+        /// <param name="red">目标红。</param>
+        /// <param name="green">目标绿。</param>
+        /// <param name="blue">目标蓝。</param>
+        /// <returns>最近调色板下标（并列取最小下标）。</returns>
+        [[nodiscard]] static SizeType NearestSoA(const Int32* reds, const Int32* greens,
+                                                 const Int32* blues, SizeType count,
+                                                 Int32 red, Int32 green, Int32 blue) noexcept
+        {
+            Int32 bestIndex = 0;
+            Int32 bestDistance = 0x7FFFFFFF;
+            for (SizeType index = 0; index < count; ++index)
+            {
+                const Int32 dr = red - reds[index];
+                const Int32 dg = green - greens[index];
+                const Int32 db = blue - blues[index];
+                const Int32 distance = dr * dr + dg * dg + db * db;
+                if (distance < bestDistance)
+                {
+                    bestDistance = distance;
+                    bestIndex = static_cast<Int32>(index);
+                }
+            }
+            return static_cast<SizeType>(bestIndex);
+        }
+
         /// <summary>把误差按权重加到误差缓冲的某个位置（越界自动忽略）。</summary>
         /// <param name="errors">误差缓冲，长度为 width*height*3。</param>
         /// <param name="width">图像宽度。</param>
@@ -196,6 +228,10 @@ namespace ASL::Drawing
         /// <param name="height">高度。</param>
         /// <param name="palette">调色板，不能为空。</param>
         /// <param name="kernel">抖动核。</param>
+        /// <remarks>帧性能要点：调色板预拆成 SoA 三分量；5-5-5 颜色缓存（未命中才做精确最近邻）；
+        /// 误差扩散用 3 行滚动缓冲（Floyd 用两行、Atkinson 用三行）代替整幅图浮点缓冲；
+        /// Bayer 阈值核外预计算 8×8 表。（实测 4-float/SSE2 布局因流量增 1/3 反而略慢，
+        /// 保留 3-float AoS 让编译器自动向量化误差累加。）</remarks>
         static void ApplyPalette(UInt32* pixels, Int32 width, Int32 height,
                                  const Collections::List<UInt32>& palette,
                                  DitherKernel kernel)
@@ -204,43 +240,88 @@ namespace ASL::Drawing
             {
                 return;
             }
+            const SizeType paletteCount = palette.Count();
+            // 调色板预拆成 SoA：内层距离循环只读 3 条连续 Int32 数组
+            std::vector<Int32> paletteRed(paletteCount);
+            std::vector<Int32> paletteGreen(paletteCount);
+            std::vector<Int32> paletteBlue(paletteCount);
+            for (SizeType index = 0; index < paletteCount; ++index)
+            {
+                const UInt32 color = palette[index];
+                paletteRed[index] = Red(color);
+                paletteGreen[index] = Green(color);
+                paletteBlue[index] = Blue(color);
+            }
+            const Int32* reds = paletteRed.data();
+            const Int32* greens = paletteGreen.data();
+            const Int32* blues = paletteBlue.data();
+
             const bool diffusion = kernel == DitherKernel::FloydSteinberg ||
                                    kernel == DitherKernel::Atkinson;
+            const bool atkinson = kernel == DitherKernel::Atkinson;
             const bool ordered = kernel == DitherKernel::Bayer4 ||
                                  kernel == DitherKernel::Bayer8;
-            const Int32 bayerSize = kernel == DitherKernel::Bayer4 ? 4 : 8;
+            const Int32 extent = kernel == DitherKernel::Bayer4 ? 4 : 8;
+            const Int32 mask = extent - 1;
 
+            // 阈值表预计算（原实现每像素做两次整数取模 + 除法）
+            Int32 thresholdTable[8][8] = {};
+            if (ordered)
+            {
+                for (Int32 ty = 0; ty < extent; ++ty)
+                {
+                    for (Int32 tx = 0; tx < extent; ++tx)
+                    {
+                        thresholdTable[ty][tx] =
+                            static_cast<Int32>(BayerThreshold(tx, ty, extent));
+                    }
+                }
+            }
+
+            // 5-5-5 颜色缓存：键为目标 RGB 各高 5 位（32768 格），未命中才做 256 色
+            // 精确最近邻。与 Quantization::MapPixels 采用同一近似口径（并列取最小下标）。
+            constexpr UInt16 CacheMiss = 0xFFFFu;
+            std::vector<UInt16> colorCache(32768u, CacheMiss);
+
+            // 误差滚动缓冲：每像素 3 个 float，三行滚动
+            const SizeType stride = static_cast<SizeType>(width) * 3u;
             std::vector<Float32> errors;
             if (diffusion)
             {
-                errors.assign(static_cast<SizeType>(width) * static_cast<SizeType>(height) * 3u,
-                              0.0f);
+                errors.assign(stride * 3u, 0.0f);
             }
+            SizeType currentRow = 0u;
 
             for (Int32 y = 0; y < height; ++y)
             {
+                UInt32* row = pixels + static_cast<SizeType>(y) * static_cast<SizeType>(width);
+                Float32* current = diffusion ? errors.data() + currentRow * stride : nullptr;
+                Float32* next = diffusion
+                    ? errors.data() + ((currentRow + 1u) % 3u) * stride : nullptr;
+                Float32* next2 = diffusion
+                    ? errors.data() + ((currentRow + 2u) % 3u) * stride : nullptr;
+                const bool hasNext = y + 1 < height;
+                const bool hasNext2 = y + 2 < height;
+                const Int32* thresholdRow = ordered ? thresholdTable[y & mask] : nullptr;
+
                 for (Int32 x = 0; x < width; ++x)
                 {
-                    const SizeType index =
-                        static_cast<SizeType>(y) * static_cast<SizeType>(width) +
-                        static_cast<SizeType>(x);
-                    const UInt32 original = pixels[index];
+                    const UInt32 original = row[x];
                     Float32 red = static_cast<Float32>(Red(original));
                     Float32 green = static_cast<Float32>(Green(original));
                     Float32 blue = static_cast<Float32>(Blue(original));
+                    const SizeType pixelOffset = static_cast<SizeType>(x) * 3u;
 
                     if (diffusion)
                     {
-                        const SizeType base = index * 3u;
-                        red += errors[base];
-                        green += errors[base + 1];
-                        blue += errors[base + 2];
+                        red += current[pixelOffset];
+                        green += current[pixelOffset + 1u];
+                        blue += current[pixelOffset + 2u];
                     }
                     if (ordered)
                     {
-                        // 有序抖动：用阈值偏移代替误差扩散，帧间稳定
                         const Float32 threshold =
-                            static_cast<Float32>(BayerThreshold(x, y, bayerSize)) - 127.5f;
+                            static_cast<Float32>(thresholdRow[x & mask]) - 127.5f;
                         red += threshold;
                         green += threshold;
                         blue += threshold;
@@ -249,48 +330,114 @@ namespace ASL::Drawing
                     const Int32 targetRed = ClampChannel(red);
                     const Int32 targetGreen = ClampChannel(green);
                     const Int32 targetBlue = ClampChannel(blue);
-                    const SizeType chosen = Nearest(palette, targetRed, targetGreen, targetBlue);
-                    const UInt32 picked = palette[chosen];
-                    // 保留原像素的 alpha
-                    pixels[index] = (original & 0xFF000000u) | (picked & 0x00FFFFFFu);
+                    const UInt32 cacheKey = (static_cast<UInt32>(targetRed >> 3) << 10) |
+                                            (static_cast<UInt32>(targetGreen >> 3) << 5) |
+                                             static_cast<UInt32>(targetBlue >> 3);
+                    UInt16 slot = colorCache[cacheKey];
+                    if (slot == CacheMiss)
+                    {
+                        slot = static_cast<UInt16>(NearestSoA(reds, greens, blues, paletteCount,
+                                                             targetRed, targetGreen, targetBlue));
+                        colorCache[cacheKey] = slot;
+                    }
+                    const UInt32 picked = palette[slot];
+                    row[x] = (original & 0xFF000000u) | (picked & 0x00FFFFFFu);
 
                     if (!diffusion)
                     {
                         continue;
                     }
-                    // 误差用"含累计误差的浮点值 - 实际输出值"，这样小误差不会丢失
                     const Float32 errorRed = red - static_cast<Float32>(Red(picked));
                     const Float32 errorGreen = green - static_cast<Float32>(Green(picked));
                     const Float32 errorBlue = blue - static_cast<Float32>(Blue(picked));
-
-                    if (kernel == DitherKernel::FloydSteinberg)
+                    if (!atkinson)
                     {
-                        Spread(errors, width, height, x + 1, y, errorRed, errorGreen,
-                               errorBlue, 7.0f / 16.0f);
-                        Spread(errors, width, height, x - 1, y + 1, errorRed, errorGreen,
-                               errorBlue, 3.0f / 16.0f);
-                        Spread(errors, width, height, x, y + 1, errorRed, errorGreen,
-                               errorBlue, 5.0f / 16.0f);
-                        Spread(errors, width, height, x + 1, y + 1, errorRed, errorGreen,
-                               errorBlue, 1.0f / 16.0f);
+                        // Floyd–Steinberg：7/16 → 右，3/16 5/16 1/16 → 下一行
+                        if (x + 1 < width)
+                        {
+                            const SizeType base = static_cast<SizeType>(x + 1) * 3u;
+                            const Float32 weight = 7.0f / 16.0f;
+                            current[base] += errorRed * weight;
+                            current[base + 1u] += errorGreen * weight;
+                            current[base + 2u] += errorBlue * weight;
+                        }
+                        if (hasNext)
+                        {
+                            const Float32 w3 = 3.0f / 16.0f;
+                            const Float32 w5 = 5.0f / 16.0f;
+                            const Float32 w1 = 1.0f / 16.0f;
+                            if (x > 0)
+                            {
+                                const SizeType base = static_cast<SizeType>(x - 1) * 3u;
+                                next[base] += errorRed * w3;
+                                next[base + 1u] += errorGreen * w3;
+                                next[base + 2u] += errorBlue * w3;
+                            }
+                            const SizeType base = pixelOffset;
+                            next[base] += errorRed * w5;
+                            next[base + 1u] += errorGreen * w5;
+                            next[base + 2u] += errorBlue * w5;
+                            if (x + 1 < width)
+                            {
+                                const SizeType rightBase = static_cast<SizeType>(x + 1) * 3u;
+                                next[rightBase] += errorRed * w1;
+                                next[rightBase + 1u] += errorGreen * w1;
+                                next[rightBase + 2u] += errorBlue * w1;
+                            }
+                        }
                     }
                     else
                     {
-                        // Atkinson：六个邻居各 1/8，剩下 2/8 丢弃以提高对比度
+                        // Atkinson：六个邻居各 1/8，剩下 2/8 丢弃以保留对比度
                         const Float32 weight = 1.0f / 8.0f;
-                        Spread(errors, width, height, x + 1, y, errorRed, errorGreen,
-                               errorBlue, weight);
-                        Spread(errors, width, height, x + 2, y, errorRed, errorGreen,
-                               errorBlue, weight);
-                        Spread(errors, width, height, x - 1, y + 1, errorRed, errorGreen,
-                               errorBlue, weight);
-                        Spread(errors, width, height, x, y + 1, errorRed, errorGreen,
-                               errorBlue, weight);
-                        Spread(errors, width, height, x + 1, y + 1, errorRed, errorGreen,
-                               errorBlue, weight);
-                        Spread(errors, width, height, x, y + 2, errorRed, errorGreen,
-                               errorBlue, weight);
+                        if (x + 1 < width)
+                        {
+                            const SizeType base = static_cast<SizeType>(x + 1) * 3u;
+                            current[base] += errorRed * weight;
+                            current[base + 1u] += errorGreen * weight;
+                            current[base + 2u] += errorBlue * weight;
+                        }
+                        if (x + 2 < width)
+                        {
+                            const SizeType base = static_cast<SizeType>(x + 2) * 3u;
+                            current[base] += errorRed * weight;
+                            current[base + 1u] += errorGreen * weight;
+                            current[base + 2u] += errorBlue * weight;
+                        }
+                        if (hasNext)
+                        {
+                            if (x > 0)
+                            {
+                                const SizeType base = static_cast<SizeType>(x - 1) * 3u;
+                                next[base] += errorRed * weight;
+                                next[base + 1u] += errorGreen * weight;
+                                next[base + 2u] += errorBlue * weight;
+                            }
+                            const SizeType base = pixelOffset;
+                            next[base] += errorRed * weight;
+                            next[base + 1u] += errorGreen * weight;
+                            next[base + 2u] += errorBlue * weight;
+                            if (x + 1 < width)
+                            {
+                                const SizeType rightBase = static_cast<SizeType>(x + 1) * 3u;
+                                next[rightBase] += errorRed * weight;
+                                next[rightBase + 1u] += errorGreen * weight;
+                                next[rightBase + 2u] += errorBlue * weight;
+                            }
+                        }
+                        if (hasNext2)
+                        {
+                            next2[pixelOffset] += errorRed * weight;
+                            next2[pixelOffset + 1u] += errorGreen * weight;
+                            next2[pixelOffset + 2u] += errorBlue * weight;
+                        }
                     }
+                }
+                if (diffusion)
+                {
+                    // 本行消费完毕，清零后作为三行后的缓冲复用
+                    std::memset(static_cast<void*>(current), 0, sizeof(Float32) * stride);
+                    currentRow = (currentRow + 1u) % 3u;
                 }
             }
         }

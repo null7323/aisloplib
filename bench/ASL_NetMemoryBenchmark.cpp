@@ -271,6 +271,75 @@ int main()
         Report("DnsCache TryGetRef vs TryGet", ours, base, 0u, 0u);
     }
 
+    // ---- 8) HttpHeaders 单缓冲 vs pair<String,String> 列表 ----
+    {
+        static const char* names[16] = {
+            "Host", "User-Agent", "Accept", "Accept-Encoding", "Accept-Language",
+            "Content-Type", "Content-Length", "Connection", "Cache-Control",
+            "Authorization", "Cookie", "Referer", "Origin", "If-None-Match",
+            "X-Request-Id", "Server"
+        };
+        static const char* values[16] = {
+            "www.example.com:443", "asl-net/1.0", "*/*", "gzip, deflate, br",
+            "zh-CN,zh;q=0.9,en;q=0.8", "application/json; charset=utf-8", "2048",
+            "keep-alive", "no-cache", "Bearer eyJhbGciOiJSUzI1NiJ9.payload.sig",
+            "session=8f3c2a1b9d4e; theme=dark", "https://example.com/index.html",
+            "https://example.com", "\"etag-123456\"", "req-01J8Z9K3M5", "nginx"
+        };
+        constexpr SizeType Rounds = 5000u;
+        volatile SizeType sink = 0;
+        Begin();
+        for (SizeType r = 0; r < Rounds; ++r)
+        {
+            Net::Http::HttpHeaders headers;
+            for (SizeType i = 0; i < 16u; ++i)
+            {
+                headers.AddView(StringView(names[i], std::strlen(names[i])),
+                                StringView(values[i], std::strlen(values[i])));
+            }
+            sink += headers.MemoryUsage();
+        }
+        const double ours = EndNs(Rounds);
+        // 旧形态估算内存：pair 列表容量×sizeof(pair) + 超出 SSO(19) 的堆字符串
+        SizeType legacyBytes = 0;
+        {
+            Collections::List<std::pair<String, String>> legacy;
+            for (SizeType i = 0; i < 16u; ++i)
+            {
+                legacy.PushBack(std::make_pair(String(names[i]), String(values[i])));
+            }
+            legacyBytes = legacy.Capacity() * sizeof(std::pair<String, String>);
+            for (SizeType i = 0; i < 16u; ++i)
+            {
+                if (std::strlen(values[i]) > 19u) { legacyBytes += std::strlen(values[i]) + 1u; }
+            }
+        }
+        Begin();
+        for (SizeType r = 0; r < Rounds; ++r)
+        {
+            Collections::List<std::pair<String, String>> legacy;
+            for (SizeType i = 0; i < 16u; ++i)
+            {
+                legacy.PushBack(std::make_pair(String(names[i]), String(values[i])));
+            }
+            sink += legacy.Count();
+        }
+        const double base = EndNs(Rounds);
+        // 新形态的稳态内存占用（添加完成后的实际字节）
+        SizeType headerBytes = 0;
+        {
+            Net::Http::HttpHeaders headers;
+            for (SizeType i = 0; i < 16u; ++i)
+            {
+                headers.AddView(StringView(names[i], std::strlen(names[i])),
+                                StringView(values[i], std::strlen(values[i])));
+            }
+            headerBytes = headers.MemoryUsage();
+        }
+        (void)sink;
+        Report("HttpHeaders 16 headers (bytes/op)", ours, base, headerBytes, legacyBytes);
+    }
+
     std::printf("=== done ===\n");
     return 0;
 }

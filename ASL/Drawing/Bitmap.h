@@ -362,57 +362,107 @@ namespace ASL::Drawing
         /// <summary>对应 Bitmap.RotateFlip</summary>
         /// <param name="type">类型标识。</param>
         /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
+        /// <remarks>帧性能要点：不再整幅 Clone（直接读自身像素写新位图，分配失败时 this 不变），
+        /// 按类型特化循环消除逐像素 switch，平移/翻转走整行 memcpy 与反向拷贝。
+        /// 未列出的组合类型保持既有行为（原样复制）。</remarks>
         void RotateFlip(RotateFlipType type)
         {
             if (IsEmpty() || type == RotateFlipType::RotateNoneFlipNone)
             {
                 return;
             }
-            const Bitmap source = Clone();
             const bool swapSides = (type == RotateFlipType::Rotate90FlipNone ||
                                     type == RotateFlipType::Rotate270FlipNone);
-            // 先用局部变量算好新尺寸，在临时位图上完成分配与写入，最后整体 Swap 到 this。
-            // 这样分配失败（bad_alloc）时 this 保持原样，不会停在「新宽高 + 旧缓冲」的
-            // 不一致状态。坐标映射语义与原先完全一致。
-            const Int32 targetWidth = swapSides ? source.height : source.width;
-            const Int32 targetHeight = swapSides ? source.width : source.height;
+            const Int32 targetWidth = swapSides ? height : width;
+            const Int32 targetHeight = swapSides ? width : height;
+            // 先在临时位图上完成分配与写入（失败时 this 不变），最后整体 Swap
             Bitmap result(targetWidth, targetHeight);
-
-            for (Int32 y = 0; y < source.height; ++y)
+            const SizeType srcWidth = static_cast<SizeType>(width);
+            const SizeType dstWidth = static_cast<SizeType>(targetWidth);
+            const UInt32* src = pixels;
+            UInt32* dst = result.pixels;
+            switch (type)
             {
-                for (Int32 x = 0; x < source.width; ++x)
+            case RotateFlipType::Rotate90FlipNone:
+                // targetX = height - 1 - y, targetY = x
+                for (Int32 y = 0; y < height; ++y)
                 {
-                    const UInt32 value = source.pixels[static_cast<ASL::SizeType>(y) *
-                                                           static_cast<ASL::SizeType>(source.width) +
-                                                       static_cast<ASL::SizeType>(x)];
-                    Int32 targetX = x;
-                    Int32 targetY = y;
-                    switch (type)
+                    const UInt32* rowSrc = src + static_cast<SizeType>(y) * srcWidth;
+                    const SizeType targetX = static_cast<SizeType>(height - 1 - y);
+                    for (Int32 x = 0; x < width; ++x)
                     {
-                        case RotateFlipType::Rotate90FlipNone:
-                            targetX = source.height - 1 - y;
-                            targetY = x;
-                            break;
-                        case RotateFlipType::Rotate180FlipNone:
-                            targetX = source.width - 1 - x;
-                            targetY = source.height - 1 - y;
-                            break;
-                        case RotateFlipType::Rotate270FlipNone:
-                            targetX = y;
-                            targetY = source.width - 1 - x;
-                            break;
-                        case RotateFlipType::RotateNoneFlipX:
-                            targetX = source.width - 1 - x;
-                            break;
-                        case RotateFlipType::RotateNoneFlipY:
-                            targetY = source.height - 1 - y;
-                            break;
-                        default:
-                            break;
+                        dst[static_cast<SizeType>(x) * dstWidth + targetX] = rowSrc[x];
                     }
-                    result.pixels[static_cast<ASL::SizeType>(targetY) * static_cast<ASL::SizeType>(targetWidth) +
-                                  static_cast<ASL::SizeType>(targetX)] = value;
                 }
+                break;
+            case RotateFlipType::Rotate180FlipNone:
+                for (Int32 y = 0; y < height; ++y)
+                {
+                    const UInt32* rowSrc =
+                        src + static_cast<SizeType>(y) * srcWidth;
+                    UInt32* rowDst =
+                        dst + static_cast<SizeType>(height - 1 - y) * dstWidth;
+                    SizeType left = 0;
+                    SizeType right = srcWidth;
+                    while (left + 1 < right)
+                    {
+                        rowDst[right - 1] = rowSrc[left];
+                        rowDst[left] = rowSrc[right - 1];
+                        ++left;
+                        --right;
+                    }
+                    if (left < right)
+                    {
+                        rowDst[left] = rowSrc[left];
+                    }
+                }
+                break;
+            case RotateFlipType::Rotate270FlipNone:
+                // targetX = y, targetY = width - 1 - x
+                for (Int32 y = 0; y < height; ++y)
+                {
+                    const UInt32* rowSrc = src + static_cast<SizeType>(y) * srcWidth;
+                    for (Int32 x = 0; x < width; ++x)
+                    {
+                        dst[static_cast<SizeType>(width - 1 - x) * dstWidth +
+                            static_cast<SizeType>(y)] = rowSrc[x];
+                    }
+                }
+                break;
+            case RotateFlipType::RotateNoneFlipX:
+                for (Int32 y = 0; y < height; ++y)
+                {
+                    const UInt32* rowSrc = src + static_cast<SizeType>(y) * srcWidth;
+                    UInt32* rowDst = dst + static_cast<SizeType>(y) * dstWidth;
+                    SizeType left = 0;
+                    SizeType right = srcWidth;
+                    while (left + 1 < right)
+                    {
+                        rowDst[right - 1] = rowSrc[left];
+                        rowDst[left] = rowSrc[right - 1];
+                        ++left;
+                        --right;
+                    }
+                    if (left < right)
+                    {
+                        rowDst[left] = rowSrc[left];
+                    }
+                }
+                break;
+            case RotateFlipType::RotateNoneFlipY:
+                for (Int32 y = 0; y < height; ++y)
+                {
+                    std::memcpy(
+                        static_cast<void*>(dst + static_cast<SizeType>(height - 1 - y) * dstWidth),
+                        static_cast<const void*>(src + static_cast<SizeType>(y) * srcWidth),
+                        srcWidth * sizeof(UInt32));
+                }
+                break;
+            default:
+                // 未列出的组合：原样复制（与旧实现 default 分支一致）
+                std::memcpy(static_cast<void*>(dst), static_cast<const void*>(src),
+                            srcWidth * static_cast<SizeType>(height) * sizeof(UInt32));
+                break;
             }
             Swap(result);
         }

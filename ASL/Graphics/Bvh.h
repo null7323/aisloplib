@@ -715,8 +715,10 @@ namespace ASL::Graphics
                                                const Float32 direction[3], Float32 limit,
                                                Float32& entry) noexcept
         {
-            Float32 near = 0.0f;
-            Float32 far = limit;
+            // 变量名不用 near/far：Windows SDK 把它们定义为宏，先包含 Drawing/IO 等头
+            // 之后再包含本头会展开成非法记号（实测 include 顺序相关编译失败）。
+            Float32 nearDistance = 0.0f;
+            Float32 farDistance = limit;
             for (int axis = 0; axis < 3; ++axis)
             {
                 if (direction[axis] == 0.0f)
@@ -736,11 +738,11 @@ namespace ASL::Graphics
                     first = second;
                     second = temporary;
                 }
-                if (first > near) { near = first; }
-                if (second < far) { far = second; }
-                if (near > far) { return false; }
+                if (first > nearDistance) { nearDistance = first; }
+                if (second < farDistance) { farDistance = second; }
+                if (nearDistance > farDistance) { return false; }
             }
-            entry = near;
+            entry = nearDistance;
             return true;
         }
 

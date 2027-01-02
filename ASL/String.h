@@ -3451,7 +3451,7 @@ namespace ASL
         /// <summary>追加 C 字符串。</summary>
         /// <param name="text">源文本，可为 nullptr。</param>
         /// <returns>自身引用。</returns>
-        BasicString& Append(const CharT* text)
+        ASL_FORCEINLINE BasicString& Append(const CharT* text)
         {
             return text == nullptr ? *this : Append(text, Traits::Length(text));
         }
@@ -3459,7 +3459,7 @@ namespace ASL
         /// <summary>追加视图内容。</summary>
         /// <param name="view">源视图。</param>
         /// <returns>自身引用。</returns>
-        BasicString& Append(ViewType view)
+        ASL_FORCEINLINE BasicString& Append(ViewType view)
         {
             return Append(view.Data(), view.Length());
         }
@@ -3467,7 +3467,7 @@ namespace ASL
         /// <summary>追加另一个字符串。</summary>
         /// <param name="other">源字符串。</param>
         /// <returns>自身引用。</returns>
-        BasicString& Append(const BasicString& other)
+        ASL_FORCEINLINE BasicString& Append(const BasicString& other)
         {
             return Append(other.characters, other.textLength);
         }
@@ -4058,6 +4058,16 @@ namespace ASL
         /// <returns>去掉首尾空白后的新字符串；全为空白时返回空串。</returns>
         [[nodiscard]] BasicString Trim() const
         {
+            if (textLength == 0)
+            {
+                return BasicString();
+            }
+            // 快路径：首尾都不是空白（最常见）直接拷贝自身，省两轮扫描
+            if (!Traits::IsWhiteSpace(characters[0]) &&
+                !Traits::IsWhiteSpace(characters[textLength - 1]))
+            {
+                return *this;
+            }
             SizeType start = 0;
             while (start < textLength && Traits::IsWhiteSpace(characters[start]))
             {
@@ -4075,6 +4085,10 @@ namespace ASL
         /// <returns>去掉首部空白后的新字符串。</returns>
         [[nodiscard]] BasicString TrimStart() const
         {
+            if (textLength == 0 || !Traits::IsWhiteSpace(characters[0]))
+            {
+                return *this;
+            }
             SizeType start = 0;
             while (start < textLength && Traits::IsWhiteSpace(characters[start]))
             {
@@ -4087,6 +4101,10 @@ namespace ASL
         /// <returns>去掉尾部空白后的新字符串。</returns>
         [[nodiscard]] BasicString TrimEnd() const
         {
+            if (textLength == 0 || !Traits::IsWhiteSpace(characters[textLength - 1]))
+            {
+                return *this;
+            }
             SizeType end = textLength;
             while (end > 0 && Traits::IsWhiteSpace(characters[end - 1]))
             {
@@ -5679,7 +5697,7 @@ namespace ASL
         /// <param name="text">源起始位置。</param>
         /// <param name="length">字符数。</param>
         /// <returns>自身引用。</returns>
-        BasicStringBuilder& Append(const CharT* text, SizeType length)
+        ASL_FORCEINLINE BasicStringBuilder& Append(const CharT* text, SizeType length)
         {
             storage.Append(text, length);
             return *this;
@@ -5754,18 +5772,18 @@ namespace ASL
         /// <summary>追加另一个字符串。</summary>
         /// <param name="value">源字符串。</param>
         /// <returns>自身引用。</returns>
-        BasicStringBuilder& Append(const StringType& value)
+        ASL_FORCEINLINE BasicStringBuilder& Append(const StringType& value)
         {
-            storage.Append(value);
+            storage.Append(value.Data(), value.Length());
             return *this;
         }
 
         /// <summary>追加只读视图（零拷贝输入）。</summary>
         /// <param name="value">源视图。</param>
         /// <returns>自身引用。</returns>
-        BasicStringBuilder& Append(ViewType value)
+        ASL_FORCEINLINE BasicStringBuilder& Append(ViewType value)
         {
-            storage.Append(value);
+            storage.Append(value.Data(), value.Length());
             return *this;
         }
 

@@ -38,6 +38,7 @@
 #include "../Core/Types.h"
 
 #include <algorithm>
+#include <cstring>
 #include <utility>
 #include <vector>
 
@@ -109,29 +110,106 @@ namespace ASL::Drawing
         /// <returns>通道下标或 -1。</returns>
         [[nodiscard]] static int LargestChannel(const std::vector<Entry>& entries, const Box& box)
         {
-            UInt32 low[3] = {255, 255, 255};
-            UInt32 high[3] = {0, 0, 0};
+            // 单次扫描三通道（无内层循环与分支），便于编译器自动向量化
+            UInt32 lowR = 255, lowG = 255, lowB = 255;
+            UInt32 highR = 0, highG = 0, highB = 0;
             for (SizeType index = box.Begin; index < box.End; ++index)
             {
-                for (int channel = 0; channel < 3; ++channel)
-                {
-                    const UInt32 value = Channel(entries[index].Color, channel);
-                    if (value < low[channel]) { low[channel] = value; }
-                    if (value > high[channel]) { high[channel] = value; }
-                }
+                const UInt32 color = entries[index].Color;
+                const UInt32 r = (color >> 16) & 0xFFu;
+                const UInt32 g = (color >> 8) & 0xFFu;
+                const UInt32 b = color & 0xFFu;
+                if (r < lowR) { lowR = r; }
+                if (r > highR) { highR = r; }
+                if (g < lowG) { lowG = g; }
+                if (g > highG) { highG = g; }
+                if (b < lowB) { lowB = b; }
+                if (b > highB) { highB = b; }
             }
             int best = -1;
             UInt32 bestRange = 0;
-            for (int channel = 0; channel < 3; ++channel)
-            {
-                const UInt32 range = high[channel] - low[channel];
-                if (range > bestRange)
-                {
-                    bestRange = range;
-                    best = channel;
-                }
-            }
+            const UInt32 rangeR = highR - lowR;
+            const UInt32 rangeG = highG - lowG;
+            const UInt32 rangeB = highB - lowB;
+            if (rangeR > bestRange) { bestRange = rangeR; best = 0; }
+            if (rangeG > bestRange) { bestRange = rangeG; best = 1; }
+            if (rangeB > bestRange) { bestRange = rangeB; best = 2; }
             return best;
+        }
+
+        /// <summary>两遍 16 位 LSD 基数排序（原地排序 UInt32 数组）。</summary>
+        /// <param name="values">待排序数组（元素数大于 1 时调用）。</param>
+        static void RadixSortColors(std::vector<UInt32>& values)
+        {
+            const SizeType count = values.size();
+            if (count < 2u)
+            {
+                return;
+            }
+            std::vector<UInt32> scratch(count);
+            std::vector<SizeType> buckets(65536u);
+            for (UInt32 pass = 0u; pass < 2u; ++pass)
+            {
+                const UInt32 shift = pass * 16u;
+                std::fill(buckets.begin(), buckets.end(), 0u);
+                for (SizeType index = 0; index < count; ++index)
+                {
+                    ++buckets[(values[index] >> shift) & 0xFFFFu];
+                }
+                SizeType running = 0u;
+                for (SizeType bucket = 0; bucket < 65536u; ++bucket)
+                {
+                    const SizeType current = buckets[bucket];
+                    buckets[bucket] = running;
+                    running += current;
+                }
+                for (SizeType index = 0; index < count; ++index)
+                {
+                    scratch[buckets[(values[index] >> shift) & 0xFFFFu]++] = values[index];
+                }
+                values.swap(scratch);
+            }
+        }
+
+        /// <summary>按通道值稳定计数排序 entries 的子区间（256 桶）。</summary>
+        /// <param name="entries">直方图数组。</param>
+        /// <param name="scratch">复用缓冲（长度不小于区间长度）。</param>
+        /// <param name="begin">区间起点（含）。</param>
+        /// <param name="end">区间终点（不含）。</param>
+        /// <param name="channel">通道下标 0/1/2。</param>
+        static void SortRangeByChannel(std::vector<Entry>& entries, std::vector<Entry>& scratch,
+                                       SizeType begin, SizeType end, int channel)
+        {
+            const SizeType length = end - begin;
+            if (length < 2u)
+            {
+                return;
+            }
+            const UInt32 shift = channel == 0 ? 16u : (channel == 1 ? 8u : 0u);
+            SizeType buckets[256] = {};
+            for (SizeType index = begin; index < end; ++index)
+            {
+                ++buckets[(entries[index].Color >> shift) & 0xFFu];
+            }
+            SizeType running = 0u;
+            for (SizeType bucket = 0; bucket < 256u; ++bucket)
+            {
+                const SizeType current = buckets[bucket];
+                buckets[bucket] = running;
+                running += current;
+            }
+            if (scratch.size() < length)
+            {
+                scratch.resize(length);
+            }
+            for (SizeType index = begin; index < end; ++index)
+            {
+                const Entry& entry = entries[index];
+                scratch[buckets[(entry.Color >> shift) & 0xFFu]++] = entry;
+            }
+            std::memcpy(static_cast<void*>(entries.data() + begin),
+                        static_cast<const void*>(scratch.data()),
+                        sizeof(Entry) * length);
         }
 
         /// <summary>把像素映射到调色板，写入索引。</summary>
@@ -144,51 +222,65 @@ namespace ASL::Drawing
                               Collections::List<UInt8>& indices)
         {
             indices.Clear();
-            indices.Reserve(count);
+            indices.Resize(count);
+            if (count == 0u)
+            {
+                return;
+            }
+            UInt8* output = indices.Data();
             // 索引是 UInt8，调色板超过 256 项时只使用前 256 项
             const SizeType paletteCount =
                 palette.Count() < 256 ? palette.Count() : static_cast<SizeType>(256);
             if (paletteCount == 0)
             {
-                for (SizeType index = 0; index < count; ++index)
-                {
-                    indices.PushBack(0);
-                }
+                std::memset(static_cast<void*>(output), 0, count);
                 return;
+            }
+            // 调色板拆成 SoA：内层距离计算只读 3 条 Int32 数组
+            Int32 reds[256] = {};
+            Int32 greens[256] = {};
+            Int32 blues[256] = {};
+            for (SizeType candidate = 0; candidate < paletteCount; ++candidate)
+            {
+                const UInt32 other = palette[candidate];
+                reds[candidate] = static_cast<Int32>(Red(other));
+                greens[candidate] = static_cast<Int32>(Green(other));
+                blues[candidate] = static_cast<Int32>(Blue(other));
             }
 
             // 5-5-5 缓存：键是各通道高 5 位，0xFFFF 表示尚未计算
-            std::vector<UInt16> cache(32768, 0xFFFFu);
+            std::vector<UInt16> cache(32768u, 0xFFFFu);
             for (SizeType index = 0; index < count; ++index)
             {
                 const UInt32 color = pixels[index];
-                const UInt32 key = ((Red(color) >> 3) << 10) |
-                                   ((Green(color) >> 3) << 5) |
-                                   (Blue(color) >> 3);
+                const UInt32 red = Red(color);
+                const UInt32 green = Green(color);
+                const UInt32 blue = Blue(color);
+                const UInt32 key = ((red >> 3) << 10) | ((green >> 3) << 5) | (blue >> 3);
                 UInt16 slot = cache[key];
                 if (slot == 0xFFFFu)
                 {
-                    UInt32 bestDistance = 0xFFFFFFFFu;
+                    Int32 bestDistance = 0x7FFFFFFF;
                     SizeType bestIndex = 0;
+                    const Int32 targetRed = static_cast<Int32>(red);
+                    const Int32 targetGreen = static_cast<Int32>(green);
+                    const Int32 targetBlue = static_cast<Int32>(blue);
                     for (SizeType candidate = 0; candidate < paletteCount; ++candidate)
                     {
-                        const UInt32 other = palette[candidate];
-                        const Int64 dr = static_cast<Int64>(Red(color)) - static_cast<Int64>(Red(other));
-                        const Int64 dg = static_cast<Int64>(Green(color)) - static_cast<Int64>(Green(other));
-                        const Int64 db = static_cast<Int64>(Blue(color)) - static_cast<Int64>(Blue(other));
-                        const UInt32 distance =
-                            static_cast<UInt32>(dr * dr + dg * dg + db * db);
+                        const Int32 dr = targetRed - reds[candidate];
+                        const Int32 dg = targetGreen - greens[candidate];
+                        const Int32 db = targetBlue - blues[candidate];
+                        const Int32 distance = dr * dr + dg * dg + db * db;
                         if (distance < bestDistance)
                         {
                             bestDistance = distance;
                             bestIndex = candidate;
-                            if (distance == 0) { break; }
                         }
                     }
                     slot = static_cast<UInt16>(bestIndex);
                     cache[key] = slot;
                 }
-                indices.PushBack(static_cast<UInt8>(slot));
+                output[index] = static_cast<UInt8>(slot);
             }
         }
 
@@ -210,11 +302,11 @@ namespace ASL::Drawing
             if (target < 1) { target = 1; }
             if (target > 256) { target = 256; }
 
-            // 1. 直方图：排序后合并相同颜色
+            // 1. 直方图：两遍 16 位基数排序后合并相同颜色（2M 像素比 std::sort 快数倍）
             std::vector<UInt32> sorted(pixels, pixels + count);
-            std::sort(sorted.begin(), sorted.end());
+            RadixSortColors(sorted);
             std::vector<Entry> entries;
-            entries.reserve(count);
+            entries.reserve(count / 4u + 16u);
             for (SizeType index = 0; index < count;)
             {
                 SizeType same = 1;
@@ -240,6 +332,7 @@ namespace ASL::Drawing
             // 3. 中位切分
             std::vector<Box> boxes;
             boxes.push_back(Box{0, entries.size(), count});
+            std::vector<Entry> scratch;
             while (boxes.size() < target)
             {
                 // 挑权重最大且还能切的盒子
@@ -265,15 +358,8 @@ namespace ASL::Drawing
                 {
                     break;
                 }
-                std::sort(entries.begin() + static_cast<std::ptrdiff_t>(box.Begin),
-                          entries.begin() + static_cast<std::ptrdiff_t>(box.End),
-                          [channel](const Entry& left, const Entry& right)
-                          {
-                              const UInt32 l = Channel(left.Color, channel);
-                              const UInt32 r = Channel(right.Color, channel);
-                              if (l != r) { return l < r; }
-                              return left.Color < right.Color;  // 保证确定性
-                          });
+                // 256 桶稳定计数排序代替比较排序：每刀 O(m + 256)，结果确定
+                SortRangeByChannel(entries, scratch, box.Begin, box.End, channel);
 
                 // 按累计权重的一半找切点，且两侧都必须非空。
                 // 用 >= 而不是 >：权重相等时正好切在中位，避免把一组同色拆开。

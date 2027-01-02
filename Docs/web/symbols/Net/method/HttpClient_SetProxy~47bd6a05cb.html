@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HttpClient::SetProxy（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Net.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Net.html">Net</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>HttpClient::SetProxy</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Net/Http/HttpClient.h</code> · 第 2063 行 · 命名空间 <code>ASL::Net::Http</code></p>
+<h2>签名</h2>
+<pre><code>void SetProxy(const StringView&amp; host, UInt16 port)</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>提供 <code>Send</code> 相关的功能；具体语义见实现。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>HttpClient</code> 实例。 返回类型：<code>void</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>host</code></td><td><code>const StringView&amp;</code></td><td>代理主机。</td></tr><tr><td><code>port</code></td><td><code>UInt16</code></td><td>代理端口。</td></tr><tr><td><code>request</code></td><td>—</td><td>其类型与用途由方法签名决定。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>void</code></li>
+<li><strong>返回说明</strong>：返回操作结果或计算值；失败条件见方法说明。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Net/Http/HttpClient.h&quot;
+
+using ExampleType = ASL::Net::Http::HttpClient;
+ExampleType instance{};
+instance.SetProxy(ASL::StringView(&quot;value&quot;), 1);</code></pre>
+<h2>预期结果</h2>
+<p>返回操作结果或计算值；失败条件见方法说明。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Net/method/HttpClient_HttpClient~0d82637953.html">HttpClient::HttpClient</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_HttpClient~0ad520aac5.html">HttpClient::HttpClient</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_BaseAddress~f0bfe4d62c.html">HttpClient::BaseAddress</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_BaseAddress~046d7760e8.html">HttpClient::BaseAddress</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_DefaultRequestHeaders~3a8811f3e7.html">HttpClient::DefaultRequestHeaders</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_DefaultRequestHeaders~149a0f9b88.html">HttpClient::DefaultRequestHeaders</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_Timeout~62142fa449.html">HttpClient::Timeout</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_SetTimeout~2bdbf69a92.html">HttpClient::SetTimeout</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_MaxAutomaticRedirections~6907120e4d.html">HttpClient::MaxAutomaticRedirections</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_SetMaxAutomaticRedirections~c73d3d73ec.html">HttpClient::SetMaxAutomaticRedirections</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_SetProxy~47bd6a05cb.html">HttpClient::SetProxy</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_ClearProxy~4514526fb4.html">HttpClient::ClearProxy</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_HasProxy~459ce6ddd1.html">HttpClient::HasProxy</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_SetKeepAlive~47acdcc0f1.html">HttpClient::SetKeepAlive</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_IsKeepAlive~127b48f3e8.html">HttpClient::IsKeepAlive</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_Close~0c327a405a.html">HttpClient::Close</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_Send~1dd8d8048f.html">HttpClient::Send</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_SendStreaming~7d440c972f.html">HttpClient::SendStreaming</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_SendAsync~3e03aa7715.html">HttpClient::SendAsync</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_GetAsync~b29868eb4c.html">HttpClient::GetAsync</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_GetAsync~f8be445dbf.html">HttpClient::GetAsync</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_PostAsync~06ff6f60f3.html">HttpClient::PostAsync</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_PutAsync~f586b9cfb7.html">HttpClient::PutAsync</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_DeleteAsync~8127cbfe35.html">HttpClient::DeleteAsync</a> <span class="badge">方法</span></li><li><a href="../../Net/method/HttpClient_GetString~e976ecc533.html">HttpClient::GetString</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

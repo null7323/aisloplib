@@ -248,27 +248,52 @@ namespace ASL::Net::Http
     //  HttpHeaders
     // ========================================================================
     /// <summary>类型 <c>HttpHeaders</c>：职责与用法见下列公开成员。</summary>
+    /// <remarks>内存布局：头名与头值连续存放于单块字符缓冲，槽位表只存四个 32 位
+    /// 偏移/长度（每头 16 字节、整集合一次分配），相比每头两个堆 String 显著降低
+    /// 高延迟网络场景的常驻内存与分配次数。Entries() 仍返回
+    /// List&lt;pair&lt;String,String&gt;&gt; 以兼容既有调用方（惰性生成），新代码优先用
+    /// ForEach 走零分配视图遍历。</remarks>
     class HttpHeaders
     {
     private:
-        /// <summary>保存 <c>entries</c> 的状态；类型与取值范围见声明。</summary>
-        Collections::List<std::pair<String, String>> entries;
-
-        /// <summary>提供 <c>EqualsIgnoreCase</c> 相关的功能；具体语义见实现。</summary>
-        /// <param name="left">其类型与用途由方法签名决定。</param>
-        /// <param name="right">其类型与用途由方法签名决定。</param>
-        /// <returns>条件成立时返回 <c>true</c>，否则返回 <c>false</c>。</returns>
-        [[nodiscard]] static bool EqualsIgnoreCase(const String& left, const String& right) noexcept
+        /// <summary>槽位：头名与头值在字符块中的偏移/长度。</summary>
+        struct Slot final
         {
-            if (left.Length() != right.Length())
+            /// <summary>头名偏移。</summary>
+            UInt32 nameOffset = 0;
+            /// <summary>头名长度。</summary>
+            UInt32 nameLength = 0;
+            /// <summary>头值偏移。</summary>
+            UInt32 valueOffset = 0;
+            /// <summary>头值长度。</summary>
+            UInt32 valueLength = 0;
+        };
+
+        /// <summary>头名与头值的连续字符存储。</summary>
+        std::vector<char> block;
+        /// <summary>槽位表（保持插入顺序）。</summary>
+        std::vector<Slot> slots;
+        /// <summary>Entries() 兼容视图（惰性重建）。</summary>
+        mutable Collections::List<std::pair<String, String>> viewEntries;
+        /// <summary>兼容视图是否与当前内容一致。</summary>
+        mutable bool viewValid = true;
+
+        /// <summary>大小写不敏感比较（缓冲数据 vs 键视图）。</summary>
+        /// <param name="data">缓冲中的文本。</param>
+        /// <param name="length">文本长度。</param>
+        /// <param name="key">键视图。</param>
+        /// <returns>忽略 ASCII 大小写后相等返回 true。</returns>
+        [[nodiscard]] static bool EqualsIgnoreCaseView(const char* data, SizeType length,
+                                                       const StringView& key) noexcept
+        {
+            if (length != key.Length())
             {
                 return false;
             }
-            const SizeType leftLength = left.Length();
-            for (SizeType i = 0; i < leftLength; ++i)
+            for (SizeType i = 0; i < length; ++i)
             {
-                char a = left[i];
-                char b = right[i];
+                char a = data[i];
+                char b = key[i];
                 if (a >= 'A' && a <= 'Z')
                 {
                     a = static_cast<char>(a - 'A' + 'a');
@@ -285,53 +310,154 @@ namespace ASL::Net::Http
             return true;
         }
 
+        /// <summary>把字节追加到字符块并返回起始偏移。</summary>
+        /// <param name="data">源数据（可为 nullptr，此时 length 必须为 0）。</param>
+        /// <param name="length">字节数。</param>
+        /// <returns>追加后的偏移。</returns>
+        UInt32 AppendBlock(const char* data, SizeType length)
+        {
+            const UInt32 offset = static_cast<UInt32>(block.size());
+            if (length != 0)
+            {
+                // 几何扩容：vector::insert 的精确增长会让连续 Add 退化成多次重分配
+                const SizeType needed = block.size() + length;
+                if (needed > block.capacity())
+                {
+                    SizeType grown = block.capacity() == 0 ? 96u : block.capacity() * 2u;
+                    if (grown < needed)
+                    {
+                        grown = needed;
+                    }
+                    block.reserve(grown);
+                }
+                block.insert(block.end(), data, data + length);
+            }
+            return offset;
+        }
+
+        /// <summary>按名查找槽位下标。</summary>
+        /// <param name="name">头名视图。</param>
+        /// <returns>槽位下标；不存在返回 InvalidIndex。</returns>
+        [[nodiscard]] SizeType FindSlot(const StringView& name) const noexcept
+        {
+            for (SizeType index = 0; index < slots.size(); ++index)
+            {
+                const Slot& slot = slots[index];
+                if (EqualsIgnoreCaseView(block.data() + slot.nameOffset, slot.nameLength, name))
+                {
+                    return index;
+                }
+            }
+            return InvalidIndex;
+        }
+
+        /// <summary>惰性重建 Entries() 兼容视图。</summary>
+        void EnsureView() const
+        {
+            if (viewValid)
+            {
+                return;
+            }
+            viewEntries.Clear();
+            for (const Slot& slot : slots)
+            {
+                viewEntries.PushBack(std::make_pair(
+                    String(block.data() + slot.nameOffset, slot.nameLength),
+                    String(block.data() + slot.valueOffset, slot.valueLength)));
+            }
+            viewValid = true;
+        }
+
     public:
-        /// <summary>向当前对象追加内容；容量不足时的扩容策略由实现决定。</summary>
-        /// <param name="name">名称标识。</param>
-        /// <param name="value">要写入、比较或匹配的值。</param>
-        /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
+        /// <summary>构造空头部集合。</summary>
+        HttpHeaders() = default;
+
+        /// <summary>追加一个头部（允许同名重复）。</summary>
+        /// <param name="name">头名。</param>
+        /// <param name="value">头值。</param>
         void Add(const String& name, const String& value)
         {
-            entries.PushBack(std::make_pair(name, value));
+            AddView(name.View(), value.View());
         }
 
-        /// <summary>覆盖同名头部（保留第一个位置）</summary>
-        /// <param name="name">名称标识。</param>
-        /// <param name="value">要写入、比较或匹配的值。</param>
-        /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
+        /// <summary>追加一个头部（视图入参，零临时 String）。</summary>
+        /// <param name="name">头名视图。</param>
+        /// <param name="value">头值视图。</param>
+        void AddView(const StringView& name, const StringView& value)
+        {
+            Slot slot;
+            slot.nameLength = static_cast<UInt32>(name.Length());
+            slot.valueLength = static_cast<UInt32>(value.Length());
+            slot.nameOffset = AppendBlock(name.Data(), name.Length());
+            slot.valueOffset = AppendBlock(value.Data(), value.Length());
+            slots.push_back(slot);
+            viewValid = false;
+        }
+
+        /// <summary>覆盖同名头部（保留第一个位置）；不存在则追加。</summary>
+        /// <param name="name">头名。</param>
+        /// <param name="value">头值。</param>
         void Set(const String& name, const String& value)
         {
-            for (auto& entry : entries)
-            {
-                if (EqualsIgnoreCase(entry.first, name))
-                {
-                    entry.second = value;
-                    return;
-                }
-            }
-            entries.PushBack(std::make_pair(name, value));
+            SetView(name.View(), value.View());
         }
 
-        /// <summary>尝试完成 <c>TryGet</c> 描述的操作；失败时不抛异常，由返回值或输出参数报告结果。</summary>
-        /// <param name="name">名称标识。</param>
-        /// <param name="value">要写入、比较或匹配的值。</param>
-        /// <returns>成功时返回 <c>true</c> 并写入输出参数；失败返回 <c>false</c>，不抛异常。</returns>
+        /// <summary>覆盖同名头部（视图入参）；新值不长于旧值时原地覆写。</summary>
+        /// <param name="name">头名视图。</param>
+        /// <param name="value">头值视图。</param>
+        void SetView(const StringView& name, const StringView& value)
+        {
+            const SizeType index = FindSlot(name);
+            if (index == InvalidIndex)
+            {
+                AddView(name, value);
+                return;
+            }
+            Slot& slot = slots[index];
+            if (value.Length() <= slot.valueLength)
+            {
+                if (value.Length() != 0)
+                {
+                    std::memcpy(block.data() + slot.valueOffset, value.Data(), value.Length());
+                }
+                slot.valueLength = static_cast<UInt32>(value.Length());
+            }
+            else
+            {
+                slot.valueOffset = AppendBlock(value.Data(), value.Length());
+                slot.valueLength = static_cast<UInt32>(value.Length());
+            }
+            viewValid = false;
+        }
+
+        /// <summary>按名读取头值（第一次匹配，大小写不敏感）。</summary>
+        /// <param name="name">头名。</param>
+        /// <param name="value">输出头值。</param>
+        /// <returns>命中返回 true。</returns>
         [[nodiscard]] bool TryGet(const String& name, String& value) const
         {
-            for (const auto& entry : entries)
-            {
-                if (EqualsIgnoreCase(entry.first, name))
-                {
-                    value = entry.second;
-                    return true;
-                }
-            }
-            return false;
+            return TryGetView(name.View(), value);
         }
 
-        /// <summary>获取 <c>GetOrEmpty</c> 对应的值；只读，不改变对象状态。</summary>
-        /// <param name="name">名称标识。</param>
-        /// <returns>返回查询到的值；不存在时返回类型默认值或哨兵值（以方法说明为准）。</returns>
+        /// <summary>按名读取头值（视图键，零分配查找）。</summary>
+        /// <param name="name">头名视图。</param>
+        /// <param name="value">输出头值。</param>
+        /// <returns>命中返回 true。</returns>
+        [[nodiscard]] bool TryGetView(const StringView& name, String& value) const
+        {
+            const SizeType index = FindSlot(name);
+            if (index == InvalidIndex)
+            {
+                return false;
+            }
+            const Slot& slot = slots[index];
+            value = String(block.data() + slot.valueOffset, slot.valueLength);
+            return true;
+        }
+
+        /// <summary>读取头值；不存在返回空串。</summary>
+        /// <param name="name">头名。</param>
+        /// <returns>头值或空串。</returns>
         [[nodiscard]] String GetOrEmpty(const String& name) const
         {
             String value;
@@ -339,65 +465,100 @@ namespace ASL::Net::Http
             return value;
         }
 
-        /// <summary>判断指定元素或键是否存在；比较规则由元素类型的相等语义决定。</summary>
-        /// <param name="name">名称标识。</param>
-        /// <returns>条件成立时返回 <c>true</c>，否则返回 <c>false</c>。</returns>
-        [[nodiscard]] bool Contains(const String& name) const
+        /// <summary>判断指定头是否存在（大小写不敏感）。</summary>
+        /// <param name="name">头名。</param>
+        /// <returns>存在返回 true。</returns>
+        [[nodiscard]] bool Contains(const String& name) const noexcept
         {
-            String ignored;
-            return TryGet(name, ignored);
+            return FindSlot(name.View()) != InvalidIndex;
         }
 
-        /// <summary>移除 <c>Remove</c> 对应的元素；元素不存在时的行为见实现说明。</summary>
-        /// <param name="name">名称标识。</param>
-        /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
+        /// <summary>判断指定头是否存在（视图键，零分配）。</summary>
+        /// <param name="name">头名视图。</param>
+        /// <returns>存在返回 true。</returns>
+        [[nodiscard]] bool ContainsView(const StringView& name) const noexcept
+        {
+            return FindSlot(name) != InvalidIndex;
+        }
+
+        /// <summary>移除第一个同名头部。</summary>
+        /// <param name="name">头名。</param>
+        /// <returns>移除成功返回 true。</returns>
         bool Remove(const String& name)
         {
-            for (SizeType i = 0; i < entries.Count(); ++i)
+            const SizeType index = FindSlot(name.View());
+            if (index == InvalidIndex)
             {
-                if (EqualsIgnoreCase(entries[i].first, name))
-                {
-                    entries.Erase(entries.Begin() + i);
-                    return true;
-                }
+                return false;
             }
-            return false;
+            slots.erase(slots.begin() + static_cast<std::ptrdiff_t>(index));
+            viewValid = false;
+            return true;
         }
 
-        /// <summary>清空当前对象的全部内容并恢复到初始空状态；对象本身仍可继续使用。</summary>
-        /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
+        /// <summary>清空全部头部（释放内容，保留当前缓冲容量以便复用）。</summary>
         void Clear() noexcept
         {
-            entries.Clear();
+            slots.clear();
+            block.clear();
+            viewEntries.Clear();
+            viewValid = true;
         }
 
-        /// <summary>返回 <c>Count</c> 表示的计数或容量；空对象返回 0。</summary>
-        /// <returns>返回计数、长度或容量；空对象返回 0。</returns>
+        /// <summary>取得头部数量。</summary>
+        /// <returns>头部条数。</returns>
         [[nodiscard]] SizeType Count() const noexcept
         {
-            return entries.Count();
+            return slots.size();
         }
 
-        /// <summary>提供 <c>Entries</c> 相关的功能；具体语义见实现。</summary>
-        /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
+        /// <summary>取得兼容的头列表视图（惰性生成，调用方应优先用 ForEach）。</summary>
+        /// <returns>头名/值对列表常量引用。</returns>
         [[nodiscard]] const Collections::List<std::pair<String, String>>& Entries() const noexcept
         {
-            return entries;
+            EnsureView();
+            return viewEntries;
         }
 
-        /// <summary>序列化为头部行（每行以 CRLF 结尾）</summary>
-        /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
+        template <typename Fn>
+        /// <summary>零分配遍历全部头部（回调收到头名与头值的视图）。</summary>
+        /// <typeparam name="Fn">可调用类型：接受两个 StringView 参数的回调。</typeparam>
+        /// <param name="fn">遍历回调。</param>
+        void ForEach(Fn&& fn) const
+        {
+            for (const Slot& slot : slots)
+            {
+                fn(StringView(block.data() + slot.nameOffset, slot.nameLength),
+                   StringView(block.data() + slot.valueOffset, slot.valueLength));
+            }
+        }
+
+        /// <summary>序列化为头部行（每行以 CRLF 结尾）。</summary>
+        /// <returns>头部文本。</returns>
         [[nodiscard]] String ToHeaderText() const
         {
-            StringBuilder builder;
-            for (const auto& entry : entries)
+            SizeType total = 0;
+            for (const Slot& slot : slots)
             {
-                builder.Append(entry.first.CStr(), entry.first.Length());
+                total += static_cast<SizeType>(slot.nameLength) + 2u +
+                         static_cast<SizeType>(slot.valueLength) + 2u;
+            }
+            StringBuilder builder(total);
+            for (const Slot& slot : slots)
+            {
+                builder.Append(block.data() + slot.nameOffset, slot.nameLength);
                 builder.Append(": ");
-                builder.Append(entry.second.CStr(), entry.second.Length());
+                builder.Append(block.data() + slot.valueOffset, slot.valueLength);
                 builder.Append("\r\n");
             }
             return builder.ToStringMove();
+        }
+
+        /// <summary>取得字符块与槽位表的当前内存占用（诊断用）。</summary>
+        /// <returns>字节数。</returns>
+        [[nodiscard]] SizeType MemoryUsage() const noexcept
+        {
+            return block.size() + slots.size() * sizeof(Slot);
         }
     };
 
@@ -1175,9 +1336,28 @@ namespace ASL::Net::Http
                    statusCode == 307 || statusCode == 308;
         }
 
-        /// <summary>执行 <c>TrimAscii</c> 定义的操作；具体语义见实现。</summary>
-        /// <param name="text">输入文本（UTF-8 编码）。</param>
-        /// <returns>返回操作结果或计算值；失败条件见方法说明。</returns>
+        /// <summary>去掉视图首尾 ASCII 空白（空格、制表符与回车）。</summary>
+        /// <param name="text">输入文本视图。</param>
+        /// <returns>裁剪后的子视图（不分配）。</returns>
+        [[nodiscard]] inline StringView TrimAsciiView(const StringView& text) noexcept
+        {
+            SizeType start = 0;
+            SizeType end = text.Length();
+            while (start < end && (text[start] == ' ' || text[start] == '\t'))
+            {
+                ++start;
+            }
+            while (end > start && (text[end - 1] == ' ' || text[end - 1] == '\t' ||
+                                   text[end - 1] == '\r'))
+            {
+                --end;
+            }
+            return text.SubView(start, end - start);
+        }
+
+        /// <summary>去掉字符串首尾 ASCII 空白并返回新串。</summary>
+        /// <param name="text">输入文本。</param>
+        /// <returns>裁剪后的新字符串。</returns>
         [[nodiscard]] inline String TrimAscii(const String& text)
         {
             SizeType start = 0;
@@ -1476,33 +1656,33 @@ namespace ASL::Net::Http
             head.Append(keepAlive ? "Connection: keep-alive\r\n"
                                   : "Connection: close\r\n");
 
-            // 默认头部（不覆盖请求里已显式设置的）
-            for (const auto& entry : defaultRequestHeaders.Entries())
+            // 默认头部（不覆盖请求里已显式设置的）；ForEach 零分配遍历视图
+            defaultRequestHeaders.ForEach([&head, &request](const StringView& name, const StringView& value)
             {
-                if (!request.Headers.Contains(entry.first))
+                if (!request.Headers.ContainsView(name))
                 {
-                    head.Append(entry.first.CStr(), entry.first.Length());
+                    head.Append(name.Data(), name.Length());
                     head.Append(": ");
-                    head.Append(entry.second.CStr(), entry.second.Length());
+                    head.Append(value.Data(), value.Length());
                     head.Append("\r\n");
                 }
-            }
-            for (const auto& entry : request.Headers.Entries())
+            });
+            request.Headers.ForEach([&head](const StringView& name, const StringView& value)
             {
-                head.Append(entry.first.CStr(), entry.first.Length());
+                head.Append(name.Data(), name.Length());
                 head.Append(": ");
-                head.Append(entry.second.CStr(), entry.second.Length());
+                head.Append(value.Data(), value.Length());
                 head.Append("\r\n");
-            }
+            });
             if (request.Content != nullptr)
             {
-                for (const auto& entry : request.Content->Headers().Entries())
+                request.Content->Headers().ForEach([&head](const StringView& name, const StringView& value)
                 {
-                    head.Append(entry.first.CStr(), entry.first.Length());
+                    head.Append(name.Data(), name.Length());
                     head.Append(": ");
-                    head.Append(entry.second.CStr(), entry.second.Length());
+                    head.Append(value.Data(), value.Length());
                     head.Append("\r\n");
-                }
+                });
                 head.Append("Content-Length: ");
                 head.Append(static_cast<Int64>(bodyLength));
                 head.Append("\r\n");
@@ -1621,9 +1801,9 @@ namespace ASL::Net::Http
                 {
                     continue;
                 }
-                String headerName = line.SubString(0, colon);
-                String headerValue = Implementation::TrimAscii(line.SubString(colon + 1));
-                response.Headers.Add(headerName, headerValue);
+                response.Headers.AddView(
+                    line.SubView(0, colon),
+                    Implementation::TrimAsciiView(line.SubView(colon + 1)));
             }
 
             // ---- 正文 ----

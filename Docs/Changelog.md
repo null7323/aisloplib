@@ -2,6 +2,45 @@
 
 本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。
 
+## 2027-01-02（主库三类定向优化：Graphics 帧性能 + 网络 HttpHeaders 单缓冲 + 字符串热路径）
+
+### 一、Graphics 帧性能（新基准 `bench/ASL_GraphicsFrameBenchmark.cpp`，ms/帧 与等效 FPS）
+
+* `Dithering::ApplyPalette` 720p：Floyd–Steinberg **464 → 18~21 ms/帧**（约 23x，46~55 FPS）；
+  Bayer8 **465 → 9.7 ms/帧**（约 48x，103 FPS）；最近色 510 → 4.9 ms/帧（约 100x）。
+  手段：调色板拆 SoA + 5-5-5 颜色缓存（命中才免 256 色扫描）+ 误差扩散由整幅图
+  `width*height*3` 浮点缓冲（1080p 约 25MB）改为 3 行滚动缓冲 + Bayer 8×8 阈值预计算 +
+  最近邻去 early-break 便于自动向量化。
+* `MedianCut::Quantize` 720p→256 色：**85 → 15.2 ms/帧**（5.6x，65 FPS）；320×180→64：
+  25 → 3.5 ms/帧（7x）。手段：两遍 16 位 LSD 基数排序替代 2M 元素 `std::sort`、
+  中位切分每刀用 256 桶稳定计数排序替代比较排序、`LargestChannel` 单次扫描三通道、
+  `MapPixels` SoA/Int32 距离/直接写索引。
+* `Bitmap::RotateFlip` 1080p 180°：**7.7~9.0 → 3.25 ms/帧**（2.8x）。去除整幅 Clone
+  （省 8MB 拷贝）、按类型特化循环去掉逐像素 switch、翻转/镜像走整行 memcpy 与反向拷贝。
+* 修复真实缺陷：`Graphics/Bvh.h` 局部变量 `near/far` 会被 Windows SDK 宏展开，
+  先包含 Drawing 相关头再包含 `FrustumBatch.h` 时编译失败；更名为 nearDistance/farDistance。
+
+### 二、网络延迟场景内存占用（`HttpHeaders` 单缓冲）
+
+* `HttpHeaders` 由 `List<pair<String,String>>`（每头 80 字节 + 2 个堆 String）改为
+  「连续字符块 + 16 字节槽位表」：16 个常见 HTTP 头实测 **696B vs 1440B（0.48x）**，
+  整集合一次分配。`Entries()` 保持原返回类型（惰性生成兼容），新增视图 API
+  `AddView/SetView/TryGetView/ContainsView/ForEach` 实现零临时字符串遍历与查找。
+* `HttpClient` 响应头解析改为 `SubView` + `TrimAsciiView` 直入 `AddView`（每头少 2 次
+  临时 String）；请求头写出与 `WebClient` 默认头复制改走 `ForEach`/`SetView`。
+* `bench/ASL_NetMemoryBenchmark.cpp` 扩到 8 项（新加入 HttpHeaders 16 头内存对比）。
+
+### 三、计算密集常用 API
+
+* `String::Trim/TrimStart/TrimEnd` 首尾无空白快路径直接拷贝自身：27 字节 Trim
+  **24.55 → 14.57 ns**（1.68x）。
+* `BasicString::Append(ViewType / const CharT* / const BasicString&)` 与
+  `BasicStringBuilder::Append` 强制内联并跳过中间转发层：StringBuilder 14B 追加
+  **9.13 → 6.26 ns/次**（1.46x，对 std::string 差距由 1.92x 收窄到 1.32x）。
+* 复核：`Dictionary<String,int>` 200k 查找 98.6ns vs `std::unordered_map` 155.9ns
+  （0.63x 已优，既有 7/8 负载策略正确；Reserve 2 倍容量反而退化到 172ns）。
+* 既有 SSE2 4-float 抖动布局实测比 3-float AoS 慢（搬运量 +1/3），未采用。
+
 ## 2027-01-02（Bridge 第四轮小范围扩充：10 批 80 类型）
 
 * 新增 `Bridge/Batches/B0241_B0250.h`（B0241..B0250，每批 8 类型，合计 80 类型），

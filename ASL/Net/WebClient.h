@@ -127,10 +127,11 @@ namespace ASL::Net
             Http::HttpRequestMessage request(method, Uri(address));
 
             // 把 WebClient.Headers 复制到这条请求上（.NET 的 Headers 是“每次请求都带”）
-            for (const auto& entry : client.DefaultRequestHeaders().Entries())
-            {
-                request.Headers.Set(entry.first, entry.second);
-            }
+            client.DefaultRequestHeaders().ForEach(
+                [&request](const StringView& name, const StringView& value)
+                {
+                    request.Headers.SetView(name, value);
+                });
 
             if (!body.IsEmpty())
             {
