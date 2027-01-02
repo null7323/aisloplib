@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ExportQueueRingBuffer::Front（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>ExportQueueRingBuffer::Front</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0321_B0330.h</code> · 第 4688 行 · 命名空间 <code>ASL::Extension::B0321</code></p>
+<h2>签名</h2>
+<pre><code>Int64 Front() const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>查看最旧元素。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>ExportQueueRingBuffer</code> 实例。 返回类型：<code>Int64</code>。</p>
+<h2>参数</h2>
+<p class="muted">无参数。</p>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>Int64</code></li>
+<li><strong>返回说明</strong>：最旧元素；空缓冲返回 0。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0321_B0330.h&quot;
+
+using ExampleType = ASL::Extension::B0321::ExportQueueRingBuffer;
+ExampleType instance{};
+instance.Front();</code></pre>
+<h2>预期结果</h2>
+<p>最旧元素；空缓冲返回 0。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/ExportQueueRingBuffer_ExportQueueRingBuffer~34b93c8c5c.html">ExportQueueRingBuffer::ExportQueueRingBuffer</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ExportQueueRingBuffer_Capacity~88a861e728.html">ExportQueueRingBuffer::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ExportQueueRingBuffer_Push~640734a179.html">ExportQueueRingBuffer::Push</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ExportQueueRingBuffer_Pop~3230e7ae12.html">ExportQueueRingBuffer::Pop</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ExportQueueRingBuffer_Front~d30919058c.html">ExportQueueRingBuffer::Front</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ExportQueueRingBuffer_Back~f3bda9d160.html">ExportQueueRingBuffer::Back</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ExportQueueRingBuffer_Size~4b370baab7.html">ExportQueueRingBuffer::Size</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ExportQueueRingBuffer_Snapshot~5bed78ec37.html">ExportQueueRingBuffer::Snapshot</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/ExportQueueRingBuffer_Clear~fb009e9221.html">ExportQueueRingBuffer::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

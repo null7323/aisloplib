@@ -138,9 +138,10 @@ namespace ASL::Bridge
                                     String("BridgeRegistry"));
                 return false;
             }
-            for (const Entry& entry : entries_)
+            const UInt64 hash = HashName(descriptor.name);
+            for (SizeType i = 0; i < entries_.size(); ++i)
             {
-                if (entry.descriptor.name == descriptor.name)
+                if (nameHashes_[i] == hash && entries_[i].descriptor.name == descriptor.name)
                 {
                     error = BridgeError(BridgeStatus::AlreadyExists,
                                         String("function already registered: ") + descriptor.name,
@@ -151,6 +152,7 @@ namespace ASL::Bridge
             Entry entry;
             entry.descriptor = descriptor;
             entry.function = std::move(function);
+            nameHashes_.push_back(hash);
             entries_.push_back(std::move(entry));
             return true;
         }
@@ -162,9 +164,10 @@ namespace ASL::Bridge
         {
             for (SizeType i = 0; i < entries_.size(); ++i)
             {
-                if (entries_[i].descriptor.name == name)
+                if (nameHashes_[i] == HashName(name) && entries_[i].descriptor.name == name)
                 {
                     entries_.erase(entries_.begin() + static_cast<std::ptrdiff_t>(i));
+                    nameHashes_.erase(nameHashes_.begin() + static_cast<std::ptrdiff_t>(i));
                     return true;
                 }
             }
@@ -300,7 +303,11 @@ namespace ASL::Bridge
         }
 
         /// <summary>清空注册表。</summary>
-        void Clear() noexcept { entries_.clear(); }
+        void Clear() noexcept
+        {
+            entries_.clear();
+            nameHashes_.clear();
+        }
 
     private:
         /// <summary>内部注册表项。</summary>
@@ -312,19 +319,41 @@ namespace ASL::Bridge
             BridgeFunction function;
         };
 
+        /// <summary>计算函数名的 64 位 FNV-1a 哈希（查找快速筛选）。</summary>
+        /// <param name="name">函数名。</param>
+        /// <returns>64 位哈希值。</returns>
+        [[nodiscard]] static UInt64 HashName(const String& name) noexcept
+        {
+            UInt64 hash = 14695981039346656037ULL;
+            const SizeType length = name.Length();
+            const char* data = name.Data();
+            for (SizeType i = 0; i < length; ++i)
+            {
+                hash ^= static_cast<unsigned char>(data[i]);
+                hash *= 1099511628211ULL;
+            }
+            return hash;
+        }
+
         /// <summary>按名字查找内部项。</summary>
         /// <param name="name">函数名。</param>
         /// <returns>项指针；不存在返回 nullptr。</returns>
         [[nodiscard]] const Entry* FindEntry(const String& name) const noexcept
         {
-            for (const Entry& entry : entries_)
+            const UInt64 hash = HashName(name);
+            for (SizeType i = 0; i < entries_.size(); ++i)
             {
-                if (entry.descriptor.name == name) { return &entry; }
+                if (nameHashes_[i] == hash && entries_[i].descriptor.name == name)
+                {
+                    return &entries_[i];
+                }
             }
             return nullptr;
         }
 
         /// <summary>注册项列表（保持插入顺序）。</summary>
         std::vector<Entry> entries_;
+        /// <summary>与 entries_ 平行的函数名哈希索引。</summary>
+        std::vector<UInt64> nameHashes_;
     };
 }

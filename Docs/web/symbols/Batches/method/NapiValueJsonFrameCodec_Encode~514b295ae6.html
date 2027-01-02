@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NapiValueJsonFrameCodec::Encode（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>NapiValueJsonFrameCodec::Encode</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Bridge/Batches/B0211_B0220.h</code> · 第 1700 行 · 命名空间 <code>ASL::Bridge::B0211</code></p>
+<h2>签名</h2>
+<pre><code>String Encode(const BridgeValue&amp; value, BridgeError&amp; error) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>把中立值编码为 &quot;len:crc:json&quot; 帧文本。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>NapiValueJsonFrameCodec</code> 实例。 返回类型：<code>String</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>value</code></td><td><code>const BridgeValue&amp;</code></td><td>源值。</td></tr><tr><td><code>error</code></td><td><code>BridgeError&amp;</code></td><td>错误输出。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>String</code></li>
+<li><strong>返回说明</strong>：帧文本；超限或失败返回空串。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Bridge/Batches/B0211_B0220.h&quot;
+
+ASL::BridgeError error{};
+using ExampleType = ASL::Bridge::B0211::NapiValueJsonFrameCodec;
+ExampleType instance{};
+instance.Encode({}, error);</code></pre>
+<h2>预期结果</h2>
+<p>帧文本；超限或失败返回空串。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/NapiValueJsonFrameCodec_NapiValueJsonFrameCodec~598b62d9b8.html">NapiValueJsonFrameCodec::NapiValueJsonFrameCodec</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NapiValueJsonFrameCodec_MaxFrameBytes~a1887ee4b9.html">NapiValueJsonFrameCodec::MaxFrameBytes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NapiValueJsonFrameCodec_Crc32~7643a77d34.html">NapiValueJsonFrameCodec::Crc32</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NapiValueJsonFrameCodec_Encode~514b295ae6.html">NapiValueJsonFrameCodec::Encode</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/NapiValueJsonFrameCodec_Decode~65c08689d1.html">NapiValueJsonFrameCodec::Decode</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

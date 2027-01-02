@@ -16,6 +16,7 @@
 #include "BridgeError.h"
 #include "BridgeValue.h"
 
+#include <type_traits>
 #include <utility>
 #include <vector>
 
@@ -89,12 +90,14 @@ namespace ASL::Bridge
         struct Slot final
         {
             /// <summary>构造空槽。</summary>
-            Slot() noexcept : generation(1), occupied(false) {}
+            Slot() noexcept : generation(1), occupied(false), nextFree(0) {}
 
             /// <summary>当前代际。</summary>
             UInt16 generation;
             /// <summary>槽位是否被占用。</summary>
             bool occupied;
+            /// <summary>空闲槽链后继（存放 index + 1，0 表示链尾）。</summary>
+            UInt32 nextFree;
             /// <summary>托管对象。</summary>
             T object;
         };
@@ -105,14 +108,14 @@ namespace ASL::Bridge
         /// <summary>把对象托管进表并返回不透明句柄。</summary>
         /// <param name="value">要托管的对象。</param>
         /// <returns>新的唯一句柄。</returns>
-        /// <remarks>优先从空闲槽栈取槽，均摊 O(1)；栈空时追加新槽。</remarks>
+        /// <remarks>空闲槽以槽位内链式指针复用，均摊 O(1)，无需第二个向量。</remarks>
         [[nodiscard]] BridgeHandle Create(T value)
         {
             SizeType index = 0;
-            if (!freeSlots.empty())
+            if (freeHead_ != 0u)
             {
-                index = freeSlots.back();
-                freeSlots.pop_back();
+                index = static_cast<SizeType>(freeHead_ - 1u);
+                freeHead_ = slots[index].nextFree;
             }
             else
             {
@@ -168,9 +171,13 @@ namespace ASL::Bridge
                 return false;
             }
             slots[index].occupied = false;
-            slots[index].object = T();
+            if constexpr (!std::is_trivially_destructible_v<T>)
+            {
+                slots[index].object = T();
+            }
             --liveCount;
-            freeSlots.push_back(index);
+            slots[index].nextFree = freeHead_;
+            freeHead_ = static_cast<UInt32>(index + 1u);
             return true;
         }
 
@@ -189,18 +196,23 @@ namespace ASL::Bridge
         /// <summary>清空全部对象并递增所有槽的代际。</summary>
         void Clear() noexcept
         {
-            freeSlots.clear();
-            for (SizeType i = 0; i < slots.size(); ++i)
+            freeHead_ = 0u;
+            for (SizeType i = slots.size(); i > 0u; --i)
             {
-                Slot& slot = slots[i];
+                const SizeType index = i - 1u;
+                Slot& slot = slots[index];
                 if (slot.occupied)
                 {
                     ++slot.generation;
                     if (slot.generation == 0) { slot.generation = 1; }
-                    slot.object = T();
+                    if constexpr (!std::is_trivially_destructible_v<T>)
+                    {
+                        slot.object = T();
+                    }
                     slot.occupied = false;
                 }
-                freeSlots.push_back(i);
+                slot.nextFree = freeHead_;
+                freeHead_ = static_cast<UInt32>(index + 1u);
             }
             liveCount = 0;
         }
@@ -240,8 +252,8 @@ namespace ASL::Bridge
 
         /// <summary>全部槽位。</summary>
         std::vector<Slot> slots;
-        /// <summary>空闲槽号栈（LIFO 复用，均摊 O(1) 分配）。</summary>
-        std::vector<SizeType> freeSlots;
+        /// <summary>空闲槽链头（存放 index + 1，0 表示空）。</summary>
+        UInt32 freeHead_ = 0;
         /// <summary>存活句柄计数。</summary>
         SizeType liveCount = 0;
     };

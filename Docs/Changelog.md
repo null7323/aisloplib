@@ -2,6 +2,57 @@
 
 本页按时间与主题汇总近期功能、修复与验证结果；完整历史只保留在本地工作记录中。
 
+## 2027-01-02（Bridge / Extension 第三轮扩充 + 核心深度优化）
+
+### 一、第三轮扩充（全新原型族，独立命名空间与测试）
+
+* Bridge `B0201..B0240`：40 批 × 8 类型 = 320 个桥接治理类型（8 个全新原型：
+  `AbiTypeMap`、`JsonFrameCodec`、`CallbackProxy`、`LifetimeGuard`、
+  `VersionNegotiator`、`StructLayout`、`ErrorCatalog`、`MarshalBudget`），
+  合并为 4 个分组头，零 `ASL/Scripting` 依赖。
+* Extension `B0301..B0340`：40 批 × 20 类型 = 800 个工程结构类型（20 个全新原型：
+  `BloomFilterLite`、`CountMinSketch`、`CuckooFilter`、`ConsistentHashRing`、
+  `FenwickTree`、`SegmentTree`、`SparseTable`、`TriePrefix`、`RadixSortLite`、
+  `BoundedHeap`、`IntervalMerger`、`BitMatrix`、`RingBuffer`、`WatermarkTracker`、
+  `HeavyHitters`、`HyperLogLogLite`、`LruCacheLite`、`BatchedCommit`、
+  `SkipListLite`、`TimeWheel`），合并为 4 个分组头，不重复主库与前两轮内容。
+* 生成器 `Bridge/Tools/gen_round3.py` 与原型库 `expansion_archetypes_{bridge3,extension3}.py`
+  使用文本模板替换（规避 f-string 花括号转义）；`MANIFEST.md` 与测试目录同步更新。
+
+### 二、Bridge 核心深度优化（全部改为等价朴素基线对照）
+
+* `BridgeValue`：对象键增加平行 32 位 FNV-1a 哈希索引（`Set`/`FindView` 先整数筛选），
+  `FromJson(Object)` 改 `reserve` + 直接 `emplace_back` 消除 O(n²)，
+  `AppendJsonQuoted` 直写字符指针，`WriteJsonTo` 消除逐元素首项分支，
+  `DecodeBase64` 一次预留 + 直写槽位，`Object()` 修正为真实 Object 类型；
+  `EncodeBase64` 实测块写更慢，保留逐字符内联路径。
+* `BridgeRegistry`：函数名平行 64 位哈希索引，`Register`/`Unregister`/`FindEntry` 同步维护。
+* `BridgeHandleTable`：空闲槽改为槽位内链式指针（去掉第二个 vector），
+  平凡类型释放跳过对象重写。
+* 基准 `Bridge/Benchmarks/BridgeBench.cpp` 重写为 11 项等价朴素基线：
+  `Validate` 1.62x、`ToJsonText` 15.65x、`Base64 decode` 7.21x、`FindPath` 12.78x、
+  `Equals` 23.74x、`Registry 128-name lookup` 4.19x、
+  `HandleTable 1024-slot random get` 113.74x，全部 ≥ 1.00x。
+
+### 三、Extension 新原型优化与真实 bug 修复
+
+* 基准中暴露并修复 `LruCacheLite` 空闲节点栈弹出方向错误（`freeCount_++` 越界）
+  与 `SkipListLite` 插入后继指针错误；`StructLayout` 增加重叠字段拒绝，
+  `MarshalBudget` 补齐剩余预算初始化。
+* `LruCacheLite` 增加开放寻址哈希索引，单次运行耗时 140.7 → 58.6 ns/op；
+  小容量（≤40）下线性 vector LRU 因缓存局部性仍更快，如实保留 0.43x。
+* `Extension/Benchmarks/ExtBench.cpp` 扩展至 14 项并修正 `PercentileTracker` 公平基线：
+  `DedupWindow` 25.44x、`BloomFilterLite` 19.88x、`TopK` 3.63x、
+  `SlidingMax` 2.61x、`FenwickTree` 1.67x、`BitPacker` 1.28x、`RadixSortLite` 1.01x。
+
+### 四、验证与文档门禁
+
+* `Bridge/Tests` 240 批、5204 checks、0 失败（含真实 CPython 3.13 / Lua 5.4 双向互操作）；
+* `Extension/Tests` 340 批、12940 checks、0 失败；两套测试与主库完全隔离；
+* 四项文档门禁全过：`XmlDoc.py check`（147237 块，0 无效）、
+  `XmlDocQuality.py check --max 0`（0 占位）、`ApiDocGen.py --check --max-undocumented=0`
+  （2495 头 / 110426 符号 100%）、`SymbolDocSite.py --check`（新增 10241 个符号页，缺失 0）。
+
 ## 2027-01-02（基础库批次 11：查清大块拷贝为何更快 + str/wcs 家族向量化，快 2~4.7 倍）
 
 ### 一、大块 memcpy 为什么更快（结论 + 证据）

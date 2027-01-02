@@ -86,18 +86,35 @@ Python 脚本无需加载任何扩展 DLL 即可调用已登记的 ASL 函数；
 | Rust | cdylib 导出 + C ABI | `Rust::RustBindingEmitter` |
 | Go | cgo + C ABI | `Go::GoBindingEmitter` |
 
-## 200 批次扩充
+## 批次扩充（三轮，共 240 批 Bridge / 340 批 Extension）
 
-`Bridge/Batches/B0001_B0010.h` ... `B0191_B0200.h` 共 20 个分组头，覆盖 200 个批次、1600 个桥接类型；
-`Extension/Batches/` 对应 200 批次、1400 个扩展类型。每个批次使用独立命名空间
-`ASL::Bridge::B<nnnn>` / `ASL::Extension::B<nnnn>`，避免与主库及并行开发冲突；
-具体类型清单见 `Bridge/Batches/MANIFEST.md` 与 `Extension/Batches/MANIFEST.md`。
+* 第一轮 `Bridge/Batches/B0001_B0010.h` ... `B0191_B0200.h`：200 批 × 8 类型 = 1600 个桥接类型；
+  `Extension/Batches/` 对应 200 批 × 7 类型 = 1400 个扩展类型。
+* 第二轮 `Extension/Batches/B0201_B0210.h` ... `B0291_B0300.h`：100 批 × 20 类型 = 2000 个扩展类型。
+* 第三轮 `Bridge/Batches/B0201_B0210.h` ... `B0231_B0240.h`：40 批 × 8 类型 = 320 个桥接治理类型
+  （`AbiTypeMap`、`JsonFrameCodec`、`CallbackProxy`、`LifetimeGuard`、
+  `VersionNegotiator`、`StructLayout`、`ErrorCatalog`、`MarshalBudget`）；
+  `Extension/Batches/B0301_B0310.h` ... `B0331_B0340.h`：40 批 × 20 类型 = 800 个工程结构类型
+  （布隆/计数草图/布谷鸟过滤、一致性哈希、树状数组/线段树/稀疏表、前缀树、
+  基数排序、有界堆、区间合并、位矩阵、环形缓冲、水位线、频繁项、HLL、
+  LRU、批次提交、跳表、时间轮）。
+* 每个批次使用独立命名空间 `ASL::Bridge::B<nnnn>` / `ASL::Extension::B<nnnn>`，
+  避免与主库及并行开发冲突；由 `Bridge/Tools/gen_round3.py` 等生成器维护，
+  具体类型清单见 `Bridge/Batches/MANIFEST.md` 与 `Extension/Batches/MANIFEST.md`。
+
+## 核心深度优化
+
+`BridgeValue` 对象键采用平行 32 位 FNV-1a 哈希索引、`FromJson(Object)` 直接预留追加、
+`DecodeBase64` 预留直写、`WriteJsonTo` 直出 `StringBuilder`；`BridgeRegistry` 函数名
+平行哈希筛选；`BridgeHandleTable` 空闲槽内链式复用。以等价朴素实现为基线的
+`Bridge/Benchmarks/BridgeBench.cpp` 11 项用例全部 ≥ 1.00x，其中 `ToJsonText` 15.65x、
+`Equals` 23.74x、`FindPath` 12.78x、`HandleTable 1024-slot random get` 113.74x。
 
 ## 独立测试
 
 ```bash
-cd Bridge/Tests && ./build.sh release    # 3924 项检查（含真实 CPython / Lua 5.4 双向互操作）
-cd Extension/Tests && ./build.sh release # 3800 项检查（200 批次类型）
+cd Bridge/Tests && ./build.sh release    # 5204 项检查（含真实 CPython / Lua 5.4 双向互操作）
+cd Extension/Tests && ./build.sh release # 12940 项检查（340 批次类型）
 ```
 
 两套测试均不引用主库 `tests/ASL_Tests.cpp`，也不修改根 `build.sh`，可安全并行运行。

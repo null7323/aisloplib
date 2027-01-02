@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dictionary::ContainsKey（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Collections.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Collections.html">Collections</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>Dictionary::ContainsKey</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>ASL/Collections/Dictionary.h</code> · 第 504 行 · 命名空间 <code>ASL::Collections</code></p>
+<h2>签名</h2>
+<pre><code>bool ContainsKey(const Key&amp; key) const</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>对应 Dictionary.ContainsKey</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>Dictionary</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>key</code></td><td><code>const Key&amp;</code></td><td>用于定位条目的键；比较规则由容器实现决定。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：成功时返回 <code>true</code> 并写入输出参数；失败返回 <code>false</code>，不抛异常。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;ASL/Collections/Dictionary.h&quot;
+
+using ExampleType = ASL::Collections::Dictionary;
+ExampleType instance{};
+instance.ContainsKey({});</code></pre>
+<h2>预期结果</h2>
+<p>成功时返回 <code>true</code> 并写入输出参数；失败返回 <code>false</code>，不抛异常。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Collections/alias/Dictionary_KeyType~44f4d827f8.html">Dictionary::KeyType</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/Dictionary_MappedType~8418e562bf.html">Dictionary::MappedType</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/Dictionary_ValueType~8a9f14eeb7.html">Dictionary::ValueType</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/Dictionary_HasherType~24bb6cef90.html">Dictionary::HasherType</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/Dictionary_EqualType~354011b3b6.html">Dictionary::EqualType</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/Dictionary_AllocatorType~ce5c7f0f70.html">Dictionary::AllocatorType</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/Dictionary_SizeType~5bd7950191.html">Dictionary::SizeType</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/Dictionary_Iterator~b4ed6ae198.html">Dictionary::Iterator</a> <span class="badge">别名</span></li><li><a href="../../Collections/alias/Dictionary_ConstIterator~37128b6baa.html">Dictionary::ConstIterator</a> <span class="badge">别名</span></li><li><a href="../../Collections/method/Dictionary_Dictionary~63e13a3c0f.html">Dictionary::Dictionary</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Dictionary_Dictionary~8678db4f3f.html">Dictionary::Dictionary</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Dictionary_Dictionary~c219e1e113.html">Dictionary::Dictionary</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Dictionary_Begin~44515dd0f8.html">Dictionary::Begin</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Dictionary_Begin~a0fc4bde11.html">Dictionary::Begin</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Dictionary_CBegin~c5495db0b8.html">Dictionary::CBegin</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Dictionary_End~befca4c4f0.html">Dictionary::End</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Dictionary_End~97875fdf52.html">Dictionary::End</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Dictionary_CEnd~0f19a78db6.html">Dictionary::CEnd</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Dictionary_IsEmpty~5894eca31f.html">Dictionary::IsEmpty</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Dictionary_Count~81229ed58a.html">Dictionary::Count</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Dictionary_Capacity~1a1d615437.html">Dictionary::Capacity</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Dictionary_LoadFactor~ef26d46670.html">Dictionary::LoadFactor</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Dictionary_Reserve~9a1f1da087.html">Dictionary::Reserve</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Dictionary_Rehash~cb737fb347.html">Dictionary::Rehash</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Dictionary_Insert~6b4c158749.html">Dictionary::Insert</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Dictionary_Insert~de26052b44.html">Dictionary::Insert</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Dictionary_InsertOrAssign~f66e8b510a.html">Dictionary::InsertOrAssign</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Dictionary_InsertOrAssign~4f6eb2ae53.html">Dictionary::InsertOrAssign</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Dictionary_TryEmplace~0f393ca59c.html">Dictionary::TryEmplace</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Dictionary_Erase~fa54811b29.html">Dictionary::Erase</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Dictionary_Erase~e93265609e.html">Dictionary::Erase</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Dictionary_Clear~7ce570ac72.html">Dictionary::Clear</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Dictionary_Swap~f4fdaafe33.html">Dictionary::Swap</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Dictionary_Find~c5ca17376a.html">Dictionary::Find</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Dictionary_Find~cede2b08f8.html">Dictionary::Find</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Dictionary_Contains~96a84914b5.html">Dictionary::Contains</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Dictionary_Contains~d5affb16dc.html">Dictionary::Contains</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Dictionary_operator~b524ce4347.html">Dictionary::operator</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Dictionary_TryGetValue~ad10b83be4.html">Dictionary::TryGetValue</a> <span class="badge">方法</span></li><li><a href="../../Collections/method/Dictionary_TryGetValue~5e7deabf39.html">Dictionary::TryGetValue</a> <span class="badge">方法</span></li><li class="muted">… 另有 19 个同作用域成员</li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

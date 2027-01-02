@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BucketRollTriePrefix::Has（方法）· ASL 符号文档</title>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="stylesheet" href="../../../symbols/symbol.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="../../../index.html">ASL<span>docs</span></a>
+  <a class="top-link" href="../../index.html">符号总目录</a>
+  <a class="top-link" href="../../../api-Batches.html">模块 API</a>
+  <button class="theme-btn" onclick="toggleTheme()" aria-label="切换主题">◐</button>
+</header>
+<main id="content"><article><div class="sym-page">
+<nav class="crumb"><a href="../../../index.html">首页</a> ›
+<a href="../../../api.html">API 参考</a> ›
+<a href="../../../api-Batches.html">Batches</a> ›
+<span class="badge">方法</span></nav>
+<h1><code>BucketRollTriePrefix::Has</code> <span class="badge">方法</span></h1>
+<p class="muted">头文件 <code>Extension/Batches/B0331_B0340.h</code> · 第 7913 行 · 命名空间 <code>ASL::Extension::B0331</code></p>
+<h2>签名</h2>
+<pre><code>bool Has(const String&amp; word) const noexcept</code></pre>
+<h2>详细语义</h2>
+<h3>语义</h3><p>判断单词是否曾插入。</p><h3>要点</h3><p>调用约定：构造函数/析构函数，用于初始化或释放 <code>BucketRollTriePrefix</code> 实例。 返回类型：<code>bool</code>。</p>
+<h2>参数</h2>
+<div class="table-wrap"><table><thead><tr><th>参数</th><th>类型</th><th>说明</th></tr></thead><tbody><tr><td><code>word</code></td><td><code>const String&amp;</code></td><td>单词文本。</td></tr></tbody></table></div>
+<h2>返回值与约束</h2>
+<ul><li><strong>返回类型</strong>：<code>bool</code></li>
+<li><strong>返回说明</strong>：存在返回 true。</li>
+</ul>
+<h2>示例</h2>
+<pre><code>#include &quot;Extension/Batches/B0331_B0340.h&quot;
+
+using ExampleType = ASL::Extension::B0331::BucketRollTriePrefix;
+ExampleType instance{};
+instance.Has(ASL::String(&quot;value&quot;));</code></pre>
+<h2>预期结果</h2>
+<p>存在返回 true。</p>
+<h2>同作用域成员</h2>
+<ul class="sym-list"><li><a href="../../Batches/method/BucketRollTriePrefix_BucketRollTriePrefix~5cd3812f16.html">BucketRollTriePrefix::BucketRollTriePrefix</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BucketRollTriePrefix_MaxNodes~2dce9e261c.html">BucketRollTriePrefix::MaxNodes</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BucketRollTriePrefix_Insert~0dc61c6d2f.html">BucketRollTriePrefix::Insert</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BucketRollTriePrefix_CountPrefix~269b47c411.html">BucketRollTriePrefix::CountPrefix</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BucketRollTriePrefix_Has~05cf697ffc.html">BucketRollTriePrefix::Has</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BucketRollTriePrefix_WordCount~67ea94cb27.html">BucketRollTriePrefix::WordCount</a> <span class="badge">方法</span></li><li><a href="../../Batches/method/BucketRollTriePrefix_Clear~272525cb70.html">BucketRollTriePrefix::Clear</a> <span class="badge">方法</span></li></ul>
+<footer>ASL 逐符号文档 · 由 <code>tools/SymbolDocSite.py</code> 从源码 XML 注释生成</footer>
+</div></article></main>
+<script src="../../../app.js"></script>
+</body>
+</html>

@@ -279,3 +279,9 @@
 #include "Batches/B0271_B0280.h"
 #include "Batches/B0281_B0290.h"
 #include "Batches/B0291_B0300.h"
+
+// ---- 第三轮 40 批次 Extension 分组头（每批 20 个类型）----
+#include "Batches/B0301_B0310.h"
+#include "Batches/B0311_B0320.h"
+#include "Batches/B0321_B0330.h"
+#include "Batches/B0331_B0340.h"

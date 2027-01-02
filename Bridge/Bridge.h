@@ -61,3 +61,9 @@
 #include "Batches/B0171_B0180.h"
 #include "Batches/B0181_B0190.h"
 #include "Batches/B0191_B0200.h"
+
+// ---- 第三轮 40 批次 Bridge 分组头（每批 8 个类型）----
+#include "Batches/B0201_B0210.h"
+#include "Batches/B0211_B0220.h"
+#include "Batches/B0221_B0230.h"
+#include "Batches/B0231_B0240.h"
